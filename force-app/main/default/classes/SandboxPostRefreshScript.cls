@@ -1,5 +1,10 @@
 //US_32316 gibbos4 Feb
 global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
+
+   @TestVisible private static List<GC_Sandbox_Values_CustomMetadata__mdt> customMetadataSettingsForTest;
+   @TestVisible private static List<GC_Sandbox_Values_CustomSettings__mdt> customSettingSettingsForTest;
+   @TestVisible private static List<GC_Sandbox_Values_NamedCredentials__mdt> namedCredentialSettingsForTest;
+   @TestVisible private static List<GC_Sandbox_Values_ScheduledApex__mdt> scheduledApexSettingsForTest;
     
    global void runApexClass(SandboxContext context){   
       System.debug('******Org Id: ' + context.organizationId());
@@ -643,6 +648,15 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
                 namedCredentialsMetadata.addAll((List<MetadataService_kjhb.NamedCredential>) readResult.getRecords());
             }
         }
+        List<MetadataService_kjhb.Metadata> updatedNamedCredentialsMetadata = getConfiguredNamedCredentialUpdates(settings, namedCredentialsMetadata);
+        updateMetadataInBatches(metaApiService, updatedNamedCredentialsMetadata);
+    }
+
+    @TestVisible
+    private static List<MetadataService_kjhb.Metadata> getConfiguredNamedCredentialUpdates(
+        List<GC_Sandbox_Values_NamedCredentials__mdt> settings,
+        List<MetadataService_kjhb.NamedCredential> namedCredentialsMetadata
+    ) {
         List<MetadataService_kjhb.Metadata> updatedNamedCredentialsMetadata = new List<MetadataService_kjhb.Metadata>();
         Map<String, Map<String, GC_Sandbox_Values_NamedCredentials__mdt>> valuesByNamedCredential = new Map<String, Map<String, GC_Sandbox_Values_NamedCredentials__mdt>>();
         for(GC_Sandbox_Values_NamedCredentials__mdt setting : settings){
@@ -690,12 +704,16 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
             }
         }
 
-        updateMetadataInBatches(metaApiService, updatedNamedCredentialsMetadata);
+        return updatedNamedCredentialsMetadata;
     }
 
+    @TestVisible
     private static List<GC_Sandbox_Values_NamedCredentials__mdt> getNamedCredentialSettings() {
         Map<String, Map<String, GC_Sandbox_Values_NamedCredentials__mdt>> settingsByKey = new Map<String, Map<String, GC_Sandbox_Values_NamedCredentials__mdt>>();
-        for(GC_Sandbox_Values_NamedCredentials__mdt setting : GC_Sandbox_Values_NamedCredentials__mdt.getAll().values()){
+        List<GC_Sandbox_Values_NamedCredentials__mdt> allSettings = Test.isRunningTest() && namedCredentialSettingsForTest != null
+            ? namedCredentialSettingsForTest
+            : GC_Sandbox_Values_NamedCredentials__mdt.getAll().values();
+        for(GC_Sandbox_Values_NamedCredentials__mdt setting : allSettings){
             if(setting.Active__c != true || String.isBlank(setting.Named_Credential__c) || String.isBlank(setting.Field_Name__c)){
                 continue;
             }
@@ -718,6 +736,7 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
         return settings;
     }
 
+    @TestVisible
     private static void updateConfiguredCustomSettings() {
         List<GC_Sandbox_Values_CustomSettings__mdt> settings = getCustomSettingSettings();
         if(settings.isEmpty()){
@@ -738,7 +757,7 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
             String recordName = setting.Record_Name__c;
             String query = 'SELECT Id, ' + String.escapeSingleQuotes(setting.Field_Name__c) +
                 ' FROM ' + String.escapeSingleQuotes(setting.Object__c) +
-                ' WHERE Name = :recordName WITH SYSTEM_MODE LIMIT 1';
+                ' WHERE Name = :recordName LIMIT 1';
             List<SObject> records = Database.query(query, AccessLevel.SYSTEM_MODE);
             if(records.isEmpty()){
                 continue;
@@ -764,7 +783,10 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
 
     private static List<GC_Sandbox_Values_CustomSettings__mdt> getCustomSettingSettings() {
         Map<String, Map<String, GC_Sandbox_Values_CustomSettings__mdt>> settingsByKey = new Map<String, Map<String, GC_Sandbox_Values_CustomSettings__mdt>>();
-        for(GC_Sandbox_Values_CustomSettings__mdt setting : GC_Sandbox_Values_CustomSettings__mdt.getAll().values()){
+        List<GC_Sandbox_Values_CustomSettings__mdt> allSettings = Test.isRunningTest() && customSettingSettingsForTest != null
+            ? customSettingSettingsForTest
+            : GC_Sandbox_Values_CustomSettings__mdt.getAll().values();
+        for(GC_Sandbox_Values_CustomSettings__mdt setting : allSettings){
             if(setting.Active__c != true || String.isBlank(setting.Object__c) || String.isBlank(setting.Record_Name__c) || String.isBlank(setting.Field_Name__c)){
                 continue;
             }
@@ -787,6 +809,7 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
         return settings;
     }
 
+    @TestVisible
     private static List<Metadata.CustomMetadata> getConfiguredSandboxCustomMetadata() {
         List<Metadata.CustomMetadata> returnList = new List<Metadata.CustomMetadata>();
         List<GC_Sandbox_Values_CustomMetadata__mdt> settings = getCustomMetadataSettings();
@@ -829,7 +852,7 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
             Map<String, Map<String, Object>> objFieldValues = sandboxValueMap.get(metaDataType);
             Set<String> developerNames = objFieldValues.keySet();
             String query = 'SELECT Id, MasterLabel, DeveloperName FROM ' + String.escapeSingleQuotes(metaDataType) +
-                ' WHERE DeveloperName IN :developerNames WITH SYSTEM_MODE';
+                ' WHERE DeveloperName IN :developerNames';
             for(SObject obj : Database.query(query, AccessLevel.SYSTEM_MODE)){
                 String developerName = (String) obj.get('DeveloperName');
                 String masterLabel = (String) obj.get('MasterLabel');
@@ -855,7 +878,10 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
 
     private static List<GC_Sandbox_Values_CustomMetadata__mdt> getCustomMetadataSettings() {
         Map<String, Map<String, GC_Sandbox_Values_CustomMetadata__mdt>> settingsByKey = new Map<String, Map<String, GC_Sandbox_Values_CustomMetadata__mdt>>();
-        for(GC_Sandbox_Values_CustomMetadata__mdt setting : GC_Sandbox_Values_CustomMetadata__mdt.getAll().values()){
+        List<GC_Sandbox_Values_CustomMetadata__mdt> allSettings = Test.isRunningTest() && customMetadataSettingsForTest != null
+            ? customMetadataSettingsForTest
+            : GC_Sandbox_Values_CustomMetadata__mdt.getAll().values();
+        for(GC_Sandbox_Values_CustomMetadata__mdt setting : allSettings){
             if(setting.Active__c != true || String.isBlank(setting.Object__c) || String.isBlank(setting.Record_Name__c) || String.isBlank(setting.Field_Name__c)){
                 continue;
             }
@@ -878,6 +904,7 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
         return settings;
     }
 
+    @TestVisible
     private static void updateConfiguredScheduledApex() {
         for(GC_Sandbox_Values_ScheduledApex__mdt setting : getScheduledApexSettings()){
             if(setting.Action__c == 'Abort' || setting.Action__c == 'Reschedule'){
@@ -916,7 +943,10 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
 
     private static List<GC_Sandbox_Values_ScheduledApex__mdt> getScheduledApexSettings() {
         Map<String, Map<String, GC_Sandbox_Values_ScheduledApex__mdt>> settingsByKey = new Map<String, Map<String, GC_Sandbox_Values_ScheduledApex__mdt>>();
-        for(GC_Sandbox_Values_ScheduledApex__mdt setting : GC_Sandbox_Values_ScheduledApex__mdt.getAll().values()){
+        List<GC_Sandbox_Values_ScheduledApex__mdt> allSettings = Test.isRunningTest() && scheduledApexSettingsForTest != null
+            ? scheduledApexSettingsForTest
+            : GC_Sandbox_Values_ScheduledApex__mdt.getAll().values();
+        for(GC_Sandbox_Values_ScheduledApex__mdt setting : allSettings){
             if(setting.Active__c != true || String.isBlank(setting.Job_Name__c) || String.isBlank(setting.Action__c)){
                 continue;
             }
@@ -954,6 +984,7 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
         return !new List<String>{'sit', 'train'}.contains(getCurrentSandboxOrgName());
     }
 
+    @TestVisible
     private static String normalizeOrg(String orgName) {
         if(String.isBlank(orgName)){
             return 'all';
@@ -961,6 +992,7 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
         return orgName.toLowerCase();
     }
 
+    @TestVisible
     private static GC_Sandbox_Values_CustomMetadata__mdt selectSettingForCurrentOrg(Map<String, GC_Sandbox_Values_CustomMetadata__mdt> orgSettings) {
         String envName = getCurrentSandboxOrgName();
         if(orgSettings.containsKey(envName)){
@@ -972,6 +1004,7 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
         return orgSettings.get('all');
     }
 
+    @TestVisible
     private static GC_Sandbox_Values_NamedCredentials__mdt selectSettingForCurrentOrg(Map<String, GC_Sandbox_Values_NamedCredentials__mdt> orgSettings) {
         String envName = getCurrentSandboxOrgName();
         if(orgSettings.containsKey(envName)){
@@ -983,6 +1016,7 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
         return orgSettings.get('all');
     }
 
+    @TestVisible
     private static GC_Sandbox_Values_CustomSettings__mdt selectSettingForCurrentOrg(Map<String, GC_Sandbox_Values_CustomSettings__mdt> orgSettings) {
         String envName = getCurrentSandboxOrgName();
         if(orgSettings.containsKey(envName)){
@@ -994,6 +1028,7 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
         return orgSettings.get('all');
     }
 
+    @TestVisible
     private static GC_Sandbox_Values_ScheduledApex__mdt selectSettingForCurrentOrg(Map<String, GC_Sandbox_Values_ScheduledApex__mdt> orgSettings) {
         String envName = getCurrentSandboxOrgName();
         if(orgSettings.containsKey(envName)){
@@ -1116,7 +1151,7 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
 						}
 						String query = 'SELECT ' + String.join(fieldsToQuery, ',') + ' FROM ' + String.escapeSingleQuotes(metaDataType) + */
 						String query = 'SELECT Id, MasterLabel, DeveloperName FROM ' + String.escapeSingleQuotes(metaDataType) +
-										' WHERE DeveloperName IN :developerNames WITH SYSTEM_MODE';
+										' WHERE DeveloperName IN :developerNames';
 						for(SObject obj : Database.query(query, AccessLevel.SYSTEM_MODE)){
 							String developerName = (String) obj.get('DeveloperName');
 							String masterLabel = (String) obj.get('MasterLabel');
