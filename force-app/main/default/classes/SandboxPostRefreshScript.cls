@@ -26,10 +26,11 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
        updateGroupEmail();
        updateAdmin_IntegrationUsers_Email();
        //changeProfiles(envId);
-       updateDataRefreshRecord(envName);
-       resetSandboxRefresh();
-       abortDealerDeactivationBatchJob(envName);
-       executeRecordCleanupBatch();
+      updateDataRefreshRecord(envName);
+      resetSandboxRefresh();
+      abortDealerDeactivationBatchJob(envName);
+      updateConfiguredScheduledApex();
+      executeRecordCleanupBatch();
    }
    	//US_32316
     global static void updateDataRefreshRecord(string envName){
@@ -359,6 +360,8 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
          
         /**************************************************** NamedCredential Changes ends ******************************************************/
 
+        updateConfiguredNamedCredentials(metaApiService, apiVersion);
+
     }
     
     //US_32316
@@ -432,6 +435,13 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
         List<Metadata.CustomMetadata> cvaMetadata = getCvaSandboxMetadata();
         if(!cvaMetadata.isEmpty()){
             for(Metadata.CustomMetadata record : cvaMetadata){
+                mdContainer.addMetadata(record);
+            }
+        }
+
+        List<Metadata.CustomMetadata> configuredMetadata = getConfiguredSandboxCustomMetadata();
+        if(!configuredMetadata.isEmpty()){
+            for(Metadata.CustomMetadata record : configuredMetadata){
                 mdContainer.addMetadata(record);
             }
         }
@@ -600,9 +610,411 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
             GC_logouturl.Long_value__c ='https://signin.cat.com/cwslogin.onmicrosoft.com/b2c_1a_p2_v1_signin_sf_nonprod/oauth2/v2.0/logout?post_logout_redirect_uri=https://catfinancial--Sit.sandbox.my.site.com/mycatfinancial/secur/logout.jsp';
             database.update(GC_logouturl, AccessLevel.SYSTEM_MODE);
         }
+
+        updateConfiguredCustomSettings();
     
     }
-    
+
+    private static void updateConfiguredNamedCredentials(MetadataService_kjhb.MetadataPort metaApiService, Double apiVersion) {
+        List<GC_Sandbox_Values_NamedCredentials__mdt> settings = getNamedCredentialSettings();
+        if(settings.isEmpty()){
+            return;
+        }
+
+        Set<String> namedCredentialNames = new Set<String>();
+        for(GC_Sandbox_Values_NamedCredentials__mdt setting : settings){
+            if(String.isNotBlank(setting.Named_Credential__c)){
+                namedCredentialNames.add(setting.Named_Credential__c);
+            }
+        }
+        if(namedCredentialNames.isEmpty()){
+            return;
+        }
+
+        List<MetadataService_kjhb.NamedCredential> namedCredentialsMetadata = new List<MetadataService_kjhb.NamedCredential>();
+        List<String> namedCredentialNameList = new List<String>(namedCredentialNames);
+        for(Integer i = 0; i < namedCredentialNameList.size(); i += 10){
+            List<String> nameBatch = new List<String>();
+            for(Integer j = i; j < i + 10 && j < namedCredentialNameList.size(); j++){
+                nameBatch.add(namedCredentialNameList[j]);
+            }
+            MetadataService_kjhb.IReadResult readResult = metaApiService.readMetadata('NamedCredential', nameBatch);
+            if(readResult != null && readResult.getRecords() != null){
+                namedCredentialsMetadata.addAll((List<MetadataService_kjhb.NamedCredential>) readResult.getRecords());
+            }
+        }
+        List<MetadataService_kjhb.Metadata> updatedNamedCredentialsMetadata = new List<MetadataService_kjhb.Metadata>();
+        Map<String, Map<String, GC_Sandbox_Values_NamedCredentials__mdt>> valuesByNamedCredential = new Map<String, Map<String, GC_Sandbox_Values_NamedCredentials__mdt>>();
+        for(GC_Sandbox_Values_NamedCredentials__mdt setting : settings){
+            Map<String, GC_Sandbox_Values_NamedCredentials__mdt> fieldValues = valuesByNamedCredential.get(setting.Named_Credential__c);
+            if(fieldValues == null){
+                fieldValues = new Map<String, GC_Sandbox_Values_NamedCredentials__mdt>();
+            }
+            fieldValues.put(setting.Field_Name__c, setting);
+            valuesByNamedCredential.put(setting.Named_Credential__c, fieldValues);
+        }
+
+        for(MetadataService_kjhb.NamedCredential namedCredential : namedCredentialsMetadata){
+            if(namedCredential == null || String.isBlank(namedCredential.fullName)){
+                continue;
+            }
+            Map<String, GC_Sandbox_Values_NamedCredentials__mdt> fieldValues = valuesByNamedCredential.get(namedCredential.fullName);
+            if(fieldValues == null){
+                continue;
+            }
+            Boolean changed = false;
+            for(String fieldName : fieldValues.keySet()){
+                GC_Sandbox_Values_NamedCredentials__mdt setting = fieldValues.get(fieldName);
+                if(fieldName == 'endpoint'){
+                    namedCredential.endpoint = setting.Value__c;
+                    changed = true;
+                } else if(fieldName == 'username'){
+                    namedCredential.username = setting.Value__c;
+                    changed = true;
+                } else if(fieldName == 'password'){
+                    namedCredential.password = setting.Value__c;
+                    changed = true;
+                } else if(fieldName == 'label'){
+                    namedCredential.label = setting.Value__c;
+                    changed = true;
+                } else if(fieldName == 'protocol'){
+                    namedCredential.protocol = setting.Value__c;
+                    changed = true;
+                } else if(fieldName == 'principalType'){
+                    namedCredential.principalType = setting.Value__c;
+                    changed = true;
+                }
+            }
+            if(changed){
+                updatedNamedCredentialsMetadata.add(namedCredential);
+            }
+        }
+
+        updateMetadataInBatches(metaApiService, updatedNamedCredentialsMetadata);
+    }
+
+    private static List<GC_Sandbox_Values_NamedCredentials__mdt> getNamedCredentialSettings() {
+        Map<String, Map<String, GC_Sandbox_Values_NamedCredentials__mdt>> settingsByKey = new Map<String, Map<String, GC_Sandbox_Values_NamedCredentials__mdt>>();
+        for(GC_Sandbox_Values_NamedCredentials__mdt setting : GC_Sandbox_Values_NamedCredentials__mdt.getAll().values()){
+            if(setting.Active__c != true || String.isBlank(setting.Named_Credential__c) || String.isBlank(setting.Field_Name__c)){
+                continue;
+            }
+            String key = setting.Named_Credential__c + '::' + setting.Field_Name__c;
+            Map<String, GC_Sandbox_Values_NamedCredentials__mdt> orgSettings = settingsByKey.get(key);
+            if(orgSettings == null){
+                orgSettings = new Map<String, GC_Sandbox_Values_NamedCredentials__mdt>();
+            }
+            orgSettings.put(normalizeOrg(setting.Org__c), setting);
+            settingsByKey.put(key, orgSettings);
+        }
+
+        List<GC_Sandbox_Values_NamedCredentials__mdt> settings = new List<GC_Sandbox_Values_NamedCredentials__mdt>();
+        for(String key : settingsByKey.keySet()){
+            GC_Sandbox_Values_NamedCredentials__mdt setting = selectSettingForCurrentOrg(settingsByKey.get(key));
+            if(setting != null){
+                settings.add(setting);
+            }
+        }
+        return settings;
+    }
+
+    private static void updateConfiguredCustomSettings() {
+        List<GC_Sandbox_Values_CustomSettings__mdt> settings = getCustomSettingSettings();
+        if(settings.isEmpty()){
+            return;
+        }
+
+        Map<String, Map<String, SObject>> recordsByTypeAndName = new Map<String, Map<String, SObject>>();
+        for(GC_Sandbox_Values_CustomSettings__mdt setting : settings){
+            Type t = Type.forName(setting.Object__c);
+            if(t == null){
+                continue;
+            }
+            SObject settingRecord = (SObject) t.newInstance();
+            Map<String, Schema.SObjectField> fields = settingRecord.getSObjectType().getDescribe().fields.getMap();
+            if(!fields.containsKey(setting.Field_Name__c)){
+                continue;
+            }
+            String recordName = setting.Record_Name__c;
+            String query = 'SELECT Id, ' + String.escapeSingleQuotes(setting.Field_Name__c) +
+                ' FROM ' + String.escapeSingleQuotes(setting.Object__c) +
+                ' WHERE Name = :recordName WITH SYSTEM_MODE LIMIT 1';
+            List<SObject> records = Database.query(query, AccessLevel.SYSTEM_MODE);
+            if(records.isEmpty()){
+                continue;
+            }
+            Map<String, SObject> recordsByName = recordsByTypeAndName.get(setting.Object__c);
+            if(recordsByName == null){
+                recordsByName = new Map<String, SObject>();
+            }
+            SObject record = recordsByName.get(setting.Record_Name__c);
+            if(record == null){
+                record = records[0];
+            }
+            String fieldType = fields.get(setting.Field_Name__c).getDescribe().getType().name().toLowerCase();
+            record.put(setting.Field_Name__c, GC_CVA_Utilities.getSfdcValue(fieldType, setting.Value__c));
+            recordsByName.put(setting.Record_Name__c, record);
+            recordsByTypeAndName.put(setting.Object__c, recordsByName);
+        }
+
+        for(String objectName : recordsByTypeAndName.keySet()){
+            database.update(recordsByTypeAndName.get(objectName).values(), AccessLevel.SYSTEM_MODE);
+        }
+    }
+
+    private static List<GC_Sandbox_Values_CustomSettings__mdt> getCustomSettingSettings() {
+        Map<String, Map<String, GC_Sandbox_Values_CustomSettings__mdt>> settingsByKey = new Map<String, Map<String, GC_Sandbox_Values_CustomSettings__mdt>>();
+        for(GC_Sandbox_Values_CustomSettings__mdt setting : GC_Sandbox_Values_CustomSettings__mdt.getAll().values()){
+            if(setting.Active__c != true || String.isBlank(setting.Object__c) || String.isBlank(setting.Record_Name__c) || String.isBlank(setting.Field_Name__c)){
+                continue;
+            }
+            String key = setting.Object__c + '::' + setting.Record_Name__c + '::' + setting.Field_Name__c;
+            Map<String, GC_Sandbox_Values_CustomSettings__mdt> orgSettings = settingsByKey.get(key);
+            if(orgSettings == null){
+                orgSettings = new Map<String, GC_Sandbox_Values_CustomSettings__mdt>();
+            }
+            orgSettings.put(normalizeOrg(setting.Org__c), setting);
+            settingsByKey.put(key, orgSettings);
+        }
+
+        List<GC_Sandbox_Values_CustomSettings__mdt> settings = new List<GC_Sandbox_Values_CustomSettings__mdt>();
+        for(String key : settingsByKey.keySet()){
+            GC_Sandbox_Values_CustomSettings__mdt setting = selectSettingForCurrentOrg(settingsByKey.get(key));
+            if(setting != null){
+                settings.add(setting);
+            }
+        }
+        return settings;
+    }
+
+    private static List<Metadata.CustomMetadata> getConfiguredSandboxCustomMetadata() {
+        List<Metadata.CustomMetadata> returnList = new List<Metadata.CustomMetadata>();
+        List<GC_Sandbox_Values_CustomMetadata__mdt> settings = getCustomMetadataSettings();
+        if(settings.isEmpty()){
+            return returnList;
+        }
+
+        Map<String, Map<String, Map<String, Object>>> sandboxValueMap = new Map<String, Map<String, Map<String, Object>>>();
+        Map<String, Map<String, Schema.SObjectField>> fieldMap = new Map<String, Map<String, Schema.SObjectField>>();
+        for(GC_Sandbox_Values_CustomMetadata__mdt setting : settings){
+            if(!fieldMap.containsKey(setting.Object__c)){
+                Type t = Type.forName(setting.Object__c);
+                if(t == null){
+                    continue;
+                }
+                SObject obj = (SObject) t.newInstance();
+                fieldMap.put(setting.Object__c, obj.getSObjectType().getDescribe().fields.getMap());
+            }
+
+            Map<String, Schema.SObjectField> fields = fieldMap.get(setting.Object__c);
+            if(fields == null || !fields.containsKey(setting.Field_Name__c)){
+                continue;
+            }
+
+            Map<String, Map<String, Object>> objFieldValues = sandboxValueMap.get(setting.Object__c);
+            if(objFieldValues == null){
+                objFieldValues = new Map<String, Map<String, Object>>();
+            }
+            Map<String, Object> fieldValues = objFieldValues.get(setting.Record_Name__c);
+            if(fieldValues == null){
+                fieldValues = new Map<String, Object>();
+            }
+            String fieldType = fields.get(setting.Field_Name__c).getDescribe().getType().name().toLowerCase();
+            fieldValues.put(setting.Field_Name__c, GC_CVA_Utilities.getSfdcValue(fieldType, setting.Value__c));
+            objFieldValues.put(setting.Record_Name__c, fieldValues);
+            sandboxValueMap.put(setting.Object__c, objFieldValues);
+        }
+
+        for(String metaDataType : sandboxValueMap.keySet()){
+            Map<String, Map<String, Object>> objFieldValues = sandboxValueMap.get(metaDataType);
+            Set<String> developerNames = objFieldValues.keySet();
+            String query = 'SELECT Id, MasterLabel, DeveloperName FROM ' + String.escapeSingleQuotes(metaDataType) +
+                ' WHERE DeveloperName IN :developerNames WITH SYSTEM_MODE';
+            for(SObject obj : Database.query(query, AccessLevel.SYSTEM_MODE)){
+                String developerName = (String) obj.get('DeveloperName');
+                String masterLabel = (String) obj.get('MasterLabel');
+                Map<String, Object> fieldValues = objFieldValues.get(developerName);
+                if(fieldValues == null || fieldValues.isEmpty()){
+                    continue;
+                }
+                Metadata.CustomMetadata metadataRec = new Metadata.CustomMetadata();
+                metadataRec.fullName = metaDataType + '.' + developerName;
+                metadataRec.label = masterLabel;
+                for(String fieldName : fieldValues.keySet()){
+                    Metadata.CustomMetadataValue updatedField = new Metadata.CustomMetadataValue();
+                    updatedField.field = fieldName;
+                    updatedField.value = fieldValues.get(fieldName);
+                    metadataRec.values.add(updatedField);
+                }
+                returnList.add(metadataRec);
+            }
+        }
+
+        return returnList;
+    }
+
+    private static List<GC_Sandbox_Values_CustomMetadata__mdt> getCustomMetadataSettings() {
+        Map<String, Map<String, GC_Sandbox_Values_CustomMetadata__mdt>> settingsByKey = new Map<String, Map<String, GC_Sandbox_Values_CustomMetadata__mdt>>();
+        for(GC_Sandbox_Values_CustomMetadata__mdt setting : GC_Sandbox_Values_CustomMetadata__mdt.getAll().values()){
+            if(setting.Active__c != true || String.isBlank(setting.Object__c) || String.isBlank(setting.Record_Name__c) || String.isBlank(setting.Field_Name__c)){
+                continue;
+            }
+            String key = setting.Object__c + '::' + setting.Record_Name__c + '::' + setting.Field_Name__c;
+            Map<String, GC_Sandbox_Values_CustomMetadata__mdt> orgSettings = settingsByKey.get(key);
+            if(orgSettings == null){
+                orgSettings = new Map<String, GC_Sandbox_Values_CustomMetadata__mdt>();
+            }
+            orgSettings.put(normalizeOrg(setting.Org__c), setting);
+            settingsByKey.put(key, orgSettings);
+        }
+
+        List<GC_Sandbox_Values_CustomMetadata__mdt> settings = new List<GC_Sandbox_Values_CustomMetadata__mdt>();
+        for(String key : settingsByKey.keySet()){
+            GC_Sandbox_Values_CustomMetadata__mdt setting = selectSettingForCurrentOrg(settingsByKey.get(key));
+            if(setting != null){
+                settings.add(setting);
+            }
+        }
+        return settings;
+    }
+
+    private static void updateConfiguredScheduledApex() {
+        for(GC_Sandbox_Values_ScheduledApex__mdt setting : getScheduledApexSettings()){
+            if(setting.Action__c == 'Abort' || setting.Action__c == 'Reschedule'){
+                abortScheduledJob(setting.Job_Name__c);
+            }
+            if(setting.Action__c == 'Schedule' || setting.Action__c == 'Reschedule'){
+                if(String.isBlank(setting.Apex_Class__c) || String.isBlank(setting.Cron_Expression__c) || Test.isRunningTest()){
+                    continue;
+                }
+                Type schedulerType = Type.forName(setting.Apex_Class__c);
+                if(schedulerType == null){
+                    continue;
+                }
+                Object scheduler = schedulerType.newInstance();
+                if(scheduler instanceof Schedulable){
+                    System.schedule(setting.Job_Name__c, setting.Cron_Expression__c, (Schedulable) scheduler);
+                }
+            }
+        }
+    }
+
+    private static void abortScheduledJob(String jobName) {
+        if(String.isBlank(jobName)){
+            return;
+        }
+        List<CronTrigger> cronJobs = [
+            SELECT Id
+            FROM CronTrigger
+            WHERE CronJobDetail.Name = :jobName
+            WITH SYSTEM_MODE
+        ];
+        for(CronTrigger cronJob : cronJobs){
+            System.abortJob(cronJob.Id);
+        }
+    }
+
+    private static List<GC_Sandbox_Values_ScheduledApex__mdt> getScheduledApexSettings() {
+        Map<String, Map<String, GC_Sandbox_Values_ScheduledApex__mdt>> settingsByKey = new Map<String, Map<String, GC_Sandbox_Values_ScheduledApex__mdt>>();
+        for(GC_Sandbox_Values_ScheduledApex__mdt setting : GC_Sandbox_Values_ScheduledApex__mdt.getAll().values()){
+            if(setting.Active__c != true || String.isBlank(setting.Job_Name__c) || String.isBlank(setting.Action__c)){
+                continue;
+            }
+            Map<String, GC_Sandbox_Values_ScheduledApex__mdt> orgSettings = settingsByKey.get(setting.Job_Name__c);
+            if(orgSettings == null){
+                orgSettings = new Map<String, GC_Sandbox_Values_ScheduledApex__mdt>();
+            }
+            orgSettings.put(normalizeOrg(setting.Org__c), setting);
+            settingsByKey.put(setting.Job_Name__c, orgSettings);
+        }
+
+        List<GC_Sandbox_Values_ScheduledApex__mdt> settings = new List<GC_Sandbox_Values_ScheduledApex__mdt>();
+        for(String key : settingsByKey.keySet()){
+            GC_Sandbox_Values_ScheduledApex__mdt setting = selectSettingForCurrentOrg(settingsByKey.get(key));
+            if(setting != null){
+                settings.add(setting);
+            }
+        }
+        return settings;
+    }
+
+    private static String getCurrentSandboxOrgName() {
+        String server = URL.getOrgDomainUrl().getHost();
+        String envName = server.substring(0, server.indexOf('.')).toLowerCase();
+        if(envName.contains('--')){
+            envName = envName.split('--')[1];
+        }
+        if(Test.isRunningTest()){
+            envName = 'test';
+        }
+        return envName;
+    }
+
+    private static Boolean isCurrentDevOrg() {
+        return !new List<String>{'sit', 'train'}.contains(getCurrentSandboxOrgName());
+    }
+
+    private static String normalizeOrg(String orgName) {
+        if(String.isBlank(orgName)){
+            return 'all';
+        }
+        return orgName.toLowerCase();
+    }
+
+    private static GC_Sandbox_Values_CustomMetadata__mdt selectSettingForCurrentOrg(Map<String, GC_Sandbox_Values_CustomMetadata__mdt> orgSettings) {
+        String envName = getCurrentSandboxOrgName();
+        if(orgSettings.containsKey(envName)){
+            return orgSettings.get(envName);
+        }
+        if(isCurrentDevOrg() && orgSettings.containsKey('dev')){
+            return orgSettings.get('dev');
+        }
+        return orgSettings.get('all');
+    }
+
+    private static GC_Sandbox_Values_NamedCredentials__mdt selectSettingForCurrentOrg(Map<String, GC_Sandbox_Values_NamedCredentials__mdt> orgSettings) {
+        String envName = getCurrentSandboxOrgName();
+        if(orgSettings.containsKey(envName)){
+            return orgSettings.get(envName);
+        }
+        if(isCurrentDevOrg() && orgSettings.containsKey('dev')){
+            return orgSettings.get('dev');
+        }
+        return orgSettings.get('all');
+    }
+
+    private static GC_Sandbox_Values_CustomSettings__mdt selectSettingForCurrentOrg(Map<String, GC_Sandbox_Values_CustomSettings__mdt> orgSettings) {
+        String envName = getCurrentSandboxOrgName();
+        if(orgSettings.containsKey(envName)){
+            return orgSettings.get(envName);
+        }
+        if(isCurrentDevOrg() && orgSettings.containsKey('dev')){
+            return orgSettings.get('dev');
+        }
+        return orgSettings.get('all');
+    }
+
+    private static GC_Sandbox_Values_ScheduledApex__mdt selectSettingForCurrentOrg(Map<String, GC_Sandbox_Values_ScheduledApex__mdt> orgSettings) {
+        String envName = getCurrentSandboxOrgName();
+        if(orgSettings.containsKey(envName)){
+            return orgSettings.get(envName);
+        }
+        if(isCurrentDevOrg() && orgSettings.containsKey('dev')){
+            return orgSettings.get('dev');
+        }
+        return orgSettings.get('all');
+    }
+
+    private static void updateMetadataInBatches(MetadataService_kjhb.MetadataPort metaApiService, List<MetadataService_kjhb.Metadata> metadataRecords) {
+        for(Integer i = 0; i < metadataRecords.size(); i += 10){
+            List<MetadataService_kjhb.Metadata> batch = new List<MetadataService_kjhb.Metadata>();
+            for(Integer j = i; j < i + 10 && j < metadataRecords.size(); j++){
+                batch.add(metadataRecords[j]);
+            }
+            metaApiService.updateMetadata(batch);
+        }
+    }
+
     private static List<Metadata.CustomMetadata> getCvaSandboxMetadata() {
         List<Metadata.CustomMetadata> returnList = new List<Metadata.CustomMetadata>();
 		Boolean canRun = Type.forName('GC_CVA_Sandbox_Setting__mdt') != null;
@@ -740,6 +1152,15 @@ global with sharing class SandboxPostRefreshScript implements SandboxPostCopy {
     }
 
     public static void executeRecordCleanupBatch() {
+        Integer existingJobCount = [
+            SELECT COUNT()
+            FROM CronTrigger
+            WHERE CronJobDetail.Name = 'Daily Batch Job'
+            WITH SYSTEM_MODE
+        ];
+        if(existingJobCount > 0){
+            return;
+        }
         String cronExp = '0 0 2 * * ?'; // 2 AM every day
         System.schedule('Daily Batch Job', cronExp, new GC_RecordCleanupBatchScheduler());
     }
