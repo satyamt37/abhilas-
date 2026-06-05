@@ -1,0 +1,452 @@
+<aura:component access="global" controller="GC_ContractViewController">
+
+    <aura:attribute name="recordId" type="String" default="{!v.recordId}" />
+    <aura:attribute name="contract" type="Object" />
+    <aura:attribute name="iscontractview12" type="boolean" default="false" />
+    <aura:attribute name="iscontractview11" type="boolean" default="false" />
+    <aura:attribute name="iscontractview10" type="boolean" default="false" />
+    <aura:attribute name="iscontractview9" type="boolean" default="false" />
+    <aura:attribute name="iscontractview8" type="boolean" default="false" />
+    <aura:attribute name="iscontractview7" type="boolean" default="false" />
+    <aura:attribute name="iscontractview6" type="boolean" default="false" />
+    <aura:attribute name="iscontractview5" type="boolean" default="false" />
+    <aura:attribute name="iscontractview4" type="boolean" default="false" />
+    <aura:attribute name="iscontractview3" type="boolean" default="false" />
+    <aura:attribute name="iscontractview2" type="boolean" default="false" />
+    <aura:attribute name="iscontractview1" type="boolean" default="false" />
+    <aura:attribute name="isDealerUser" type="boolean" default="false" />
+    <aura:attribute name="country" type="string" />
+    <aura:attribute name="isEvergreen" type="boolean" default="false" />
+    <aura:attribute name="isOperatingLease" type="boolean" default="false" />
+    <aura:attribute name="processing" type="boolean" default="false" />
+    <aura:attribute name="dataLoaded" type="boolean" default="false" />
+    <aura:attribute name="displayContractBalanceView6" type="boolean" default="false" />
+    <aura:attribute name="isPastNextDueDate" type="boolean" default="false" />
+    <aura:attribute name="isexpanded" type="boolean" default="false" />
+
+
+    <aura:attribute name="isDaysPassDue" type="boolean" default="false" />
+    <aura:attribute name="isContractSummaryEnable" type="boolean" default="false" />
+    <aura:attribute name="fortyFiveDays" type="Integer" default="45" />
+
+    <ltng:require styles="{!$Resource.AccountSummaryIcons}"  />
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+    <!--START Added  by Amit Behere on 11 NOV 2021 for user story 8591 -->
+    <aura:attribute name="countrySettings" type="Object" />
+    <aura:attribute name="bookClassification" type="string" default="Loan"
+        description="it is used as to store 'Loan' value and it will be used as constant in aura if" />
+    <!--END Added  by Amit Behere on 12 NOV 2021 for user story 8591 -->
+    <lightning:notificationsLibrary aura:id="notifLib" />
+
+    <aura:if isTrue="{!v.processing}">
+        <lightning:spinner alternativeText="Loading" size="x-large" />
+    </aura:if>
+    <br></br>
+    <div class="slds-input-has-icon slds-input-has-icon_right">
+        <lightning:icon class="slds-input__icon slds-input__icon_right" iconName="utility:edit" size="x-small"
+            alternativeText="Custom Contract Title" />
+        <lightning:input id="{!v.contract.Id}" aura:id="{!v.contract.Id}"
+            class="slds-input-has-icon slds-input-has-icon_right" type="text"
+            placeholder="{!$Label.c.GC_Custom_Contract_Title}" maxlength="50"
+            value="{!v.contract.MCF_Custom_Contract_Title__c}" variant="label-hidden"
+            oncommit="{!c.saveInput}" />
+    </div>
+    <h3 class="title" style="font-size: 28px">
+        <ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> -
+        <ui:outputText class="strong" value="{!v.contract.Name}" />
+    </h3>
+    <h4 class="company slds-m-bottom_small" style="font-size: 18px;text-transform:capitalize">
+        <ui:outputText  class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> -
+        <ui:outputText  value="{!v.contract.Account_Name__c}" />
+    </h4>
+    
+    <aura:if isTrue="{! v.iscontractview1 }">
+        <c:gc_ContractView1 currentContract="{!v.contract}" countrySettings="{!v.countrySettings}" isDealerUser="{!v.isDealerUser}"></c:gc_ContractView1>
+    </aura:if>
+
+    <aura:if isTrue="{! v.iscontractview2 }">
+        <c:gc_ContractView2 currentContract="{!v.contract}" countrySettings="{!v.countrySettings}" isDealerUser="{!v.isDealerUser}"></c:gc_ContractView2>
+    </aura:if>
+
+    <aura:if isTrue="{!v.iscontractview3 }">
+        <c:gc_ContractView3 currentContract="{!v.contract}" countrySettings="{!v.countrySettings}" isDealerUser="{!v.isDealerUser}"></c:gc_ContractView3>
+    </aura:if>
+
+    <aura:if isTrue="{!v.iscontractview4 }">
+        <c:gc_ContractView4 currentContract="{!v.contract}" countrySettings="{!v.countrySettings}" isDealerUser="{!v.isDealerUser}"></c:gc_ContractView4>
+    </aura:if>
+
+    <aura:if isTrue="{!v.iscontractview5 }">
+        <c:gc_ContractView5 currentContract="{!v.contract}" countrySettings="{!v.countrySettings}" isDealerUser="{!v.isDealerUser}"></c:gc_ContractView5>
+    </aura:if>
+
+    <aura:if isTrue="{!v.iscontractview6 }">
+        <c:gc_ContractView6 currentContract="{!v.contract}" countrySettings="{!v.countrySettings}" isDealerUser="{!v.isDealerUser}"></c:gc_ContractView6>
+    </aura:if>
+
+    <aura:if isTrue="{!v.iscontractview7 }">
+        <c:gc_ContractView7 currentContract="{!v.contract}" countrySettings="{!v.countrySettings}" isDealerUser="{!v.isDealerUser}"></c:gc_ContractView7>
+    </aura:if>
+    
+    <aura:if isTrue="{!v.iscontractview8 }">
+        <c:gc_ContractView8 currentContract="{!v.contract}" countrySettings="{!v.countrySettings}" isDealerUser="{!v.isDealerUser}"></c:gc_ContractView8>
+    </aura:if>
+    
+    <aura:if isTrue="{!v.iscontractview9 }">
+        <c:gc_ContractView9 currentContract="{!v.contract}" countrySettings="{!v.countrySettings}" isDealerUser="{!v.isDealerUser}"></c:gc_ContractView9>
+    </aura:if>
+
+    <aura:if isTrue="{!v.iscontractview10 }">
+        <c:gc_ContractView10 currentContract="{!v.contract}" countrySettings="{!v.countrySettings}" isDealerUser="{!v.isDealerUser}"></c:gc_ContractView10>
+    </aura:if>
+    
+    <aura:if isTrue="{!v.iscontractview11 }">
+        <c:gc_ContractView11 currentContract="{!v.contract}" countrySettings="{!v.countrySettings}" isDealerUser="{!v.isDealerUser}"></c:gc_ContractView11>
+    </aura:if>
+    <aura:if isTrue="{!v.iscontractview12 }">
+        <c:gc_ContractView12 currentContract="{!v.contract}" countrySettings="{!v.countrySettings}" isDealerUser="{!v.isDealerUser}"></c:gc_ContractView12>
+    </aura:if>
+    <!-- wait until data is loaded so that fields that should not show for the current user are not diplayed until data is fetched -->
+
+    <!--<aura:if isTrue="{!and(v.dataLoaded, v.iscontractview1)}">  
+        <lightning:recordViewForm recordId="{!v.recordId}" objectApiName="Contract_c__c">
+            <br />
+            <div class="slds-input-has-icon slds-input-has-icon_right">
+                <lightning:icon class="slds-input__icon slds-input__icon_right" iconName="utility:edit" size="x-small"
+                    alternativeText="Custom Contract Title" />
+                <lightning:input id="{!v.contract.Id}" aura:id="{!v.contract.Id}"
+                    class="slds-input-has-icon slds-input-has-icon_right" type="text"
+                    placeholder="{!$Label.c.GC_Custom_Contract_Title}" maxlength="50"
+                    value="{!v.contract.MCF_Custom_Contract_Title__c}" variant="label-hidden"
+                    oncommit="{!c.saveInput}" />
+            </div>
+            <h3 class="title">
+                <ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> -
+                <ui:outputText class="strong" value="{!v.contract.Name}" />
+            </h3>
+            <h4 class="company">
+                <ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> -
+                <ui:outputText value="{!v.contract.Account__r.Name}" />
+            </h4>
+
+
+
+            <!START Added By Amit Behere on 10 NOV 2021 for User story 8591
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12 slds-m-bottom_medium">
+                <aura:if
+                    isTrue="{!and(v.contract.Book_Classification__c == v.bookClassification, v.countrySettings.GC_Enable_Payment_Completion_ProgressBar__c)}">
+                    <c:gc_PaymentCompletionProgressBar contractData="{!v.contract}"
+                        countrySetting="{!v.countrySettings}"></c:gc_PaymentCompletionProgressBar>
+                </aura:if>
+            </div>
+            <!END Added By Amit Behere on 10 NOV 2021 for User story 8591 
+
+            <div
+                class="slds-p-left_medium slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap slds-border_top slds-border_right slds-border_bottom slds-border_left">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                    <b>
+                        <lightning:formattedDateTime value="{!v.contract.Next_Invoice_Date__c}" timeZone="GMT" />
+                    </b><br></br>
+                    <lightning:formattedText value="{!$Label.c.Next_Payment_Date}" />
+
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                    <b>
+                        <lightning:formattedNumber value="{!v.contract.Next_Payment_Amount__c}" style="currency"
+                            currencyCode="{!v.contract.CurrencyIsoCode}" currencyDisplayAs="code" />
+                    </b><br></br>
+                    <lightning:formattedText value="{!$Label.c.Next_Payment_Amount}" />
+
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                    <aura:if isTrue="{!v.contract.GC_Payment_Icon__c == 'Auto-Pay Enrolled'}">
+                        <span><img src="/resource/AccountSummaryIcons/Autopay.png" alt="Auto Pay" class="image"
+                                width="10" height="10" /></span>&nbsp; <span class="slds-text-title_bold">
+                            <lightning:formattedText value="{!$Label.c.GC_Auto_Pay_Enrolled}" />
+                        </span>
+                    </aura:if>
+                </div>
+            </div>
+
+            <br />
+
+
+            <div
+                class="slds-p-left_medium slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap slds-border_top slds-border_right slds-border_bottom slds-border_left">
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                    <lightning:formattedText value="{!$Label.c.GP_Customer_Number}" />:<br></br>
+                    <p class="strong">
+                        <lightning:formattedText variant="label-hidden" value="{!v.contract.CCAN__c}" />
+                    </p>
+                </div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                    <lightning:formattedText value="{!$Label.c.GP_Commencement_Date}" />:<br></br>
+                    <b>
+                        <lightning:formattedDateTime value="{!v.contract.Commencement_Date__c}" timeZone="GMT" />
+                    </b>
+                </div>
+
+                <aura:if isTrue="{!and(v.iscontractview6, !v.isDealerUser)}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.GP_Contract_Type}" />:<br></br>
+                        <lightning:outputField variant="label-hidden" fieldName="Contract_Type__c" />
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!or(!v.iscontractview6, v.isDealerUser)}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.GP_Termination_Date}" />:<br></br>
+                        <b>
+                            <lightning:formattedDateTime value="{!v.contract.Termination_Date__c}" timeZone="GMT" />
+                        </b>
+                    </div>
+                </aura:if>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                    <aura:if isTrue="{!and(equals(v.country, 'GB'), v.isEvergreen)}">
+                        <lightning:helptext content="{!$Label.c.GP_Evergreen}" />
+                    </aura:if>
+                    <lightning:formattedText value="{!$Label.c.GP_Term_in_Months}" />:<br></br>
+                    <p class="strong">
+                        <ui:outputNumber class="strong" value="{!v.contract.Term__c}" />
+                    </p>
+                </div>
+
+                <aura:if isTrue="{!v.iscontractview6}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.Original_Financed_Amount}" />:<br></br>
+                        <b>
+                            <aura:if isTrue="{! v.displayContractBalanceView6 }">
+                                <lightning:formattedNumber value="{!v.contract.Gross_Equipment_Cost__c}"
+                                    style="currency" currencyCode="{!v.contract.CurrencyIsoCode}"
+                                    currencyDisplayAs="code" />
+                                <aura:set attribute="else">
+                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" />
+                                </aura:set>
+                            </aura:if>
+                        </b>
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!v.iscontractview4 &amp;&amp; !!v.isDealerUser}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.Original_Financed_Amount}" />:<br></br>
+                        <b>
+                            <aura:if isTrue="{! v.displayContractBalanceView6 }">
+                                <lightning:formattedNumber value="{!v.contract.Gross_Equipment_Cost__c}"
+                                    style="currency" currencyCode="{!v.contract.CurrencyIsoCode}"
+                                    currencyDisplayAs="code" />
+                                <aura:set attribute="else">
+                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" />
+                                </aura:set>
+                            </aura:if>
+                        </b>
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!v.iscontractview6  }">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.GP_Contract_Balance}" />:<br></br>
+
+                        <b>
+                            <aura:if isTrue="{! v.displayContractBalanceView6 }">
+                                <lightning:formattedNumber value="{!v.contract.Net_Investment__c}" style="currency"
+                                    currencyCode="{!v.contract.CurrencyIsoCode}" currencyDisplayAs="code"
+                                    class="{! if(v.isPastNextDueDate, 'red', '') }" />
+                                <aura:set attribute="else">
+                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" />
+                                </aura:set>
+                            </aura:if>
+                        </b>
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!v.iscontractview4 &amp;&amp; !!v.isDealerUser}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.GP_Contract_Balance}" />:<br></br>
+                        <b>
+                            <aura:if isTrue="{! v.displayContractBalanceView6 }">
+                                <lightning:formattedNumber value="{!v.contract.Net_Investment__c}" style="currency"
+                                    currencyCode="{!v.contract.CurrencyIsoCode}" currencyDisplayAs="code"
+                                    class="{! if(v.isPastNextDueDate, 'red', '') }" />
+                                <aura:set attribute="else">
+                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" />
+                                </aura:set>
+                            </aura:if>
+                        </b>
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!and(!v.iscontractview5, !v.isDealerUser)}">
+                    <aura:if isTrue="{!!(equals(v.country, 'JP'))}">
+                        < #Teja#-Added if check to hide Field for Japan Users
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                            <lightning:formattedText value="{!$Label.c.GP_Last_Payment_Date}" />:<br></br>
+                            <b>
+                                <lightning:formattedDateTime value="{!v.contract.Last_Payment_Date__c}"
+                                    timeZone="GMT" />
+                            </b>
+                        </div>
+                    </aura:if>
+                </aura:if>
+
+                <aura:if isTrue="{!v.isDealerUser}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.GP_Contract_Type}" />:<br></br>
+                        <lightning:outputField variant="label-hidden" fieldName="Contract_Type__c" />
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!!v.iscontractview5 || v.isDealerUser}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.GP_Final_Payment_Date}" />:<br></br>
+                        <b>
+                            <lightning:formattedDateTime value="{!v.contract.Final_Payment_Date__c}" timeZone="GMT" />
+                        </b>
+                    </div>
+                </aura:if>
+
+                <aura:if
+                    isTrue="{! !v.iscontractview5 &amp;&amp; !v.iscontractview6 &amp;&amp; !v.isDealerUser  &amp;&amp; !v.iscontractview4}">
+                    <aura:if isTrue="{!!(equals(v.country, 'JP'))}">
+                        <! #Teja#-Added if check to hide Field for Japan Users
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                            <lightning:formattedText value="{!$Label.c.GP_Next_Invoice_Date}" />:<br></br>
+                            <b>
+                                <!<lightning:formattedDateTime value="{!v.contract.Oldest_Reportable_Open_Billable_Date__c}" timeZone="GMT"/>
+                                <!START Added by Amit Amol on SEP, 07, 2021 for user story 9331 >
+                                <aura:if isTrue="{!not(empty(v.contract.Payment_due_date_Account_Summary__c))}">
+                                    <lightning:formattedDateTime
+                                        value="{!v.contract.Payment_due_date_Account_Summary__c}" timeZone="GMT" />
+
+                                    <! Start added to show the Contract Summary Modification request hyperlink Story. 9471 by Amol 4 oct 2021>
+                                    <aura:if isTrue="{!and(v.isDaysPassDue,v.isContractSummaryEnable)}">
+                                        <lightning:button name="{!v.contract.Account__c}" value="{!v.contract.Id}"
+                                            variant="base" label="{!$Label.c.GC_RequestPaymentModification}"
+                                            class="buttonreqestpaymentmodificationLink"
+                                            onclick="{! c.navigatToRequestPaymentModification }" />
+                                    </aura:if>
+                                    <! End added to show the Contract Summary Modification request hyperlink Story. 9471 by Amol 4 oct 2021>
+
+                                    <aura:set attribute="else">
+                                        N/A
+                                    </aura:set>
+                                </aura:if>
+                                <!END Added by Amit Amol on SEP, 07, 2021 for user story 9331 >
+                            </b>
+                        </div>
+                    </aura:if>
+                </aura:if>
+
+                <aura:if isTrue="{!v.iscontractview1 &amp;&amp; !v.isDealerUser}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.GP_TotalOfRemainingPayments}" />:<br></br>
+                        <b>
+                            <lightning:formattedNumber value="{!v.contract.Balance_Remaining__c}" style="currency"
+                                currencyCode="{!v.contract.CurrencyIsoCode}" currencyDisplayAs="code" />
+                        </b>
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!v.iscontractview2 &amp;&amp; !v.isDealerUser}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.GP_PrincipalBalance}" />:<br></br>
+                        <b>
+                            <lightning:formattedNumber value="{!v.contract.Principal_Balance__c}" style="currency"
+                                currencyCode="{!v.contract.CurrencyIsoCode}" currencyDisplayAs="code" />
+                        </b>
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!v.iscontractview4 &amp;&amp; !v.isDealerUser}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <aura:if isTrue="{!v.isEvergreen}">
+                            <lightning:formattedText value="{!$Label.c.GC_Residual_Amount}" />:<br></br>
+                            <b>
+                                <lightning:formattedNumber value="{!v.contract.Residual__c}" style="currency"
+                                    currencyCode="{!v.contract.CurrencyIsoCode}" currencyDisplayAs="code" />
+                            </b>
+                            <aura:set attribute="else">
+                                <lightning:formattedText value="{!$Label.c.GP_BalanceRemaining}" />:<br></br>
+                                <b>
+                                    <aura:if isTrue="{!not(v.isOperatingLease)}">
+                                        <lightning:formattedNumber value="{!v.contract.Net_Investment__c}"
+                                            style="currency" currencyCode="{!v.contract.CurrencyIsoCode}"
+                                            currencyDisplayAs="code" />
+                                        <aura:set attribute="else">
+                                            <lightning:formattedText value="{!$Label.c.GP_N_A}" />
+                                        </aura:set>
+                                    </aura:if>
+                                </b>
+                            </aura:set>
+                        </aura:if>
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!v.iscontractview5 &amp;&amp; !v.isDealerUser  }">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.GP_Next_Invoice_Date}" />:<br></br>
+                        <b>
+                            <lightning:formattedDateTime value="{!v.contract.Next_Invoice_Date__c}" timeZone="GMT" />
+                        </b>
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!v.iscontractview4}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.GP_Payment_Due_Date}" />:<br></br>
+                        <!<b><lightning:formattedDateTime value="{!v.contract.Next_Invoice_Date__c}" timeZone="GMT"/></b>>
+
+                        <aura:if isTrue="{!v.contract.Payment_due_date_Account_Summary__c == null}">
+                            <lightning:formattedText value="N/A" class="slds-text-title_bold" /> <br />
+                            <aura:set attribute="else">
+                                <lightning:formattedDateTime value="{!v.contract.Payment_due_date_Account_Summary__c}"
+                                    timeZone="GMT" class="slds-text-title_bold" /> <br />
+                            </aura:set>
+                        </aura:if>
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!v.iscontractview5 &amp;&amp; !v.isDealerUser}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.GP_Contract_Balance}" />:<br></br>
+                        <b>
+                            <lightning:formattedNumber value="{!v.contract.Balance_Remaining_Local_gap__c}"
+                                style="currency" currencyCode="{!v.contract.CurrencyIsoCode}"
+                                currencyDisplayAs="code" />
+                        </b>
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!v.iscontractview6}">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning:formattedText value="{!$Label.c.GP_Payment_Due_Date}" /><br></br>
+                        <!<b><lightning:formattedDateTime value="{!v.contract.Oldest_Reportable_Open_Billable_Date__c	}" timeZone="GMT"/></b>>
+                        <aura:if isTrue="{!v.contract.Payment_due_date_Account_Summary__c == null}">
+                            <lightning:formattedText value="N/A" class="slds-text-title_bold" /> <br />
+                            <aura:set attribute="else">
+                                <lightning:formattedDateTime value="{!v.contract.Payment_due_date_Account_Summary__c}"
+                                    timeZone="GMT" class="slds-text-title_bold" /> <br />
+                                <! Start added to show the Contract Summary Modification request hyperlink Story. 9471 by Amol 4 oct 2021>
+                                <aura:if isTrue="{!and(v.isDaysPassDue,v.isContractSummaryEnable)}">
+                                    <lightning:button name="{!v.contract.Account__c}" value="{!v.contract.Id}"
+                                        variant="base" label="{!$Label.c.GC_RequestPaymentModification}"
+                                        class="buttonreqestpaymentmodificationLink"
+                                        onclick="{! c.navigatToRequestPaymentModification }" />
+                                </aura:if>
+                                <! End added to show the Contract Summary Modification request hyperlink Story. 9471 by Amol 4 oct 2021>
+                            </aura:set>
+                        </aura:if>
+                    </div>
+                </aura:if>
+
+            </div>
+        </lightning:recordViewForm>
+    </aura:if>-->
+    
+</aura:component>

@@ -1,0 +1,217 @@
+<template>
+  <div>
+  <c-gc_-c-a_-page-header title={label.title} show-button="false"></c-gc_-c-a_-page-header>
+  </div>
+  <div class="slds-grid slds-align_absolute-center" slot="actions">
+  <div>
+      <lightning-combobox variant="brand-outline" name="program_name" placeholder={label.chooseProgram} value={progValue} onchange={handleProgChange} options={programOptions} style="width: 400px;"></lightning-combobox>
+  </div>
+  <div class="slds-col_bump-left"> &nbsp; <lightning-button variant="neutral" title="Enter Manually" label={label.addCertificate} onclick={enterManually} disabled={thereIsNoAProgramId}></lightning-button> &nbsp; <span class="slds-p-horizontal_none">
+      <lightning-button variant="brand-outline" label={label.fileUpload} title="Upload Spreadsheet" style="padding-bottom: 4px;" onclick={redirectToFileUpload} disabled={thereIsNoAProgramId}></lightning-button>
+      <!-- fix yellow focus coloring needing
+                          <input class="file-upload" type="file" accept=".xlsx, .xls, .cvs" onchange={handleFileChange}>
+                          -->
+      </span>
+  </div>
+  </div>
+  <div class="slds-float_right">
+  <c-gc_-c-p-c_-new-order-download new-actions-parent-id={programId} programs-data={fullProgs}></c-gc_-c-p-c_-new-order-download>
+  </div>
+  <br></br>
+  <div>
+  <template if:true={trackSpinner}>
+      <lightning-spinner size="medium"></lightning-spinner>
+  </template>
+  <template if:true={isManualModalOpen}>
+      <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+          <!-- Modal/Popup Box LWC header here -->
+          <header class="slds-modal__header">
+            
+          <!--
+          <button class="slds-p-right_small slds-var-p-top_large slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+              <lightning-icon icon-name="utility:close" class="close-icon" alternative-text="close" aria-hidden="true" size="small"></lightning-icon>
+              <span class="slds-assistive-text">Close</span>
+          </button>
+          -->
+          <template if:true={isManualEditModalOpen}>
+              <h1 class="titleClass">
+                {label.gc_CPC_EditCertificate} 
+                <lightning-button-icon 
+                  icon-name="utility:close" variant="bare" class="slds-align_right slds-float_right close-icon slds-button_icon-inverse" size="large"  aria-hidden="true" alternative-text="Close" title="Close" 
+                  style="display: inline-flex;" onclick={closeModal}>
+              </lightning-button-icon>
+              </h1>
+          </template>
+          <template if:false={isManualEditModalOpen}>
+              <h1 class="titleClass">
+                {label.addCertificate} 
+                <lightning-button-icon 
+                  icon-name="utility:close" variant="bare" class="slds-align_right slds-float_right close-icon slds-button_icon-inverse" size="large"  aria-hidden="true" alternative-text="Close" title="Close" 
+                  style="display: inline-flex;" onclick={closeModal}>
+                </lightning-button-icon>
+              </h1>
+          </template>
+          </header>
+          <!-- Modal/Popup Box LWC body starts here -->
+          <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+            
+          <lightning-input required="true" name={fieldLabel.gc_CPC_OrderField_companyName} label={fieldLabel.gc_CPC_OrderField_companyName} type="text" value={fieldValueCompany} variant={fieldVariantCompany} placeholder={companyName_placeholder} onchange={handleFieldChanges} message-when-value-missing={label.GC_CPC_Company_required} class="linkcontractinput"></lightning-input>
+          <lightning-input required="true" name={fieldLabel.gc_CPC_OrderField_firstName} label={fieldLabel.gc_CPC_OrderField_firstName} type="text" value={fieldValueFirstName} variant={fieldVariantFirstName} placeholder={firstName_placeholder} onchange={handleFieldChanges} message-when-value-missing={label.gc_CPC_FirstNameReq} class="linkcontractinput"></lightning-input>
+          <lightning-input required="true" name={fieldLabel.gc_CPC_OrderField_lastName} label={fieldLabel.gc_CPC_OrderField_lastName} type="text" value={fieldValueLastName} variant={fieldVariantLastName} placeholder={lastName_placeholder} onchange={handleFieldChanges} message-when-value-missing={label.gc_CPC_LastNameReq} class="linkcontractinput"></lightning-input>
+          <lightning-input required="true" name={fieldLabel.gc_CPC_OrderField_email} label={fieldLabel.gc_CPC_OrderField_email} type="email" value={fieldValueEmail} variant={fieldVariantEmail} pattern="[A-Za-z0-9._-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}$" message-when-pattern-mismatch={label.gc_CPC_Emailformat} placeholder={email_placeholder} onchange={handleFieldChanges} message-when-value-missing={label.gc_CPC_EmailReq} class="linkcontractinput"></lightning-input>
+          <template if:true={currentCountry}>
+            <c-gc_-c-p-c_-generic-cell-phone ongetphoneflag={getPhoneFlag} is-country-code-disabled={isContactCodeDisabled} is-phone-number-disabled={isContactNumDisabled} selected-country-code={fieldcountrycode} complete-mobile-number={fieldValuePhone} account-country={currentCountry}></c-gc_-c-p-c_-generic-cell-phone>
+          </template>
+          <template if:false={isCatDealerSplit}>
+            <lightning-input required="true" type="number" step="0.01" name={fieldLabel.gc_CPC_OrderField_amountIssued} label={fieldLabel.gc_CPC_OrderField_amountIssued} variant={fieldVariantAmountIssued} value={fieldValueAmountIssued} placeholder={amountIssued_placeholder} onchange={handleFieldChanges} message-when-value-missing={label.gc_CPC_AmountIssuedReq} class="linkcontractinput amount"></lightning-input>
+          </template>
+          <template if:true={isCatDealerSplit}>
+            <lightning-input required="false"  type="number" step="0.01" name={fieldLabel.gc_CPC_CatRespField_amountIssued} label={fieldLabel.gc_CPC_CatRespField_amountIssued} variant={fieldVariantCatSplit} value={fieldValueCatResp} placeholder={catSplit_placeholder} onchange={handleFieldChanges} message-when-value-missing={fieldLabel.gc_CPC_CatRespField_amountIssued_required} class="linkcontractinput amount"></lightning-input>
+            <lightning-input required="false"  type="number" step="0.01" name={fieldLabel.gc_CPC_DealerRespField_amountIssued} label={fieldLabel.gc_CPC_DealerRespField_amountIssued} variant={fieldVariantDealerSplit} value={fieldValueDealerResp} placeholder={dealerSplit_placeholder} onchange={handleFieldChanges} message-when-value-missing={fieldLabel.gc_CPC_DealerRespField_amountIssued_required} class="linkcontractinput amount"></lightning-input>
+            <lightning-input required="false" read-only="true" type="number" step="0.01" name={fieldLabel.gc_CPC_OrderField_amountIssued} label={fieldLabel.gc_CPC_OrderField_amountIssued} variant={fieldVariantAmountIssued} value={fieldValueAmountIssued} placeholder={amountIssued_placeholder} onchange={handleFieldChanges} message-when-value-missing={label.gc_CPC_AmountIssuedReq} class="linkcontractinput amount amountrequired"></lightning-input>
+            <template if:true={splitAmountIssuedError}>
+              <div class="slds-text-color_error">{label.gc_CPC_AmountError}</div>
+            </template>
+          </template>
+          
+          <lightning-input  type="number" step="0.01" name={fieldLabel.Split_Party_1_Issued_Amts} label={fieldLabel.Split_Party_1_Issued_Amts} placeholder={fieldLabel.Split_Party_1_Issued_Amts} variant={fieldVariantSplitParty1IssuedAmts} onchange={handleFieldChanges} value={fieldValueSplitParty1IssuedAmts} class="linkcontractinput sp1issuedamount"></lightning-input>
+          <lightning-input  type="number" step="0.01" name={fieldLabel.Split_Party_2_Issued_Amts} label={fieldLabel.Split_Party_2_Issued_Amts} placeholder={fieldLabel.Split_Party_2_Issued_Amts} variant={fieldVariantSplitParty2IssuedAmts} onchange={handleFieldChanges} value={fieldValueSplitParty2IssuedAmts} class="linkcontractinput sp2issuedamount"></lightning-input>
+          
+          <lightning-input required="true" name={fieldLabel.gc_CPC_OrderField_expDate} label={fieldLabel.gc_CPC_OrderField_expDate} type="date" value={fieldValueEndDate} variant={fieldVariantEndDate} placeholder={expDate_placeholder} min={minDate} message-when-range-underflow={label.gc_CPC_ExpirationDateError} message-when-value-missing={label.gc_CPC_ExpirationDateReq} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input>
+          <template if:true={showLookup}>
+              <!-- Custom Lookup for Select Dealers -->
+              <div class="slds-form-element">
+                <div class="slds-form-element__control">
+                  <div class="slds-combobox_container">
+                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_left" role="none">
+                      <template if:true={thereIsDealerSelected}>
+                        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-has-focus" aria-expanded="true" aria-haspopup="listbox" role="combobox">
+                          <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                            <div class="slds-pill-container" style="padding-top: 10px; padding-bottom: 10px;">
+                              <span class="my-pill slds-pill slds-pill_link">
+                                <lightning-icon icon-name="standard:account" alternative-text="acc" size="small"></lightning-icon>
+                                <span class="slds-pill__label" style="padding-left: 5px;">{selectedDealerData.label}</span>
+                                <button class="slds-button slds-button_icon slds-button_icon slds-pill__remove" title="Remove" onclick={handleResetDealerInput}>
+                                  <lightning-icon icon-name="utility:close" alternative-text="acc" ></lightning-icon>
+                                  <span class="slds-assistive-text">Remove</span>
+                                </button>
+                              </span>
+                              <!--
+                              <lightning-pill class="my-pill" label={selectedDealerData.label} name={selectedDealerData.label} onremove={handleResetDealerInput} style="padding-top: 10px; padding-bottom: 10px;">
+                                <lightning-icon icon-name="standard:account" alternative-text="acc" ></lightning-icon>
+                              </lightning-pill>
+                              -->
+                            </div>
+                          </div>
+                        </div>
+                      </template>
+                      <template if:false={thereIsDealerSelected}>
+                        <span class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right">
+                          <lightning-icon icon-name="utility:search" size="xx-small" aria-hidden="true"></lightning-icon>
+                        </span>
+                        <lightning-input type="text" placeholder={label.GC_CPC_Order_Reporting_Dealer_Search_Input} onchange={handleShowDealer} onclick={handleReOpenDealerresults} value={dealerInputValue} class="linkcontractinput"></lightning-input>
+                      </template>
+                    </div>
+                    <!-- Custom Lookup Result Section -->
+                    <template if:true={showDealersResult}>
+                      <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox" onmouseleave={handleleave} style="margin-top: 14%;">
+                        <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                          <template for:each={dealerResultList} for:item="eachvalue">
+                            <li key={eachvalue.id} class="slds-listbox__item eachItem" data-id={eachvalue.id} onclick={handleSelectedDealers}>
+                              <span class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small verticalAlign" role="option" style="display: block; margin-bottom: 0; padding-bottom: 0; margin-top: 0; padding-top: 5px;">
+                                <div class="slds-grid slds-wrap" style="display: flex; align-items: center;">
+                                  <div class="slds-col slds-size_1-of-12">
+                                    <lightning-icon icon-name="standard:account" size="small" aria-hidden="true"></lightning-icon>
+                                  </div>
+                                  <div class="slds-col slds-size_10-of-12" style="display: grid; padding-left: 5px">
+                                    <span style="font-weight: bold; text-transform: uppercase;"> {eachvalue.label}  </span>
+                                    <span style="font-size: smaller; text-transform: uppercase;"> {eachvalue.addInfo}  </span>
+                                  </div>
+                                </div>
+                              </span>
+                            </li>
+                          </template>
+                        </ul>
+                      </div>
+                    </template>  
+                  </div>
+                </div>
+                <!-- Selected lookup -->
+                                         
+              </div>
+              <!-- <c-gc_-c-p-c_-lookup filter={getCurrentCountry} search-placeholder="Search Dealers by Name" icon-name="standard:account" onlookupselected={handleAccountSelection} is-value-selected={isValueSelected} selected-name={selectedName} class="linkcontractinput slds-form-element"></c-gc_-c-p-c_-lookup> -->
+          </template>
+          <!-- <lightning-input name={fieldLabel.gc_CPC_OrderField_dealerName} label={fieldLabel.gc_CPC_OrderField_dealerName} type="text" value={fieldValueDealerName} variant={fieldVariantDealerName} placeholder={fieldLabel.gc_CPC_OrderField_dealerName} onchange={handleFieldChanges} disabled={disableDealerCodeField} class="linkcontractinput"></lightning-input> -->
+          
+          <lightning-input name={fieldLabel.gc_CPC_OrderField_dealerCode} label={fieldLabel.gc_CPC_OrderField_dealerCode} type="text" value={fieldValueDealerCode} variant={fieldVariantDealerCode} placeholder={fieldLabel.gc_CPC_OrderField_dealerCode} onchange={handleFieldChanges} disabled={disableDealerCodeField} class="linkcontractinput"></lightning-input>
+          <!-- <lightning-input name={fieldLabel.gc_CPC_OrderField_branch} label={fieldLabel.gc_CPC_OrderField_branch} type="text" value={fieldValueBranch} variant={fieldVariantBranch} placeholder={fieldLabel.gc_CPC_OrderField_branch} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input> -->
+          <!-- <lightning-input name={fieldLabel.gc_CPC_OrderField_dealerSalesRep} label={fieldLabel.gc_CPC_OrderField_dealerSalesRep} type="text" value={fieldValueDealerSales} variant={fieldVariantDealerSales} placeholder={fieldLabel.gc_CPC_OrderField_dealerSalesRep} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input> -->
+          <lightning-input name={fieldLabel.gc_CPC_OrderField_model} label={fieldLabel.gc_CPC_OrderField_model} type="text" value={fieldValueModel} variant={fieldVariantModel} placeholder={fieldLabel.gc_CPC_OrderField_model} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input>
+          <lightning-input name={fieldLabel.gc_CPC_OrderField_serialNumber} label={fieldLabel.gc_CPC_OrderField_serialNumber} type="text" value={fieldValueSerial} variant={fieldVariantSerial} placeholder={fieldLabel.gc_CPC_OrderField_serialNumber} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input>
+          <lightning-input name={fieldLabel.gc_CPC_Product_Group} label={fieldLabel.gc_CPC_Product_Group} type="text" value={fieldValueProductGroup} variant={fieldVariantProductGroup} placeholder={fieldLabel.gc_CPC_Product_Group} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input>
+          <lightning-input name={fieldLabel.gc_CPC_Reference_Label_Field} label={fieldLabel.gc_CPC_Reference_Label_Field} type="text" value={fieldValueReference} variant={fieldVariantReference} placeholder={fieldLabel.gc_CPC_Reference_Label_Field} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input>
+          
+          <lightning-input  type="text" name={fieldLabel.Account_Rep} label={fieldLabel.Account_Rep} placeholder={fieldLabel.Account_Rep} variant={fieldVariantAccountRep} onchange={handleFieldChanges} value={fieldValueAccountRep} class="linkcontractinput"></lightning-input>
+          
+          <lightning-input name={fieldLabel.gc_CPC_OrderFieldCreate_phoneNumber2} label={fieldLabel.gc_CPC_OrderFieldCreate_phoneNumber2} type="text" value={fieldValuePhone2} variant={fieldVariantPhone2} placeholder={fieldLabel.gc_CPC_OrderFieldCreate_phoneNumber2} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input>
+          <lightning-input name={fieldLabel.gc_CPC_OrderField_streetAddress} label={fieldLabel.gc_CPC_OrderField_streetAddress} type="text" value={fieldValueStreet} variant={fieldVariantStreet} placeholder={fieldLabel.gc_CPC_OrderField_streetAddress} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input>
+          <lightning-input name={fieldLabel.gc_CPC_OrderField_city} label={fieldLabel.gc_CPC_OrderField_city} type="text" value={fieldValueCity} variant={fieldVariantCity} placeholder={fieldLabel.gc_CPC_OrderField_city} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input>
+          <!-- <lightning-input required="true" name={fieldLabel.gc_CPC_OrderField_stateProvince} label={fieldLabel.gc_CPC_OrderField_stateProvince} type="text" value={fieldValueState} variant={fieldVariantState} placeholder={stateProvince_placeholder} message-when-value-missing={label.gc_CPC_StateProvReq} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input> -->
+           <template if:false={isProgramFromIntCountry}>
+            <lightning-input required="true" name={fieldLabel.gc_CPC_OrderField_stateProvince} label={fieldLabel.gc_CPC_OrderField_stateProvince} type="text" value={fieldValueState} variant={fieldVariantState} placeholder={stateProvince_placeholder} message-when-value-missing={label.gc_CPC_StateProvReq} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input>
+           </template>
+          
+          <template if:true={isProgramFromIntCountry}>
+              <lightning-input  name={fieldLabel.gc_CPC_OrderField_stateProvince} label={fieldLabel.gc_CPC_OrderField_stateProvince} type="text" value={fieldValueState} variant={fieldVariantState} placeholder={stateProvince_placeholder} message-when-value-missing={label.gc_CPC_StateProvReq} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input>
+          </template>
+          
+          <lightning-input name={fieldLabel.gc_CPC_OrderField_zipPostalCode} label={fieldLabel.gc_CPC_OrderField_zipPostalCode} type="text" value={fieldValueZip} variant={fieldVariantZip} placeholder={fieldLabel.gc_CPC_OrderField_zipPostalCode} onchange={handleFieldChanges} class="linkcontractinput"></lightning-input>
+          
+          <!-- VAN LEVEL Fields -->
+          <!--Prepopulate-->
+          <lightning-input name={fieldLabel.gc_CPC_OrderField_country} label={fieldLabel.gc_CPC_OrderField_country} variant="" read-only="true" onchange={handleFieldChanges} value={fieldValueCountry} class="linkcontractinput"></lightning-input>
+          <lightning-input name={fieldLabel.gc_CPC_OrderFieldCreate_Currency} label={fieldLabel.gc_CPC_OrderFieldCreate_Currency} variant="" read-only="true" onchange={handleFieldChanges} value={fieldValueCurrency} class="linkcontractinput"></lightning-input>
+         <!-- Business Entity for int Country -->
+          <template if:true={isProgramFromIntCountry}>
+              <lightning-input name={fieldLabel.gc_CPC_OrderFieldBusinessEntity} label={fieldLabel.gc_CPC_OrderFieldBusinessEntity} type="text" value={fieldValueBusinessEntity} variant={fieldVariantBusinessEntity} placeholder={fieldLabel.gc_CPC_OrderFieldBusinessEntity} onchange={handleFieldChanges} maxlength="255" class="linkcontractinput"></lightning-input>
+          </template>
+          <lightning-input  type="date" name={fieldLabel.Dealer_Eligible_Invoice_Date} label={fieldLabel.Dealer_Eligible_Invoice_Date} placeholder={fieldLabel.Dealer_Eligible_Invoice_Date} variant={fieldVariantDealerEligibleInvoiceDate} onchange={handleFieldChanges} value={fieldValueDealerEligibleInvoiceDate} class="linkcontractinput"></lightning-input>
+          <lightning-input  type="text" name={fieldLabel.Dealer_Eligible_Invoice_Number} label={fieldLabel.Dealer_Eligible_Invoice_Number} placeholder={fieldLabel.Dealer_Eligible_Invoice_Number} variant={fieldVariantDealerEligibleInvoiceNumber} onchange={handleFieldChanges} value={fieldValueDealerEligibleInvoiceNumber} class="linkcontractinput"></lightning-input>
+          <lightning-input  type="text" name={fieldLabel.Customer_Number} label={fieldLabel.Customer_Number} placeholder={fieldLabel.Customer_Number} variant={fieldVariantCustomerNumber} onchange={handleFieldChanges} value={fieldValueCustomerNumber} class="linkcontractinput"></lightning-input>
+         
+         
+
+          <div style="overflow:visible">
+              <lightning-combobox variant="brand-outline" label={fieldLabel.gc_CPC_OrderField_language} value={fieldValueLanguage} name="fieldLabel.gc_CPC_OrderField_language" placeholder={fieldLabel.gc_CPC_OrderField_language} onchange={handleLanguageField} options={availableLanguagesOptionsFormat} dropdown-alignment="auto" required="true" message-when-value-missing={label.gc_CPC_PrimaryLanReq}></lightning-combobox>
+          </div>
+          </div>
+          <!-- Modal/Popup Box LWC footer starts here -->
+          <footer class="slds-modal__footer">
+          <lightning-button class="slds-button" onclick={closeModal} variant="brand-outline" label={label.gc_CPC_CancelLabel}></lightning-button> &nbsp; <template if:false={isManualEditModalOpen}>
+              <lightning-button class="slds-m-top_small slds-" type="submit" variant="brand" onclick={handleOrderCreated} label= {label.gc_CPC_SaveLabel}></lightning-button>
+          </template>
+          <template if:true={isManualEditModalOpen}>
+              <lightning-button class="slds-m-top_small slds-" type="submit" variant="brand" onclick={handleOrderupdated} label={label.gc_CPC_SaveLabel}></lightning-button>
+          </template>
+          </footer>
+      </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+  </div>
+  <template if:true={loadDataTable}>
+  <c-gc_-c-p-c_-new-order-table program-i-d={programId} onselectedrec={hanldeSelectedValue} is-split-billing-table={isCatDealerSplit}></c-gc_-c-p-c_-new-order-table>
+  </template>
+  <template if:false={loadDataTable}>
+  <c-gc_-c-p-c_-new-order-table program-i-d="" onselectedrecid={hanldeSelectedValue} is-split-billing-table={isCatDealerSplit}></c-gc_-c-p-c_-new-order-table>
+  </template>
+  <div class="gc-cpc-borderstyling"> {label.gc_CPC_NewOrderHelpMessage} </div>
+  <div class="slds-grid slds-wrap slds-gutters slds-grid_vertical-align-center data-table-header" style="padding-top:20px">
+  <div class="slds-medium-size_2-of-2 slds-m-bottom_small">
+      <span class="slds-align_right slds-float_right">
+      <lightning-button onclick={showSuccess} variant="Brand" title={label.GC_CA_SubmitLabel} label={label.GC_CA_SubmitLabel} slot="actions" style="padding-right: 10px" disabled={thereIsNoAProgramId}></lightning-button>
+      </span>
+  </div>
+  </div>
+</template>

@@ -1,0 +1,1 @@
+define(["Model"],function(a){return a.extend({constructor:function(){a.prototype.constructor.apply(this,arguments)}})});

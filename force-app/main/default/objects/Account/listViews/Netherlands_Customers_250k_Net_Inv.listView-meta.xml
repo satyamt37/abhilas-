@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Netherlands_Customers_250k_Net_Inv</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>Total__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Total_Original_Financed_Amt__c</columns>
+    <columns>Total_Rental_Past_Due__c</columns>
+    <columns>Total_Past_Due_31_60__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>NL_CFSN_OU</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>NL</value>
+    </filters>
+    <filters>
+        <field>Total_Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 250000</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Unison_Customer_Account_Type</value>
+    </filters>
+    <label>Netherlands Customers &gt;250k Net Inv.</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>NorthernEurope</group>
+    </sharedTo>
+</ListView>

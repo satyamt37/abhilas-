@@ -1,0 +1,36 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_CC_ContractsController">
+	 <ltng:require styles="{!$Resource.GP_CSS}" />
+    
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+	<aura:attribute name="tableData" type="List" default="[]"/>  
+    <aura:attribute name="Data" type="List" default="[]"/>    
+    <aura:attribute name="activeLink" type="string" default="active" />
+    <aura:attribute name="isActive" type="Boolean" default="true" />
+    <aura:attribute name="Columns" type="List"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}" />
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <div>
+        <div class="contract-header">
+            <a onclick="{!c.loadActiveData}"  class="{!v.activeLink == 'active' ? 'ContractHeader activeLink' : 'ContractHeader'}" id="activelink" >{!$Label.c.GP_Active_Contracts}</a>
+            <a onclick="{!c.loadInactiveData}" class="{!v.activeLink == 'inactive' ? 'ContractHeader activeLink' : 'ContractHeader'}" id="inactivelink">{!$Label.c.GP_Inactive_Contracts}</a>
+        </div>
+        
+        <br></br>
+        
+        <c:GC_CC_DataTableClientSide aura:id="contractsTable"
+                ShowSearch="false"     
+                ShowPagination="true"
+                ShowTitle="false"
+                pagesize="10"
+                Title="{!$Label.c.GP_Contracts}"
+                IsLoading="{!v.IsLoading}"
+                Columns="{!v.Columns}"
+                Data="{!v.tableData}"
+                sortedBy="Commencement_Date"
+                sortedDirection="DESC" />
+    </div>
+</aura:component>

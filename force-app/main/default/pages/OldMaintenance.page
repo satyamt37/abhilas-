@@ -1,0 +1,26 @@
+<apex:page showHeader="false" title="{!$Label.site.in_maintenance}" cache="false">
+
+<script>
+window.onload = window.setTimeout(redirect(),5000);
+ 
+function redirect(){
+window.location.href='https://catfinancialna.force.com/'; 
+}
+</script>
+
+  <apex:composition template="StdExceptionTemplate">
+    <apex:define name="icon">
+      <apex:image url="{!URLFOR($Resource.SiteSamples, 'img/warning.gif')}"/>
+    </apex:define>
+    <apex:define name="error">
+      <apex:outputText escape="false" styleClass="title" value="{!$Label.site.down_for_maintenance}">
+        <apex:param value="{!$Site.CurrentSiteUrl}"/>
+      </apex:outputText>
+      <br/>
+      <br/>
+      <apex:outputText value="{!$Label.site.sorry_for_inconvenience_back_shortly}"/>
+    <br/><br/>
+    <a href="https://catfinancialna.force.com/" ><apex:outputText value="{!$Label.divert_to_new_site}"/></a>
+   </apex:define>
+  </apex:composition>
+</apex:page>

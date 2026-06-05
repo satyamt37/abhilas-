@@ -1,0 +1,65 @@
+<template>
+    <div class="container">
+        <a onclick={handleClick}>
+            <template if:true={withSubAccount}>
+                <div class="slds-grid slds-wrap slds-p-around_small">
+                    <template if:false={hasSubAccount}>
+                        <div class="slds-col slds-size_3-of-12 slds-p-right_small slds-float_right">
+                            {searchPOSLabels.gc_CPC_POS_Cat_Card_Individual_Account}:
+                        </div>
+                        <div class="slds-col slds-size_9-of-12">
+                            {result.AccountName}
+                        </div>
+                    </template>
+                    <template if:true={hasSubAccount}>
+                        <div class="slds-col slds-size_3-of-12 slds-p-right_small slds-float_right">
+                            {searchPOSLabels.gc_CPC_POS_Cat_Card_Individual_Account}:
+                        </div>
+                        <div class="slds-col slds-size_8-of-12">
+                            {result.AccountName}
+                        </div>
+                        <!-- <div class="slds-col slds-size_1-of-12">   
+                            <div class="slds-float_right">  
+                                <lightning-icon size="x-small"  
+                                    icon-name="standard:delegated_account"> 
+                                </lightning-icon>   
+                            </div>  
+                        </div> -->  
+                        <div class="slds-col slds-size_3-of-12 slds-p-right_small slds-float_right">
+                            {searchPOSLabels.gc_CPC_POS_Cat_Card_Sub_Account}:
+                        </div>
+                        <div class="slds-col slds-size_9-of-12">
+                            {result.SubAccountName}
+                        </div>
+                    </template>
+                    <div class="slds-col slds-size_3-of-12 slds-p-right_small slds-float_right">
+                        {searchPOSLabels.gc_CPC_POS_Cat_Card_Corporate_Account}:
+                    </div>
+                    <div class="slds-col slds-size_9-of-12">
+                        {result.CorpAccountName}
+                    </div>
+                    <div class="slds-col slds-size_3-of-12 slds-p-right_small slds-float_right">
+                        {searchPOSLabels.gc_CPC_POS_Cat_Card_Address}:
+                    </div>
+                    <div class="slds-col slds-size_9-of-12">
+                        {result.AccountAddress}
+                    </div>
+                </div>
+            </template>
+            <template if:false={withSubAccount}>
+                <lightning-layout horizontal-align="space">
+                    <lightning-layout-item padding="around-small">
+                        <div>{searchPOSLabels.gc_CPC_POS_Cat_Credit_Account_Name}:</div>
+                        <div>{searchPOSLabels.gc_CPC_POS_Cat_Credit_Account_Number}:</div>
+                        <div>{searchPOSLabels.gc_CPC_POS_Cat_Credit_Account_Balance}:</div>
+                    </lightning-layout-item>
+                    <lightning-layout-item padding="around-small">
+                        <div>{result.Name}</div>
+                        <div>{result.MaskedAccountNumber}</div>
+                        <div>{result.CurrencyIsoCode} {result.FormattedAccountBalance}</div>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+        </a>
+    </div>
+</template>

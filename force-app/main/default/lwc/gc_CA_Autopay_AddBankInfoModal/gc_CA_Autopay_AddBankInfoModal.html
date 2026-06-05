@@ -1,0 +1,79 @@
+<template>
+    <template if:true={LogInUserCountryChecking}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" style="background-color: rgba(25, 25, 25, .5)" class="slds-modal slds-fade-in-open slds-modal_small">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box LWC header here -->
+                <header class="slds-modal__header trans-info-model-header">
+                        <h2 id="modal-heading-333" class="slds-text-heading_small slds-hyphenate close-trans-info-model-heading">{enrollHeader}</h2>
+                </header>
+        
+                <!-- Modal/Popup Box LWC body starts here -->
+                <div class="slds-modal__content" id="modal-content-id-1">   
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-01"  style ="padding-top:25px;padding-bottom:25px;">
+                        <div class="slds-col slds-size_1-of-1" style ="padding-left: 40px;padding-right:40px">
+                            <div class="slds-align_absolute-center">
+                                <div class="slds-form-element">
+                                    <input  class="slds-m-bottom_small inputsearchstyle1" type="text" onfocusout={AcctNamechange} required placeholder={Requiredlables.AcctName}  value={AcctName} oninput={AcctNamechange}></input>
+                                    <template if:true={AcctNameRequired}><label class="input-label-error">{Requiredlables.AcctName_Req} </label></template>
+                                    <div style="padding-left:25px;">
+                                        <lightning-input style ="Display:inline" type="Checkbox" checked={checingAcctValue} required onchange={checingAcctValuemethod} label ={Requiredlables.CheckingAccount}></lightning-input>
+                                        <template if:true={checingAcctValuerequired}><label  class="input-label-error" style ="Display:inline">{Requiredlables.CheckingAccount_Req}</label></template>
+                                    </div>
+                                    <input class="slds-m-bottom_small inputsearchstyle1" type="text" required placeholder={Requiredlables.BankName} value={BankName} oninput={BankNamechange} onfocusout={BankNamechange}></input>
+                                    <template if:true={BankNamerequired}><label class="input-label-error">{Requiredlables.BankName_Req}</label></template>
+                                    <input class="slds-m-bottom_small inputsearchstyle1" type="text" pattern="^[0-9]{9}$" required placeholder={Requiredlables.TransitNumber} value={TransitRoutingNumber} oninput={TransitRoutingNumberchange} onfocusout={TransitRoutingNumberchange} maxlength="9"
+                                    ></input>
+                                    <template if:true={transitmsg}><label class="input-label-error">{Requiredlables.Plse_entr_valid_transt_routing_num}</label></template>
+                                    <template if:true={TransitRoutingNumberRequired}><label class="input-label-error">{Requiredlables.TransitNumber_Req}</label></template>
+                                    <input class="slds-m-bottom_small inputsearchstyle1" type="text" required placeholder={Requiredlables.AccoutNumber} value={AcctNumbermask} oninput={AcctNumberchange} onfocusout={AcctNumberBlur} maxlength="20" onclick={AccoutNumberRemove}></input>
+                                    <template if:true={AcctNumberRequired}><label class="input-label-error">{Requiredlables.AccoutNumber_Req}</label></template>
+                                    <input class="slds-m-bottom_small inputsearchstyle1" type="text" required placeholder={Requiredlables.AccountNumber_Confirm} value={ConfirmAcctNumbermask} oninput={ConfirmAcctNumberchange} onfocusout={ConfirmAcctNumberBlur} maxlength="20" onclick={ConfirmAccoutNumberRemove}>
+                                    <template if:true={ConfirmAcctNumberRequired}><label class="input-label-error">{Requiredlables.AccoutNumber_Req}</label></template></input>
+                                    <!-- Removed check image 71149 
+                                    <br>
+                                    <img  src={usIMG}  alt="Us Image" />
+                                    <br>-->
+                                    <input class="slds-m-bottom_small inputsearchstyle1" type="text" required placeholder="Special Instructions" value={SpecialInstrucitons} oninput={SpecialInstrucitonschange}></input>
+                                    <div>
+                                        <lightning-input  type="Checkbox" required="true" checked={CatFinancialChekBox} onchange={CatFinancialChekBoxmethod} 
+                                        label ={authorizeCatFinancial} style ="Display:inline">
+                                        </lightning-input>
+                                        <template if:true={CatFinancialChekBoxRequired}><label class="input-label-error" style ="Display:inline">{Requiredlables.authorizeCatFinancial_Req}</label></template>
+                                   </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <footer class="slds-modal__footer">
+
+                    <lightning-button variant="brand-outline" label={Requiredlables.Close} title={Requiredlables.Close}
+                        onclick={AddbankInfoCancel}>
+                    </lightning-button> &nbsp;
+                    <lightning-button variant="brand" label={Requiredlables.CBA_Submit} title={Requiredlables.CBA_Submit}
+                        onclick={AddbankInfoSubmit}>
+                    </lightning-button>
+
+                </footer>
+        
+            </div>
+        </section>
+    </template>
+    <div class="slds-backdrop"></div>
+        <!-- <template if:false={LogInUserCountryChecking}>
+    </template> -->
+    <template if:true={EnrollSubmitModelPopUpOpen}>
+        <c-gc-_-c-a-_-autopay-_-account-list-modal
+        acdata={accountData}
+        account-header={enrollSubHeader}
+        oncancelevent={cancelevent}
+        primmsg={fmsg}
+        secondmsg={smsg}
+        >
+        </c-gc-_-c-a-_-autopay-_-account-list-modal>
+    </template> 
+    <template if:false={isLoaded} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+      </template>
+</template>

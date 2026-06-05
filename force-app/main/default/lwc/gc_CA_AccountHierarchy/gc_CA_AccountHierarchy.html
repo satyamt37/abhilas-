@@ -1,0 +1,58 @@
+<template>
+    <template if:false={newHierarchyView}>
+        <div lwc:if={newaccview}>
+            <template if:true={accounts}>
+                <lightning-tree items={accounts} header="" onclick={handleSelect}
+                    class="label-color-change"></lightning-tree>
+            </template>
+        </div>
+        <div lwc:else>
+            <template if:true={accounts}>
+                <lightning-tree items={accounts} header="" onselect={handleSelect}
+                    class="label-color-cls"></lightning-tree>
+            </template>
+        </div>
+    </template>
+    <div class="relative" if:true={newHierarchyView}>
+        <template for:each={treeData} for:item="node" if:true={showTree}>
+            <div key={node.name}>
+                <div class="slds-m-vertical_x-small accounts">
+                    {node.label}
+                    <div class="italic">{node.metatext}</div>
+                </div>
+                <div if:true={node.items}>
+                    <div class={childAccountsClasses}>  
+                        <div class={childAccountsPadding}>
+                            <template for:each={node.items} for:item="child">
+                                <div key={child.name} class="accounts slds-p-bottom_small">
+                                    {child.labelParts.namePart}<br>
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        {child.displayLabel}
+                                        {child.labelParts.numberPart2}
+                                        <img src={child.iconName} data-id={child.name} alt="Toggle visibility"
+                                            class="custom-eye slds-p-left_x-small" onclick={handleToggle} />
+                                                <template if:true={child.isCopyButtonVisible}>
+                                                   <button title={customLabels.copyButton}
+                                                   class="slds-m-left_small copy-button slds-button-custom slds-button_brand slds-border-radius-rounded" 
+                                                    onclick={handleCopyBtn} 
+                                                    data-number={child.rawAccNumber} >{customLabels.copyButton}</button>
+                                                </template>
+                                    </div>
+                                    <div class="italic">{child.metatext}</div>
+                                    
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+        <div class="newFeatureModal" lwc:if={showNewFeatureModal}>
+            <c-gc-_-c-a-_-new-feature-modal
+                modal-api-name="viewFullAccountNumbers"
+                use-action-button-text-padding="true"
+                onmodalrendered={handleModalRendered}>
+            </c-gc-_-c-a-_-new-feature-modal>
+        </div>
+    </div>
+</template>

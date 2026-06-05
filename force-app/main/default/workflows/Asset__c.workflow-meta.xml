@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>PPT_Research_Needed</fullName>
+        <field>PPT_Research_Required__c</field>
+        <literalValue>1</literalValue>
+        <name>PPT Research Needed</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Collateral_Value_Equal_to_Zero</fullName>
+        <field>Collateral_Value__c</field>
+        <formula>0</formula>
+        <name>Set Collateral Value Equal to Zero</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Collateral_Value_Date</fullName>
+        <field>Collateral_Value_Last_Updated__c</field>
+        <formula>TODAY()</formula>
+        <name>Update Collateral Value Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Commission_Dealer_Phone</fullName>
+        <field>Commission_Dealer_Phone__c</field>
+        <formula>Commission_Dealer__r.Phone</formula>
+        <name>Update Commission Dealer Phone</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Dealer_Address</fullName>
+        <field>Release_Dealer_Address__c</field>
+        <formula>Release_Dealer__r.BillingStreet</formula>
+        <name>Update Dealer Address</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Dealer_City</fullName>
+        <field>Release_Dealer_City__c</field>
+        <formula>Release_Dealer__r.BillingCity</formula>
+        <name>Update Dealer City</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Process_Status</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Title Requested</literalValue>
+        <name>Update Process Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Process_Status_Title_Cancelled</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Title Request Cancelled</literalValue>
+        <name>Update Process Status - Title Cancelled</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Process_Status_Title_Not_Needed</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Title Not Needed</literalValue>
+        <name>Update Process Status - Title Not Needed</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Process_Status_Title_Received</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Title Received</literalValue>
+        <name>Update Process Status - Title Received</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Release_Dealer</fullName>
+        <field>Release_Dealer_Zip__c</field>
+        <formula>Release_Dealer__r.BillingPostalCode</formula>
+        <name>Update Release Dealer Zip</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Release_Dealer_Address</fullName>
+        <field>Release_Dealer_Address__c</field>
+        <formula>Release_Dealer__r.Address1__c</formula>
+        <name>Update Release Dealer Address</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Release_Dealer_City</fullName>
+        <field>Release_Dealer_City__c</field>
+        <formula>Release_Dealer__r.BillingCity</formula>
+        <name>Update Release Dealer City</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Release_Dealer_Code</fullName>
+        <field>Release_Dealer_Code__c</field>
+        <formula>Release_Dealer__r.Dealer_Code_del__c</formula>
+        <name>Update Release Dealer Code</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Release_Dealer_Fax</fullName>
+        <field>Release_Dealer_Fax__c</field>
+        <formula>Release_Dealer__r.Fax</formula>
+        <name>Update Release Dealer Fax</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Release_Dealer_Phone</fullName>
+        <field>Release_Dealer_Phone__c</field>
+        <formula>Release_Dealer__r.Phone</formula>
+        <name>Update Release Dealer Phone</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Release_Dealer_State</fullName>
+        <field>Release_Dealer_State__c</field>
+        <formula>Release_Dealer__r.BillingState</formula>
+        <name>Update Release Dealer State</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Sold_to_Address2</fullName>
+        <field>Sold_To_Address2__c</field>
+        <formula>Sold_To_Customer_name__r.BillingStreet + &apos;&apos;+Sold_To_Customer_name__r.BillingCity+Sold_To_Customer_name__r.BillingState+Sold_To_Customer_name__r.BillingCountry</formula>
+        <name>Update Sold to Address2</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_VMT_comments</fullName>
+        <field>Collateral_Evaluation_Comments__c</field>
+        <name>Update VMT comments</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>VL_Clear_Module</fullName>
+        <description>Clears the module_type field when serial number is changed.  This is to cover the case of a machine being replaced on a contract, and the VL information needs to be re-registered.</description>
+        <field>Module_Type__c</field>
+        <name>VL Clear Module</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>VL_Clear_ModuleModuleType</fullName>
+        <description>Clears the module_type field when serial number is changed.  This is to cover the case of a machine being replaced on a contract, and the VL information needs to be re-registered</description>
+        <field>Module_Type__c</field>
+        <name>VL_Clear_ModuleType</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>VL_Clear_SM</fullName>
+        <field>Current_Start_Mode__c</field>
+        <name>VL Clear SM</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>VL_Clear_SM_Pending</fullName>
+        <description>Clears any pending start mode fields if the serial is changed</description>
+        <field>Start_Mode__c</field>
+        <name>VL Clear SM Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>VL_Clear_SM_Pending_Status</fullName>
+        <description>Clears any pending start mode fields if the serial is changed</description>
+        <field>Pending_Start_Mode_Status__c</field>
+        <name>VL Clear SM Pending Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>VL_Clear_Tamper</fullName>
+        <field>Current_Tamper_Level__c</field>
+        <name>VL Clear Tamper</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>VL_Clear_Tamper_Pending</fullName>
+        <description>Clears any pending tamper level fields if the serial is changed</description>
+        <field>Tamper_Level__c</field>
+        <name>VL Clear Tamper Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>VL_Clear_Tamper_Pending_Status</fullName>
+        <description>Clears any pending tamper level fields if the serial is changed</description>
+        <field>Pending_Tamper_Level_Status__c</field>
+        <name>VL Clear Tamper Pending Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>VL_Clear_VisionLink_Type</fullName>
+        <field>RecordTypeId</field>
+        <lookupValue>Non_VisionLink</lookupValue>
+        <lookupValueType>RecordType</lookupValueType>
+        <name>VL Clear VisionLink Type</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>LookupValue</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>FPD Asset PPT Research Needed</fullName>
+        <actions>
+            <name>PPT_Research_Needed</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Asset__c.State_of_Repossession__c</field>
+            <operation>equals</operation>
+            <value>TN,GA,FL</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>FPD Asset Popuate Release Dealer Details</fullName>
+        <actions>
+            <name>Update_Dealer_Address</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Dealer_City</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Release_Dealer</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Release_Dealer_Code</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Release_Dealer_Fax</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Release_Dealer_Phone</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Release_Dealer_State</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>( ISNEW() || ISCHANGED(Release_Dealer__c) &amp;&amp; Release_Dealer__c &lt;&gt; null )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>FPD Asset Title Cancelled</fullName>
+        <actions>
+            <name>Update_Process_Status_Title_Cancelled</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Asset__c.Title_Cancelled__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>FPD Asset Title Not Needed</fullName>
+        <actions>
+            <name>Update_Process_Status_Title_Not_Needed</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Asset__c.No_Title_Needed__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>FPD Asset Title Received</fullName>
+        <actions>
+            <name>Update_Process_Status_Title_Received</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Asset__c.Date_Received__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>FPD Asset Title Requested</fullName>
+        <actions>
+            <name>Update_Process_Status</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>When Title Requested date is entered, update process status.</description>
+        <formula>!(ISNULL(Date_Requested__c))</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Manual update Col Value</fullName>
+        <actions>
+            <name>Update_VMT_comments</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(ISCHANGED(Collateral_Value__c), !ISCHANGED(Collateral_Evaluation_Comments__c))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Send Manual Valuation Complete Email</fullName>
+        <active>false</active>
+        <formula>AND(ISCHANGED( PCL_Manual_Flag__c ), PCL_Manual_Flag__c = FALSE)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Set PCL Collateral Value to Zero If Net Investment Equals Zero</fullName>
+        <actions>
+            <name>Set_Collateral_Value_Equal_to_Zero</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Asset__c.Net_Investment__c</field>
+            <operation>equals</operation>
+            <value>USD 0</value>
+        </criteriaItems>
+        <description>This Rule will set the Asset Collateral Value to 0, if the Asset Net Investment is set to 0.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Asset fields</fullName>
+        <actions>
+            <name>Update_Commission_Dealer_Phone</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Release_Dealer_Address</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Release_Dealer_City</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Sold_to_Address2</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>This updates the fields on asset</description>
+        <formula>OR(Sold_To_Customer_name__c &lt;&gt; null , Release_Dealer__c &lt;&gt;null,Commission_Dealer__c &lt;&gt;null)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Commision Dealer Address</fullName>
+        <actions>
+            <name>Update_Commission_Dealer_Phone</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>( ISNEW() || ISCHANGED(Commission_Dealer__c) &amp;&amp; Commission_Dealer__c &lt;&gt; null )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Last Valued Collateral Date</fullName>
+        <actions>
+            <name>Update_Collateral_Value_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>Updates the Collateral_Value_Last_Updated__c field with the current date when the Collateral_Value__c is changed.</description>
+        <formula>ISCHANGED( Collateral_Value__c )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Sold To Address</fullName>
+        <actions>
+            <name>Update_Sold_to_Address2</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>( ISNEW() || ISCHANGED(Sold_To_Customer_name__c) &amp;&amp; Sold_To_Customer_name__c &lt;&gt; null )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>VL_Clear_Module</fullName>
+        <actions>
+            <name>VL_Clear_ModuleModuleType</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>VL_Clear_SM</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>VL_Clear_SM_Pending</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>VL_Clear_SM_Pending_Status</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>VL_Clear_Tamper</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>VL_Clear_Tamper_Pending</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>VL_Clear_Tamper_Pending_Status</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>VL_Clear_VisionLink_Type</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>Clears the module_type field when serial number is changed.  This is to cover the case of a machine being replaced on a contract, and the VL information needs to be re-registered.</description>
+        <formula>ISCHANGED( SerialNumber__c ) || ISCHANGED(SIM_Number__c)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

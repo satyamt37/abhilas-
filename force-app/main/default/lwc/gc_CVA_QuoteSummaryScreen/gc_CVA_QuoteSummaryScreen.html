@@ -1,0 +1,210 @@
+<template>
+    <c-gc_-c-a_-page-header title={labels.GC_CVA_Quote_Summary} show-button={showHeaderButton}></c-gc_-c-a_-page-header> 
+    <br>
+    <!--<div class="slds-p-vertical_x-small"--> 
+     <!--This Block of code is for Phase-II release--> 
+        <!--For Desktop View-->
+        <div class="big-screen slds-grid slds-gutters slds-grid_align-end slds-wrap">
+                <div class="slds-col">
+                    <lightning-button label={labels.GC_CVA_Generate_Quote_Letter} variant="brand" onclick={handleGenerateQuote} class="black-button document-button" disabled={isExpired}></lightning-button>
+                </div>
+                <template if:true={isSendQuoteLetterViaDocusignActive}>
+                    <div class="slds-col">
+                        <lightning-button label={labels.GC_CVA_Send_Via_Docusign} variant="brand" class="next-button document-button" disabled={isExpired}></lightning-button>
+                    </div>
+                </template>
+            </div>    
+        <!--For Mobile View-->
+            <div class="Small-screens slds-grid slds-gutters slds-grid_align-end slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <lightning-button label={labels.GC_CVA_Generate_Quote_Letter} variant="brand" onclick={handleGenerateQuote} class="black-buttons document-button" disabled={isExpired}></lightning-button>
+                </div>
+                <template if:true={isSendQuoteLetterViaDocusignActive}>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-button label={labels.GC_CVA_Send_Via_Docusign} variant="brand" class="next-button document-button" disabled={isExpired}></lightning-button>
+                    </div>
+                </template>
+            </div>
+        <br>
+    <!--Card for Quote & Customer Details-->
+          <lightning-card>
+             <div class="slds-form-element">
+                <template if:false={isExpired}>
+                    <lightning-button-icon 
+                        icon-name="utility:edit"
+                        variant="bare"
+                        alternative-text={labels.GC_CVA_Edit} 
+                        class="slds-m-right_small slds-float_right" 
+                        title={labels.GC_CVA_Edit}
+                        onclick={editQuoteDetails}>
+                    </lightning-button-icon>
+                </template>
+                <div class="slds-m-left--medium slds-gutters">
+                    <b>{labels.GC_CVA_QuoteContactDetails}</b>
+                </div>
+             </div>
+                  <div class="slds-m-left--medium">
+                     <div class="slds-grid _x-large slds-gutters Quote-rows">
+                        <div class="slds-col slds-size_1-of-2 quote">
+                                <b>{labels.gc_CVA_QuoteDetails}</b> 
+                                <p><b>{labels.GC_CVA_Account}:</b> {account}</p>
+                                <p><b>{labels.GC_CVA_Name}: </b>{quoteName}</p>
+                                <p><b>{labels.GC_CVA_Expiration}: </b>{quoteExpirationMobile}</p>   
+                        </div>
+                        <!-- <div class="slds-col slds-size_1-of-2 quotes">
+                            <b>{labels.gc_CVA_QuoteDetails}</b> 
+                            <p><b>{labels.GC_CVA_Account}: </b>{account}</p>
+                            <p><b>{labels.GC_CVA_Name}: </b>{quoteName}</p>
+                            <p><b>{labels.GC_CVA_Expiration}: </b>{quoteExpirationMobile}</p>   
+                        </div> -->
+                        <div class="slds-col slds-size_1-of-2 quote">
+                                <b>{labels.GC_CVA_Contact_Details_1}</b> 
+                                <p><b>{labels.GC_CVA_Name}: </b>{contactFirstName}  {contactLastName}</p>
+                                <p><b>{labels.GC_CVA_Email}: </b>{contactEmail}</p>
+                                <p><b>{labels.GC_CVA_Phone}: </b>{Mobile}</p>	
+                        </div> 
+                        <!-- <div class="slds-col slds-size_1-of-2 quotes">
+                            <b>{labels.GC_CVA_Contact_Details_1}</b> 
+                            <p><b>{labels.GC_CVA_Name}: </b>{contactFirstName}  {contactLastName}</p>
+                            <p><b>{labels.GC_CVA_Email}: </b>{contactEmail}</p>
+                            <p><b>{labels.GC_CVA_Phone}: </b>{Mobile}</p>	
+                    </div>  -->
+                    </div>
+                    <div if:true={showEnvSentDate}> <!-- Add CSS for docusign status  -->
+                        <br>
+                        <p class="envDtClass">{labels.gc_CVA_EnvelopeSentDateMessage} {quote.quoteDetail.envelopeSentDate}</p>
+                    </div>
+                 </div>                                          
+         </lightning-card> 
+    
+    
+    <div class="slds-p-vertical_x-small">
+    <!--Card for Asset Details-->
+        <lightning-card>
+            <div class="slds-form-element">
+                <template if:false={isExpired}>
+                    <lightning-button-icon 
+                        icon-name="utility:edit"
+                        variant="bare"
+                        alternative-text={labels.GC_CVA_Edit} 
+                        class="slds-m-right_small slds-float_right" 
+                        title={labels.GC_CVA_Edit}
+                        onclick={editAddressDetails}>
+                    </lightning-button-icon>
+                </template>
+              <div class="slds-m-left--medium">
+                 <b>{labels.GC_CVA_Address_Details_Button}</b>
+              </div>
+            </div> 
+            <div class="addressdetails">
+            <div class="slds-m-left--medium">
+           
+              <div class="slds-grid _x-large">
+                <div class="slds-col slds-size_1-of-3">
+                    <div>
+                        <template if:true={showShiptoAddress}>
+                            <b>{labels.GC_CVA_Ship_To_Address}</b> 
+                            <p>{shipToAddress_street1}</p>
+                            <P>{shipToAddress_street2}</P>
+                            <p>{shipToAddress_city} {shipToAddress_state} {shipToAddress_postalCode}</p> 
+                        </template>
+                    </div> 
+                    <div>
+                        <template if:false={showShiptoAddress}>
+                            <b>{labels.GC_CVA_Ship_To_Address}</b> 
+                            <p>{labels.GC_CVA_Optional}</p>
+                        </template>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-3">
+                    <div>
+                        <template if:true={showEqipmentAddress}>
+                            <b>{labels.GC_CVA_Equipment_Location}</b> 
+                            <p>{equipmentAddress_street1}</p>
+                            <P>{equipmentAddress_street2}</P>
+                            <p>{equipmentAddress_city} {equipmentAddress_state} {equipmentAddress_postalCode}</p>
+                        </template>
+                   </div>
+                   <div>
+                        <template if:false={showEqipmentAddress}>
+                            <b>{labels.GC_CVA_Equipment_Location}</b>
+                            <p>{labels.GC_CVA_Optional}</p> 
+                        </template>
+                   </div>
+                </div> 
+                <div class="slds-col slds-size_1-of-3">
+                    <div>
+                        <template if:true={showbilltoAddress}>
+                            <b>{labels.GC_CVA_Billing_Address}</b> 
+                            <p>{billToAddress_street1}</p>
+                            <p>{billToAddress_street2}</p>
+                            <p>{billToAddress_city} {billToAddress_state} {billToAddress_postalCode}</p>
+                        </template>
+                    </div>
+                    <div>
+                        <template if:false={showbilltoAddress}>
+                            <b>{labels.GC_CVA_Billing_Address}</b> 
+                            <p>{labels.GC_CVA_Optional}</p>  
+                        </template>
+                    </div>
+                </div> 
+              </div>
+            </div>
+            </div>                                   
+        </lightning-card> 
+    </div>
+    <!--Card for Model Details Accordian-->
+    
+    <template for:each={cvaProducts} for:item="cvaProduct">
+         <c-gc_-c-v-a_-quote-summary-card
+            cva-product={cvaProduct}
+            onaccept={handleAcceptedOffer}
+            onpencilclick={editAssetDetails}
+            key={cvaProduct.id}
+            is-expired={isExpired}
+            is-internal={isInternal}>
+        </c-gc_-c-v-a_-quote-summary-card>
+    </template>
+    <br><br>
+
+        <div class="slds-p-vertical_x-medium slds-gutters big-screen">
+            <div class="slds-float_left slds-p-left_xx-small">
+                <lightning-button class="return-result-button" variant="brand-outline" label={labels.GC_CVA_Previous} onclick={handlePrevious} disabled={isExpired}></lightning-button>
+            </div>
+            <div class="slds-float_right slds-p-right_xx-small">
+                <span if:true={isExpired}>
+                    <lightning-button class="save-exit-button" variant="brand-outline" label={labels.GC_CVA_Exit} onclick={handleExit}></lightning-button>
+                </span>
+                <span if:false={isExpired}>
+                    <lightning-button class="save-exit-button" variant="brand-outline" label={labels.GC_CVA_SaveExit} onclick={handleSaveExit}></lightning-button>
+                </span>
+                    <div class="space"></div> 
+                <lightning-button class="next-button" variant="brand" label={labels.GC_CVA_Next} onclick={handleNext}></lightning-button>
+            </div>    
+        </div>
+        <!--Mobile view for MVP Phase-II-->
+        <div class="small-screen">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <lightning-button class="next-button document-button" variant="brand" label={labels.GC_CVA_Next} onclick={handleNext}></lightning-button> 
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <div if:true={isExpired}>
+                    <lightning-button class="black-buttons document-button" variant="brand" label={labels.GC_CVA_Exit} onclick={handleExit}></lightning-button>
+                </div>
+                <div if:false={isExpired}>
+                    <lightning-button class="black-buttons document-button" variant="brand" label={labels.GC_CVA_SaveExit} onclick={handleSaveExit}></lightning-button>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                <lightning-button class="document-button return-result-button" variant="brand-outline" label={labels.GC_CVA_Previous} onclick={handlePrevious} disabled={isExpired}></lightning-button>  
+            </div> 
+        </div>
+
+		<c-gc-_-c-v-a-_-popup-blocked
+			link-href={vfURL}
+			link-text={labels.GC_CVA_Generate_Quote_Letter}
+			body-text={labels.GC_CVA_PopupBlockedQuoteLetterBody}
+			show-popup-blocked={showPopupBlocked}
+			onhide={hidePopupBlocked}
+		></c-gc-_-c-v-a-_-popup-blocked>
+</template>

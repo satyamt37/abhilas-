@@ -1,0 +1,559 @@
+<template>
+	<div if:true={displayScreen} class="slds-border_left">
+		<div class="card-text-heading">
+			<lightning-formatted-rich-text value={label.GC_OCA_Review_and_Sign}></lightning-formatted-rich-text>
+		</div>
+
+		<div class="sub-heading">
+			<lightning-formatted-rich-text value={label.GC_OCA_Review_Summary}></lightning-formatted-rich-text>&nbsp;
+
+			<template if:false={isRetail}>
+				<template if:true={containsCAandNY}>
+					<lightning-formatted-rich-text
+						value={label.GC_OCA_Sign_and_Submit_CA_Disclosure}></lightning-formatted-rich-text>
+				</template>
+			</template>
+		</div>&nbsp;
+
+		<div>
+			<span style="color: rgb(194, 57, 52);padding-left: 14px;">*</span>
+			<lightning-formatted-rich-text value={label.GC_OCA_Required_Fields}></lightning-formatted-rich-text>
+		</div>&nbsp;
+
+		<lightning-layout vertical-align="start" class="slds-grid slds-wrap">
+
+			<!-- Business Information Review Section-->
+
+				<lightning-card class="slds-p-around_medium slds-size_1-of-1">
+
+				<span slot="title" class="slds-text-heading_small">
+					<b>{label.GC_OCA_Business_Information_Title}</b>
+				</span>
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-gutters">
+						<!-- Start first column -->
+						<div class="slds-col slds-size_1-of-2">
+							<template for:each={sectionDetail.fieldDisplayList} for:item="fieldName">
+								<template if:true={fieldName.displayBusinessInformation}>
+									<template if:true={fieldName.displayFirstColumn}>
+										<lightning-layout-item key={fieldName.fieldApiName} style="font-size: 14px;">
+											<div class="slds-text-body_regular">
+
+												<b>{fieldName.fieldLabel}: </b>
+												<template if:true={fieldName.isCurrency}>
+													<lightning-formatted-number value={fieldName.fieldValue}
+														format-style="currency" data-id={fieldName.type}
+														data-target-id={fieldName.fieldSequence}></lightning-formatted-number>
+												</template>
+												<template if:false={fieldName.isCurrency}>
+													<lightning-formatted-text value={fieldName.fieldValue}
+														data-target-id={fieldName.fieldSequence}
+														data-id={fieldName.type}></lightning-formatted-text>
+												</template>
+											</div>
+										</lightning-layout-item>
+
+									</template>
+								</template>
+							</template>
+							<!-- display Physical Address -->
+							<div class="slds-text-body_regular">
+								<b>{label.GC_OCA_Main_Office_or_Headquarters}: </b>&nbsp;
+								<div>
+									{ocaDataObj.Account__r.ShippingCountry},{ocaDataObj.Account__r.ShippingStreet},{ocaDataObj.Account__r.ShippingCity},{ocaDataObj.Account__r.ShippingState},{ocaDataObj.Account__r.ShippingPostalCode}
+								</div>
+							</div>
+						</div>
+						<!-- End first column -->
+
+						<!-- Start second column -->
+						<div class="slds-col slds-size_1-of-2">
+							<template for:each={sectionDetail.fieldDisplayList} for:item="fieldName">
+								<template if:true={fieldName.displayBusinessInformation}>
+									<template if:true={fieldName.displaySecondColumn}>
+										<lightning-layout-item key={fieldName.fieldApiName} style="font-size: 14px;">
+											<div class="slds-text-body_regular">
+												<!-- <b>{label.GC_OCA_Business_Contact_Section_2_title}:</b> -->
+												<template if:true={fieldName.isDealer}>
+													<b>{fieldName.fieldLabel}: </b>
+
+													<div>{ocaDataObj.Dealer_Name__r.Name} </div>
+													<!-- <div>{ocaDataObj.Dealer_Name__r.BillingCountry},{ocaDataObj.Dealer_Name__r.BillingStreet},{ocaDataObj.Dealer_Name__r.BillingCity},{ocaDataObj.Dealer_Name__r.BillingState},{ocaDataObj.Dealer_Name__r.BillingPostalCode}</div> -->
+												</template>
+
+												<template if:false={fieldName.isDealer}>
+													<b>{fieldName.fieldLabel}: </b>
+													<lightning-formatted-text value={fieldName.fieldValue}
+														data-target-id={fieldName.fieldSequence}
+														data-id={fieldName.type}></lightning-formatted-text>
+												</template>
+											</div>
+										</lightning-layout-item>
+									</template>
+								</template>
+							</template>
+							<div class="slds-text-body_regular"><b>{label.GC_OCA_Business_Contact_Section_3_title}:
+								</b>&nbsp;
+								<div>
+									{ocaDataObj.Account__r.BillingCountry},{ocaDataObj.Account__r.BillingStreet},{ocaDataObj.Account__r.BillingCity},{ocaDataObj.Account__r.BillingState},{ocaDataObj.Account__r.BillingPostalCode}
+								</div>
+							</div>
+						</div>
+						<!-- End second column -->
+					</div>
+				</div>
+				<div slot="actions">
+					<lightning-button-icon icon-name="utility:edit" alternative-text="Edit" title="Edit"
+						data-source="Business Information" onclick={handleEdit}></lightning-button-icon>
+				</div>
+			</lightning-card>
+
+			<!-- Applicant Information Review Section-->
+
+				<lightning-card class="slds-p-around_medium slds-size_1-of-1">
+
+				<span slot="title" class="slds-text-heading_small">
+					<b>{label.GC_OCA_Applicant_Information_Title}</b>
+				</span>
+
+				<div class="slds-p-horizontal_small">
+					<div class="slds-grid slds-gutters">
+						<!-- Start first column -->
+						<div class="slds-col slds-size_1-of-2">
+
+							<div class="slds-text-body_regular">
+								<b>{label.GC_OCA_Name}: </b>
+								{ocaDataObj.Business_Contact__r.FirstName}&nbsp;
+								{ocaDataObj.Business_Contact__r.Middle_Name__c}&nbsp;
+								{ocaDataObj.Business_Contact__r.LastName}
+							</div>
+
+							<template for:each={sectionDetail.fieldDisplayList} for:item="fieldName">
+								<template if:true={fieldName.displayApplicantInformation}>
+									<template if:true={fieldName.displayFirstColumn}>
+										<lightning-layout-item key={fieldName.fieldApiName} style="font-size: 14px;">
+											<div class="slds-text-body_regular">
+												<!-- <template if:false={fieldName.displayAddress}> -->
+												<b>{fieldName.fieldLabel}: </b>
+												<lightning-formatted-text value={fieldName.fieldValue}
+													data-target-id={fieldName.fieldSequence}
+													data-id={fieldName.type}></lightning-formatted-text>
+												<!-- </template> -->
+
+											</div>
+										</lightning-layout-item>
+
+									</template>
+								</template>
+							</template>
+							<!-- display Home Address -->
+							<div class="slds-text-body_regular">
+								<b>{label.GC_OCA_Primary_Applicant_Address}: </b>&nbsp;
+								<div>
+									{ocaDataObj.Business_Contact__r.MailingCountry},{ocaDataObj.Business_Contact__r.MailingStreet},{ocaDataObj.Business_Contact__r.MailingCity},{ocaDataObj.Business_Contact__r.MailingState},{ocaDataObj.Business_Contact__r.MailingPostalCode}
+								</div>
+							</div>
+						</div>
+						<!-- End first column -->
+
+						<!-- Start second column -->
+						<div class="slds-col slds-size_1-of-2">
+							<template for:each={sectionDetail.fieldDisplayList} for:item="fieldName">
+								<template if:true={fieldName.displayApplicantInformation}>
+									<template if:true={fieldName.displaySecondColumn}>
+										<lightning-layout-item key={fieldName.fieldApiName} style="font-size: 14px;">
+											<div class="slds-text-body_regular">
+												<template if:true={fieldName.isLicenseUpload}>
+													<div>
+														<b>{fieldName.fieldLabel}: </b>
+														<!-- Iterate over fileNames and display each name -->
+														<template for:each={fileNames} for:item="fileName">
+															<div key={fileName}>
+																<lightning-formatted-text
+																	value={fileName}></lightning-formatted-text>
+															</div>
+														</template>
+													</div>
+												</template>
+
+												<template if:false={fieldName.isLicenseUpload}>
+													<b>{fieldName.fieldLabel}:</b>
+													<lightning-formatted-text value={fieldName.fieldValue}
+														data-target-id={fieldName.fieldSequence}
+														data-id={fieldName.type}></lightning-formatted-text>
+												</template>
+											</div>
+										</lightning-layout-item>
+									</template>
+								</template>
+							</template>
+							<!-- display Previous Address -->
+							<div class="slds-text-body_regular">
+								<b>{label.GC_OCA_Primary_Applicant_PreAddress}: </b>&nbsp;
+
+								<template if:true={displayPreviousAddress}>
+									<div>
+										{primaryOwner.Previous_Home_Country__c},{primaryOwner.Previous_Home_Street__c},{primaryOwner.Previous_Home_City__c},{primaryOwner.Previous_Home_State__c},{primaryOwner.Previous_Home_Postal_Code__c}
+									</div>
+								</template>
+							</div>
+						</div>
+						<!-- End second column -->
+					</div>
+				</div>
+				<div slot="actions">
+					<lightning-button-icon icon-name="utility:edit" alternative-text="Edit" title="Edit"
+						data-source="Applicant Information" onclick={handleEdit}></lightning-button-icon>
+				</div>
+			</lightning-card>
+
+
+			<template if:true={displayCoApplicantSection}>
+				<lightning-card class="slds-p-around_medium slds-size_1-of-1">
+					<span slot="title" class="slds-text-heading_small">
+						<b>{label.GC_OCA_Dual_CoAppInfo_Heading}</b>
+					</span>
+
+					<div class="slds-p-horizontal_small">
+						<div class="slds-grid slds-gutters">
+							<div class="slds-col">
+								<div class="fieldLabel">
+									<span><b>{label.GC_OCA_Add_CoApplicant_Rv}?</b></span>{label.GC_OCA_Dual_Yes}<br>
+								</div>
+
+								<template for:each={combinedCoApplicants} for:item="coApp">
+									<lightning-layout-item key={coApp.id} class="slds-p-around_medium"
+										style="font-size: 14px;">
+										<div class="slds-text-body_regular">
+											<div class="fieldLabel">
+												<b> {label.GC_OCA_Dual_Coapplicant1} {coApp.displayIndex}: </b><br>
+												<br>
+											</div>
+											<template if:true={coApp.isIndividual}>
+												<!-- Include any additional Individual-specific fields here -->
+												<!-- <div class="fieldLabel"><span><b>{label.GC_OCA_Field_Label_CoApplicant}:</b></span> {coApp.coAppLabel}<br></div> -->
+												<div><span><b>{label.GC_OCA_Name}: </b></span>{coApp.First_Name__c}
+													{coApp.Middle_Name__c} {coApp.Last_Name__c}<br></div>
+												<!-- <div class="fieldLabel"><span><b>{label.GC_OCA_Applicant_Info_MiddleName}:</b></span> {coApp.Middle_Name__c}<br></div> -->
+												<!-- <div class="fieldLabel"><span><b>{label.GC_OCA_Field_Label_LastName}:</b></span> {coApp.Last_Name__c}<br></div> -->
+												<div><span><b>{label.GC_OCA_Field_Label_Email}:</b></span>
+													{coApp.Business_Email__c}<br></div>
+												<div><span><b>{label.GC_OCA_Field_Label_OwnershipPct}:</b></span>
+													{coApp.of_Ownership__c}<br></div>
+											</template>
+											<template if:false={coApp.isIndividual}>
+												<!-- Include any additional business-specific fields here -->
+												<div><span><b>{label.GC_OCA_Field_Label_BusinessName}:</b></span>
+													{coApp.Business_Name__c}<br></div>
+												<div><span><b>{label.GC_OCA_Field_Label_Email}:</b></span>
+													{coApp.Business_Email__c}<br></div>
+											<template if:true={isAULocale}>
+												<div><span><b>{label.GC_OCA_Field_Label_OwnershipPct}:</b></span>
+													{coApp.of_Ownership__c}<br></div>
+											</template>
+											</template>
+										</div>
+									</lightning-layout-item>
+								</template>
+							</div>
+						</div>
+					</div>
+					<div slot="actions">
+						<lightning-button-icon icon-name="utility:edit" alternative-text="Edit" title="Edit"
+							data-source="CoApplicant" onclick={handleEdit}></lightning-button-icon>
+					</div>
+				</lightning-card>
+			</template>
+
+
+
+			<!-- Financing Requirement Review Section -->
+			<!-- check retail - {isRetail} -->
+			<template if:false={isRetail}>
+				<lightning-card class="slds-p-around_medium slds-size_1-of-1">
+					<span slot="title" class="slds-text-heading_small">
+						<b>{label.GC_OCA_Financing_Requirements_Title}</b>
+					</span>
+					<div class="slds-p-horizontal_small">
+						<div class="slds-grid slds-gutters">
+							<!-- Start first column -->
+							<div class="slds-col">
+								<template for:each={sectionDetail.fieldDisplayList} for:item="fieldName">
+									<template if:true={fieldName.displayFinancingRequirement}>
+										<template if:true={fieldName.displayFirstColumn}>
+											<lightning-layout-item key={fieldName.fieldApiName}
+												style="font-size: 14px;">
+												<div class="slds-text-body_regular">
+													<template if:true={fieldName.isFinancialStatementsUpload}>
+														<div>
+															<b>{fieldName.fieldLabel}: </b>
+															<!-- Iterate over fileNames and display each name -->
+															<template for:each={fileNamesFin} for:item="fileNameFin">
+																<div key={fileNameFin}>
+																	<lightning-formatted-text
+																		value={fileNameFin}></lightning-formatted-text>
+																</div>
+															</template>
+														</div>
+													</template>
+
+													<template if:false={fieldName.isFinancialStatementsUpload}>
+														<b>{fieldName.fieldLabel}: </b>
+
+														<template if:true={fieldName.isOther}>
+
+															<template if:true={fieldName.isCurrency}>
+																<lightning-formatted-number value={fieldName.otherValue}
+																	format-style="currency" data-id={fieldName.type}
+																	data-target-id={fieldName.fieldSequence}>
+																</lightning-formatted-number>
+															</template>
+															<template if:false={fieldName.isCurrency}>
+																{fieldName.otherValue}</template>
+														</template>
+														<template if:false={fieldName.isOther}>
+															<template if:true={fieldName.isCurrency}>
+																<lightning-formatted-number value={fieldName.fieldValue}
+																	format-style="currency" data-id={fieldName.type}
+																	data-target-id={fieldName.fieldSequence}>
+																</lightning-formatted-number>
+															</template>
+															<template if:false={fieldName.isCurrency}>
+																<lightning-formatted-text value={fieldName.fieldValue}
+																	data-target-id={fieldName.fieldSequence}
+																	data-id={fieldName.type}></lightning-formatted-text>
+															</template>
+														</template>
+													</template>
+
+												</div>
+											</lightning-layout-item>
+
+										</template>
+									</template>
+								</template>
+							</div>
+							<!-- End first column -->
+
+						</div>
+					</div>
+					<div slot="actions">
+						<lightning-button-icon icon-name="utility:edit" alternative-text="Edit"
+							data-source="Financing Requirement" title="Edit"
+							onclick={handleEdit}></lightning-button-icon>
+					</div>
+				</lightning-card>&nbsp;
+			</template>
+
+			<!-- Financing Disclosure Started -->
+			<template if:false={isRetail}>
+				<template if:true={containsCAandNY}>
+
+					<div style="padding: 0px 16px; font-size: 14px;">
+						<div style="font-size:16px; font-weight: bold">
+							<a href="javascript:void(0)" onclick={openFirstModel}>
+								<template if:true={containsCalifornia}>
+									<u>{label.GC_OCA_Open_End_Commercial_Financing_Disclosure_California}</u>
+								</template>
+								<template if:false={containsCalifornia}>
+									<u>{label.GC_OCA_Open_End_Commercial_Financing_Disclosure_Newyork}</u>
+								</template>
+							</a>
+						</div>&nbsp;
+						<!--Itemization of Amount Financed Link second link-->
+						<div style="font-size:16px;font-weight: bold;margin-top:-3%;">
+							<a href="javascript:void(0)" onclick={openSecondModel}>
+								<u>{label.GC_OCA_Itemization_of_Amount_Financed}</u>
+							</a>
+						</div>&nbsp;
+						<!--Sign Document Text Note -->
+						<div>
+							<lightning-formatted-rich-text
+								value={label.GC_OCA_Financial_Disclosure_Document}></lightning-formatted-rich-text>
+						</div>&nbsp;
+						<!-- isButtonDisable: {isButtonDisable} -->
+						<div class="slds-grid slds-gutters">
+							<div class="slds-col slds-size_2-of-3">
+								<lightning-input label={label.GC_OCA_Label_Signature}
+									value={financialDisclosureSignature} required="true"
+									name="financialDisclosureSignature" onchange={handleSign} variant="label-hidden"
+									placeholder={signaturePlaceholder}></lightning-input>
+
+							</div>
+							<div class="slds-col slds-size_2-of-3" style="margin-top:-0.5%">
+								<lightning-button label={label.GC_OCA_SignDocument} onclick={updateSignDisclosureVal}
+									disabled={isButtonDisable} class="custom-button slds-m-top_medium" variant="brand">
+								</lightning-button>
+							</div>
+						</div>
+					</div>
+				</template>
+			</template>
+
+
+			<template for:each={sectionDetail.fieldDisplayList} for:item="fieldName">
+				<template if:true={fieldName.isFullLengthField}>
+					<!-- Added by Ashwini - condition for - Display full Length fields  -->
+
+					<lightning-layout-item key={fieldName.fieldApiName} size="12" class="slds-p-around_medium"
+						style="padding: 0px 16px;font-size: 14px;">
+
+						<!-- <div  key={fieldName.fieldApiName} > -->
+						<template if:true={fieldName.type}>
+							<!-- Added this condition for - when type is blank then will not display lightning input OR header -->
+
+							<template if:true={fieldName.displayTypeHeader}>
+								<!-- Added by Ashwini- condition for - Display header's values (simple text) -->
+								<template if:true={fieldName.displayApplicationNotice}>
+									<div class="full-width-header slds-p-around_medium">
+										<p>{fieldName.fieldLabel}</p>
+									</div>&nbsp;
+									<!-- Displaying Terms & Agreement here -->
+									<div class="slds-scrollable" style="height:300px;width:100%">
+										<lightning-formatted-rich-text value={tcs}></lightning-formatted-rich-text>
+									</div> &nbsp;
+								</template>
+
+								<!-- Added by Ashwini- US:49539 - Display CatCard Terms & conditions  -->
+								
+								<template if:false={isRetail}>
+									<template if:true={fieldName.displayCatCardCustomerAgree}>
+										<div class="full-width-header slds-p-around_medium">
+											<p>{fieldName.fieldLabel}</p>
+										</div>&nbsp;
+										<div class="slds-scrollable" style="height:300px;width:100%">
+											<lightning-formatted-rich-text value={catCardTcs}></lightning-formatted-rich-text>
+										</div> &nbsp;
+									</template>
+								</template>
+
+
+							</template>
+
+							<template if:true={fieldName.displayTypeInputField}>
+								<!-- Added this condition for - Display UI Input fields -->
+								<template if:true={fieldName.displaySign}>
+									<template if:false={fieldName.displayCatCardCustomerAgree}>
+										<lightning-input type={fieldName.type} label={fieldName.fieldLabel}
+										key={fieldName.fieldApiName} value={signedName} required={fieldName.isRequired}
+										name={fieldName.fieldApiName} onchange={handleChange}
+										data-target-id={fieldName.fieldSequence}
+										data-id={fieldName.type}></lightning-input>
+									</template>
+								</template>
+
+								<template if:false={fieldName.displaySign}>
+								
+									<template if:false={fieldName.isHTMLLabel}>
+										<template if:false={fieldName.isradio}>
+											<template if:false={fieldName.displayCatCardCustomerAgree}>
+												<lightning-input type={fieldName.type} label={fieldName.fieldLabel}
+												key={fieldName.fieldApiName} value={fieldName.fieldValue}
+												required={fieldName.isRequired} name={fieldName.fieldApiName}
+												onchange={handleChange} data-target-id={fieldName.fieldSequence}
+												data-id={fieldName.type}></lightning-input>
+											</template>
+										</template>
+									</template>
+									<template if:false={fieldName.businessDeclarationLink}>
+										<template if:true={fieldName.isCheckbox}>
+											<template if:false={isRetail}>
+												<template if:true={fieldName.displayCatCardCustomerAgree}>
+													<lightning-input type={fieldName.type} label={fieldName.fieldLabel} key={fieldName.fieldApiName}
+														value={fieldName.fieldValue} required={fieldName.isRequired} name={fieldName.fieldApiName}
+														onchange={handleChange} data-target-id={fieldName.fieldSequence}
+														data-id={fieldName.type}></lightning-input>
+												</template>
+											</template>
+										</template>
+									</template>
+									<template if:true={fieldName.businessDeclarationLink}>
+										<template if:true={fieldName.isCheckbox}>
+											<template if:false={isRetail}>
+												<template if:true={fieldName.displayCatCardCustomerAgree}>
+													<div class="business-declaration-checkbox">
+														<lightning-input class = "margin-bottom" type={fieldName.type} label={fieldName.fieldLabel} key={fieldName.fieldApiName}
+															value={fieldName.fieldValue} required={fieldName.isRequired} name={fieldName.fieldApiName}
+															onchange={handleChange} data-target-id={fieldName.fieldSequence}
+															data-id={fieldName.type}></lightning-input>
+														<lightning-formatted-rich-text class = "display-underline" value={label.GC_OCA_Business_Purpose_Declaration_Hyperlink}>
+														</lightning-formatted-rich-text>
+													</div>
+												</template>
+											</template>
+										</template>
+									
+									</template>
+									<template if:true={fieldName.isHTMLLabel}>
+									
+										<lightning-input type={fieldName.type} label={fieldName.fieldLabel}
+											key={fieldName.fieldApiName} value={fieldName.fieldValue}
+											required={fieldName.isRequired} name={fieldName.fieldApiName}
+											onchange={handleChange} data-target-id={fieldName.fieldSequence}
+											data-id={fieldName.type}></lightning-input>
+										<lightning-formatted-rich-text
+											value={fieldName.HTMLLabel}></lightning-formatted-rich-text>
+								</template>
+								</template>
+								 <!-- US:49554 added by harshdeep -->
+								<template if:true={fieldName.isradio}>
+									<label class="">
+										<span style="color:rgb(211, 63, 58)">* </span>
+										<lightning-formatted-rich-text
+										value={fieldName.fieldLabel}></lightning-formatted-rich-text>         
+									</label>					
+									<!-- Render a lightning-radio-group for radio fields -->
+									<lightning-radio-group
+										name={fieldName.fieldApiName} 
+										value={fieldName.fieldValue}
+										options={fieldName.picklistOptions} onchange={handleChange} type="radio"
+										data-target-id={fieldName.fieldSequence} class="slds-radio_faux"
+										data-id={fieldName.type}
+										></lightning-radio-group>
+								</template>
+							</template>
+
+						</template>
+
+						<!-- </div> -->
+					</lightning-layout-item>
+				</template>
+			</template>
+		</lightning-layout>
+
+		<!-- </lightning:card>  -->
+
+		<!-- Spinner code  -->
+		<template if:true={isLoading}>
+			<div class="spinner-wrapper">
+				<lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+			</div>
+		</template>
+
+		<!-- Added by Ashwini - component Buttons - Next, back & SaveAndExit -->
+		<div class="slds-grid slds-wrap slds-m-top_medium">
+			<div class="slds-col slds-size_1-of-1 slds-text-align_right">
+				<!-- <lightning-button label={label.save_exit} class="custom-button slds-m-top_medium" onclick={openConfirmBox}></lightning-button> -->
+				<lightning-button label="Back" onclick={handlePrevScreen} class="custom-button slds-m-top_medium"
+					variant="brand"></lightning-button>
+				<template if:false={isRetail}>
+					<template if:true={containsCAandNY}>
+						<lightning-button label={label.GC_OCA_SubmitApplication} onclick={submitApplication}
+							disabled={isSubmitButtonDisable} class="custom-button slds-m-top_medium"
+							variant="brand"></lightning-button>
+					</template>
+					<template if:false={containsCAandNY}>
+						<lightning-button label={label.GC_OCA_SubmitApplication} onclick={submitApplication}
+							class="custom-button slds-m-top_medium" variant="brand"></lightning-button>
+					</template>
+				</template>
+				<template if:true={isRetail}>
+					<lightning-button label={label.GC_OCA_SubmitApplication} onclick={submitApplication}
+						class="custom-button slds-m-top_medium" variant="brand"></lightning-button>
+				</template>
+
+			</div>
+		</div>
+
+	</div>
+</template>

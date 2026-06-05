@@ -1,0 +1,63 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:appHostable" controller="LEX_SB_GenerateCreditLetterController" access="global">
+	<aura:attribute name="selectedLetterType" type="String"/>
+	<aura:attribute name="letterTypes" type = "List" default="[]"/>
+	<aura:attribute name="creditAppId" type = "String"/>
+	<aura:attribute name="recordId" type="String"/>
+	<aura:attribute name="letterList" type = "List" default="[]"/>
+	
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	
+	<div class="slds-card">
+		<h3 class="slds-section-title--divider">{!$Label.c.Credit_Letters}</h3>
+		<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+			<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-3">
+			  	<lightning:select aura:id="letterTypeData" label="" value="{!v.selectedLetterType}" variant="label-hidden">
+		        		<option value="">--None--</option>
+		    			<aura:iteration items="{!v.letterTypes}" var="letterType" indexVar="index">
+		        			<option value="{!letterType.value}">{!letterType.label}</option>
+		    			</aura:iteration>
+		    	</lightning:select>
+	    	</div>
+	    	
+	    	<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-top_large">
+		    	<lightning:button  variant="brand"
+					                  label="{!$Label.c.generate_letter}" title="{!$Label.c.generate_letter}"
+					                  onclick="{!c.generateLetter}" class="slds-m-right_large"/> 
+				<lightning:button  variant="neutral"
+					                  label="{!$Label.c.Back_to_Credit}" title="{!$Label.c.Back_to_Credit}"
+					                  onclick="{!c.navigateToCreditApp}" class="slds-m-left_large"/>
+			</div> 
+		</div>
+
+		<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+			<table class="slds-table slds-table_bordered slds-table_cell-buffer slds-m-top_medium">
+				<thead>
+					<tr class="slds-text-title_caps">
+						<th scope="col">
+							<div class="slds-truncate" title="{!$Label.c.letter_type}">{!$Label.c.letter_type}</div>
+						</th>
+							<th scope="col">
+						<div class="slds-truncate" title="{!$Label.c.letter_date}">{!$Label.c.letter_date}</div>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					<aura:iteration items="{!v.letterList}" var="ll" indexVar="index">	
+						<tr>
+							<td scope="row" data-label="{!$Label.c.letter_type}">
+								<div class="slds-truncate" title="{!ll.letter.Letter_Type__c}"><a href="{!ll.link}" target="_blank">{!ll.letter.Letter_Type__c}</a></div>
+							</td>
+							<td data-label="{!$Label.c.letter_date}">
+								<div class="slds-truncate">
+									<lightning:formattedDateTime value="{!ll.letter.CreatedDate}"/>
+								</div>
+							</td>
+						</tr>
+					</aura:iteration>
+				</tbody>
+			</table>
+		</div>
+	</div>
+	
+</aura:component>

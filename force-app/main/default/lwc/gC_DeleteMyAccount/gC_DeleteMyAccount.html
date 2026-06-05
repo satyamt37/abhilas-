@@ -1,0 +1,38 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse">
+                <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+                    <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+                </svg>
+                <span class="slds-assistive-text">Cancel and close</span>
+            </button> -->
+            <div class="slds-modal__content slds-p-around_medium slds-text-align_center" id="modal-content-id-1">
+                <div class="slds-text-heading_small">
+                    <p><b>{label.DMA_TITLE}</b></p>
+                </div>
+                <br>
+                <div class="slds-text-body_small">
+                    <p><b><lightning-formatted-rich-text value={label.DMA_INFO} ></lightning-formatted-rich-text></b></p>
+                </div>
+                <br>
+                <div if:true={isLoaded} class="slds-is-relative">
+                    <lightning-spinner
+                        alternative-text="Loading..." variant="brand">
+                    </lightning-spinner>
+                </div>
+                <div class="slds-grid slds-wrap">
+                    <button class="slds-button slds-button_destructive slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-m-left_xx-small button_stl" onclick={handleDeleteMyAccount}>{label.DMA_YES_DELETE}</button>
+                    <button class="slds-button slds-button_outline-brand slds-col slds-size_1-of-1 slds-large-size_6-of-12 button_stl" onclick={cancelRequest}>{label.DMA_NO_CANCEL}</button>
+                </div>
+                <br>
+                <div class="slds-text-body_small">
+                    <p>
+                        <lightning-formatted-rich-text value={label.DMA_NOTE} ></lightning-formatted-rich-text>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>

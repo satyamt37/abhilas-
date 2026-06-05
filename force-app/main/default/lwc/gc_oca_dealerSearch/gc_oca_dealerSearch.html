@@ -1,0 +1,65 @@
+<template>
+   
+        <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-var-m-around_xxx-small">
+            <div class="slds-col" style="gap: 8px;">
+    
+                <div style="display: flex;">
+                    <div style="width: 100%;">
+                        <!-- Updated by AK - US:56612 -->
+                        <lightning-input 
+                            name={dealer_name} 
+                            value={searchTerm} 
+                            required={dealer_required}
+                            placeholder={dealer_placeholder}
+                            class="check_Dealer_valid"
+                            onchange={handleInputChange}
+                            variant={dealer_variant}
+                            label ={fieldlabel}>
+                          
+                        </lightning-input>
+                    </div>
+                    
+                    <div class="slds-col margin_top_custom">
+                        <lightning-button label="Search" onclick={handleSearch} class="slds-m-left_x-small"></lightning-button>
+                    </div>
+                </div>
+           
+                <div style="width: 100%; margin-top: -15px; margin-bottom: 10px; font-size: 11px;">
+                    <lightning-formatted-rich-text value={label.GC_OCA_Dealer_Branch_Loc}></lightning-formatted-rich-text>
+                </div>
+    
+                <ul if:true={showSuggestions} class="slds-dropdown_fluid" role="listbox">
+                    <template for:each={dealerSuggestions} for:item="dealer">
+                            <li key={dealer.dealerName} role="option" onclick={selectSuggestion} 
+                                data-dealername={dealer.dealerName}
+                                data-dealerid={dealer.id}
+                                onmouseover={highlightSuggestion}
+                                onmouseout={removeHighlight}
+                                style="border:1px solid; margin-bottom: 10px; width:57%; margin-top: 10px; width: 100%;"
+                                >
+    
+                                <div class="slds-m-top_x-small slds-m-bottom_x-small">
+                                    <span class="slds-truncate" style="margin-left: 5px; font-size: 15px; font-weight: bold; " title={dealer.dealerName} >{dealer.dealerName}  </span>
+                                </div>
+                                <div class="slds-m-bottom_x-small" style="margin-left: 5px; font-size: 10px;">
+                                    <span class="slds-truncate" title={dealer.siteAddress}>{dealer.siteAddress}<br></span>
+                                    <span class="slds-truncate" title={dealer.siteCity}>{dealer.siteCity},</span>
+                                    <span style="margin-left: 5px;" class="slds-truncate" title={dealer.siteState}>{dealer.siteState}</span>
+                                    <span style="margin-left: 5px;" class="slds-truncate" title={dealer.sitePostal}>{dealer.sitePostal}</span>
+                                    <span style="margin-left: 5px;" class="slds-truncate" title={dealer.countryCode}>{dealer.countryCode}<br></span>
+                                    <span class="slds-truncate" title={dealer.phone}>{dealer.phone}<br></span>
+                                    <span class="slds-truncate" title={dealer.distance}>{dealer.distance}</span>
+                                </div>
+                                
+                                <div>
+                                
+                            </div>
+                        </li>
+                        
+                    </template>
+
+                </ul>
+            </div>
+        </div>
+    
+    </template>

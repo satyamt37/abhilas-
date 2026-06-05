@@ -1,0 +1,71 @@
+<!-- =======================================================================================
+* @name: insSlaCountdownTimer
+* @author: Toluwani Aina-Badejo
+* @date: 24th July 2025
+* @description: Generic component to display SLA countdowns, 
+*               supporting dynamic field configuration, pause control,
+*               and customizable UI elements. 
+*
+* Date  Modified   Modified By            Description of the update
+  24 Jul 2025      Toluwani Aina-Badejo   Created
+============================================================================================-->
+<template>
+    <div class="slds-card slds-p-around_x-small">
+        <!--********************** Spinner Section *****************************-->
+        <template lwc:if={showSpinner}>
+            <div class="slds-spinner_inline loader" style="height: 20vh; margin: auto;">
+                <lightning-spinner alternative-text="Loading..." variant="base" size="medium">
+                </lightning-spinner>
+            </div>
+        </template>
+        <!--********************** End of Spinner Section *****************************-->
+
+        <template lwc:else>
+            <!--********************** Load Error Details Section *****************************-->
+            <template lwc:if={showErrorMessage}>
+                <c-ins-global-utility-message alert-type="Error" alert-message={errorMessage}>
+                </c-ins-global-utility-message>
+            </template>
+            <!--********************** End of Load Error Details Section *****************************-->
+
+            <div lwc:else>
+                <!--********************** Card Header Section *****************************-->
+                <div class="card-header slds-card__header slds-grid slds-m-bottom_small">
+                    <header class="card-header__container slds-media slds-media_center slds-has-flexi-truncate">
+                        <div class="card-header__icon slds-media__figure">
+                            <lightning-icon data-name={iconDataName} class={iconClass} icon-name={iconName}
+                                size="small"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body card-header__title">
+                            <h2 class="slds-card__header-title card-header__title-text">
+                                <span>{cardHeaderLabel}</span>
+                            </h2>
+                        </div>
+                    </header>
+                </div>
+                <!--********************** End of Card Header Section *****************************-->
+
+                <!--********************** Card Body Section *****************************-->
+                <div class="slds-card__body slds-card__body_inner slds-grid slds-wrap slds-grid_vertical-align-center">
+                    <div class="slds-col slds-size_10-of-12">
+                        <div>
+                            <span class="slds-text-title_bold card-sub-header__title-text slds-m-bottom_x-small">
+                                {cardSubHeaderLabel}
+                            </span>
+                            <div class="slds-m-top_x-small">
+                                <i class={statusTextClass}>{formattedTime}</i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_2-of-12 slds-clearfix slds-p-top_x-small">
+                        <div class="slds-float_right">
+                            <lightning-progress-ring value="100"
+                                variant={progressRingVariant}></lightning-progress-ring>
+                        </div>
+                    </div>
+                </div>
+                <!--********************** End of Card Body Section *****************************-->
+            </div>
+        </template>
+    </div>
+</template>

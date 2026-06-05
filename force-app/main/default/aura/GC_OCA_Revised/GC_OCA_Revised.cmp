@@ -1,0 +1,107 @@
+<!-- created by Santoshi for a Prototyping-->
+<aura:component implements="forceCommunity:availableForAllPageTypes,force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:lightningQuickAction" access="global" controller="GC_OCA_MainController">
+	 <!-- <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/> -->
+		
+		<aura:attribute name="businessTypeFromEvent" type="String"/>
+		<aura:attribute name="ocaRegistration" type="Online_Credit_Application__c" default="{ 'sobjectType': 'Online_Credit_Application__c' }" />
+		<!--<aura:attribute name="ocaOwners" type="List" default="[]" />
+		<aura:attribute name="ocaInitialOwners" type="List"/>
+		<aura:attribute name="ocaBusinessTypeList" type="List"/>
+			<aura:attribute name="ocaBankRef1" type="Online_Credit_Application_Bank_Reference__c" default="{ 'sobjectType': 'Online_Credit_Application_Bank_Reference__c' }" />
+		<aura:attribute name="ocaBankRef2" type="Online_Credit_Application_Bank_Reference__c" default="{ 'sobjectType': 'Online_Credit_Application_Bank_Reference__c' }" />
+		<aura:attribute name="formSettings" type="Object"/>    
+	<aura:attribute name="formSettings_PreliminaryQuestions" type="Object"/>
+		<aura:attribute name="formSettings_OCAModels" type="Object"/>
+		<aura:attribute name="formSettings_PrimaryApplicant" type="Object"/>
+		<aura:attribute name="formSettings_BusinessContact" type="Object"/>
+		<aura:attribute name="formSettings_BusinessBackground" type="Object"/>
+		<aura:attribute name="formSettings_CoApplicants" type="Object"/>
+		<aura:attribute name="formSettings_OCAReview" type="Object"/>
+		<aura:attribute name="formSettings_SignandSubmit" type="Object"/>-->
+		<aura:attribute name="isCatCard" type="Boolean" default="false" />
+		<!--aura:attribute name="requiredFields" type="Object"/-->
+		<aura:attribute name="progressTitle" type="String"/>
+		<aura:attribute name="baseURL" type="String"/>
+		<aura:attribute name="progressStepper" type="List" default="[]"/>
+		<aura:attribute name="progressPercentage" type="Integer" default="0"/>
+		<aura:attribute name="currentStep" type="String"/>
+		<aura:attribute name="savingForm" type="Boolean" default="false"/>
+		<aura:attribute name="currentIndex" type="Integer" default="0"/>
+		<aura:attribute name="savedStateIndex" type="Integer" default="{!v.ocaRegistration.OCA_Saved_State_Index_Number__c}"/>
+		<aura:attribute name="totalSteps" type="Integer" default="0"/>
+		<!-- <aura:attribute name="ocaStatus" type="String" default="new"/>
+		 <aura:attribute name="getAccountIndustryList" type="List" default="[]"/>	-->
+		<aura:attribute name="getOCAIndustrycountry" type="List" default="[]"/>
+		<aura:attribute name="ModelFamily" type="List" default="[]"/>
+		<aura:attribute name="finalClosure" type="List" default="[]"/>
+		<aura:attribute name="sectionDetail" type="Object"/>
+		<aura:attribute name="isOwnerOrPrincipal" type="String" />
+		<aura:attribute name="modelLoaded" type="Boolean" default="false"/>
+		<aura:attribute name="jumpToIndex" type="Integer"/>		
+		<aura:handler name="init" value="{!this}" action="{!c.init}"/>
+    	<!--aura:handler name="BusinessContact" event="c:Business_Contact_Evt" action="{!c.fireNextSection}"/-->
+		<aura:handler event="c:OCA_CatCard_Evt" action="{!c.handlerCatCardEvts}"/>
+		<aura:attribute name="inputValue" type="String"/>
+		<aura:attribute name="name" type="String"/>
+    	<aura:attribute name="city" type="String"/>
+		<aura:attribute name="screenMap" type="Map" default="{}" />
+		<aura:handler name="jumpToSection" event="c:GC_CC_Progress_Stepper_Events" action="{!c.jumpToSection}"/>
+
+
+	<div>
+		<h1 class="slds-text-heading_large slds-p-bottom_large">
+			{!$Label.c.GC_NewCreditApplication}
+		</h1>
+		<c:GC_CC_Progress_Stepper
+				progressStatus="{!if(equals(v.ocaRegistration.Status__c, 'Submitted'), 'done', '')}"
+				currentStep="{!v.currentStep}"
+				currentIndex="{!v.currentIndex}"
+				progressStepper="{!v.progressStepper}"
+				progressPercentage="{!v.progressPercentage}">
+			<div class="stepper-list">
+						
+			<aura:if isTrue="{!and(notequals(v.ocaRegistration.Status__c, 'Submitted'), notequals(v.ocaRegistration.Status__c, 'Pending Validation'))}">
+
+            <aura:iteration items="{!v.progressStepper}" var="obj" indexVar="index"> 
+
+					<!--Business Information Section -->
+					<aura:if isTrue="{!(v.currentStep == 'Business Information')}">
+						<c:gc_oca_businessInformation screenName="{!v.currentStep}" index="{!index}" currentIndex="{!v.currentIndex}" progressStepper="{!v.progressStepper}" onnextclicked="{!c.nextSection}"
+						onprevclicked="{!c.prevSection}" aura:id ="BusinessInformation"/> 
+					</aura:if>
+
+					<!--Applicant Information Section -->
+					<aura:if isTrue="{!(v.currentStep == 'Applicant Information')}">
+						<c:gc_oca_applicantInformation screenName="{!v.currentStep}" index="{!index}" currentIndex="{!v.currentIndex}" progressStepper="{!v.progressStepper}" onnextclicked="{!c.nextSection}"
+						onprevclicked="{!c.prevSection}" ocaApp="{!v.ocaRegistration}" aura:id ="ApplicantInformation"/>
+					</aura:if>
+
+					<!--Financing Section -->
+					<aura:if isTrue="{!(v.currentStep == 'Financing')}"> 
+						<c:gc_oca_Financing screenName="{!v.currentStep}" index="{!index}" currentIndex="{!v.currentIndex}" progressStepper="{!v.progressStepper}" onnextclicked="{!c.nextSection}"
+						onprevclicked="{!c.prevSection}" aura:id ="Financing"/>
+					</aura:if>
+
+					<!--Review and Submit Section -->
+					<aura:if isTrue="{!(v.currentStep == 'Sign and Submit')}"> 
+						<c:gc_oca_reviewsubmit screenName="{!v.currentStep}" index="{!index}" currentIndex="{!v.currentIndex}" onnextclicked="{!c.nextSection}"
+							onprevclicked="{!c.goBack}" oneditClicked="{!c.jumpToSection}" aura:id ="SignandSubmit"/> 
+					</aura:if>
+
+				</aura:iteration> 
+					<aura:set attribute="else">
+						<c:GC_OCA_Completed ocaRegistration="{!v.ocaRegistration}"/>
+					</aura:set>
+				</aura:if>
+				<aura:if isTrue="{!v.savingForm}">
+					<lightning:spinner alternativeText="Loading" size="x-large"/>
+				</aura:if>
+
+		
+			</div> 
+        
+		</c:GC_CC_Progress_Stepper> 
+        
+    </div>	
+
+</aura:component>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PH_Potential_0_30_PD_Contract_List</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6</booleanFilter>
+    <columns>Account__c</columns>
+    <columns>NAME</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Pot_0_30_Rental__c</columns>
+    <columns>Pot_Past_Due_Total__c</columns>
+    <columns>Collection_Case_Open__c</columns>
+    <columns>Collection_Case_Status__c</columns>
+    <columns>Collection_Promise_to_Pay_Date__c</columns>
+    <columns>Collection_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>startsWith</operation>
+        <value>MY_</value>
+    </filters>
+    <filters>
+        <field>Pot_0_30_Rental__c</field>
+        <operation>notEqual</operation>
+        <value>CNY 0</value>
+    </filters>
+    <filters>
+        <field>Pot_31_60_Rental__c</field>
+        <operation>equals</operation>
+        <value>CNY 0</value>
+    </filters>
+    <filters>
+        <field>Pot_61_90_Rental__c</field>
+        <operation>equals</operation>
+        <value>CNY 0</value>
+    </filters>
+    <filters>
+        <field>Pot_91_120_Rental__c</field>
+        <operation>equals</operation>
+        <value>CNY 0</value>
+    </filters>
+    <filters>
+        <field>Pot_121_Rental__c</field>
+        <operation>equals</operation>
+        <value>CNY 0</value>
+    </filters>
+    <label>MY-Potential 0-30 PD Contract List</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>MY_Collection_Group</group>
+    </sharedTo>
+</ListView>

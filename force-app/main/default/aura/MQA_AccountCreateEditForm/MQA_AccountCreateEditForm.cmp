@@ -1,0 +1,87 @@
+<aura:component description="MQA_AccountCreateEditForm" controller="TA_MQA_AccountCreateEditController" access="global">
+
+    <aura:attribute name="accountId" type="Id"/>
+    <aura:attribute name="acc" type="Account" default="{ 'sobjectType' : 'Account' }"/>
+    <aura:attribute name="mode" type="String" default="edit"/>
+    <aura:attribute name="accountTypeOptions" type="List" default="[]"/>
+    <aura:attribute name="dealerAccountName" type="String"/>
+    <aura:attribute name="countryOptions" type="List" default="[]"/>
+    <aura:attribute name="stateOptions" type="List" default="[]"/>
+    <!--the isRequired attribute is used to solve the required fields issue -->
+    <aura:attribute name="isRequired" type="Boolean" default="true" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    
+    <lightning:layout multipleRows="true">
+        <lightning:layoutItem size="12">
+            <aura:if isTrue="{!equals('create', v.mode)}">
+                <h3 class="sub-section">
+                    {!$Label.c.MQA_Account_Type}
+                </h3>
+                <lightning:radioGroup name="newAccountTypeRBG"
+                                      class="horizontalRBG"
+                                      options="{!v.accountTypeOptions}"
+                                      value="{!v.acc.Business_Type__c}"
+                                      disabled="{!equals('edit', v.mode)}"/>
+                <h3 class="sub-section">
+                    <aura:if isTrue="{!equals(v.acc.Business_Type__c, 'Business')}">
+                        {!$Label.c.MQA_QApp_Business_Details}
+                        <aura:set attribute="else">
+                            {!$Label.c.MQA_QApp_Individual_Details}
+                        </aura:set>
+                    </aura:if>
+                </h3>
+                <aura:if isTrue="{!not(equals(null, v.dealerAccountName))}">
+                    <lightning:input type="text"
+                                     label="{!$Label.c.Dealer}"
+                                     readonly="true"
+                                     value="{!v.dealerAccountName}"/>
+                </aura:if>
+			</aura:if>
+            <aura:if isTrue="{!equals(v.acc.Business_Type__c, 'Business')}">
+                <lightning:input type="text"
+                                 label="{!$Label.c.MQA_Business_Name}"
+                                 required="{!v.isRequired}"
+                                 value="{!v.acc.Name}" />
+                <aura:set attribute="else">
+                    <lightning:input type="text"
+                                     label="{!$Label.c.MQA_Customer_Name}"
+                                     required="{!v.isRequired}"
+                                     value="{!v.acc.Name}"/>
+                </aura:set>
+            </aura:if>
+            
+            <aura:if isTrue="{!equals('create', v.mode)}">
+            <lightning:input type="text"
+                             label="{!$Label.c.MQA_First_Name}"
+                             required="{!v.isRequired}"
+                             value="{!v.acc.FirstName}"/>
+            <lightning:input type="text"
+                             label="{!$Label.c.MQA_Last_Name}"
+                             required="{!v.isRequired}"
+                             value="{!v.acc.LastName}"/>
+
+            </aura:if>
+            <h3 class="sub-section">
+                {!$Label.c.MQA_Address} 
+            </h3>
+           <lightning:inputAddress class="addressInput"
+                                    countryLabel="{!$Label.c.MQA_Country}"
+                                    streetLabel="{!$Label.c.MQA_Address}"
+                                    cityLabel="{!$Label.c.MQA_City}"
+                                    provinceLabel="{!$Label.c.MQA_State}"
+                                    postalCodeLabel="{!$Label.c.MQA_Postal_Code}"
+                                    country="{!v.acc.BillingCountry}"
+                                    street="{!v.acc.BillingStreet}"
+                                    city="{!v.acc.BillingCity}"
+                                    province="{!v.acc.BillingState}"
+                                    postalCode="{!v.acc.BillingPostalCode}"
+                                    countryOptions="{!v.countryOptions}"
+                                    provinceOptions="{!v.stateOptions}"
+                                    required="{!v.isRequired}"
+            /> 
+        </lightning:layoutItem>   
+    </lightning:layout>
+</aura:component>

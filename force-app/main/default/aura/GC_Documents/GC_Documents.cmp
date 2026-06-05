@@ -1,0 +1,58 @@
+<aura:component controller="GC_FN_DocumentsController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId,force:hasSObjectName" access="global" >
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+    
+    
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="contract" type="Contract_c__c" default="{}"/>
+    <aura:attribute name= "userCountry" type="String"/>
+    <aura:attribute name="prefixMessage" type="String"/>
+    <aura:attribute name="suffixMessage" type="String"/>
+    <aura:attribute name="linkLabel" type="String"/>
+    <aura:attribute name="DocumentsData" type="object"/>    
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+    <aura:attribute name="columns" type="List" access="private"/>
+    <aura:attribute name="defaultSortbyColumn" type="string" default="DateLastModified"/>
+    
+    <aura:handler name="init" action="{!c.init}" value="{!this}"/>
+    <aura:handler name="sortData" event="c:GC_CC_DataTable_Events" action="{!c.sortData}" />
+    <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}" />    
+    
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    
+    <c:GC_PageHeader title="{! $Label.c.GC_Documents }" buttonTitle="{! $Label.c.GP_View_All }" buttonLink="/gc-contracts" />
+    
+    <div class="slds-col slds-size_1-of-1 section">
+        <br/>
+        <h3 class="title"><ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> - <ui:outputText class="strong" value="{!v.contract.Name}" /></h3>
+        <h4 class="company"><ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> - <ui:outputText value="{!v.contract.Account__r.Name}" /></h4>
+    </div>
+    <aura:if isTrue="{!v.DocumentsData.length > 0}">
+         <aura:if isTrue="{!$Browser.isAndroid}">
+				{!$Label.c.GC_Androidpdfmessage}
+            </aura:if>
+        <c:GC_CC_DataTableClientSide aura:id="documentsTable"
+                                     ShowSearch="false"
+                                     ShowPagination="false"
+                                     ShowTitle="true"
+                                     Title="{!$Label.c.GC_Documents}"
+                                     IsLoading="{!v.IsLoading}"
+                                     pagesize="5"
+                                     Columns="{!v.columns}"
+                                     Data="{!v.DocumentsData}"
+                                     sortedBy="{#v.defaultSortbyColumn}"
+                                     sortedDirection="desc"                                   
+                                     />
+        <aura:set attribute="else">
+            {!v.prefixMessage}&nbsp;
+        	<a href="javascript:void(0);" onclick="{!c.goToContactSupport}">{!v.linkLabel}</a>&nbsp;
+        	{!v.suffixMessage}    
+        </aura:set>
+        <br/><br/>
+        <aura:if isTrue="{!v.userCountry == 'BR'}">
+           {!$Label.c.GC_FN_BrazilMessage} {!$Label.c.GC_FN_Please_Contact}&nbsp;<a onclick="{!c.goToContactSupport}">{!$Label.c.GC_FN_Customer_Service} </a>&nbsp;{!$Label.c.GC_FN_Assistance} 
+           <aura:set attribute="else"> 
+        {!$Label.c.GC_FN_Footer_Message}&nbsp;{!$Label.c.GC_FN_Please_Contact}&nbsp;<a onclick="{!c.goToContactSupport}">{!$Label.c.GC_FN_Customer_Service} </a>&nbsp;{!$Label.c.GC_FN_Assistance}
+         </aura:set>
+    </aura:if> 
+    </aura:if>
+</aura:component>

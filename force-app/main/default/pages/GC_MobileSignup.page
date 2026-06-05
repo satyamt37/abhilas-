@@ -1,0 +1,934 @@
+<apex:page id="loginPg"
+           title="{!$Label.Page_Login}"
+           controller="GC_B2C_SigninController"
+           language="{!langSelect}"
+           showHeader="false" 
+           sidebar="false" 
+           standardStylesheets="false" 
+           lightningStyleSheets="true"
+           applyBodyTag="false"
+           applyHtmlTag="false"
+           cache="false"
+           expires="500" 
+           docType="html-5.0"
+           >
+        
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="apple-itunes-app" content="app-id=1486858283"/>
+    <apex:includeScript value="{!$Resource['libphonenumberjsmax']}"/>
+    <!--<apex:includeScript value="{!$Resource.libphonenumberjsmax}"/>
+    <apex:includeScript value="{!$Resource.Smart_Banner_Jquery}"/> 29182 -->
+    <script type="text/javascript">
+        $(function(){
+            // Hide banner
+            $('#smb-close').click(function(){
+                $('#smartabanner').slideUp();
+                /// Or 
+                //$('#smartabanner').fadeOut(500);
+            });
+            
+            var ua = navigator.userAgent.toLowerCase();
+            var isAndroid = ua.indexOf('android') > -1;
+            
+            if(isAndroid ) {
+                document.getElementById('smartabanner').style.display = "block";
+             }
+        });
+        function showLabel(lblID){
+            if(lblID){
+                let placeholderLbl = document.getElementById(lblID);
+                placeholderLbl.style.display = "block";
+            }
+        }
+    
+        function hideLabel(lblID){
+            if(lblID){
+                let placeholderLbl = document.getElementById(lblID);
+                placeholderLbl.style.display = "none";
+            }
+        }
+        
+        function showValidationErr(inID, errID, msg){
+            if(inID && errID){
+                try{
+                    let ele = document.getElementById(inID);
+                    let errLbl = document.getElementById(errID);
+                    errLbl.innerHTML = msg;
+                    ele.style.borderColor = "red !important";
+                    ele.setCustomValidity(msg);
+                } catch(error){
+                    console.error(error); 
+                }
+            }
+        }
+    
+        function removeValidationErr(inID, errID){
+            if(inID && errID){
+                try{
+                    let ele = document.getElementById(inID);
+                    let errLbl = document.getElementById(errID);
+                    errLbl.innerHTML = '';
+                    ele.style.borderColor = "black";
+                    ele.setCustomValidity('');
+                } catch(error){
+                    console.error(error); 
+                }
+            }
+        }
+      function validateFormoca(elName){
+             //US 10717
+            // validate given name
+            // required
+            if(elName == 'fNameIn'){
+                let fNameVal = document.getElementById('loginPg:signUpFormoca:fNameIn').value;
+                
+                if(fNameVal == null || fNameVal == ''){
+                    showLabel('fNameInLabel');
+                    document.getElementById('loginPg:signUpFormoca:fNameIn').placeholder = '';
+                    showValidationErr('loginPg:signUpFormoca:fNameIn', 'fNameInError', "{!$Label.GC_FieldRequired}");
+                    
+                } else {
+                    removeValidationErr('loginPg:signUpFormoca:fNameIn', 'fNameInError');
+                }
+            } // end first name validation
+            
+            // validate last name
+            // required
+            if(elName == 'lNameIn'){
+                let lNameVal = document.getElementById('loginPg:signUpFormoca:lNameIn').value;
+                
+                if(lNameVal == null || lNameVal == ''){
+                    showLabel('lNameInLabel');
+                    document.getElementById('loginPg:signUpFormoca:lNameIn').placeholder = '';
+                    showValidationErr('loginPg:signUpFormoca:lNameIn', 'lNameInError', "{!$Label.GC_FieldRequired}");
+                    
+                } else {
+                    removeValidationErr('loginPg:signUpFormoca:lNameIn', 'lNameInError');
+                }
+            } // end last name validation
+              
+             if(elName == 'CompanyIn'){
+                let CompanyNameVal = document.getElementById('loginPg:signUpFormoca:CompanyIn').value;
+                
+                if(CompanyNameVal == null || CompanyNameVal == ''){
+                    showLabel('CompanyLabel');
+                    document.getElementById('loginPg:signUpFormoca:CompanyIn').placeholder = '';
+                    showValidationErr('loginPg:signUpFormoca:CompanyIn', 'CompanyInError', "{!$Label.GC_FieldRequired}");
+                    
+                } else {
+                    removeValidationErr('loginPg:signUpFormoca:CompanyIn', 'CompanyInError');
+                }
+            } // end buisness name validation
+             
+            // caldwc7 Userstory: 11115
+
+            // validate email
+            // must match a certain pattern
+            if(elName == 'emailIn'){
+                let emailVal = document.getElementById('loginPg:signUpFormoca:emailIn').value;
+                let mailformat = /^\w+([\.\+-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+                
+                if(emailVal == null || emailVal == ''){
+                    showLabel('emailInLabel');
+                    document.getElementById('loginPg:signUpFormoca:emailIn').placeholder = '';
+                    showValidationErr('loginPg:signUpForm:emailIn', 'emailInError', "{!$Label.GC_FieldRequired}"); //Field Required msg
+                    
+                } else if(!emailVal.match(mailformat)){
+                    showValidationErr('loginPg:signUpFormoca:emailIn', 'emailInError', "{!$Label.GC_InvalidEmail}");
+                } else {
+                    removeValidationErr('loginPg:signUpFormoca:emailIn', 'emailInError');
+                }
+            } // end email validation
+            
+            // validate phone number
+            // this is optional field, but must conform if it is provided
+            if(elName == 'phoneNumIn'){
+                hideLabel('GC_legalStmtPhone');
+                let phoneCodeVal = document.getElementById('phoneCodeIn').value;
+                let phoneNumVal = document.getElementById('loginPg:signUpFormoca:phoneNumIn').value;
+               
+                
+                if(phoneNumVal == null || phoneNumVal == ''){
+                    hideLabel('phoneNumInLabel');
+                    removeValidationErr('loginPg:signUpFormoca:phoneNumIn', 'phoneNumInError');
+                    
+                } else {
+                    try{
+                        let phoneParseResult = new libphonenumber.parsePhoneNumberFromString(phoneNumVal, phoneCodeVal.substring(0,2));
+                        //console.log("phoneParseResult: ", phoneParseResult);
+                        let phoneNumType = phoneParseResult.getType();
+                        let isValidPhone = phoneParseResult.isValid();
+                        //console.log("isValidPhone: " , isValidPhone);
+                        //console.log('phoneNumType ' + phoneNumType);
+                        console.log('phoneNumType Valid: ' + (phoneNumType != "FIXED_LINE_OR_MOBILE" && phoneNumType != "MOBILE" && phoneNumType != "PAGER"));
+                        if (!isValidPhone || (phoneNumType != "FIXED_LINE_OR_MOBILE" && phoneNumType != "MOBILE" && phoneNumType != "PAGER")) {
+                            showValidationErr('loginPg:signUpFormoca:phoneNumIn', 'phoneNumInError', "{!$Label.GC_Mobile_Invalid_Error}");
+                        } else {
+                            removeValidationErr('loginPg:signUpFormoca:phoneNumIn', 'phoneNumInError');
+                        }
+                    } catch(error){
+                        console.error(error);
+                        showValidationErr('loginPg:signUpFormoca:phoneNumIn', 'phoneNumInError', "{!$Label.GC_Mobile_Invalid_Error}");
+                    }
+                } // end of phone input not empty
+            } // end of phone validation
+            
+            
+            // validate legal checkbox
+            // require true
+            let legalChk = document.getElementById('legalIn').checked;
+            if(elName == 'legalIn'){
+                toggleCheckmark();
+                
+                if(!legalChk){
+                    showValidationErr('legalIn', '', "{!$Label.GC_FieldRequired}");
+                } else {
+                    removeValidationErr('legalIn', '');
+                }
+            }
+
+            let fNamev = document.getElementById('loginPg:signUpFormoca:fNameIn').checkValidity();
+            let lNamev = document.getElementById('loginPg:signUpFormoca:lNameIn').checkValidity();
+            let emailv = document.getElementById('loginPg:signUpFormoca:emailIn').checkValidity();
+            let companyv = true;
+            let phoneNumv = {!isPhoneEnabled} ? document.getElementById('loginPg:signUpFormoca:phoneNumIn').checkValidity() : true;
+            let legalv = document.getElementById('legalIn').checkValidity();
+            
+            console.log(
+                'fNameIn ' + JSON.stringify(fNamev) +
+                '. lNameIn ' + JSON.stringify(lNamev) +
+                '. emailIn ' + JSON.stringify(emailv) +
+                '. CompanyIn ' + JSON.stringify(companyv) +
+                '. phoneNumIn ' + JSON.stringify(phoneNumv) +
+                '. legalIn ' + JSON.stringify(legalv)
+            );
+            
+            let isValidoca = (fNamev &&
+                           lNamev &&
+                           companyv&&
+                           emailv &&
+                           phoneNumv &&
+                           legalv
+                          );
+            
+            console.log('isValidoca ' + isValidoca);
+            setIsRegrFormocaValidoca(isValidoca);
+        } 
+    
+    
+        function validateForm(elName){
+            
+            // validate given name
+            // required
+            if(elName == 'fNameIn'){
+                let fNameVal = document.getElementById('loginPg:signUpForm:fNameIn').value;
+                
+                if(fNameVal == null || fNameVal == ''){
+                    showLabel('fNameInLabel');
+                    document.getElementById('loginPg:signUpForm:fNameIn').placeholder = '';
+                    showValidationErr('loginPg:signUpForm:fNameIn', 'fNameInError', "{!$Label.GC_FieldRequired}");
+                    
+                } else {
+                    removeValidationErr('loginPg:signUpForm:fNameIn', 'fNameInError');
+                }
+            } // end first name validation
+            
+            // validate last name
+            // required
+            if(elName == 'lNameIn'){
+                let lNameVal = document.getElementById('loginPg:signUpForm:lNameIn').value;
+                
+                if(lNameVal == null || lNameVal == ''){
+                    showLabel('lNameInLabel');
+                    document.getElementById('loginPg:signUpForm:lNameIn').placeholder = '';
+                    showValidationErr('loginPg:signUpForm:lNameIn', 'lNameInError', "{!$Label.GC_FieldRequired}");
+                    
+                } else {
+                    removeValidationErr('loginPg:signUpForm:lNameIn', 'lNameInError');
+                }
+            } // end last name validation
+              
+            // caldwc7 User Story: 11115
+
+             // validate email 
+            // must match a certain pattern
+            if(elName == 'emailIn'){
+                let emailVal = document.getElementById('loginPg:signUpForm:emailIn').value;
+                let mailformat = /^\w+([\.\+-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+                
+                if(emailVal == null || emailVal == ''){
+                    showLabel('emailInLabel');
+                    document.getElementById('loginPg:signUpForm:emailIn').placeholder = '';
+                    showValidationErr('loginPg:signUpForm:emailIn', 'emailInError', "{!$Label.GC_FieldRequired}"); //Field Required msg
+                    
+                } else if(!emailVal.match(mailformat)){
+                    showValidationErr('loginPg:signUpForm:emailIn', 'emailInError', "{!$Label.GC_InvalidEmail}");
+                } else {
+                    removeValidationErr('loginPg:signUpForm:emailIn', 'emailInError');
+                }
+            } // end email validation
+            
+            // validate phone number
+            // this is optional field, but must conform if it is provided
+            if(elName == 'phoneNumIn'){
+                hideLabel('GC_legalStmtPhone');
+                let phoneCodeVal = document.getElementById('phoneCodeIn').value;
+                let phoneNumVal = document.getElementById('loginPg:signUpForm:phoneNumIn').value;
+                
+                if(phoneNumVal == null || phoneNumVal == ''){
+                    hideLabel('phoneNumInLabel');
+                    removeValidationErr('loginPg:signUpForm:phoneNumIn', 'phoneNumInError');
+                    
+                } else {
+                    try{
+                        let phoneParseResult = new libphonenumber.parsePhoneNumberFromString(phoneNumVal, phoneCodeVal.substring(0,2));
+                        //console.log("phoneParseResult: ", phoneParseResult);
+                        let phoneNumType = phoneParseResult.getType();
+                        let isValidPhone = phoneParseResult.isValid();
+                        //console.log("isValidPhone: " , isValidPhone);
+                        //console.log('phoneNumType ' + phoneNumType);
+                        console.log('phoneNumType Valid: ' + (phoneNumType != "FIXED_LINE_OR_MOBILE" && phoneNumType != "MOBILE" && phoneNumType != "PAGER"));
+                        if (!isValidPhone || (phoneNumType != "FIXED_LINE_OR_MOBILE" && phoneNumType != "MOBILE" && phoneNumType != "PAGER")) {
+                            showValidationErr('loginPg:signUpForm:phoneNumIn', 'phoneNumInError', "{!$Label.GC_Mobile_Invalid_Error}");
+                        } else {
+                            removeValidationErr('loginPg:signUpForm:phoneNumIn', 'phoneNumInError');
+                        }
+                    } catch(error){
+                        console.error(error);
+                        showValidationErr('loginPg:signUpForm:phoneNumIn', 'phoneNumInError', "{!$Label.GC_Mobile_Invalid_Error}");
+                    }
+                } // end of phone input not empty
+            } // end of phone validation
+            
+            
+            // validate legal checkbox
+            // require true
+            let legalChk = document.getElementById('legalIn').checked;
+            if(elName == 'legalIn'){
+                toggleCheckmark();
+                
+                if(!legalChk){
+                    showValidationErr('legalIn', '', "{!$Label.GC_FieldRequired}");
+                } else {
+                    removeValidationErr('legalIn', '');
+                }
+            }
+
+            let fNamev = document.getElementById('loginPg:signUpForm:fNameIn').checkValidity();
+            let lNamev = document.getElementById('loginPg:signUpForm:lNameIn').checkValidity();
+            let emailv = document.getElementById('loginPg:signUpForm:emailIn').checkValidity();
+            let phoneNumv = {!isPhoneEnabled} ? document.getElementById('loginPg:signUpForm:phoneNumIn').checkValidity() : true;
+            let legalv = document.getElementById('legalIn').checkValidity();
+            
+            console.log(
+                'fNameIn ' + JSON.stringify(fNamev) +
+                '. lNameIn ' + JSON.stringify(lNamev) +
+                '. emailIn ' + JSON.stringify(emailv) +
+                '. phoneNumIn ' + JSON.stringify(phoneNumv) +
+                '. legalIn ' + JSON.stringify(legalv)
+            );
+            
+            let isValid = (fNamev &&
+                           lNamev &&
+                           emailv &&
+                           // companyv &&
+                           phoneNumv &&
+                           legalv
+                          );
+            
+            console.log('isValid ' + isValid);
+            setIsRegrFormValid(isValid);
+            
+         }       
+        
+        function fillPhoneCodes(){
+            let countriesList = libphonenumber.getCountries();
+            let countryAndCodeList = [];
+            
+            /* Loop through country list and append country code */
+            countriesList.forEach(function(item) {
+                let countryCode= libphonenumber.getCountryCallingCode(item);
+                let countryAndCode = item + ' (+' + countryCode + ')';
+                
+                countryAndCodeList.push(countryAndCode);
+            });
+            
+            let defaultCountry = '{!localeSelect}';
+            defaultCountry = defaultCountry.split('_')[1];
+            let countryCodeDefault= libphonenumber.getCountryCallingCode(defaultCountry);
+            let countryAndCodeDefault = defaultCountry + ' (+' + countryCodeDefault + ')';
+
+            var list = document.getElementById('phoneCodeIn');
+
+            // write the list, and mark selected on our preferred option
+            countryAndCodeList.forEach(function(item) {
+                var opt = document.createElement("option");
+                opt.text = item;
+                opt.value = item;
+                if(item == countryAndCodeDefault){
+                    opt.selected = true;
+                }
+                list.add(opt);
+            });
+            list.dispatchEvent(new Event('change'));
+        };
+    
+        function delay(varMS){
+            return new Promise(
+                resolve => {setTimeout(() => {resolve(2);}, varMS);}
+            );
+        }
+                        
+        async function handleFillPhoneCodes(){
+            await delay(400);
+            fillPhoneCodes();
+        }
+          function formatPhone(evnt) {
+            let phoneCodeVal = document.getElementById('phoneCodeIn').value;
+            let country = phoneCodeVal.substring(0, 2);
+            let phoneNumVal = document.getElementById('loginPg:signUpForm:phoneNumIn').value;
+                        
+            if (phoneNumVal.length > 3) {
+                if(window.event == 8 || evnt.keyCode == 8 || evnt.charCode == 8){
+                    //do nothing
+                } else {
+                    let phonenum = new libphonenumber.AsYouType(country).input(phoneNumVal);
+                    document.getElementById('loginPg:signUpForm:phoneNumIn').value = (phonenum);                    
+                }
+            }           
+        }
+        
+        function formatPhoneoca(evnt) {
+            let phoneCodeVal = document.getElementById('phoneCodeIn').value;
+            let country = phoneCodeVal.substring(0, 2);
+            let phoneNumVal = document.getElementById('loginPg:signUpFormoca:phoneNumIn').value;
+            
+            
+             if (phoneNumVal.length > 3) {
+                if(window.event == 8 || evnt.keyCode == 8 || evnt.charCode == 8){
+                    //do nothing
+                } else {
+                    let phonenum = new libphonenumber.AsYouType(country).input(phoneNumVal);
+                    
+                    document.getElementById('loginPg:signUpFormoca:phoneNumIn').value = (phonenum);
+
+                }
+            }
+
+        }
+        
+        function toggleCheckmark(){
+            var markobj = document.getElementById('checkmark1');
+            var boxobj = document.getElementById('checkbox1');
+            //var selobj = document.getElementById('loginPg:signUpForm:legalIn');
+            var selobj = document.getElementById('legalIn');
+            
+            if (selobj.checked) {
+                markobj.classList.replace('checkmarkhide', 'checkmarkshow');
+                boxobj.classList.replace('checkboxhide', 'checkboxshow');
+            } else {
+                markobj.classList.replace('checkmarkshow', 'checkmarkhide');
+                boxobj.classList.replace('checkboxshow', 'checkboxhide');
+            }
+        }
+         
+    </script>    
+    
+    <html>
+        <head>
+            <title>{!$Label.Page_Login}</title>
+            <meta charset="utf-8"/>
+            <apex:slds />
+        </head>
+        <div class="smartbanner" id="smartabanner" style="margin-bottom:20%;display:none;">
+            <div class="smartbanner-container">
+                <a href="#" id="smb-close" class="smartbanner-close">&times;</a>
+                <span class="smartbanner-icon"></span>
+                <div class="smartbanner-info">
+                    <div class="smartbanner-title">MyCatFinancial</div>
+                    <div>Caterpillar Inc.</div>
+                    <span>GET - On Google Play store</span>
+                </div>
+                <a href="https://play.google.com/store/apps/details?id=com.cat.fpd.mobile.mycatfinancial&hl=en_IN&gl=US" target="_blank" class="smartbanner-button" style="background-color:#FFCC00;color:black;text-decoration: none;">
+                    <span class="smartbanner-button-text" stye="color:white">View</span>
+                </a>
+            </div>
+        </div>
+        <style>     
+              smartbanner {
+                left:0;top:0;
+                width:100%;
+                height:78px;
+                font-family: "Helvetica Neue", helvetica, arial, sans-serif;
+                background:#fff;
+                overflow:hidden;
+                border-bottom: 1px solid #ccc;
+                margin-bottom: 10px;
+                -webkit-font-smoothing:antialiased;
+                -webkit-text-size-adjust:none;
+            }
+            .smartbanner-container {
+                margin:0 auto;
+            }
+            .smartbanner-close {
+                position:absolute;
+                left:7px;top:7px;
+                display:block;
+                font-family:'ArialRoundedMTBold',Arial;
+                font-size:15px;
+                text-align:center;
+                text-decoration:none;
+                border-radius:14px;
+                -webkit-font-smoothing:subpixel-antialiased;
+                border:0;
+                width:17px;
+                height:17px;
+                line-height:17px;
+                color:#b1b1b3;
+                background:#efefef;
+            }
+            .smartbanner-close:active,.smartbanner-close:hover {
+                color:#333;
+            }
+            .smartbanner-icon{
+                position:absolute;
+                left:30px;
+                top:10px;
+                display:block;
+                width:57px;
+                height:57px;
+                background-color: #fff;
+                background-size:cover;
+                background-image: url("https://play-lh.googleusercontent.com/Gks4ycLe_vA0Y3LeknqjbHypGJ0fg6EtByrJUZ3Z-ez_5WBYBoDYSw9AhjoOPGXTjHXt=s180-rw");
+            }
+            .smartbanner-info{
+                position:absolute;
+                left:98px;
+                top:15px;
+                width:44%;
+                font-size:12px;
+                line-height:1.2em;
+                font-weight:bold;
+                color:#999;
+            }
+            .smartbanner-title {
+                font-size:15px;
+                line-height:17px;
+                color:#000;
+                font-weight:bold;
+            }
+            .smartbanner-button{
+                position:absolute;
+                right:20px;
+                top:24px;
+                //border-bottom:3px solid #b3c833;
+                padding:0 10px;
+                min-width:12%;
+                height:24px;
+                font-size:14px;
+                line-height:24px;
+                text-align:center;
+                font-weight:bold;
+                color:white;
+                background-color:black;
+                text-decoration:none;
+                border-radius:5px;
+                
+            }
+            .smartbanner-button:hover {
+                //background-color: #c1d739;
+                //border-bottom:3px solid #8c9c29;
+            }
+            .smartbanner-button-text {
+                text-align:center;
+                display:block;
+                padding:0 5px;
+            }       
+            .stackContainer{
+                background-image: url({!$Resource['GC_ManageAcctBannerImg']}); 
+                background-repeat: no-repeat;
+                background-size: cover;
+                background-position-x: calc(100% - 20px); 
+                text-align: center;
+                width: 100%;
+            }
+            
+            .stackContent{
+                width: 30%;
+                height: 100%;
+            }
+            
+            .footerNav a:link{
+                color: white;
+            }
+            
+            .navIcon {
+                position: relative;
+                display: inline-block;
+            }
+            
+            .navIcon .img-top{
+                display: none;
+                position: absolute;
+                top: 0;
+                left: 0;
+                z-index: 9;         
+            }
+            
+            .navIcon:hover .img-top{
+                display: inline;
+            }
+            
+            .slds-modal__content {
+                overflow-y: auto !important;
+                overflow-x: auto;
+            }
+            
+            .primaryButton {
+                background-color: #FFCC00 !important; 
+                color: #000000 !important; 
+                text-transform: uppercase !important; 
+                font-weight: bold !important; 
+                border-radius: 0 !important;
+            }
+            
+            .primaryButton:hover{
+                cursor: pointer;
+                box-shadow: 0px 6px 10px #DCB520;
+            }
+            
+            .outlineButton{
+                background-color: #F6F6FA !important; 
+                color: #000000 !important;
+                text-transform: uppercase !important;
+                font-weight: bold !important;
+                border-radius: 0 !important;
+            }
+            
+            .outlineButton:hover{
+                cursor: pointer;
+                border: 2px solid transparent;
+                box-shadow: 0px 6px 10px #ADAFB2;
+                border: none;
+            }
+           
+            .inputBox {
+                margin-top: 5px !important;     
+                margin-bottom: 6px !important;
+                box-shadow: 0px !important;
+                outline: 0;
+                border-radius: 0px !important;
+                border-width: 0 0 2px !important;
+                border-color: black !important;
+                padding-top:8px; 
+                padding-bottom:8px;
+                font-size: 16px;
+            }
+            
+            .inputBox:focus:valid {
+                border-color: #FFCC00 !important;
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.33);
+            }
+            
+            .inputBox:not(:placeholder-shown):invalid  {
+                border-color: red !important;
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.33);
+            }            
+            
+            .errStyle {
+                margin-bottom: 10px  !important;
+            } 
+            
+           /* Checkbox */ 
+           .check-box {
+                font-family: arial;
+                position: relative;
+                padding-left: 16px;
+                margin-right: 15px;
+                margin-bottom: 12px;
+                font-size: 16px;
+                line-height: 24px;
+                width: 16px;
+                height: 16px;
+                color: #000000;
+                outline: none;
+           }
+           
+            /* Style of the checkmark indicator */
+            .check-box .check-mark:after {
+                left: 6px;
+                top: 2px;
+                width: 5px;
+                height: 10px;
+                border: 1px solid #000000;
+                border-width: 0 2.5px 2.5px 0;
+                -webkit-transform: rotate(45deg);
+                -ms-transform: rotate(45deg);
+                transform: rotate(45deg);
+            }   
+            
+            .check-mark {
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 16px;
+                width: 16px;
+                /*background-color: #FFFFFF;*/
+                border: 1px solid #000000;
+                border-width: 1px;
+                border-radius: 3px;
+            }
+            
+            .check-mark:focus {
+                border: 2px solid #DCB520;
+                outline: none;
+            }
+            
+            .check-box input {
+                position: absolute;
+                opacity: 0;
+                height: 0;
+                width: 0;
+            }
+
+            /* Create the checkmark indicator (hidden when not checked) */
+            .check-mark:after {
+                content: "";
+                position: absolute;
+                /*display: none;*/
+                color: #000000;
+            }
+            
+            .checkmarkhide{display:none;}
+            .checkmarkshow{display:block;}
+            .checkboxhide{background-color: #FFFFFF; border: 1px solid #000000;}
+            .checkboxshow{background-color: #FFCC00;}
+            
+
+            body{
+                overflow-x: auto;
+            } 
+            
+            .bPageBlock{
+                border: 0px !important;
+            }
+            
+            @media only screen and (max-width: 480px) {
+                .popupSyle {
+                    width: 80% !important;
+                }
+            
+                .marginTrays {
+                    margin-left: 0%; 
+                    margin-right: 0%;
+                }
+                
+                .actionFormStyle{
+                    text-align: center;
+                }
+            
+                #mobileActionForm{ display: block;}
+                #desktopActionForm{ display: none;}
+            } /*end mobile*/
+
+            @media only screen and (min-width: 481px) and (max-width: 1023px) {
+                .popupSyle {
+                    width: 40% !important;
+                }
+            
+                .marginTrays {
+                    margin-left: 5%; 
+                    margin-right: 5%;
+                }
+            
+                .actionFormStyle{
+                    background-color: rgba(0, 0, 0, 0.5); 
+                    height:100%; 
+                    width: 40%; 
+                    position:relative;
+                }
+            
+                #desktopActionForm{ display: block;}
+                #mobileActionForm{ display: none;}
+            } /* end tablet*/
+            
+            @media only screen and (min-width: 1024px) {
+                .popupSyle {
+                    width: 35% !important;
+                }
+            
+                .marginTrays {
+                    margin-left: 10%; 
+                    margin-right: 10%;
+                }
+            
+                .actionFormStyle{
+                    background-color: rgba(0, 0, 0, 0.5); 
+                    height:100%; 
+                    width: 30%; 
+                    position:relative;
+                }
+            
+                #desktopActionForm{ display: block;}
+                #mobileActionForm{ display: none;}
+            } /*end desktop*/
+        </style>
+    
+        <body id="pageBodyId" class="slds-scope slds-grid slds-container-fluid" style="background-color:#CCCCCC;  font-family:Arial !important; ">
+
+       <!-- Start SignUp Form Modal -->
+            <apex:outputPanel layout="block" id="signUpModal" >
+                <apex:outputPanel layout="block" id="signUpPB" >
+                    
+                    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" 
+                             aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open" 
+                             style="font-family:Arial !important; color:black !important;">
+                        <div class="slds-modal__container slds-scrollable_x popupSyle" style="height:95%; font-size:16px;">
+                            <apex:form id="signUpForm" style="overflow-y:auto; overflow-x:auto;">                                
+                                <apex:actionRegion id="ar"  >
+                                    
+                                    <header class="slds-modal__header" style="padding:0; border-bottom:0;">
+                                        <div style="background-color:#000000; width:100%; margin-bottom:20px;">
+                                            <apex:image url="{!$Resource.GC_MCF_Logo_Transparent}" alt="label:MCF" style="padding:10px 0px 10px 0px;"/>
+                                        </div>
+                                        <h4 id="modal-heading-01" class="slds-modal__title slds-hyphenate slds-text-heading_large" 
+                                            style="font-weight:bold; font-family:Arial !important; color:#000000;">{!$Label.GC_Register}</h4>
+                                    </header>
+                                    
+                                    <!-- todo: how to capture tabindex inside modal? https://www.lightningdesignsystem.com/components/modals/#Expected-markup-->
+                                    <div id="modal-content-id-1" class="slds-modal__content slds-p-around_medium">
+                                        <apex:outputPanel rendered="true" id="pgblk">
+                                            <div id="fNameInLabel" style="display:none; ">*{!$Label.GP_First_Name}</div>
+                                            <apex:inputText id="fNameIn" value="{!fName}" html-placeholder="*{!$Label.GP_First_Name}" 
+                                                            label="*{!$Label.GP_First_Name}" alt="{!$Label.GP_First_Name}"
+                                                            tabindex="1" required="true"
+                                                            onkeydown="showLabel('fNameInLabel')"
+                                                            onblur="validateForm('fNameIn')"
+                                                            styleClass="inputBox" style="width:99%"/>
+                                            <div id="fNameInError" style="color:red"></div>
+                                            <br/>
+                                            
+                                            <div id="lNameInLabel" style="display:none;">*{!$Label.GP_Last_Name}</div>
+                                            <apex:inputText id="lNameIn" value="{!lName}" html-placeholder="*{!$Label.GP_Last_Name}" 
+                                                            label="*{!$Label.GP_Last_Name}" alt="{!$Label.GP_Last_Name}" 
+                                                            tabindex="2" required="true"
+                                                            onkeydown="showLabel('lNameInLabel')"
+                                                            onblur="validateForm('lNameIn')"
+                                                            styleClass="inputBox" style="width:99%"/>
+                                            <div id="lNameInError" style="color:red"></div>
+                                            <br/>
+                                            
+                                           
+                                            
+                                            <div id="emailInLabel" style="display:none;">*{!$Label.GP_Email_Addr}</div>
+                                            <apex:input id="emailIn" value="{!email}" type="email" html-placeholder="*{!$Label.GP_Email_Addr}" 
+                                                            label="*{!$Label.GP_Email_Addr}" alt="{!$Label.GP_Email_Addr}"
+                                                            tabindex="3" required="true"
+                                                            onkeydown="showLabel('emailInLabel')"
+                                                            onblur="validateForm('emailIn')"
+                                                            styleClass="inputBox" style="width:99%"/>
+                                            <div id="emailInError" class="errStyle" style="color:red;"></div>
+                                            <br/>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel rendered="{!isPhoneEnabled}" id="pgbk">
+                                            <script>
+                                                handleFillPhoneCodes();
+                                            </script>
+                                            
+                                            <apex:inputHidden value="{!phoneCode}" id="hidPhoneCode"/> 
+                                            <div id="phoneNumInLabel" style="display:none;">{!$Label.GC_MobilePhone}</div>
+                                            <div class="slds-grid slds-gutters slds-grid_vertical-align-center" style="">
+                                                <select id="phoneCodeIn" onchange="document.getElementById('{!$Component.hidPhoneCode}').value = this.value;"
+                                                        multiselect="false" size="1" tabindex="4" label="{!$Label.GC_MobilePhone}"  
+                                                        style="outline:0; border-width: 0 0 2px !important; box-shadow:0px !important; background-color:white; padding-bottom:8px;
+                                                               border-radius:0px !important; border-color:black !important; margin-top:6px; margin-left:0.75rem;" 
+                                                        styleClass="inputBox slds-col slds-size_2-of-12">
+                                                    <option value="" label=""></option>
+                                                </select>
+                                                <div class="slds-col slds-size_1-of-12"></div>
+
+                                                <apex:inputText id="phoneNumIn" value="{!phoneNum}" html-placeholder="{!$Label.GC_MobilePhone}"
+                                                                tabindex="5" required="false" label="{!$Label.GC_MobilePhone}" alt="{!$Label.GC_MobilePhone}"
+                                                                onfocus="showLabel('GC_legalStmtPhone');" 
+                                                                onkeydown="showLabel('phoneNumInLabel');"
+                                                                onblur="validateForm('phoneNumIn');"
+                                                                onkeyup="formatPhone(event);"
+                                                                styleClass="inputBox slds-col" style="text-align:baseline; width:70% !important; margin-right:1.2rem;"/>
+                                            </div> <!-- end phone field parts division -->
+                                            <div id="phoneNumInError" class="errStyle" style="color:red;"></div>
+                                            <br/>
+                                            <div id="GC_legalStmtPhone" style="display:none;">
+                                                <p style="color:#000000 !important;">{!$Label.GC_legalStmtPhone}</p>
+                                            </div>
+                                            <br/>
+                                        </apex:outputPanel>
+                                        
+                                        
+                                        <p style="color:#000000 !important;">{!$Label.GC_LegalStmt1}{!$Label.GC_LegalStmt2}</p>                                   
+                                        <br/>
+                                        <br/>
+
+                                        <label id="checkbox1" class="check-box checkboxhide" tabindex="-1">
+                                            <input  id="legalIn" type="checkbox" tabindex="6" required="true" 
+                                                    selected="{!isLegalChk}" value="false"
+                                                    onchange="validateForm('legalIn')" 
+                                                    rerender="falsenone"/>
+                                            <span id="checkmark1" class="check-mark checkmarkhide" tabindex="6"></span>
+                                        </label>
+                                        
+                                        <b>
+                                            <apex:outputText style="color:#000000 !important;">*{!$Label.GC_LegalAgree1}</apex:outputText>
+                                            <apex:commandLink target="_blank" action="{!promoNavigate}" value="{!$Label.GC_LegalAgree2}"
+                                                              tabindex="9" immediate="true">
+                                                <apex:param name="promoTargetURL" assignTo="{!promoTargetURL}" value="{!legaltermsURL}"/>
+                                                <apex:param name="promoTargetParam" assignTo="{!promoTargetParam}" value="#terms"/>
+                                            </apex:commandLink>
+                                            <apex:outputText style="color:#000000 !important;">&nbsp;{!$Label.GC_LegalAgree3}&nbsp;</apex:outputText>
+                                            <apex:commandLink target="_blank" action="{!promoNavigate}" value="{!$Label.GC_LegalAgree4}"
+                                                              tabindex="9" immediate="true">
+                                                <apex:param name="promoTargetURL" assignTo="{!promoTargetURL}" value="{!websiteppurl}"/>
+                                                <apex:param name="promoTargetParam" assignTo="{!promoTargetParam}" value="#dataprivacy"/>
+                                            </apex:commandLink>
+                                            <apex:outputText style="color:#000000 !important;">&nbsp;{!$Label.GC_LegalAgree5}&nbsp;</apex:outputText>
+                                            <apex:commandLink target="_blank" action="{!promoNavigate}" value="{!$Label.GC_LegalAgree6}"
+                                                              tabindex="9" immediate="true">
+                                                <apex:param name="promoTargetURL" assignTo="{!promoTargetURL}" value="{!legalstatementurl}"/>
+                                                <apex:param name="promoTargetParam" assignTo="{!promoTargetParam}" value=""/>
+                                            </apex:commandLink>
+                                        </b>
+                                    </div>
+ 
+                                    <footer class="slds-modal__footer">
+                                        <apex:outputPanel id="btnPanel">
+                                            <apex:commandLink value="{!$Label.GC_CA_CancelBtn}" action="{!closeSignUpModal}" rerender="signUpModal" tabindex="7"
+                                                              styleClass="slds-button slds-button_brand outlineButton" immediate="true"
+                                                              style="border: 1px solid black;"/>
+                                            <!--{!isRegrFormValid}-->
+                                            <apex:commandButton id="submitBtn" value="{!$Label.GC_Continue}" action="{!submitSignUp}" tabindex="8" 
+                                                                disabled="{!!isRegrFormValid}" reRender="submitBtn" immediate="true"
+                                                                style=""
+                                                                styleClass="slds-button slds-button_neutral {!IF(isRegrFormValid ,'primaryButton','')}" >
+                                                                                            
+
+                                            </apex:commandButton>
+                                            <apex:actionFunction name="setIsRegrFormValid" action="{!setIsRegrFormValid}"  reRender="btnPanel">
+                                                <apex:param name="isValidForm" assignTo="{!isValid}" value=""/>
+                                            </apex:actionFunction>
+                                        </apex:outputPanel>
+                                    </footer>
+                                    
+                                </apex:actionRegion>
+                            </apex:form>
+                        </div>
+                    </section>
+                    <div class="slds-backdrop slds-backdrop_open"></div>
+                    
+                </apex:outputPanel>
+            </apex:outputPanel>
+            <!-- End SignUp Form Modal -->
+
+
+ </body>  <!-- end page-->
+    </html>
+
+</apex:page>

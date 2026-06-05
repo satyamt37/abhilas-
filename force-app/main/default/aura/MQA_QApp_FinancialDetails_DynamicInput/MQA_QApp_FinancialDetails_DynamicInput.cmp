@@ -1,0 +1,214 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    1/16/19
+ - @group
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 1/16/19     dbacher
+ - 1/15/2021   dkhamele
+ -->
+<aura:component description="MQA_QApp_FinancialDetails_DynamicInput">
+  <aura:attribute name="inputSettings" type="Object" />
+  <aura:attribute name="inputValue" type="String" />
+  <aura:attribute name="otherValue" type="String" />
+  <aura:attribute name="isRequired" type="Boolean" default="false" />
+  <aura:attribute name="subTypeOptions" type="List" access="private" />
+
+  <!--MNB 12/14/2020 US -->
+  <aura:attribute
+    name="quoteWrapper"
+    type="Object"
+    description="Wrapper object for Opp or Quote Template"
+  />
+  <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+  <aura:method
+    name="runValidation"
+    action="{!c.handleValidation}"
+    access="PUBLIC"
+  />
+
+  <!-- SKHAN - 5836 -->
+  <aura:if isTrue="{!v.inputSettings.databaseField == 'SkipPayment'}">
+    <label class="slds-form-element__label">
+      <span class="">{!v.inputSettings.fieldLabel}</span>
+    </label>
+    <div class="slds-grid slds-wrap">
+      <aura:iteration items="{!v.inputSettings.choices}" var="option">
+        <aura:if isTrue="{! option.value != 'DEFAULT'}">
+          <div class="slds-size--1-of-4">
+            <lightning:input
+              aura:id="paySkipCheckboxes"
+              onchange="{!c.checkboxChanged}"
+              type="checkbox"
+              name="{!option.label}"
+              value="{!option.value}"
+              label="{!option.label}"
+            />
+          </div>
+        </aura:if>
+      </aura:iteration>
+    </div>
+    <aura:set attribute="else">
+      <!--MNB 12/14/2020 -->
+      <aura:if isTrue="{!v.inputSettings.fieldType == 'Free Form – Amount'}">
+        <lightning:input
+          aura:id="dynamicInput"
+          type="text"
+          step="1"
+          name="{!v.inputSettings.fieldLabel}"
+          required="{!v.isRequired}"
+          readonly="{!v.inputSettings.isReadOnly}"
+          maxlength="{!v.inputSettings.maxLength}"
+          min="0"
+          value="{!v.otherValue}"
+          label="{!v.inputSettings.fieldLabel}"
+          placeholder="{!v.isRequired == true ? '* ' + v.inputSettings.fieldLabel : v.inputSettings.fieldLabel }"
+          variant="label-hidden"
+          ariaLabel="{!v.inputSettings.fieldLabel}"
+          onchange="{!c.itemsChange}"
+          onblur="{!c.handleOnBlur}"
+          onfocus="{!c.removeCurrencyCodeFromAmount}"
+        />
+      </aura:if>
+
+      <aura:if isTrue="{!v.inputSettings.fieldType == 'Free Form – Percent'}">
+        <lightning:input
+          aura:id="dynamicInput"
+          type="number"
+          formatter="percent-fixed"
+          step="0.01"
+          name="{!v.inputSettings.fieldLabel}"
+          required="{!v.isRequired}"
+          readonly="{!v.inputSettings.isReadOnly}"
+          maxlength="{!v.inputSettings.maxLength}"
+          min="0"
+          max="100"
+          value="{!v.inputValue}"
+          placeholder="{!v.isRequired == true ? '* ' + v.inputSettings.fieldLabel : v.inputSettings.fieldLabel }"
+          variant="label-hidden"
+          label="{!v.inputSettings.fieldLabel}"
+          ariaLabel="{!v.inputSettings.fieldLabel}"
+          onchange="{!c.checkLength}"
+          onfocus="{!c.onFieldFocus}"               
+        />
+      </aura:if>
+
+      <aura:if
+        isTrue="{!v.inputSettings.fieldType == 'Free Form – Amount or Percent'}"
+      >
+        
+    <aura:if
+        isTrue="{!v.
+                inputSettings.isReadOnly}"
+      >
+           
+			<lightning:input
+              disabled="true"
+                  name="{!v.inputSettings.fieldLabel}"
+                  value="{!v.inputValue}"
+              label="{!v.inputSettings.fieldLabel}"
+                  
+            />
+
+           
+          </aura:if> 
+       <aura:if
+        isTrue="{!!v.inputSettings.isReadOnly}"
+      >
+           
+        <lightning:layout>
+          <lightning:layoutItem flexibility="auto">
+            <aura:if
+              isTrue="{!v.inputSettings.fieldSubType == $Label.c.MQA_Percent}"
+              ><lightning:layoutItem flexibility="auto">
+                <lightning:input
+                  aura:id="dynamicInput"
+                  type="number"
+                  formatter="percent-fixed"
+                  step="0.01"
+                  name="{!v.inputSettings.fieldLabel}"
+                  required="{!v.isRequired}"
+                  readonly="{!v.inputSettings.isReadOnly}"
+                  maxlength="{!v.inputSettings.maxLength}"
+                  min="0"
+                  max="100"
+                  value="{!v.inputValue}"
+                  placeholder="{!v.isRequired == true ? '* ' + v.inputSettings.fieldLabel : v.inputSettings.fieldLabel }"
+                  variant="label-hidden"
+                  label="{!v.inputSettings.fieldLabel}"
+                  ariaLabel="{!v.inputSettings.fieldLabel}"
+                  onchange="{!c.checkLength}"
+                  onblur="{!c.handlePercentageBlur}"
+          	      onfocus="{!c.onFieldFocus}"               
+                />
+              </lightning:layoutItem>
+              <aura:set attribute="else">
+                <lightning:input
+                  aura:id="dynamicInput"
+                  type="text"
+                  step="1"
+                  name="{!v.inputSettings.fieldLabel}"
+                  required="{!v.isRequired}"
+                  readonly="{!v.inputSettings.isReadOnly}"
+                  maxlength="{!v.inputSettings.maxLength}"
+                  min="0"
+                  value="{!v.otherValue}"
+                  placeholder="{!v.isRequired == true ? '* ' + v.inputSettings.fieldLabel : v.inputSettings.fieldLabel }"
+                  variant="label-hidden"
+                  label="{!v.inputSettings.fieldLabel}"
+                  ariaLabel="{!v.inputSettings.fieldLabel}"
+                  onblur="{!c.handleOnBlur}"
+                  onfocus="{!c.removeCurrencyCodeFromAmount}"
+                  onchange="{!c.checkLength}"
+                />
+              </aura:set>
+            </aura:if>
+          </lightning:layoutItem>
+
+          <lightning:layoutItem class="alignRight slds-align-bottom">
+            <lightning:radioGroup
+              name="{!v.inputSettings.fieldLabel + 'AAFPRadioGroup'}"
+              options="{!v.subTypeOptions}"
+              value="{!v.inputSettings.fieldSubType}"
+              type="button"
+              onchange="{!c.timeFrameChanged}"
+            />
+          </lightning:layoutItem>
+        </lightning:layout>
+          </aura:if>
+          
+      </aura:if> 
+
+      <aura:if isTrue="{!v.inputSettings.fieldType == 'Choice'}">
+        <lightning:combobox
+          aura:id="dynamicInput"
+          name="{!v.inputSettings.fieldLabel}"
+          required="{!v.isRequired}"
+          readonly="{!v.inputSettings.isReadOnly}"
+          label="{!v.inputSettings.fieldLabel}"
+          value="{!v.inputValue}"
+          options="{!v.inputSettings.choices}"
+          variant="{!empty(v.inputValue)?'label-hidden':''}"
+          placeholder="{! '* ' + v.inputSettings.fieldLabel}"
+        />
+      </aura:if>
+
+      <aura:if isTrue="{!v.inputSettings.fieldType == 'Other'}">
+        <lightning:input
+          aura:id="dynamicInput"
+          name="{!v.inputSettings.fieldLabel}"
+          required="{!v.isRequired}"
+          readonly="{!v.inputSettings.isReadOnly}"
+          maxlength="{!v.inputSettings.maxLength}"
+          label="{!v.inputSettings.fieldLabel}"
+          value="{!v.inputValue}"
+        />
+      </aura:if>
+    </aura:set>
+  </aura:if>
+</aura:component>

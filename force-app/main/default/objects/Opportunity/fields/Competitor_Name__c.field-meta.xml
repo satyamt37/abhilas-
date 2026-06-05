@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Competitor_Name__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>Search for and select the relevant competitor.  If competitor not found, select other, and add competitor details to Competitor Offer Details</inlineHelpText>
+    <label>Competitor Name</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>ou cannot create a New Competitor in this field, please use the Other Competitor Name field</errorMessage>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Competitor Account Type, Local Competitor Account Type</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Opportunities (Competitor Name)</relationshipLabel>
+    <relationshipName>CompetitorOpportunities</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

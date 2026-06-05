@@ -1,0 +1,70 @@
+<aura:component access="global" controller="LDS_CallCenterConsole_AppController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction">
+    <lightning:utilityBarAPI aura:id="utilitybar" />
+    <lightning:navigation aura:id="navService"/>
+    <lightning:workspaceAPI aura:id="workspace"/>
+	
+    <aura:attribute name="CaseId" type="String" access="private"/>
+    <aura:attribute name="AccountId" type="String" />
+    <aura:attribute name="objectName" type="string" default="Case"/>
+    <aura:attribute name='accCheckAlert' type='String' default='{!$Label.c.FPD_CallCenterCon_Account_Object_Error}' />
+    <aura:attribute name='QuickTextMap1' type="Map" default="{}" />
+    <aura:attribute name='QuickTextMap' type="Map" default="{}" />
+    <aura:attribute name= "allowQuickText" type="boolean" default = "false" />
+    <aura:attribute name='saveButtonLabel' type='String' default='{!$Label.c.FPD_CallCenterCon_SaveButton}' />
+
+    
+    <!-- Loading Spinner while field values load -->
+    <aura:attribute name="NotLoaded" type="boolean" default="True"/>
+    
+    <!-- Loading Spinner -->
+    <aura:if isTrue="{!v.NotLoaded}">
+        <div aura:id="spinnerId" class="slds-spinner_container">
+            <div class="slds-spinner--brand  slds-spinner slds-spinner--large slds-is-relative" role="alert">
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+    </aura:if>
+    
+    <div class="slds-p-around_medium">
+        <lightning:recordEditForm aura:id="Buyout_Case"  
+                                  objectApiName="Case"
+                                  recordTypeId="012F0000000rlHnIAI"
+                                  onsubmit="{!c.handleSubmit}"
+                                  onsuccess="{!c.handleSuccess}"
+                                  onerror="{!c.handleErrors}">
+            
+            <lightning:inputField aura:id="Field_BuyoutCase_Type" fieldName="Type"/>
+            <lightning:inputField aura:id="Field_BuyoutCase_Sub_Type" fieldName="Sub_Type__c"/>
+            <lightning:inputField aura:id="Field_BuyoutCase_Origin" fieldName="Origin"/>
+            <lightning:inputField aura:id="Field_BuyoutCase_Requested_By" fieldName="Requested_By__c"/>
+            <lightning:inputField aura:id="Field_BuyoutCase_Amount_Due" fieldName="Amount_Due__c"/>
+            <lightning:inputField aura:id="Field_BuyoutCase_Date_Due" fieldName="Date_Due__c" />
+            <lightning:inputField aura:id="Field_BuyoutCase_Description" fieldName="Description"/>
+            <lightning:layout >
+                <lightning:layoutItem>
+                    <lightning:icon iconName="standard:quip" size="small" onclick="{!c.showQuickText}" title="Quick Text"/>
+                </lightning:layoutItem>
+                <aura:if isTrue="{!v.allowQuickText}" >
+                    <lightning:layoutItem padding="horizontal-small">
+                        <lightning:select value="Quick Text" onchange="{!c.fillComment}">       
+                            <option value="">Choose one...</option>
+                            <aura:iteration items="{!v.QuickTextMap}" var="ind" indexVar="key">
+                                <option value="{!ind.value}">
+                                    {!ind.key}
+                                </option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </lightning:layoutItem>
+                </aura:if>
+            </lightning:layout>
+            <lightning:layoutItem padding="around-small">
+            <lightning:button aura:id="submitSave" type="submit" variant="brand"
+                              label="{!v.saveButtonLabel}" title="{!v.saveButtonLabel}"
+                              class="slds-m-right_large" /> <!--onclick="{!c.clickSave}"-->
+            </lightning:layoutItem>
+        </lightning:recordEditForm>
+    </div>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+</aura:component>

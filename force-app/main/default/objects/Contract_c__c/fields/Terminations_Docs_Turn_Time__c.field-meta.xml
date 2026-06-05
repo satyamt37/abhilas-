@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Terminations_Docs_Turn_Time__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISNULL(Termination_Docs_Generated__c),Manual_Termination_Docs_Created__c - Last_Cash_Applied_Date__c,IF(!ISNULL(Manual_Termination_Docs_Created__c) 
+&amp;&amp; Manual_Termination_Docs_Created__c &gt; Termination_Docs_Generated__c,Manual_Termination_Docs_Created__c - Last_Cash_Applied_Date__c,Termination_Docs_Generated__c - 
+Last_Cash_Applied_Date__c))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Difference between the last date cash was applied to this contract and system or manual termination docs generated date</inlineHelpText>
+    <label>Terminations Docs Turn Time</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

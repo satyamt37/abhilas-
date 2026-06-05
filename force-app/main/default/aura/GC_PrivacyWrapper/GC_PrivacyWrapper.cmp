@@ -1,0 +1,27 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_PrivacyController"> 
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}"/>
+
+	<div aura:id="privacyWrapper" class="slds-m-left_large slds-m-right_large">
+		<div aura:id="privacyLinkSection" >
+			<div class="slds-m-top_medium slds-m-bottom_medium">
+				<b>{!$Label.c.GP_Privacy_Statement}</b>
+			</div>
+
+			<div class="slds-m-top_medium slds-m-bottom_large">
+				{!$Label.c.GP_ClickLink} 
+            	<a aura:id="privacylink" onclick="{!c.showPrivacy}" >&nbsp;{!$Label.c.GP_ClickLink1}</a>
+        	</div>
+		</div>
+		<div aura:id="privacyDetailSection" class="hidden">
+			<c:GC_Privacy/>
+		</div>
+		<div class="slds-grid slds-wrap slds-m-top_large slds-m-bottom_medium" aura:id="privacyActionLinks">	
+			<lightning:button aura:id="btnAgree" variant="brand"
+			                  label="{!$Label.c.GP_Agree}" title="{!$Label.c.GP_Agree}"
+			                  onclick="{!c.redirectTologinCustomerNew}" class="slds-m-right_large"/> 
+			<lightning:button aura:id="btnDecline" variant="neutral"
+			                  label="{!$Label.c.GP_Decline}" title="{!$Label.c.GP_Decline}"
+			                  onclick="{!c.redirectToLoginPage}" class="slds-m-left_large"/> 			
+	 	</div>
+	 </div>
+</aura:component>

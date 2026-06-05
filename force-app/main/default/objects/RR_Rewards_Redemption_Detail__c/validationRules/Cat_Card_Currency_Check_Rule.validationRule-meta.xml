@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cat_Card_Currency_Check_Rule</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(RR_Cat_Card_Corp_Account__c &lt;&gt; null, TEXT(CurrencyIsoCode) &lt;&gt; TEXT( RR_Cat_Card_Corp_Account__r.CurrencyIsoCode ))</errorConditionFormula>
+    <errorMessage>Currency should be same as Corporate Cat Card currency.</errorMessage>
+</ValidationRule>

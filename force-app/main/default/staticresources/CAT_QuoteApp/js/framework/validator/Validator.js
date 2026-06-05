@@ -1,0 +1,1 @@
+define(["toolbox"],function(a){return Toolbox.Base.extend({name:"",validate:function(a){return new ValidatorResponse(!1,"default validator used")}})});

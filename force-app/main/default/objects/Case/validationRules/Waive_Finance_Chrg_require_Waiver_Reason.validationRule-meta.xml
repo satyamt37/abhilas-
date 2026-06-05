@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Waive_Finance_Chrg_require_Waiver_Reason</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+Enforce_Validation_Rules__c,
+(Waiver_Reason__c= &quot;&quot;),
+ISPICKVAL(Type, &quot;Waive Finance Charges&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Waiver_Reason__c</errorDisplayField>
+    <errorMessage>Type Waive Finance Charges require Waiver Reason</errorMessage>
+</ValidationRule>

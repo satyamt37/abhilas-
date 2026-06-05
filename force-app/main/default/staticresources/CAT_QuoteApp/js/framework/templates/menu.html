@@ -1,0 +1,17 @@
+<nav class="cat-mainNav">
+  <div class="h3"><%- bundle.welcomeMenu %><%if(model!=null){%>  <%- model.firstName %> <%}%></div>
+  <ul id="menulist" class="nav navbar-nav">
+      <li class="active" data-action="homeView"><a href="#"><span class="icon-home"></span><span class="menulabel-align fontSize15"><%- bundle.homeMenu %></span></a></li>
+      <li data-action="quoteLandingView"><a href="#"><span class="icon-copywhite"></span><span class="menulabel-align fontSize15"><%- bundle.createQuoteMenu %></span></a></li>
+      <%if(model!=null){%>
+      <% if(model.role=="DealerAdmin"){%>
+      <li data-action="availabletemplatesView"><a href="#"><span class="cat-createQuoteIco glyphicon glyphicon-list-alt"></span><span class="menulabel-align fontSize15"><%- bundle.createTemplateMenu %></span></a></li>
+      <%}}%>
+      <li data-action="accountView"><a href="#"><span class="icon-contactwhite"></span><span class="menulabel-align fontSize15"><%- bundle.existingAccountsMenu %></span></a></li>
+      <li data-action="existingQuoteView"><a href="#"><span class="icon-contactwhite"></span><span class="menulabel-align fontSize15"><%- bundle.existingQuotesMenu %></span></a></li>
+      <li data-action="cookieView"><a href="#"><i class="fa fa-circle-o-notch"></i><span class="menulabel-align fontSize15"><%- bundle.cookieMenu %></span></a></li>
+      <li data-action="userSettingsView"><a href="#"><span class="icon-settings"></span><span class="menulabel-align fontSize15"><%- bundle.userSettingsMenu %></span></a></li>
+      <li data-action="faqView"><a href="#"><span class="icon-help"></span><span class="menulabel-align fontSize15"><%- bundle.faqMenu %></span></a></li>
+      <li data-action="logout"><a href="#"><span class="icon-power"></span><span class="menulabel-align fontSize15"><%- bundle.logoutMenu %></span></a></li>
+  </ul>
+</nav>

@@ -1,0 +1,1 @@
+define({US:",",RUSSIA:" ",JAPAN:",",CANADA:",",UK:",",OMAN:",",CHILE:",",PERU:",",UAE:",",AUSTRALIA:" ",default:","});

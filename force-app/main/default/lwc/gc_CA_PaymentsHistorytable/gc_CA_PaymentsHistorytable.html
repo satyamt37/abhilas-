@@ -1,0 +1,29 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date     Jan 2023
+ - @group 
+ -
+ - @description
+ - This Component is used in Transactions page  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - Jan 2023     CAT FI Perficient(Sanfiya Begum)          Initial Creation - User Story -31555 
+ -->
+
+<template>
+    <div>
+        <lightning-formatted-text value={labels.pendingtransactions} class="containerTitle"></lightning-formatted-text>
+    </div>
+     <!--If False then it's Statement-->
+        <template if:false={isInvoiceCall}>
+          <c-gc-_-c-a-_-data-table-generic accdata={paymentHistoryData} load-spinners={loadSpinners} column-list={staementColumnsList1} is-search={isSearch}>
+          </c-gc-_-c-a-_-data-table-generic>
+       </template>
+       <!--If True then it's Invoice-->
+       <template if:true={isInvoiceCall}>
+            <c-gc-_-c-a-_-data-table-generic accdata={paymentHistoryData} load-spinners={loadSpinners} column-list={invoiceColumnsList1} is-search={isSearch}>
+            </c-gc-_-c-a-_-data-table-generic>
+       </template>    
+</template>

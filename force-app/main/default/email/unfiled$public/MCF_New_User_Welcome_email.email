@@ -1,0 +1,88 @@
+<messaging:emailTemplate subject="{!$Label.GC_MCF_Welcome_Email_Subject}" recipientType="User" relatedToType="TA_Country__c" language="{!recipient.LocaleSidKey}">
+    <messaging:htmlEmailBody >
+        <!--<div style="margin-top: 20px;margin-bottom: 40px; margin-left:20px;margin-right:20px; border: 4px solid orange; padding-left: 1px;padding-top: 1px;">-->
+            <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180801-53400-21045" style="width: 100%; height: 20%; align: center;" />
+            <br/>
+            <apex:outputpanel rendered="{!recipient.LocaleSidKey == 'ja'}">
+                     <p> {!recipient.LastName} {!recipient.FirstName} {!$Label.UWET_Dear},</p>
+            </apex:outputpanel>
+            <apex:outputpanel rendered="{!recipient.LocaleSidKey != 'ja'}">
+                     <p> {!$Label.UWET_Dear} {!recipient.FirstName},</p>
+            </apex:outputpanel>
+            <p> {!$Label.UWET_Welcome}
+            <br/>
+            <br/>
+            {!$Label.UWET_Login}
+            <br/>
+            <br/>
+            {!$Label.UWET_Your} <a href="{!recipient.Username}"> {!recipient.Username}.</a> {!$Label.UWET_LoginAt} <a href= "mycatfinancial.com"> mycatfinancial.com.</a>
+            <br/>
+            <br/>
+            </p>
+            <p>
+            {!$Label.UWET_Automatedmessage} {!relatedTo.GP_SupportPhone__c}.
+            </p>
+            <br/>
+           
+           
+         <!--   <!--<apex:component access="global"> -->
+            <br/>
+    <img style="width: 100%; height: 4px; align: center;" src="http://cat-advertising.s3.amazonaws.com/Financial/ZiftTemplates/footer_bar.jpg"/>
+   
+    <div>  
+   
+        <table width="100%">
+            <tbody>
+            <tr align="right">
+                <td>
+                    <table>
+                        <tr>
+                            <td>
+                                <a href="https://www.facebook.com/CatFinancial" target="_blank" rel="noopener noreferrer" style="margin-left: 1.5em;padding-left: 0;">
+                                    <img width="29" height="29" src="http://go.catfinancial.com/l/176182/2018-01-10/5lnjm/176182/29824/Facebook_Black.png"/>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="https://www.linkedin.com/company/caterpillar-financial" target="_blank" rel="noopener noreferrer" style="margin-left: 1.5em;padding-left: 0;">
+                                    <img width="29" height="29" src="http://go.catfinancial.com/l/176182/2018-01-10/5lnjp/176182/29826/LinkedIn_Black.png"/>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="https://twitter.com/CatFinancial" target="_blank" rel="noopener noreferrer" style="margin-left: 1.5em;padding-left: 0;">
+                                    <img width="29" height="29" src="http://go.catfinancial.com/l/176182/2018-01-10/5lnjr/176182/29828/Twitter_Black.png"/>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="https://www.youtube.com/user/CatFinancial" target="_blank" rel="noopener noreferrer" style="margin-left: 1.5em;padding-left: 0;">
+                                    <img width="29" height="29" src="http://go.catfinancial.com/l/176182/2018-01-10/5lnjt/176182/29830/YouTube_Black.png"/>
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+   
+        <div style="clear:both;font-size:0;"></div>
+    </div>
+    <div style="text-align: center;font-size:10px;font-family:'Arial',sans-serif;color: #8C8C8C;margin-top: 0px;">
+        <p>{!$Label.UWET_CatFinancialCustomer}</p>
+        <p>{!$Label.UWET_Privacy} <a href="mycatfinancial.com/s/gc-privacynotice?language={!recipient.Email_Language_Code__c}">{!$Label.UWET_DataPrivacyStatement} </a>
+ <p> </p> 
+            <apex:outputText value="©️ {0} " escape="true">
+                <apex:param value="{!TEXT(YEAR(TODAY()))}"/>
+            </apex:outputText>
+            {!$Label.UWET_CompanyAddress}
+        </p>
+    </div>  
+   
+<!--</apex:component>--
+           
+            -- SFDC TEST -->
+           
+      <!--<c:GC_MCF_Email_Footer />  -->  
+       
+       
+    </messaging:htmlEmailBody>
+</messaging:emailTemplate>

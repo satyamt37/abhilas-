@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CEA_Legal_Open_Cases</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>Case_Age_Days__c</columns>
+    <columns>OWNER_NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Collections</value>
+    </filters>
+    <filters>
+        <field>Source_Database__c</field>
+        <operation>equals</operation>
+        <value>DE_CFSHS_OU,DE_CFSHA_OU,DE_CFSHG_OU,DE_CLLGR_OU</value>
+    </filters>
+    <filters>
+        <field>Sub_Type__c</field>
+        <operation>equals</operation>
+        <value>Legal,Legal Hold,Legal - OCA,Legal other,Legal Review</value>
+    </filters>
+    <label>CEA-Legal Open Cases</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+    </sharedTo>
+</ListView>

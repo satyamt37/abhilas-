@@ -1,0 +1,55 @@
+<template>
+    
+        <lightning-layout multiple-rows="true">
+            <lightning-layout-item size="12" padding="around-small" class="header">
+                <lightning-formatted-rich-text value={labels.headerContent}></lightning-formatted-rich-text>
+            </lightning-layout-item>
+        </lightning-layout>
+        
+            <lightning-layout horizontal-align="space" class={floatTile}> <!---classs="slds-m-top-medium wrap-cls"-->
+                <template lwc:if={showRetailTile}>
+                    <lightning-layout-item  size="5" class="section-passive tile1" onclick={serviceSelectionHandler} name="tile1">
+                        
+                        <div class="float-container noHover slds-p-around--small">
+                            <div class="float-icon">
+                                <div><img src={serviceImageResourceTile2} width="30" height="20"/> </div>
+                            </div>
+                            <div class="float-label">
+                                <lightning-formatted-rich-text value={labels.equipFinancingHeader}></lightning-formatted-rich-text>
+                            </div>
+                        </div>
+                        <div class="slds-m-top--medium slds-p-around--medium">
+                            <lightning-formatted-rich-text value={equipFinancingContentStr}></lightning-formatted-rich-text>
+                        </div>
+                    
+                    </lightning-layout-item>
+                </template>
+                <template lwc:if={shoCatcardTile}>
+                    <lightning-layout-item  size="5" class="section-passive tile2" onclick={serviceSelectionHandler} name="tile2">
+                        
+                        <div class="float-container noHover slds-p-around--small">
+                            <div class="float-icon">
+                                <div><img src={serviceImageResourceTile1} width="30" height="20"/> </div>
+                            </div>
+                            <div class="float-label">
+                                <lightning-formatted-rich-text value={labels.catCardHeader}></lightning-formatted-rich-text>
+                            </div>
+                        </div>
+                        <div class="slds-m-top--medium slds-p-around--medium">
+                            <lightning-formatted-rich-text value={catCardContentStr}></lightning-formatted-rich-text>
+                        </div>
+                    
+                    </lightning-layout-item>
+                </template>
+            </lightning-layout>
+        
+        <lightning-layout horizontal-align="space" class="slds-m-around--large">
+          <!--  <button class="slds-button slds-button_brand nxt-btn" onclick={navigateToApplication}>{labels.actionButton}</button>-->
+          <button class="slds-button slds-button_brand nxt-btn" onclick={openModal}>{labels.actionButton}</button>
+
+        </lightning-layout>  <!--at line 50 {displaydealertncmodel} -->
+        <template lwc:if={displaydealertncmodel}>
+          <c-gc_oca_dealertermsandcondition ocarec ={ocaRec} ></c-gc_oca_dealertermsandcondition>
+            </template>
+          
+</template>

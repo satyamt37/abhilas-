@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Start_or_End_Date_not_in_the_Future</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(Actual_Start__c &gt; NOW(), Actual_Completion__c &gt; NOW())</errorConditionFormula>
+    <errorMessage>Actual Start or Actual Completion Dates cannot be set to a Future Date</errorMessage>
+</ValidationRule>

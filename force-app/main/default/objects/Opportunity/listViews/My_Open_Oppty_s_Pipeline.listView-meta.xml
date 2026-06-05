@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Open_Oppty_s_Pipeline</fullName>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>Dealer_Code__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>OPPORTUNITY.AMOUNT</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>OPPORTUNITY.PROBABILITY</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>CS_Transaction_ID__c</columns>
+    <columns>DealerSalesRep__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>OPPORTUNITY.STAGE_NAME</field>
+        <operation>notEqual</operation>
+        <value>Closed Won,Closed Lost,Closed No Sale,Cancelled,Closed - No Sale of Cat Equipment,Duplicate/Error,Canceled in Capital Stream,Capital Stream,Cancelled in Capitalstream</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Opportunity.Standard_Opportunity_Record_Type</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.CLOSE_DATE</field>
+        <operation>greaterThan</operation>
+        <value>11/1/2022</value>
+    </filters>
+    <label>My Open Oppty&apos;s - Pipeline</label>
+</ListView>

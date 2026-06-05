@@ -1,0 +1,62 @@
+<aura:component access="global" implements="forceCommunity:availableForAllPageTypes" controller="GC_OnlineCreditAppController">
+	<aura:attribute name="ocaRegistration" type="Online_Credit_Application__c" default="{ Name : '0' }"/>
+	<aura:attribute name="dealerLocatorURL" type="String"/>
+	<aura:attribute name="checkStatusURL" type="String" default="/mycatfinancial/s/gc-oca-tab"/>
+	<aura:handler name="init" value="{!this}" action="{!c.init}"/>
+
+	<h2 class="slds-text-heading_medium">
+		<lightning:formattedRichText value="{! $Label.c.GC_Application_Submitted }"/>
+	</h2>
+	<p class="sub-summary">
+		<lightning:formattedRichText value="{! format($Label.c.GC_Application_Reference_Number, v.ocaRegistration.Name) }"/>
+	</p>
+
+	<div class="sub-body">
+		<lightning:button class="large" variant="brand" label="{! $Label.c.GC_Print_A_Copy }" onclick="{!c.goToOCA}"/>
+
+		<h4 class="slds-p-top_large slds-text-heading_small">{! $Label.c.GC_OCA_NextSteps }</h4>
+		<p>
+			<lightning:formattedRichText value="{! format($Label.c.GC_Credit_Application_Check_Status_URL, v.checkStatusURL) }"/>
+		</p>
+		<br/>
+		<p>
+			<lightning:formattedRichText value="{! $Label.c.GC_Watch_For_Email_Confirmation }"/>
+		</p>
+		<br/>
+		<p>
+			<lightning:formattedRichText value="{! $Label.c.GC_Once_Received }"/>
+		</p>
+		<br/>
+		<p>
+			<lightning:formattedRichText value="{! $Label.c.GC_OCA_Complete_DealerCopy }"/>
+		</p>
+		<br/>
+		<p>
+			<strong>{!v.ocaRegistration.Opportunity__r.Dealer__r.Name}</strong>
+			<br/>
+			<lightning:formattedAddress
+					street="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingStreet}"
+					city="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingCity}"
+					province="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingState}"
+					postalCode="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingPostalCode}"
+			/>
+			<lightning:formattedPhone value="{!v.ocaRegistration.Opportunity__r.Dealer__r.Phone}" />
+			<br/>
+			<lightning:formattedUrl value="{!v.ocaRegistration.Opportunity__r.Dealer__r.Website__c}"
+			                        target="_blank"
+			/>
+		</p>
+		<br/>
+		<p>
+			<lightning:formattedUrl value="{!v.dealerLocatorURL}"
+			                        label="{! $Label.c.GC_DealerLocatorLinkText }"
+			                        target="_blank"
+			/>
+		</p>
+	</div>
+	<div class="slds-grid slds-wrap">
+		<div class="slds-col slds-size_1-of-1">
+			<lightning:button class="slds-m-top_medium" label="{! $Label.c.GC_Back_To_Home}" onclick="{!c.goToHome}" />
+		</div>
+	</div>
+</aura:component>

@@ -1,0 +1,18 @@
+<apex:component id="footerComponent">
+<!--Footer-->
+<apex:outputPanel rendered="{!IF($CurrentPage.parameters.renderAs=='PDF','false','true')}">
+<div class="footer">
+    <div class="wrapper">
+        <p>&copy; {!$Label.copy_right}</p>
+        <a href="CP_Privacy?showButtons=false" class="centerLink">{!$Label.Privacy_Statement}</a>
+        <ul class="footerUl">
+            <li><a href="https://www.facebook.com/CatFinancial" target="_blank"><apex:image url="{!URLFOR($Resource.CP_Styles, 'images/facebookIcon.png')}"/></a></li>
+            <li><a href="https://twitter.com/CatFinancial" target="_blank"><apex:image url="{!URLFOR($Resource.CP_Styles, 'images/twitterIcon.png')}"/></a></li>
+            <li><a href="https://www.youtube.com/user/CatFinancial" target="_blank"><apex:image url="{!URLFOR($Resource.CP_Styles, 'images/youtubeIcon.png')}"/></a></li>            
+        </ul>
+    </div>
+    <div class="clear"></div>
+</div>
+</apex:outputPanel>
+<!--End footer-->
+</apex:component>

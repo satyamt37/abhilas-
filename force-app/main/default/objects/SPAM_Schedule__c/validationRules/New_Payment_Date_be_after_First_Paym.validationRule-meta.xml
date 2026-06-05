@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Payment_Date_be_after_First_Paym</fullName>
+    <active>true</active>
+    <description>New payment should be after First Payment Sold Date.</description>
+    <errorConditionFormula>Perfect_Pay_Date__c  &lt;  Contract__r.First_Customer_Payment_Sold_Date__c</errorConditionFormula>
+    <errorDisplayField>Perfect_Pay_Date__c</errorDisplayField>
+    <errorMessage>New payment Date should be after First Payment Sold Date mentioned at Contract Level</errorMessage>
+</ValidationRule>

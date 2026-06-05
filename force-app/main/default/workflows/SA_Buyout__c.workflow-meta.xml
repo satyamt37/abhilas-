@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Caculate_Contract_Net_Sale_Proceeds</fullName>
+        <field>Def_Net_Sale_Proceeds__c</field>
+        <formula>Sale_Net__c</formula>
+        <name>Caculate Contract Net Sale Proceeds</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Calc_Contract_Total_Cost</fullName>
+        <field>Def_Total_Costs__c</field>
+        <formula>Asset_Recovery_and_Transport_Fee__c + Repairs_and_Storage__c + Legal__c</formula>
+        <name>Calc Contract Total Cost</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Calculate_Contract_Legal_Expenses</fullName>
+        <field>Legal_Expenses__c</field>
+        <formula>Legal__c</formula>
+        <name>Calculate Contract Legal Expenses</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Calculate_Deficiency_Buyout</fullName>
+        <field>Deficiency_Buyout__c</field>
+        <formula>SA_Man_Pre_Sale_Buyout__c</formula>
+        <name>Calculate Deficiency Buyout</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Calculate_Overage_Amount</fullName>
+        <field>Overage_Amount__c</field>
+        <formula>0</formula>
+        <name>Calculate Overage Amount</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Calculate_Repo_Expenses</fullName>
+        <field>Repo_Expenses__c</field>
+        <formula>Asset_Recovery_and_Transport_Fee__c + Repairs_and_Storage__c</formula>
+        <name>Calculate Contract Repo Expenses</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Deficiency_Balance</fullName>
+        <field>Deficiency_Balance__c</field>
+        <formula>SA_Man_Total_Buyout__c</formula>
+        <name>Set Deficiency Balance</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Deficiency_Balance_to_Zero</fullName>
+        <field>Deficiency_Balance__c</field>
+        <formula>0</formula>
+        <name>Set Deficiency Balance to Zero</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Overage_Amount_to_Total_Buyout</fullName>
+        <field>Overage_Amount__c</field>
+        <formula>SA_Man_Total_Buyout__c</formula>
+        <name>Set Overage Amount to Total Buyout</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <rules>
+        <fullName>Pursue Deficiency Set to True</fullName>
+        <actions>
+            <name>Caculate_Contract_Net_Sale_Proceeds</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Calc_Contract_Total_Cost</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Calculate_Contract_Legal_Expenses</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Calculate_Deficiency_Buyout</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Calculate_Repo_Expenses</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>SA_Buyout__c.Pursue_Deficiency__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Total Buyout greater than 0</fullName>
+        <actions>
+            <name>Calculate_Overage_Amount</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Set_Deficiency_Balance</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>SA_Buyout__c.SA_Man_Total_Buyout__c</field>
+            <operation>greaterThan</operation>
+            <value>0</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Total Buyout less than 0</fullName>
+        <actions>
+            <name>Set_Deficiency_Balance_to_Zero</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Set_Overage_Amount_to_Total_Buyout</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>SA_Buyout__c.SA_Man_Total_Buyout__c</field>
+            <operation>lessThan</operation>
+            <value>0</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

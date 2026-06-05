@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>France_Customers_250k_Net_Invest_AHW</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>CCAN__c</columns>
+    <columns>Cust_Number_of_Contracts__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>FR_CFFS_OU,FR_CRFS_OU</value>
+    </filters>
+    <filters>
+        <field>Total_Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>EUR 250000</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Unison_Customer_Account_Type</value>
+    </filters>
+    <label>France Customers &gt;250k Net Invest</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <group>France</group>
+    </sharedTo>
+</ListView>

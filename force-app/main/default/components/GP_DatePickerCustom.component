@@ -1,0 +1,82 @@
+<apex:component >
+<apex:attribute name="lessYears" type="integer" required="true" description="Years (positive integer) to subtract from Current Year"/>
+<apex:attribute name="plusYears" type="integer" required="true" description="Years (positive integer) to add to Current Year"/>
+<apex:attribute name="nearDates" type="boolean" required="true" description="For near dates, exception for month of December if 30 days falls into the next year"/>
+<apex:attribute name="userLocale" type="string" required="false" description="Identification of UserLocale to determine date format in validateWithin60Days"/>
+<apex:attribute name="dateFormat" type="string" required="false" description="Identification of UserLocale to determine date format in validateWithin60Days"/>
+<script type="text/javascript">
+function validateWithin60Days(field) {
+
+    var selectedDate = new Date($(field).val());
+    var locale = '{!userLocale}';
+    
+    if(locale.toLowerCase() == 'en_ca' || locale.toLowerCase() == 'es_mx'){
+        var dateString = $(field).val();
+        var day = dateString.substring(0,2);
+        var month = dateString.substring(3,5);
+        var year = dateString.substring(6,10);
+        
+        var formatedDate = month + "/" + day + "/" + year;
+        selectedDate = new Date(formatedDate);
+    }
+    
+        
+    var currentDate = new Date();
+    var differenceDays = new Date(selectedDate - currentDate) / 1000 / 60 / 60 / 24;
+    if (differenceDays >= 61) {
+        displayDialog(field);
+    }
+}
+
+function displayDialog(field){
+        $("#dialog-confirm").dialog({
+            resizable: false,
+            height: 140,
+            modal: true,
+            buttons: {
+                "{!$Label.Set_to_Maximum}": function() {
+                    $(this).dialog("close");
+                    $(field).val(getMaximumDate());
+                },
+                Cancel: function() {
+                    $(field).val('');
+                    $(this).dialog("close");
+                }
+            }
+        });
+}
+
+function getMaximumDate(){
+    var newDate = new Date();
+    newDate.setDate(new Date().getDate() + 60);
+    
+    var month = newDate.getMonth()+1;
+    var day = newDate.getDate();
+    
+    var formattedDate = month +"/" + day +"/" + newDate.getFullYear();
+    return formattedDate;
+}
+
+
+$(document).ready(function(){
+    if ($('#calYearPicker').length) {
+        var currentDate = new Date();
+        var currentYear = currentDate.getFullYear();
+        var currentMonth = currentDate.getMonth();
+        var nextMonth = (currentMonth === 11 ? 0 : currentMonth + 1); 
+        var startYear = currentYear - {!lessYears};
+        var endYear;
+        if({!nearDates}){
+            endYear = (currentMonth === 11 ? currentYear + 1 : currentYear);        
+        } else {
+            endYear =  currentYear + {!plusYears};
+        }
+        $("#calYearPicker option").remove();
+        for(var i = startYear; i <= endYear; i++){
+            $("#calYearPicker").append("<option value='" + i +"'>" + i + "</option>");
+        }
+    }
+    $('#calYearPicker').css("width","70px");        
+});
+</script>
+</apex:component>

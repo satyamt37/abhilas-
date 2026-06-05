@@ -1,0 +1,708 @@
+/*
+MCF UI: princmr - Removing UniversLTStd font and moving towards Arial
+@font-face {
+    font-family: 'UniversLTStd-Cn';
+    src: url('/resource/GC_Fonts/UniversLTStd-Cn.otf') format('opentype');
+}
+@font-face {
+    font-family: 'UniversLTStd-BoldCn';
+    src: url('/resource/GC_Fonts/UniversLTStd-BoldCn.otf') format('opentype');
+}
+*/
+
+@font-face {
+    font-family: "Soleil", Arial, sans-serif;
+}
+
+#page-container {
+  position: relative;
+  min-height: 100vh;
+}
+
+#content-wrap {
+  padding-bottom: 45px;    /* Footer height */
+}
+
+#footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 45px;     
+}
+
+@media only screen and (max-width: 768px) {
+    #content-wrap {
+  		padding-bottom: 38px;    /* Footer height */
+	}
+    
+    #footer {
+        height: 38px; 
+    }
+}
+
+/* princmr - temp removing for footer fix
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  min-height: 100%;
+}
+*/
+
+.slds-theme_alert-texture {
+    background-color: #fff !important;
+    background-image: none !important;
+    border-bottom: 1px solid #000 !important;
+}
+
+
+.forceCommunitySearchBox .search-wrapper .search-button{
+    background-color:#ffcc00;  
+    text-transform: uppercase;
+    color: #000;
+}
+
+.siteforceServiceBody .siteforceContentArea {
+    padding: 20px;
+}
+
+/*
+ALM 2758: Zach Roberts, Blocks all content in the fields except for the first field.
+*/
+article.content .forcePageBlockSectionRow ~ .forcePageBlockSectionRow{
+    display:none;
+}
+
+/*
+ALM 2758: Zach Roberts, Hides the field labels
+*/
+.test-id__field-label{
+    display:none;
+}
+
+/*
+ALM 2758: Zach Roberts,Force Article title to Black Font. Fix for mobile.
+*/
+.selfServiceArticleHeaderDetail{
+    color: black !important;
+}
+
+/*
+ALM 2758: Josh Morse, Fixes text and thumbs icon spacing, enabling word wrapping.
+*/
+.forceKnowledgeArticleThumbVote .slds-media__body {
+    padding-right: 150px;
+    white-space: normal;
+  	text-overflow: unset;
+}
+
+
+#ServiceCommunityTemplate.siteforceServiceBody .cHeaderLine {
+   padding: 40px 0; 
+   background: #060606 !important;
+}
+
+.siteforceServiceBody .cHeaderOverlay {
+    /*
+	MCF UI: princmr - Updating header background color to new standard
+	*/
+    /*background: #333333 !important;*/
+    background: #060606 !important;
+    height: inherit;
+}
+
+.siteforceServiceBody .siteforceContentArea .forceCommunityTileMenu .tileMenuItemList .tileMenuItemCard {
+    padding: 0;
+    margin: 0;
+}
+
+.siteforceServiceBody .siteforceContentArea .forceCommunityTileMenu .forceCommunityTileMenuItem  {
+    max-width: none;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    box-shadow: none;
+}
+.pdfsty{
+font-family:Helvetica;font-size: 14px;background:#36aeea;color: #ffffff;border: solid #36aeea 1px;padding-left:30px;padding-right:30px;padding-top:5px;padding-bottom:5px;margin-left:5px;
+}
+.siteforceServiceBody .siteforceSldsTwoCol84Layout [data-region-name="sidebar"],
+.siteforceSldsTwoCol84SidebarFeaturedLayout [data-region-name="sidebar"],
+.siteforceSldsTwoCol84SidebarFeaturedLayout [data-region-name="featured"] {
+    padding-left: 50px;
+}
+
+.siteforceSldsTwoCol48Layout [data-region-name="sidebar"] {
+    padding-right: 20px;
+}
+
+.siteforceServiceBody .cNavBarCon{
+    display: none;
+}
+
+
+.bodyMenuMobile .gc-cc-custom-menu {
+  display: block;
+  /* MCF UI: princmr - setting top val to move nav below black header */
+  top: 80px;
+}
+
+.slds-theme_shade, .slds-theme--shade {
+    background-color: rgba(51,51,51,0.1);
+    border: 1px solid rgba(51,51,51,0.1);
+}
+
+.slds-box {
+    border-radius: 0px;
+}
+
+/* Added by DP for Buttons */
+.slds-button_brand {background-color:#FFCC00; color:#000000; font-weight: 550; border: 2px solid transparent; transition: background 200ms ease-out, color 200ms ease-out, border 200ms ease-out;}
+.slds-button_brand:hover, .slds-button_brand:focus, .slds-button_brand:active  {background-color:#FFCC00; border:2px solid transparent; color:#000000;box-shadow: 0px 6px 10px #FFCC00}
+.slds-button_brand:focus, .slds-button_brand:active { box-shadow:0px 6px 10px #DCB520;}
+.slds-button_brand[disabled] {background-color:#FFDF68; color:#26292E; border: 1px solid transparent; opacity: 0.5}
+.slds-button_brand[disabled]:hover {box-shadow:none;}
+.slds-button_neutral {background-color:#000000; color:#ffffff; font-weight: 550; border: 2px solid transparent; transition: background 200ms ease-out, color 200ms ease-out, border 200ms ease-out;}
+.slds-button_neutral:hover, .slds-button_neutral:focus, .slds-button_neutral:active  {background-color:#000000; border:2px solid transparent; color:#ffffff;box-shadow: 0px 6px 10px #000000}
+.slds-button_neutral:focus, .slds-button_neutral:active { box-shadow:0px 6px 10px #000000;}
+.slds-button_neutral[disabled], .slds-button_neutral[disabled]:hover {background-color:#cccccc!important; color:#ffffff!important; border: 2px solid transparent;opacity: 0.5}
+.slds-button_neutral[disabled]:hover {box-shadow:none;}
+.slds-button_outline-brand {background-color:#FFFFFF; color:#000000; font-weight: 550; border: 2px solid #000000; transition: background 200ms ease-out, color 200ms ease-out, border 200ms ease-out;}
+.slds-button_outline-brand:hover, .slds-button_outline-brand:focus, .slds-button_outline-brand:active  {background-color:/*#1E1F22*/ #FFFFFF; border:2px solid transparent; color:#43485C;box-shadow: 0px 6px 10px #ADAFB2}
+.slds-button_outline-brand[disabled], .slds-button_outline-brand[disabled]:hover {background-color:#ffffff!important; color:#43485C!important; border: 1px solid #43485C; opacity:0.5}
+.slds-button_outline-brand[disabled]:hover {box-shadow:none;}
+.slds-button_outline-brand:focus, .slds-button_outline-brand:active {box-shadow:0px 6px 10px #ADAFB2;}
+.slds-button_destructive {background-color:#B00E0E; color:#ffffff; font-weight: 550; border: 2px solid transparent; transition: background 200ms ease-out, color 200ms ease-out, border 200ms ease-out;}
+.slds-button_destructive:hover, .slds-button_destructive:focus, .slds-button_destructive:active  {background-color:/*#1E1F22*/ #B00E0E; border:2px solid transparent; color:#ffffff;box-shadow: 0px 6px 10px #B00E0E}
+.slds-button_destructive[disabled], .slds-button_destructive[disabled]:hover {background-color:#F5D0D1!important; color:#ffffff!important; border: 2px solid #F5D0D1;opacity: 0.5}
+.slds-button_destructive[disabled]:hover {box-shadow:none;}
+.slds-button_destructive:focus, .slds-button_destructive:active {box-shadow:0px 6px 10px #B00E0E;}
+
+.selfServiceBaseArticleList .loadmore {font-family: "Soleil", Arial, sans-serif !important;background-color:#FFFFFF; color:#000000; font-weight: 550; border: 2px solid #000000; transition: background 200ms ease-out, color 200ms ease-out, border 200ms ease-out;}
+.selfServiceBaseArticleList .loadmore:hover,.selfServiceBaseArticleList .loadmore:focus,.selfServiceBaseArticleList .loadmore:active {background-color:#FFFFFF; border:2px solid transparent; color:#43485C;box-shadow: 0px 6px 10px #ADAFB2}
+.selfServiceBaseArticleList .loadmore:focus,.selfServiceBaseArticleList .loadmore:active { border: 2px solid #000000;box-shadow:none;}
+
+.slds-modal_prompt .slds-button_neutral { font-family: "Soleil", Arial, sans-serif; height: 40px;line-height: 1.875rem;background-color:#FFCC00; color:#000000; font-weight: 550; border: 2px solid transparent; transition: background 200ms ease-out, color 200ms ease-out, border 200ms ease-out;}
+.slds-modal_prompt .slds-button_neutral:hover, .slds-modal_prompt .slds-button_neutral:focus, .slds-modal_prompt .slds-button_neutral:active   {background-color:#FFCC00; border:2px solid transparent; color:#000000;box-shadow: 0px 6px 10px #FFCC00}
+.slds-modal_prompt .slds-button_neutral:focus, .slds-modal_prompt .slds-button_neutral:active  { border: 2px solid #FFCC00; box-shadow:none;}
+.slds-modal_prompt .slds-button_neutral[disabled], .slds-modal_prompt .slds-button_neutral[disabled]:hover {background-color:#FFDF68; color:#26292E; border: 1px solid transparent; opacity: 0.5}
+.slds-modal_prompt .slds-button_neutral[disabled]:hover {box-shadow:none;}
+.slds-modal_prompt .slds-modal__footer {text-align:right;}
+
+
+
+.slds-checkbox [type="checkbox"]:focus + .slds-checkbox__label .slds-checkbox_faux{border-color:#000000;outline:none !important;box-shadow:none;}
+.slds-checkbox .slds-checkbox_faux {background-color:#FFFFFF;outline:none !important;}
+.slds-checkbox .slds-checkbox_faux:focus{background-color:#FFFFFF;outline:none !important;}
+.slds-checkbox [type=checkbox]:checked+.slds-checkbox__label .slds-checkbox_faux:after{background-color:#FFCC00;border-color:#FFCC00;outline:none !important;}
+.slds-form-element .slds-checkbox .slds-checkbox--faux{background-color:#FFFFFF;outline:none !important;} 
+.slds-form-element .slds-checkbox [type="checkbox"]:checked + .slds-checkbox__label .slds-checkbox_faux {background-color:#FFCC00;border-color:#FFCC00;outline:none !important}
+.slds-form-element .slds-checkbox [type="checkbox"]:focus:checked + .slds-checkbox__label .slds-checkbox_faux, .slds-form-element .slds-checkbox [type="checkbox"]:focus + .slds-checkbox__label .slds-checkbox_faux {border-color:#FFCC00;outline:none !important;box-shadow:none;}
+.slds-checkbox [type="checkbox"][disabled] + .slds-checkbox__label .slds-checkbox_faux, .slds-checkbox [type="checkbox"][disabled]:checked + .slds-checkbox__label .slds-checkbox_faux {background-color:#ffffff; border-color: var(--lwc-colorBorderInputDisabled,rgb(196, 198, 202)); opacity:0.5;}
+.uiInput--checkbox input[type=checkbox]:checked, input.uiInput--checkbox[type=checkbox]:checked{background-color:#FFCC00;border-color:#FFCC00;color:#000000;box-shadow:none;outline:none !important;}
+.uiInput--checkbox input[type=checkbox]:focus:checked, input.uiInput--checkbox[type=checkbox]:focus:checked,.uiInput--checkbox input[type=checkbox]:focus, input.uiInput--checkbox[type=checkbox]:focus{border-color:#FFCC00;box-shadow:none;outline:none !important;}
+input.uiInput--checkbox[type=checkbox]:focus{border-color:#000000;}
+
+table .slds-checkbox .slds-checkbox--faux{background-color:#FFFFFF;}
+table .slds-checkbox [type="checkbox"]:checked + .slds-checkbox__label .slds-checkbox_faux {background-color:#FFCC00;border-color:#FFCC00;outline:none !important;}
+table .slds-checkbox [type="checkbox"]:focus:checked + .slds-checkbox__label .slds-checkbox_faux {background-color:#FFCC00;border-color:#FFCC00;outline:none !important;box-shadow:none;}
+table .slds-checkbox [type="checkbox"]:focus + .slds-checkbox__label .slds-checkbox_faux {border-color:#FFCC00;outline:none !important;box-shadow:none;}
+table .slds-checkbox [type="checkbox"]:indeterminate + .slds-checkbox__label .slds-checkbox_faux{background-color:#FFCC00;border-color:#FFCC00;}
+.slds-checkbox [type="checkbox"]:focus:indeterminate + .slds-checkbox__label .slds-checkbox_faux{background-color:#FFCC00;border-color:#FFCC00;outline:none !important;box-shadow:none;}
+.slds-checkbox [type=checkbox]:checked+.slds-checkbox__label .slds-checkbox_faux:after {border-bottom: 2px solid #000000;border-left: 2px solid #000000;}
+.slds-checkbox [type="checkbox"]:indeterminate + .slds-checkbox__label .slds-checkbox_faux::after{border-bottom: 2px solid #000000;border-left: 2px solid #000000;}
+
+
+.slds-select_container .slds-select {
+    
+    border: 2px solid #ffffff;
+    border-bottom: 2px solid #000000;
+    border-radius: 0px;
+    
+}
+
+.slds-select_container .slds-select:focus {
+     
+     border-bottom: 2px solid #000000;
+     outline:none !important;
+    border:2px solid #000000;
+    box-shadow:none;
+}
+
+/*Added by DP for Picklist UI*/
+[role=combobox] input[readonly]{
+ 	border-bottom: 2px solid #000000 !important;
+    outline:none !important;
+    box-shadow:none;
+    border-color: #ffffff;
+    border-radius: 0px;
+}
+
+[role=combobox] input[readonly]:focus, [role=combobox] input[readonly].slds-has-focus{
+    /*border-bottom: 2px solid #000000;*/
+     outline:none !important;
+    border:2px solid #000000;
+    box-shadow:none;
+    
+}
+
+.slds-button {
+    border-radius: 0;
+    font-family: "Soleil", Arial, sans-serif;
+    height: 40px;
+    line-height: 40px;
+    text-align: center !important;
+    text-transform: uppercase;
+    vertical-align: middle;
+    padding-top: 2px; 
+    
+  /*  font-weight: 550; 
+    border-radius: 0 !important;
+    font-family: "Soleil", Arial, sans-serif !important;
+    text-transform: uppercase;
+    padding-top: 2px; */
+   
+    
+}
+
+.slds-button_neutral, 
+.slds-button--neutral {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.slds-button lightning-primitive-icon {
+    position: relative;
+    top: -2px;
+}
+
+.slds-input__icon .slds-button {
+    height: auto;
+    line-height: normal;
+}
+/*
+.slds-button_outline-brand:hover, 
+.slds-button_outline-brand:focus,
+.slds-button_neutral:hover, 
+.slds-button_neutral:focus{
+    background-color: rgba(0,61,91,1) !important;
+    color: #ffffff;
+} */
+
+.slds-button.fullwidth {
+    width: 100%;
+}
+
+.slds-button.large {
+    height: 60px;
+    line-height: 60px;
+    padding: 0 2rem;
+}
+
+.slds-button_icon, .slds-button--icon, .slds-button_icon-inverse, .slds-button--icon-inverse, .slds-button_icon-container, .slds-button--icon-container, .slds-button_icon-border, .slds-button--icon-border, .slds-button_icon-border-filled, .slds-button--icon-border-filled, .slds-button_icon-border-inverse, .slds-button--icon-border-inverse, .slds-button_icon-more, .slds-button--icon-more, .slds-button_icon-error, .slds-button--icon-error {
+    line-height: 1 !important;
+    height: auto !important;
+    vertical-align: middle;
+    color: rgb(107, 109, 112);
+}
+
+.slds-modal.big-modal .slds-modal__container{
+    max-width: 45rem;
+    width: 80%;
+}
+
+.slds-modal.big-modal .slds-modal__container .slds-modal__content{
+    padding: 8rem;
+}
+
+.slds-text-heading_large, .slds-text-heading--large {
+    font-size: 48px;
+    line-height: 50px;
+}
+
+.slds-text-heading_medium, .slds-text-heading--medium {
+    font-size: 28px;
+    line-height: 30px;
+}
+
+.slds-text-heading_small, .slds-text-heading--small {
+    font-size: 16px;
+    line-height: 18px;
+}
+
+.slds-form-element {
+    margin-bottom: 20px;
+}
+
+/*@media only screen and (max-width: 768px){
+    .slds-form-element__control .slds-radio{margin-bottom: -15px;}
+    
+}*/
+
+ 
+.slds-context-bar__item.slds-is-active {
+    background-color: rgba(255, 255, 255, 1.0);
+}
+
+.slds-context-bar__item:not(.slds-no-hover):hover{
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.cGC_OCA .sub-section {
+    background-color: rgba(51, 51, 51, 0.1);
+    padding: 21px 20px;
+    font-weight: 700;
+    font-size: 16px;
+    text-align: left;
+    line-height: 1em;
+    margin-bottom: 24px;
+    font-style: normal;
+    font-stretch: condensed;
+    letter-spacing: normal;
+    color: #222222;
+    text-transform: uppercase;
+}
+
+.cGC_OCA .stepper-list {
+    position: relative;
+    position: relative;
+    padding-left: 34px;
+    padding-right: 135px;
+}
+
+.cGC_OCA .stepper-wrapper {
+    padding: 0 20px;
+    margin-right: 14px;
+}
+
+.cGC_OCA .stepper-list::before {
+    content: '';
+    position: absolute;
+    width: 1px;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background: #cccccc;
+}
+
+.cGC_OCA .sub-summary {
+    font-size: 16px;
+    margin-bottom: 18px;
+    font-size: 16px;
+    font-weight: normal;
+    font-style: normal;
+    font-stretch: normal;
+    line-height: 1.38;
+    letter-spacing: normal;
+    color: #222222;
+}
+
+.cGC_CC_DataTable.data-table-custom {
+    border: none;
+    padding: 0;
+}
+
+.cGC_CC_DataTable .slds-cell-fixed {
+  background-color: #fafaf9;
+  box-shadow: 0 1px 0 0 #dddbda;
+}
+
+.cGC_CC_DataTable .slds-table_header-fixed thead th, 
+.cGC_CC_DataTable .slds-table--header-fixed thead th{
+  font-size: 13px;
+  font-weight: bold;
+  font-style: normal;
+  font-stretch: normal;
+  line-height: 1.38;
+  letter-spacing: normal;
+  color: #222222;
+}
+
+.cGC_CC_DataTable .slds-table_header-fixed thead th a {
+    border: none;
+    background: none;
+}
+
+.cGC_CC_DataTable .slds-cell-fixed .slds-button {
+    display: none;
+}
+
+.cGC_CC_DataTable .slds-has-focus.slds-is-resizable .slds-th__action, 
+.cGC_CC_DataTable .slds-has-focus.slds-is-resizable .slds-th__action:focus, 
+.cGC_CC_DataTable .slds-has-focus.slds-is-resizable .slds-th__action:hover, 
+.cGC_CC_DataTable .slds-has-focus.slds-is-resizable .slds-th__action:focus:hover, 
+.cGC_CC_DataTable .slds-is-resizable .slds-th__action:focus, 
+.cGC_CC_DataTable .slds-is-resizable .slds-th__action:focus:hover {
+    border: none;
+    background: none;
+    box-shadow: none;
+}
+
+.cGC_CC_DataTable .data-table-body{
+  border-radius: 4px;
+  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+  border: solid 1px #dddbda;
+}
+
+.cGC_CC_DataTable .cGC_CC_DataTable_Pagination {
+    padding: 0 1em;
+}
+
+.cGC_CC_DataTable .slds-table:not(.slds-no-row-hover) tbody tr:hover td, 
+.cGC_CC_DataTable .slds-table:not(.slds-no-row-hover) tbody tr:focus td,
+.cGC_CC_DataTable .slds-table:not(.slds-no-row-hover) tbody tr:hover th,
+.cGC_CC_DataTable .slds-table:not(.slds-no-row-hover) tbody tr:focus th,
+.cGC_CC_DataTable .slds-table th:focus, .slds-table th.slds-has-focus, 
+.cGC_CC_DataTable .slds-table [role="gridcell"]:focus, 
+.cGC_CC_DataTable .slds-table [role="gridcell"].slds-has-focus{
+    box-shadow: none;
+}
+
+.cGC_CC_DataTable .slds-table_bordered th .slds-truncate,
+.cGC_CC_DataTable .slds-table_bordered tbody td .slds-truncate{
+    text-overflow: unset;
+    vertical-align: bottom;
+    height: auto;
+    overflow: visible;
+    width: 100%;
+    white-space: normal;
+}
+
+.cGC_CC_DataTable .slds-table tbody tr:last-child {
+    border: none;
+}
+
+.cGC_CC_DataTable .slds-table_header-fixed, 
+.cGC_CC_DataTable .slds-table--header-fixed,
+.cGC_CC_DataTable .slds-scrollable_y{
+  width: 100% !important;
+  margin: 0;
+}
+
+.siteforceContentArea .comm-layout-column:not(:empty){
+   padding: 0; 
+}
+
+
+/* Added by DP for Contract menu UI updates starts here*/
+.slds-nav-vertical__item::before{
+    -webkit-transition: background 0.3s linear;
+    transition: background 0.3s linear;
+    content: "";
+    width: 4px;
+    left: 0px;
+    top: 0px;
+    bottom: 0px;
+    position: absolute;
+    
+}
+
+.slds-nav-vertical__item:hover::before,
+.slds-nav-vertical__item.slds-is-active::before {
+   background: #006699;
+}
+
+.slds-nav-vertical__action:hover,
+.slds-nav-vertical__item.slds-is-active .slds-nav-vertical__action {
+    background: #FFFFFF;
+    color: #000000;
+    font-family: "Soleil", Arial, sans-serif !important;
+           
+}
+.slds-nav-vertical__item.slds-is-active .slds-nav-vertical__action{
+    border-left: 4px solid #000000;
+    box-shadow:none;
+}
+.slds-nav-vertical__action:hover{
+    box-shadow: 0 8px 8px -8px rgba(0,0,0,.75), 0 -8px 8px -8px rgba(0,0,0,.75);
+    z-index: 100;
+    border-left: 4px solid #000000;
+}
+.slds-nav-vertical__action {
+    -webkit-transition: background 0.3s linear;
+    transition: background 0.3s linear;
+    background: #FFFFFF;
+    color: #000000;
+    font-family: "Soleil", Arial, sans-serif !important;
+    text-decoration: none;
+    padding: 20px;
+    border-bottom: 1px solid #cccccc;
+} 
+    
+.slds-nav-vertical__item.slds-is-active .slds-nav-vertical__action{
+    background: #FFCC00;
+    color: #000000;
+    font-weight: bold;
+    font-family: "Soleil", Arial, sans-serif !important;
+    
+
+}
+
+.forceCommunitySection .cb-section_column:first-child{
+ padding: 16px 20px 16px 20px !important;
+    
+}
+    
+/* Added by DP for Contract menu UI updates ends here*/
+
+.slds-text-title_caps{
+    font-size: 16px;
+    padding: 0;
+    padding-bottom: 4px;
+    padding-top:33px;
+    color: #000;
+    letter-spacing: 0;
+    font-weight:bold;
+}
+
+/* The following is to hide the "eye" that displays over figures and tile menu items as part of W'19 release*/
+figure:before,
+figure:hover::before,
+figure::after,
+figure:hover::after,
+.forceCommunityTileMenuItem:before,
+.forceCommunityTileMenuItem:hover::before,
+.forceCommunityTileMenuItem::after,
+.forceCommunityTileMenuItem:hover::after{
+    display: none;
+    content: '';
+}
+
+
+@media only screen and (min-width: 48em) {
+    #ServiceCommunityTemplate.siteforceServiceBody .cBrandingProfile {
+        width: 25%;
+    }
+}
+
+@media screen and (min-width: 40em) and (max-width: 63.9375em) {
+    .siteforceServiceBody .siteforceSldsTwoCol84Layout [data-region-name="sidebar"],
+    .siteforceSldsTwoCol84SidebarFeaturedLayout [data-region-name="sidebar"],
+    .siteforceSldsTwoCol84SidebarFeaturedLayout [data-region-name="featured"] {
+        padding-left: 0;
+    }
+
+    .siteforceSldsTwoCol48Layout [data-region-name="sidebar"] {
+        padding-right: 0;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .cGC_OCA .stepper-list {
+        padding: 0
+    }
+
+    .cGC_OCA .stepper-list::before {
+        display: none;
+    }
+    
+    .siteforceServiceBody .siteforceSldsTwoCol84Layout [data-region-name="sidebar"],
+    .siteforceSldsTwoCol84SidebarFeaturedLayout .slds-grid > .slds-grid--vertical {
+        padding-left: 0;
+    }
+    
+    .siteforceServiceBody .siteforceContentArea .forceCommunityTileMenu .forceCommunityTileMenuItem,
+    .siteforceSldsTwoCol48Layout [data-region-name="sidebar"] {
+        padding-right: 0;
+    }
+    
+    #ServiceCommunityTemplate.siteforceServiceBody .cHeaderLine {
+       padding: 1rem .5rem 1rem .5rem; 
+    }
+    
+    #ServiceCommunityTemplate.siteforceServiceBody .cBrandingProfile {
+        width: 40%;
+    }
+    
+    .siteforceServiceBody .siteforceSldsTwoCol84Layout [data-region-name="sidebar"],
+    .siteforceSldsTwoCol84SidebarFeaturedLayout [data-region-name="sidebar"],
+    .siteforceSldsTwoCol84SidebarFeaturedLayout [data-region-name="featured"] {
+        padding-left: 0;
+    }
+
+    .siteforceSldsTwoCol48Layout [data-region-name="sidebar"] {
+        padding-right: 0;
+    }
+    
+    .cGC_CC_DataTable.data-table-custom .slds-table_bordered tbody td, 
+    .cGC_CC_DataTable.data-table-custom .slds-table_bordered tbody th, 
+    .cGC_CC_DataTable.data-table-custom .slds-table--bordered tbody td, 
+    .cGC_CC_DataTable.data-table-custom .slds-table--bordered tbody th {
+        border: none;
+        text-align: left !important;
+    }
+    
+   /* princmr - removing for testing*/
+    .siteforceServiceBody.bodyMenuMobile{
+             /*   left: 45% !important;*/
+        /*background: linear-gradient(0deg, var(--cat-primary-blue) 87%, #080808 13%);*/
+        left: 0 !important;
+
+    }
+}  
+    
+    .login-link{        
+            font-size: 20px;
+    }
+    .comm-layout-column .article-head {
+        color: red;
+    }
+    /*.siteforceServiceBody .cHeaderOverlay {
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+}*/
+
+/* MCF UI: princmr - default radio button */
+.slds-radio .slds-radio_faux, .THIS .slds-radio .slds-radio--faux {
+    width: var(--lwc-squareIconMediumContent,1rem);
+    height: var(--lwc-squareIconMediumContent,1rem);
+    border: 1px solid #000000;
+    border-radius: var(--lwc-borderRadiusCircle,50%);
+    background: var(--lwc-colorBackgroundInput,rgb(255, 255, 255));
+}
+
+/* MCF UI: princmr - focus radio button */
+.slds-radio [type=radio]:focus+.slds-radio__label .slds-radio_faux {
+    border-radius:50%;
+    box-shadow: 0 0 0 2px #DCB520;
+    outline:none;
+}
+
+/* MCF UI: princmr - checked radio button */
+.slds-radio [type=radio]:checked+.slds-radio__label .slds-radio_faux:after {
+    width: var(--lwc-squareIconMediumContent,1.1rem);
+    height: var(--lwc-squareIconMediumContent,1.1rem); 
+    border-radius: var(--lwc-borderRadiusCircle,50%);
+    background: #000000;
+    border: 2px solid #ffcc00;
+    box-shadow: 0 0 0 1px #ffcc00;
+}
+
+/* MCF UI: princmr - disabled radio button */
+.slds-radio [type=radio][disabled]+.slds-radio__label .slds-radio_faux {
+    background-color: var(--lwc-colorBackgroundInput,rgb(255, 255, 255));
+    border-color: #000000;
+}
+
+/* MCF UI: princmr - disabled radio button & label */
+.disabled {
+    opacity: 0.5;
+}
+
+@media (hover: none) and (pointer: coarse) {
+.slds-radio .slds-radio__label, .slds-form-element__label  {
+    min-height: 1.5rem;
+}
+}
+/* new gc login  */
+.gc-login-modal ~ .slds-backdrop_open,
+.gc-login-modal ~ .slds-backdrop--open {
+    font-family: "Roboto", Arial, sans-serif;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+:root { --dxp-c-section-columns-max-width: 1170px; }

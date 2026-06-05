@@ -1,0 +1,45 @@
+.tooltip {
+position: relative;
+display: inline-block;
+}
+
+.tooltiptext {
+visibility: hidden;
+width: 500px;
+background-color: #052c65;
+color: #fff;
+text-align: left;
+border-radius: 6px;
+padding: 6px;
+position: absolute;
+z-index: 1;
+bottom: 125%; /* position above */
+left: 50%;
+transform: translateX(-10%);
+opacity: 0;
+transition: opacity 0.3s;
+font-size: 12px;
+}
+/* Popup arrow */
+.tooltip .tooltiptext::after {
+content: "";
+position: absolute;
+top: 100%;
+left: 10%;
+margin-left: -5px;
+border-width: 5px;
+border-style: solid;
+border-color: #052c65 transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext{
+visibility: visible;
+opacity: 1;
+}
+.slds-rich-text-editor__output td{
+    padding: 5px 8px 0 0;
+}
+ 
+.slds-rich-text-editor__output h4 {
+    margin-bottom: 0px;
+}

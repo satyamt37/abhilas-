@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Program_Name_Rule</fullName>
+    <active>true</active>
+    <description>Can associate only Programs that have same Source Database as current record that you are editing.</description>
+    <errorConditionFormula>CPC_Prepaid_Program__r.Source__c &lt;&gt;  Source__c</errorConditionFormula>
+    <errorDisplayField>CPC_Prepaid_Program__c</errorDisplayField>
+    <errorMessage>You can associate only Programs that have same Source Database as current record that you are editing.</errorMessage>
+</ValidationRule>

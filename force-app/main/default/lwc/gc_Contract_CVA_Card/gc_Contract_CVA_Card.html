@@ -1,0 +1,44 @@
+<template>
+	<lightning-accordion allow-multiple-sections-open active-section-name="cvacard">
+		<lightning-accordion-section class="slds-m-top_medium" name="cvacard" label={cvaLabel}>
+			<p>{notice}</p>
+			<template for:each={assetList} for:item="asset">
+				<div key={asset.Id} id={asset.Id} class="slds-border_top slds-border_right slds-border_bottom slds-border_left slds-m-bottom_small">
+					<div class="slds-var-m-vertical_small slds-var-m-left_small slds-grid">
+						<div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 separator">
+							<div class="cardHeight mobileSpacing"> <img src={cvaCardImage}>
+								<!--<p>{asset.label}</p>-->
+								<!--US 27733 CHANGE START-->
+								<p><a href="" data-id={asset.Id} onclick={gc_cva_link} >{asset.label}</a></p>
+								<!--US 27733 CHANGE END-->
+							</div>
+						</div>
+						<div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-var-p-horizontal_xx-small separator">
+							<div class="textalign cardHeight">
+								<p class="slds-p-top_medium">{status} <span if:false={asset.isExpiringSoon} class="slds-text-title_caps" style="color: #38E038;">{asset.status}</span><span if:true={asset.isExpiringSoon} class="slds-text-title_caps" style="color: blue;">{asset.status}</span>
+								</p>
+								<p class="textSize slds-p-vertical_large">{asset.info}</p>
+								<p>{queOne}</p>
+							</div>
+						</div>
+						<div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+							<div class="textalign cardHeight flex-container">
+								<div class="flex-container slds-m-horizontal_small" style="flex-direction: column;">
+									<p class="flex-container">{nextFulfillment}</p>
+									<p if:false={asset.hasZeroHours} class="slds-m-bottom_x-large textSize flex-container">{asset.intervalSequences} {cvaHours}</p>
+									<p if:true={asset.hasZeroHours} class="slds-m-bottom_large textSize flex-container">{all_completed}</p>
+									<p if:false={asset.hasZeroHours} class="flex-container">{queTwo}</p>
+									<!--<p if:false={asset.hasZeroHours} class="flex-container">{schedule} <a href={gc_cva_link} target="_self">{link}</a></p>-->
+									<!--US 27733 CHANGE START-->
+									<p if:false={asset.hasZeroHours} class="flex-container">{schedule} <a href="" data-id={asset.Id} onclick={gc_cva_link}> &nbsp; {link}</a></p>
+									<!--US 27733 CHANGE END-->
+									<p if:true={asset.hasZeroHours} class="flex-container">{linkCompleted}</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</template>
+		</lightning-accordion-section>
+	</lightning-accordion>
+</template>

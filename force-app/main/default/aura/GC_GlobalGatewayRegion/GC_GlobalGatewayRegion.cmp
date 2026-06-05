@@ -1,0 +1,42 @@
+<aura:component>
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}"/>
+
+    <aura:attribute name="map" type="Map" default="{}" description="Full map of all regions" />
+    <aura:attribute name="region" type="String" description="Name of current region" />
+    <aura:attribute name="countries" type="Object[]" description="List of region countries" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    <!-- Region Table -->
+    <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+        <thead>
+            <tr class="slds-text-title_caps">
+                <th scope="col" colspan="2">
+                    <div class="slds-truncate" title="{! v.region}">{! v.region}</div>
+                </th>
+            </tr>
+            
+        </thead>
+        <tbody>
+            <!-- Add row for each contry displaying each language -->
+            <aura:iteration items="{!v.countries}" var="item">
+                <tr>
+                    <td class="slds-col slds-size_1-of-2">
+                        {!item.countryName}
+                        <aura:if isTrue="{! !empty(item.nativeCountryName) }">{!item.nativeCountryName}</aura:if>
+                    </td>
+                    <td class="slds-col slds-size_1-of-2 slds-text-align_left">
+                        <aura:iteration items="{!item.languages}" var="lang" indexVar="index">
+                            <aura:if isTrue="{! index > 0}"> | </aura:if>
+                            <a onclick="{!c.setLocaleCookie}" href="javascript:void(0);"
+                               data-record="{!lang.languageCode}"
+                               data-countrycode="{!item.countryCode}"
+                               data-menu-item-link="{!item.Page_Reference__c}">
+                                {!lang.language}
+                            </a>
+                        </aura:iteration>
+                    </td>
+                </tr>
+            </aura:iteration>
+        </tbody>
+    </table>
+</aura:component>

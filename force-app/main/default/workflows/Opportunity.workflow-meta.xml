@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>GC_CVA_DocuSign_Notification_For_Invalid_Email_ID</fullName>
+        <description>GC CVA DocuSign Notification For Invalid Email ID</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderAddress>no-reply@catfinancial.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Docusign_Invalid_Email_ID</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Email_to_Sales_Team</fullName>
+        <description>Send Email to Sales Team</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>CAT Solutions</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>Collections</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>Credit</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>Customer Service</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>Documents</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>Gov Relationship Owner</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>Other</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>Sales</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>Sales Support</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>Sales Support Rep</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>Special Accounts</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <recipients>
+            <recipient>Support Account Manager</recipient>
+            <type>opportunityTeam</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Sales_Templates/OpportunitySharingNotification</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Close_Date_Update</fullName>
+        <field>CloseDate</field>
+        <formula>Termination_Date__c</formula>
+        <name>Close Date Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Opportunity_MST_ID</fullName>
+        <field>SF2SF_MST_ID__c</field>
+        <formula>Account.SF2SF_MST_ID__c</formula>
+        <name>Opportunity MST ID</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Opportunity_Sharing_Flag</fullName>
+        <field>SHARING_FLAG__c</field>
+        <literalValue>1</literalValue>
+        <name>Opportunity Sharing Flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Shared_Opportunity</fullName>
+        <field>Shared_from_Partner__c</field>
+        <literalValue>1</literalValue>
+        <name>Shared Opportunity</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>TA_Update_send_selected_Quote_Email</fullName>
+        <field>Send_Final_Quote_Email__c</field>
+        <literalValue>0</literalValue>
+        <name>TA_Update send selected Quote Email</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Uncheck_Send_Email</fullName>
+        <field>Send_Email__c</field>
+        <literalValue>0</literalValue>
+        <name>Uncheck Send Email</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Amount</fullName>
+        <field>Amount</field>
+        <formula>Option_Amount__c</formula>
+        <name>Update Amount</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Checkbox</fullName>
+        <field>Sales_Team_Added__c</field>
+        <literalValue>0</literalValue>
+        <name>Update Checkbox</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Add Product and Pricing Reminder</fullName>
+        <actions>
+            <name>Please_add_Pricing_Info_for_Product</name>
+            <type>Task</type>
+        </actions>
+        <actions>
+            <name>Please_add_Product_to_Opportunity</name>
+            <type>Task</type>
+        </actions>
+        <active>false</active>
+        <description>Workflow to fire when opportunity record is saved. Will add an activity to opportunity owner to remind them to add the product and pricing information</description>
+        <formula>(IF(ISBLANK( Name ), False, True))</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Amount and Closed Date from lease Term Lead</fullName>
+        <actions>
+            <name>Close_Date_Update</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Amount</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>NOT(ISBLANK(Contract_Number__c))</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>CCAN Reminder</fullName>
+        <actions>
+            <name>Update_CCAN_on_Prospect_Record</name>
+            <type>Task</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Prospect Account Type</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.StageName</field>
+            <operation>equals</operation>
+            <value>Closed Won</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Opportunity.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Standard Opportunity Record Type</value>
+        </criteriaItems>
+        <description>Workflow to remind opportunity owner to enter CCAN when opportunity is won for a prospect account</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Default User Info on Oppty</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Opportunity.Amount</field>
+            <operation>greaterThan</operation>
+            <value>USD 0</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>LOC Renewal</fullName>
+        <actions>
+            <name>LOC_Renewal</name>
+            <type>Task</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Opportunity.StageName</field>
+            <operation>equals</operation>
+            <value>LOC Credit Approved</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Reminder Due Date</fullName>
+        <active>false</active>
+        <booleanFilter>1</booleanFilter>
+        <criteriaItems>
+            <field>Opportunity.CreatedDate</field>
+            <operation>greaterThan</operation>
+            <value>NEXT 2 DAYS</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>SF2SF New Shared Opp</fullName>
+        <actions>
+            <name>Opportunity_MST_ID</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Opportunity_Sharing_Flag</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Account.SHARING_FLAG__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>SF2SF Shared Opportunity</fullName>
+        <actions>
+            <name>Shared_Opportunity</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Opportunity.CreatedById</field>
+            <operation>equals</operation>
+            <value>EIS ACCOUNT</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Send Email to SalesTeam</fullName>
+        <actions>
+            <name>Send_Email_to_Sales_Team</name>
+            <type>Alert</type>
+        </actions>
+        <actions>
+            <name>Update_Checkbox</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Opportunity.Sales_Team_Added__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <description>Send email to sales team when checkbox is checked</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>TA_Send_Email_to_Users</fullName>
+        <actions>
+            <name>Uncheck_Send_Email</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Email_Quote_Letter_Sent_to_Customer</name>
+            <type>Task</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Opportunity.Send_Email__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <description>This workflow will trigger whenever an Opportunity is created or edited and will send email if the send email checkbox is checked for the pricing quotes/opportunity.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>TA_Send_Selected_Quote_Email_to_Users</fullName>
+        <actions>
+            <name>TA_Update_send_selected_Quote_Email</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Email_Quote_Letter_Sent_to_Customer</name>
+            <type>Task</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Opportunity.Send_Final_Quote_Email__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <description>This workflow will trigger whenever an Opportunity is created or edited and will send email if the send email checkbox is checked for the pricing quotes/opportunity.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <tasks>
+        <fullName>Email_Quote_Letter_Sent_to_Customer</fullName>
+        <assignedToType>creator</assignedToType>
+        <description>An email has been sent to the customer with the attached Quote Letter as pdf. Please follow up with the customer.</description>
+        <dueDateOffset>0</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Completed</status>
+        <subject>Email:Quote Letter Sent to Customer</subject>
+    </tasks>
+    <tasks>
+        <fullName>LOC_Renewal</fullName>
+        <assignedToType>owner</assignedToType>
+        <description>– Open new LOC Opportunity 
+– Discuss Customer Equipment/Capital Needs 
+– Request Financial Statements 
+– Request Work on Hand 
+– Request Current Equipment Fleet Listing 
+– Call Dealer to Discuss Sales Plan (Rental/Used/New)</description>
+        <dueDateOffset>-90</dueDateOffset>
+        <notifyAssignee>true</notifyAssignee>
+        <offsetFromField>Opportunity.Expiration_Date__c</offsetFromField>
+        <priority>Normal</priority>
+        <protected>false</protected>
+        <status>Not Started</status>
+        <subject>LOC Renewal</subject>
+    </tasks>
+    <tasks>
+        <fullName>PLease_Add_Pricing_to_Opportunity_Product</fullName>
+        <assignedToType>owner</assignedToType>
+        <description>Please remember to enter pricing information for the product you added to the opportunity.</description>
+        <dueDateOffset>0</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <priority>High</priority>
+        <protected>false</protected>
+        <status>In Progress</status>
+        <subject>PLease Add Pricing to Opportunity Product</subject>
+    </tasks>
+    <tasks>
+        <fullName>Please_add_Pricing_Info_for_Product</fullName>
+        <assignedToType>owner</assignedToType>
+        <description>Please remember to add pricing information to the product you added to the opportunity.</description>
+        <dueDateOffset>1</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <offsetFromField>Opportunity.CreatedDate</offsetFromField>
+        <priority>High</priority>
+        <protected>false</protected>
+        <status>In Progress</status>
+        <subject>Please add Pricing Info for Product</subject>
+    </tasks>
+    <tasks>
+        <fullName>Please_add_Product_to_Opportunity</fullName>
+        <assignedToType>owner</assignedToType>
+        <description>Please remember to enter product information for the opportunity that was recently added to the system. 
+
+Thanks</description>
+        <dueDateOffset>1</dueDateOffset>
+        <notifyAssignee>false</notifyAssignee>
+        <offsetFromField>Opportunity.CreatedDate</offsetFromField>
+        <priority>High</priority>
+        <protected>false</protected>
+        <status>In Progress</status>
+        <subject>Please add Product to Opportunity</subject>
+    </tasks>
+    <tasks>
+        <fullName>Update_CCAN_on_Prospect_Record</fullName>
+        <assignedToType>owner</assignedToType>
+        <description>Please update the prospect record with the CCAN and the Infolease database.</description>
+        <dueDateOffset>0</dueDateOffset>
+        <notifyAssignee>true</notifyAssignee>
+        <priority>High</priority>
+        <protected>false</protected>
+        <status>In Progress</status>
+        <subject>Update CCAN on Prospect Record</subject>
+    </tasks>
+</Workflow>

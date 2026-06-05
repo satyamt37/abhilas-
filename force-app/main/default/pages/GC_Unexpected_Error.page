@@ -1,0 +1,527 @@
+<apex:page controller="GC_B2C_SigninController"
+            language="{!langSelect}"
+            showHeader="false" 
+            sidebar="false" 
+            standardStylesheets="false" 
+            lightningStyleSheets="true"
+            applyBodyTag="false"
+            applyHtmlTag="false"
+            cache="false"
+            expires="500" 
+            docType="html-5.0"
+           >
+    <style>
+        .error_title{
+        padding: 0 0 15px 0;
+        }
+        .error_message{
+            padding: 0 0 15px 0;
+        }
+        .error_button{
+            padding: 0 0 15px 0; 
+        }
+        .error_note{
+            padding: 0 0 15px 0;
+            display: inline-block;
+        }
+    </style>
+        <script type="text/javascript">
+    /* let vfPageVar;
+            function init()
+            {
+                if (navigator.cookieEnabled) {
+                    cookieArray = document.cookie.split(";");
+                    cookieArray.forEach(myFunction);
+                }
+
+                function myFunction(item, index) {
+                    if (item.split("=")[0] == " apex__userLocale" || item.split("=")[0] == "apex__userLocale") {
+                        userSubID = item.split("=")[1];
+                        vfPageVar = userSubID;
+                        console.log(":: VF apex__userLocale : " + vfPageVar);
+                    }
+                }
+            } */
+        </script>
+         <!-- <apex:form > -->
+            <!-- this action function can be called from javascript -->
+            <!-- <apex:actionFunction name="vfPageVar" action="{!sendValue}" rerender="">
+                <apex:param name="userLocation" value="" />
+            </apex:actionFunction>
+        </apex:form> -->
+        <!-- <apex:form id="theform">
+            <apex:inputText value="{!vfPageVar}">
+                <apex:actionSupport event="onload" action ="{!sendValue}"/>
+            </apex:inputText>
+            page variable:
+            <apex:outputText value="{!vfPageVar}" id="vfPageVar"/>
+        </apex:form> -->
+        <html>
+            <head>
+                <title>{!$Label.Page_Login}</title>
+                <meta charset="utf-8"/>
+                <apex:slds />
+            </head>
+            <!-- <div class="smartbanner" id="smartabanner" style="margin-bottom:20%;display:none;">
+                <div class="smartbanner-container">
+                    <a href="#" id="smb-close" class="smartbanner-close">&times;</a>
+                    <span class="smartbanner-icon"></span>
+                    <div class="smartbanner-info">
+                        <div class="smartbanner-title">MyCatFinancial</div>
+                        <div>Caterpillar Inc.</div>
+                        <span>GET - On Google Play store</span>
+                    </div>
+                    <a href="https://play.google.com/store/apps/details?id=com.cat.fpd.mobile.mycatfinancial&hl=en_IN&gl=US" target="_blank" class="smartbanner-button" style="background-color:#FFCC00;color:black;text-decoration: none;">
+                        <span class="smartbanner-button-text" stye="color:white">View</span>
+                    </a>
+                </div>
+            </div> -->
+            <style>     
+                /* smartbanner {
+                    left:0;top:0;
+                    width:100%;
+                    height:78px;
+                    font-family: "Helvetica Neue", helvetica, arial, sans-serif;
+                    background:#fff;
+                    overflow:hidden;
+                    border-bottom: 1px solid #ccc;
+                    margin-bottom: 10px;
+                    -webkit-font-smoothing:antialiased;
+                    -webkit-text-size-adjust:none;
+                }
+                .smartbanner-container {
+                    margin:0 auto;
+                }
+                .smartbanner-close {
+                    position:absolute;
+                    left:7px;top:7px;
+                    display:block;
+                    font-family:'ArialRoundedMTBold',Arial;
+                    font-size:15px;
+                    text-align:center;
+                    text-decoration:none;
+                    border-radius:14px;
+                    -webkit-font-smoothing:subpixel-antialiased;
+                    border:0;
+                    width:17px;
+                    height:17px;
+                    line-height:17px;
+                    color:#b1b1b3;
+                    background:#efefef;
+                }
+                .smartbanner-close:active,.smartbanner-close:hover {
+                    color:#333;
+                }
+                .smartbanner-icon{
+                    position:absolute;
+                    left:30px;
+                    top:10px;
+                    display:block;
+                    width:57px;
+                    height:57px;
+                    background-color: #fff;
+                    background-size:cover;
+                    background-image: url("https://play-lh.googleusercontent.com/Gks4ycLe_vA0Y3LeknqjbHypGJ0fg6EtByrJUZ3Z-ez_5WBYBoDYSw9AhjoOPGXTjHXt=s180-rw");
+                }
+                .smartbanner-info{
+                    position:absolute;
+                    left:98px;
+                    top:15px;
+                    width:44%;
+                    font-size:12px;
+                    line-height:1.2em;
+                    font-weight:bold;
+                    color:#999;
+                }
+                .smartbanner-title {
+                    font-size:15px;
+                    line-height:17px;
+                    color:#000;
+                    font-weight:bold;
+                }
+                .smartbanner-button{
+                    position:absolute;
+                    right:20px;
+                    top:24px;
+                    //border-bottom:3px solid #b3c833;
+                    padding:0 10px;
+                    min-width:12%;
+                    height:24px;
+                    font-size:14px;
+                    line-height:24px;
+                    text-align:center;
+                    font-weight:bold;
+                    color:white;
+                    background-color:black;
+                    text-decoration:none;
+                    border-radius:5px;
+                    
+                }
+                .smartbanner-button:hover {
+                    //background-color: #c1d739;
+                    //border-bottom:3px solid #8c9c29;
+                }
+                .smartbanner-button-text {
+                    text-align:center;
+                    display:block;
+                    padding:0 5px;
+                }         */
+                .stackContainer{
+                    background-image: url({!$Resource.GC_ManageAcctBannerImg}); 
+                    background-repeat: no-repeat;
+                    background-size: cover;
+                    background-position-x: calc(100% - 20px); 
+                    text-align: center;
+                    width: 100%;
+                }
+                
+                .stackContent{
+                    width: 30%;
+                    height: 100%;
+                }
+                
+                .footerNav a:link{
+                    color: white;
+                }
+                
+                .navIcon {
+                    position: relative;
+                    display: inline-block;
+                }
+                
+                .navIcon .img-top{
+                    display: none;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    z-index: 9;         
+                }
+                
+                .navIcon:hover .img-top{
+                    display: inline;
+                }
+                
+                .slds-modal__content {
+                    overflow-y: auto !important;
+                    overflow-x: auto;
+                }
+             
+                
+                .primaryButton {
+                    background-color: #FFCC00 !important; 
+                    color: #000000 !important; 
+                    text-transform: uppercase !important; 
+                    font-weight: bold !important; 
+                    border-radius: 0 !important;
+                }
+                
+                .primaryButton:hover{
+                    cursor: pointer;
+                    box-shadow: 0px 6px 10px #DCB520;
+                }
+                
+                .outlineButton{
+                    background-color: #F6F6FA !important; 
+                    color: #000000 !important;
+                    text-transform: uppercase !important;
+                    font-weight: bold !important;
+                    border-radius: 0 !important;
+                }
+                
+                .outlineButton:hover{
+                    cursor: pointer;
+                    border: 2px solid transparent;
+                    box-shadow: 0px 6px 10px #ADAFB2;
+                    border: none;
+                }
+               
+                .inputBox {
+                    margin-top: 5px !important;     
+                    margin-bottom: 6px !important;
+                    box-shadow: 0px !important;
+                    outline: 0;
+                    border-radius: 0px !important;
+                    border-width: 0 0 2px !important;
+                    border-color: black !important;
+                    padding-top:8px; 
+                    padding-bottom:8px;
+                    font-size: 16px;
+                }
+                
+                .inputBox:focus:valid {
+                    border-color: #FFCC00 !important;
+                    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.33);
+                }
+                
+                .inputBox:not(:placeholder-shown):invalid  {
+                    border-color: red !important;
+                    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.33);
+                }            
+                
+                .errStyle {
+                    margin-bottom: 10px  !important;
+                } 
+                
+               /* Checkbox */ 
+               .check-box {
+                    font-family: arial;
+                    position: relative;
+                    padding-left: 16px;
+                    margin-right: 15px;
+                    margin-bottom: 12px;
+                    font-size: 16px;
+                    line-height: 24px;
+                    width: 16px;
+                    height: 16px;
+                    color: #000000;
+                    outline: none;
+               }
+               
+                /* Style of the checkmark indicator */
+                .check-box .check-mark:after {
+                    left: 6px;
+                    top: 2px;
+                    width: 5px;
+                    height: 10px;
+                    border: 1px solid #000000;
+                    border-width: 0 2.5px 2.5px 0;
+                    -webkit-transform: rotate(45deg);
+                    -ms-transform: rotate(45deg);
+                    transform: rotate(45deg);
+                }   
+                
+                .check-mark {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    height: 16px;
+                    width: 16px;
+                    /*background-color: #FFFFFF;*/
+                    border: 1px solid #000000;
+                    border-width: 1px;
+                    border-radius: 3px;
+                }
+                
+                .check-mark:focus {
+                    border: 2px solid #DCB520;
+                    outline: none;
+                }
+                
+                .check-box input {
+                    position: absolute;
+                    opacity: 0;
+                    height: 0;
+                    width: 0;
+                }
+    
+                /* Create the checkmark indicator (hidden when not checked) */
+                .check-mark:after {
+                    content: "";
+                    position: absolute;
+                    /*display: none;*/
+                    color: #000000;
+                }
+                
+                .checkmarkhide{display:none;}
+                .checkmarkshow{display:block;}
+                .checkboxhide{background-color: #FFFFFF; border: 1px solid #000000;}
+                .checkboxshow{background-color: #FFCC00;}
+                
+    
+                body{
+                    overflow-x: auto;
+                } 
+                
+                .bPageBlock{
+                    border: 0px !important;
+                }
+                
+                @media only screen and (max-width: 480px) {
+                    .popupSyle {
+                        width: 80% !important;
+                    }
+                
+                    .marginTrays {
+                        margin-left: 0%; 
+                        margin-right: 0%;
+                    }
+                    
+                    .actionFormStyle{
+                        text-align: center;
+                    }
+                
+                    #mobileActionForm{ display: block;}
+                    #desktopActionForm{ display: none;}
+                } /*end mobile*/
+    
+                @media only screen and (min-width: 481px) and (max-width: 1023px) {
+                    .popupSyle {
+                        width: 40% !important;
+                    }
+                
+                    .marginTrays {
+                        margin-left: 5%; 
+                        margin-right: 5%;
+                    }
+                
+                    .actionFormStyle{
+                        background-color: rgba(0, 0, 0, 0.5); 
+                        height:100%; 
+                        width: 40%; 
+                        position:relative;
+                    }
+                
+                    #desktopActionForm{ display: block;}
+                    #mobileActionForm{ display: none;}
+                } /* end tablet*/
+                
+                @media only screen and (min-width: 1024px) {
+                    .popupSyle {
+                        width: 35% !important;
+                    }
+                
+                    .marginTrays {
+                        margin-left: 10%; 
+                        margin-right: 10%;
+                    }
+                
+                    .actionFormStyle{
+                        background-color: rgba(0, 0, 0, 0.5); 
+                        height:100%; 
+                        width: 30%; 
+                        position:relative;
+                    }
+                
+                    #desktopActionForm{ display: block;}
+                    #mobileActionForm{ display: none;}
+                } /*end desktop*/
+            </style>
+            
+            <body id="pageBodyId" class="slds-scope slds-grid slds-container-fluid" style="background-color:#CCCCCC;  font-family:Arial !important; ">
+    
+                <!--<apex:outputPanel id="error"><apex:pageMessages ></apex:pageMessages></apex:outputPanel>-->
+                
+                <div class="slds-col">
+                    <div class="slds-col">
+                        <div class="slds-col slds-size_1-of-1 slds-p-vertical_small slds-p-horizontal_x-large" style="background-color:#000000;">
+                            <div class="slds-grid marginTrays" style="">
+                                <div class="navIcon"> 
+                                    <apex:image url="{!$Resource.GC_MCF_Logo_Transparent}" alt="label:MCF"/>
+                                    <apex:image styleClass="img-top" url="{!$Resource.GC_MCF_Logo_Transparent}" alt="label:MCF"/>
+                                </div>
+                            </div>  <!-- end header nav content -->
+                        </div>  <!-- end header nav wrapper -->
+                        <!--<div class="slds-col slds-size_1-of-1" style="background-color: #FFCC00">&nbsp;</div>   - yellow divider -->
+                    </div>  <!-- end header-->
+                    <!-- start main content wrapper-->
+                    <div class="slds-p-around_small marginTrays" style="background-color: white; align-content:center;height: 681px;">
+                        <div class="error_title">
+                             <p><b>{!$Label.GC_Unexpected_Error_Title}</b></p>
+                         </div>
+                         <div class="error_message">
+                             <p>{!$Label.GC_Unexpected_Error_Message}</p>
+                         </div>
+                         <div class="error_button">
+                            <apex:form >
+                                <apex:commandButton id="logInCmdBtn" action="{!login}"
+                                                                        value="{!$Label.GC_LogInNow}" title="{!$Label.GC_LogInNow}" 
+                                                                        styleClass="slds-button primaryButton"
+                                                                        style="padding: 0 10px 0 10px; border:2px solid rgba(255, 204, 0, 1);">
+                                                    </apex:commandButton>
+                            </apex:form>                         
+                         </div>
+                        <div class="error_note">
+                            <p>{!$Label.GC_Unexpected_Error_Note}&nbsp;{!supportPhone}</p>
+                            <br/>
+                            <apex:outputPanel rendered="{!NOT(ISBLANK(errorCodeDisplayText))}">
+                                <p><b>ErrorCode={!HTMLENCODE(errorCodeDisplayText)}</b><br/>
+                                <apex:outputPanel rendered="{!NOT(ISBLANK(errorDescDisplayText))}">
+                                    <b>ErrorDescription={!HTMLENCODE(errorDescDisplayText)}</b>
+                                </apex:outputPanel>
+                                </p>
+                            </apex:outputPanel>
+                        </div>
+                    </div>  <!-- end main content wrapper-->
+                    
+                    
+                    <div class="slds-col slds-grid slds-grid_align-spread slds-p-vertical_small" style="color:white; background-color:#333;position: fixed;bottom: 0;width: -webkit-fill-available;display:none;">
+                        <div class="footerNav slds-col  marginTrays" 
+                             style="width:80%; font-family:Arial !important;" >
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-1 slds-large-size_1-of-7 slds-p-horizontal_x-large slds-p-vertical_small slds-grow-none">
+                                    <apex:outputText value="{!$Label.GC_Copyright}" >
+                                        <apex:param value="{!TEXT(YEAR(TODAY()))}" />
+                                    </apex:outputText>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-1 slds-large-size_1-of-7 slds-p-horizontal_x-large slds-p-vertical_small slds-grow-none">
+                                    <apex:form >
+                                        <apex:commandLink styleClass="" target="_blank" action="{!promoNavigate}" value="{!$Label.GC_TermsofUse}">
+                                            <apex:param name="promoTargetURL" assignTo="{!promoTargetURL}" value="{!legaltermsURL}"/>
+                                        </apex:commandLink>
+                                    </apex:form>
+                                </div>
+                                 <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-1 slds-large-size_1-of-7 slds-p-horizontal_x-large slds-p-vertical_small slds-grow-none">
+                                    <apex:form >
+                                        <apex:commandLink styleClass="" target="_blank" action="{!promoNavigate}" value="{!$Label.GC_PrivacyPolicy}">
+                                            <apex:param name="promoTargetURL" assignTo="{!promoTargetURL}" value="{!privacypolicyurl}"/>
+                                        </apex:commandLink>
+                                    </apex:form>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-1 slds-large-size_1-of-7 slds-p-horizontal_x-large slds-p-vertical_small slds-grow-none">
+                                    <apex:form >                                    
+                                        <apex:commandLink styleClass="" target="_blank" action="{!promoNavigate}" value="{!$Label.GC_CookieNotice}">
+                                            <apex:param name="promoTargetURL" assignTo="{!promoTargetURL}" value="{!cookienoticeurl}"/>
+                                           
+                                        </apex:commandLink>
+                                    </apex:form>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-1 slds-large-size_1-of-7 slds-p-horizontal_x-large slds-p-vertical_small slds-grow-none">
+                                    <apex:form >
+                                        <apex:commandLink styleClass="" target="_blank" action="{!promoNavigate}" value="{!$Label.GC_WebsitePrivacyNotice}">
+                                            <apex:param name="promoTargetURL" assignTo="{!promoTargetURL}" value="{!websiteppurl}"/>
+                                            
+                                        </apex:commandLink>
+                                    </apex:form>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-1 slds-large-size_1-of-7 slds-p-horizontal_x-large slds-p-vertical_small slds-grow-none">
+                                    <apex:form ><apex:commandLink styleClass="" target="_top" action="{!openGWModal}" value="{!$Label.GP_Change_Language}" /></apex:form>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-1 slds-large-size_1-of-7 slds-p-horizontal_x-large 
+                                            slds-p-vertical_small slds-p-bottom_x-large slds-grow-none">
+                                    <apex:outputPanel rendered="{!localeSelect != 'zh_CN'}">
+                                        <div class="slds-grid ">
+                                            <div class="navIcon">
+                                                <apex:image styleClass="" style="height:1.75em; min-width:1.75em;" alt=""
+                                                            url="{!$Resource.GC_FacebookIcon}" onClick="window.location.href='https://www.facebook.com/caterpillarinc';"/>
+                                                <apex:image styleClass="img-top " style="height:1.75em; min-width:1.75em; cursor:pointer;" alt=""
+                                                            url="{!$Resource.GC_FacebookIcon_Yellow}" onClick="window.location.href='https://www.facebook.com/caterpillarinc';"/>
+                                            </div>
+                                            <div class="navIcon">
+                                                <apex:image styleClass="slds-p-horizontal_medium" style="height:1.75em; min-width:4em;" alt=""
+                                                            url="{!$Resource.GC_TwitterIcon}" onClick="window.location.href='https://twitter.com/caterpillarinc';"/>
+                                                <apex:image styleClass="img-top slds-p-horizontal_medium" style="height:1.75em; min-width:4em; cursor:pointer;" alt=""
+                                                            url="{!$Resource.GC_TwitterIcon_Yellow}" onClick="window.location.href='https://twitter.com/caterpillarinc';"/>
+                                            </div>
+                                            <div class="navIcon">
+                                                <apex:image styleClass="" style="height:1.75em; min-width:4em;" alt=""
+                                                            url="{!$Resource.GC_Youtube}" onClick="window.location.href='https://www.youtube.com/catproducts';"/>
+                                                <apex:image styleClass="img-top " style="height:1.75em; min-width:4em; cursor:pointer;" alt=""
+                                                            url="{!$Resource.GC_Youtube_Yellow}" onClick="window.location.href='https://www.youtube.com/catproducts';"/>
+                                            </div>
+                                        </div>  <!-- end footer social content -->
+                                    </apex:outputPanel>                    
+                                    <apex:outputPanel rendered="{!localeSelect == 'zh_CN'}">
+                                        <div class="slds-grid ">
+                                            <apex:image styleClass="img-top " style="height:4em; cursor:pointer;" alt=""
+                                                        url="{!$Resource.WeChatIcon}" onClick="window.location.href='http://weixin.qq.com/r/rnW3uAHEPD9DhxDbnyCK"/>
+                                        </div>  <!-- end footer social content -->
+                                    </apex:outputPanel>
+                                </div> 
+                            </div>  <!-- end footer social wrapper -->
+                        </div>  <!-- end footer nav content --> 
+                    </div>  <!-- end footer-->
+                </div>  <!-- end content-->
+  
+            </body>  <!-- end page-->
+        </html>
+</apex:page>

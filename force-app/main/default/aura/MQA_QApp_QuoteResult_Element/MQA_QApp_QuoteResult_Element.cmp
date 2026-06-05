@@ -1,0 +1,76 @@
+<aura:component access="global" >
+
+    <aura:attribute name="field" type="Object"/>
+    <aura:attribute name="card" type="Object"/>
+    <aura:attribute name="currencyCode" type="String"/>
+    <aura:attribute name="fieldValue" type="String"/>
+    <aura:attribute name="editMode" type="Boolean" default="false" />
+    <aura:attribute name="fieldEditValue" type="String"/>
+    <aura:attribute name="prevVal" type="String"/>
+    <aura:attribute name="taIndex" type="Integer"/>
+    <aura:attribute name="cardIndex" type="Integer"/>
+    <aura:attribute name="UserLocale" type="String" default="en-US"/>
+    <aura:attribute name="parent" type="Aura.Component"/>
+
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:handler name="change" value="{!v.card}" action="{!c.init}"/>	
+    
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    
+    <aura:registerEvent name="onEdit" type="c:MQA_QuoteResultEdited"/>
+    
+    <div class="input_container" style="">
+        <aura:if isTrue="{!v.field.editable == true}">
+            <aura:if isTrue="{!v.editMode == false}">
+                <div class="slds-form-element" style="" onclick="{! c.handleClick }" >
+                    
+                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right" style="">
+                        <lightning:icon iconName="utility:edit" size="x-small" title="" class="slds-input__icon slds-input__icon_right" />
+                        <input type="text" id="text-input-id-1" class="slds-input editable" value="{!v.fieldValue}"  style="cursor:text;" />
+                    </div>
+                </div>
+                <aura:set attribute="else">
+                    <div class="slds-form-element"  >
+                    
+                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_right" >
+                        <lightning:icon iconName="utility:edit" size="x-small" title="" class="slds-input__icon slds-input__icon_right" />
+                        <input type="text" id="edit-text-input-id-1" class="slds-input editable editmode" value="{!v.fieldEditValue}" onblur="{! c.handleBlur }" onkeyup="{! c.handleKeyUp }" />
+                    </div>
+                </div>
+                </aura:set>
+            </aura:if>
+            <aura:set attribute="else">
+                <div class="slds-form-element">
+                    
+                    <div class="slds-form-element__control">
+                        <input type="text" id="text-input-id-1" class="slds-input noneditable" disabled="true" value="{!v.fieldValue}" />
+                    </div>
+                </div>
+                <!--
+                <aura:if isTrue="{!v.field.type == 'currency'}">
+                    <lightning:input
+                        type="text"
+                        value="{!v.fieldValue}"
+                        variant="label-hidden"
+                        disabled="true"
+                    />
+                    <aura:set attribute="else">
+                        <lightning:input
+                            type="number"
+                            formatter="percent-fixed"
+                            step="0.01"
+                            value="{!v.fieldValue}"
+                            variant="label-hidden"
+                            disabled="true"
+                        />
+                    </aura:set>
+                </aura:if>
+            -->
+            </aura:set>
+        </aura:if>
+
+        <span class="cardText">{!v.field.label}</span>
+        <div style="height:10px;">&nbsp;</div>
+    </div>
+</aura:component>

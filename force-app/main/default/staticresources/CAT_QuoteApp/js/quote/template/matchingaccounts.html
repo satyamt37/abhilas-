@@ -1,0 +1,33 @@
+  <div class="modal-dialog" id="">
+    <div class="modal-content">
+       <div class="modal-header">
+		  <div class="well-sm"></div>
+	    	    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+	       <div class="modal-title" id="myModalLabel"><%-bundle.lblnewAccount%></div>
+      </div>	        
+      <div class="modal-body"> 		
+        <div class="panel panel-default">  
+        	 <div class="panel-body"> 
+	        	 <div class="h6"><%-bundle.lblnewaccountconfirm%><br><br>
+	        	<%-bundle.lblnewaccountconfirm1%></div>
+	        	      
+				<div class="tab-content cat-allActSection clearFloat cat-marginTop20">				
+		        	<div class=" mdl_formgrp">
+							<div class="controls">
+								<%_.each(matchingAccounts,function(item,key) { %>							
+							<a href="#" class="list-group-item h6" id="selectedAccount" param="<%-item.id%>"> <span><strong><%-item.companyName%></strong><br><%-item.firstName%> <%-item.lastName%>
+								<br>
+								<%-bundle.lblelastactivity%> <%-item.lastActivityDate%></span> </a>					
+							<% }); %> 
+							</div>
+						</div>
+				</div>
+			</div>
+       </div>
+    
+      <div class="modal-footer">  
+      	<button type="button" class="btn closepopup pull-left" data-dismiss="modal" id="cat-createNewAccount-popupBtn"><%-bundle.btncreatenewaccount%></button>
+      </div>
+    </div>
+  </div>
+</div>

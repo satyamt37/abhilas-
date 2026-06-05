@@ -1,0 +1,131 @@
+<div class="height35"></div>
+<div class="cat-finQuote cat-faq">
+    <section class="cat-faqMain">
+			<div class="cat-faqHolder">
+				<div class="well">
+					<div class="navbackbutton"></div>
+					<div class="h1"><%-bundle.lblFAQ%></div>
+					<span class="intro"><%-bundle.lblFAQIntroTxt%></span>
+				</div>
+				<ul class="nav nav-tabs nav-justified" id="cat-faqTab">
+					<li class="active"><a data-toggle="tab" href="#faq" class="alignCenter"><%-bundle.lblFAQ2%></a></li>
+				<%if(model!==undefined){%>	<li><a data-toggle="tab" href="#contacts"><%-bundle.lblContacts%></a></li><%}%>
+				</ul>
+				<div class="tab-content cat-allActSection clearFloat cat-marginTop20">
+					<div id="faq" class="tab-pane fade in active">
+						<div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+						  <div class="panel panel-default">
+							<div class="panel-heading" role="tab" id="headingOne">
+							  <div class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+								  <%-bundle.lblNewQuote%><span class="glyphicon glyphicon-minus pull-right"></span>
+							  </div>
+							</div>
+							<div id="collapseOne" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingOne">
+							  <div class="panel-body">
+								<b><%-bundle.lblNewQuoteQues1%></b></br>							 
+									<%-bundle.lblNewQuoteAns1%>
+							  </div>
+							  <div class="panel-body">
+								<b><%-bundle.lblNewQuoteQues2%></b></br>							  
+									<%-bundle.lblNewQuoteAns2%>
+							  </div>
+							  <div class="panel-body">
+								<b><%-bundle.lblNewQuoteQues3%></b></br>							  
+									<%-bundle.lblNewQuoteAns3%>
+							  </div>
+							  <div class="panel-body">
+								<b><%-bundle.lblNewQuoteQues4%></b></br>							  
+									<%-bundle.lblNewQuoteAns4%>
+							  </div>
+							</div>
+							
+						  </div>
+						  <div class="panel panel-default">
+							<div class="panel-heading" role="tab" id="headingTwo">
+							  <div class="panel-title collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+								   <%-bundle.lblExistingCustomer%><span class="glyphicon glyphicon-plus pull-right"></span>
+							  </div>
+							</div>
+							<div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
+							  <div class="panel-body">
+								<b><%-bundle.lblExistingCustomersQues1%></b></br>							  
+									<%-bundle.lblExistingCustomersAns1%>
+							  </div>
+							  <div class="panel-body">
+								<b><%-bundle.lblExistingCustomersQues2%></b></br>							  
+									<%-bundle.lblExistingCustomersAns2%>
+							  </div>
+							  <div class="panel-body">
+								<b><%-bundle.lblExistingCustomersQues3%></b></br>							  
+									<%-bundle.lblExistingCustomersAns3%>
+							  </div>
+							  <div class="panel-body">
+								<b><%-bundle.lblExistingCustomersQues4%></b></br>							  
+									<%-bundle.lblExistingCustomersAns4%>
+							  </div>
+							</div>
+						  </div>
+						  <div class="panel panel-default">
+							<div class="panel-heading" role="tab" id="headingThree">
+							  <div class="panel-title collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+								  <%-bundle.lblUserSetting%><span class="glyphicon glyphicon-plus pull-right"></span>
+							  </div>
+							</div>
+							<div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+							  <div class="panel-body">
+								<b><%-bundle.lblUserSettingsQues2%></b></br>							  
+									<%-bundle.lblUserSettingsAns2%>
+							  </div>
+							</div>
+						  </div>
+						  <div class="panel panel-default">
+							<div class="panel-heading" role="tab" id="headingFour">
+							  <div class="panel-title collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+								  <%-bundle.lblCreateTemplate%><span class="glyphicon glyphicon-plus pull-right"></span>
+							  </div>
+							</div>
+							<div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+							  <div class="panel-body">
+								<b><%-bundle.lblCreateTemplateQues1%></b></br>							  
+									<%-bundle.lblCreateTemplateAns1%>
+							  </div>
+							  <div class="panel-body">
+								<b><%-bundle.lblCreateTemplateQues2%></b></br>							  
+									<%-bundle.lblCreateTemplateAns2%>
+							  </div>
+							</div>
+						  </div>
+						  <div class="panel panel-default">
+							<div class="panel-heading" role="tab" id="headingThree">
+							  <div class="panel-title collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+								  <%-bundle.lblGeneral%><span class="glyphicon glyphicon-plus pull-right"></span>
+							  </div>
+							</div>
+							<div id="collapseFive" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
+							  <div class="panel-body">
+								 <b><%-bundle.lblGeneralQues1%></b></br>							  
+									<%-bundle.lblGeneralAns1%>
+							  </div>
+							</div>
+						  </div>
+						</div>
+					</div>
+					<%if(model!==undefined){%>
+					<div id="contacts" class="tab-pane fade">        
+						<div class="list-group">
+							<div class="list-group-item"> 
+								<span class="cat-contactIcon"></span><%-bundle.lblContacts%>
+							</div>
+							<%_.each(model.contacts,function(item,key) { %>	
+							<div class="list-group-item"> 							
+								<strong><%-item.firstName%> <%-item.lastName%></strong><br/><%-item.contactTitle%><br/><a href="tel:+<%-item.contactNo%>"><button type="button" class="btn cat-btn-smallIcon"><span class="glyphicon glyphicon-phone-alt cat-beforeIcon"></span><%-item.contactNo.phoneFormat(phoneFormat)%></button></a><br><a href="mailto:<%-item.email%>" class="cat-color"><%-item.email%></a>							
+							</div>
+							<% }); %>
+							
+						</div>
+					</div>
+					<%}%>
+				</div>
+		  </div>
+    </section>
+</div>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Disable_Derate_Reason</fullName>
+    <active>false</active>
+    <description>Require a reason to be selected for marking an exception</description>
+    <errorConditionFormula>Exception_from_Disable__c = true &amp;&amp; ISPICKVAL(Disable_Derate_Exception_Reason__c, &apos;&apos;)</errorConditionFormula>
+    <errorDisplayField>Disable_Derate_Exception_Reason__c</errorDisplayField>
+    <errorMessage>Required</errorMessage>
+</ValidationRule>

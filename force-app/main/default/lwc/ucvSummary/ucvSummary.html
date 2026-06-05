@@ -1,0 +1,82 @@
+<template>
+    <article class="slds-card">
+        <!-- Card Header -->
+        <div class="card-header slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="utility:strategy" size="x-small"></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title slds-truncate"
+                        title="UCV Account Summary">
+                        <span>UCV Account Summary</span>
+                    </h2>
+                </div>
+            </header>
+            <div class="slds-no-flex">
+                <lightning-button
+                    label={buttonLabel}
+                    variant="brand"
+                    icon-name="utility:sparkle"
+                    onclick={handleGenerate}
+                    disabled={isLoading}
+                ></lightning-button>
+            </div>
+        </div>
+
+        <!-- Card Body -->
+        <div class="slds-card__body slds-card__body_inner">
+            <!-- Loading Spinner -->
+            <template if:true={isLoading}>
+                <div class="slds-is-relative slds-p-around_large">
+                    <lightning-spinner alternative-text="Generating summary..." size="medium"></lightning-spinner>
+                    <p class="slds-text-align_center slds-p-top_xx-large slds-text-color_weak">
+                        {loadingMessage}
+                    </p>
+                </div>
+            </template>
+
+            <!-- Error State -->
+            <template if:true={errorMessage}>
+                <div class="slds-p-around_medium">
+                    <p class="slds-text-color_weak slds-text-body_regular slds-text-align_center">
+                        {errorMessage}
+                    </p>
+                </div>
+            </template>
+
+            <!-- Summary Display -->
+            <template if:false={isLoading}>
+                <template if:true={hasSummary}>
+                    <div class="summary-box slds-box">
+                        <p class="summary-text">{summaryText}</p>
+                    </div>
+                    <template if:true={wasTruncated}>
+                        <p class="slds-text-color_weak slds-text-body_small slds-p-top_xx-small">
+                            Note: Some data was truncated due to volume. The summary covers the most recent records.
+                        </p>
+                    </template>
+                    <div class="footer-row slds-grid slds-grid_align-spread slds-p-top_xx-small">
+                        <p class="slds-text-color_weak slds-text-body_small">
+                            {lookbackLabel}
+                        </p>
+                        <p class="slds-text-color_weak slds-text-body_small">
+                            Last Generated: {formattedLastGenerated}
+                        </p>
+                    </div>
+                </template>
+
+                <template if:false={hasSummary}>
+                    <template if:false={errorMessage}>
+                        <div class="slds-illustration slds-illustration_small slds-p-around_medium">
+                            <p class="slds-text-body_regular slds-text-color_weak">
+                                No unified summary has been generated yet.
+                                Click the button below to generate one.
+                            </p>
+                        </div>
+                    </template>
+                </template>
+            </template>
+        </div>
+    </article>
+</template>

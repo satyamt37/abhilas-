@@ -1,0 +1,13 @@
+<template>
+	<div class="slds-box slds-grid slds-grid_vertical-align-center">
+		<span class={linkClass}>
+			<c-gc-_-c-v-a-_-export columns={columns} table-data={results} filename={report.exportFileName} is-report={isReport} ondownload={generateReport}></c-gc-_-c-v-a-_-export>
+		</span>
+        <span class="slds-size_4-of-12">
+			{report.reportName}
+			<template if:true={report.helpText}>
+				<span class="cva-report-help-bubble"><lightning-helptext content={report.helpText}></lightning-helptext></span>
+			</template>
+		</span>
+    </div>
+</template>

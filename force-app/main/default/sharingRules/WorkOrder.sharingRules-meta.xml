@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>INS_EPP_Claim_Work_Order_Sharing_Rule</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Grants access to Work Order records related to EPP Claims.</description>
+        <label>INS EPP Claim Work Order Sharing Rule</label>
+        <sharedTo>
+            <group>EPP_Claim_Adjuster_Team_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>EPP Claim</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

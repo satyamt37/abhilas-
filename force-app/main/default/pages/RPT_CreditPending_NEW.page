@@ -1,0 +1,66 @@
+<apex:page controller="RPT_CreditPending_NEW" showHeader="false" showChat="false" contentType="{!IF($CurrentPage.Parameters.RenderType=='xls','application/x-excel#CreditPending.xls','')}"  renderAs="{!IF($CurrentPage.Parameters.RenderType=='pdf','pdf','')}" readonly="true" cache="true">    
+    <apex:stylesheet value="{!URLFOR($Resource.CRM_Styles)}"/>
+<apex:stylesheet value="{!URLFOR($Resource.ReportStyles)}"/>
+<apex:outputPanel rendered="{!IF($CurrentPage.Parameters.RenderType=='xls',false,true)}">
+<c:ReportsHeaderFooter TYPE="header">
+    <br/>
+    <div style="margin-bottom:100px;"> 
+        <apex:outputText value="Credit Pending Details" style="font-size:20px; font-family: Arial, Helvetica, sans-serif;"></apex:outputText><br/>
+            <apex:outputText value="{!currentDate}" style="font-size:10px;font-family: Arial, Helvetica, sans-serif"></apex:outputText>
+        <hr style="height: 5px; border: 0px solid #FFCC00; border-top-width: 5px;" ></hr>
+        
+    </div>
+</c:ReportsHeaderFooter>
+<br/>
+
+<c:ReportsHeaderFooter type="footer">
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:left;">{!currentDate}</div>
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:center;">Page <span class="pagenumber"> </span>of <span class="pagecount"></span></div>
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:right;">{!currentTime}</div>
+</c:ReportsHeaderFooter>
+</apex:outputPanel>
+    <body >
+        <!-- Error and Warning messages display -->
+        <apex:outputPanel id="pagemessages" >
+            <apex:pageMessages ></apex:pageMessages>
+        </apex:outputPanel>
+        <apex:pageBlock >
+        <apex:outputPanel rendered="{!IF($CurrentPage.Parameters.RenderType=='xls',false,true)}">  
+            <apex:outputText style="font-size:12px;font-family: Arial, Helvetica, sans-serif"> Total Credit Apps: {!distictCreditApp} <br/> Average Pending Days: {!avgPendingDays}</apex:outputText> <br/><br/>
+            </apex:outputPanel>
+            <apex:pageBlockTable value="{!ReportData}" var="r" style="{!IF($CurrentPage.Parameters.RenderType=='pdf', 'font-size:12px;', 'border:solid 1px #000000;height:auto;page-break-inside: avoid;')}" >   
+                <apex:column headerValue="App Number" value="{!r.capp.Credit_App_Number__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle8">
+                </apex:column>
+                <apex:column headerValue="Customer Name" value="{!r.custName}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle8"/> 
+                <apex:column headerValue="Serial Number(s)" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle8">
+                    <apex:repeat value="{!r.ca}" var="ca" >
+                        <apex:outputText value="{!ca.Serial_Number__c}" ></apex:outputText><br/>     
+                    </apex:repeat> 
+                </apex:column>
+                <apex:column headerValue="Requested Amount" value="{!r.amtreq}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle8 reportcurrencycolumnStyle">
+                
+                </apex:column>              
+                <apex:column headerValue="Case Type" value="{!r.cases.Type}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle8"/>
+                <apex:column headerValue="Activity Type" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle8">
+                    <apex:repeat value="{!r.cases.KCP_Activities__r}" var="kcp" >
+                        <apex:outputText value="{!kcp.KCP_Activity_Name__c}"></apex:outputText><br/> 
+                    </apex:repeat>
+                </apex:column>
+                <apex:column headerValue="Activity Description" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle8">
+                    <apex:repeat value="{!r.cases.KCP_Activities__r}" var="kcp" >
+                        <apex:outputText value="{!kcp.Description__c}"></apex:outputText><br/> 
+                    </apex:repeat>
+                </apex:column>      
+                <apex:column headerValue="App Created" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle8">
+                    <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                        <apex:param value="{!r.capp.FE_Credit_App_Created_Date__c}" /> 
+                    </apex:outputText>  <br/> 
+                </apex:column>
+                <apex:column headerValue="Days Pending" value="{!r.daysPending}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle8" />
+                
+                <apex:column headerValue="Dealer Code" value="{!r.capp.Dealer_Code__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle8" />
+                
+            </apex:pageBlockTable>
+        </apex:pageBlock>
+    </body>
+</apex:page>

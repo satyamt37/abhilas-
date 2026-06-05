@@ -1,0 +1,1 @@
+define({lblNewQuote:"Buat Penawaran Baru ",lblfrmscratch:"Membuat penawaran harga baru untuk pelanggan baru maupun lama.",lbltempQuote:"Buat Penawaran dari Templat",lblQuote:"Membuat Penawaran Harga Baru atau menggunakan templat untuk akun baru maupun lama.",lblequipstatus:"Peralatan",btnusetemp:"Gunakan Templat"});

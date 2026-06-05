@@ -1,0 +1,31 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    6/28/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 6/28/18     dbacher          Initial Creation (US321)
+ -->
+<aura:component description="GC_CC_Breadcrumb" controller="GC_CC_BreadcrumbController" implements="forceCommunity:availableForAllPageTypes">
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.doInit}"/>
+	<!-- <aura:handler name="init" value="{!this}" action="{!c.doInit}"/> -->
+
+	<aura:attribute name="page" type="String"/>
+	<aura:attribute name="urlParams" type="String"/>
+	<aura:attribute name="breadcrumbs" type="Object[]"/>
+	<aura:attribute name="tempLabels" type="String[]"/>
+	<aura:attribute name="tempLabelAttr" type="String"/>
+
+	<lightning:breadcrumbs>
+		<aura:iteration items="{! v.breadcrumbs }" var="bc">
+            <!-- MCF UI: princmr - if href link is empty, apply currentItem css styling -->
+			<lightning:breadcrumb class="{! if(empty(bc.navigateTo), 'currentItem', '') }" label="{! bc.displayLabel }" name="{! bc.pageName }" href="{! if(empty(bc.navigateTo), 'javascript:void(0)', bc.navigateTo) }" onclick="{!c.applyPageStyling}"/>
+		</aura:iteration>
+	</lightning:breadcrumbs>
+
+</aura:component>

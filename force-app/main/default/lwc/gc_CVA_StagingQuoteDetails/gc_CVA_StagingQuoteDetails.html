@@ -1,0 +1,189 @@
+<template>
+  <lightning-modal-header label="Quote Details"></lightning-modal-header>
+  <lightning-modal-body>
+    <div>
+      <template if:true={showSpinner}>
+        <lightning-spinner
+          alternative-text="Loading"
+          class="spinner"
+        ></lightning-spinner>
+      </template>
+    </div>
+    <div data-id="recordForm">
+      <lightning-record-edit-form
+        object-api-name="CVA_EBS_Staging__c"
+        record-id={recordId}
+        onerror={handleError}
+        density="comfy"
+      >
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field
+              data-id="opp-name"
+              field-name={oppName}
+              value={oppNameChange}
+            >
+            </lightning-input-field>
+          </div>
+           <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field data-id="quote-name" field-name={quoteName}>
+            </lightning-input-field>
+          </div>
+          <!-- <div class="slds-col slds-size_6-of-12 slds-var-p-around_small"> -->
+            <!-- <lightning-input-field
+              data-id="dealer-name"
+              field-name={dealerName}
+            > -->
+            <!-- </lightning-input-field> -->
+            <!-- <div if:true={recordLoaded}>
+              <label class="slds-form-element__label" for="text-input-id-47">
+                Dealer Name
+              </label>
+              <c-gc_-c-v-a_-standard-lookup-field
+                record={dealerAccName}
+                obj-name="Account"
+                icon-name="standard:account"
+                class="custom-lookup"
+                onlookupselected={getNewDealer}
+                ondealerremoved={handleDealerRemoved}
+              ></c-gc_-c-v-a_-standard-lookup-field>
+            </div>
+          </div> -->
+          <!-- <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field data-id="quote-name" field-name={quoteName}>
+            </lightning-input-field>
+          </div> -->
+          <!-- <div class="slds-col slds-size_6-of-12 slds-var-p-around_small"> -->
+            <!-- <lightning-input-field
+              data-id="dealer-code"
+              field-name={dealerCode}
+            >
+          </lightning-input-field> -->
+            <!-- <div class="slds-form-element">
+              <label class="slds-form-element__label" for="text-input-id-47"
+                >Dealer Code</label
+              >
+              <div class="slds-form-element__control">
+                <input
+                  type="text"
+                  id="text-input-id-47"
+                  value={dealerCode}
+                  disabled=""
+                  class="slds-input"
+                />
+              </div>
+            </div>
+          </div> -->
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field data-id="acc-name" field-name={accName}>
+            </lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-combobox
+              data-id="quote-source"
+              name="QuoteSource"
+              label="Quote Source"
+              value={quoteSourceValue}
+              placeholder="Quote Source"
+              options={quoteSourceOptions}
+              class="staging-input-p-sides"
+            >
+            </lightning-combobox>
+          </div>
+        </div>
+        <div class="slds-section slds-is-open">
+          <h3 class="slds-section__title slds-theme_shade">
+            <span
+              class="slds-truncate slds-p-horizontal_small"
+              title="Section Title"
+              >Required Entries</span
+            >
+          </h3>
+        </div>
+
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input
+              type="text"
+              label="Serial Number"
+              value={serialNumber}
+              class="staging-input-p-sides"
+              data-id="serial-no"
+              required
+            ></lightning-input>
+            <div if:true={showSerialNumberError}>
+              <div
+                class="slds-form-element__help err-msg slds-m-left_xx-small"
+                id="error-message-id-49"
+              >
+                {labels.gc_CVA_MissingSerialNumberError}
+              </div>
+            </div>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <template if:true={cvaSourcePicklistValues.data}>
+              <lightning-combobox
+                data-id="cva-source"
+                name="CvaSource"
+                label="CVA Source"
+                value={cvaSourceValue}
+                placeholder="CVA Source"
+                options={cvaSourcePicklistValues.data.values}
+                class="staging-input-p-sides"
+                required
+              >
+              </lightning-combobox>
+            </template>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field
+              data-id="contract-type"
+              field-name={contractType}
+              required
+            >
+            </lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field
+              data-id="sales-channel"
+              value={saleschannelValue}
+              field-name={salesChannel}
+              required
+            >
+            </lightning-input-field>
+            <div if:true={showSalesChannelError}>
+              <div
+                class="slds-form-element__help err-msg slds-m-left_xx-small"
+                id="error-message-id-50"
+              >
+                {labels.gc_CVA_MissingSaleChannelError}
+              </div>
+            </div>
+          </div>
+        </div>
+      </lightning-record-edit-form>
+    </div>
+  </lightning-modal-body>
+
+  <lightning-modal-footer>
+    <div class="buttons">
+      <div class="foo-btn">
+        <div>
+          <lightning-button
+            variant="brand"
+            label="Save & Exit"
+            onclick={handleSaveExit}
+            class="save-btn"
+          ></lightning-button>
+        </div>
+        <div class="next-button">
+          <lightning-button
+            variant="brand"
+            label="Next"
+            onclick={handleNextButton}
+          ></lightning-button>
+        </div>
+      </div>
+    </div>
+  </lightning-modal-footer>
+</template>

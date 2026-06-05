@@ -1,0 +1,114 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    1/23/19
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 1/23/19     dbacher
+ -->
+<aura:component description="MQA_QApp_Equipment_Residuals" controller="TA_MQA_QApp_EquipmentController">
+	<aura:attribute name="equipmentProduct" type="TA_Products__c" required="true" default="{'sobjectType':'TA_Products__c', 'Name':'DEFAULT'}"/>
+	<aura:attribute name="savingForm" type="Boolean" default="false"/>
+
+	<aura:attribute name="applicationOptions" type="List" access="private"/>
+    <aura:attribute name="userCountryCode" type="string"/>
+	<aura:attribute name="applicationOptionMap" type="Object" access="private"/>
+	<aura:attribute name="applicationOptionDesc" type="String" access="private"/>
+	<aura:attribute name="config" type="List" access="private"/>
+	<aura:attribute name="selectedConfig" type="List" access="private"/>
+	<aura:attribute name="assetTool" type="List" access="private"/>
+	<aura:attribute name="selectedAssetTool" type="List" access="private"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.init}"/>
+
+	<aura:method name="saveForm" action="{!c.onSave}" description="calculate and reutrn the residuals via callback">
+		<aura:attribute name="currency" type="String"/>
+		<aura:attribute name="callback" type="Function" />
+	</aura:method>
+	<aura:method name="resetForm" action="{!c.onReset}" description="resets the form"/>
+
+	<lightning:notificationsLibrary aura:id="notifLib"/>
+
+	<div>
+		<lightning:input aura:id="residualInput"
+		                 type="number"
+		                 required="true"
+		                 maxlength="6"
+                         label="{!$Label.c.MQA_EqipRes_CurrentHours}"
+                         placeholder="{! '* ' + $Label.c.MQA_EqipRes_CurrentHours}"
+                         variant="label-hidden"
+                         value="{!v.equipmentProduct.VMT_CurrentUsage__c}"
+                         onchange="{!c.itemChange}"                         
+		/>
+
+		<lightning:input aura:id="residualInput"
+		                 type="number"
+		                 required="true"
+		                 maxlength="4"
+		                 label="{!$Label.c.MQA_EqipRes_YearlyUsage}"
+                         placeholder="{! '* ' + $Label.c.MQA_EqipRes_YearlyUsage}"
+                         variant="label-hidden"
+		                 value="{!v.equipmentProduct.VMT_UsageAmount__c}"
+                         onchange="{!c.itemChange}"
+		/>
+
+		<lightning:input aura:id="residualInput"
+		                 type="text"
+		                 required="{!v.equipmentProduct.status__c == 'Used'}"
+		                 maxlength="40"
+		                 label="{!$Label.c.MQA_EqipRes_SerialNum}"
+                         placeholder="{! v.equipmentProduct.status__c == 'Used'?'* ' + $Label.c.MQA_EqipRes_SerialNum :'' + $Label.c.MQA_EqipRes_SerialNum}"
+                         variant="label-hidden"
+		                 value="{!v.equipmentProduct.VMT_AssetSerialNumber__c}"
+                         onchange="{!c.itemChange}"
+		/>
+
+		<lightning:combobox aura:id="residualInput"
+		                    required="true"
+		                    label="{!$Label.c.MQA_EqipRes_Application}"
+		                    value="{!v.equipmentProduct.VMT_Application__c}"
+		                    options="{!v.applicationOptions}"
+                            placeholder="{! '* ' + $Label.c.MQA_EqipRes_Application}"
+		                    onchange="{! c.itemChange }"
+		/>
+        <!-- variant="label-hidden"  ALM3279 SP-->
+
+		<!-- <lightning:select aura:id="residualInput"
+		required="true"
+		label="{!$Label.c.MQA_EqipRes_Application}"
+		value="{!v.equipmentProduct.VMT_Application__c}"
+		onchange="{! c.applicationSelectionChanged }"
+		>
+		<option text="{!$Label.c.Select_your_option}" value=""/>
+<aura:iteration items="{!v.applicationOptions}" var="option">
+<option text="{!option.label}" 
+value="{!option.value}"/>
+</aura:iteration>
+</lightning:select>-->
+
+		<p><i>{!v.applicationOptionDesc}</i></p>
+
+		<c:GC_CC_ExpandableSection title="{!$Label.c.MQA_EqipRes_Config}" displayBackTopLink="false">
+			<lightning:checkboxGroup aura:id="residualInput"
+									 name="residualInput"
+									 label="{!$Label.c.MQA_EqipRes_Config}"
+                                     options="{! v.config }"
+                                     variant="label-hidden"
+									 value="{! v.selectedConfig }"/>
+		</c:GC_CC_ExpandableSection>
+
+		<c:GC_CC_ExpandableSection title="{!$Label.c.MQA_EqipRes_AssetTool}" displayBackTopLink="false">
+			<lightning:checkboxGroup aura:id="residualInput"
+									 name="residualInput"
+									 label="{!$Label.c.MQA_EqipRes_AssetTool}"
+                                     options="{! v.assetTool }"
+                                     variant="label-hidden"
+									 value="{! v.selectedAssetTool }"/>
+		</c:GC_CC_ExpandableSection>
+	</div>
+</aura:component>

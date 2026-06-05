@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active_Flags__c</fullName>
+    <description>GREEN CHECK = No Customer Service restrictions - YELLOW ALARM = Modification in Progress, Deficiency, or Past Due customer – BLUE HANDSHAKE = CMF, CPF, National, Corporate, or Syndicated customer - RED LOCK = Default, Repo, or Legal customer</description>
+    <externalId>false</externalId>
+    <formula>IF( Default_Flag__c || Repossession__c|| Legal_Flag__c || (RecordType.DeveloperName = &quot;Commercial_Account_Type&quot; &amp;&amp; Legal__c) || Legal_Action_Case_Open__c || Fraud__c , IMAGE(&quot;/logos/Custom/Lock_Red/logo.png&quot;, &quot;red&quot;, 25, 25),IF(SHARING_CMF__c || SHARING_CPF__c || Syndicated__c ||(CONTAINS(Customer_Division__c,&quot;National Account&quot;)) ||(CONTAINS(Customer_Division__c,&quot;Corporate Account&quot;)) || (CONTAINS(Customer_Division__c,&quot;Pipeline Account&quot;)), IMAGE(&quot;/logos/Custom/Handshake_Primary/logo.png&quot;, &quot;blue&quot;, 25, 25),IF(Mod_Flag__c || Deficiency_Case_Open__c || (RecordType.DeveloperName = &quot;Commercial_Account_Type&quot; &amp;&amp; Past_Due_TSYS__c) || (CONTAINS(OEBS_Past_Due_Months__c,&quot;Current Month&quot;))|| (CONTAINS(OEBS_Past_Due_Months__c,&quot;Multiple Months&quot;)) || (CONTAINS(OEBS_Past_Due_Months__c,&quot;Last Month&quot;)),IMAGE(&quot;/logos/Custom/Alarm_Yellow/logo.png&quot;, &quot;yellow&quot;, 25, 25),IMAGE(&quot;/logos/Standard/task/logo.svg&quot;, &quot;green&quot;, 25, 25))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>GREEN CHECK = No Customer Service restrictions - YELLOW ALARM = Modification in Progress, Deficiency, or Past Due customer – BLUE HANDSHAKE = CMF, CPF, National, Corporate, or Syndicated customer - RED LOCK = Default, Repo, or Legal customer</inlineHelpText>
+    <label>Active Flags</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

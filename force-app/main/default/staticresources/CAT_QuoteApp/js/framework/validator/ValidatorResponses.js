@@ -1,0 +1,1 @@
+define(["toolbox"],function(a){return Toolbox.Base.extend({responses:[],constructor:function(){this.valid=!0},addResponse:function(a){this.valid=this.valid&&a.isValid(),this.responses.push(a)},processResponses:function(a){_.each(this.responses,a)},isValid:function(){return this.valid},cleanup:function(){this.processResponses(function(a){a.cleanup()})}})});

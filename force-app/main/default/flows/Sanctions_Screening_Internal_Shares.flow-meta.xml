@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Record-triggered flow for creating internal sharing records for Sanctions Screening (OFAC_Result__c) records based on the type of screening taking place</description>
+    <environments>Default</environments>
+    <interviewLabel>Sanctions Screening Internal Shares {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sanctions Screening Internal Shares</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Call_Sanctions_Screening_Internal_Shares_Subflow</targetReference>
+        </connector>
+        <filterFormula>ISNEW() || {!$Record.OwnerId}!={!$Record__Prior.OwnerId}</filterFormula>
+        <object>OFAC_Result__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Call_Sanctions_Screening_Internal_Shares_Subflow</name>
+        <label>Call Sanctions Screening Internal Shares Subflow</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <flowName>Sanctions_Screening_Internal_Shares_Subflow</flowName>
+        <inputAssignments>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>Record_Prior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+</Flow>

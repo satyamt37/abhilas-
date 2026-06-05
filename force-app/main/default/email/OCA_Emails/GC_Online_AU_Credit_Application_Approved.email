@@ -1,0 +1,46 @@
+<messaging:emailTemplate subject="{!$Label.GC_OCA_Approved_Email_Subject_Part_1} {!relatedTo.Name} {!$Label.GC_OCA_Approved_Email_Subject_Part_2}"  language="{!relatedTo.Business_Contact__r.Portal_Locale__c}" recipientType="User" relatedToType="Online_Credit_Application__c">
+    <messaging:HtmlEmailBody >
+
+        <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180801-53400-35426 " style="width:100%;height:Auto"/>
+
+        <p>{!$Label.GC_OCA_CA_Greeting} <b>{!relatedTo.Owner.FirstName},</b></p>
+
+        <p>
+            {!$Label.GC_OCA_CA_Approved_Email_Paragraph_1_new} <b>{!relatedTo.Account__r.Name}</b> {!$Label.GC_OCA_CA_Approved_Email_Paragraph_new_1}
+       <b> <apex:repeat value="{!relatedTo.OCA_Decisions__r}" var="dec" rows="1">
+                    <apex:outputText value="{0, number, $###,###,###,##0}">
+                        <apex:param value="{!dec.Credit_Limit__c}"/>
+                    </apex:outputText>
+                </apex:repeat>!</b></p>
+        
+        
+       
+
+        <p> {!$Label.GC_OCA_CA_Approved_Email_Paragraph_new_2} </p>
+        <p> {!$Label.GC_OCA_Approved_Email_Paragraph_new_7} </p>
+        
+        
+        <p> <apex:outputText value="{!$Label.GC_OCA_Approved_Email_Paragraph_3_Part_1}" escape="false">
+            <b><apex:param value="{!relatedTo.Name}"/></b>
+            </apex:outputText> </p>
+        
+     
+                        
+         <p>
+         {!$Label.GC_OCA_CA_Approved_Email_Paragraph_new_4}&nbsp;<c:GC_MCF_Login_Link languageLocale="{!recipient.LocaleSidKey}"/> {!$Label.GC_OCA_CA_Approved_Email_Paragraph_3_Part_2_new}&nbsp;{!$Label.GC_OCA_CA_Approved_Email_Paragraph_3_Part_3_new}&nbsp; 
+         <c:GC_MCF_Login_Link languageLocale="{!recipient.LocaleSidKey}"/>. {!$Label.GC_OCA_CA_Approved_Email_Paragraph_3_Part_4_new}
+        </p>
+        
+        
+        <p>
+           {!$Label.GC_OCA_CA_Approved_Email_Paragraph_new_5}
+        </p>
+       
+        <c:GC_MCF_OCA_TAB_Button buttonLabel="{!$Label.GC_Button_Label_View_Application}" languageLocale="{!recipient.LocaleSidKey}"/>
+       
+       
+
+        <c:GC_MCF_Email_Footer />
+
+    </messaging:HtmlEmailBody>
+</messaging:emailTemplate>

@@ -1,0 +1,255 @@
+/* ── Split Panel Layout ─────────────────────────────────────────── */
+
+.split-panel-container {
+    display: flex;
+    gap: 1rem;
+    min-height: 600px;
+}
+
+.panel-left {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.panel-right {
+    flex: 0 0 calc(50% - 1rem);
+    max-width: calc(50% - 1rem);
+    overflow-y: auto;
+}
+
+/* ── PDF Viewer ────────────────────────────────────────────────── */
+
+/* ── Document Tab Bar (multi-file switching) ───────────────────── */
+
+.doc-tabs-bar {
+    display: flex;
+    gap: 0;
+    padding: 0 0.75rem;
+    border-bottom: 2px solid #d8dde6;
+    background: #fafaf9;
+}
+
+.doc-tab {
+    padding: 0.5rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #706e6b;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    margin-bottom: -2px;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.doc-tab:hover {
+    color: #0176d3;
+}
+
+.doc-tab-active {
+    color: #0176d3;
+    border-bottom-color: #0176d3;
+}
+
+.pdf-viewer-container {
+    height: calc(100vh - 180px);
+    min-height: 600px;
+    overflow: auto;
+    background: #f3f3f3;
+    border: 1px solid #d8dde6;
+    position: relative;
+}
+
+.pdf-empty-state {
+    min-height: 100%;
+}
+
+/* ── Image Viewer (multi-page stacked) ─────────────────────────── */
+
+.image-pages-container {
+    padding: 8px;
+    min-height: 100%;
+}
+
+.image-page-wrapper {
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.document-page-surface {
+    position: relative;
+    display: inline-block;
+}
+
+.image-page-wrapper:last-child {
+    margin-bottom: 0;
+}
+
+.document-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    background: #fff;
+}
+
+.document-highlight-box {
+    position: absolute;
+    border: 3px solid #0176d3;
+    background: rgba(1, 118, 211, 0.12);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
+    pointer-events: none;
+}
+
+.pdf-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* ── PDF Navigation ────────────────────────────────────────────── */
+
+.pdf-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.pdf-page-info {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    margin: 0 0.75rem;
+    white-space: nowrap;
+}
+
+.pdf-zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-left: 1px solid #d8dde6;
+    padding-left: 0.75rem;
+}
+
+.pdf-zoom-info {
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* ── Fields Scroll Container ───────────────────────────────────── */
+
+.fields-scroll-container {
+    max-height: calc(100vh - 350px);
+    min-height: 300px;
+    overflow-y: auto;
+}
+
+/* ── Confidence color coding ────────────────────────────────────── */
+
+.confidence-bar {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    min-width: 50px;
+    text-align: center;
+}
+
+.confidence-high {
+    background-color: #2e844a;
+    color: #fff;
+}
+
+.confidence-medium {
+    background-color: #e87400;
+    color: #1f1f1f;
+}
+
+.confidence-low {
+    background-color: #c23934;
+    color: #fff;
+}
+
+/* ── Confidence badge (summary) ────────────────────────────────── */
+
+.confidence-badge {
+    font-size: 1.5rem;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+/* ── Field table ───────────────────────────────────────────────── */
+
+.field-name {
+    font-weight: 600;
+}
+
+table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.field-value-cell {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    max-width: 0;
+}
+
+.modified-badge {
+    font-size: 0.65rem;
+    margin-top: 2px;
+}
+
+.field-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.doc-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.25rem;
+    border-radius: 999px;
+    background: #c23934;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.doc-badge-clickable {
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.doc-badge-clickable:hover {
+    background: #8e1e1a;
+}
+
+/* ── Violation items ───────────────────────────────────────────── */
+
+.violation-item {
+    border-left: 4px solid #e87400;
+}

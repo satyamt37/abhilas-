@@ -1,0 +1,4410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Global_Origination</fullName>
+    <active>true</active>
+    <businessProcess>Case Mgmt KCP</businessProcess>
+    <label>Global Origination</label>
+    <picklistValues>
+        <picklist>Application_Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Complete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Process in System</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Approval_Level_Required__c</picklist>
+        <values>
+            <fullName>Credit Committee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Executive Committee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Executive Office</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Risk Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vice President</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vice President %26 Chief Risk Officer</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Approval_Status__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pended</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reassigned</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recalled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Auction_Company__c</picklist>
+        <values>
+            <fullName>Bidadoo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IP - Orlando</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Iron Planet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JM Woods</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MPE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purple Wave</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>CC_WAR_or_Presented__c</picklist>
+        <values>
+            <fullName>N%2FA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Presented</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WAR</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>CRR__c</picklist>
+        <values>
+            <fullName>1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>9</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N%2FA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>CVA_Interval__c</picklist>
+        <values>
+            <fullName>Final</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Major Connected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Major Non-Connected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Minor Connected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Minor Non-Connected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Upfront</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Call_Wrap_up_Detail__c</picklist>
+        <values>
+            <fullName>AM Schedule %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Account Express</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Add P%2EO %23  Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Address Change  Equipment %E2%80%93 CS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Address Change  Equipment %E2%80%93 Lease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Address Change %E2%80%93 Physical</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Address Change %E2%80%93 Receivable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Audit Letter %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Buyout %E2%80%93 Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cash Apps Reversal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Reference %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Current Balance %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct Debit  Setup%2FChange</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disposition Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Document Request %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Early Term Processing Fee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equip Information %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fax Number %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fee Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Forms</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Grace Period %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interest Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice Issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice Never Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Late Charges</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lease Option Questions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manual Invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Miscellaneous %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PAPP Change Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PIF Document Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pay History %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Info %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Options</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Verification %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Principal Reduction Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refund %E2%80%93 Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Remit To Address%E2%80%93Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transfer Call To</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wire Instructions</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Case_Closed_Type__c</picklist>
+        <values>
+            <fullName>Judicial %E2%80%93 Repossession</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Money Recovered through Enforcement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Others</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reconciliation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Self %E2%80%93 Repossession</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Termination by Court</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Category_and_Level__c</picklist>
+        <values>
+            <fullName>Discretionary - CC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Discretionary - EC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Discretionary - VP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LOC Extension - CC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LOC Extension - EC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LOC Extension - VP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N%2FA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Cause__c</picklist>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Others</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Repo</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Complete_Submission__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Country__c</picklist>
+        <values>
+            <fullName>Argentina</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Australia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bahamas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Belgium</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Belize</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bolivia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Brazil</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFSC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Canada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chile</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>China</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Columbia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Costa Rica</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Curacao</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Czech Republic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denmark</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dominican Republic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dubai</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ecuador</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>El Salvador</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finland</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>France</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Germany</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Greece</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guatemala</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guyana</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Haiti</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Honduras</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>India</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indonesia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ireland</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Italy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jamaica</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Japan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Korea</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Malaysia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mexico</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Netherlands</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Zealand</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nicaragua</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Norway</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Oman</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Panama</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paraguay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Peru</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Philippines</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Poland</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portugal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Puerto Rico</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Romania</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Russia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Singapore</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Slovakia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>South Africa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spain</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Suriname</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sweden</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Thailand</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trinidad and Tobago</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Turkey</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UAE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>US</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ukraine</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uruguay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Venezuela</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Court_Announced_Dishonest_Debtor_Status__c</picklist>
+        <values>
+            <fullName>Removed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Credit_Submission__c</picklist>
+        <values>
+            <fullName>Complete</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incomplete</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Customer_Type__c</picklist>
+        <values>
+            <fullName>Existing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N%2FA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Prior</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Defendant_Status__c</picklist>
+        <values>
+            <fullName>Eliminated in last quarter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Keep</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Disaster__c</picklist>
+        <values>
+            <fullName>Logging Letter</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>E_Signature_Documents_Received__c</picklist>
+        <values>
+            <fullName>NO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>YES</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Entity_Bank_Account_Number__c</picklist>
+        <values>
+            <fullName>01_USD_JPM_USNYC_323237533</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3K_USD_JPM_USNYC_281922630</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3K_USD_JPM_USNYC_323234372</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BM_USD_JPM_USNYC_304240192</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CT_USD_JPM_USNYC_323018947</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CT_USD_JPM_USNYC_323018998</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FI_USD_JPM_USNYC_304183229</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HQ_USD_JPM_USNYC_304115282</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JR_USD_JPM_USNYC_9102786176</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KP_USD_JPM_USNYC_9102792752</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>L1_USD_JPM_USNYC_638181716</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>L2_USD_JPM_USNYC_777228559</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LM_EUR_JPM_GBLON_67100177</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LM_USD_JPM_USNYC_304115274</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NR_CAD_TD_CATOR_6900439008</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3_CHF_JPM_GBLON_23850704</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3_CNY_CITI_HKHK_1174412002</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3_EUR_JPM_GBLON_23850701</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3_GBP_JPM_GBLON_60924223850705</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3_HKD_CITI_HKHK_1174412029</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3_JPY_JPM_JPTOK_141531509</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3_NZD_JPM_NZWEL_17004462</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3_USD_JPM_USBOU_276315311</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3_USD_JPM_USNYC_9102469872</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3_USD_NT_USCHI_4225554</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3_USD_TD_CATOR_7428775</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P7_AUD_JPM_GBLON_23200302</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P7_CHF_JPM_GBLON_23200304</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P7_EUR_JPM_GBLON_23200301</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P7_GBP_JPM_GBLON_23200305</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P7_JPY_JPM_GBLON_23200306</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P7_USD_JPM_USNYC_323128211</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P7_USD_JPM_USNYC_323856667</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>U5_CAD_TD_CATOR_06900395779</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>U5_USD_TD_CATOR_06907312645</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UO_CAD_TD_CATOR_5452809</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UO_USD_TD_CATOR_7406364</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UO_USD_TD_CATOR_7444541</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>XW_USD_JPM_USNYC_323888674</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>XW_USD_JPM_USNYC_323888682</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZI_USD_JPM_USNYC_323317197</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Entity_Code__c</picklist>
+        <values>
+            <fullName>3K - Caterpillar Insurance Company</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BM - Caterpillar Life Insurance Company</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CT - Caterpillar Insurance Services Corporation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FI - Caterpillar Financial Commercial Account Corporation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HQ - Caterpillar Financial Funding Corporation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JR - Caterpillar Financial Aftermarket Solutions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KP - Caterpillar International Services Corporation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>L1 - Caterpillar Financial Receivables Corporation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>L2 - Caterpillar Financial Receivables Corporation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LM - Caterpillar Financial Receivables Corporation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NR - Caterpillar Financial Novia Scotia Corporation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3 - Caterpillar Financial Services Corp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P7 - Caterpillar Insurance Company Limited</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>U5 - Caterpillar Financial Services Limited</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UO - Caterpillar Financial Services Leasing ULC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>XW - Caterpillar Financial Dealer Funding LLC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZI - Caterpillar Product Services Corporation</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Entity__c</picklist>
+        <values>
+            <fullName>3K</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AB</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>D2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DU</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DW</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>F1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>F2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>F3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>G2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HQ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>J8</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JW</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KJ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KZ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>L1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>L7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LQ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>P3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TU</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>U0</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>U3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>U4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>U5</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>U7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UO</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>WU</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>XV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>XW</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>XZ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>YH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>YI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ZX</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>FPD_Department__c</picklist>
+        <values>
+            <fullName>Accounting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Capital Markets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cash Applications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collections</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract Modifications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dealer Credit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Document Services</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MCOE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Remarketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Risk Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Support</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Special Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Support</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>FPD_Division__c</picklist>
+        <values>
+            <fullName>AP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFAS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFIS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Card</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EAME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LatAm</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nth Am</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Power</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Services %26 Marketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Structured Finance</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>FPD_Office__c</picklist>
+        <values>
+            <fullName>ANZ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Africa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Atlanta</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Brazil</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFAS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFIS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CIS %26 ME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CMF - AP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CMF - Americas North</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CMF - Americas South</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CMF - EAME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPF - AP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPF - Americas North</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPF - Americas South</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPF - EAME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Card - AP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Card - CA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Card - MX</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Card - US</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Central Europe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>China</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Denver</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>East Canada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Eastern Europe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Harrisburg</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Houston</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>India</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indonesia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JSS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Japan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mediterranean</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Minneapolis</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NRLA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nashville</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Northern Europe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paris</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SEA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Seattle</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Services GTM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Southern Cone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>US Corporate Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>West Canada</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Flex_Lease__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Freight_Handling_Method__c</picklist>
+        <values>
+            <fullName>Dealer Transport</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Freight Request Cancelled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Logistics Coordinated</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Interval_Extension_Reason__c</picklist>
+        <values>
+            <fullName>Customer Unresponsive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dealer Backlog</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Parts Availability</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technician Availability</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Last_CollectionCall_Status__c</picklist>
+        <values>
+            <fullName>Broken Promise</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call Back</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Left Message</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Answer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Made</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Promise to Pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>See Comments</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Last_Collection_Outcome__c</picklist>
+        <values>
+            <fullName>Call Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Made</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Visit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Contact Made</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Received Voice Mail</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Last_Reason_For_NonPayment__c</picklist>
+        <values>
+            <fullName>Casualty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment Quality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Difficulty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project Related</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refuses to Pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Third Party</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Law_Area__c</picklist>
+        <values>
+            <fullName>Bankruptcy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collections</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deficiency Receivership</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replevin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vessel Seizure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Workout%2FLitigation Restructure</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Law_Sub_Area__c</picklist>
+        <values>
+            <fullName>Bankruptcy Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chapter 11</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chapter 12</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chapter 13</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chapter 7</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Chapter 9</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Manual_Residual__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Origin</picklist>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Phone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Outcome__c</picklist>
+        <values>
+            <fullName>Successful</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unsuccessful</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Method__c</picklist>
+        <values>
+            <fullName>ACH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EFT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JPM Access Payment Return</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wire</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payment_Type__c</picklist>
+        <values>
+            <fullName>Accounts Payable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Dealer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refunds</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payoff_Reason__c</picklist>
+        <values>
+            <fullName>Buyout</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trade-In</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Payoff_Type__c</picklist>
+        <values>
+            <fullName>Full</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partial</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Portal_Country__c</picklist>
+        <values>
+            <fullName>AU</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>US</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Portal_Language__c</picklist>
+        <values>
+            <fullName>English</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>French</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Spanish</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Possibility_of_Loss__c</picklist>
+        <values>
+            <fullName>Possible</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Probable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Remote</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Potential_Impact_Business_Relationship__c</picklist>
+        <values>
+            <fullName>Level 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 5</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Potential_Impact_Financial__c</picklist>
+        <values>
+            <fullName>Level 1%3A  %240-%24500%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 2%3A %24500%2C001 to %241%2C500%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 3%3A  %241%2C500%2C001 to %2410%2C000%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 4%3A  %2410%2C000%2C001 to %2450%2C000%2C000</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 5%3A  %2450%2C000%2C001%2B</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Potential_Impact_Public_Relations__c</picklist>
+        <values>
+            <fullName>Level 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 5</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Potential_Impact_Strategy__c</picklist>
+        <values>
+            <fullName>Level 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 3</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 4</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Level 5</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Priority</picklist>
+        <values>
+            <fullName>ASAP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Medium</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Prolonged_Financial_Difficulty__c</picklist>
+        <values>
+            <fullName>No %E2%80%93 NOT prolonged financial difficulty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes %E2%80%93 Customer declared or is in process of bankruptcy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes %E2%80%93 Customer is currently in default</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes %E2%80%93 High likelihood of bankruptcy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes %E2%80%93 Insufficient backlog of work</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes %E2%80%93 Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes %E2%80%93 Prolonged cash flow issues</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes %E2%80%93 Regulatory</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Quality_of_Submission_Reason_for_Return__c</picklist>
+        <values>
+            <fullName>Inaccurate Information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing Information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Organisation %26 Presentation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Questioned Reasoning</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Strong Submission</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Quote_Request_Form__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>RM_Approval_Level_Required__c</picklist>
+        <values>
+            <fullName>Chief Risk Officer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corporate Credit Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Committee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Support Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Executive Committee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Managing Director</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Senior Business Underwriter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Vice President</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>RM_Customer_Type__c</picklist>
+        <values>
+            <fullName>Existing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Customer</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>RM_Transaction_Type__c</picklist>
+        <values>
+            <fullName>Amendment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFCA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Country Proposal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dealer LOC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dearler Transaction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct LOC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct Transaction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Drawdown</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Exception</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LOC Renewal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Modification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PXF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchase Receivables</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RLOC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail LOC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail Transaction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Syndication</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason</picklist>
+        <values>
+            <fullName>Existing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_For_Increase__c</picklist>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Parts %26 Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rebuild</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rental</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Repair</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Worktools %26 Attachments</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason__c</picklist>
+        <values>
+            <fullName>Financial Difficulty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Industry Environment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Machine Maintenance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Re-Lease Refinance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Seasonal</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_Incomplete_App_1__c</picklist>
+        <values>
+            <fullName>Asset%2C Invoice%2C or Work Order Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Business Start Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Certificate%2C License%2C or Permit Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Credit App</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guarantor Docs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ownership Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment or Litigation Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project or Work on Hand Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quote Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signatures</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transaction Specific Info</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_Incomplete_App_2__c</picklist>
+        <values>
+            <fullName>Asset%2C Invoice%2C or Work Order Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Business Start Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Certificate%2C License%2C or Permit Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Credit App</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Guarantor Docs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ownership Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment or Litigation Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project or Work on Hand Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quote Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Signatures</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transaction Specific Info</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Region__c</picklist>
+        <values>
+            <fullName>APD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EAME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LATAM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Remarketing_Stage__c</picklist>
+        <values>
+            <fullName>Drop Off Dealer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other Location</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RSC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sold%2FRetired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transport</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Remarketing_Status__c</picklist>
+        <values>
+            <fullName>Consigned to Auction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inspection</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Listed on Cat Used As-Is</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Listed on Cat Used Retail</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Listed on Cat used Bid%2FBuy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Repairs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sold Completed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trouble Shooting</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Repo_Status__c</picklist>
+        <values>
+            <fullName>Enforcement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Repossesion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Surrender</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Requested_By__c</picklist>
+        <values>
+            <fullName>Accounting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Auction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFSC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dealer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Department</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Result__c</picklist>
+        <values>
+            <fullName>Customer Withdraw</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Loss</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mediate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Win</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Retail_Initiative__c</picklist>
+        <values>
+            <fullName>Customer On-Boarding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N%2FA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Portfolio Initiative</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Retail Initiative</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Risk_Management_Status__c</picklist>
+        <values>
+            <fullName>Submission approved by Credit Committee and pending for further approval%2E %28Executive Committee%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission approved by the line VP and pending further approval%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission approved by the line VP but declined by Credit Committee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission completed by Risk Management and pending further approval%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission completed requiring no further approval%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission declined by CRO but approved by Credit Committee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission declined by Corporate Credit Manager but approved by Credit Committee</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission declined by Corporate Credit Manager but approved by the line VP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission declined by Risk Management Analyst but approved by Corporate Credit Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission delisted - returned%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission in the review process%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission pending subject to receipt of requested additional information%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission received%2C but not yet being reviewed%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submission withdrawn by line unit%2E</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Risk_Management_Team__c</picklist>
+        <values>
+            <fullName>AP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dealer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EAME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Industry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Latin America</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Root_Cause_Owner_Unit__c</picklist>
+        <values>
+            <fullName>Aftermarket Solutions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFSL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFSLU</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Capital Markets</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commercial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marine</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Power</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Treasury</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Root_Cause_Reason__c</picklist>
+        <values>
+            <fullName>R01 NSF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>R02 Account Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>R03 Unable to locate account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>R04 Invalid Account Number</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>R08 Payment Stopped</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>R09 Uncollected Funds</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>R20 Non Transaction Account</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>R24 Duplicate Entry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>R31 Permissible Return Entry</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Root_Cause__c</picklist>
+        <values>
+            <fullName>System Issues</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Status__c</picklist>
+        <values>
+            <fullName>Conditioned</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Fraud</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Type_1_OLD__c</picklist>
+        <values>
+            <fullName>Continuing Invoicing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Court Inforcement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>INS-Total Loss</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Involuntary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Invoicing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Normal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voluntary</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Type_1__c</picklist>
+        <values>
+            <fullName>3rd Party Purchase</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Add FPD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Add Financial Product</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Add Focus Program</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Add National Program</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Attempted to Contact Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change program</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Claim %3E 120 Days from Score</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Claim %3E 60 Days from Score</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collateral Damage%2FStolen</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit Conformance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dealer Added FPD Discounting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dealer Code does not Match Score</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Deceased Person</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Future Pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hour Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inability to Pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incompatible with Program</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Increased</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invalid Sale Type</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing%2FIncorrect Serial Number</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Scored%2FConverted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Options</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Out of Country Asset</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Poor Performance%2F Manufacturer Failure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Program has Previous Claim</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Repossession</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Residual Update</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sale Price Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sell</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sub Type 1 1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Successfully Contacted Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>System</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>System Error</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Termination</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Update Configuration</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Type_2__c</picklist>
+        <values>
+            <fullName>All</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Email</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Position</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Type_OLD2__c</picklist>
+        <values>
+            <fullName>24 hour call</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AM Schedule</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ATF Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Account Reconciliation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Account Review-Collections</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Account Review-Field Rep</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Account Review-Legal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Account Review-Remarketing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Add Skip Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Address</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Address Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Advance%2F Arrears</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Approved DOA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Automatic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Balance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Balance%2FExposure Confirmation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bankruptcy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bill of Sale</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Billing Cycle</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Billing%2FInvoicing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Booking Adjustment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Buyout</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Buyout Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>C%2FS Unavailable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CAT Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CC%2FCD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFSC Discount</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Calculation Complaint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cash Application</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cash Apps</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change Bank</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change Customer information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change Term%2FConditions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Check Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Co-Debtor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Collections</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Commencement Date</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract Complaint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract data change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract modification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Corporate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Correction%2FAmendment Letter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Court Enforcement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit%2FQuote Complaint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dealer Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disposition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Docs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Documents Complaint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Down Payment Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Due Date change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Early Payoff%2FBuyout</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment Audit- Annual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment Audit- Desk</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment Audit- Physical</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment Audit- Semi-Annual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Establish</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Extension of Term</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FLEX Lease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FLOP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FinancExpress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fleet Reduction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Full Term Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Funding</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GPS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Identical Equipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inc%2E Existing LOC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Infotrieve Grace Period</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Claim</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interest Letter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interest Only Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interest Paid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal Use - Cash</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internal Use - Disposition</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Involuntary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Iron Planet</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lien Release</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Liquidation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Litigation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Machine</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Machine Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Machine replacement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Maintenance Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manual</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manual Docs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing%2Fincorrect%2FNo Info</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Model Number</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Modification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Modified By</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Moved to App%2FUnapp Susp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Name Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Name Incorrect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-Identical Equipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Normal payoff</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Open Items Letter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Out to Agency %28ACS%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Out to Agency %28Other%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PIF Documents</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paid In Full</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partial Buyout</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partial Payments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pass</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Adjustment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Incorrect</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Plan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment method</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payoff Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Personal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Principal Reduction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Private</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Process Refinance Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Process T%26A Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quote</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rate Correction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rate Reduction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Recommend for Approval</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Redemption</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refinance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Release Lien</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renew w%2F Increase%2FDecrease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Renewal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Replevin</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Repo Contract</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Resell Machine</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Residual %2F Balloon</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Restructure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Restructures</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reversal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Reversal Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ritchie Brothers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Serial Number Correction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Simple T %26 A</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Skip Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Special Accounts Surplus</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Strict Foreclosure- Partial</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sub Type of Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sub of Collateral Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Syndications</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Tax Lease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telephone Number</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Term Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Termination</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Third Party Interest Letter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Third Party Sale</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Title</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Title Letter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Title Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Titles%2FCollateral Services Rev</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transfer and Assumption</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UNKNOWN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unapplied Suspense Group</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Values</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voluntary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voluntary Surrender</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waive CC%2FCD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waive Guaranty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waive Late Fees</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wrong Quote Used at Set-up</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Type_OLD__c</picklist>
+        <values>
+            <fullName>AM Schedule</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Address</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Balance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Bankruptcy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Booking Adjustment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Buyout</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Calculation Complaint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cash Application</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change Bank</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change Customer information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change Term%2FConditions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Check Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract Complaint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract data change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contract modification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Court Enforcement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit%2FQuote Complaint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dealer Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Documents Complaint</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Due Date change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Early Payoff%2FBuyout</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Extension of Term</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GPS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interest</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Interest Only Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Invoice Issue</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Involuntary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Liquidation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Litigation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Machine</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Machine replacement</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Maintenance Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Normal payoff</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Partial Payments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Adjustment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment method</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payoff Inquiry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rate Correction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Resell Machine</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Restructure</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Skip Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sub Type of Case</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Telephone Number</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Title Transfer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transfer and Assumption</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Voluntary</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waive Late Fees</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Sub_Type__c</picklist>
+        <values>
+            <fullName>Department of Transportation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FMP Adjustments</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FPD Discount Approval</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Forestry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Future Pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>I Already Have a Cat Card</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Incomplete Ownership Information</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Merchandising Validation</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Missing Docs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Multiple</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pass</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pricing Change</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Quote Expired</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Re-Pricing</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Submitting_Line_Unit__c</picklist>
+        <values>
+            <fullName>AME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AP Corporate Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Australia%2FNew Zealand</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Brazil</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CIS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CMF - Americas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CMF - Asia Pacific</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CMF - EAME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPF - Americas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPF - Asia Pacific</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPF - EAME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CVA - Americas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Canada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Card - Americas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Card - Asia Pacific</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Central Europe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>China</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EAME Corporate Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Eastern Europe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>India</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indonesia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Japan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mediteranean</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NA Corporate Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NABC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NRLA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Northern Europe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paris</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SC Corporate Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SMP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Southern Cone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Thailand</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Submitting__c</picklist>
+        <values>
+            <fullName>AME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AP Corporate Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Africa Cross Border</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Australia%2FNew Zealand</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Brazil</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CIS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CMF - Americas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CMF - Asia Pacific</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CMF - EAME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPF - Americas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPF - Asia Pacific</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CPF - EAME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CVA - Americas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Canada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Card - Americas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Card - Asia Pacific</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Central Europe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>China</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EAME Corporate Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Eastern Europe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>India</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Indonesia</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Japan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mediteranean</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NA Corporate Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NABC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NRLA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Northern Europe</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Paris</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SC Corporate Accounts</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SMP</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>South Africa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Southern Cone</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Thailand</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Transaction_Type__c</picklist>
+        <values>
+            <fullName>Amendment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Card</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Core Lending Mandate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Country Proposal</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Expanded Lending Mandate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Expiry Extension</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LOC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Limited Lending Mandate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Modification</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PXF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Policy Exception</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchase Receivables</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Revolving LOC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Services Financing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Syndication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Transactional</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Two_Factor_Authentication__c</picklist>
+        <values>
+            <fullName>Applicable - see attached Payee Setup%2FMod Form</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Applicable - Direct Debit Customer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Applicable - Existing Payment Template %28No Changes%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Applicable - Payment Return via JPM Access</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Credit Application</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Credit to Cash</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Doc Prep</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OCA Deletion</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payoff</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type_of_Decision__c</picklist>
+        <values>
+            <fullName>Approved as Submitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Approved with Additional Conditions</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>N%2FA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>VALA_or_Structured_Loan__c</picklist>
+        <values>
+            <fullName>Structured Loan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>VALA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

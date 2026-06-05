@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>This flow is to Trigger the ROR Letter</description>
+        <name>INS_CLAIM_DENIALLETTER_WF</name>
+        <label>Start_Docusign_ CLAIM_DENIALLETTER_WF</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>dfsle__CLMWorkflowRequest</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>workflowName</name>
+            <value>
+                <stringValue>RORLETTER_WF</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>dfsle__CLMWorkflowRequest</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>This flow is to Trigger ROR Letter</description>
+    <environments>Default</environments>
+    <interviewLabel>INS_PD_CLAIM_RORLETTER {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>INS_PD_CLAIM_RORLETTER-v1</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>INS_CLAIM_DENIALLETTER_WF</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+        </filters>
+        <object>Claim</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

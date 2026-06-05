@@ -1,0 +1,335 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    8/20/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 8/20/18     dbacher          US273
+ -->
+ <aura:component description="GC_Buyout" controller="GC_BuyoutController" implements="forceCommunity:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId">
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="contractId" type="String" />
+    <aura:attribute name="contractSimpleRecord" type="Object" />
+    <aura:attribute name="countrycode" type="String" />
+    <aura:attribute name="isNEURCountry" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="isNL" type="Boolean" default="false" access="private"/>
+    <!--<aura:attribute name="placeholderTxt" type="String" default=""/>-->
+
+    <aura:attribute name="enablepayoffquote" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="isSpinner" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="isNeur" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="throughDate" type="Date" access="private"/>
+    <aura:attribute name="payoffReason" type="String" access="private"/>
+    <aura:attribute name="dataWrapper" type="Object" access="private"/>
+    <aura:attribute name="minDate" type="String"/>
+    <aura:attribute name="maxDate" type="String"/>
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    <aura:attribute name="ispayoffView" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="isloaded" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="isMobile" type="Boolean" default="false"/>
+    <aura:if isTrue="{!v.isSpinner}">
+        <lightning:spinner variant="brand" size="large"/>
+    </aura:if>
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <div>
+        <c:GC_PageHeader title="{! $Label.c.Buyout }" buttonTitle="{! $Label.c.GP_View_All }" buttonLink="/gc-contracts" />
+        <br/>
+        <h3 class="title"><ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> - <ui:outputText class="strong" value="{!v.contractSimpleRecord.Name}" /></h3>
+        <!--New formula field mapping for Account Name US 29434 -->
+        <h4 class="company"><ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> - <ui:outputText value="{!v.contractSimpleRecord. Account_Name__c}" /></h4>
+          <aura:if isTrue="{!v.ispayoffView}">
+        <aura:if isTrue="{!v.isloaded}">
+       
+        <c:gc_PayOffView contractNumber="{!v.contractSimpleRecord.Name}" accountId="{!v.contractSimpleRecord.Account__c}">
+        </c:gc_PayOffView>
+            </aura:if>
+             
+        <aura:set attribute="else">   
+            
+        <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+            <aura:if isTrue="{!v.isNeur}">
+                 <aura:set attribute="else">
+            <div class="slds-col slds-size_1-of-1 slds-m-vertical_medium">
+                <p>{!$Label.c.GP_EnterBuyoutDat}&nbsp;{!$Label.c.GP_ReasonForRequest}</p>
+            </div>
+                     </aura:set>
+            </aura:if>
+            
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+         
+                <lightning:input type="date" label="{!$Label.c.GP_Payoffgoodthroughdate}" required="true"
+                                aura:id="requiredInput"
+                                onchange="{! c.onChange}"
+                                class="null-value date-picker datePicker_label"
+                                ariaLabel="{!$Label.c.GP_Payoffgoodthroughdate}"
+                                value="{!v.throughDate}"
+                                />
+              
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-p-left_large">
+                <lightning:select name="select1" label="{!$Label.c.GP_Payoffreason}" required="true"
+                                  aura:id="requiredInput"
+								  class="selectbox"                                  
+                                  onchange="{!c.onPickListChange}"                                  
+                                  value="{!v.payoffReason}">
+                    <option value="{!$Label.c.GP_PayoffReasonHeader}" text="{!$Label.c.GP_PayoffReasonHeader}" selected="true" disabled="true"/>
+                    <option value="{!$Label.c.Trading_In}" text="{!$Label.c.Trading_In}"/>
+                    <option value="{!$Label.c.Alternate_Financing}" text="{!$Label.c.Alternate_Financing}"/>
+                    <option value="{!$Label.c.Selling_the_Equipment}" text="{!$Label.c.Selling_the_Equipment}"/>
+                    <option value="{!$Label.c.Insurance_Claim}" text="{!$Label.c.Insurance_Claim}"/>
+                    <option value="{!$Label.c.GP_EarlyPayout}" text="{!$Label.c.GP_EarlyPayout}"/>
+                    <option value="{!$Label.c.Other}" text="{!$Label.c.Other}"/>                    
+                </lightning:select>
+            </div>
+
+            <div class="slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-vertical_small">
+                <!-- Grid layout for UK/Ireland options and button -->
+                <div class="slds-grid slds-wrap">
+                    <!-- Left side: UK, Ireland and Netherlands specific instructions -->
+                    <div class="slds-col slds-size_3-of-4 slds-medium-size_3-of-4 slds-large-size_3-of-4 slds-text-align_left">
+                        <aura:if isTrue="{!(v.isNEURCountry)}">
+                            
+                            <div class="slds-p-around_small option-text">
+                                <p>{!$Label.c.GC_SelectDateBefore}</p> 
+                                <p>
+                                    <!-- Only display Label below if the Country is not NL -->
+                                    <aura:if isTrue="{!(v.isNL)}">
+                                        <aura:set attribute="else">
+                                            {!$Label.c.GC_AssumingThisMonth}
+                                        </aura:set>
+                                    </aura:if>
+                                </p> 
+                            </div>
+                        </aura:if>
+                    </div>
+                    
+                    <!-- Right side: Calculate button -->
+                    <div class="slds-col slds-size_1-of-4 slds-medium-size_1-of-4 slds-large-size_1-of-4 slds-text-align_right">
+                        <lightning:button aura:id="submitRequest" variant="brand"
+                                      label="{!$Label.c.GC_GET_QUOTE}" title="{!$Label.c.GC_GET_QUOTE}"
+                                      onclick="{!c.submitRequest}"/>
+                    </div>
+                </div>
+                
+                <aura:if isTrue="{! v.dataWrapper }">
+                        <aura:if isTrue="{! (!v.dataWrapper.isDealerUser) &amp;&amp; v.dataWrapper.speedpay &amp;&amp; v.dataWrapper.displayLetter }">                           
+							<aura:if isTrue="{!(!v.dataWrapper.isInternalUser)}" >
+								
+                                    <aura:if isTrue="{!v.isMobile}">
+                                        <!-- Show the button for mobile devices -->
+                                        <lightning:button aura:id="printVersionButton" variant="brand"
+                                        label="{!$Label.c.Print_Version}" title="{!$Label.c.Print_Version}"
+                                        onclick="{!c.mobilePrintVersion}"/> 
+
+                                        <aura:set attribute="else">
+                                            <!-- Show the link for non-mobile devices -->
+                                            <a href="{!v.dataWrapper.pdfurl}" target="_blank" 
+                                            role="button"
+                                            class="slds-button slds-button_outline-brand">                                        
+                                                {!$Label.c.Print_Version}
+                                            </a>
+                                        </aura:set>
+                                    </aura:if>
+
+                                 <aura:if isTrue="{!$Browser.isAndroid}">
+                                    {!$Label.c.GC_Androidpdfmessage}
+                                </aura:if>
+							</aura:if>
+							<aura:if isTrue="{!v.dataWrapper.isInternalUser}" >
+								
+                                <aura:if isTrue="{!v.isMobile}">
+                                    <!-- Show the button for mobile devices -->
+                                    <lightning:button aura:id="printVersionButton" variant="brand"
+                                    label="{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang2}" title="{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang2}"
+                                    onclick="{!c.mobilePrintVersion}"/>
+                                    
+                                    <lightning:button aura:id="printVersionButton" variant="brand"
+                                    label="{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang1}" title="{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang1}"
+                                    onclick="{!c.mobilePrintVersionLanguageB}"/> 
+
+                                    <aura:set attribute="else">
+                                        <!-- Show the link for non-mobile devices -->
+                                        <a href="{!v.dataWrapper.pdfurl}" target="_blank" role="button" class="slds-button slds-button_outline-brand"> {!$Label.c.Print_Version + ' ' + v.dataWrapper.lang2}</a>
+                                        <a href="{!v.dataWrapper.pdfurl1}" target="_blank" role="button" class="slds-button slds-button_outline-brand">{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang1}</a>
+                                    </aura:set>
+                                </aura:if>
+                                
+                                 <aura:if isTrue="{!$Browser.isAndroid}">
+                                    {!$Label.c.GC_Androidpdfmessage}
+                                </aura:if>
+							</aura:if>
+						</aura:if>
+                       <!-- Methods for countries who doesnt have speed pay and western union -->
+                        <aura:if isTrue="{!v.countrycode != 'US'}">
+                       		 <aura:if isTrue="{! (!v.dataWrapper.isDealerUser) &amp;&amp; v.dataWrapper.displayLetter }">
+                           
+                                <aura:if isTrue="{!(!v.dataWrapper.isInternalUser)}" >
+                                    
+                                    <aura:if isTrue="{!v.isMobile}">
+                                        <!-- Show the button for mobile devices -->
+                                        <lightning:button aura:id="printVersionButton" variant="brand"
+                                        label="{!$Label.c.Print_Version}" title="{!$Label.c.Print_Version}"
+                                        onclick="{!c.mobilePrintVersion}"/> 
+
+                                        <aura:set attribute="else">
+                                            <!-- Show the link for non-mobile devices -->
+                                            <a href="{!v.dataWrapper.pdfurl}" target="_blank" role="button" class="slds-button slds-button_outline-brand">{!$Label.c.Print_Version}</a>
+                                        </aura:set>
+                                    </aura:if>
+
+                                    <aura:if isTrue="{!$Browser.isAndroid}">
+                                        {!$Label.c.GC_Androidpdfmessage}
+                                    </aura:if>
+                                </aura:if>
+                            
+   
+                                <aura:if isTrue="{!v.dataWrapper.isInternalUser}" >
+                                    
+                                    <aura:if isTrue="{!v.isMobile}">
+                                        <!-- Show the button for mobile devices -->
+                                        <lightning:button aura:id="printVersionButton" variant="brand"
+                                        label="{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang2}" title="{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang2}"
+                                        onclick="{!c.mobilePrintVersion}"/>
+                                        
+                                        <lightning:button aura:id="printVersionButton" variant="brand"
+                                        label="{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang1}" title="{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang1}"
+                                        onclick="{!c.mobilePrintVersionLanguageB}"/> 
+
+                                        <aura:set attribute="else">
+                                            <!-- Show the link for non-mobile devices -->
+                                            <a href="{!v.dataWrapper.pdfurl}" target="_blank" role="button" class="slds-button slds-button_outline-brand"> {!$Label.c.Print_Version + ' ' + v.dataWrapper.lang2}</a>
+                                            <a href="{!v.dataWrapper.pdfurl1}" target="_blank" role="button" class="slds-button slds-button_outline-brand">{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang1}</a>
+                                        </aura:set>
+                                    </aura:if>
+
+
+                                    <aura:if isTrue="{!$Browser.isAndroid}">
+                                        {!$Label.c.GC_Androidpdfmessage}
+                                    </aura:if>
+                                </aura:if>
+                              
+
+
+
+							</aura:if>
+						</aura:if>
+    
+						<!-- show this for dealers only -->
+
+						<aura:if isTrue="{! (v.dataWrapper.isDealerUser) &amp;&amp;  v.dataWrapper.displayLetter }">
+                            <aura:if isTrue="{!v.isMobile}">
+                                        <!-- Show the button for mobile devices -->
+                                        <lightning:button aura:id="printVersionButton" variant="brand"
+                                        label="{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang2}" title="{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang2}"
+                                        onclick="{!c.mobilePrintVersion}"/>
+                                        
+                                        <lightning:button aura:id="printVersionButton" variant="brand"
+                                        label="{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang1}" title="{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang1}"
+                                        onclick="{!c.mobilePrintVersionLanguageB}"/>
+
+                                        <aura:set attribute="else">
+                                            <!-- Show the link for non-mobile devices -->
+                                            <a href="{!v.dataWrapper.pdfurl}" target="_blank" role="button" class="slds-button slds-button_outline-brand"> {!$Label.c.Print_Version + ' ' + v.dataWrapper.lang2}</a>
+                                            <a href="{!v.dataWrapper.pdfurl1}" target="_blank" role="button" class="slds-button slds-button_outline-brand">{!$Label.c.Print_Version + ' ' + v.dataWrapper.lang1}</a>
+                                        </aura:set>
+                                    </aura:if>
+
+
+							<aura:if isTrue="{!$Browser.isAndroid}">
+                                {!$Label.c.GC_Androidpdfmessage}
+                            </aura:if>
+
+						</aura:if>
+                  
+                </aura:if>
+            </div>
+
+			<aura:if isTrue="{! v.dataWrapper }">
+				<aura:if isTrue="{! (!v.dataWrapper.isDealerUser) &amp;&amp; v.dataWrapper.speedpay &amp;&amp; v.dataWrapper.displayLetter }">
+				  
+					<div>
+						{!$Label.c.GP_PayOffSuccess}
+					</div>
+					
+					  <!-- only show pay section if speed pay is enabled, and the user isn't a dealer -->
+				  
+					<c:GC_WesternUnionPayment contract="{!v.contractSimpleRecord}"
+							  speedpay="{!v.dataWrapper.speedpay}"
+							  throughDate="{#v.throughDate}"
+							  payoffReason="{#v.payoffReason}"
+							  amountToPay="{#v.dataWrapper.TotalBuyoutAmount}"
+							  currencyCode="{#v.dataWrapper.currencyCode}"
+							  isBuyout="true"
+	/>
+           </aura:if>
+                      
+                                  <!-- Methods for countries who doesnt have speed pay and western union -->
+    
+			<aura:if isTrue="{!v.countrycode != 'US'}">
+
+				<aura:if isTrue="{! (!v.dataWrapper.isDealerUser) &amp;&amp; v.dataWrapper.displayLetter }">
+                             
+                            <div>
+                                {!$Label.c.GP_PayOffSuccess}
+                            </div>
+                            
+                           </aura:if>
+				</aura:if>
+    
+    <!-- show this for dealers only -->
+
+		<aura:if isTrue="{! (v.dataWrapper.isDealerUser) &amp;&amp;  v.dataWrapper.displayLetter }">
+        <lightning:layout multipleRows="true">
+                           
+
+            <div>
+                                {!$Label.c.GP_PayOffSuccess}
+                            </div>
+            
+            <lightning:layoutItem padding="around-small" size="12">
+                <div class="slds-form-element">
+                    <span class="slds-form-element__label">
+                            {!$Label.c.CP_WU_Total_Amount_Pay}
+                        </span>
+                    <div class="slds-form-element__control">
+                        <div class="slds-form-element__static">
+                            <lightning:formattedNumber value="{#v.dataWrapper.TotalBuyoutAmount}"
+                                                       style="currency"
+                                                       currencyCode="{!v.currencyCode}"
+                                                       currencyDisplayAs="code"/>
+                        </div>
+                    </div>
+                </div>
+            </lightning:layoutItem>
+        </lightning:layout>
+</aura:if>
+                        
+
+                    
+
+                </aura:if>
+        </div>
+        <br/>
+        
+        <aura:if isTrue="{!v.enablepayoffquote}">
+            
+     <c:gc_PayOffQuoteDetails>
+            </c:gc_PayOffQuoteDetails>
+    </aura:if>
+               
+        </aura:set>
+               </aura:if>
+            
+            
+    </div>
+
+</aura:component>

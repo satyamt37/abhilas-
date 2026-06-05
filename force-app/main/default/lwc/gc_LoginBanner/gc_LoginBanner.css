@@ -1,0 +1,453 @@
+.login-banner {
+    width: 100%;
+    padding: 0 0 1rem 0;
+    display: flex;
+    justify-content: center;
+}
+
+.login-banner .slds-col.slds-size_1-of-1 {
+    max-width: 100%;
+}
+
+.banner-wrapper {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+    background-color: var(--banner-background-color, #ffffff);
+    border-radius: 0rem;
+}
+
+@media (min-width: 769px) {
+    .banner-wrapper {
+        max-height: 500px;
+        min-height: 500px;
+        height: 500px;
+    }
+
+    .banner-content-wrapper {
+        height: 100%;
+        max-height: 100%;
+        box-sizing: border-box;
+        padding-bottom: 3rem;
+    }
+
+    .banner-container,
+    .banner-image-wrapper,
+    .banner-image-col,
+    .banner-image {
+        max-height: 100%;
+    }
+
+    .banner-controls {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(255, 255, 255, 0.9);
+        border-radius: 0;
+    }
+}
+
+.banner-content-wrapper {
+    max-width: var(--banner-max-width, 1600px);
+    margin: 0 auto;
+    height: 100%;
+    border-radius: inherit;
+    overflow: hidden;
+}
+
+.banner-container {
+    border-radius: inherit;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    max-width: 100%;
+}
+
+.banner-text {
+     padding: 2rem 1.5rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Order text first when image is on the right */
+.order-text-first {
+    order: -1;
+}
+
+.banner-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.9rem !important;
+    line-height: 1.3 !important;
+}
+
+.banner-description {
+    font-size: 1rem;
+    margin-bottom: 1.1rem !important;
+    font-weight: bold;
+    line-height: 1.45 !important;
+}
+
+.banner-text > * + * {
+    margin-top: 0.35rem;
+}
+
+.banner-image-wrapper {
+    display: flex;
+    align-items: flex-end;
+}
+
+/* When image is on right, align to end */
+.banner-image-wrapper.image-on-right {
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+.banner-image {
+    object-fit: contain;
+    width: 100%;
+    height: auto;
+    display: block;
+    max-width: 100%;
+}
+
+.banner-button {
+    text-transform: uppercase;
+}
+
+/* Controls: left (empty) + center (dots) + right (pause + arrows) layout */
+.banner-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    left: 0;
+    right: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.banner-controls__left {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.banner-dots {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Solid dots: active = black, inactive = light gray */
+.banner-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background-color: #c9c9c9;
+    transition: background-color 0.2s ease;
+}
+
+.banner-dot:hover {
+    background-color: #969492;
+}
+
+.banner-dot_active {
+    background-color: #000000;
+}
+
+.banner-controls__center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+}
+
+.banner-controls__right {
+    margin-left: auto;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.banner-controls lightning-icon {
+    --slds-c-icon-color-foreground-default: #706e6b;
+}
+
+.banner-controls button.banner-control-btn {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    border: none;
+    background: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.banner-controls button.banner-control-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.banner-controls button.banner-control-btn:focus,
+.banner-controls button.banner-control-btn:active {
+    background-color: transparent;
+    outline: none;
+    box-shadow: none;
+    border: none;
+}
+
+/* Arrow rotation styles */
+.arrow-left {
+    transform: rotate(270deg);
+}
+
+.arrow-right {
+    transform: rotate(90deg);
+}
+
+/* Pause button styles */
+.pause-btn {
+    margin: 0;
+}
+
+.pause-btn-large {
+    margin: 0;
+    transform: scale(1.3);
+}
+
+
+
+/* Add gap between control buttons */
+.banner-controls__right {
+    display: flex;
+    align-items: center;
+}
+
+.banner-controls__right > *:not(:last-child) {
+    margin-right: 0;
+}
+
+/* Extra space between arrows */
+.banner-controls__right > button:nth-child(2) {
+    margin-right: 0;
+}
+
+/* Remove all SLDS button focus effects */
+.slds-button:focus lightning-icon,
+.slds-button:active lightning-icon {
+    background-color: transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* Group the navigation buttons together */
+.banner-controls__right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.banner-controls__right .banner-control-btn {
+    margin-left: 0;
+    border-radius: 0;
+}
+
+.banner-controls__right .banner-control-btn:first-of-type {
+    border-top-left-radius: 0rem;
+    border-bottom-left-radius: 0rem;
+}
+
+.banner-controls__right .banner-control-btn:last-of-type {
+    border-top-right-radius: 0rem;
+    border-bottom-right-radius: 0rem;
+}
+
+/* Background themes */
+.banner--white {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.banner--yellow {
+    background-color: #ffcc00;
+    color: #000000;
+}
+
+.banner--black {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    /* Remove fixed desktop dimensions so banner height is content-driven on mobile */
+    .banner-wrapper {
+        min-height: unset;
+        height: auto;
+        max-height: none;
+        overflow: hidden;
+        border-radius: 0;
+    }
+
+    .banner-content-wrapper {
+        height: auto;
+        padding-bottom: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .banner-container {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto;
+        min-height: unset;
+        overflow: hidden;
+    }
+
+    /* Always place image on top regardless of desktop image-position setting */
+    .banner-image-col {
+        order: -1;
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        position: static !important;
+        transform: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .banner-image-wrapper,
+    .banner-image-wrapper.image-on-right {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .banner-image {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9;
+        max-height: none !important;
+        border-radius: 0 !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+        padding: 0 !important;
+    }
+
+    /* Text block below image: stack and center everything */
+    .banner-text {
+        order: 1;
+        width: 100%;
+        max-width: 100%;
+        flex: 1 1 auto;
+        min-height: auto;
+        padding: 1.1rem 1rem;
+        text-align: center;
+        gap: 1.1rem;
+        overflow-y: visible;
+        position: static !important;
+        transform: none !important;
+    }
+
+    /* Center the button regardless of metadata Button_Position__c */
+    .banner-text > div {
+        display: flex;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .banner-title {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: auto !important;
+        max-width: 100% !important;
+        font-size: 1.35rem !important;
+        line-height: 1.2 !important;
+        margin: 0 0 0.9rem !important;
+    }
+
+    .banner-description {
+        position: static !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: auto !important;
+        max-width: 100% !important;
+        font-size: 0.98rem !important;
+        line-height: 1.45 !important;
+        margin: 0 0 1.15rem !important;
+    }
+
+    .banner-text > * + * {
+        margin-top: 0.75rem;
+    }
+
+    .banner-button {
+        max-width: 100%;
+        white-space: normal;
+        font-size: 0.95rem !important;
+    }
+
+    .banner-controls {
+        position: static;
+        display: flex;
+        background-color: rgba(255, 255, 255, 0.92);
+        border-radius: 0;
+        gap: 0.5rem;
+        padding: 0.35rem 0.5rem;
+    }
+
+    .banner-controls__left {
+        display: none !important;
+    }
+
+    .banner-controls__center {
+        position: static;
+        left: auto;
+        transform: none;
+        margin-right: auto;
+        justify-content: flex-start !important;
+        width: fit-content;
+    }
+
+    .banner-dots {
+        justify-content: flex-start !important;
+        margin-right: auto;
+    }
+
+    .banner-controls__right {
+        margin-left: 0;
+        justify-content: flex-end;
+    }
+}

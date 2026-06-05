@@ -1,0 +1,1 @@
+define({checkInternetMsg:"インターネット接続をご確認ください",accessTknInvalidMsg:"アクセストークンが無効です",msgNetworkConnectivity:"ネットワーク接続設定を確認してください。.",loginUrlMsg:"ログインＵＲＬにアクセスできません"});

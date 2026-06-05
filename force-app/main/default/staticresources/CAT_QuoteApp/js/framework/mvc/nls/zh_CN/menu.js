@@ -1,0 +1,1 @@
+define({homeMenu:"首页",createQuoteMenu:"生成报价",existingAccountsMenu:"现有账户",createTemplateMenu:"模板",userSettingsMenu:"用户设定",faqMenu:"常见问题",logoutMenu:"登出",welcomeMenu:"欢迎",btnDone:"Done"});

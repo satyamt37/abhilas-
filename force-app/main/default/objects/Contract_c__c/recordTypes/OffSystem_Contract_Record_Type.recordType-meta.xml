@@ -1,0 +1,562 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OffSystem_Contract_Record_Type</fullName>
+    <active>true</active>
+    <description>All records for source systems that are not OEBS or IL</description>
+    <label>OffSystem Contract Record Type</label>
+    <picklistValues>
+        <picklist>CVA_Offer_Status__c</picklist>
+        <values>
+            <fullName>Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>CVA_Sales_Channel__c</picklist>
+        <values>
+            <fullName>Customer Direct</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OEM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TM Direct</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Collection_Case_Status__c</picklist>
+        <values>
+            <fullName>Current - Collections Case Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Current - No Collections Case Open</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Late Charges Only %E2%80%93 Collections Case Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Late Charges Only %E2%80%93 No Collections Case Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Past Due - Collections Case Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Past Due - No Collections Case Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Made - Collections Case Open</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Made - No Collections Case Open</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Collection_Case_Status_etl__c</picklist>
+        <values>
+            <fullName>Current</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Late Charges</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Miscellaneous Past due</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Past Due</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment made</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Collection_Contact_outcome__c</picklist>
+        <values>
+            <fullName>Call Received</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Contact Made</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Contact Made</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Collection_Payment_Status__c</picklist>
+        <values>
+            <fullName>Check Mailed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct Debit</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Phone Payment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wire</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Collection_Status__c</picklist>
+        <values>
+            <fullName>Broken Promise</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Call Back</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Left Message</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>No Answer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment made</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Promise To Pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>See Comments</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>EPP_Offer_Status__c</picklist>
+        <values>
+            <fullName>Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Infolease_Legal_Status_Code__c</picklist>
+        <values>
+            <fullName>01 RESTRUCTURE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>02 ASSUMPTION</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>04 CASH MANAGEMENT %E2%80%93 ACCOUNT RECONCILIATION</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>05 FLEX LEASE RETURN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15 LOAN WORKOUT TROUBLED CUSTOMER</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>19 RECOVERY AGENCY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20 SPECIAL ACCOUNTS WRITE-OFF TO OUTSIDE AGENCY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>21 DISP O%2FI COLLECT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>23 REPOSSESSION</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>24 VOLUNTARY REPOSSESSION</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25 REPO REDEEMED</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>27 DISPOSED WITH OPEN ITEMS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>28 PAID IN FULL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>29 PORTFOLIO SALE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30 PROBATE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>31 TAX AND LEGAL ISSUES</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>32 GUARANTOR FILED BANKRUPTCY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>33 CALL COMMERCIAL ACCOUNT %28ACCESS ACCOUNT%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>38-Disposed O%2FI Refused</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>39 WRITE DOWN RESIDUALS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>40 BANKRUPTCY PLAN %E2%80%93 TDR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>43 REPO IN PROGRESS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>44 SURRENDER %E2%80%93 INS LOSS %E2%80%93 SOT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>45 STRICT FORECLOSURE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>46 LOSS-JUDG-CANT PURSUE ALL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>47 APPROVED FOR SUIT IN-HOUSE %28LEGAL WORKING%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>48 LOSS %E2%80%93 JUDGMENT OBTAINED</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>49 LOSS %E2%80%93 NO RECOVERY PURSUE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50 BANKRUPTCY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>55 REPLEVIN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>56 REPLEVIN AGAINST CUSTOMER AND GUARANTOR IN BANKRUPTCY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>59 LOSS %E2%80%93 RECOVERY EFFORTS TERMINATED</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>60 DEFICIENCY IN-HOUSE SPECIAL ACCOUNTS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>61 DEFICIENCY OUTSIDE AGENCY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>62 APPROVED FOR SUIT OUTSIDE AGENCY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>63 OBTAINED JUDGEMENT OUTSIDE AGENCY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>64 LOSS RECOVERY %E2%80%93 BANKRUPTCY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>65 REPLEVIN %E2%80%93 UNIT INVENTORIED OR CONTRACT DISPOSED WITH BALANCE OR DEFICIENCY DUE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>66 BANKRUPTCY INVENTORIED OR DEFICIENCY BALANCES TO BE PURSUED IN BANKRUPTCY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>67 DEFIC MISC INV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>68 DEFIC %E2%80%93 CAN%E2%80%99T PURSUE ALL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>73 BANKRUPTCY %E2%80%93 INVOICING%2FREAFFIRMATION</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>74 SPECIAL ACCOUNTS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>75 LEGAL SUIT BY CUSTOMER</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>78 BANKRUPTCY %E2%80%93 PARTIAL INVENTORY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>79 REPLEVIN %E2%80%93 PARTIAL INVENTORY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>80 LEGAL DISPOSED %E2%80%93 OPEN ITEM%2FBALANCE COLLECTIBLE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>81 LEGAL DISPOSED %E2%80%93 OPEN ITEM%2FBALANCE UNCOLLECTIBLE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>87 DISPOSED NO PIF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>99 LEGAL TEMPORARY CASH%2FINV%2FDISP</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Intent_Declared__c</picklist>
+        <values>
+            <fullName>Fixed term extension</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Have Multiple Models%3F Have my Lease Consultant contact me</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchase %E2%80%93 with financing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Purchase w%2Fo financing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Return</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Return - Exiting Program</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Return - Staying on Program</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Short term extension</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Loss_Expectation__c</picklist>
+        <values>
+            <fullName>Certain</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Likely</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Removed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Uncertain</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Mandate_Status__c</picklist>
+        <values>
+            <fullName>Enrolled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Not Enrolled</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Net_Proceeds_Method__c</picklist>
+        <values>
+            <fullName>Collateral Value</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NPV or FCF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Public Debt Value</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>RVG_Status__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Satisfied</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Waived</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reason_for_Non_Payment__c</picklist>
+        <values>
+            <fullName>Casualty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Equipment Quality</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Financial Difficulty</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project Related</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refuses to Pay</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Third Party</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Reportable_Collection_Status__c</picklist>
+        <values>
+            <fullName>Current</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Insurance Only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Late Charges</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Misc Past Due</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Past Due</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Payment Scheduled</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Secured_Status__c</picklist>
+        <values>
+            <fullName>Dealer Secured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Disposed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lien Search Ordered</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Perfected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Refuse to Subordinate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Secured</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Subordination Ordered</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

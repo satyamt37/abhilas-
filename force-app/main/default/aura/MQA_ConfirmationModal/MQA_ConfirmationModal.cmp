@@ -1,0 +1,17 @@
+<aura:component description="MQA_ConfirmationModal" controller="TA_MQA_QuotesController">
+    <aura:attribute name="selectedFQ" type="String"/>
+    <aura:attribute name="IsLoading" type="Boolean"/>
+    <aura:attribute name="showModal" type="Boolean" default="false" />
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <c:MQA_ModalWrapper modalTitle="{!$Label.c.MQA_ConfirmFinalQuote}"
+                        showModal="{!v.showModal}"
+                        actionTitle="{!$Label.c.GP_Yes}"
+                        doAction="{!c.finalQuote}"
+                        cancelTitle="{!$Label.c.GP_No}">
+        <div class="row">
+            {!$Label.c.MQA_FinalQuoteConfirmationMessage}
+        </div>
+    </c:MQA_ModalWrapper>
+</aura:component>

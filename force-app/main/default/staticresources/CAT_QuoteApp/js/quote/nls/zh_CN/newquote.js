@@ -1,0 +1,1 @@
+define({lblNewQuote:"生成新报价",lblfrmscratch:"为现有客户或新客户生成新报价。",lbltempQuote:"从模板生成报价",lblQuote:"为现有客户或新客户使用模板或生成新报价。",lblequipstatus:"设备",btnusetemp:"使用模板"});

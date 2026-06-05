@@ -1,0 +1,63 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    29 SEP 2021  
+ - @group 
+ -
+ - @description
+ - This Component  is used for Phone field on LWC with Country code
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 29 SEP 2021     CAT FI Perficient(Amit Behere)          Initial Creation 
+ -->
+
+ <template>
+  <div class="slds-grid slds-wrap text-area-label">
+    <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-12 custom-class-for-label">
+      <span>
+  <lightning-combobox    
+      required="false"
+      label={code_label}
+      name={phoneLables.code}
+      value={selectedCountryCode}
+      onchange={itemsValueChange}
+      options={options}
+      class="form-field pay_from_custom margin_top_custom managePayment slds-m-right_medium"
+      placeholder={code_placeholder}
+      variant={chooseCountryCodeVariant}
+      disabled={isCountryCodeDisabled}
+      >
+      
+  </lightning-combobox>
+  </span>
+</div>
+  
+<div class="slds-col slds-size_1-of-1 slds-large-size_10-of-12 hide-requied-icon">
+  <span>
+  <lightning-input 
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    data-entry
+                    required="false"
+                    variant={mobileNumberVariant}
+                    onchange={itemsPhoneValueChange}
+                    placeholder={mobileNumber_placeholder}
+                    label=""
+                    class="form-field pay_from_custom margin_top_input_custom managePayment check_valid slds-m-right_medium"
+                    value={completeMobileNumber}
+                    maxlength="25"
+                    minlength="3"
+                    onblur={checkValidity}
+                    onfocus={handleOnfocus}
+                    onfocusout={handleOnFcusOut}
+                    disabled={isPhoneNumberDisabled}
+                    >
+                  </lightning-input>
+                </span>
+                  </div>
+              
+  
+            </div>
+  </template>

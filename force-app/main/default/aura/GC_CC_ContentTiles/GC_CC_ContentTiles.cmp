@@ -1,0 +1,25 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    7/19/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 7/19/18     dbacher          
+ -->
+<aura:component description="GC_CC_ContentTiles">
+
+	<aura:attribute name="contentTileData" type="Object[]"/>
+
+	<lightning:layout verticalAlign="stretch" horizontalAlign="center" multipleRows="true">
+		<aura:iteration items="{!v.contentTileData}" var="contentTile">
+			<lightning:layoutItem class="tileContent" flexibility="auto" size="12" smallDeviceSize="12" mediumDeviceSize="3" largeDeviceSize="3" padding="around-small">
+				<c:GC_CC_ContentTile tileObject="{!contentTile}"/>
+			</lightning:layoutItem>
+		</aura:iteration>
+	</lightning:layout>
+</aura:component>

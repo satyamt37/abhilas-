@@ -1,0 +1,151 @@
+<template >
+    <template if:true={showCardSection}>
+    <br/>
+    <div class="slds-col slds-p-bottom_medium ">
+        <h1 class="slds-text-heading_medium slds-text-align_absolute-left" style="font-family: Arial, sans-serif !important">{labels.CreditApplication}</h1>
+    </div>
+    <br/>
+    <br/>
+    <div style="background-color: #d3d3d3; color: #000000; padding: 5px; font-size: 18px;">
+        <img src={serviceImageResourceTile2} alt="Card" width="30" height="20"/> Equipment Financing
+    </div>
+    <br/>
+    <div class="slds-col slds-size_7-of-5 slds-grid">
+        <div class="slds-col slds-p-bottom_medium">
+            <h2>
+                <dl style="width:100%" class="slds-list_horizontal slds-wrap">
+                    <dt class="slds-item_label" style="font-family: Arial, sans-serif !important;font-size:10pt;font-weight:bold;" title={referenceNumLabel}>
+                        {labels.GC_ReferenceNumLabel}
+                    </dt>
+                    <dd class="slds-item_detail" style="font-family: Arial, sans-serif !important;font-size:10pt;" title={creditAppName}>
+                        {currentOCA.Name}
+                    </dd>
+                    <dt class="slds-item_label" style="font-family: Arial, sans-serif !important;font-size:10pt;font-weight:bold;" title={lastSavedLabel}>
+                        {labels.GC_CA_LastSavedLabel}
+                    </dt>
+                    <dd class="slds-item_detail" style="font-family: Arial, sans-serif !important;font-size:10pt;">
+                        <lightning-formatted-date-time value={currentOCA.LastModifiedDate} year="numeric" month="numeric" day="numeric"></lightning-formatted-date-time>
+                    </dd>
+                </dl>
+            </h2>
+        </div>
+        <template if:true={displayPrintAppButton}>
+            <div class="buttonSpace slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-text-align_right">
+                <lightning-button label={labels.GC_OCA_Print_App_Button} onclick={handlePrintApp} variant="brand-outline" class="size-button buttonCap"></lightning-button>
+            </div>
+        </template>
+        <template if:false={displayPrintAppButton}>
+            <div class="buttonSpace slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-text-align_right"></div>
+        </template>
+    </div>
+    <div class="slds-align_absolute-left slds-p-bottom_small">
+        <article class="slds-card">
+            <div class="slds-p-horizontal_large slds-p-vertical_large">
+            </div>
+                <!-- <c-gc_cc_progress_-stepper_-l-w-c ></c-gc_cc_progress_-stepper_-l-w-c> -->
+              <!--  <c--g-c_-c-c_-progress_-stepper_-horizontal
+                    progress-status={ocaRegistrationStatus}
+                    current-step={currentStep}
+                    progress-stepper={progressStepper}
+                </c--g-c_-c-c_-progress_-stepper_-horizontal> -->
+    
+             <c-gc_oca_statusstepper
+            current-step={currentStep} 
+            progress-title="progressTitle"
+            
+            progress-stepper={progressStepper} 
+            progress-status="progressStatus" >
+        </c-gc_oca_statusstepper>
+
+        <!-- progress-percentage={progressPercentage}  -->
+            <template if:true={isPrimaryApplication}>
+                <div class="slds-p-horizontal_large slds-p-bottom_large">
+                    <table border="1">
+                        <tr>
+                            <th class="slds-text-align_center slds-text-heading_x_small">{labels.GC_OCA_Landing_Current_Progress}</th>
+                            <th class="slds-text-align_center slds-text-heading_x_small">{labels.GC_OCA_Landing_Action}</th>
+                            <th class="slds-text-align_center slds-text-heading_x_small">Date Last Saved</th>
+                        </tr>
+                        <tr>
+                            <td class="slds-text-align_center slds-text-body_x_small">{currentApplicationStep}</td>
+                            <template if:true={hasCatCard}>
+                                <td class="slds-text-align_center slds-text-body_x_small"><a id="continueBtn" onclick={continueApplication} href="javascript:void(0)">{labels.GC_OCA_Land_Continue}</a></td>
+                                <td class="slds-text-align_center slds-text-body_x_small">{dateLastModifiedFormat}</td>
+                            </template>
+                            <template if:false={hasCatCard}>
+                                <td class="slds-text-align_center slds-text-body_x_small"><a onclick={continueApplication} href="javascript:void(0)">{labels.GC_OCA_Land_Continue}</a></td>
+                                <td class="slds-text-align_center slds-text-body_x_small"><lightning-formatted-date-time value={currentOCA.LastModifiedDate} year="numeric" month="numeric" day="numeric"></lightning-formatted-date-time></td>
+                            </template>
+                        </tr>
+                    </table>
+                </div>
+            </template>
+            <template if:true={isWaitingOnCoApplicants}>
+                <div class="slds-p-around_medium">
+                  <c-gc_oca_-co-app_-table_-l-w-c vari-online-credit-app={currentOCA} co-owners={coOwners} ></c-gc_oca_-co-app_-table_-l-w-c>
+                  </div>
+            </template>
+
+        
+
+
+            <lightning-layout class="slds-border_top slds-p-left_small" multiple-rows="true">
+                <div class="slds-p-horizontal_large slds-p-vertical_large">
+                    <div class="slds-text-heading_small">{status}</div>
+                    <br/>
+                    <div class="slds-text-body_small">
+                        <lightning-formatted-rich-text value={tagline}>
+                        </lightning-formatted-rich-text>
+                       
+
+                    </div>
+                    <br/>
+                    <div class="slds-text-body_small">
+                   <lightning-formatted-rich-text value={subtagline}></lightning-formatted-rich-text>
+                    </div>
+                </div>
+            </lightning-layout>
+        </article>
+    </div>
+    </template>
+    <template if:true={isVisible}>
+        <div class="slds-align_absolute-center slds-p-bottom_small">
+            <span> 
+
+                <template if:true={dualEnabled}>
+                    <div class ="slds-text-align_center" style =" padding-bottom: 10px">
+                    {labels.GC_OCA_Please}
+                    &nbsp;<a id="cancelBtn" onclick={changeStatusOldOcaDual}>{labels.GC_ClickHere}</a>&nbsp;
+                    {labels.GC_OCA_Start_New_OCA}
+                    </div>
+                </template>
+                <div class="slds-text-align_center"><strong>{labels.GC_OCALand_ApplicationCancelationNotification}</strong></div>
+                <div class="slds-text-align_center">
+                    {labels.GC_OCALand_CancelApplication1}
+                    &nbsp;<a id="cancelBtn1" onclick={openModal}>{labels.GC_ClickHere}</a>&nbsp;
+                    {labels.GC_OCALand_CancelApplication2}
+                </div>
+            </span>
+        </div>
+    </template>
+
+    <template if:true={isModalOpen}>
+       
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{labels.GC_OCALand_Delete_Application_Title}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    {labels.GC_OCALand_Delete_Application}
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label={labels.GC_OCALand_Take_Me_Back} class="slds-button buttonCap" onclick={closeModal}></lightning-button>
+                    <lightning-button label={labels.GC_OCALand_Delete_Confirmation} variant="brand" class="slds-button slds-button_brand" onclick={deleteOnlineCreditApp}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template> 
+
+</template>

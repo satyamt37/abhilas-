@@ -1,0 +1,480 @@
+<!--
+ - @author  unknown
+ - @date    unknown
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =================================================================================================================
+ - Date        	Developer        Description
+ - =================================================================================================================
+ - 12/16/2020	dkhamele		User story:#5814, Changes:Changed alignment of footer buttons to right align   
+ - 12/17/2020	mbhagwat	    User story:#5908, Controller changed to disable refresh after Delete.   
+ - 12/29/2020   dkhamele		User story:#6854, Created new component to show equipments in card layout and added it in this page
+ - 3/3/2021  	bradsma			User story:#7706, Adding FMP error message 
+ - 3/11/2021	bradsma			User story:#7706, Reverted error message and changed FMP modal Add button to Save
+-->
+
+<aura:component
+  description="MQA_QApp_Equipment"
+  controller="TA_MQA_QApp_EquipmentController"
+  access="global"
+>
+  <aura:attribute
+    name="quoteWrapper"
+    type="Object"
+    description="Wrapper object for Opp or Quote Template"
+  />
+  <aura:attribute name="eventValue" type="String" />
+    <!-- SP ALM3215 -->
+    <aura:attribute name="maxEquipmentCount" type="String" />
+    <!-- SP ALM3215 End -->
+  <aura:attribute name="userCountryCode" type="string" />
+  <aura:attribute name="vmtFunction" type="Object" />
+  <aura:attribute name="fmpFunction" type="Object" />
+    
+  <aura:attribute name="savingForm" type="Boolean" />
+ <aura:attribute name="defaultFMP" type="Boolean" />    
+  <aura:attribute
+    name="equipmentList"
+    type="List"
+    default="[]"
+    description="List of TA_Products__c"
+  />
+    
+  <aura:attribute name="quoteInputSettings" type="Object" />
+  <aura:attribute
+    name="merchandiseProgramList"
+    type="List"
+    default="[]"
+    description="List of TA_merchandisePrograms__c"
+  />
+
+  <aura:attribute
+    name="isInitFinished"
+    type="Integer"
+    default="0"
+    access="private"
+  />  
+     <aura:attribute name="columns" type="List" default="[]" />
+  <aura:attribute name="tableIsLoading" type="Boolean" default="false" />
+  <aura:attribute name="defaultSortColumn" type="String" default="model" />
+ 
+  <aura:attribute name="rowProduct" type="TA_Products__c" />
+  <aura:attribute
+    name="residualResults"
+    type="TA_QuoteDetails__c[]"
+    default="[]"
+  />
+
+  <aura:attribute
+    name="isEditEquipmentScreen"
+    type="boolean"
+    default="false"
+    access="private"
+  />
+  <aura:attribute
+    name="isDeleteEquipmentScreen"
+    type="boolean"
+    default="false"
+    access="private"
+  />
+  <aura:attribute
+    name="isMerchandiseEquipmentScreen"
+    type="boolean"
+    default="false"
+    access="private"
+  />
+  <aura:attribute
+    name="isResidualsEquipmentScreen"
+    type="boolean"
+    default="false"
+    access="private"
+  />
+
+  <aura:handler name="init" value="{!this}" action="{!c.init}" />
+  <aura:handler
+    name="rowAction"
+    event="c:GC_CC_DataTable_RowEvent"
+    action="{!c.handleRowActionEvent}"
+  />
+
+  <!-- SKHAN 5830  -->
+  <aura:handler
+    name="getResidualEvent"
+    event="c:MQA_GetResidualEvent"
+    action="{!c.handleGetResidualEvent}"
+  />
+
+  <aura:method
+    name="invokeAddEquipmentButtonClick"
+    action="{!c.invokeAddEquipmentButtonClick}"
+    access="public"
+  />
+  <aura:registerEvent
+    name="cancelSection"
+    type="c:GC_CC_Progress_Stepper_Events"
+  />
+
+  <aura:registerEvent
+    name="previousSection"
+    type="c:GC_CC_Progress_Stepper_Events"
+  />
+
+  <aura:registerEvent
+    name="nextSection"
+    type="c:GC_CC_Progress_Stepper_Events"
+  />
+  <aura:handler
+    name="fmpcardEvent"
+    event="c:fmpEvent"
+    action="{!c.handleEvent}"
+  />
+
+  <lightning:notificationsLibrary aura:id="notifLib" />
+
+  <!--<h2 class="slds-text-heading_medium">{!$Label.c.MQA_Equipment_Title}</h2>-->
+  <!--<p class="sub-summary">{!$Label.c.MQA_Equipment_Subtitle_1}</p>
+
+  <h3 class="sub-section">{!$Label.c.MQA_Equipment_Title}</h3>
+-->
+  <!--<br/>-->
+  <div class="sub-body">
+    <c:MQA_QApp_Equipment_AddEditEquip
+      aura:id="equimentAdd"
+      quoteInputSettings = "{!v.quoteInputSettings}"
+      quoteWrapper="{!v.quoteWrapper}"
+      isEdit="false"
+      savingForm="{!v.savingForm}"
+    />
+    <lightning:layout class="sub-body" horizontalAlign="end">
+      <lightning:layoutItem class="slds-m-bottom_small">
+        <lightning:button
+          aura:id="addEquipmentButton"
+          variant="neutral"
+          label="{!$Label.c.MQA_AddEquipment}"
+          onclick="{!c.addEquipmentToList}"
+        />
+        <br />
+      </lightning:layoutItem>
+    </lightning:layout>
+  </div>
+
+  <div style="font-size: 18px">
+    <b> {!$Label.c.Added_To_Quote}</b>
+  </div>
+  <div>
+    <div class="sub-body">
+      <aura:if isTrue="{!v.isInitFinished >= 0}">
+          <aura:if isTrue="{!not(empty(v.equipmentList))}">
+            <!--<h3 class="sub-section">{!$Label.c.MQA_EquipAddToQuote}</h3>-->
+            <!-- MBRADSHAW 7932 vmtFunction -->
+            <!-- ALM3289 merchandiseProgramList -->  
+            <c:MQA_QApp_Equipment_Cards
+              aura:id="MQA_QApp_Equipment_Cards"
+              equipmentList="{!v.equipmentList}"
+              quoteWrapper="{!v.quoteWrapper}"
+              vmtFunction="{!v.vmtFunction}"
+              merchandiseProgramList ="{!v.merchandiseProgramList}"
+              fmpFunction ="{!v.fmpFunction}"                        
+            />
+            <aura:set attribute="else">
+              <b>{!$Label.c.No_Equipment_Added}</b>
+            </aura:set>
+          </aura:if>
+        </aura:if>
+    </div>
+  </div>
+  <br />
+  <br />
+  <lightning:layout horizontalAlign="end">
+    <lightning:layoutItem>
+      <div style="margin-top: 10px">
+          <lightning:button
+          label="{!$Label.c.MQA_Previous}"
+          onclick="{!c.previousSection}"
+          variant="neutral"
+        />
+        </div>
+      </lightning:layoutItem>
+     <lightning:layoutItem alignmentBump="left">
+        <div style="margin-top: 10px">
+        <lightning:button
+          variant="Brand-outline"
+          label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+          onclick="{!c.cancelSection}"
+        />
+
+        <lightning:button
+          label="{!$Label.c.GC_OCA_Button_Label_Next}"
+          onclick="{!c.nextSection}"
+          variant="Brand"
+        />
+      </div>
+    </lightning:layoutItem>
+    </lightning:layout>
+
+  <!-- START Edit Equipment Modal -->
+  <aura:if isTrue="{!v.isEditEquipmentScreen}">
+    <section
+      role="dialog"
+      tabindex="-1"
+      aria-labelledby="modal-heading-01"
+      aria-modal="true"
+      aria-describedby="modal-content-id-1"
+      class="slds-modal slds-fade-in-open"
+    >
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <lightning:buttonIcon
+            iconName="utility:close"
+            variant="bare"
+            alternativeText="{!$Label.c.close}"
+            class="slds-modal__close"
+            size="large"
+            onclick="{!c.closeEquipEditModal}"
+          />
+          <h2
+            id="modal-heading-01"
+            class="slds-text-heading_medium slds-hyphenate"
+          >
+            {!$Label.c.MQA_Equipment_Edit}
+          </h2>
+        </header>
+        <div class="slds-modal__content slds-p-around--medium">
+          <c:MQA_QApp_Equipment_AddEditEquip
+            aura:id="equipmentEdit"
+            equipment="{#v.rowProduct}"
+            isEdit="true"
+            savingForm="{!v.savingForm}"
+          />
+        </div>
+        <footer class="slds-modal__footer">
+          <lightning:button
+            variant="Brand-outline"
+            label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+            onclick="{!c.closeEquipEditModal}"
+            class="slds-m-right_large"
+          />
+          <lightning:button
+            variant="Brand"
+            label="{!$Label.c.GC_OCA_Button_Label_Save}"
+            onclick="{!c.saveEquipmentEdit}"
+            class="slds-m-left_large"
+          />
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" />
+  </aura:if>
+  <!-- END Edit Equipment Modal -->
+
+  <!-- START Delete Equipment Modal -->
+  <aura:if isTrue="{!v.isDeleteEquipmentScreen}">
+    <section
+      role="dialog"
+      tabindex="-1"
+      aria-labelledby="modal-heading-02"
+      aria-modal="true"
+      aria-describedby="modal-content-id-2"
+      class="slds-modal slds-fade-in-open"
+    >
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <lightning:buttonIcon
+            iconName="utility:close"
+            variant="bare"
+            alternativeText="{!$Label.c.close}"
+            class="slds-modal__close"
+            size="large"
+            onclick="{!c.closeDeleteModal}"
+          />
+          <h2
+            id="modal-heading-02"
+            class="slds-text-heading_medium slds-hyphenate"
+          >
+            {!$Label.c.MQA_Equipment_Delete_Subtitle}
+          </h2>
+          <p class="slds-m-top_x-small">
+            {!$Label.c.MQA_ConfirmRemoveEquipFromQuote}
+          </p>
+        </header>
+        <div class="slds-modal__content slds-p-around--medium">
+          <lightning:layout multipleRows="true">
+            <lightning:layoutItem padding="around-small" size="6">
+              <div class="slds-form-element">
+                <span class="slds-form-element__label">
+                  {!$Label.c.GP_Model} 
+                </span>
+                <div class="slds-form-element__control">
+                  <div class="slds-form-element__static">
+                    <lightning:formattedText value="{!v.rowProduct.model__c}" />
+                  </div>
+                </div>
+              </div>
+            </lightning:layoutItem>
+
+            <lightning:layoutItem padding="around-small" size="6">
+              <div class="slds-form-element">
+                <span class="slds-form-element__label">
+                  {!$Label.c.MQA_EquipmentStatus}
+                </span>
+                <div class="slds-form-element__control">
+                  <div class="slds-form-element__static">
+                    <lightning:formattedText
+                      value="{!v.rowProduct.status__c}"
+                    />
+                  </div>
+                </div>
+              </div>
+            </lightning:layoutItem>
+
+            <lightning:layoutItem padding="around-small" size="6">
+              <div class="slds-form-element">
+                <span class="slds-form-element__label">
+                  {!$Label.c.TA_Quantity}
+                </span>
+                <div class="slds-form-element__control">
+                  <div class="slds-form-element__static">
+                    <lightning:formattedNumber
+                      value="{!v.rowProduct.quantity__c}"
+                    />
+                  </div>
+                </div>
+              </div>
+            </lightning:layoutItem>
+
+            <lightning:layoutItem padding="around-small" size="6">
+              <div class="slds-form-element">
+                <span class="slds-form-element__label">
+                  {!$Label.c.MQA_TotalPrice}
+                </span>
+                <div class="slds-form-element__control">
+                  <div class="slds-form-element__static">
+                    <lightning:formattedNumber
+                      value="{!v.rowProduct.totalPrice}"
+                      style="currency"
+                      currencyCode="{!v.quoteWrapper.quoteCurrency}"
+                      currencyDisplayAs="code"
+                    />
+                  </div>
+                </div>
+              </div>
+            </lightning:layoutItem>
+          </lightning:layout>
+        </div>
+        <footer class="slds-modal__footer">
+          <lightning:button
+            variant="Brand-outline"
+            label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+            onclick="{!c.closeDeleteModal}"
+          />
+          <lightning:button
+            variant="brand"
+            label="{!$Label.c.Confirm}"
+            onclick="{!c.processDelete}"
+          />
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" />
+  </aura:if>
+  <!-- END Delete Equipment Modal -->
+
+  <!-- START Add Merchandise Equipment Modal -->
+  <aura:if isTrue="{!v.isMerchandiseEquipmentScreen}">
+    <section
+      role="dialog"
+      tabindex="-1"
+      aria-labelledby="modal-heading-03"
+      aria-modal="true"
+      aria-describedby="modal-content-id-3"
+      class="slds-modal slds-fade-in-open"
+    >
+      <div class="slds-modal__container">
+        <div class="slds-modal__content slds-p-around--medium">
+          <h2
+            class="slds-text-heading_small slds-hyphenate slds-text-align_center slds-p-around--small"
+              style="font-size:19px;line-height: 28px;font-weight: 700;letter-spacing: -0.03em;"
+          >
+            {!$Label.c.MQA_Equipment_FMP_Subtitle}
+          </h2>
+          <h2>{!v.parentEquipment.Model__c}</h2>
+            <!--ALM3289   wrapper-->
+          <c:MQA_QApp_Equipment_FMP
+            wrapper="{!v.quoteWrapper}" 
+            aura:id="equipmentMerchandise"
+            equipmentProductWithFMP="{!v.eventValue}"
+          />
+          <!--equipmentProductWithFMP="{!v.rowProduct}"-->
+          <div class="slds-clearfix slds-p-around--medium">
+              <div class="slds-float_right">
+                  <lightning:button
+                    variant="Brand-outline"
+                    label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+                    onclick="{!c.closeMerchandiseModal}"
+                  />
+                  <lightning:button
+                    variant="brand"
+                    label="{!$Label.c.GC_OCA_Button_Label_Save}"
+                    onclick="{!c.selectedFMPProgram}"
+                  />
+              </div>
+            </div>
+        </div>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" />
+  </aura:if>
+  <!-- END Add Merchandise Equipment Modal -->
+
+    <!-- START Add Residual Equipment Modal -->
+    <aura:if isTrue="{!v.isResidualsEquipmentScreen}">
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1"  class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2
+            class="slds-text-heading_small slds-hyphenate slds-text-align_center slds-p-around--small"
+              style="font-size:19px;line-height: 28px;font-weight: 700;letter-spacing: -0.03em;"
+          >{!$Label.c.MQA_ResidualCheck}</h2>
+                </header>
+                <div class="contentParent">
+                    <div class="modal-content2">
+                        <div class="slds-modal__content slds-p-around--medium">
+                            <c:MQA_QApp_Equipment_Residuals
+                                                            aura:id="residualComponent"
+                                                            userCountryCode = "{!v.userCountryCode}"
+                                                            equipmentProduct="{!v.rowProduct}"
+                                                            savingForm="{!v.savingForm}"
+                                                            />
+                        </div>
+                    </div>
+                </div>
+        <footer class="slds-modal__footer">
+          <!-- === Changes done by Dinesh Khamele against user story #5814 on 12/16/2020 ===  -->
+          <lightning:button
+            variant="Brand-outline"
+            label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+            onclick="{!c.closeResidualModal}"
+            class="slds-m-right_large"
+          />
+          <lightning:button
+            variant="neutral"
+            label="{!$Label.c.GP_Reset}"
+            onclick="{!c.resetResidual}"
+            class="slds-m-right_large"
+          />
+          <lightning:button
+            variant="brand"
+            label="{!$Label.c.GC_OCA_Button_Label_Save}"
+            onclick="{!c.saveResidual}"
+            class="slds-m-left_large"
+          />
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" />
+  </aura:if> 
+  <!-- START Add Residual Equipment Modal -->
+</aura:component>

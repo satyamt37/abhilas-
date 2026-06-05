@@ -1,0 +1,223 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="GC_EnrollDirectDebitController">
+    <aura:attribute name="enrollList" type="List" default="[]" />
+    <aura:attribute name="denrollList" type="List" default="[]" />
+    <aura:attribute name="contractColumns" type="List" access="private" />
+    <aura:attribute name="processing" type="boolean" default="false" />
+    <aura:attribute name="selectedEnrollList" type="List" default="[]" />
+    <aura:attribute name="selectedUpdateList" type="List" default="[]" />
+    <aura:attribute name="openAuthorizeDialog" type="boolean" default="false" />
+    <aura:attribute name="authorize" type="boolean" default="false" />
+    <aura:attribute name="openSuccessDialog" type="boolean" default="false" />
+    <aura:attribute name="isPastDue" type="boolean" default="false" />
+    <aura:attribute name="singleAccount" type="Boolean" default="true" />
+    <aura:attribute name="accountName" type="String" />
+    <aura:attribute name="accounts" type="List" default="[]" />
+    <aura:attribute name="accountSelectedId" type="String" />
+    <aura:attribute name="Contractresult" type="boolean" default="false" />
+    <aura:attribute name="localeresult" type="boolean" default="false" />
+    <aura:attribute name="isCaseOpen" type="boolean" default="false" />
+    <aura:attribute name="isModalOpen" type="boolean" default="false" />
+    <aura:attribute name="contractids" type="String" />
+    <aura:attribute name="contractidslist" type="String" />
+    <aura:attribute name="changebank" type="boolean" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowSelection}" />
+    <aura:handler name="enrollBlocker" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowSelection}" />
+    
+    <aura:attribute name="contractsnameval" type="String"/>
+    <aura:attribute name="accountnameval" type="String"/>
+    <aura:attribute name="dialogOpen" type="boolean" default="false" />
+    <aura:handler name="GC_EnrollSubmitEvent" event="c:GC_EnrollSubmitEvent" action="{!c.handleComponentEvent}"/>
+
+    
+    <c:GC_PageHeader title="{!$Label.c.GC_Enroll_Manage_AutoPay}" />
+    <aura:if isTrue="{!v.Contractresult}">
+        <p style="font-size: 20px;">{!$Label.c.GC_Contracts_Header_AutoPay}</p>
+        
+        <p class="slds-m-vertical_medium">{!$Label.c.DB_Enroll}</p>
+        <!--Start added to show Account list for user story 9728 by Amol on 10-Nov 2021 -->
+        <aura:if isTrue="{!v.singleAccount}">
+            <div class="slds-size_1-of-1">
+                <div class="slds-text-heading_small acctName">{!v.accountName}</div>
+                <br />
+            </div>
+            
+            <aura:set attribute="else">
+                <div class="slds-size_1-of-1">
+                    <lightning:select name="accounts" label="" aura:id="accountsId" onchange="{! c.onChange }">
+                        <aura:iteration items="{!v.accounts}" var="option">
+                            <option text="{!option.Account__r.Name}" value="{!option.Account__c}" data-name="{!option.Account__r.Name}"/>
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+            </aura:set>
+        </aura:if>
+        <!--End added to show Account list for user story 9728 by Amol on 10-Nov 2021 -->
+        <!-- <aura:if isTrue="{!notequals(v.enrollList.length, 0)}"> -->
+        <c:GC_CC_DataTableClientSide ShowSearch="true" ShowPagination="true" ShowTitle="true"
+                                     Title="{!$Label.c.DB_Not_Enrolled}" pageSize="5" Columns="{!v.contractColumns}" Data="{!v.enrollList}"
+                                     HideCheckboxColumn="false" tableIdentifier="notEnrolled" />
+        <aura:if isTrue="{!v.localeresult}">
+            <div class=" slds-col slds-text-align_right">
+                <lightning:button variant="brand" disabled="{!v.isPastDue}" label="{!$Label.c.Enroll}"
+                                  title="{!$Label.c.Enroll}" onclick="{!c.enrollContracts}"
+                                  class="slds-m-bottom_large slds-m-horizontal_medium " />
+                
+            </div>
+        </aura:if>
+        <!-- </aura:if> -->
+        
+        <!-- <aura:if isTrue="{!notequals(v.denrollList.length, 0)}"> -->
+        <c:GC_CC_DataTableClientSide ShowSearch="true" ShowPagination="true" ShowTitle="true"
+                                     Title="{!$Label.c.DB_Enrolled}" pageSize="5" Columns="{!v.contractColumns}" Data="{!v.denrollList}"
+                                     HideCheckboxColumn="false" tableIdentifier="enrolled" />
+        <!-- Added by DP for Buttons story -->
+        <aura:if isTrue="{!v.localeresult}">
+            <div class="slds-text-align_right slds-show_medium">
+                <lightning:button variant="neutral" label="{!$Label.c.Cancel_Direct_Pay}"
+                                  title="{!$Label.c.Cancel_Direct_Pay}" onclick="{!c.cancelDirectPay}"
+                                  class="slds-m-horizontal_medium" />
+                
+                <lightning:button variant="brand" label="{!$Label.c.Change_Bank_Account}"
+                                  title="{!$Label.c.Change_Bank_Account}" onclick="{!c.changeBankInfo}"
+                                  class="slds-m-horizontal_medium" />
+            </div>
+            <div class="slds-text-align_right slds-hide_small">
+                
+                <lightning:button variant="brand" label="{!$Label.c.Change_Bank_Account}"
+                                  title="{!$Label.c.Change_Bank_Account}" onclick="{!c.changeBankInfo}" />
+                <lightning:button variant="neutral" label="{!$Label.c.Cancel_Direct_Pay}"
+                                  title="{!$Label.c.Cancel_Direct_Pay}" onclick="{!c.cancelDirectPay}"
+                                  class=" slds-m-top_xx-small " />
+            </div>
+        </aura:if>
+        <!-- </aura:if> -->
+        
+        <div class="slds-m-top_medium">
+            <a onclick="{!c.redirectToContactUs}"><u>{!$Label.c.Need_to_do_something_else_contact_us_here}</u></a>
+        </div>
+        
+        <!-- confirmation dialog for cancel direct pay -->
+        <aura:if isTrue="{!equals(v.openAuthorizeDialog, true)}">
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                     aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium">{!$Label.c.DB_cancel_direct_pay}</h2>
+                    </header>
+                    
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <lightning:input type="checkbox" label="{!$Label.c.DB_cancel}" name="signFormCheck"
+                                         checked="{!v.authorize}" />
+                    </div>
+                    
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand-outline" label="{!$Label.c.cancel}" title="{!$Label.c.cancel}"
+                                          onclick="{!c.cloaseDialog }" />
+                        <lightning:button variant="brand" label="{!$Label.c.Submit}" title="{!$Label.c.Submit}"
+                                          onclick="{!c.cancelCase}" />
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+        <!-- end of confirmation dialog -->
+        
+        <!-- success dialog for cancel direct pay -->
+        <aura:if isTrue="{!equals(v.openSuccessDialog, true)}">
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                     aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium">{!$Label.c.DB_Complete}</h2>
+                    </header>
+                    
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <p><b>{!$Label.c.DB_request_to_cancel_directpay}</b></p><br /><br />
+                        <p>{!$Label.c.Direct_Pay_cancellation_confirmation}</p><br /><br />
+                    </div>
+                    
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand" label="{!$Label.c.CP_WU_Close}"
+                                          title="{!$Label.c.CP_WU_Close}" onclick="{!c.reloadPage}" />
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+        <aura:set attribute="else">
+            <c:gc_AutoPay_ContractPromotional></c:gc_AutoPay_ContractPromotional>
+        </aura:set>
+        
+        <!-- end of success dialog -->
+        
+        <aura:if isTrue="{!v.processing}">
+            <lightning:spinner alternativeText="Loading" size="x-large" />
+        </aura:if>
+        
+        
+        <!-- For Model Pupup Screen -->
+        <aura:if isTrue="{!v.isModalOpen}">
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                     aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                    	<lightning:buttonIcon iconName="utility:close"
+                                          onclick="{! c.closeModel }"
+                                          alternativeText="close"
+                                          variant="bare-inverse"
+                                          class="slds-modal__close closebtncls"/>
+	                </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <c:GC_DirectDebit contractidsvalue="{!v.contractids}" contractidslistvalue="{!v.contractidslist}" changebankvalue="{!v.changebank}"></c:GC_DirectDebit>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+        <!-- End Model Pupup Screen -->
+        
+        <!-- SUccess Modal-->
+	<aura:if isTrue="{!v.dialogOpen}">
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" 
+			class="slds-modal slds-fade-in-open">
+	            <div class="slds-modal__container ">
+	                <header class="slds-modal__header">
+                        <aura:if isTrue="{!v.changebank}">
+		                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate" style="font-size:25px">{!$Label.c.GC_Change_Bank_DirectPay}</h2>
+                            <aura:set attribute="else">
+			                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{!$Label.c.Enroll_Manage_DirectPay}</h2>
+                            </aura:set>
+                          </aura:if> 
+	                </header>
+	                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+	                	<!--<lightning:formattedRichText value="{!$Label.c.DB_direct_pay_setup}"/>-->
+                        <aura:if isTrue="{!v.changebank}">
+                            <p class="bodytext">{!$Label.c.GC_ChangeBank_Congratulation }</p><br/>
+                            <aura:set attribute="else">
+                                <p class="bodytext">{!$Label.c.GC_DB_Congratulation}</p><br/>
+                            </aura:set>
+                          </aura:if> 
+                        <p class="centername"><b>{!v.accountnameval}</b></p>
+                        <lightning:formattedRichText class="centername" value="{!v.contractsnameval}"/>
+							<aura:if isTrue="{!v.changebank}">
+                                <p class="bodytext">{!$Label.c.GC_ChangeBank_Congratulation2}</p><br/>
+                                <aura:set attribute="else">
+                                    <p class="bodytext">{!$Label.c.GC_DB_Confirmation}</p>
+                                </aura:set>
+                            </aura:if> 
+	                </div>
+	                <footer class="slds-modal__footer">
+	                       
+	                    <lightning:button variant="brand" label="{!$Label.c.CP_WU_Close}" onclick="{!c.closeSuccess}"/>
+	                </footer>
+	            </div>
+	    </section>
+	    <div class="slds-backdrop  slds-backdrop_open"></div>
+	</aura:if>
+        
+    </aura:if>
+</aura:component>

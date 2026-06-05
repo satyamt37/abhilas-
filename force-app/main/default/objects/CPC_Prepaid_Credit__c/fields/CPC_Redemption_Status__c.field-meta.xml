@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPC_Redemption_Status__c</fullName>
+    <description>Indicates the status of the reward redemption.</description>
+    <externalId>false</externalId>
+    <formula>IF((CPC_Amount_Spent__c = 0), &quot;Unredeemed&quot;,
+(IF((CPC_Amount_Issued__c + CPC_Amount_Spent__c) = 0, &quot;Fully Redeemed&quot;,
+(IF((CPC_Amount_Spent__c&lt;0)&amp;&amp;((CPC_Amount_Issued__c+CPC_Amount_Spent__c) &gt; 0),&quot;Partially Redeemed&quot;, &quot;&quot; )))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Redemption Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,69 @@
+<template>
+	<template if:true={isLoading} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index: 100000"></lightning-spinner>
+    </template>
+	<div class="mainbox">
+		<c-gc_-c-a_-page-header title={label.GC_PortfolioBalanceConfirmation} button-title={label.btnLabel}
+			cat-card-url={contractListUrl}></c-gc_-c-a_-page-header>
+	</div>
+	<h3 class="title" style="font-size: 28px">
+		<lightning-formatted-text class="strong" value={label.contractName}></lightning-formatted-text>&nbsp;-&nbsp;<lightning-formatted-text class="strong" value={accNumber}></lightning-formatted-text>
+	</h3>
+	<h4 class="company" style="font-size: 18px;text-transform:capitalize">
+		<lightning-formatted-text class="slds-m-bottom_medium" value={label.accountName}></lightning-formatted-text>&nbsp;-&nbsp;<lightning-formatted-text value={accName}></lightning-formatted-text>
+	</h4>
+	<br>
+	<lightning-card>
+		<div class="slds-p-left_medium"><h4>{label.GP_Select_a_month_and_year}</h4></div>
+    		<div class="slds-p-around_medium">
+        	<h2 class="slds-p-bottom_small">{label.GC_select_a_month_and_year_description}</h2>
+			<div class="slds-grid slds-gutters slds-p-top_small">
+				<div class='selectorStyle'>
+					<lightning-combobox
+						name="year"
+						label={label.Year}
+						class="null-value"
+						value={selectedYear}
+						required="true"
+						placeholder={label.GP_None}
+						options={yearOptions}
+						onchange={handleChange}>
+					</lightning-combobox>
+				</div>
+				<div class='selectorStyle'>
+					<lightning-combobox
+						name="month"
+						label={label.Month}
+						class="null-value"
+						value={selectedMonth}
+						required="true"
+						placeholder={label.GP_None}
+						options={monthOptions}
+						onchange={handleChange}>
+					</lightning-combobox>
+				</div>
+			</div>	
+			<div>
+				<template if:true={generatingLetter}>
+					<lightning-button class="generateButton" variant="brand" label={label.Loading} title={label.Loading} disabled="true">
+					</lightning-button>
+				</template>
+				<template if:false={generatingLetter}>
+					<lightning-button class="generateButton" variant="brand" label={label.GP_Generate_Letter} title={label.GP_Generate_Letter} disabled={disableGenerateButton}
+							onclick={generateLetter}>
+					</lightning-button>
+					<div class="slds-p-top_medium slds-p-bottom_small"><p>{label.GC_Portfolio_balance_description}</p></div>
+				</template>
+			</div>
+			<template if:true={letterGenerated}>
+				<div><h4 class="slds-m-bottom_small">{label.GC_PortfolioBalanceConfirmation}</h4></div>
+				<div>
+					<lightning-button class="generateButton" variant="neutral" label={label.GC_Portfolio_Balance_Conf_Letter} title={label.GC_Portfolio_Balance_Conf_Letter} icon-name="utility:download"
+                        onclick={openLetter}>
+                	</lightning-button>
+				</div>
+				<div class="slds-p-top_medium"><p>{label.Tax_latter_description}</p></div>
+			</template>
+    	</div>
+	</lightning-card>
+</template>

@@ -1,0 +1,72 @@
+<template>
+  <div class="container">
+      <div class="slds-grid slds-gutters">
+          <div class="slds-col"></div>
+          <div class="slds-col">
+              <lightning-button label={label.GC_INS_START_NEW_REQUEST} onclick={handleNewRequest} class="hscustom-button slds-m-top_medium  slds-float_right" variant="brand" disabled={disableButton}></lightning-button>
+          </div>
+      </div>
+      <br />
+      <div class="full-width-header">
+          <div class="headerwidth">
+              <img src={iconUrl} style="width:35px;" /> &nbsp;{label.gc_INS_MostRecentHeader}
+          </div>
+      </div>
+      <div class="slds-grid slds-wrap setfont initspace">
+          <div class="slds-col slds-size_4-of-12">
+              <br />
+              <table class="slds-table slds-table_cell-buffer customsldstable ">
+                  <tr class="">
+                      <td> <b>{label.GC_INS_Reference} :</b> </td>
+                      <td> {reqName} </td>
+                      <td></td>
+                  </tr>
+                  <tr class="">
+                      <td>
+                          <b>{label.GC_INS_PolicyholderName} :</b>
+                      </td>
+                      <td colspan="2">{reqPolicyHolderName}</td>
+                  </tr>
+                  <tr class="">
+                      <td> <b>{label.GC_INS_DateCreated} :</b> </td>
+                      <td> {reqCreatedDate} </td>
+                      <td></td>
+                  </tr>
+                  <tr class="">
+                      <td> <b>{label.GC_INS_Status} :</b> </td>
+                      <td> {reqStatus} </td>
+                      <td>
+                          <template lwc:if={isProgressRequest}>
+                              <a style="text-decoration:underline;" onclick={handleRequestNavigation}>{label.GC_INS_ResumeRequest}</a>
+                          </template>
+                      </td>
+                  </tr>
+              </table>
+          </div>
+          <div class="slds-col slds-size_3-of-12"></div>
+          <div class="slds-col slds-size_5-of-12">
+              <template lwc:if={isCompletedRequest}>
+                <div class="custom-view-request-btn slds-m-top_medium slds-float_right" onclick={handleViewRequest}>
+                    <span>{label.GC_INS_VIEW_YOUR_REQUEST}</span>
+                  </div>
+              </template>
+          </div>
+      </div>
+      <br />
+      <div class="slds-grid slds-wrap setfont initspace">
+          <div class="slds-col slds-size_11-of-12">
+              <template lwc:if={isProgressRequest}>
+                  <p>
+                      <lightning-formatted-rich-text value={label.GC_INS_ProgressTCLabel}></lightning-formatted-rich-text>
+                  </p>
+              </template>
+              <template lwc:if={isCompletedRequest}>
+                  <p>
+                      <lightning-formatted-rich-text value={label.GC_INS_CompletedTCLabel}></lightning-formatted-rich-text>
+                  </p>
+              </template>
+          </div>
+          <div class="slds-col slds-size_1-of-12"></div>
+      </div>
+  </div>
+</template>

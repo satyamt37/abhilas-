@@ -1,0 +1,1 @@
+define({homeMenu:"Inizio",createQuoteMenu:"Creare Quotazione",existingAccountsMenu:"Clienti Esistenti",createTemplateMenu:"Template",userSettingsMenu:"Impostazioni Utente",faqMenu:"FAQ",logoutMenu:"Esci",welcomeMenu:"Benvenuto",btnDone:"Done"});

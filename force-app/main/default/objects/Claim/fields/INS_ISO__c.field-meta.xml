@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INS_ISO__c</fullName>
+    <complianceGroup>Insurance</complianceGroup>
+    <description>This was created as part of the PD Claims project.
+
+Created By: Toluwani Aina-Badejo
+Description: US-83892 - Created to capture information related to the report of loss claim.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+   OR(
+      ISBLANK(TEXT(INS_Claim_Premises__c)),
+      ISBLANK(TEXT(LossType)),
+      ISBLANK(
+         CASE(
+            TEXT(INS_Claim_Premises__c),
+            &quot;Insured Premises&quot;, &quot;1&quot;,
+            &quot;Premises of Others&quot;, &quot;2&quot;,
+            &quot;&quot;
+         )
+      )
+   ),
+   &quot;Unknown&quot;,
+   RIGHT(
+      CASE(
+         TEXT(INS_Claim_Premises__c),
+         &quot;Insured Premises&quot;, &quot;1&quot;,
+         &quot;Premises of Others&quot;, &quot;2&quot;,
+         &quot;&quot;
+      ) &amp;
+      CASE(
+         TEXT(LossType),
+         &quot;Fire&quot;, &quot;1&quot;,
+         &quot;Lightning&quot;, &quot;1&quot;,
+         &quot;Explosion&quot;, &quot;1&quot;,
+         &quot;Smoke&quot;, &quot;1&quot;,
+         &quot;Windstorm and Hail&quot;, &quot;2&quot;,
+         &quot;Breakage&quot;, &quot;3&quot;,
+         &quot;Collision&quot;, &quot;3&quot;,
+         &quot;Upset&quot;, &quot;3&quot;,
+         &quot;Overturn&quot;, &quot;3&quot;,
+         &quot;Derailment&quot;, &quot;3&quot;,
+         &quot;Dropping&quot;, &quot;3&quot;,
+         &quot;Sinking&quot;, &quot;3&quot;,
+         &quot;Spoilage&quot;, &quot;3&quot;,
+         &quot;Corrosion&quot;, &quot;3&quot;,
+         &quot;Water Damage (excluding Flood)&quot;, &quot;4&quot;,
+         &quot;Sprinkler Leakage&quot;, &quot;4&quot;,
+         &quot;Freezing&quot;, &quot;4&quot;,
+         &quot;Theft&quot;, &quot;5&quot;,
+         &quot;Burglary&quot;, &quot;5&quot;,
+         &quot;Robbery&quot;, &quot;5&quot;,
+         &quot;Hijacking&quot;, &quot;5&quot;,
+         &quot;Extortion&quot;, &quot;5&quot;,
+         &quot;Mysterious Disappearance&quot;, &quot;5&quot;,
+         &quot;Pilferage&quot;, &quot;5&quot;,
+         &quot;Shortage&quot;, &quot;5&quot;,
+         &quot;Vandalism&quot;, &quot;6&quot;,
+         &quot;Malicious Mischief&quot;, &quot;6&quot;,
+         &quot;Riot&quot;, &quot;6&quot;,
+         &quot;Civil Commotion&quot;, &quot;6&quot;,
+         &quot;Collapse&quot;, &quot;8&quot;,
+         &quot;Volcanic Action&quot;, &quot;8&quot;,
+         &quot;Earth Movement&quot;, &quot;8&quot;,
+         &quot;Subsidence&quot;, &quot;8&quot;,
+         &quot;Landslide&quot;, &quot;8&quot;,
+         &quot;Earthquake&quot;, &quot;8&quot;,
+         &quot;Flood&quot;, &quot;8&quot;,
+         &quot;Other&quot;, &quot;9&quot;,
+         &quot;Unknown&quot;
+      ),
+      7
+   )
+)</formula>
+    <label>ISO</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,271 @@
+:host {
+    --cat-yellow: #ffcd11;
+    --cat-dark: #000000;
+    --text-dark: #3f3f3f;
+    --card-bg: #e6e6e8;
+    display: block;
+    min-height: 100vh;
+    background: #000000;
+}
+
+:host::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    z-index: -3;
+}
+
+.dealer-login {
+    min-height: 100vh;
+    background: #000000;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 5.4rem;
+    position: relative;
+    z-index: 2;
+}
+
+.dealer-login__main {
+    flex: 1;
+    background: #000000;
+    padding: 0.2rem;
+    position: relative;
+}
+
+.dealer-login__hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #0d0d0d;
+}
+
+.dealer-login__hero-media {
+    position: static;
+    width: 100%;
+    height: 19rem;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* override slds-card defaults */
+.dealer-login__card.slds-card {
+    border: 0;
+    line-height: inherit;
+}
+
+.dealer-login__card {
+    position: static;
+    width: auto;
+    height: auto;
+    border-radius: 0.5rem;
+    background: var(--card-bg);
+    color: var(--text-dark);
+    border: 0;
+    margin: 0.9rem;
+    padding: 1.55rem 1.5rem 1.65rem;
+    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.25);
+}
+
+.dealer-login__title {
+    color: var(--on-surface-1-neutral-90, #3F3F3F) !important;
+    font-feature-settings: 'liga' off, 'clig' off !important;
+    font-family: "Roboto Condensed" !important;
+    font-size: 32px !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
+    line-height: 40px !important;
+    margin-bottom: 1.65rem;
+}
+
+.dealer-login__button {
+    background: var(--cat-yellow);
+    border: 1px solid transparent;
+    color: #1a1a1a;
+    font-family: var(--font-family, "Noto Sans"), sans-serif;
+    font-size: 2.05rem;
+    font-weight: 700;
+    min-height: 3.35rem;
+    text-transform: none;
+    margin-bottom: 1.55rem;
+}
+
+.dealer-login__button:hover,
+.dealer-login__button:focus {
+    background: #e1b600;
+    color: #1a1a1a;
+}
+
+.dealer-login__note {
+    color: #4a4a4a;
+    font-family: var(--font-family, "Noto Sans"), sans-serif;
+    font-size: clamp(1rem, 3.5vw, 1.05rem);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.dealer-login__link {
+    color: #0067b8;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.dealer-login__footer {
+    display: block;
+    position: relative;
+    z-index: 3;
+}
+
+@media (min-width: 64em) {
+    .dealer-login__footer--hidden {
+        display: none;
+    }
+}
+
+@media (min-width: 64em) {
+    :host {
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .dealer-login {
+        min-height: 100vh;
+        background: transparent;
+        padding-bottom: 0;
+    }
+
+    .dealer-login__main {
+        background: transparent;
+    }
+
+    .dealer-login__hero {
+        min-height: 100vh;
+        background: transparent;
+    }
+
+    .dealer-login__hero-media {
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -2;
+    }
+
+    .dealer-login__hero::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 100vh;
+        background: linear-gradient(to right, rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0.08) 50%, rgba(0, 0, 0, 0.08));
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .dealer-login__footer {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 4;
+    }
+
+    .dealer-login__card {
+        position: absolute;
+        top: clamp(2.4rem, 4.8vw, 4.3rem);
+        left: clamp(1.9rem, 5vw, 5.85rem);
+        width: 420px;
+        height: 400px;
+        justify-content: flex-start;
+        overflow: hidden;
+        z-index: 1;
+        border-radius: 8px;
+        background: var(--ffffff, #FFF);
+        margin: 0;
+        padding: 1.5rem 1.25rem;
+        box-shadow: 0 1px 6px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .dealer-login__button {
+        font-size: 1.55rem;
+        min-height: 2.7rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .dealer-login__title {
+        font-size: 48px !important;
+        line-height: normal !important;
+    }
+
+    .dealer-login__note {
+        color: var(--on-surface-1-neutral-90, #3F3F3F);
+        font-feature-settings: 'liga' off, 'clig' off;
+
+        font-family: var(--font-family, "Noto Sans");
+        font-size: var(--font-scale-2, 16px);
+        font-style: normal;
+        font-weight: 600;
+        line-height: 22px; 
+    }
+}
+
+@media (max-width: 63.9375em) {
+    :host {
+        min-height: auto;
+        background: transparent;
+    }
+
+    :host::before {
+        content: none;
+    }
+
+    .dealer-login {
+        min-height: auto;
+        background: transparent;
+        padding-bottom: 0;
+    }
+
+    .dealer-login__main {
+        background: transparent;
+        padding: 0;
+    }
+
+    .dealer-login__hero {
+        background: transparent;
+    }
+
+    .dealer-login__card {
+        min-height: 0;
+        margin: 0.8rem;
+        padding: 1.5rem 1.2rem 1.6rem;
+        border-radius: 0.35rem;
+    }
+
+    .dealer-login__button {
+        color: var(--accent-on-accent-1-neutral-90, #3F3F3F) !important;
+        text-align: center !important;
+        font-feature-settings: 'liga' off, 'clig' off !important;
+        font-family: var(--font-family, "Noto Sans") !important;
+        font-size: var(--font-scale-1, 14px) !important;
+        font-style: normal !important;
+        font-weight: 600 !important;
+        line-height: 19px !important;
+        min-height: 2.75rem;
+        margin-bottom: 1.4rem;
+    }
+
+    .dealer-login__note {
+        color: var(--on-surface-1-neutral-90, #3F3F3F) !important;
+        font-feature-settings: 'liga' off, 'clig' off !important;
+        font-family: var(--font-family, "Noto Sans") !important;
+        font-size: var(--font-scale-2, 16px) !important;
+        font-style: normal !important;
+        font-weight: 600 !important;
+        line-height: 22px !important;
+    }
+
+}

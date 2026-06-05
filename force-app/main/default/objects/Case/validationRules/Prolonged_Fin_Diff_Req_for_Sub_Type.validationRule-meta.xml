@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prolonged_Fin_Diff_Req_for_Sub_Type</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+ISBLANK(TEXT(Prolonged_Financial_Difficulty__c)),
+OR(ISPICKVAL(Sub_Type__c,&apos;Payment Relief&apos;),AND(ISPICKVAL(Sub_Type__c ,&apos;Non-Payment Relief&apos;),ISPICKVAL(Sub_Type_1__c,&apos;TDR&apos;))),
+Enforce_Validation_Rules__c
+)</errorConditionFormula>
+    <errorMessage>Prolonged Financial Difficulty is a required field for the selected Sub Type and/or Sub Type 1.</errorMessage>
+</ValidationRule>

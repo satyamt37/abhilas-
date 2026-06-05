@@ -1,0 +1,230 @@
+<template>
+    
+    <!--Plus Icon Button Model START-->
+    <!--<template if:true={isMoreInfoModalOpen}>-->
+       <!-- Modal/Popup Box LWC starts here -->
+       <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+           <div class="slds-modal__container">
+               <!-- Modal/Popup Box LWC header here -->
+               <header class="slds-modal__header trans-info-model-header">
+                   <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse trans-info-model" title="Close" style="fill:black;" onclick={closeModal}>
+                       <lightning-icon icon-name="utility:close"
+                           alternative-text={modelLabels.close}
+                           variant="inverse"
+                           size="small"></lightning-icon>
+                       <span class="slds-assistive-text"> {modelLabels.close}</span>
+                   </button>
+                  <b>
+                      <h2 id="modal-heading-01" class="slds-text-heading_small slds-hyphenate close-trans-info-model-heading">{modelLabels.transaction_details_label}</h2>
+                  </b> 
+               </header>
+               <!-- Modal/Popup Box LWC body starts here -->
+               <div class="slds-modal__content" id="modal-content-id-1">
+                   <div class="slds-p-left_medium slds-p-right_medium slds-grid slds-p-top_small slds-wrap row-detial-main-div">
+                       <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-m-bottom_medium row-detail">
+                       
+                    <div class="slds-m-bottom_medium">
+                        <div class="slds-p-around_small">
+                          <div  class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                {modelLabels.delear_name_label}:
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 margin-label-model record-text-view">
+                                {rowDetails.payments} 
+                            </div>  
+                            
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                {modelLabels.invoice_number}:
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                                {rowDetails.Invoice}
+                            </div>  
+                            
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                {modelLabels.invoice_date}:
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                                <lightning-formatted-date-time value={rowDetails.transactionDate} ></lightning-formatted-date-time> 
+                            </div>  
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                {modelLabels.invoice_type_label}:
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                                {rowDetails.creditTransTypeDesc}
+                            </div>  
+                            
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                {modelLabels.amount}:
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                                <lightning-formatted-number value={rowDetails.amount} format-style="currency" currency-code={CurrencyIsoCode} currency-display-as="code"></lightning-formatted-number>
+                            </div>  
+                                
+                            </div>
+                      </div>
+                    
+                      </div>
+                       </div>
+                      
+                   </div>
+                    
+                   <template if:true={getIsPopUpDataPresent}>
+                   <!--START  PARTS and SALES Section -->
+                   <template if:true={getIsItPartsOrSales}>
+                   <div class="slds-p-right_x-small slds-m-left_medium slds-p-top_small slds-p-left_small slds-m-top_medium">
+                            {modelLabels.dealer_customer_number}: {modelTransTableWholeData.dealerCustomerNumber}<br/>
+                            {modelLabels.po_label}: {modelTransTableWholeData.poNumber}
+
+                    </div>
+                   <div class="slds-m-left_medium slds-p-top_small slds-p-left_small  slds-p-right_x-small slds-p-left_x-small set-top-margin-low"> 
+                    <template  for:each={modelTransTableData} for:item="segmentsRecord">
+                   <div key={segmentsRecord} class="slds-box slds-m-bottom_small">
+                    <b>{modelLabels.segment_details} </b> 
+                        <c-gc-_-c-a-_-data-table-generic key={segmentsRecord} do-convert-itinto-array=true perpage={dataTablePerPageLen} accdata={segmentsRecord} search={searchPlaceholderLabel} load-spinners={loadSpinners} column-list={segmentColumn} is-search={isSearch} emptymessage={isBlankDataFound} is-big-header-required={setFlag} is-page-size-visible={pageSizeVisible} is-pegination-visible={peginationVisible}>
+                        </c-gc-_-c-a-_-data-table-generic>  
+                    <b>{modelLabels.parts_details}</b> 
+                        <c-gc-_-c-a-_-data-table-generic key={segmentsRecord.partsDetails} perpage={dataTablePerPageLen} accdata={segmentsRecord.partsDetails} search={searchPlaceholderLabel} load-spinners={loadSpinners} column-list={partsColumn} is-search={isSearch} emptymessage={isBlankDataFound} is-big-header-required={setFlag} is-page-size-visible={pageSizeVisible} is-pegination-visible={peginationVisible}>
+                        </c-gc-_-c-a-_-data-table-generic>  
+                    </div>
+                    </template>
+                   </div> 
+                 </template> 
+                 <!--END  PARTS and SALES  Section -->
+
+                  <!--START  SERVICE  and REBUILD Section -->
+                  <template if:true={getIsItServiceOrRebuild}>
+                    <div class="slds-p-right_x-small slds-m-left_medium slds-p-top_small slds-p-left_small slds-m-top_medium">
+                        <b>
+                          <div class="slds-p-top_medium slds-p-right_medium slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-m-bottom_medium">
+                                <p> {modelLabels.make}   </p>
+                                  
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-m-bottom_medium">
+                               <p>{modelLabels.model}     </p>
+                               
+                            </div>  
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-m-bottom_medium">
+                               <p>{modelLabels.serial_number}   </P>
+                                
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-m-bottom_medium">
+                                <p>{modelLabels.po_number} </P>
+                                    {modelTransTableWholeData.poNumber}
+                             </div>
+                           </div>
+                        </b>
+                     </div>
+                    <div class="slds-m-left_medium slds-p-top_small slds-p-left_small  slds-p-right_x-small slds-p-left_x-small set-top-margin-low"> 
+                     <template  for:each={modelTransTableData} for:item="segmentsRecord">
+                        <div key={segmentsRecord} class="slds-box slds-m-bottom_small">
+                       <b>{modelLabels.segment_details} </b> 
+                        <c-gc-_-c-a-_-data-table-generic key={segmentsRecord} do-convert-itinto-array=true perpage={dataTablePerPageLen} accdata={segmentsRecord} search={searchPlaceholderLabel} load-spinners={loadSpinners} column-list={segmentColumn} is-search={isSearch} emptymessage={isBlankDataFound} is-big-header-required={setFlag} is-page-size-visible={pageSizeVisible} is-pegination-visible={peginationVisible}>
+                         </c-gc-_-c-a-_-data-table-generic>  
+                        <b>{modelLabels.parts_details}</b> 
+                         <c-gc-_-c-a-_-data-table-generic key={segmentsRecord.partsDetails} perpage={dataTablePerPageLen} accdata={segmentsRecord.partsDetails} search={searchPlaceholderLabel} load-spinners={loadSpinners} column-list={partsColumn} is-search={isSearch} emptymessage={isBlankDataFound} is-big-header-required={setFlag} is-page-size-visible={pageSizeVisible} is-pegination-visible={peginationVisible}>
+                         </c-gc-_-c-a-_-data-table-generic>  
+                        </div>
+                     </template>
+                    
+                     </div>
+                  </template> 
+                  <!--END  SERVICE  and REBUILD  Section -->
+
+                    <!--START  RENTALS Section -->
+                 <template if:true={getIsItRentals}>
+                    <!--    <div class="slds-p-right_x-small slds-m-left_medium slds-p-top_small slds-p-left_small slds-m-top_medium">
+                            <b>
+                              <div class="slds-p-top_medium slds-p-right_medium slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-m-bottom_medium">
+                                    <p> {modelLabels.make}   </p>
+                                      
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-m-bottom_medium">
+                                   <p>{modelLabels.model}     </p>
+                                   
+                                </div>  
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-m-bottom_medium">
+                                   <p>{modelLabels.serial_number}   </P>
+                                    
+                                </div> 
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-m-bottom_medium">
+                                    <p>{modelLabels.po_number} </P>
+                                        {modelTransTableWholeData.poNumber}
+                                 </div>
+                               </div>
+                            </b>
+                         </div> -->
+                         
+                         <div class="rentalContainer">
+                            <div class="slds-m-left_large slds-m-right_medium slds-m-top_large slds-m-bottom_large slds-box slds-box_small">
+                                <template for:each={modalRentalData} for:item="salesRecord">
+                                    <div key= {salesRecord} class="sdlc-p-top_small">
+                                        <!-- {salesRecord} -->
+                                        <lightning-formatted-rich-text value={salesRecord}></lightning-formatted-rich-text>
+                                    </div>
+                                 </template>
+                             </div>
+                         </div>
+    
+                       <!--  <div class="slds-m-left_medium slds-p-top_small slds-p-left_small  slds-p-right_x-small slds-p-left_x-small set-top-margin-low"> 
+                            <template  for:each={modelTransTableData} for:item="segmentsRecord">
+                               <div key={segmentsRecord} class="slds-box slds-m-bottom_small">
+                              <b>{modelLabels.segment_details} </b> 
+                               <c-gc-_-c-a-_-data-table-generic key={segmentsRecord} do-convert-itinto-array=true perpage={dataTablePerPageLen} accdata={segmentsRecord} search={searchPlaceholderLabel} load-spinners={loadSpinners} column-list={rentalsSegmentColumn} is-search={isSearch} emptymessage={isBlankDataFound} is-big-header-required={setFlag} is-page-size-visible={pageSizeVisible} is-pegination-visible={peginationVisible}>
+                                </c-gc-_-c-a-_-data-table-generic>  -->
+                               <!--<b>{modelLabels.parts_details}</b> 
+                                <c-gc-_-c-a-_-data-table-generic key={segmentsRecord.partsDetails} perpage={dataTablePerPageLen} accdata={segmentsRecord.partsDetails} search={searchPlaceholderLabel} load-spinners={loadSpinners} column-list={partsColumn} is-search={isSearch} emptymessage={isBlankDataFound} is-big-header-required={setFlag} is-page-size-visible={pageSizeVisible} is-pegination-visible={peginationVisible}>
+                                </c-gc-_-c-a-_-data-table-generic>  -->
+                               <!--</div>
+                            </template>  
+                           
+                            </div>-->
+                            
+                      </template>
+                      <!--END  RENTALS Section -->
+                </template> 
+
+              <template if:true={modalLoadSpinners}>
+                <template if:false={getIsPopUpDataPresent}>
+                  <div class="slds-p-right_x-small slds-m-left_medium slds-p-top_small slds-p-left_small slds-m-top_medium slds-m-bottom_medium slds-align_absolute-center">
+                      <img src={nodatafoundicon} key={imageSrc} style="height: 30px; width:30px;  background-color: transparent;">
+                      <b>{modelLabels.no_records_found}</b>
+                  </div>
+               </template>
+             </template>
+ 
+                   <div class="model-pop-spinner">
+                     <template if:false={modalLoadSpinners} class="slds-is-relative model-pop-spinner">
+                       <lightning-spinner
+                         alternative-text="Loading"
+                         size="medium"
+                         style="z-index:1;"
+                         class="model-edit-cancel"
+                       ></lightning-spinner>
+                     </template> 
+                    </div>
+               </div>
+               
+               <!-- Modal/Popup Box LWC footer starts here-->
+               <footer class="slds-modal__footer">
+                    <a href={hrefdata} target="_self" download={exportFileName} onclick={exportToExcel} onkeypress={exportToExcel} tabindex="0">{modelLabels.export_to_spreadsheet}  <lightning-icon icon-name="doctype:gsheet" alternative-text="Speardsheet" title="Speardsheet" size="small" class="slds-m-left_x-small"></lightning-icon></a>
+                   <lightning-button variant="brand-outline" 
+                   name={modelLabels.close}
+                   label={modelLabels.close}
+                   title={modelLabels.close}
+                   onclick={closeModal} 
+                   class="slds-m-left_medium"
+                   ></lightning-button>
+   
+   
+                   
+               </footer> 
+           </div>
+       </section>
+       <div class="slds-backdrop slds-backdrop_open"></div>
+   <!--</template>-->
+   <!--Plus Icon Button Model END-->
+   
+   </template>

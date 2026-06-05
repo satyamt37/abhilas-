@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Deadline_Flag__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+Customer_Response_Deadline__c &gt;= TODAY(),
+CHR(160)+CHR(160)+CHR(160)+CHR(160)+CHR(160)+CHR(160)+CHR(160)+IMAGE
+(
+&quot;/img/samples/flag_green.gif&quot;,&quot;&quot;, 15, 15
+),
+IF(
+Customer_Response_Deadline__c &lt; TODAY(),
+CHR(160)+CHR(160)+CHR(160)+CHR(160)+CHR(160)+CHR(160)+CHR(160)+IMAGE
+(
+&quot;/img/samples/flag_red.gif&quot;,&quot;&quot;, 15, 15
+),
+&quot;&quot;
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>RED FLAG: Response deadline has expired. Case requires review for additional contact or cancellation.
+
+GREEN FLAG: Within deadline, no action required.</inlineHelpText>
+    <label>Deadline Flag</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

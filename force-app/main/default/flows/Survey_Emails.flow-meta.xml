@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Email_to_Survey_Owner_on_Assignment</name>
+        <label>VOC__c.Send_Email_to_Survey_Owner_on_Assignment</label>
+        <locationX>50</locationX>
+        <locationY>384</locationY>
+        <actionName>VOC__c.Send_Email_to_Survey_Owner_on_Assignment</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>VOC__c.Send_Email_to_Survey_Owner_on_Assignment</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <description>Sends the first email alert 8 days before the due date.</description>
+        <name>Send_First_Email_Alert_on_Survey</name>
+        <label>Send First Email Alert on Survey</label>
+        <locationX>314</locationX>
+        <locationY>276</locationY>
+        <actionName>VOC__c.Send_First_Email_Alert_on_Survey</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>VOC__c.Send_First_Email_Alert_on_Survey</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <description>Sends a second and final email alert to remind the owner that the customer survey is date due is 2 days away.</description>
+        <name>Send_Second_Alert_on_Survey</name>
+        <label>Send Second Email Alert on Survey</label>
+        <locationX>578</locationX>
+        <locationY>276</locationY>
+        <actionName>VOC__c.Send_Second_Alert_on_Survey</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>VOC__c.Send_Second_Alert_on_Survey</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Emails to the owner at creation, 8 days, and 2 days before due date.</description>
+    <environments>Default</environments>
+    <interviewLabel>Survey Emails {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Customer Survey: Email Alerts</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Update Survey Status to Open</description>
+        <name>Update_Survey_Status_to_Open</name>
+        <label>Update Survey Status to Open</label>
+        <locationX>50</locationX>
+        <locationY>276</locationY>
+        <connector>
+            <targetReference>Send_Email_to_Survey_Owner_on_Assignment</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Status__c</field>
+            <value>
+                <stringValue>Open</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Survey_Status_to_Open</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterFormula>({!$Record.Due_Date__c} &gt; TODAY()) &amp;&amp; ({!$Record.RecordType.Name} = &apos;Customer Survey&apos;) &amp;&amp; (ISNULL({!$Record.Closed_Date__c}))</filterFormula>
+        <object>VOC__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <scheduledPaths>
+            <name>X8_Days_Before_Customer_Survey_Due_Date</name>
+            <connector>
+                <targetReference>Send_First_Email_Alert_on_Survey</targetReference>
+            </connector>
+            <label>8 Days Before Customer Survey: Due Date</label>
+            <offsetNumber>-8</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>Due_Date__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <scheduledPaths>
+            <name>X2_Days_Before_Customer_Survey_Due_Date</name>
+            <connector>
+                <targetReference>Send_Second_Alert_on_Survey</targetReference>
+            </connector>
+            <label>2 Days Before Customer Survey: Due Date</label>
+            <offsetNumber>-2</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>Due_Date__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Today&apos;s Date</description>
+        <name>Today</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <elementReference>$Flow.CurrentDate</elementReference>
+        </value>
+    </variables>
+</Flow>

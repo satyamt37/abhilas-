@@ -1,0 +1,1 @@
+define(["underscore","toolbox"],function(a,b){return{currentControl:null,controls:{},registerControl:function(a,b){null==this.controls[a]&&(this.controls[a]=b)},getControl:function(a){return this.controls[a]},setCurrentControl:function(a){this.currentControl=a}}});

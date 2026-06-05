@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CEA_Modification_Cases</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Age_Of_Case__c</columns>
+    <columns>Sub_Type__c</columns>
+    <columns>Sub_Type_1__c</columns>
+    <columns>Disaster__c</columns>
+    <columns>Customer_Request_Open_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>FPD_Office__c</field>
+        <operation>equals</operation>
+        <value>Central Europe</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open,On Hold,Escalated,Approved,Rejected,Pending</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Contract Modification</value>
+    </filters>
+    <label>CEA Modification Cases</label>
+</ListView>

@@ -1,0 +1,281 @@
+<!--
+  @description       :
+  @author            :
+  @last modified on  : 
+  @last modified by  : 
+-->
+
+<aura:component  implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId,force:hasSObjectName" 
+ access="global" controller = "GC_OnlineCreditAppController">
+ <!--  <aura:attribute name="oca" type="Online_Credit_Application__c" default="{ 'sobjectType': 'Online_Credit_Application__c' }" />-->
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+  <aura:attribute name="application" type="String" default=""/>
+  <aura:attribute name="ownerName" type="String" default=""/>
+  <aura:attribute name="ownerFirstName" type="String" default=""/>
+  <aura:attribute name="conditionalApprovalAccepted" type="String"/>
+  <aura:attribute name="oca" type="String" default=""/>
+  <aura:attribute name="creditAmount" type="Currency" default=""/>
+  <aura:attribute name="isLoading" type="Boolean" default="false" />
+  <aura:attribute name="isMexico" type="Boolean" default="false" />
+  <aura:attribute name="showDualEnabledScreen" type="Boolean" default="false" />
+  <aura:attribute name="isDualEnabled" type="Boolean" default="false" />
+  <aura:attribute name="recordtype" type="String" default="" />
+  <aura:attribute name="autoDecisionApprovalAmount" type="Currency" default="" />
+  <aura:attribute name="autoDecisionVal" type="String" default="" />
+  <!-- <aura:attribute name="ocaLocale" type="String" default=""/> -->
+  <aura:attribute name="dealerTNCEnabled" type="Boolean" default="false" />
+  <aura:attribute name="dispalydealerModel"  type="Boolean" default="false" />
+
+  <aura:attribute name="dispalydealerTNC"  type="Boolean" default="false" />
+
+  
+  <!-- Added by Santoshi to display loading until Application value not populated-->
+  <aura:if isTrue="{!equals(v.isLoading,false)}">
+     <!-- <lightning:spinner alternativeText="Loading" size="x-large"/> -->
+      <div class="container">
+        <div class="container2">
+        <div class="step1">{!$Label.c.GC_OCA_Confirmation_SendappInfo}</div>
+        <div class="step2">{!$Label.c.GC_OCA_Confirmation_collectcreditdata}</div>
+        <div class="step3">{!$Label.c.GC_OCA_Confirmation_revieweverything}</div>
+     </div>
+        <div class="Loading">
+        </div>
+       
+        <aura:if isTrue="{!(v.dispalydealerModel)}">
+
+            <c:gc_oca_dealertermsandcondition ocarec ="{!v.oca}" ></c:gc_oca_dealertermsandcondition>
+
+        </aura:if>
+     </div>
+   </aura:if> 
+
+  <aura:if isTrue="{!equals(v.isLoading,true)}">
+
+  <!-- aura if dual design false add line from 48 - 174 should go under that -->
+  <!-- aura:else add the new lwc then add the record type check and condition check and points 1 to 3 will be part of it based on respective stories-->
+  <!-- 1) if record type is retail just display the card for submitted for review no need to check approved,pended for review-->
+  <!-- 2) if record type is catcard then display need to check approved,pended for review-->
+  <!-- 3) if record type is Dual then display the retail one no change and no check of 
+    application status but also display catcard one depending on approved or pended for review-->
+
+    <aura:if isTrue="{!v.showDualEnabledScreen}">
+        <c:gC_OCA_Dualconfirmationpage  ocaRec="{!v.oca}" ocadetails="{!v.recordtype}" autodecision="{!v.autoDecisionVal}"/>
+        <aura:set attribute="else">
+            <aura:if isTrue="{!equals(v.application,'Approved')}">
+                &nbsp; 
+                <h2 class="slds-text-heading_medium nowrap" style="font-size:24px; font-family: Arial Narrow;">
+                    {!$Label.c.GC_OCA_CA_Congratulation}&nbsp;{!v.ownerFirstName} {!$Label.c.GC_OCA_CA_ExclamatoryMark}
+                </h2>
+                <div class="slds-grid slds-wrap">
+                    
+                    
+                    <div  class="slds-col slds-size_12-of-12" style="font-size:20px; font-family:Arial Narrow; width: 105%;">
+                        <div class="slds-grid slds-wrap">
+                            <div  class="slds-col slds-size_7-of-12 nowrap">
+                                <p>{!$Label.c.GC_OCA_CA_Congratulation_Tag1}&nbsp;<lightning:formattedNumber  value="{!v.creditAmount}" style="currency" minimumFractionDigits="0"/>&nbsp;{!$Label.c.GC_OCA_CA_Congratulation_Tag2}</p>
+                            </div>
+                            
+                            <!-- OCALOCALE  {!(v.ocaLocale)} -->
+                            <!-- <aura:if isTrue="{!(v.ocaLocale == 'fr_CA')}">          
+        <div class="slds-float_right slds-size_3-of-12 imageAlign" style="margin-right:-200px;width: 464px;">
+        <img class="image" src="{!$Resource.catCard_ApprovedPage_Fr_CA}"/>
+          <div style="font-weight: bold; font-size:10px; font-family: Arial;margin-left: 55px;" >
+              <p>{!$Label.c.GC_OCA_CA_Image_does_not_represent}</p> 
+              <br/>
+              </div>
+      </div>
+    <aura:set attribute="else"> -->
+                            <div class="slds-float_right slds-size_3-of-12 imageAlign" style="margin-right:-200px;width: 464px;">
+                                <img class="image" src="{!$Resource.catCard_ApprovedPage}"/>
+                                <div style="font-weight: bold; font-size:10px; font-family: Arial;margin-left: 55px;" >
+                                    <p>{!$Label.c.GC_OCA_CA_Image_does_not_represent}</p> 
+                                    <br/>
+                                </div>
+                            </div>
+                            <!-- </aura:set>
+        </aura:if> -->
+                            
+                            
+                            <div class="slds-col slds-size_7-of-12 alignNext nextStepsWrap" >
+                                
+                                <div class="slds-p-top_none" style="font-weight: bold;font-size:16px; font-family:Arial" >
+                                    <p>{!$Label.c.GC_OCA_Next_Steps} </p>    
+                                    &nbsp; 
+                                </div> 
+                                
+                                <div class="nextSteps">
+                                    <ol>
+                                        <!-- <li><p>{!$Label.c.GC_OCA_CA_Next_Step_1} <lightning:formattedRichText value = "{!$Label.c.GC_OCA_CA_Dashboard_Approved}" onclick="{!c.goToDashboard}"/></p></li>-->
+                                        <li>{!$Label.c.GC_OCA_CA_Next_Step_1}<a href="#" onclick="{!c.goToDashboard}">&nbsp;<u> {!$Label.c.GC_OCA_CA_Dashboard}</u>&nbsp;</a></li>         
+                                        <li>{!$Label.c.GC_OCA_CA_Next_Step_2}</li>
+                                        <li>{!$Label.c.GC_OCA_CA_Next_Step_3}</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                    <lightning:button label="{!$Label.c.GC_OCA_Go_to_dashboard_Button}" 
+                                      onclick="{!c.goToDashboard}" 
+                                      variant="brand" 
+                                      />
+                </div>
+                <aura:set attribute="else">
+                    <aura:if isTrue="{!equals(v.application,'Pended for Review')}">
+                        &nbsp;  
+                        <!-- <h2 class="slds-col slds-size_1-of-2 slds-text-heading_medium nowrap" style="font-size:28px; font-family: Arial Narrow;"> -->
+                        <h2 class="slds-text-heading_medium nowrap" style="font-size:28px; font-family: Arial Narrow;">{!$Label.c.GC_OCA_Application_Complete}</h2>
+                        
+                        
+                        <div class="slds-grid slds-wrap">
+                            
+                            <div  class="slds-col slds-size_12-of-12" style="font-size:20px; font-family:Arial Narrow;">
+                                <div class="slds-grid slds-wrap">
+                                    <!-- <div class = "slds-grid"> -->
+                                    <div  class="slds-col slds-size_7-of-12 nowrap">
+                                        <p>{!$Label.c.GC_OCA_Your_CatCard_Application_submitted}</p>
+                                        
+                                        
+                                    </div>
+                                    <!-- <aura:if isTrue="{!(v.ocaLocale == 'fr_CA')}">          
+        <div class="slds-float_right slds-size_3-of-12 imageAlign" style="margin-right:-200px;width: 464px;">
+        <img class="image" src="{!$Resource.CatCard_Pending_Image_Fr_CA}"/>
+            <div style="font-weight: bold; font-size:10px; font-family: Arial;margin-left: 55px;" >
+                <p>{!$Label.c.GC_OCA_CA_Image_does_not_represent}</p> 
+                <br/>
+                </div>
+        </div>
+        <aura:set attribute="else"> -->
+                                    <aura:if isTrue="{!equals(v.isMexico,false)}">
+                                    <div class="slds-float_right slds-size_3-of-12 imageAlign" style="margin-right:-200px;width: 464px;">
+                                        <img class="image" src="{!$Resource.CatCard_Pending_Image}"/>
+                                        <div style="font-weight: bold; font-size:10px; font-family: Arial;margin-left: 55px;" >
+                                            <p>{!$Label.c.GC_OCA_CA_Image_does_not_represent}</p> 
+                                            <br/>
+                                        </div>
+                                    </div>
+                                    </aura:if>
+                                    <!-- </aura:set>
+        </aura:if> -->
+                        <aura:if isTrue="{!equals(v.isMexico,false)}"> 
+                            <div class="slds-col slds-size_7-of-12 alignNext nextStepsWrap" >
+                                    <div style="font-weight: bold;font-size:16px; font-family:Arial" >
+                                        <p>{!$Label.c.GC_OCA_Next_Steps} </p>
+                                        &nbsp;
+                                </div>
+                                <div class="nextSteps" >
+                                    <ol> 
+                                        <li>{!$Label.c.GC_OCA_Next_Steps_Pending1}</li>
+                                        <li>{!$Label.c.GC_OCA_Next_Steps_Pending2}</li>
+                                        <li>{!$Label.c.GC_OCA_Next_Steps_Pending3} <a href="#" onclick="{!c.goToDashboard}">&nbsp;<u>{!$Label.c.GC_OCA_CA_Dashboard_Pended}</u>&nbsp;</a>{!$Label.c.GC_OCA_Next_Steps_Pending3_1} </li>
+                                        <li>{!$Label.c.GC_OCA_Next_Steps_Pending4}</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </aura:if>
+
+                            <aura:if isTrue="{!equals(v.isMexico,true)}">
+                                <div class="slds-col slds-size_7-of-12 nextStepsWrap">
+                                        <div style="font-weight: bold;font-size:16px; font-family:Arial" >
+                                            &nbsp;
+                                            <p>{!$Label.c.GC_OCA_Next_Steps} </p>
+                                            &nbsp;
+                                        </div>
+                                        <div class="nextSteps" >
+                                            <ol><div style="width: 500px;"> 
+                                                <li>{!$Label.c.GC_OCA_Next_Steps_MX_1}</li>
+                                                <li>{!$Label.c.GC_OCA_Next_Steps_Pending1}</li>
+                                                <li>{!$Label.c.GC_OCA_Next_Steps_Pending2} <a href="#" onclick="{!c.goToDashboard}">&nbsp;enlace.</a></li>
+                                            </div></ol>
+                                        </div>
+                                </div>
+                            </aura:if>
+                            </div>
+                            </div>
+                            
+                        </div>
+                        
+                        <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                            <lightning:button label="{!$Label.c.GC_OCA_Go_to_dashboard_Button}" 
+                                              onclick="{!c.goToDashboard}" 
+                                              variant="brand" 
+                                              />
+                        </div>
+                    </aura:if> <!-- end Pended for review check-->
+                </aura:set>
+                
+                
+                
+            </aura:if> <!-- Approved ends here-->
+        </aura:set>
+    </aura:if>
+    <aura:if isTrue="{!and(equals(v.application,'Approved with Conditions'), equals(v.showDualEnabledScreen,false))}">
+     
+    &nbsp; 
+    <div class="slds-text-heading_medium " >
+      <div class="header header_class">
+        {!$Label.c.GC_OCA_CA_Congratulation}&nbsp;{!v.ownerFirstName} {!$Label.c.GC_OCA_CA_ExclamatoryMark}
+      </div>
+    </div>
+    <div class="slds-grid slds-wrap">
+    
+    <div  class="slds-col slds-size_12-of-12" style="font-size:20px; font-family:Arial Narrow; width: 105%;">
+      <div class="slds-grid slds-wrap">
+        <div  class="slds-col slds-size_7-of-12 header2">
+      <p>{!$Label.c.GC_OCA_CA_Congratulation_Tag1} &nbsp;<lightning:formattedNumber  value="{!v.autoDecisionApprovalAmount}" style="currency"  minimumFractionDigits="0"/>&nbsp;{!$Label.c.GC_OCA_CA_Congratulation_Tag2}</p>     
+
+  </div>
+   <div class="slds-float_right slds-size_3-of-12 imageAlign " style="margin-right:-200px;width: 464px;">
+   <img class="image" src="{!$Resource.catCard_ApprovedPage}"/>
+     <div  class="imageTextAlign image_class" >
+         <p>{!$Label.c.GC_OCA_CA_Image_does_not_represent}</p> 
+         <br/>
+         </div>
+ </div>   
+ <div class="slds-col slds-size_7-of-12 alignNext nextStepsWrap" >
+        <div class="text_class">
+        <div class="lineWidth1">
+        <p>{!$Label.c.GC_OCA_Steps_ApprovedWithCondition_1} </p>
+          &nbsp;
+        </div>
+        <div  class="lineWidth2"    style="margin-bottom:8px;">
+         <p>{!$Label.c.GC_OCA_Steps_ApprovedWithCondition_2} </p>   
+      </div>
+        </div>        
+        <div class="nextSteps">
+        <ol>
+        <li>{!$Label.c.GC_OCA_Steps_ApprovedWithCondition_3_1}</li>
+         <div style="margin-bottom:6px;">
+        <p>  {!$Label.c.GC_OCA_Steps_ApprovedWithCondition_3_3} </p>
+      </div>
+      <li>{!$Label.c.GC_OCA_Steps_ApprovedWithCondition_3_2}&nbsp;<lightning:formattedNumber  value="{!v.creditAmount}" style="currency"  minimumFractionDigits="0"/>&nbsp;{!$Label.c.GC_OCA_Steps_ApprovedWithCondition_3_4}</li>
+      </ol>
+    </div>
+    &nbsp;
+  </div>      
+    
+      <div  class="slds-col slds-size_7-of-12 nextStepsWrapForQuestion ">
+      <p>{!$Label.c.GC_OCA_Steps_Question}</p>
+          
+  </div>
+ 
+  </div>
+  </div>
+  </div>
+        <div class="slds-col slds-size_1-of-1 slds-m-bottom_small" style="margin-top: 23px;">
+           
+            <lightning:button aura:id="acceptLimit" label="{!$Label.c.GC_OCA_Steps_Yellowbutton}" 
+                               variant="brand" class="margin_right buttonAlign" onclick="{!c.acceptLimit}" />
+            
+             <lightning:button aura:id="waitForApproval" label="{!$Label.c.GC_OCA_Steps_Whitebutton}" 
+                  variant="brand-outline" class="whiteButtonAlign"  onclick="{!c.acceptLimit}" />
+           
+        </div>
+
+      </aura:if>
+  </aura:if>
+ 
+  
+</aura:component>

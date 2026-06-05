@@ -1,0 +1,84 @@
+<aura:component implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" controller="Infinite_Load_Public_Note_Controller" access="global" >
+    <!-- designer attributes -->
+    <!--<aura:attribute name="recordId" type="String"/>   fusteeb removed INC0992795-->
+    <aura:attribute name="PublicNotes" type="List" />
+    <aura:attribute name="pagereference" type="Object" access="global"/>
+    <lightning:navigation aura:id="navService"/>
+    
+    <!-- <aura:attribute name="rowsToLoad" type="Integer" default="50"/>  Sophie -->
+    <aura:attribute name="totalNumberOfRows" type="Integer"/>
+    <aura:attribute name="loadMoreStatus" type="String" default=""/>
+    <aura:attribute name="enableInfiniteLoading" type="Boolean" default="true"/>
+    
+    <!--ALM 2736 Added By Avinash Starts-->
+    <aura:attribute name="mycolumns" type="List"/>
+    <aura:attribute name="sortedBy" type="String" default="Note_Type__c"/>
+    <aura:attribute name="sortedDirection" type="String" default="desc"/>
+    
+    <!-- JTM: Loading Spinner while field values load -->
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    <aura:attribute name="Spinner" type="boolean" default="false"/>
+    <aura:attribute name="NotLoaded" type="boolean" default="True"/>
+    
+    <!-- ALM 2736 Added By Avinash Ends-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    <!-- Loading Spinner -->
+    <aura:if isTrue="{!v.NotLoaded}">
+        <div aura:id="spinnerId" class="slds-spinner_container">
+            <div class="slds-spinner--brand  slds-spinner slds-spinner--large slds-is-relative" role="alert">
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+    </aura:if>
+    
+    <!-- List Header / Card -->
+    <article class="slds-card">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <a href="javascript:void(0);" class="slds-card__header-link slds-truncate" title="Accounts">
+                            <span class="slds-text-heading_small">Public Notes</span>
+                        </a>
+                    </h2>
+                </div>
+                <div class="slds-no-flex">
+                    <button class="slds-button slds-button_neutral" onclick="{!c.newPublicNote}">New Public Note</button>
+                </div>
+            </header>
+        </div>
+        <!-- Scrollable table of Public Notes -->
+        <!-- ALM 2736 Added By Avinash Starts-->
+        
+        
+        
+        
+        <div class="slds-card__body slds-card__body_inner slds-scrollable" style="height:300px">
+            <!--  slds card body and slds card body inner for PADDING -->
+            
+            
+            <lightning:datatable data="{! v.PublicNotes }"
+                                 
+                                 columns="{! v.mycolumns }"
+                                 keyField="id"
+                                 hideCheckboxColumn="true"
+                                 onsort="{!c.updateColumnSorting}"
+                                 sortedBy="{!v.sortedBy}"  
+                                 wrapTextMaxLines="60"
+                                 sortedDirection="{!v.sortedDirection}"
+                                 enableInfiniteLoading="{!v.enableInfiniteLoading}"        
+                                 onloadmore="{!c.loadMoreData}"/>
+            {!v.loadMoreStatus }
+        </div>
+        <!--	{! v.loadMoreStatus } -->
+        
+        
+        
+        <!--ALM 2736 Added By Avinash Ends-->
+        
+    </article>
+</aura:component>

@@ -1,0 +1,229 @@
+<aura:component controller="ADMIN_TOOLS_Adm_Act_Controller" implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    <aura:attribute name="releaseItemId" type="String" />
+    
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    <aura:attribute name="stringRecTypeName" type="string"/>
+    <aura:attribute name="stringRecTransType" type="string"/>
+    <aura:attribute name="idPrevOwnerId" type="id"/>
+    <aura:attribute name="stringPrevOwnerName" type="string"/>
+    <aura:attribute name="idNewOwnerId" type="id"/>
+    <aura:attribute name="stringNewOwnerName" type="string"/>
+    <aura:attribute name="stringCsvFileName" type="string"/>
+    
+    <aura:attribute name="showConfirmDialog" type="boolean" default="false"/>
+    <aura:attribute name="showConScanStatus" type="boolean" default="false"/>
+    <aura:attribute name="showCompDelStatus" type="boolean" default="false"/>
+    
+    <aura:attribute name="boolCompButtons" type="Boolean" default="false" />
+    <aura:attribute name="boolRecTransfer" type="Boolean" default="false" />
+    <aura:attribute name="boolAllRecs" type="Boolean" default="false" />
+    <aura:attribute name="boolRecProvided" type="Boolean" default="false" />
+    <aura:attribute name="boolCSVUploaded" type="Boolean" default="true" />
+    <aura:attribute name="boolCSVSelected" type="Boolean" default="false" />
+    <aura:attribute name="boolCSVCorrectFormat" type="Boolean" default="false" />
+    <aura:attribute name="boolShowCounts" type="Boolean" default="false" />
+    
+    <aura:attribute name="listRecAttachment" type="list"/>
+    
+    <aura:attribute name="intAccountCount" type="integer"/>
+    <aura:attribute name="intOpptsCount" type="integer"/>
+    <aura:attribute name="intContactCount" type="integer"/>
+    <aura:attribute name="intSalesToolsCount" type="integer"/>
+    
+    
+    
+    <!-- Loading Spinner while field values load -->
+    <aura:attribute name="NotLoaded" type="boolean" default="True"/>
+    
+    
+    
+    <lightning:card	title="Admin Activity Actions" iconName="standard:contact">
+        <aura:if isTrue="{!v.boolCompButtons}">
+            <div class="slds-m-around_small">
+                <lightning:button label="Add Components for Incident" name="Add" onclick="{!c.showModal}" variant="brand"/>
+                <lightning:button label="Upload Component CSV" name="Upload" onclick="{!c.showUploadModal}" variant="brand"/>            
+            </div>
+            <div class="slds-m-around_small">   		
+                <lightning:button label="Check for Conflicts" name="ConCheck" onclick="{!c.showCheckConModal}" variant="brand"/>            
+            </div>
+            <div class="slds-m-around_small">
+                <lightning:button label="Delete All Components" name="Delete" onclick="{!c.showDeleteAllModal}" variant="brand"/>            
+            </div>
+        </aura:if>
+        <aura:if isTrue="{!v.boolRecTransfer}" >
+            <aura:if isTrue="{!v.boolAllRecs}" >
+                <lightning:card	title="User Record Transfer Options">
+                    <lightning:layout verticalAlign="space">
+                        <lightning:layoutItem padding="around-medium">    
+                            <lightning:button aura:id="sendRecRequest" variant="brand"
+                                              label="Retrieve Records" title="Retrieve Records" onclick='{!c.seeRecords}'
+                                              class="slds-m-right_large"/> 
+                        </lightning:layoutItem>
+                    </lightning:layout>
+                </lightning:card>       
+            </aura:if>        
+            
+            <aura:if isTrue="{!v.boolRecProvided}" >
+                <lightning:card	title="User Record Transfer Options">
+                    <aura:if isTrue="{!v.boolCSVUploaded}" >
+                        <lightning:layout verticalAlign="space">
+                            <lightning:layoutItem padding="around-medium">    
+                                <lightning:button aura:id="sendAttRefresh" variant="brand"
+                                                  label="Refresh CSVs" title="Refresh CSVs" onclick='{!c.refreshCSV}'
+                                                  class="slds-m-right_large"/> 
+                            </lightning:layoutItem> 
+                            <lightning:layoutItem padding="horizontal-small">
+                                <lightning:select aura:id="csvFileName" label="Select CSV" onchange="{!c.csvSelected}">       
+                                    <option value="">Choose one...</option>
+                                    <aura:iteration items="{!v.listRecAttachment}" var="val">
+                                        <option value="{!val}"> {!val}</option>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </lightning:layoutItem>
+                            <aura:if isTrue="{!v.boolCSVSelected}">
+                                <lightning:layoutItem padding="around-medium">    
+                                    <lightning:button aura:id="sendAttSelect" variant="brand"
+                                                      label="Select CSV" title="Select" onclick='{!c.selectCSV}'
+                                                      class="slds-m-right_large"/> 
+                                </lightning:layoutItem>
+                            </aura:if>
+                        </lightning:layout>
+                    </aura:if>
+                </lightning:card>
+            </aura:if>
+            
+            <aura:if isTrue="{!v.boolShowCounts}" >
+                <lightning:card	title="User Record Transfer Information">
+                    <table class="slds-table slds-table_bordered slds-table--header-fixed" style="width:100px">
+                        <tbody>
+                            <tr>
+                                <th scope="row">
+                                    <div class="slds-truncate" title="Previous Owner">Previous Owner</div>
+                                </th>
+                                <td>
+                                    <div class="slds-truncate">{!v.stringPrevOwnerName}</div>
+                                </td>                                    
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <div class="slds-truncate" title="Account Count">Account Record Count</div>
+                                </th>
+                                <td>
+                                    <div class="slds-truncate">{!v.intAccountCount}</div>
+                                </td>                                    
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <div class="slds-truncate" title="Opportunities Count">Opportunities Record Count</div>
+                                </th>
+                                <td>
+                                    <div class="slds-truncate">{!v.intOpptsCount}</div>
+                                </td>                                    
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <div class="slds-truncate" title="Contact Count">Contact Record Count</div>
+                                </th>
+                                <td>
+                                    <div class="slds-truncate">{!v.intContactCount}</div>
+                                </td>                                    
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <div class="slds-truncate" title="Sales Tools Count">Sales Tools Record Count</div>
+                                </th>
+                                <td>
+                                    <div class="slds-truncate">{!v.intSalesToolsCount}</div>
+                                </td>                                    
+                            </tr>
+                        </tbody>
+                    </table>
+                    <lightning:layoutItem padding="around-medium">    
+                        <lightning:button aura:id="sendTransferRequest" variant="brand"
+                                          label="Perform Transfer" title="Transfer" onclick='{!c.recTransfer}'
+                                          class="slds-m-right_large"/>
+                        <lightning:button aura:id="sendCancel" variant="brand"
+                                          label="Cancel" title="Cancel" onclick='{!c.clickCancel}'
+                                          class="slds-m-right_large"/>
+                    </lightning:layoutItem>
+                </lightning:card>
+            </aura:if>
+        </aura:if>
+    </lightning:card>
+    <aura:if isTrue="{!v.showConfirmDialog}">
+        <!--Modal Box Start-->
+        <div role="dialog" class="slds-modal slds-fade-in-open ">
+            <div class="slds-modal__container">
+                <!--Modal Box Header Start-->
+                <header class="slds-modal__header">
+                    <h1 class="slds-text-heading--medium">Confirmation</h1>
+                </header>
+                <!--Modal Box Header End-->
+                
+                <!--Modal Box Content Start-->
+                <div class="slds-modal__content slds-p-around--medium">
+                    <center><b>Are you sure you want to delete all components?</b></center>
+                </div>
+                <!--Modal Box Content End-->
+                
+                <!--Modal Box Button Start-->
+                <footer class="slds-modal__footer">
+                    <lightning:button name='No' label='No' onclick='{!c.handleConfirmDialogNo}'/>
+                    <lightning:button variant="brand" name='Yes' label='Yes' onclick='{!c.handleConfirmDialogYes}'/>
+                </footer>
+                <!--Modal Box Button End-->
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop--open"></div>            
+    </aura:if>
+    
+    <aura:if isTrue="{!v.showCompDelStatus}">
+        <!--Modal Box Start-->
+        <div role="dialog" class="slds-modal slds-fade-in-open ">
+            <div class="slds-modal__container">
+                <!--Modal Box Header Start-->
+                <header class="slds-modal__header">
+                    <h1 class="slds-text-heading--medium">Component Deletion</h1>
+                </header>
+                <!--Modal Box Header End-->
+                
+                <!-- Loading Spinner -->
+                <div class="slds-modal__content slds-p-around--medium" style="position:relative">
+                    <div class="slds-p-around--medium">
+                        <lightning:spinner alternativeText="Deletion" size="large" variant="brand" />
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <center><b>Deleting Components...</b></center>
+                </footer>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop--open"></div>            
+    </aura:if>
+    
+    <aura:if isTrue="{!v.showConScanStatus}">
+        <!--Modal Box Start-->
+        <div role="dialog" class="slds-modal slds-fade-in-open ">
+            <div class="slds-modal__container">
+                <!--Modal Box Header Start-->
+                <header class="slds-modal__header">
+                    <h1 class="slds-text-heading--medium">Conflict Scan</h1>
+                </header>
+                <!--Modal Box Header End-->
+                
+                <!-- Loading Spinner -->
+                <div class="slds-modal__content slds-p-around--medium" style="position:relative">
+                    <div class="slds-p-around--medium">
+                        <lightning:spinner alternativeText="Checking for Conflicts" size="large" variant="brand" />
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <center><b>Checking for Conflicts...</b></center>
+                </footer>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop--open"></div>            
+    </aura:if>
+</aura:component>

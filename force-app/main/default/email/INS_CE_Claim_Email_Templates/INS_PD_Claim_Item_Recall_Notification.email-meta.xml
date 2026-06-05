@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email to be sent to the CFIS Senior Claim Account Manager(s) when a PD Claim Item approval process is recalled.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>INS_CAT_Insurance</letterhead>
+    <name>PD Claim Item Recall Notification</name>
+    <style>formalLetter</style>
+    <subject>Approval Request Recalled - {!ClaimItem.Name}</subject>
+    <textOnly>Dear Approver,
+
+The following claim item has been recalled for further review.
+
+Claim Item: {!ClaimItem.Name}
+Claim Item Link: {!ClaimItem.Link}
+
+The claim item will be reviewed and resubmitted for approval.
+
+Best Regards,
+{!User.Name}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

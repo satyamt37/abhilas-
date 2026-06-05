@@ -1,0 +1,894 @@
+<apex:page controller="CalcController" sidebar="false"
+    showHeader="false" action="{!init}" language="{!$CurrentPage.parameters.lang}">
+<Head>
+    <SCRIPT LANGUAGE="JavaScript">
+        var _elqQ = _elqQ || [];
+        _elqQ.push(['elqSetSiteId', '2936']);
+        _elqQ.push(['elqTrackPageView']);
+    
+        (function () {
+            function async_load() {
+                var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true;
+                s.src = '//img.en25.com/i/elqCfg.min.js';
+                var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x);
+            }
+            if (window.addEventListener) window.addEventListener('DOMContentLoaded', async_load, false);
+            else if (window.attachEvent) window.attachEvent('onload', async_load); 
+        })();
+        
+        
+        _elqQ.push(['elqGetCustomerGUID']);
+        var counter = 0;
+        function WaitUntilCustomerGUIDIsRetrieved(){
+            counter++;
+            if(counter > 10 ){
+                return;
+            }
+            if(typeof GetElqCustomerGUID == "undefined"){
+                setTimeout("WaitUntilCustomerGUIDIsRetrieved()", 500);
+            } else {
+                $("input[name=elqCustomerGUID]").val(GetElqCustomerGUID());
+            }
+        }
+        $(function(){ 
+            setTimeout("WaitUntilCustomerGUIDIsRetrieved()", 500); 
+        });
+    </SCRIPT>
+</Head>
+<style>
+    #mask{
+        background-color: rgb(119, 119, 119); 
+        opacity: 0.7;
+        position: absolute;
+        display: none;
+        z-index: 1000;
+    }
+    
+    .datePicker {
+        z-index: 9999;
+    }
+    
+    div.formIntDiv li div {
+        margin:0 0 5px 17px;
+    }
+    
+    .finance_option {
+        text-transform:capitalize;
+    }
+    
+    .tabLabel:hover {
+        cursor: pointer;
+    }
+    
+    .jqplot-point-label {
+        font-size: 1.25em;
+    }
+    
+    .jqplot-axis {
+        font-size: 1em;
+    }
+</style>
+<!--[if lte IE 7]>
+<style>
+.currencyResults {
+   width: 341px;
+}
+</style>
+<![endif]-->
+<script>
+    var maskHeight;
+    var maskWidth;
+    function setMaskSize(){
+        maskHeight = $(document).height();
+        maskWidth = $(window).width();
+    }
+</script>
+<apex:includeScript value="{!URLFOR($Resource.jquery_ui, 'jquery-ui-1.10.3/jquery-1.9.1.js')}"/>
+<apex:stylesheet value="{!URLFOR($Resource.jquery_ui, 'jquery-ui-1.10.3/themes/base/jquery-ui.css')}"/>
+<!--apex:composition template="CustomerToolsTemplate"-->
+<apex:define name="body">
+<apex:includeScript value="{!URLFOR($Resource.parsley_js)}"/>
+<SCRIPT LANGUAGE="JavaScript"> 
+window.onload = function() {
+  document.getElementById('{!$Component.getOptionsForm.APEXguid}').value = GetElqCustomerGUID();
+};
+function formatCurrency(num) {
+       num = num.toString().replace(/\$|\,/g,'');
+       if(isNaN(num))
+       num = "0";
+       sign = (num == (num = Math.abs(num)));
+       num = Math.floor(num*100+0.50000000001);
+       cents = num%100;
+       num = Math.floor(num/100).toString();
+       if(cents<10)
+       cents = "0" + cents;
+       for (var i = 0; i < Math.floor((num.length-(1+i))/3); i++)
+       num = num.substring(0,num.length-(4*i+3))+','+
+       num.substring(num.length-(4*i+3));
+       return (((sign)?'':'-') + '$' + num + '.' + cents);
+}
+
+function reFormat(value)
+{
+       var v = value;
+       v = v.replace('$','');
+       v = v.replace('$','');
+       v = v.replace(/,/g,'');
+       return v;
+}
+
+function
+calcLoanAmt(msrpFieldId,downPayFieldId,loanAmtFieldId)
+{
+    //alert(msrpFieldId);
+   var downPayValue = document.getElementById(downPayFieldId).value;
+   downPayValue = reFormat(downPayValue);
+   //alert(downPayValue);
+   var msrp = document.getElementById(msrpFieldId).value;
+   msrp = reFormat(msrp);
+   //alert(msrp);
+   var loanAmt= document.getElementById(loanAmtFieldId).value;
+   loanAmt = reFormat(loanAmt);
+   //alert(loanAmt);
+   if(isNumber(downPayValue))
+   {
+       downPayValue = parseFloat(downPayValue);
+       downPayValue = roundNumber(downPayValue,2);
+   }
+   else
+   {
+       downPayValue ='0.00';
+   }
+
+   if(isNumber(msrp ))
+   {
+       msrp = parseFloat(msrp);
+       msrp= roundNumber(msrp,2);
+   }
+   else
+   {
+       msrp='0.00';
+   }
+
+   loanAmt = (msrp - downPayValue);
+   insuredValue = msrp * 1.1;
+   insuredValue = roundNumber(insuredValue,2);
+   document.getElementById(downPayFieldId).value = formatCurrency(downPayValue);
+   document.getElementById(downPayFieldId).style.color = '#000';
+   document.getElementById(msrpFieldId).value = formatCurrency(msrp);
+   document.getElementById(msrpFieldId).style.color = '#000';
+   document.getElementById(loanAmtFieldId).value = formatCurrency(loanAmt);
+   document.getElementById(loanAmtFieldId).style.color = '#000';
+}
+
+function roundNumber(num, dec) {
+    var result = Math.round(num*Math.pow(10.00,dec))/Math.pow(10.00,dec);
+    return result;
+}
+
+
+function isNumber(n) {
+  return !isNaN(parseFloat(n)) && isFinite(n);
+}
+
+var tabs=new Array("lease","own","compare");
+
+(function($) {
+    $.jqplot.dollarFormatter = function (format, val) {
+        if (!format) {
+            format = '%d';
+        }
+        return '$'+numberWithCommas($.jqplot.sprintf(format, val));
+    };
+ 
+    function numberWithCommas(x) {
+        return x.toString().replace(/\B(?=(?:\d{3})+(?!\d))/g, ",");
+    }
+})(jQuery);
+
+function showTab(tabName) {
+    for (var i=0; i < tabs.length; i++){
+        var tab = tabs[i];
+        var tabContent = document.getElementById(tab);
+        var tabDiv = document.getElementById(tab + "Tab");
+        if (tab == tabName) {
+            // set specified tab active and its content visible 
+            tabDiv.className = "tabLabel activeTab";
+            tabContent.style.visibility="visible";
+            tabContent.style.display="block";
+        } else {
+            // set all other tab content hidden
+            // and remove active from any other tab label
+            tabContent.style.visibility="hidden";
+            tabContent.style.display="none";
+            tabDiv.className = "tabLabel";
+        }
+        if (tab == "compare") {
+            // build array from apex data
+            var leasePoints = [];
+            <apex:repeat value="{!financeLeaseList}" var="own">
+                if ({!own.payment} > 0) { 
+                    leasePoints.push([
+                        <apex:outputText value="{!own.months}" />, 
+                        <apex:outputText value="{!own.payment}" />
+                    ]); 
+                }
+            </apex:repeat>
+            var ownPoints = [];
+            <apex:repeat value="{!ownList}" var="own">
+                ownPoints.push([
+                    <apex:outputText value="{!own.months}" />, 
+                    <apex:outputText value="{!own.payment}" />
+                ]); 
+            </apex:repeat>
+            
+            var pointArrays = [ownPoints];
+            var seriesArrays = [ 
+                        {
+                            label: 'OWN',
+                            labelOptions: {
+                                fontSize: font_size
+                            },
+                            // specify line width and use a diamond shaped marker.
+                            color: '#000',
+                            lineWidth:2, 
+                            markerOptions: { style:'dimaond' }
+                        }
+                    ];
+            if (leasePoints.length > 0) { 
+                pointArrays.push(leasePoints);
+                seriesArrays.push( 
+                        {
+                            label: 'LEASE',
+                            labelOptions: {
+                                fontSize: font_size
+                            },
+                            // Make the markers 7 pixels with an 'x' style
+                            color: '#d6d6d6',
+                            lineWidth:2, 
+                            markerOptions: { size: 7, style:"x" }
+                        }
+                    );
+            }
+            
+            var font_size = '24pt';
+    
+            $.jqplot('chartdiv', pointArrays, 
+                { 
+                    seriesDefaults: {
+                        pointLabels: {
+                            show: true, 
+                            formatString: '%d',
+                            formatter: $.jqplot.dollarFormatter
+                        }
+                    },
+                    // You can specify options for all axes on the plot at once with
+                    // the axesDefaults object.  Here, we're using a canvas renderer
+                    // to draw the axis label which allows rotated text.
+                    axesDefaults: {
+                        labelRenderer: $.jqplot.CanvasAxisLabelRenderer
+                    },
+                    // An axes object holds options for all axes.
+                    // Allowable axes are xaxis, x2axis, yaxis, y2axis, y3axis, ...
+                    // Up to 9 y axes are supported.
+                    axes: {
+                        // options for each axis are specified in seperate option objects.
+                        xaxis: {
+                            tickOptions:{
+                                formatString: "\%'d"
+                            }, 
+                            min: 14, 
+                            max: 70,
+                            label: "{!$Label.term}",
+                            ticks: [14, 24, 36, 48, 60, 70], 
+                            showGridline: true,
+                            showLabel: true
+                        },
+                        yaxis: {
+                            tickOptions:{
+                                formatString: "$\%'d"
+                            },                      
+                            label: "{!$Label.Monthly_Payment}"
+                        },
+                    },
+                    legend: {
+                        show: false,
+                    },
+                    // Series options are specified as an array of objects, one object
+                    // for each series.
+                    series: seriesArrays
+                }
+            );
+        }
+    }
+    return false;
+}
+
+    function displayContact(financeOption, payment, duration) { 
+        $( "span.finance_option" ).text(financeOption);
+        $(document.getElementById('finance_option_value')).val(financeOption);
+
+        $(document.getElementById('payment')).text(parseFloat(payment).toFixed(2));
+        $(document.getElementById('payment_value')).val(payment);
+
+        $(document.getElementById('duration')).text(duration);
+        $(document.getElementById('duration_value')).val(duration);
+
+        openDialog('#contactMeDialog');
+        document.getElementById('submitContactMe').focus();
+    }
+    
+    function contactSubmitted(){
+        closeDialog('#contactMeDialog');
+        openDialog('#confirmDialog');
+    }
+    
+    function openDialog(dialogId) { 
+        //Add hide-mask action when clicking the dialog X button
+        $('.ui-dialog-titlebar-close').click(function() {
+            doCloseTasks();
+        });
+        
+        //Get the screen height and width for mask
+        setMaskSize();
+     
+        //Set height and width to mask to fill up the whole screen
+        $('#mask').css({'width':maskWidth,'height':maskHeight});
+         
+        //transition effect    
+        $('#mask').fadeIn(250);   
+        $('#mask').fadeTo("slow",0.8);
+        
+        //$(document.getElementById('{!$Component.contactMeForm.paymentDateEdit}')).val();
+        //$(document.getElementById('{!$Component.contactMeForm.hiddenConfNumEdit}')).val();
+        $( dialogId ).dialog( "open" );
+        
+        return false;
+    }
+        
+    function closeDialog(dialogId){
+        doCloseTasks();
+        $(dialogId).dialog( "close" );
+        return false;
+    }
+    
+    function doCloseTasks(){
+        $('#mask, .window').hide();     
+        $(document.getElementById('datePicker')).hide();
+    }
+
+        
+  $(function() {
+    $( "#deleteDialog" ).dialog({
+      autoOpen: false,
+      width:488,
+      height:292,
+      resizable: false,
+      show: {
+        effect: "fade",
+        duration: 250
+      },
+      hide: {
+        effect: "fade",
+        duration: 250
+      }
+    });
+    
+  });
+        
+ $(function() {
+    $( "#contactMeDialog" ).dialog({
+      autoOpen: false,
+      width:360,
+      height:350,
+      resizable: false,
+      show: {
+        effect: "fade",
+        duration: 250
+      },
+      hide: {
+        effect: "fade",
+        duration: 250
+      }
+    });
+  });
+  
+   $(function() {
+    $( "#confirmDialog" ).dialog({
+      autoOpen: false,
+      width:360,
+      height:238,
+      resizable: false,
+      show: {
+        effect: "fade",
+        duration: 250
+      },
+      hide: {
+        effect: "fade",
+        duration: 250
+      }
+    });
+  });
+  
+  function clearContactFields() {
+    $( 'contactMeForm' ).parsley( 'reset' );
+
+    var e = document.getElementById('{!$Component.contactMeForm.cmFirstName}');
+    e.value = "{!$Label.First_Name}";
+    e.style.color = '#808080';
+    e = document.getElementById('{!$Component.contactMeForm.cmLastName}');
+    e.value = "{!$Label.Last_Name}";
+    e.style.color = '#808080';
+    e = document.getElementById('{!$Component.contactMeForm.cmCompanyName}');
+    e.value = "{!$Label.Company_Name}";
+    e.style.color = '#808080';
+    e = document.getElementById('{!$Component.contactMeForm.cmEmail}');
+    e.value = "{!$Label.Email}";
+    e.style.color = '#808080';
+    e = document.getElementById('{!$Component.contactMeForm.cmPhone}');
+    e.value = "{!$Label.Phone}";
+    e.style.color = '#808080';
+    e = document.getElementById('{!$Component.contactMeForm.cmState}');
+    e.value = "{!$Label.State}";
+    e.style.color = '#808080';
+  }
+ 
+   
+  function handleELQResult(result, event) {
+  // result is <anything else> if failure, "success" if success
+  //    console.log('got result ' + result);
+    if (result == 'success'){
+        contactSubmitted();
+    }
+     
+  // FIXME this could be updated to display the thank you or an error message
+  }
+  
+  function handleSPELQResult(result, event) {
+
+  } 
+  
+  function processForm(e){ 
+        e.preventDefault();
+        if ( $(this).parsley('validate') ) {       
+            var fname = document.getElementById('{!$Component.contactMeForm.cmFirstName}').value;
+            var lname = document.getElementById('{!$Component.contactMeForm.cmLastName}').value;
+            var cname = document.getElementById('{!$Component.contactMeForm.cmCompanyName}').value;
+            var email = document.getElementById('{!$Component.contactMeForm.cmEmail}').value;
+            var phone = document.getElementById('{!$Component.contactMeForm.cmPhone}').value;
+            var formName = 'contactMe';
+            var state = document.getElementById('{!$Component.contactMeForm.cmState}').value;
+
+            var productType = document.getElementById('{!$Component.getOptionsForm.productType}').value;
+            var productFamily = document.getElementById('{!$Component.getOptionsForm.productFamily}').value;
+            var baseModel = document.getElementById('{!$Component.getOptionsForm.baseModel}').value;
+            var msrp = document.getElementById('{!$Component.getOptionsForm.msrp}').value;
+            var downpayment = document.getElementById('{!$Component.getOptionsForm.downPayment}').value;
+            var loanAmount = document.getElementById('{!$Component.getOptionsForm.loanAmt}').value;
+            var rate = document.getElementById('{!$Component.getOptionsForm.rate}').value;
+            var zip = document.getElementById('{!$Component.getOptionsForm.zip}').value;
+            var country = document.getElementById('{!$Component.getOptionsForm.pageCountry}').value;
+            
+            var guid = GetElqCustomerGUID();
+        
+            Visualforce.remoting.Manager.invokeAction(CalcController.sendELQ(guid, email, phone, zip, cname, productFamily, productType,
+                baseModel, msrp, downpayment, loanAmount, rate, fname, lname, country, state, formName, 
+                handleELQResult));
+        }
+    }
+  $( document ).ready( function() {
+    var form = document.getElementById('{!$Component.contactMeForm}');
+      if (form.attachEvent) {
+        form.attachEvent("submit", processForm);
+      } else {
+        form.addEventListener("submit", processForm);
+      }
+  });
+        
+</SCRIPT>
+    <apex:form id="getOptionsForm" >
+        <apex:pageMessages ></apex:pageMessages>
+
+        <!--  this is not in wireframe - leaving it in case change of mind 
+        <div><font color="red" style="font-size: 8pt;">*</font> <apex:outputLabel value="{!$Label.denotes_required_field}"/></div>
+        -->
+        
+        <div id="inputPanel" >
+            <apex:inputHidden id="APEXguid" value="{!guid}" />
+            <apex:inputHidden id="pageCountry" value="{!pageCountry}" />
+            <div class="formDiv"><div class="formIntDiv">
+            <div id="sectionHeader">{!$Label.Enter_Your_Information}</div>
+            <font color="red" style="font-size: 8pt;">*</font>
+            &nbsp;&nbsp; <apex:outputLabel value="{!$Label.denotes_required_field}"/>
+            <br/>
+            <br/>
+            <ul class="basicForm">
+                <li>
+                <!-- product type -->
+                <span class="red">*</span> &nbsp;
+                <apex:variable var="plColor" value="color:#808080;" rendered="{!productClassification=='None'}"/>
+                <apex:selectList value="{!productClassification}" size="1" style="{!plColor}" 
+                    id="productType" onmousedown="this.style.color = '#000';" 
+                    styleClass="mediumFormDropdown">
+                       <apex:actionsupport event="onchange" onsubmit="changeFont(this);" reRender="finPanel,taxPanel" />
+                       <apex:selectOptions value="{!productClassificationList}" />
+                </apex:selectList>
+                <img height="12px" width="11px" src="{!$Resource.testicon}"
+                     title="{!$Label.Product_Type_Help}" />
+                </li>
+
+                <li>
+                <!-- family -->
+                <span class="red">*</span> &nbsp;
+                <apex:variable var="pfColor" value="color:#808080;" rendered="{!productFamily=='None'}"/>
+                <apex:selectList value="{!productFamily}" size="1" style="{!pfColor}" styleClass="mediumFormDropdown"
+                    id="productFamily" onmousedown="this.style.color = '#000';" >
+                   <apex:selectOptions value="{!productFamilyList}" />
+                   <apex:actionSupport onsubmit="changeFont(this);" event="onchange" action="{!getBaseModels}"
+                       rerender="bm" />
+                </apex:selectList>
+                <img height="12px" width="11px" src="{!$Resource.testicon}"
+                     title="{!$Label.Product_Family_Help}" />
+                </li>
+
+                <li>
+                <!-- model -->
+                <span class="red">*</span> &nbsp;
+                <apex:outputpanel id="bm">
+                    <apex:selectList value="{!baseModel}" size="1" style="{!bmColor}" styleClass="mediumFormDropdown"
+                        id="baseModel" onmousedown="this.style.color = '#000';" 
+                        onchange="changeFont(this);" >
+                            <apex:selectOptions value="{!baseModelList}" />
+                    </apex:selectList>
+                </apex:outputpanel>
+                <img height="12px" width="11px" src="{!$Resource.testicon}"
+                     title="{!$Label.Base_Model_Help}" />
+                </li>
+
+                <li>
+                <!-- MSRP -->
+                <span class="red">*</span> &nbsp;
+                <apex:inputText id="msrp" value="{!msrp}"  style="{!msrpColor}" styleClass="basicFormInput"
+                    onblur="if(this.value == ''){ this.value = '{!$Label.MSRP_or_Sales_Price}'; this.style.color = '#808080';}" 
+                    onfocus="if(this.value == '{!$Label.MSRP_or_Sales_Price}'){ this.value = ''; this.style.color = '#000';}" 
+                    onchange="JavaScript:calcLoanAmt('{!$Component.msrp}','{!$Component.downPayment}','{!$Component.loanAmt}');">
+                </apex:inputText>
+                <img height="12px" width="11px" src="{!$Resource.testicon}"
+                     title="{!$Label.MSRP_Help}" />
+                </li>
+
+                <li>
+                <!-- down payment -->
+                <span class="red">*</span> &nbsp;
+                <apex:inputText id="downPayment" value="{!downPayment}"  style="{!dpColor}" styleClass="basicFormInput"
+                    onblur="if(this.value == ''){ this.value = '{!$Label.Down_Payment}'; this.style.color = '#808080';}" 
+                    onfocus="if(this.value == '{!$Label.Down_Payment}'){ this.value = ''; this.style.color = '#000';}" 
+                    onchange="JavaScript:calcLoanAmt('{!$Component.msrp}','{!$Component.downPayment}','{!$Component.loanAmt}');">
+                </apex:inputText>
+                <img height="12px" width="11px" src="{!$Resource.testicon}"
+                     title="{!$Label.Down_Payment}" />
+                </li>
+            
+                <li>
+                <!-- loan amount -->
+                <span class="red">*</span> &nbsp;
+                <apex:inputText id="loanAmt" value="{!loanAmount}"  style="{!laColor}" styleClass="basicFormInput"
+                    onblur="if(this.value == ''){ this.value = '{!$Label.Loan_Amount}'; this.style.color = '#808080';}" 
+                    onfocus="if(this.value == '{!$Label.Loan_Amount}'){ this.value = ''; this.style.color = '#000';}" 
+                    onchange="JavaScript:calcLoanAmt('{!$Component.msrp}','{!$Component.downPayment}','{!$Component.loanAmt}');" />
+                <img height="12px" width="11px" src="{!$Resource.testicon}"
+                     title="{!$Label.Loan_Amount_Help}" />
+                </li>
+
+                <li>
+                <!-- rate -->
+                <span class="red">*</span> &nbsp;
+                <apex:inputText id="rate" value="{!rate}"  style="width:215px;{!rColor}" styleClass="basicFormInput"
+                    onblur="if(this.value == ''){ this.value = '{!$Label.Rate}'; this.style.color = '#808080';}" 
+                    onfocus="if(this.value == '{!$Label.Rate}'){ this.value = ''; this.style.color = '#000';}" 
+                />
+                <span align="left"
+                    style="width: 5px; text-align: left; background-color: #FFFFFF">%</span>
+                <img height="12px" width="11px" src="{!$Resource.testicon}"
+                     title="{!$Label.Rate_Help}" />
+                </li>
+
+                <li>
+                <!-- first name -->
+                <apex:inputText id="goFirstName" value="{!firstName}"  style="margin-left:12px;{!FnColor}" styleClass="basicFormInput"
+                    onblur="if(this.value == ''){ this.value = '{!$Label.First_Name}'; this.style.color = '#808080';}" 
+                    onfocus="if(this.value == '{!$Label.First_Name}'){ this.value = ''; this.style.color = '#000';}" 
+                />
+                </li>
+                
+                <li>
+                <!-- last name -->
+                <apex:inputText id="goLastName" value="{!lastName}"  style="margin-left:12px;{!LnColor}" styleClass="basicFormInput"
+                    onblur="if(this.value == ''){ this.value = '{!$Label.Last_Name}'; this.style.color = '#808080';}" 
+                    onfocus="if(this.value == '{!$Label.Last_Name}'){ this.value = ''; this.style.color = '#000';}" 
+                />
+                </li>
+                
+                <li>
+                <!-- company name -->
+                <apex:inputText id="goCompanyName" value="{!companyName}"  style="margin-left:12px;{!CnColor}" styleClass="basicFormInput"
+                    onblur="if(this.value == ''){ this.value = '{!$Label.Company_Name}'; this.style.color = '#808080';}" 
+                    onfocus="if(this.value == '{!$Label.Company_Name}'){ this.value = ''; this.style.color = '#000';}" 
+                />
+                </li>
+
+                <li>
+                <!-- email -->
+                <apex:inputText id="goEmail" value="{!email}"  style="margin-left:12px;{!eColor}" styleClass="basicFormInput"
+                    onblur="if(this.value == ''){ this.value = '{!$Label.Email}'; this.style.color = '#808080';}" 
+                    onfocus="if(this.value == '{!$Label.Email}'){ this.value = ''; this.style.color = '#000';}" 
+                />
+                </li>
+
+                <li>
+                <!-- phone -->
+                <apex:inputText id="goPhone" value="{!phone}"  style="margin-left:12px;{!pColor}" styleClass="basicFormInput"
+                    onblur="if(this.value == ''){ this.value = '{!$Label.Phone}'; this.style.color = '#808080';}" 
+                    onfocus="if(this.value == '{!$Label.Phone}'){ this.value = ''; this.style.color = '#000';}" 
+                />
+                </li>
+
+                <li>
+                <!-- postal code -->
+                <span class="red">*</span> &nbsp;
+                <!--<apex:actionRegion >-->
+                <apex:inputText id="zip" value="{!ZipCode}"  style="{!zColor}" styleClass="basicFormInput"
+                    onblur="if(this.value == ''){ this.value = '{!$Label.Postal_Code}'; this.style.color = '#808080';}" 
+                    onfocus="if(this.value == '{!$Label.Postal_Code}'){ this.value = ''; this.style.color = '#000';}" 
+                >
+                <!--<apex:actionsupport event="onchange" action="{!getDealer}" rerender="dealerLogo"/>-->
+                </apex:inputText>
+                <!--  </apex:actionRegion>-->
+                </li>
+                <!-- Banner -->
+                <li>
+                    <apex:outputPanel id="dealerLogo">
+                        <span id="dealerLogoAdjust">
+                        <a href="{!dealerWebsite}" target="_blank">
+                            <apex:image value="{!dealerImageURL}" width="246" height="66"  rendered="{!DealerFlag}"/>
+                        </a>
+                        </span>
+                    </apex:outputPanel>
+                </li>
+
+            </ul><!-- /basicForm -->
+
+            <!-- buttons -->
+            <div id="divSubmit">
+                <!-- FIXME - make new labels -->
+                <apex:commandButton styleClass="noFloatBlueButton" value="{!$Label.see_payment}" action="{!calculate}"/>
+                &nbsp;&nbsp; 
+                <apex:commandLink styleClass="plainLink" value="{!$Label.Reset}" action="{!reset}" />
+            </div>
+            </div></div><!-- /formIntDiv /formDiv -->
+        </div><!-- /inputPanel -->
+        <apex:outputpanel id="preoutput" rendered="{!monthlyPayment == false}">
+            <div class="outputWrapper">
+                <div id="shortPanel" class="outputPanel" style="width:614px; min-height:335px;">                
+                    <div class="results" style="min-height:327px;">
+                        <div style = "font-size: 12px;">
+                        <b>{!$Label.FinCalcLine1}</b>
+                        <br/>
+                        <br/>
+                        {!$Label.FinCalcLine2}
+                        <br/>
+                        <br/>
+                        {!$Label.FinCalcLine3}
+                        <br/>
+                        <br/>
+                        {!$Label.DescriptorLine1} <a href="http://www.catfinancial.com" target="_blank" >www.catfinancial.com</a> {!$Label.DescriptorLine2}
+                        <br/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </apex:outputpanel>
+        <div class="outputPanel">
+            <!-- <div id="promotion">
+                <div id="leftPromo" class="promoWin"></div>
+                <div id="rightPromo" class="promoWin"></div>
+                <div style="clear:both;"/>
+            </div>&nbsp; -->
+            
+            <apex:outputpanel id="Output" rendered="{!monthlyPayment == true}">
+                <div id="renderedContent">
+                    <div id="tabContainer">
+                        <div id="ownTab" class="tabLabel activeTab" onclick="showTab('own');">{!$Label.Own}</div> 
+                        <apex:outputPanel rendered="{!productClassification == 'New'}">
+                            <div id="leaseTab" class="tabLabel" onclick="showTab('lease');">{!$Label.Lease}</div>
+                            <div id="compareTab" class="tabLabel" onclick="showTab('compare');">{!$Label.Compare_Own_vs_Lease}</div>
+                        </apex:outputPanel>
+                        <div style="clear:both;"/>
+                    </div>
+                    <div id="sectionContent">
+                    <div id="own">
+                        <div id="sectionHeader">{!$Label.Own_Payment_Options}</div>
+                        <apex:outputpanel >
+                            <apex:variable var="count" value="{!1}"/>
+                            <apex:repeat value="{!ownList}" var="own">
+                                <div class="paymentEntry {!IF(MOD(count,2)==1, '', 'altRow')}">
+                                    <div class="months">
+                                        <apex:outputText value="{!own.months}" />
+                                    </div>
+                                   <div class="currencyResults floatLeft">
+                                        <div class="currencyLabel floatLeft">
+                                            {!rate}{!$Label.Rate_You_Entered}
+                                        </div>
+                                        <div class="currency floatRight">
+                                            <apex:outputText value="{0,number,$###,###.00}">
+                                                <apex:param value="{!IF(own.payment>0, own.payment, 0)}" />
+                                            </apex:outputText>
+                                        </div>
+                                    </div>
+                                    <input style="width:90px;padding:7px 5px; text-align: center;" class="btn blueButton floatRight" value="{!$Label.contact_me}" 
+                                        onclick="displayContact('loan', '{!own.payment}', '{!own.months}');return false;"/>
+                                    
+                                    <div style="clear:both;"/>
+                                </div>
+                                <apex:variable var="count" value="{!count + 1}"/>
+                            </apex:repeat>
+                        </apex:outputpanel>
+                    </div>
+
+                    <div id="lease"> 
+                        <div id="sectionHeader">{!$Label.Lease_Payment_Options}</div>
+                        <apex:outputpanel id="finPanel" rendered="{!ContainsFinanceLease==true}">
+                            <apex:variable var="count" value="{!1}"/>
+                            <apex:repeat value="{!financeLeaseList}" var="own">
+                                <div class="paymentEntry {!IF(MOD(count,2)==1, '', 'altRow')}">
+                                    <div class="months">
+                                        <apex:outputText value="{!own.months}" />
+                                    </div>
+                                   <div class="currencyResults floatLeft">
+                                        <div class="currencyLabel floatLeft">
+                                            {!rate}{!$Label.Rate_You_Entered}
+                                        </div>
+                                        <div class="currency floatRight">
+                                            <apex:outputText value="{0,number,$###,###.00}">
+                                                <apex:param value="{!IF(own.payment>0, own.payment, '')}" />
+                                            </apex:outputText>  
+                                            <apex:outputText value="{!$Label.Input_Error}" rendered="{!IF(own.payment>0, false, true)}" style="color:red;font-size:12px;"/>                                          
+                                        </div>
+                                    </div>
+                                    <input class="btn blueButton" style="width:90px;padding:7px 5px; text-align: center;" value="{!$Label.contact_me}" onclick="displayContact('lease', '{!own.payment}', '{!own.months}');return false;"/><!-- "contactme();"/> -->
+                                    <div style="clear:both;"/>
+                                </div>
+                                <apex:variable var="count" value="{!count + 1}"/>
+                            </apex:repeat>
+                        </apex:outputpanel>
+                    </div>
+                    
+                    <div id="compare">
+                        <div id="sectionHeader" style="float:left;">{!$Label.Compare_Own_vs_Lease}</div>
+                        <div id="legend">
+                            <div class="legendRow">
+                                <div class="black sample"></div>
+                                <div>{!$Label.Own}</div>
+                                <div style="clear:both;"/>
+                            </div>
+                            <div class="legendRow">
+                                <div class="grey sample"></div>
+                                <div>{!$Label.Lease}</div>
+                                <div style="clear:both;"/>
+                            </div>
+                        </div>
+                        <div style="clear:both;"/>
+                        <div id="chartdiv" style="height:400px;width:520px; "></div>
+                    </div>
+
+                    </div><!-- sectionContent -->
+                    <div style="clear:both;"/>
+                    <div class="infoFooter" align="justify" style="font-size: 8pt;"> 
+                        <apex:outputtext value="{!$Label.OHT_Disclaimer}" rendered="{!productFamily=='On-Highway Trucks'}"/>
+                        <br/><br/>{!$Label.Calc_Disclaimer}
+                    </div>
+                </div><!-- renderedContent -->
+            </apex:outputpanel>
+        </div><!-- outputPanel -->
+        <br style="clear:both;"/>
+    </apex:form>
+
+   <div class="formDiv" id="confirmDialog" title="Thank You" style="display:none">
+        <apex:form id="confirmForm">
+            <div class="formIntDiv">
+                {!$Label.Thank_You} 
+                <br/>
+                <div id="divSubmit">
+                    <!-- FIXME - make new labels -->
+                    <!-- FIXME - change form submission call -->
+                    <input style="margin-top:12px;width:70px;" class="btn noFloatBlueButton" value="OK" 
+                    type="button" onclick="closeDialog('#confirmDialog');return false;"/>
+                </div>
+            </div>
+        </apex:form>
+   </div>
+    
+   <div class="formDiv" id="contactMeDialog" title="Contact Information" style="display:none">
+        <apex:form id="contactMeForm" html-data-validate="parsley">
+            <div class="formIntDiv">
+            
+            <apex:outputPanel id="contactMePanel">
+                <ul >
+                    <li>
+                    <!-- first name -->
+                    <span class="red">*</span> &nbsp;<apex:variable var="FnColor" value="color:#808080;" rendered="{!firstName==$Label.First_Name}"/>
+                    <apex:inputText id="cmFirstName" value="{!firstName}"  style="margin-left:12px;{!cnColor}" styleClass="basicFormInput"
+                        onblur="if(this.value == ''){ this.value = '{!$Label.First_Name}'; this.style.color = '#808080';}" 
+                        onfocus="if(this.value == '{!$Label.First_Name}'){ this.value = ''; this.style.color = '#000';}" 
+                        html-data-required="true" html-data-trigger="change" html-data-notblank="true" html-data-regexp="^(?!{!$Label.First_Name}$)"
+                    />
+                    </li>
+                    <li>
+                    <!-- last name -->
+                    <span class="red">*</span> &nbsp;<apex:variable var="LnColor" value="color:#808080;" rendered="{!lastName==$Label.Last_Name}"/>
+                    <apex:inputText id="cmLastName" value="{!lastName}"  style="margin-left:12px;{!cnColor}" styleClass="basicFormInput"
+                        onblur="if(this.value == ''){ this.value = '{!$Label.Last_Name}'; this.style.color = '#808080';}" 
+                        onfocus="if(this.value == '{!$Label.Last_Name}'){ this.value = ''; this.style.color = '#000';}" 
+                        html-data-required="true" html-data-trigger="change" html-data-notblank="true" html-data-regexp="^(?!{!$Label.Last_Name}$)"
+                    />
+                    </li>
+                    <li>
+                    <!-- company name -->
+                    <span class="red">*</span> &nbsp;<apex:variable var="CnColor" value="color:#808080;" rendered="{!companyName==$Label.Company_Name}"/>
+                    <apex:inputText id="cmCompanyName" value="{!companyName}"  style="margin-left:12px;{!cnColor}" styleClass="basicFormInput"
+                        onblur="if(this.value == ''){ this.value = '{!$Label.Company_Name}'; this.style.color = '#808080';}" 
+                        onfocus="if(this.value == '{!$Label.Company_Name}'){ this.value = ''; this.style.color = '#000';}" 
+                        html-data-required="true" html-data-trigger="change" html-data-notblank="true" html-data-regexp="^(?!{!$Label.Company_Name}$)"
+                    />
+                    </li>
+                    <li>
+                    <!-- email -->
+                    <span class="red">*</span> &nbsp;<apex:variable var="eColor" value="color:#808080;" rendered="{!email==$Label.Email}"/>
+                    <apex:inputText id="cmEmail" value="{!email}"  style="margin-left:12px;{!eColor}" styleClass="basicFormInput"
+                        onblur="if(this.value == ''){ this.value = '{!$Label.Email}'; this.style.color = '#808080';}" 
+                        onfocus="if(this.value == '{!$Label.Email}'){ this.value = ''; this.style.color = '#000';}" 
+                        html-data-required="true" html-data-trigger="change" html-data-notblank="true" html-data-type="email"
+                    />
+                    </li>
+
+                    <li>
+                    <!-- phone -->
+                    <span class="red">*</span> &nbsp;<apex:variable var="pColor" value="color:#808080;" rendered="{!phone==$Label.Phone}"/>
+                    <apex:inputText id="cmPhone" value="{!phone}"  style="margin-left:12px;{!pColor}" styleClass="basicFormInput"
+                        onblur="if(this.value == ''){ this.value = '{!$Label.Phone}'; this.style.color = '#808080';}" 
+                        onfocus="if(this.value == '{!$Label.Phone}'){ this.value = ''; this.style.color = '#000';}" 
+                        html-data-required="true" html-data-trigger="change" html-data-notblank="true" html-data-type="phone"
+                    />
+                    </li>
+                    
+                    <li>
+                    <!-- state -->
+                    <span class="red">*</span> &nbsp;<apex:variable var="pColor" value="color:#808080;" rendered="{!state==$Label.State}"/> 
+                    <apex:selectList value="{!state}" size="1" style="margin-left:12px;{!pColor}" id="cmState" onmousedown="this.style.color = '#000';" styleClass="mediumFormDropdown"
+                    html-data-required="true" html-data-trigger="change" html-data-notblank="true" html-data-regexp="^(?!{!$Label.State}$)">
+                       <apex:selectOptions value="{!StateListByCountry}" />
+                    </apex:selectList>
+                    </li>
+                </ul>
+                 <div>
+                    <input id="payment_value" type="hidden" value="" />                 
+                    <input id="duration_value" type="hidden" value="" />
+                    <input id="finance_option_value" type="hidden" value="" />
+                    
+                </div>
+                <!-- buttons -->                    
+                <div id="divSubmit" style="margin-top:8px">
+                    <!-- FIXME - make new labels -->
+                    <!-- FIXME - change form submission call -->
+                    <input style="margin-left:18px;width:70px;" id="submitContactMe" class="btn noFloatBlueButton" value="{!$Label.Submit}" 
+                           type="submit" />
+                    <a class="plainLink" onclick="clearContactFields();return false;" href="#">Reset</a>
+                </div>
+                <div style="clear:both;"/>
+            </apex:outputPanel>
+            </div><!-- formIntDiv -->
+        </apex:form>
+    </div><!-- formDiv -->
+</apex:define>
+<!--/apex:composition-->
+</apex:page>

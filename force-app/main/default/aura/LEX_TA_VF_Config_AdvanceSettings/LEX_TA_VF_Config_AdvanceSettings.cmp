@@ -1,0 +1,215 @@
+<aura:component controller="LEX_TA_VF_Config_AdvSettController"
+                implements="flexipage:availableForRecordHome,force:hasRecordId"
+                access="global">
+
+	<aura:attribute name="quoteSettingRecord" type="TA_QuoteSetting__c" access="private"/>
+	<aura:attribute name="openModal" type="Boolean" default="false" access="private"/>
+	<aura:attribute name="isSpinner" default="false" type="Boolean" access="private"/>
+
+	<aura:attribute name="ratesList" type="List" access="private"/>
+	<aura:attribute name="machPrice" type="Decimal" access="private"/>
+	<aura:attribute name="trm" type="Decimal" access="private"/>
+	<aura:attribute name="residualVal" type="Decimal" access="private"/>
+	<aura:attribute name="skipMnths" type="Decimal" access="private"/>
+	<aura:attribute name="calcCost" type="String" access="private"/>
+
+	<lightning:notificationsLibrary aura:id="notifLib"/>
+
+	<force:recordData aura:id="forceRecord"
+	                  recordId="{!v.recordId}"
+	                  targetFields="{!v.quoteSettingRecord}"
+	                  fields="Id, Database_Field__c, Country_Field__r.Name"
+	                  mode="VIEW"/>
+
+	<aura:if isTrue="{!equals(v.quoteSettingRecord.Country_Field__r.Name, 'JAPAN') &amp;&amp; (equals(v.quoteSettingRecord.Database_Field__c, 'PhysicalDamageInsurance') || equals(v.quoteSettingRecord.Database_Field__c, 'Tax1'))}">
+		<div class="slds-card">
+			<div class="slds-align_absolute-center slds-m-vertical_small">
+				<a onclick="{!c.onOpenModal}">{! if( v.quoteSettingRecord.Database_Field__c == 'PhysicalDamageInsurance', 'CONFIGURE INSURANCE PREMIUM',
+					if( v.quoteSettingRecord.Database_Field__c == 'Tax1', 'CONFIGURE PROPERTY TAX', '') )}</a>
+			</div>
+		</div>
+	</aura:if>
+
+	<!-- START Modal -->
+	<aura:if isTrue="{!equals(v.openModal, true)}">
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+		         aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+			<aura:if isTrue="{!v.isSpinner}">
+				<lightning:spinner variant="brand" size="large" alternativeText="Please Wait. Processing..."/>
+			</aura:if>
+			<div class="slds-modal__container">
+				<header class="slds-modal__header">
+					<lightning:buttonIcon iconName="utility:close"
+					                      onclick="{!c.onCancelModal}"
+					                      alternativeText="close"
+					                      variant="bare-inverse"
+					                      class="slds-modal__close"/>
+					<h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Advanced Settings</h2>
+				</header>
+
+				<div class="slds-modal__content slds-p-around_medium">
+
+					<!-- START PhysicalDamageInsurance -->
+					<aura:if isTrue="{!v.quoteSettingRecord.Database_Field__c == 'PhysicalDamageInsurance'}">
+						<lightning:card title="Configure Settings">
+							<div class="slds-section slds-is-open">
+								<h3 class="slds-section__title slds-theme_shade">
+									<span class="slds-truncate slds-p-horizontal_small" title="Insurance Premium">Insurance Premium</span>
+								</h3>
+								<div aria-hidden="false" class="slds-section__content">
+									<lightning:layout multipleRows="true">
+										<lightning:layoutItem padding="horizontal-small" size="12">
+											<lightning:input value="{!v.ratesList[0].Rate__c}"
+											                 name="insPremRate"
+											                 label="Current Insurance Premium Rate(in %)"
+											                 type="number"
+											                 formatter="percent-fixed"
+											                 step="0.000001"/>
+										</lightning:layoutItem>
+									</lightning:layout>
+								</div>
+							</div>
+						</lightning:card>
+						<lightning:card title="Check Calculations">
+							<div class="slds-section slds-is-open">
+								<h3 class="slds-section__title slds-theme_shade">
+									<span class="slds-truncate slds-p-horizontal_small" title="Calculate Insurance">Calculate Insurance</span>
+								</h3>
+								<div aria-hidden="false" class="slds-section__content">
+									<lightning:layout multipleRows="true">
+										<lightning:layoutItem padding="horizontal-small" size="12">
+											<lightning:input value="{!v.machPrice}"
+											                 label="Enter Machine Price"
+											                 type="number"/>
+										</lightning:layoutItem>
+										<lightning:layoutItem padding="horizontal-small" size="12">
+											<lightning:input value="{!v.trm}"
+											                 label="Enter Term in Months"
+											                 type="number"/>
+										</lightning:layoutItem>
+										<lightning:layoutItem padding="horizontal-small" size="12">
+											<lightning:input value="{!v.residualVal}"
+											                 label="Enter residual amount (for lease only)"
+											                 type="number"/>
+										</lightning:layoutItem>
+										<lightning:layoutItem padding="horizontal-small" size="12">
+											<lightning:input value="{!v.skipMnths}"
+											                 label="Enter Skip Months"
+											                 type="number"/>
+										</lightning:layoutItem>
+									</lightning:layout>
+								</div>
+							</div>
+							<aura:set attribute="footer">
+								<lightning:button variant="brand" label="Calculate" onclick="{!c.onCalculate}"/>
+							</aura:set>
+						</lightning:card>
+					</aura:if>
+					<!-- END PhysicalDamageInsurance -->
+
+					<!-- START Tax1 -->
+					<aura:if isTrue="{!v.quoteSettingRecord.Database_Field__c == 'Tax1'}">
+						<lightning:card title="Configure Property Tax">
+							<div class="slds-section slds-is-open">
+								<h3 class="slds-section__title slds-theme_shade">
+									<span class="slds-truncate slds-p-horizontal_small" title="Property Tax Rates">Property Tax Rates</span>
+								</h3>
+								<div aria-hidden="false" class="slds-section__content">
+									<lightning:layout multipleRows="true">
+										<lightning:layoutItem padding="horizontal-small" size="12">
+											<table class="slds-table slds-table_bordered">
+												<thead>
+												<tr class="slds-line-height_reset">
+													<th class="slds-text-title_caps" scope="col">
+														<div class="slds-truncate" title="Staring Term(Months)">Staring Term(Months)</div>
+													</th>
+													<th class="slds-text-title_caps" scope="col">
+														<div class="slds-truncate" title="Ending Term(Months)">Ending Term(Months)</div>
+													</th>
+													<th class="slds-text-title_caps" scope="col">
+														<div class="slds-truncate" title="Factor in %">Factor in %</div>
+													</th>
+													<th class="slds-text-title_caps" scope="col">
+														<div class="slds-truncate" title="Rate in %">Rate in %</div>
+													</th>
+												</tr>
+												</thead>
+												<tbody>
+												<aura:iteration items="{!v.ratesList}" var="r">
+													<tr scope="row">
+														<td data-label="Start Term">
+															<div class="slds-truncate">
+																<lightning:input label="" value="{!r.Start_Term__c}" type="number"/>
+															</div>
+														</td>
+														<td data-label="End Term">
+															<div class="slds-truncate">
+																<lightning:input label="" value="{!r.End_Term__c}" type="number"/>
+															</div>
+														</td>
+														<td data-label="Multi Factor">
+															<div class="slds-truncate">
+																<lightning:input label="" value="{!r.Multiplication_Factor__c}" type="number" formatter="percent-fixed" step="0.01"/>
+															</div>
+														</td>
+														<td data-label="Rate">
+															<div class="slds-truncate">
+																<lightning:input label="" value="{!r.Rate__c}" type="number" formatter="percent-fixed" step="0.000001"/>
+															</div>
+														</td>
+													</tr>
+												</aura:iteration>
+												</tbody>
+											</table>
+										</lightning:layoutItem>
+									</lightning:layout>
+								</div>
+							</div>
+						</lightning:card>
+						<lightning:card title="Check Calculations">
+							<div class="slds-section slds-is-open">
+								<h3 class="slds-section__title slds-theme_shade">
+									<span class="slds-truncate slds-p-horizontal_small" title="Calculate Insurance">Calculate Insurance</span>
+								</h3>
+								<div aria-hidden="false" class="slds-section__content">
+									<lightning:layout multipleRows="true">
+										<lightning:layoutItem padding="horizontal-small" size="12">
+											<lightning:input value="{!v.machPrice}"
+											                 label="Enter Machine Price"
+											                 type="number"/>
+										</lightning:layoutItem>
+										<lightning:layoutItem padding="horizontal-small" size="12">
+											<lightning:input value="{!v.trm}"
+											                 label="Enter Term in Months"
+											                 type="number"/>
+										</lightning:layoutItem>
+									</lightning:layout>
+								</div>
+							</div>
+							<aura:set attribute="footer">
+								<lightning:button variant="brand" label="Calculate" onclick="{!c.onCalculate}"/>
+							</aura:set>
+						</lightning:card>
+					</aura:if>
+					<!-- END Tax1 -->
+
+					<aura:if isTrue="{!v.calcCost != null}">
+						<div class="slds-form-element">
+							<label class="slds-form-element__label">The calculated cost is</label>
+							<div class="slds-form-element__control">
+								{!v.calcCost}
+							</div>
+						</div>
+					</aura:if>
+				</div>
+
+				<footer class="slds-modal__footer">
+					<lightning:button variant="brand" label="Save Configuration" onclick="{!c.onSaveConfig}"/>
+					<lightning:button variant="neutral" label="Close Window" onclick="{!c.onCancelModal}"/>
+				</footer>
+			</div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open"></div>
+	</aura:if>
+	<!-- END Modal -->
+</aura:component>

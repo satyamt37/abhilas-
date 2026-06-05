@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Standalone_Pattern_Validation</fullName>
+    <active>true</active>
+    <description>When Source = Standalone Value,  Standalone_Value__c is required</description>
+    <errorConditionFormula>IF( ISPICKVAL( Source__c, &quot;Standalone Value&quot; ) &amp;&amp; ISBLANK(   Standalone_Value__c ), true, false )</errorConditionFormula>
+    <errorDisplayField>Standalone_Value__c</errorDisplayField>
+    <errorMessage>Please enter the name of the custom label to exclude from the unused label list</errorMessage>
+</ValidationRule>

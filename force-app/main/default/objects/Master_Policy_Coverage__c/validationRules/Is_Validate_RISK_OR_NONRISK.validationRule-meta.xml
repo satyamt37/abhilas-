@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Validate_RISK_OR_NONRISK</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF (ISPICKVAL(Master_Policy__r.Risk_Non_Risk__c, &apos;RISK&apos;),
+IF(ISPICKVAL(Coverage__r.Risk_Non_Risk__c,&apos;RISK&apos;),FALSE,TRUE),
+IF (
+ISPICKVAL(Master_Policy__r.Risk_Non_Risk__c, &apos;Non-RISK&apos;),
+IF(ISPICKVAL(Coverage__r.Risk_Non_Risk__c,&apos;Non-RISK&apos;),FALSE,TRUE),
+FALSE
+
+))</errorConditionFormula>
+    <errorMessage>Please select a Coverage with the same Risk type</errorMessage>
+</ValidationRule>

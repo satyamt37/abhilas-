@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Cash_Down_Update</fullName>
+        <field>Down_Payment__c</field>
+        <formula>Asset__r.Cash_Down__c</formula>
+        <name>Cash Down Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_Invoice_Cancelled</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Invoice Cancelled</literalValue>
+        <name>Process Status - RMKT Invoice Cancelled</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_Invoice_Paid</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Invoice Paid</literalValue>
+        <name>Process Status - RMKT Invoice Paid</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_Invoice_Sent</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Invoice Sent</literalValue>
+        <name>Process Status - RMKT Invoice Sent</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Attachment</fullName>
+        <field>Attachments__c</field>
+        <formula>Asset__r.Attachments__c</formula>
+        <name>Update Attachment</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Doc_Fees</fullName>
+        <field>Documentation_Fee__c</field>
+        <formula>Asset__r.Doc_Fees__c</formula>
+        <name>Update Doc Fees</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Extended_Warranty</fullName>
+        <field>Extended_Warranty__c</field>
+        <formula>Asset__r.Extended_Warranty__c</formula>
+        <name>Update Extended Warranty</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Freight_Amount</fullName>
+        <field>Freight__c</field>
+        <formula>Asset__r.Freight_Amount__c</formula>
+        <name>Update Freight Amount</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Other</fullName>
+        <field>Other__c</field>
+        <formula>Asset__r.Other__c</formula>
+        <name>Update Other</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Sales_Price</fullName>
+        <field>Sale_Price__c</field>
+        <formula>Asset__r.Sales_Price__c</formula>
+        <name>Update Sales Price</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Sales_Tax</fullName>
+        <field>Sales_Tax__c</field>
+        <formula>Asset__r.Sales_Tax__c</formula>
+        <name>Update Sales Tax</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Payables Invoice Cancelled</fullName>
+        <actions>
+            <name>Process_Status_RMKT_Invoice_Cancelled</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Payables__c.Invoice_Cancelled__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Payables Invoice Paid</fullName>
+        <actions>
+            <name>Process_Status_RMKT_Invoice_Paid</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Payables__c.Paid_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Payables Invoice Sent</fullName>
+        <actions>
+            <name>Process_Status_RMKT_Invoice_Sent</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Payables__c.Invoice_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Populate Payables from Sales Record</fullName>
+        <actions>
+            <name>Cash_Down_Update</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Attachment</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Doc_Fees</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Extended_Warranty</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Freight_Amount</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Other</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Sales_Price</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Sales_Tax</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>Asset__c &lt;&gt; null</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

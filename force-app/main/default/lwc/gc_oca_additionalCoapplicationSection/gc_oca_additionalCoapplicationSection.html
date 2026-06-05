@@ -1,0 +1,239 @@
+<template>
+    <!-- <c-gc_-c-a_-page-header title={label.page_Title}  ></c-gc_-c-a_-page-header>-->
+    <div>
+     <h1 class="slds-text-heading_medium">{label.page_Title}</h1>
+  </div>
+     <div>
+         <h2 class="slds-text-heading_small">{label.subtitle}</h2>
+      </div>
+      &nbsp;
+    <lightning-record-edit-form
+             object-api-name={objectApiName}
+             record-id={recordId}
+            >
+    <!-- <lightning-accordion class="owner-accordion slds-accordion" onsectiontoggle={handleToggleSection} allow-multiple-sections-open active-section-name="owner">
+         <lightning-card title="">
+             <lightning-accordion-section name="owner" label={label.ownersection} class="format-accordion owner"> 
+                 <h2 class='slds-text-heading_medium'>{label.owner} {ownerNumber}</h2> 
+                 &nbsp; 
+              <div data-recid="ownerSection" class="input-group" data-group="owner">    
+             <div class="slds-col slds-size_2-of-2">
+             <lightning-input label={label.firstName}  name='ownerFirstName' placeholder={labeledFields.firstName} variant={variantFirstName} value={ownerfields.firstName} data-target-id ="nameInput"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>
+             
+             <lightning-input label={label.middleName} name='ownerMiddleName' value={ownerfields.middleName} placeholder={label.middleName} variant={variantMiddleName} id="middleNameInput"  onchange={handleFieldChange}  onblur={handledisableNextButton}> </lightning-input>     
+             <lightning-input label={label.lastName} name='ownerLastName' value={ownerfields.lastName} placeholder={labeledFields.lastName} variant={variantLastName} id="lastNameInput"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}> </lightning-input>     
+             <lightning-input label={label.secondLastName} name='ownerSecondLastName' value={ownerfields.secondLastName} placeholder={labeledFields.secondLastName} variant={variantSecondLastName} id="secondLastNameInput"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+             <lightning-input label={label.rfc} name='ownerRFC' minlength={rfcMinLength} maxlength={rfcMaxLength} oncommit={checkFieldValidation} value={ownerfields.rfc} id="rfcInput"  placeholder={labeledFields.rfc} variant={variantRFC} onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+             <lightning-input label={label.ofOwernship}  type="number" name='owenerPercentage' value={ownerfields.ofOwnership} id="ofOwnerInput"  placeholder={labeledFields.ofOwernship} variant={variantOfOwernship} onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+             <lightning-input label={label.politicalyExpose} name='owenerPoliticalyExpose' type='Checkbox' checked={ownerfields.politicalyExpose}  id="politicalyExpose"  ></lightning-input>     
+         </div>
+              </div>  
+ 
+              <template for:each={owners} for:item="owner" for:index="index">
+                 <div key={owner.id} class="owner-item">
+                     <div class="slds-grid slds-grid_align-spread">
+                         <div class="slds-col">
+                         <h2 class='slds-text-heading_medium'>{label.owner} {owner.ownerNumber} </h2>
+                         &nbsp;
+                         </div>
+                         <div class="slds-col">
+                             <lightning-icon icon-name="utility:delete" alternative-text="Delete Owner" data-index={index} onclick={handleRemoveOwner} variant="error" size="xx-small" name="delete"></lightning-icon>
+                         </div>
+                     </div>
+                     <div data-recid="ownermultipleSec" class="input-group" data-group="ownersec" data-owner-number={owner.ownerNumber}>
+                     <div class="slds-col slds-size_2-of-2">
+                     
+                     <lightning-input label={label.firstName} name='ownerFirstName' placeholder={labeledFields.firstName} variant={owner.ownerFirstNameVariant}  value={owner.ownerFirstName} data-target-id ={owner.ownerNumber} onchange={handleVariantOwner} required="true" onblur={handledisableNextButton} data-index={index}></lightning-input>
+                     
+                     <lightning-input label={label.middleName} name='ownerMiddleName' placeholder={label.middleName} variant={owner.ownerMiddleNameVariant}  value={owner.ownerMiddleName} data-target-id={owner.ownerNumber}  onchange={handleVariantOwner} onblur={handledisableNextButton} data-index={index}> </lightning-input>     
+                     <lightning-input label={label.lastName} name='ownerLastName' placeholder={labeledFields.lastName} variant={owner.ownerLastNameVariant}  value={owner.ownerLastName} data-target-id={owner.ownerNumber}  onchange={handleVariantOwner} required="true" onblur={handledisableNextButton} data-index={index}> </lightning-input>     
+                     <lightning-input label={label.secondLastName} name='ownerSecondLastName' placeholder={labeledFields.secondLastName} variant={owner.ownerSecondLastNameVariant}  value={owner.ownerSecondLastName} data-target-id={owner.ownerId} required="true" onblur={handledisableNextButton} onchange={handleVariantOwner} data-index={index}></lightning-input>     
+                     <lightning-input label={label.rfc} name='ownerRFC' data-target-id="rfcInput"  minlength={rfcMinLength} maxlength={rfcMaxLength} oncommit={checkFieldValidation} placeholder={labeledFields.rfc}  value={owner.ownerRFC} variant={owner.ownerRFCVariant} onchange={handleVariantOwner} required="true" onblur={handledisableNextButton} data-index={index}></lightning-input>     
+                     <lightning-input label={label.ofOwernship} name='owenerPercentage' type="number" data-target-id="ofOwnerInput"  value={owner.owenerPercentage}  placeholder={labeledFields.ofOwernship} variant={owner.owenerPercentageVariant} required="true" onchange={handleVariantOwner} onblur={handledisableNextButton} data-index={index}></lightning-input>     
+                     <lightning-input label={label.politicalyExpose} name='owenerPoliticalyExpose' type='Checkbox' checked={owner.owenerPoliticalyExpose} data-target-id={owner.ownerNumber} data-index={index}></lightning-input>     
+                 </div>
+                 </div>
+                      </div> 
+              </template>
+              <template if:true= {checkOwnerlength}>
+              <div class="slds-p-vertical_small slds-col slds-size_2-of-2">
+                 <p><span data-id="owners" onclick={handleAddOwner} class="add-owner-button">{label.addsign}</span><span class="add-owner-subtext">{label.addowner}</span>&nbsp;<span class="add-owner-subtext_italic">{label.maxowners}</span></p>
+             </div>
+             </template>
+             
+              </lightning-accordion-section>
+              </lightning-card>
+              </lightning-accordion>
+              &nbsp; 
+              
+              <div id="realPropreitator" class="input-group" data-group="realPropreitator">
+                 <div>
+                     <h2 class='slds-page-header slds-text-heading_medium'>{label.realProptext}</h2>
+                  </div>
+                  &nbsp; 
+                  <div class="slds-col slds-size_2-of-2">
+                     <lightning-input label={label.firstName} name='realFirstName' placeholder={labeledFields.firstName} variant={variantRealFirstName} value={realPropreiotorfields.firstName} id="nameInput1"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>
+                    
+                     <lightning-input label={label.middleName} name='realMiddleName' placeholder={label.middleName} variant={variantRealMiddleName} value={realPropreiotorfields.middleName} id="nameInput3"  onchange={handleFieldChange} onblur={handledisableNextButton} ></lightning-input>
+                     <lightning-input label={label.lastName} name='realLastName' placeholder={labeledFields.lastName} variant={variantRealLastName} value={realPropreiotorfields.lastName} id="lastNameInput1" onchange={handleFieldChange} required="true" onblur={handledisableNextButton}> </lightning-input>     
+                     <lightning-input label={label.secondLastName}  name='realSecondLastName' placeholder={labeledFields.secondLastName} variant={variantRealSecondLastName} value={realPropreiotorfields.secondLastName} id="secondLastNameInput1"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+                     <lightning-input label={label.nationality} name='realNationality' placeholder={labeledFields.nationality} variant={variantRealNationality} value={realPropreiotorfields.nationality} id="nationality" onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+                     <lightning-combobox label={label.countryOfBirth}  options={countryPicklistOptions} name='realcountryOfBirth' placeholder={labeledFields.countryOfBirth} variant={variantRealCountryOfBirth} value={realPropreiotorfields.countryOfBirth} id="countryOfBirth2"  onchange={getCountryVal} required="true" onblur={handledisableNextButton}></lightning-combobox>
+                     <lightning-combobox label={label.stateOfBirth} name='realstateOfBirth' options={stateCountryOfBirthListReal} placeholder={labeledFields.stateOfBirth} variant={variantRealStateOfBirth} value={stateOfBirthValForReal}  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-combobox>     
+                     <lightning-input label={label.nationalId}  name='realnationalId' placeholder={labeledFields.nationalId} variant={variantRealNationalId} value={realPropreiotorfields.nationalID} id="nationalID"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+                     <lightning-input label={label.gender} name='realGender' placeholder={labeledFields.gender} variant={variantRealGender} value={realPropreiotorfields.gender} id="gender"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     -->
+                     <!-- <lightning-input label={label.phoneNum} name='realPhoneNum' placeholder={labeledFields.phoneNum} variant={variantRealPhoneNum} value={realPropreiotorfields.phoneNum} id="phoneNum"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>  -->
+                     <!--  <div class="slds-grid slds-gutters slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-7 slds-large-size_3-of-12">
+                            <span>
+                            <lightning-combobox
+                            label= {label.code}
+                            name= "realphoneCountry"
+                            value={realPropreiotorfields.phoneCountry}
+                            options={countryOptions}
+                            onchange={updateCountryCodeReal}>
+                        </lightning-combobox>
+                      </span> 
+                    </div>
+                  
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-7 slds-large-size_9-of-12">
+                        <span>
+                        <lightning-input
+                            required= true
+                            type="tel"
+                            id="phoneNumReal"
+                            name="realPhoneNum"
+                            label={label.phoneNum}
+                            value={realPropreiotorfields.phoneNum}
+                            onchange={handleFieldChange}
+                            onblur={validatePhoneReal}
+                           >
+                        </lightning-input>
+                        
+                        </span>
+                    </div>
+                    </div>
+                     <lightning-combobox label={label.country}  options={countryPicklistOptions} name='realCountry' placeholder={labeledFields.country} variant={variantRealCountry} value={realPropreiotorfields.country} id="country2"  onchange={getCountryVal} required="true" onblur={handledisableNextButton}></lightning-combobox>
+                     <lightning-input label={label.city} name='realCity' placeholder={labeledFields.city} variant={variantRealCity} value={realPropreiotorfields.city} id="city" onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+                     <lightning-input label={label.street} name='realStreet' placeholder={labeledFields.street} variant={variantRealStreet} value={realPropreiotorfields.street} id="street"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+                     <lightning-input label={label.houseNumberExternal} name='realhouseNumberExternal' placeholder={labeledFields.houseNumberExternal} variant={variantRealhouseNumberExternal} value={realPropreiotorfields.houseNumberExternal} onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>                           
+                     <lightning-input label={label.houseNumberInternal} name='realhouseNumberInternal' placeholder={labeledFields.houseNumberInternal} variant={variantRealhouseNumberInternal} value={realPropreiotorfields.houseNumberInternal}  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>             
+                     <lightning-input label={label.neighborhood} name='realNeighbourhood'  placeholder={labeledFields.neighborhood} variant={variantRealneighborhood} value={realPropreiotorfields.neighborhood}   onchange={handleFieldChange} required="true" onblur={handledisableNextButton}> </lightning-input> 
+                     <lightning-combobox  label={label.state}  options={statelistForReal} name='realState' placeholder={labeledFields.state} variant={variantRealState} value={statelistForRealtest}  selected={realPropreiotorfields.statelistForRealtest} onchange={handleFieldChange} required="true" id="state" onblur={handledisableNextButton}></lightning-combobox>  
+                     <lightning-input label={label.zipCode} name='realZipcode' placeholder={labeledFields.zipCode} variant={variantRealZipCode} value={realPropreiotorfields.zipCode} id="zipcode"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+                     <lightning-input label={label.politicalyExpose} type="checkbox" name='realPoliticalyExpose' checked={realPropreiotorfields.politicalyExpose} id="politicalyExpose1" placeholder={label.politicalyExpose}  ></lightning-input>     
+                 </div>
+                 </div> -->
+                
+         <div id="resourcesProvider" class="input-group" data-group="resourcesProvider">
+         <div>
+             <h2 class='slds-page-header slds-text-heading_medium'>{label.resourceprovtext}</h2>
+          </div>
+          &nbsp;
+          <div class="slds-col slds-size_2-of-2">
+             <lightning-combobox label={label.resourceProviderVerbiage} name="resourceProviderVerbiage" options={picklistOptions} value={getValue} onchange={displayFieldResourceProvider} required="true" onblur={handledisableNextButton}></lightning-combobox>
+         </div>
+         <template if:true={showResourceProviderFields}>
+            <div class="slds-col slds-size_2-of-2">
+             <lightning-input label={label.firstName} name='resourcesFirstName' placeholder={labeledFields.firstName} variant={variantResourceFirstName} value={resourceProviderfields.firstName} id="nameInput2"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>
+             <lightning-input label={label.middleName} name='resourcesMiddleName' placeholder={label.middleName} variant={variantResourceMiddleName} value={resourceProviderfields.middleName} id="nameInput4"  onchange={handleFieldChange}  onblur={handledisableNextButton}></lightning-input>
+             <lightning-input label={label.lastName} name='resourcesLastName' placeholder={labeledFields.lastName} variant={variantResourceLastName} value={resourceProviderfields.lastName} id="lastNameInput2" onchange={handleFieldChange} required="true" onblur={handledisableNextButton}> </lightning-input>     
+             <lightning-input label={label.secondLastName} name='resourcesSecondLastName' placeholder={labeledFields.secondLastName} variant={variantResourceSecondLastName} value={resourceProviderfields.secondLastName} id="secondLastNameInput2"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+             <lightning-input label={label.nationality} name='resourcesNationality' placeholder={labeledFields.nationality} variant={variantResourceNationality} value={resourceProviderfields.nationality} id="nationality2" onchange={handleFieldChange} required="true"></lightning-input>     
+           <!--   <lightning-combobox label={label.nationality}  options={countryPicklistOptions} name='resourcesNationality' placeholder={labeledFields.nationality} variant={variantResourceNationality} value={resourceProviderfields.nationality}   onchange={getCountryVal} required="true" onblur={handledisableNextButton}></lightning-combobox>-->
+          <!--   <lightning-input label={label.stateOfBirth} name='resourcesStateOfBirth' placeholder={labeledFields.stateOfBirth} variant={variantResourceStateOfBirth} value={resourceProviderfields.stateOfBirth} id="stateOfBirth2" onchange={handleFieldChange} required="true"></lightning-input>  -->
+             <lightning-input label={label.nationalId} name='resourcesNationalId' placeholder={labeledFields.nationalId}  maxlength={curpMaxLength} oncommit={checkFieldValidation} variant={variantResourceNationalId} value={resourceProviderfields.nationalID} id="nationalID2"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+             <lightning-input label={label.rfc} name='resourcesRFC' placeholder={labeledFields.rfc} minlength={rfcMinLength} maxlength={rfcMaxLength} oncommit={checkFieldValidation} variant={variantResourceRFC} value={resourceProviderfields.resourceRFC} id="resourceRFC"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>
+            <!-- New fields Added by AK - US:42597-->
+            <lightning-input label={label.occupation} name='resourcesOccupation' placeholder={labeledFields.occupation} variant={variantResourceOccupation} value={resourceProviderfields.occupation} id="occupation"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>
+            <lightning-input label={label.dateOfBirth} name='resourcesDateOfBirth' type= 'date' placeholder={labeledFields.dateOfBirth} variant={variantResourceDateOfBirth} value={resourceProviderfields.dateOfBirth} id="dateOfBirth"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>
+
+           <!--  <lightning-input label={label.gender} name='resourcesGender' placeholder={labeledFields.gender} variant={variantResourceGender} value={resourceProviderfields.gender} id="gender2"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     -->
+             <!-- <lightning-input label={label.phoneNum} name='resourcesphoneNum' placeholder={labeledFields.phoneNum} variant={variantResourcePhoneNum} value={resourceProviderfields.phoneNum} id="phoneNum2"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>      -->
+           <!---  <template if:true={hideFields}>
+             <lightning-input label={label.email} name='resourcesEmail' placeholder={labeledFields.email} variant={variantResourceEmail} value={resourceProviderfields.email} id="email"  oncommit={checkFieldValidation} onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>
+             <lightning-combobox label={label.gender} name='resourcesGender' options={genderPicklistVal} placeholder={labeledFields.gender} variant={variantResourceGender} value={resourceProviderfields.gender}  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-combobox>
+             <lightning-combobox label={label.countryOfBirth}  options={countryPicklistOptions} name='resourcescountryOfBirth' placeholder={labeledFields.countryOfBirth} variant={variantResourceCountryOfBirth} value={resourceProviderfields.countryOfBirth}   onchange={getCountryVal} required="true" onblur={handledisableNextButton}></lightning-combobox>
+             <lightning-combobox label={label.stateOfBirth} name='resourcesStateOfBirth' options={stateCountryOfBirthPicklistResource} placeholder={labeledFields.stateOfBirth} variant={variantResourceStateOfBirth} value={stateOfBirthValForResource}  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-combobox>       
+
+             <div class="slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-7 slds-large-size_3-of-12">
+                    <span>
+                    <lightning-combobox
+                    label= "{label.code}"
+                    name= "resourcephoneCountry"
+                    value={resourceProviderfields.phoneCountry}
+                    options={countryOptions}
+                    onchange={updateCountryCodeResource}>
+                </lightning-combobox>
+              </span> 
+            </div>
+          
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-7 slds-large-size_9-of-12">
+                <span>
+                <lightning-input
+                    required= true
+                    type="tel"
+                    name="resourcesphoneNum"
+                    label={label.phoneNum}
+                    value={resourceProviderfields.phoneNum}
+                    onchange={handleFieldChange}
+                    onblur={validatePhoneResource}
+                   >
+                </lightning-input>
+                </span>
+            </div>
+            </div>
+            </template>-->
+            <!--- <lightning-input label={label.country} name='resourcesCountry' placeholder={labeledFields.country} variant={variantResourceCountry} value={resourceProviderfields.country} id="country2"  onchange={handleFieldChange} required="true"></lightning-input>    --> 
+            <lightning-combobox label={label.country}  options={countryPicklistOptions} name='resourcesCountry' placeholder={labeledFields.country} variant={variantResourceCountry} value={resourceProviderfields.country}   onchange={getCountryVal} required="true" onblur={handledisableNextButton}></lightning-combobox>
+            <lightning-input label={label.city} name='resourcesCity' placeholder={labeledFields.city} variant={variantResourceCity} value={resourceProviderfields.city} id="city2" onchange={handleFieldChange} required="true"></lightning-input>     
+             <lightning-input label={label.street} name='resourcesStreet'  placeholder={labeledFields.street} variant={variantResourceStreet} value={resourceProviderfields.street} id="street2"  onchange={handleFieldChange} required="true"></lightning-input>     
+             <lightning-input label={label.houseNumberExternal} name='resourceshouseNumberExternal' placeholder={labeledFields.houseNumberExternal} variant={variantResourcehouseNumberExternal} value={resourceProviderfields.houseNumberExternal} onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+            <lightning-input label={label.houseNumberInternal} name='resourceshouseNumberInternal' placeholder={label.houseNumberInternal} variant={variantResourcehouseNumberInternal} value={resourceProviderfields.houseNumberInternal}  onchange={handleFieldChange}  onblur={handledisableNextButton}></lightning-input>     
+            <lightning-input label={label.neighborhood} name='resourcesNeighbourhood'  placeholder={labeledFields.neighborhood} variant={variantResourceneighborhood} value={resourceProviderfields.neighborhood}   onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input> 
+             <!--- <lightning-input label={label.state} name='resourcesState' placeholder={labeledFields.state} variant={variantResourceState} value={resourceProviderfields.state} id="state2"  onchange={handleFieldChange} required="true"></lightning-input>     -->
+            <lightning-combobox label={label.state}  options={statelistForResource} name='resourcesState' placeholder={labeledFields.state} variant={variantResourceState} value={stateValForResource}   onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-combobox>
+             <lightning-input label={label.zipCode}  name='resourcesZipcode' placeholder={labeledFields.zipCode} variant={variantResourceZipCode} value={resourceProviderfields.zipCode} id="zipcode2"  onchange={handleFieldChange} required="true" onblur={handledisableNextButton}></lightning-input>     
+             <lightning-input label={label.politicalyExpose} type="checkbox" name='resourcesPoliticalyExpose' checked={resourceProviderfields.politicalyExpose} id="politicalyExpose2" placeholder={label.politicalyExpose}  ></lightning-input>     
+             <lightning-radio-group name="resourcesFirma"  label={label.serialNumberFirma} options={options} value={firmaValue} type="radio" onchange={displaySerialNumberField} required="true" ></lightning-radio-group>
+             <template if:true={showSerialNumberField}>
+                <lightning-input label={label.serialNumber}  name='resourcesSerialNumber' placeholder={label.serialNumber} variant={variantResourceSerialNumber} value={resourceProviderfields.serialNumber} id="serialNumber"  onchange={handleFieldChange} ></lightning-input>     
+            </template>
+            </div>
+          </template>
+         </div>
+     </lightning-record-edit-form>
+            
+  
+ 
+     <div class="slds-grid slds-wrap slds-m-top_medium">
+         <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+             
+            <!-- <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot }"
+                               disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                               class="slds-m-top_medium" variant="neutral"/> -->
+              <lightning-button label={label.back}
+                               onclick={handlePrevScreen}
+                                                 class="slds-m-top_medium"                                     
+                                                 variant="neutral">
+                                                  </lightning-button>
+                                                 &nbsp;  
+              <div  onmousedown={handleNextButton}  style="display: inline-block;">                                   
+             <lightning-button label={label.next}
+             onclick={handleNextButton} 
+                               class="slds-m-top_medium"                                     
+                                variant="brand" 
+                                disabled={disableNextButton}
+                              >
+                                </lightning-button>
+                                </div>
+         
+         </div>
+         </div>
+         <template if:true={isLoading}>
+			<div class="spinner-wrapper">
+				<lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+			</div>
+		</template>
+ </template>

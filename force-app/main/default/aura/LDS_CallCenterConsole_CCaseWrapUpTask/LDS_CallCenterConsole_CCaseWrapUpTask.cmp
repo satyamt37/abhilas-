@@ -1,0 +1,290 @@
+<aura:component access="global" controller="LDS_CallCenterConsole_AppController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction">
+    <lightning:utilityBarAPI aura:id="utilitybar" />
+    <lightning:navigation aura:id="navService"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    
+    <aura:attribute name="TaskId" type="String" access="private"/>
+    <aura:attribute name="AccountId" type="String" />
+    <aura:attribute name="objectName" type="string" default="Task"/>
+    <aura:attribute name="TaskType" type="String" default="Collections Call Wrap-Up"/>
+    
+    <aura:attribute name='accCheckAlert' type='String' default='{!$Label.c.FPD_CallCenterCon_Account_Object_Error}' />
+    <aura:attribute name='Emailtemplateerror' type='String' default='{!$Label.c.FPD_CallCenterCon_Email}' />
+    
+    <aura:attribute name="objInfo" type="task" default="{sobjectType : 'Task'}" />    
+    <aura:attribute name='lockFields' type='boolean' default='true'/>
+    <aura:attribute name='sendMeAcopyCheck' type='boolean' default='false'/>
+    
+    <aura:attribute name='reqFieldsCheck' type='String' default='{!$Label.c.FPD_CallCenterCon_Require_All_Fields_Error}' />
+    <aura:attribute name='collectionCaseNotFound' type='String' default='{!$Label.c.FPD_CallCenterCon_Collectioncase_Doesnot_Exist_Error}' />    
+    <aura:attribute name='openCollectionCaseLabel' type='String' default='{!$Label.c.FPD_CallCenterCon_OpenCollectionCaseButton}' />    
+    <aura:attribute name='createEmailLabel' type='String' default='{!$Label.c.FPD_CallCenterCon_CreateEmail}' />    
+    <aura:attribute name='saveButtonLabel' type='String' default='{!$Label.c.FPD_CallCenterCon_SaveButton}' />    
+    <aura:attribute name='addSignatureLabel' type='String' default='{!$Label.c.FPD_CallCenterCon_AddSignature}' />   
+    <aura:attribute name='Cancelbutton' type='String' default='{!$Label.c.FPD_CallCenterCon_Cancel_Button}' />
+    
+    
+    <!-- Added by Avinash Starts -->
+    <aura:attribute name= "allowedProfile" type="boolean" default = "true" />
+    <aura:attribute name='QuickTextMap1' type="Map" default="{}" />
+    <aura:attribute name='QuickTextMap' type="Map" default="{}" />
+    <aura:attribute name= "allowQuickText" type="boolean" default = "false" />
+    <!-- Added by Avinash Ends -->
+    
+    <!-- Loading Spinner while field values load -->
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    <aura:attribute name="Spinner" type="boolean" default="false"/>
+    <aura:attribute name="NotLoaded" type="boolean" default="True"/>
+    <aura:attribute name="disabledEmailAndQuip" type="boolean" default="True"/>
+    
+    <!-- Picklist Values aura attributes -->
+    <aura:attribute name="pickListMap" type="map"/> <!-- Holds the value keys for Parent/Child picklists -->
+    
+    <aura:attribute name="taskSubjectList" type="map"/>
+    <aura:attribute name="taskSubjectField" type="map"
+                    default="{
+                             'API': 'Subject',
+                             'CMT': 'Field_CCaseWrapUpTask_Subject',
+                             'Label': '',
+                             'Default': '',
+                             'Value': '',
+                             'List': 'v.taskSubjectList',
+                             'Disabled': 1,
+                             'Required': 0}" />
+    
+    <aura:attribute name="ChosenList" type="List" default="[]" description="Selected Genre Picklist Values"/>
+    <aura:attribute name="GenreList" type="List" default="[]" description="Genre Picklist Values"/>
+    <aura:attribute name="taskCallAtemptTypeList" type="map"/>
+    <aura:attribute name="taskCallAtemptTypeField" type="map"
+                    default="{
+                             'API': 'Call_Attempt_Type__c',
+                             'CMT': 'Field_CCaseWrapUpTask_Call_Attempt_Type',
+                             'Label': '',
+                             'Default': '',
+                             'Value': '',
+                             'List': 'v.GenreList',
+                             'Disabled': 1,
+                             'Required': 0}" />
+    
+    <aura:attribute name="taskColConOutList" type="map"/>
+    <aura:attribute name="taskColConOutField" type="map"
+                    default="{
+                             'API': 'Collection_Contact_Outcome__c',
+                             'CMT': 'Field_CCaseWrapUpTask_Collection_Contact',
+                             'Label': '',
+                             'Default': '',
+                             'Value': '',
+                             'List': 'v.taskColConOutList',
+                             'DepField': 'v.taskCallStatusField',
+                             'DepPickMap':'',
+                             'Disabled': 1,
+                             'Required': 0}" />
+    
+    <aura:attribute name="taskCallStatusList" type="map"/>
+    <aura:attribute name="taskCallStatusField" type="map"
+                    default="{
+                             'API': 'Call_Status__c',
+                             'CMT': 'Field_CCaseWrapUpTask_Call_Status',
+                             'Label': '',
+                             'Default': '',
+                             'Value': '',
+                             'List': 'v.taskCallStatusList',
+                             'Disabled': 1,
+                             'Required': 0}" />
+    
+    <aura:attribute name="taskCommentField" type="map"
+                    default="{
+                             'API': 'Description',
+                             'CMT': 'Field_CCaseWrapUpTask_Description',
+                             'Label': '',
+                             'Default': '',
+                             'Value': '',
+                             'List': '',
+                             'Disabled': 0,
+                             'Required': 0}" />
+    
+    <!--SP-->
+    <aura:attribute name="emailTemplates" type="Map" />
+    <aura:attribute name="emailBody" type="string" />
+    <aura:attribute name="emailSubject" type="string" />
+    <aura:attribute name="UserRec" type="user" default="{sobjectType : 'User'}" />
+    <!--SP-->
+    
+    <!-- Loading Spinner -->
+    <aura:if isTrue="{!v.NotLoaded}">
+        <div aura:id="spinnerId" class="slds-spinner_container">
+            <div class="slds-spinner--brand  slds-spinner slds-spinner--large slds-is-relative" role="alert">
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+    </aura:if>
+    <aura:attribute name="showModal" type="Boolean" default="false"/>
+    
+    <!-- Component Fields -->
+    <aura:if isTrue="{!v.allowedProfile}">
+        <lightning:layoutItem flexibility="auto" padding="around-small">       
+            <lightning:button aura:id="checkCases" variant="brand"
+                              label="{!v.openCollectionCaseLabel}" title="{!v.openCollectionCaseLabel}" onclick='{!c.checkOpenCase}'
+                              />   
+            <!--Added for Send email starts(Picklist and Button) -->
+            <lightning:layout>
+            	<lightning:layoutItem>
+                	<!-- SP lightning:select name="Email Template" label="Email Template" aura:id="emailTemplate">
+                        <option value="">choose one...</option>
+                        <option value="Contract Invoices">Contract Invoices</option>
+                        <option value="Payment Confirmation">Payment Confirmation</option>
+                        <option value="Payment Reminder">Payment Reminder</option>
+                        <option value="Past Due Reminder">Past Due Reminder</option>
+                        <option value="Default Notice">Default Notice</option>
+                    </lightning:select-->
+                    
+                    <!--SP-->
+                    <lightning:select name="Email Template" label="Email Template" aura:id="emailTemplate" onchange="{!c.getTemplateBody}" disabled="{!v.lockFields}">
+						<option value="" text="- None -" /> 
+                        <aura:iteration items="{!v.emailTemplates}" var="temp" indexVar="Id">
+                            <option value="{!temp.Id}" text="{!temp.template.Name}" />  
+                        </aura:iteration>
+                    </lightning:select> 
+                    <!--SP-->
+                </lightning:layoutItem>
+                <lightning:layoutItem padding="around-large">
+                	<lightning:button aura:id="sendEmail" variant="brand"
+                              label="{!v.createEmailLabel}" title="{!v.createEmailLabel}" onclick='{!c.createEmail}' disabled="{!v.lockFields}"
+                              />
+                </lightning:layoutItem>
+            </lightning:layout>
+            <!--Added for Send email Ends -->
+        </lightning:layoutItem>
+        <!--Added for Send email starts -->
+        <aura:if isTrue="{!v.showModal}">
+            <div class='headerClass'>
+                Send Email
+            </div>
+            <lightning:layoutItem size="12" padding="around-medium">
+                <lightning:input name="FromAddress" label="From" aura:id='FromAddress' disabled="true"/>
+                <lightning:input name="ToAddress" label="To" aura:id='ToAddress'/>
+                <lightning:input name="Subject" label="Subject" aura:id='Subject'/>
+                <lightning:textarea name="Body" aura:id='emailBody'
+                                    label="Body" onfocusout="{!c.copyEmailBodyToComment}"                             
+                                    />
+                <lightning:button aura:id="Add signature" variant="brand"
+                                  label="{!v.addSignatureLabel}" title="{!v.addSignatureLabel}" onclick="{!c.getEmailSignature}"/><br/>
+                <lightning:input type="checkbox" label="Send me a copy" name="Send me a copy" onchange="{!c.checkboxSelect}"/><br/>
+            </lightning:layoutItem>
+            <div class='headerClass'>
+                Collection Case Wrap-up
+            </div>            
+        </aura:if>
+        <!--Added for Send email ends-->
+        
+        <lightning:layoutItem size="12" padding="around-small">    
+            <lightning:select name="taskSubject" aura:id="v.taskSubjectField"
+                              value="{!v.taskSubjectField.Value}"
+                              label="{!v.taskSubjectField.Label}"
+                              onchange="{!c.onPicklistChange}"
+                              disabled="{!v.lockFields}"
+                              required="{!v.taskSubjectField.Required}">
+                <aura:iteration items="{!v.taskSubjectList}" var="ind" indexVar="key">
+                    <option text="{!ind.value}" value="{!ind.key}" selected="{!ind.selected}"  />
+                </aura:iteration>
+            </lightning:select>
+        </lightning:layoutItem>
+        
+        <lightning:layoutItem size="12" padding="around-small">    
+            <lightning:dualListbox name="taskCallAtemptType" aura:id="v.taskCallAtemptTypeField"
+                                   label="{!v.taskCallAtemptTypeField.Label}"
+                                   sourceLabel="Available"
+                                   selectedLabel="Chosen"
+                                   options="{!v.GenreList}"
+                                   value="{!v.ChosenList}"
+                                   required="{!v.taskCallAtemptTypeField.Required}"
+                                   disabled = '{!v.lockFields}'/>
+        </lightning:layoutItem>
+        
+        <!-- Controller Field: Type -->
+        <lightning:layoutItem size="12" padding="around-small">    
+            <lightning:select name="taskColConOutField" aura:id="v.taskColConOutField"
+                              value="{!v.taskColConOutField.Value}"
+                              label="{!v.taskColConOutField.Label}"
+                              onchange="{!c.parentFieldChange}"
+                              disabled="{!v.lockFields}"
+                              required="{!v.taskColConOutField.Required}">
+                <aura:iteration items="{!v.taskColConOutList}" var="ind" indexVar="key">
+                    <option text="{!ind.value}" value="{!ind.key}" selected="{!ind.selected}"  />
+                </aura:iteration>
+            </lightning:select>
+        </lightning:layoutItem>
+        
+        <!--Dependent Field: Sub Type-->
+        <lightning:layoutItem size="12" padding="around-small">    
+            <lightning:select name="taskCallStatus" aura:id="v.taskCallStatusField" 
+                              value="{!v.taskCallStatusField.Value}"
+                              label="{!v.taskCallStatusField.Label}"
+                              onchange="{!c.onPicklistChange}"
+                              disabled="{!v.lockFields}"
+                              required="{!v.taskCallStatusField.Required}">
+                <aura:iteration items="{!v.taskCallStatusList}" var="ind" indexVar="key">
+                    <option text="{!ind.value}" value="{!ind.key}" selected="{!ind.selected}"  />
+                </aura:iteration>
+            </lightning:select>
+        </lightning:layoutItem>    
+        
+        
+        <!-- Added by Avinash for Quick Text -->
+        
+        <lightning:layoutItem flexibility="auto" padding="around-small" size ='12'>
+            <lightning:textarea name="taskCommentReason" aura:id='v.taskCommentField'
+                                label="Comments"
+                                disabled="{!v.disabledEmailAndQuip}"
+                                required="{!v.taskCommentField.Required}"                                
+                                />
+            <lightning:layout >
+                <aura:if isTrue="{!not(v.disabledEmailAndQuip)}">
+                    <lightning:layoutItem>
+                        <lightning:icon iconName="standard:quip" size="small" onclick="{!c.showQuickText}" title="Quick Text" aura:id='quickTextButton'/>
+                    </lightning:layoutItem>
+                </aura:if>
+                <aura:if isTrue="{!v.allowQuickText}" >
+                    <lightning:layoutItem padding="horizontal-small">
+                        <lightning:select value="Quick Text" onchange="{!c.fillComment}">       
+                            <option value="">Choose one...</option>
+                            <aura:iteration items="{!v.QuickTextMap}" var="ind" indexVar="key">
+                                <option value="{!ind.value}">
+                                    {!ind.key}
+                                </option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </lightning:layoutItem>
+                </aura:if>
+            </lightning:layout>
+        </lightning:layoutItem>        
+        <!-- Added by Avinash for Quick Text ends -->
+        
+        <lightning:layoutItem flexibility="auto" padding="around-medium">
+            
+            <aura:if isTrue="{!v.showModal}">
+                <!--Added for Send email starts(CANCEL and SEND EMAIL Button) -->
+                <lightning:button aura:id="sendEmail" variant="brand"
+                                  label="Send" title="Send"
+                                  onclick="{!c.sendEmail}" class="slds-m-right_large" />
+                <lightning:button aura:id="cancel" variant="brand"
+                                  label="{!v.Cancelbutton}" title="{!v.Cancelbutton}"
+                                  onclick="{!c.cancel}" class="slds-m-right_large" />
+                <!--Added for Send email ends -->
+                <aura:set attribute="else"> 
+                    <lightning:button aura:id="submitConfirm" variant="brand"
+                                      label="{!v.saveButtonLabel}" title="{!v.saveButtonLabel}" disabled ="{!v.lockFields}"
+                                      onclick="{!c.clickSave}" class="slds-m-right_large" />                	
+                </aura:set> 
+                
+            </aura:if>
+        </lightning:layoutItem>
+        <aura:set attribute="else">
+            {!$Label.c.Fpd_CallCenterCon_Cust_Rel_Profile_Error}
+        </aura:set>
+    </aura:if>   
+</aura:component>

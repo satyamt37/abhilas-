@@ -1,0 +1,32 @@
+<aura:component controller="ADMIN_TOOLS_Adm_Act_Controller" implements="flexipage:availableForRecordHome,force:hasRecordId">    
+    <aura:attribute name="recId" type="String" />
+    <aura:attribute name="recTypeId" type="String" />
+    <aura:attribute name="recObjName" type="String" />
+    <aura:attribute name="recUserId" type="String" />
+    <aura:attribute name="recQueueId" type="String" />
+    <aura:attribute name="recChangeNote" type="String" />
+    <aura:attribute name="adminDuration" type="Integer" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    
+   <div class="slds-p-around_medium">
+        <lightning:recordEditForm aura:id="PAR_Record"  
+                                  objectApiName="Profile_Access_Request__c"
+                                  recordTypeId="{!v.recTypeId}"
+                                  onsubmit="{!c.handleSubmit}"
+                                  onsuccess="{!c.handleSuccess}"
+                                  onerror="{!c.handleErrors}">
+            
+            <lightning:inputField aura:id="Field_Par_Requested_Access_Start_Date_Time" fieldName="Requested_Access_Start_Date_Time__c" required='true'/>
+            <lightning:inputField aura:id="Field_Par_Access_Duration" fieldName="Access_Duration__c" value="1 Day"/>
+            <lightning:layoutItem padding="around-small">
+                <lightning:button aura:id="submitSave" type="submit"
+                                  label="Submit" title="Submit" variant="brand"
+                                  class="slds-m-right_large" /> <!--onclick="{!c.clickSave}"-->
+            </lightning:layoutItem>
+        </lightning:recordEditForm>
+    </div>
+</aura:component>

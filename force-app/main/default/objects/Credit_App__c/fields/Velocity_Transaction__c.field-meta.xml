@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Velocity_Transaction__c</fullName>
+    <formula>IF(BEGINS(Customer_Name__r.SOURCE__c,&apos;US&apos;) || BEGINS(Customer_Name__r.SOURCE__c, &apos;CA&apos;) || BEGINS(Source_Database__c, &apos;US&apos;) || BEGINS(Source_Database__c, &apos;CA&apos;), IF( Amount_Requested__c &lt;= 350000 &amp;&amp; Potential_Exposure_Amount__c &lt;= 350000,TRUE,FALSE),FALSE)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>This field is check base on criteria of &quot;A credit application has been submitted/created and the Amount Requested field is &lt;=$350K and Potential Exposure Amount field is &lt;=$350k&quot;</inlineHelpText>
+    <label>Velocity Transaction</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

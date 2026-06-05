@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hold_Not_Allowed_on_Legal_Asset</fullName>
+    <active>false</active>
+    <errorConditionFormula>ISNEW() &amp;&amp; ISPICKVAL(Asset__r.RM_Asset_Status__c, &apos;Legal Hold&apos;)</errorConditionFormula>
+    <errorMessage>Asset is in Legal Hold. Not allowed to create other Holds.</errorMessage>
+</ValidationRule>

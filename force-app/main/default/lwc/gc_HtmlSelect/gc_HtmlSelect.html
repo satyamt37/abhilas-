@@ -1,0 +1,22 @@
+<template>
+    <div class="selectContainer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" class="icon" if:true={sldsIconUrl}>
+            <use href={sldsIconUrl}></use>
+        </svg>
+        <div class="downArrow">&caron;</div>
+        <select onchange={updateSelectOption}>
+            <!--54145 removed as default selection is dynamically handled in datatable generic js-->
+            <!--<option
+                key={defaultValue}
+                value={defaultValue}
+                selected="selected">
+                {defaultValue}
+            </option>-->
+            <template for:each={selectOptions} for:item="item">
+                <!--54145 added default selection as it is dynamically handled in datatable generic js
+                and it is set based on dateFilterSelectedValue api property set by parent component-->
+                <option key={item.value} value={item.value} selected={item.selected}>{item.label}</option>
+            </template>
+        </select>
+    </div>
+</template>

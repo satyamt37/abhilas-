@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DE_Potential_Past_Due</fullName>
+    <columns>SOURCE__c</columns>
+    <columns>Account__c</columns>
+    <columns>NAME</columns>
+    <columns>Reportable_EOM_Forecast_PD_Total__c</columns>
+    <columns>Reportable_Contract_EOM_Forecast_0_30__c</columns>
+    <columns>Reportable_Contract_EOM_Forecast_31_60__c</columns>
+    <columns>Reportable_Contract_EOM_Forecast_61_90__c</columns>
+    <columns>Reportable_Contract_EOM_Forecast_91_120__c</columns>
+    <columns>Reportable_Contract_EOM_Forecast_121__c</columns>
+    <columns>Total_Contract_EOM_Forecast_Past_Due__c</columns>
+    <columns>Total_Contract_EOM_Forecast_0_30__c</columns>
+    <columns>Total_Contract_EOM_Forecast_31_60__c</columns>
+    <columns>Total_Contract_EOM_Forecast_61_90__c</columns>
+    <columns>Total_Contract_EOM_Forecast_91_120__c</columns>
+    <columns>Total_Contract_EOM_Forecast_121__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>startsWith</operation>
+        <value>DE_C</value>
+    </filters>
+    <filters>
+        <field>Contract_Status__c</field>
+        <operation>equals</operation>
+        <value>Booked</value>
+    </filters>
+    <filters>
+        <field>Reportable_EOM_Forecast_PD_Total__c</field>
+        <operation>greaterThan</operation>
+        <value>EUR 0</value>
+    </filters>
+    <label>CEA-Past Due Forecast (DRAFT)</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+    </sharedTo>
+</ListView>

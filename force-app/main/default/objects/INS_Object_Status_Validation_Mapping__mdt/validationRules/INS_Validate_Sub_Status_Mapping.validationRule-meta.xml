@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INS_Validate_Sub_Status_Mapping</fullName>
+    <active>true</active>
+    <description>This rule ensures that the Sub Status Field API Name and Reference Sub Status fields are either both populated or both left blank.</description>
+    <errorConditionFormula>OR(
+    AND(
+        NOT(ISBLANK(INS_Sub_Status_Field_API_Name__c)),
+        ISBLANK(INS_Reference_Sub_Status_Value__c)
+    ),
+    AND(
+        NOT(ISBLANK(INS_Reference_Sub_Status_Value__c)),
+        ISBLANK(INS_Sub_Status_Field_API_Name__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>If either the Sub Status Field API Name or the Reference Sub Status is specified, both fields must be populated.</errorMessage>
+</ValidationRule>

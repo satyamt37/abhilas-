@@ -1,0 +1,33 @@
+<template>
+    <template if:false={categoryValues.data}>
+        <lightning-spinner size="medium"></lightning-spinner>
+    </template>
+    <template if:true={isLoading}>
+        <lightning-spinner size="medium"></lightning-spinner>
+    </template>
+    <lightning-modal-header label={label.GC_RR_PointsAdjustment}></lightning-modal-header>
+    <lightning-modal-body>
+        <template if:false={isLoading}>
+            <template if:true={categoryValues.data}>
+                <template if:true={recordId}>
+                    <div class="slds-size_1-of-5">
+                        <lightning-input name={label.GC_RR_Value} label={label.GC_RR_Value} class ='validate' onchange={handleFieldChanges} placeholder={label.GC_RR_ValuePlaceholder} type="number"  step=".01"  formatter="currency"  required></lightning-input>
+                    </div>
+                    <lightning-combobox name={label.GC_RR_Category} label={label.GC_RR_Category} class ='validate' onchange={handleFieldChanges} placeholder={label.GC_RR_CategoryPlaceholder} options={categoryValues.data.values} required></lightning-combobox>
+                    <lightning-input name={label.GC_RR_Comments} label={label.GC_RR_Comments} class ='validate' onchange={handleFieldChanges} placeholder={label.GC_RR_CommentsPlaceholder} type="text" required></lightning-input>
+                </template>
+            </template>
+        </template>
+    </lightning-modal-body>
+
+    <lightning-modal-footer>
+        <div class="slds-clearfix" style="margin-top: 10px;">
+            <div class="slds-float_right">
+            <lightning-button variant="neutral" label={label.GC_RR_Cancel} title="Cancel"
+                onclick={handleClickCancel} style="padding-right: 10px;"></lightning-button>
+            <lightning-button variant="brand" label={label.GC_RR_Adjust} title="next"
+                onclick={handleClickAdjust}></lightning-button>
+            </div>
+        </div>
+    </lightning-modal-footer>
+</template>

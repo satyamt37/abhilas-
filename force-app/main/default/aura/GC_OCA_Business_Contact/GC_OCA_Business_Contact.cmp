@@ -1,0 +1,553 @@
+<aura:component access="global" controller="GC_OnlineCreditAppController">
+    
+    <!-- Attributes coming from parent component -->
+    
+    <aura:attribute name="ocaRegistration" type="Online_Credit_Application__c" default="{}"/>
+    <aura:attribute name="formSettings" type="Object" />
+    <aura:attribute name="updatedOCARegistration" type="Object" />
+
+    <aura:attribute name="creditAppSettings" type="Object" />
+    <aura:attribute name="SameAddress" type="Boolean" default="false"/>
+    <aura:attribute name="DisableCustomerFields" type="Boolean" default="false"/>
+    <aura:attribute name="SectionIndex" type="Integer"/>
+    <aura:attribute name="CountryList" type="List" default="[]"/>
+    <aura:attribute name="countryMexico" type="Boolean" default="false"/>
+    <!-- Attributes coming from parent component ends here -->
+    <aura:attribute name="isCatCard" type="Boolean" default="false"/>	
+    <aura:attribute name="PhysicalStateList" type="List" default="[]"/>
+    <aura:attribute name="BillingStateList" type="List" default="[]"/>
+    <aura:attribute name="enablePhysicalState" type="Boolean" default="false"/>
+    <aura:attribute name="enableBillingState" type="Boolean" default="false"/>
+    <aura:attribute name="streetAddress" type="String"/>
+    <aura:attribute name="BillingCountry" type="String"/>
+    <aura:attribute name="billingStreetAddress" type="String"/>
+    <aura:attribute name="houseNumberExternal" type="String"/>
+    <aura:attribute name="houseNumberInternal" type="String"/>
+    <aura:attribute name="neighborhoodVal" type="String"/>
+    <aura:attribute name="billinghouseNumberExternal" type="String"/>
+    <aura:attribute name="billinghouseNumberInternal" type="String"/>
+    <aura:attribute name="billingNeighborhoodVal" type="String"/>
+	<aura:attribute name="isComplete" type="Boolean" default="false"/>
+    <aura:attribute name="DisableNextSection" type="Boolean" default="true"/>
+    <aura:attribute name="requiredFields" type="Object"/>
+    <aura:attribute name="parentMethod" type="Aura.Component" required="true"/>
+    <aura:attribute name="progressStepper" type="List"/>
+    <aura:attribute name="nextSectionLabel" type="String" default="{!$Label.c.GC_OCA_Button_Label_Next}"/>
+    <aura:attribute name="ocamobile" type="String" />
+    <aura:attribute name="physicalStateDefault" type="Boolean" default="true"/>
+    <aura:attribute name="billingCountryDefault" type="Boolean" default="true"/>
+    <aura:attribute name="shippingCountryDefault" type="Boolean" default="true"/>
+    <aura:attribute name="billingCountryVal" type="String"/>
+    <aura:attribute name="billingStateVal" type="String"/>
+
+    <aura:attribute name="billingStateDefault" type="Boolean" default="true"/>
+    <aura:attribute name="triggerNextValidation" type="Boolean" default="false"/>
+    <aura:attribute name="businessBackgroundNextDisabled" type="Boolean"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:registerEvent name="saveAndExit" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:registerEvent name="nextSection" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:registerEvent name="BusinessContact_Update" type="c:GC_OCA_Events"/>
+	<aura:registerEvent name="goBack" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:registerEvent name="BusinessContact" type="c:Business_Contact_Evt" />
+   
+ 
+    <aura:if isTrue="{!equals(v.isCatCard,false)}">
+    <h2 class="slds-text-heading_medium">
+		{!$Label.c.GC_OCA_Business_Contact_Title}
+    </h2>
+   
+    <p class="sub-summary">
+        <lightning:formattedRichText value="{!$Label.c.GC_OCA_Business_Contact_Summary}"/>
+    </p>
+    <span style="color:rgb(194, 57, 52);">*</span><lightning:formattedRichText value="{!$Label.c.GC_OCA_Required_Fields}"/>
+</aura:if>
+    
+   
+    <aura:if isTrue="{!equals(v.formSettings.Display_Business_Physical_Addr_Section__c,true)}">
+        <h3 class="sub-section">
+            {!$Label.c.GC_OCA_Business_Contact_Section_2_title}
+        </h3>
+    
+        <div class="sub-body">
+            
+          
+            <aura:if isTrue="{!v.countryMexico}">
+                <div class="{!IF(equals(v.ocamobile, 'no'),'slds-grid slds-gutters slds-wrap', '')}"  >
+                    <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-1','')}">  
+                        <aura:if isTrue="{!equals(v.formSettings.Physical_Address_Display__c,true)}">
+                            <lightning:input
+                                             required="{!v.formSettings.Physical_Address_Required__c}"
+                                             aura:id="ocaRegistration"
+                                             name="Physical_Address_Required__c"
+                                             label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}"
+                                             value="{!v.streetAddress}"
+                                             placeholder="{!if(v.formSettings.Physical_Address_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}"
+                                             variant=""                                   
+                                             onchange="{!c.handlePhysicalAddressChange}"
+                                             onblur="{!c.validateAllFields}"/>
+                        </aura:if>
+                    </div>
+                    
+                    
+                    
+                     <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-2','')}">  
+                        <aura:if isTrue="{!equals(v.formSettings.Display_House_Number_External__c,true)}">
+                            <lightning:input
+                                             required="{!v.formSettings.House_Number_External_required__c}"
+                                             aura:id="ocaRegistration"
+                                             name="Physical_Address_Required__c"
+                                             label="{!$Label.c.GC_OCA_House_Number_External}"
+                                             value="{!v.houseNumberExternal}"
+                                             placeholder="{!if(v.formSettings.House_Number_External_required__c, '* ','') + $Label.c.GC_OCA_House_Number_External}"
+                                             variant=""                                   
+                                             onchange="{!c.handlePhysicalAddressChange}"
+                                             onblur="{!c.validateAllFields}"/>
+                        </aura:if>
+                    </div>
+                    
+                    
+                    
+                       <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-2','')}"> 
+                        <aura:if isTrue="{!equals(v.formSettings.Display_House_Number_Internal__c,true)}">
+                            <lightning:input
+                                             required="{!v.formSettings.House_Number_Internal_required__c}"
+                                             aura:id="ocaRegistration"
+                                             name="Physical_Address_Required__c"
+                                             label="{!$Label.c.GC_OCA_House_Number_Internal}"
+                                             value="{!v.houseNumberInternal}"
+                                             placeholder="{!if(v.formSettings.House_Number_Internal_required__c, '* ','') + $Label.c.GC_OCA_House_Number_Internal}"
+                                             variant=""                                   
+                                             onchange="{!c.handlePhysicalAddressChange}"
+                                             onblur="{!c.validateAllFields}"/>
+                        </aura:if>
+                    </div>
+                
+                
+                      <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-2','')}">
+                        <aura:if isTrue="{!equals(v.formSettings.Display_Neighborhood__c,true)}">
+                            <lightning:input
+                                             required="{!v.formSettings.Neighborhood_required__c}"
+                                             aura:id="ocaRegistration"
+                                             name="Physical_Address_Required__c"
+                                             label="{!$Label.c.GC_OCA_Neighborhood}"
+                                             value="{!v.neighborhoodVal}"
+                                             placeholder="{!if(v.formSettings.Neighborhood_required__c, '* ','') + $Label.c.GC_OCA_Neighborhood}"
+                                             variant=""                                   
+                                             onchange="{!c.handlePhysicalAddressChange}"
+                                             onblur="{!c.validateAllFields}"/>
+                        </aura:if>
+                    </div>
+                      <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-2','')}">
+                        <aura:if isTrue="{!equals(v.formSettings.Physical_City_Display__c,true)}">
+                            <lightning:input
+                                             required="{!v.formSettings.Physical_City_Required__c}"
+                                             aura:id="ocaRegistration"
+                                             name="Physical_City_Required__c"
+                                             label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}"
+                                             value="{!v.ocaRegistration.Account__r.ShippingCity}"
+                                             placeholder="{!if(v.formSettings.Physical_City_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_City}"
+                                             variant=""                                   
+                                             onchange="{!c.handlePhysicalAddressChange}"
+                                             onblur="{!c.validateAllFields}"/>
+                        </aura:if>
+                    </div>
+                
+                
+                
+                     <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-2','')}">
+                        <aura:if isTrue="{!equals(v.formSettings.Physical_State_Province_Display__c,true)}">
+                            <lightning:select
+                                              required="{!v.formSettings.Physical_State_Province_Required__c}"
+                                              disabled="{!equals(v.enablePhysicalState, false)}"
+                                              aura:id="ocaRegistration"
+                                              name="Physical_State_Province_Required__c"
+                                              label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_State}"
+                                              value="{!v.ocaRegistration.Account__r.ShippingState}"
+                                              onchange="{!c.handlePhysicalAddressChange}"
+                                              onblur="{!c.validateAllFields}">
+                                <option value="" selected="{!v.physicalStateDefault}" disabled="true">{!if(v.formSettings.Physical_State_Province_Required__c, '* ', '') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_State}</option>
+                                <aura:iteration items="{!v.PhysicalStateList}" var="state">
+                                    <option value="{!state.Abbreviation__c}" selected="{!equals(v.ocaRegistration.Account__r.ShippingState, state.Abbreviation__c)}">{!state.Name}</option>
+                                </aura:iteration>
+                            </lightning:select>
+                        </aura:if>
+                    </div>
+                    
+                     <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-2','')}">
+                        <aura:if isTrue="{!equals(v.formSettings.Physical_Zip_Postal_Code_Display__c,true)}">
+                            <lightning:input
+                                             required="{!v.formSettings.Physical_Zip_Postal_Code_Required__c}"                        
+                                             aura:id="ocaRegistration"
+                                             name="Physical_Zip_Postal_Code_Required__c"
+                                             label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}"
+                                             value="{!v.ocaRegistration.Account__r.ShippingPostalCode}"
+                                             placeholder="{!if(v.formSettings.Physical_Zip_Postal_Code_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}"
+                                             variant=""   
+                                             onchange="{!c.handlePhysicalAddressChange}"
+                                             onblur="{!c.validateAllFields}"/>
+                        </aura:if>
+                    </div>
+                </div>
+                
+                <aura:set attribute="else"> 
+                    <aura:if isTrue="{!equals(v.formSettings.Physical_Country_Display__c,true)}">
+                        <lightning:select
+                                          required="{!v.formSettings.Physical_Country_Required__c}"
+                                          aura:id="ocaRegistration"
+                                          name="Physical_Country_Required__c"
+                                          onchange="{!c.checkPhysicalCountry}"
+                                          label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}"
+                                          value="{!v.ocaRegistration.Account__r.ShippingCountry}"         
+                                          onblur="{!c.validateAllFields}">
+                            <option value="" disabled="true" select="true">{!if(v.formSettings.Physical_Country_Required__c, '* ', '') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}</option>
+                            <aura:iteration items="{!v.CountryList}" var="country">
+                                <option value="{!country.value}" selected="{!equals(v.ocaRegistration.Account__r.ShippingCountry, country.value)}">{!country.label}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!equals(v.formSettings.Physical_Address_Display__c,true)}">
+                        <lightning:input
+                                         required="{!v.formSettings.Physical_Address_Required__c}"
+                                         aura:id="ocaRegistration"
+                                         name="Physical_Address_Required__c"
+                                         label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}"
+                                         value="{!v.ocaRegistration.Account__r.ShippingStreet}"
+                                         placeholder="{!if(v.formSettings.Physical_Address_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}"
+                                         variant=""                                   
+                                         onchange="{!c.handlePhysicalAddressChange}"
+                                         onblur="{!c.validateAllFields}"/>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!equals(v.formSettings.Physical_City_Display__c,true)}">
+                        <lightning:input
+                                         required="{!v.formSettings.Physical_City_Required__c}"
+                                         aura:id="ocaRegistration"
+                                         name="Physical_City_Required__c"
+                                         label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}"
+                                         value="{!v.ocaRegistration.Account__r.ShippingCity}"
+                                         placeholder="{!if(v.formSettings.Physical_City_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_City}"
+                                         variant=""                                   
+                                         onchange="{!c.handlePhysicalAddressChange}"
+                                         onblur="{!c.validateAllFields}"/>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!equals(v.formSettings.Physical_State_Province_Display__c,true)}">
+                        <lightning:select
+                                          required="{!v.formSettings.Physical_State_Province_Required__c}"
+                                          disabled="{!equals(v.enablePhysicalState, false)}"
+                                          aura:id="ocaRegistration"
+                                          name="Physical_State_Province_Required__c"
+                                          label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_State}"
+                                          value="{!v.ocaRegistration.Account__r.ShippingState}"
+                                          onchange="{!c.handlePhysicalAddressChange}"
+                                          onblur="{!c.validateAllFields}">
+                            <option value="" selected="{!v.physicalStateDefault}" disabled="true">{!if(v.formSettings.Physical_State_Province_Required__c, '* ', '') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_State}</option>
+                            <aura:iteration items="{!v.PhysicalStateList}" var="state">
+                                <option value="{!state.Abbreviation__c}" selected="{!equals(v.ocaRegistration.Account__r.ShippingState, state.Abbreviation__c)}">{!state.Name}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!equals(v.formSettings.Physical_Zip_Postal_Code_Display__c,true)}">
+                        <lightning:input
+                                         required="{!v.formSettings.Physical_Zip_Postal_Code_Required__c}"                        
+                                         aura:id="ocaRegistration"
+                                         name="Physical_Zip_Postal_Code_Required__c"
+                                         label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}"
+                                         value="{!v.ocaRegistration.Account__r.ShippingPostalCode}"
+                                         placeholder="{!if(v.formSettings.Physical_Zip_Postal_Code_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}"
+                                         variant=""   
+                                         onchange="{!c.handlePhysicalAddressChange}"
+                                         onblur="{!c.validateAllFields}"/>
+                    </aura:if>
+                </aura:set>
+            </aura:if>
+            
+            
+            
+            
+            
+            <!--aura:if isTrue="{!equals(v.formSettings.Physical_County_Display__c,true)}">
+                <lightning:input
+                        disabled="{!equals(v.DisableCustomerFields,true)}"
+                        required="{!v.formSettings.Physical_County_Required__c}"
+                        aura:id="ocaRegistration"
+                        name="County"
+                        label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_County}"
+                        value="{!v.ocaRegistration.Account__r.Shipping_County__c}"
+                        onblur="{!c.handlePhysicalAddressChange}"/>
+            </aura:if-->
+        </div>
+    </aura:if>
+   
+    <aura:if isTrue="{!equals(v.formSettings.Display_Business_Billing_Addr_Section__c,true)}">
+        <h3 class="sub-section">
+            {!$Label.c.GC_OCA_Business_Contact_Section_3_title}
+        </h3>
+        <div class="sub-body">
+            <lightning:input
+                    aura:id="ocaRegistration"
+                    id="sameAsPhysical"
+                    name="sameAsPhysical"
+                    label="{!$Label.c.GC_OCA_Field_Label_Contact_Billing_Same_As_Physical}"
+                    type="checkbox"
+                    value="{!v.SameAddress}"
+                    checked="{!v.SameAddress}"
+                    onchange="{! c.handleSameAddressChange }" onblur="{!c.validateAllFields}"
+                    />
+
+            <aura:if isTrue="{!v.countryMexico}">
+                 <div class="{!IF(equals(v.ocamobile, 'no'),'slds-grid slds-gutters slds-wrap', '')}">
+                    <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-1','')}">
+                        <aura:if isTrue="{!equals(v.formSettings.Billing_Address_Display__c,true)}">
+                            <lightning:input
+                                             required="{!v.formSettings.Billing_Address_Required__c}"
+                                             aura:id="ocaRegistration"
+                                             name="Billing_Address_Required__c"
+                                             label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}"
+                                             disabled="{!equals(v.SameAddress, true)}"
+                                             value="{!v.billingStreetAddress}"
+                                             placeholder="{!if(v.formSettings.Billing_Address_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}"
+                                             variant=""                                  
+                                             onchange="{!c.validateAllFields}"/>
+                        </aura:if>
+                    </div>
+                     <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-2','')}">
+                    <aura:if isTrue="{!equals(v.formSettings.Billing_House_Number_External__c,true)}">
+                        <lightning:input
+                                         required="{!v.formSettings.Billing_House_Number_External_required__c}"
+                                         aura:id="ocaRegistration"
+                                         name="Billing_House_Number_External_required__c"
+                                         label="{!$Label.c.GC_OCA_House_Number_External}"
+                                         value="{!v.billinghouseNumberExternal}"
+                                         placeholder="{!if(v.formSettings.Billing_House_Number_External_required__c, '* ','') + $Label.c.GC_OCA_House_Number_External}"
+                                         variant=""                                   
+                                         onchange="{!c.validateAllFields}"
+                                         />
+                    </aura:if>
+                    </div>
+                     <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-2','')}">
+                    <aura:if isTrue="{!equals(v.formSettings.Billing_House_Number_Internal__c,true)}">
+                        <lightning:input
+                                         required="{!v.formSettings.Billing_House_Number_Internal_required__c}"
+                                         aura:id="ocaRegistration"
+                                         name="Billing_House_Number_Internal_required__c"
+                                         label="{!$Label.c.GC_OCA_House_Number_Internal}"
+                                         value="{!v.billinghouseNumberInternal}"
+                                         placeholder="{!if(v.formSettings.Billing_House_Number_Internal_required__c, '* ','') + $Label.c.GC_OCA_House_Number_Internal}"
+                                         variant=""                                   
+                                         onchange="{!c.validateAllFields}"
+                                         />
+                    </aura:if>
+                    </div>
+                     <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-2','')}">
+                    <aura:if isTrue="{!equals(v.formSettings.Billing_Neighborhood__c,true)}">
+                        <lightning:input
+                                         required="{!v.formSettings.Billing_Neighborhood_required__c}"
+                                         aura:id="ocaRegistration"
+                                         name="Billing_Neighborhood_required__c"
+                                         label="{!$Label.c.GC_OCA_Neighborhood}"
+                                         value="{!v.billingNeighborhoodVal}"
+                                         placeholder="{!if(v.formSettings.Billing_Neighborhood_required__c, '* ','') + $Label.c.GC_OCA_Neighborhood}"
+                                         variant=""                                   
+                                         onchange="{!c.validateAllFields}"
+                                         />
+                    </aura:if>
+                    </div>
+                       <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-2','')}">
+                    <aura:if isTrue="{!equals(v.formSettings.Billing_City_Display__c,true)}">
+                        <lightning:input
+                                         required="{!v.formSettings.Billing_City_Required__c}"
+                                         aura:id="ocaRegistration"
+                                         name="Billing_City_Required__c"
+                                         label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}"
+                                         disabled="{!equals(v.SameAddress, true)}"
+                                         value="{!v.ocaRegistration.Account__r.BillingCity}"
+                                         placeholder="{!if(v.formSettings.Billing_City_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_City}"
+                                         variant=""                                    
+                                         onchange="{!c.validateAllFields}"/>
+                    </aura:if>
+                    </div>
+                       <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-2','')}">
+                    <aura:if isTrue="{!equals(v.formSettings.Billing_State_Province_Display__c,true)}">
+                        <lightning:select
+                                          required="{!v.formSettings.Billing_State_Province_Required__c}"
+                                          aura:id="ocaRegistration"
+                                          name="Billing_State_Province_Required__c"
+                                          label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_State}"
+                                          disabled="{!or(equals(v.SameAddress, true), equals(v.enableBillingState, false))}"
+                                          value="{!v.billingStateVal}"
+                                          onchange="{!c.validateAllFields}">
+                            <option value="" disabled="true" selected="{!v.billingStateDefault}">{!if(v.formSettings.Billing_State_Province_Required__c, '* ', '') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_State}</option>
+                            <aura:iteration items="{!v.BillingStateList}" var="state">
+                                <option value="{!state.Abbreviation__c}" selected="{!equals(v.ocaRegistration.Account__r.BillingState, state.Abbreviation__c)}">{!state.Name}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </aura:if>
+                    </div>
+                       <div class="{!IF(equals(v.ocamobile, 'no'),'slds-col slds-size_1-of-2','')}">
+                    <aura:if isTrue="{!equals(v.formSettings.Billing_Zip_Postal_Code_Display__c,true)}">
+                        <lightning:input
+                                         required="{!v.formSettings.Billing_Zip_Postal_Code_Required__c}"
+                                         aura:id="ocaRegistration"
+                                         name="Billing_Zip_Postal_Code_Required__c"
+                                         label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}"
+                                         disabled="{!equals(v.SameAddress, true)}"
+                                         value="{!v.ocaRegistration.Account__r.BillingPostalCode}"
+                                         placeholder="{!if(v.formSettings.Billing_Zip_Postal_Code_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}"
+                                         variant=""                                    
+                                         onchange="{!c.validateAllFields}"/>
+                    </aura:if>
+                    </div>
+                </div>
+                <aura:set attribute="else">
+                    <aura:if isTrue="{!equals(v.formSettings.Billing_Country_Display__c,true)}">
+                        <lightning:select
+                                          required="{!v.formSettings.Billing_Country_Required__c}"
+                                          aura:id="ocaRegistration"
+                                          name="Billing_Country_Required__c"
+                                          onchange="{!c.checkBillingCountry}"
+                                          label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}"
+                                          disabled="{!equals(v.SameAddress, true)}"
+                                          value="{!v.billingCountryVal}"
+                                          onblur="{!c.validateAllFields}">
+                            <option value="" disabled="true" selected="{!v.billingCountryDefault}">{!if(v.formSettings.Billing_Country_Required__c, '* ','')+$Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}</option>
+                            <aura:iteration items="{!v.CountryList}" var="country">
+                                <option value="{!country.value}" selected="{!equals(v.ocaRegistration.Account__r.Billing_Country_OCA__c, country.value)}">{!country.label}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </aura:if>
+                    
+                <aura:if isTrue="{!equals(v.formSettings.Billing_Address_Display__c,true)}">
+                    <lightning:input
+                            required="{!v.formSettings.Billing_Address_Required__c}"
+                            aura:id="ocaRegistration"
+                            name="Billing_Address_Required__c"
+                            label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}"
+                            disabled="{!equals(v.SameAddress, true)}"
+                            value="{!v.ocaRegistration.Account__r.BillingStreet}"
+                            placeholder="{!if(v.formSettings.Billing_Address_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}"
+                            variant=""                                  
+                            onchange="{!c.validateAllFields}"/>
+                </aura:if>
+                <aura:if isTrue="{!equals(v.formSettings.Billing_City_Display__c,true)}">
+                <lightning:input
+                        required="{!v.formSettings.Billing_City_Required__c}"
+                        aura:id="ocaRegistration"
+                        name="Billing_City_Required__c"
+                        label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}"
+                        disabled="{!equals(v.SameAddress, true)}"
+                        value="{!v.ocaRegistration.Account__r.BillingCity}"
+                        placeholder="{!if(v.formSettings.Billing_City_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_City}"
+					    variant=""                                    
+                        onchange="{!c.validateAllFields}"/>
+            </aura:if>
+      
+            <aura:if isTrue="{!equals(v.formSettings.Billing_State_Province_Display__c,true)}">
+                <lightning:select
+                        required="{!v.formSettings.Billing_State_Province_Required__c}"
+                        aura:id="ocaRegistration"
+                        name="Billing_State_Province_Required__c"
+                        label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_State}"
+                        disabled="{!or(equals(v.SameAddress, true), equals(v.enableBillingState, false))}"
+                        value="{!v.billingStateVal}"
+                        onchange="{!c.validateAllFields}">
+                    <option value="" disabled="true" selected="{!v.billingStateDefault}">{!if(v.formSettings.Billing_State_Province_Required__c, '* ', '') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_State}</option>
+                    <aura:iteration items="{!v.BillingStateList}" var="state">
+                        <option value="{!state.Abbreviation__c}" selected="{!equals(v.ocaRegistration.Account__r.BillingState, state.Abbreviation__c)}">{!state.Name}</option>
+                    </aura:iteration>
+                </lightning:select>
+            </aura:if>
+            <aura:if isTrue="{!equals(v.formSettings.Billing_Zip_Postal_Code_Display__c,true)}">
+                <lightning:input
+                        required="{!v.formSettings.Billing_Zip_Postal_Code_Required__c}"
+                        aura:id="ocaRegistration"
+                        name="Billing_Zip_Postal_Code_Required__c"
+                        label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}"
+                        disabled="{!equals(v.SameAddress, true)}"
+                        value="{!v.ocaRegistration.Account__r.BillingPostalCode}"
+                        placeholder="{!if(v.formSettings.Billing_Zip_Postal_Code_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}"
+					    variant=""                                    
+                        onchange="{!c.validateAllFields}"/>
+            </aura:if>
+        </aura:set>
+        </aura:if>
+            
+            <!--aura:if isTrue="{!equals(v.formSettings.Billing_County_Display__c,true)}">
+                <lightning:input
+                        required="{!v.formSettings.Billing_County_Required__c}"
+                        aura:id="ocaRegistration"
+                        name="Billing_County__c"
+                        label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_County}"
+                        disabled="{!or(equals(v.DisableCustomerFields,true), equals(v.SameAddress, true))}"
+                        value="{!v.ocaRegistration.Account__r.Billing_County__c}" />
+            </aura:if-->
+        </div>
+    </aura:if>
+   
+   <!-- <div class="slds-grid slds-wrap" style="margin-bottom:6px;">-->
+    <aura:if isTrue="{!equals(v.formSettings.Display_Final_Disclosure_Note__c,true)}">
+      <aura:if isTrue="{!OR(v.billingStateVal == 'CA',v.billingStateVal == 'NY')}">
+        <lightning:formattedRichText value="{!$Label.c.GC_OCA_Final_Disclosure_Note}" />
+        &nbsp;
+        </aura:if>
+        </aura:if>
+        <hr/>
+
+         <!-- <aura:if isTrue="{!v.countryMexico}">
+            <c:test_Page_har recordId="{!v.ocaRegistration.Id}" onsenddata="{!c.handleNextSectionFromLWC}" ongoBack="{!c.handleBackSectionFromLWC}"/>
+            </aura:if>   
+    </div> -->
+  
+    <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+        <div class="slds-grid slds-wrap ">
+            <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}" 
+                                  disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.saveAndExit}"
+                                  class="slds-m-top_medium" variant="brand-outline"/>
+        <!--<aura:if isTrue="{!equals(v.SectionIndex > 0,true)}"> -->
+        <aura:if isTrue="{!equals(v.formSettings.Hide_Buttons__c,false)}">
+                <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                                  disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                                  class="slds-m-top_medium" variant="neutral"/>
+        </aura:if>
+                <lightning:button label="{!v.nextSectionLabel}"
+                                  onclick="{!c.nextSection}" disabled="{!or(and(equals(v.triggerNextValidation,true),or(equals(v.DisableNextSection, true),equals(v.businessBackgroundNextDisabled,true))),equals(v.DisableNextSection, true))}"
+                                  class="slds-m-top_medium" variant="brand"/>        
+                
+            </div>
+        </div>
+    </aura:if>
+    <aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+        <div class="slds-grid slds-wrap slds-footer-wrap slds-grid--align-space
+                    slds-grid_align-center slds-m-top_medium" role="group">
+             <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}"
+                                  disabled="{!equals(v.ocaRegistration.Account__c, null)}" 
+                                  onclick="{!c.saveAndExit}" variant="brand-outline"
+                                  class="slds-max-small-size_1-of-1 slds-small-size_1-of-2 "
+                                  />
+            </div>
+            <!--<aura:if isTrue="{!equals(v.SectionIndex > 0,true)}">-->
+            <aura:if isTrue="{!equals(v.formSettings.Hide_Buttons__c,false)}">
+            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                                  disabled="{!equals(v.ocaRegistration.Account__c, null)}" 
+                                  onclick="{!c.gotoPrevious}" variant="neutral"
+                                  class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" 
+                                  />
+            </div>
+            </aura:if>
+         
+            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!v.nextSectionLabel}"
+                                  onclick="{!c.nextSection}" variant="brand"
+                                  class="slds-max-small-size_1-of-1 slds-small-size_1-of-2"
+                                  disabled="{!or(and(equals(v.triggerNextValidation,true),or(equals(v.DisableNextSection, true),equals(v.businessBackgroundNextDisabled,true))),equals(v.DisableNextSection, true))}"
+                                  />
+            </div>
+           
+        </div>
+    </aura:if>
+</aura:component>

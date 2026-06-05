@@ -1,0 +1,15 @@
+<aura:component implements="lightning:availableForFlowScreens,flexipage:availableForAllPageTypes" 
+                controller="GC_OCA_Push_To_TSYS_Handler">
+    
+    <!-- Attribute to receive OCAObjectId from Flow -->
+    <aura:attribute name="ocaObjectId" type="String" access = "Public"/>
+    <aura:attribute name="isButtonVisible" type="Boolean" default="true"/>
+     <aura:attribute name="isButtonDisabled" type="Boolean" default="false"/>
+
+    <aura:if isTrue="{!v.isButtonVisible}">
+        <lightning:button label="Push To TSYS"
+                          onclick="{!c.handlePushToTSYS}"
+                          variant="brand"
+                          disabled="{!v.isButtonDisabled}"/>
+    </aura:if>
+</aura:component>

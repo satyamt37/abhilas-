@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Location_Rule_2</fullName>
+    <active>true</active>
+    <description>Can associate Dealer Locations to Dealer Contacts only.</description>
+    <errorConditionFormula>AND( Dealer_Location__r.Name &lt;&gt; NULL, Account.RecordType.Name &lt;&gt; &apos;Unison Dealer Account Type&apos;, Account.RecordType.Name &lt;&gt; &apos;Offsystem Dealer Account Type&apos;)</errorConditionFormula>
+    <errorDisplayField>Dealer_Location__c</errorDisplayField>
+    <errorMessage>You can associate Dealer Locations to Dealer Contacts only.</errorMessage>
+</ValidationRule>

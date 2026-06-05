@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Update_Credit_Dec_Amount</fullName>
+        <field>Credit_Decision_Amount__c</field>
+        <formula>Decision_Amount__c</formula>
+        <name>Update Credit Dec Amount</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Credit_App__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Sale_Price</fullName>
+        <field>Sale_Price__c</field>
+        <formula>Sales_Price__c</formula>
+        <name>Update Sale Price</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Credit_App__c</targetObject>
+    </fieldUpdates>
+    <rules>
+        <fullName>Update App Term and Sale Date</fullName>
+        <actions>
+            <name>Update_Credit_Dec_Amount</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Sale_Price</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Credit_Decision__c.CreatedDate</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

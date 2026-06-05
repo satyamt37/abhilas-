@@ -1,0 +1,278 @@
+<template>
+  <lightning-modal-header
+    label={label.GC_CVA_Billing_AddressDetails}
+    onclose={navigateToRecordPage}
+  ></lightning-modal-header>
+  <lightning-modal-body>
+    <div>
+      <template if:true={showSpinner}>
+        <lightning-spinner
+          alternative-text="Loading"
+          class="spinner"
+        ></lightning-spinner>
+      </template>
+    </div>
+    <div data-id="recordForm" class={recordFormClass}>
+      <p
+        class="slds-text-heading_x-small slds-text-align_center slds-p-top_xx-small slds-p-bottom_large"
+      >
+        {label.GC_CVA_Choose_Address}
+      </p>
+      <div class="tableHeight slds-scrollable_y">
+        <table
+          class="slds-table slds-table_cell-buffer slds-table_bordered slds-no-row-hover"
+        >
+          <thead>
+            <tr class="slds-line-height_reset">
+              <th scope="col">
+                <div class="slds-truncate">
+                  <div class="slds-truncate" title="Name"></div>
+                </div>
+              </th>
+              <!-- <th scope="co'l">
+                <div class="slds-truncate">
+                  <div class="slds-truncate" data-id="Name" onclick={sort}>
+                    Type &nbsp;
+                    <lightning-icon
+                      size="xx-small"
+                      icon-name="utility:sort"
+                    ></lightning-icon>
+                  </div>
+                </div>
+              </th> -->
+              <th scope="col">
+                <div class="slds-truncate" title="Name">
+                  {label.GC_CVA_Address_Line_1}
+                </div>
+              </th>
+              <th scope="col">
+                <div class="slds-truncate" title="Name">
+                  {label.GC_CVA_Address_Line_2}
+                </div>
+              </th>
+              <th scope="col">
+                <div class="slds-truncate" title="Name">
+                  {label.GC_CVA_City}
+                </div>
+              </th>
+              <th scope="col">
+                <div class="slds-truncate" title="Name">
+                  {label.gc_CVA_County}
+                </div>
+              </th>
+              <th scope="col">
+                <div class="slds-truncate" title="Preferred Channel">
+                  {label.GC_CVA_State}
+                </div>
+              </th>
+              <th scope="col">
+                <div class="slds-truncate" title="Radio Select">
+                  {label.GC_CVA_Zip_Postal_Code}
+                </div>
+              </th>
+              <th scope="col">
+                <div class="slds-truncate" title="Radio Select">
+                  {label.GC_CVA_Source}
+                </div>
+              </th>
+              <th scope="col">
+                <div class="slds-truncate">
+                  <div class="slds-truncate" title="Edit Col"></div>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <template for:each={addList} for:item="acc">
+              <tr key={acc.addressLine1}>
+                <th scope="col" class="col-width-mini">
+                  <div class="radio-btn">
+                    <input
+                      type="radio"
+                      onclick={handleChange}
+                      name="radio"
+                      title={acc.county}
+                      data-id={acc.id}
+                      checked={acc.selected}
+					  data-type={acc.type}
+                    />
+                  </div>
+                </th>
+                <!-- display the entered address -->
+                <template lwc:if={acc.isEditable}>
+                  <th class="col-width" scope="col">
+                    <div lwc:if={editing}>
+                      <lightning-input
+                        type="text"
+                        value={acc.addressLine1}
+                        onchange={handleAddressUpdate}
+                        label={label.GC_CVA_Address_Line_1}
+                        data-id={acc.id}
+                        variant="label-hidden"
+                        name="addressLine1"
+                      ></lightning-input>
+                    </div>
+                    <div lwc:else class="slds-cell-wrap">
+                      {acc.addressLine1}
+                    </div>
+                  </th>
+                  <th class="col-width" scope="col">
+                    <div lwc:if={editing}>
+                      <lightning-input
+                        type="text"
+                        value={acc.addressLine2}
+                        onchange={handleAddressUpdate}
+                        label={label.GC_CVA_Address_Line_2}
+                        data-id={acc.id}
+                        variant="label-hidden"
+                        name="addressLine2"
+                      ></lightning-input>
+                    </div>
+                    <div lwc:else class="slds-cell-wrap">
+                      {acc.addressLine2}
+                    </div>
+                  </th>
+                  <th class="col-width" scope="col">
+                    <div lwc:if={editing}>
+                      <lightning-input
+                        type="text"
+                        value={acc.city}
+                        onchange={handleAddressUpdate}
+                        label={label.GC_CVA_City}
+                        data-id={acc.id}
+                        variant="label-hidden"
+                        name="city"
+                      ></lightning-input>
+                    </div>
+                    <div lwc:else class="slds-cell-wrap">{acc.city}</div>
+                  </th>
+                  <th class="col-width" scope="col">
+                    <div lwc:if={editing}>
+                      <lightning-input
+                        type="text"
+                        value={acc.county}
+                        onchange={handleAddressUpdate}
+                        label={label.GC_CVA_County}
+                        data-id={acc.id}
+                        variant="label-hidden"
+                        name="county"
+                      ></lightning-input>
+                    </div>
+                    <div lwc:else class="slds-cell-wrap">{acc.county}</div>
+                  </th>
+                  <th class="col-width" scope="col">
+                    <div lwc:if={editing}>
+                      <lightning-input
+                        type="text"
+                        value={acc.state}
+                        onchange={handleAddressUpdate}
+                        label={label.GC_CVA_State}
+                        data-id={acc.id}
+                        variant="label-hidden"
+                        name="state"
+                      ></lightning-input>
+                    </div>
+                    <div lwc:else class="slds-cell-wrap">{acc.state}</div>
+                  </th>
+                  <th class="col-width" scope="col">
+                    <div lwc:if={editing}>
+                      <lightning-input
+                        type="text"
+                        value={acc.zipPostalCode}
+                        onchange={handleAddressUpdate}
+                        label={label.GC_CVA_Zip_Postal_Code}
+                        data-id={acc.id}
+                        variant="label-hidden"
+                        name="zipPostalCode"
+                      ></lightning-input>
+                    </div>
+                    <div lwc:else class="slds-cell-wrap">
+                      {acc.zipPostalCode}
+                    </div>
+                  </th>
+                  <th class="col-width" scope="col">
+                    <div class="slds-cell-wrap">{acc.quoteSource}</div>
+                  </th>
+                  <th class="col-width-mini" scope="col">
+                    <lightning-icon
+                      icon-name="utility:edit"
+                      alternative-text="Edit Address"
+                      size="xx-small"
+                      name="editButton"
+                      onclick={handleEditToggle}
+                      class="address-edit-btn"
+                      variant={editBtnVariant}
+                    ></lightning-icon>
+                  </th>
+                </template>
+                <!-- display EBS addresses -->
+                <template lwc:else>
+                  <th class="col-width" scope="col">
+                    <div class="slds-cell-wrap">{acc.addressLine1}</div>
+                  </th>
+                  <th class="col-width" scope="col">
+                    <div class="slds-cell-wrap">{acc.addressLine2}</div>
+                  </th>
+                  <th class="col-width" scope="col">
+                    <div class="slds-cell-wrap">{acc.city}</div>
+                  </th>
+                  <th class="col-width" scope="col">
+                    <div class="slds-cell-wrap">{acc.county}</div>
+                  </th>
+                  <th class="col-width" scope="col">
+                    <div class="slds-cell-wrap">{acc.state}</div>
+                  </th>
+                  <th class="col-width" scope="col">
+                    <div class="slds-cell-wrap">{acc.zipPostalCode}</div>
+                  </th>
+                  <th class="col-width" scope="col">
+                    <div class="slds-cell-wrap">{acc.quoteSource}</div>
+                  </th>
+                  <th class="col-width-mini" scope="col">
+                    <div></div>
+                  </th>
+                </template>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+      <div
+        class="slds-form-element slds-p-top_medium slds-col slds-size_5-of-12"
+      >
+        <lightning-input
+          type="checkbox"
+          label="Apply to all Bill to Addresses for this Opportunity"
+          name="input1"
+          onchange={handleApplyToAll}
+          checked={applyToAll}
+        ></lightning-input>
+        <!-- <label class="slds-form-element__label" for="text-input-id-47">
+          <abbr class="slds-required" title="required">* </abbr
+          >{label.gc_CVA_Enter_County_Address}</label
+        >
+        <div class="slds-form-element__control">
+          <input
+            type="text"
+            value={enteredCounty}
+            data-id="enteredCounty"
+            onchange={handleCounty}
+            id="text-input-id-47"
+            required=""
+            class="slds-input"
+          />
+        </div> -->
+      </div>
+    </div>
+  </lightning-modal-body>
+  <lightning-modal-footer>
+    <c-gc_-c-v-a_-staging-buttons
+      show-previous={showPrevious}
+      show-next={showNext}
+      onprevious={handlePrevButton}
+      onnext={handleNextButton}
+      onsaveexit={handleSaveExit}
+    >
+    </c-gc_-c-v-a_-staging-buttons>
+  </lightning-modal-footer>
+</template>

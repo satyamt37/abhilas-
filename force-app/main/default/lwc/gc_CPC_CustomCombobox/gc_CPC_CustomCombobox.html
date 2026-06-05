@@ -1,0 +1,53 @@
+<!--
+  @description       : 
+  @author            : Clay Phillips
+  @group             : 
+  @last modified on  : 09-12-2024
+  @last modified by  : Clay Phillips
+-->
+<template>
+  <div class="slds-form-element selectbox">
+    <div class="slds-form-element__control">
+      <div class="slds-combobox_container slds-size_full" style="margin-right: 50px;">
+        <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open" aria-expanded="true"
+          aria-haspopup="listbox" role="combobox">
+          <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+            <input type="text" class="custom-input slds-input slds-combobox__input slds-has-focus slds-combobox__input-value" role="textbox" value={selectedMessage} placeholder={labelinput} readonly onclick={handleShowdropdown} style="border: 0; border-bottom: 2px solid #000000 !important;" disabled={isDisabled}/>
+            <span class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right">
+              <lightning-icon icon-name="utility:down" size="x-small" aria-hidden="true"></lightning-icon>
+            </span>
+          </div>
+
+          <!-- Drop down section : Start -->
+          <template if:true={showdropdown}>
+            <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox" ><!--onmouseleave={handleleave}>-->
+              <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                <template for:each={customComboboxOptions} for:item="eachvalue">
+                  <li key={eachvalue.id} class="slds-listbox__item eachItem" data-id={eachvalue.id} onclick={handleSelect}>
+                    <span class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small verticalAlign" role="option" style="display: block; margin-bottom: 0; padding-bottom: 0; margin-top: 0; padding-top: 5px;">
+                      <div class="slds-grid slds-wrap" style="display: flex; align-items: center;">
+                        <div class="slds-col slds-size_1-of-12">
+                          <input type="checkbox" checked={eachvalue.checked} style="width: 16px; height: 16px;"/>
+                        </div>
+                        <div class="slds-col slds-size_10-of-12" style="display: grid; padding-left: 10px">
+                          <template if:true={showadditionalinfo}>
+                            <span style="font-weight: bold; text-transform: uppercase;"> {eachvalue.label}  </span>
+                            <span style="font-size: smaller;"> {eachvalue.addInfo}  </span>
+                          </template>
+                          <template if:false={showadditionalinfo}>
+                            <span> {eachvalue.label}  </span>
+                          </template>
+                        </div>
+                      </div>
+                    </span>
+                  </li>
+                </template>
+              </ul>
+            </div>
+          </template>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

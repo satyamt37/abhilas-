@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>George_Collections2</fullName>
+    <booleanFilter>(1 OR 3) AND 2 AND 4</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>Collection_Case_Open__c</columns>
+    <columns>Collateral_Description__c</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>DealerName__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Net_Investment__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>USD 10000</value>
+    </filters>
+    <filters>
+        <field>Dealer_Name__c</field>
+        <operation>contains</operation>
+        <value>Finning</value>
+    </filters>
+    <filters>
+        <field>Past_Due_Total__c</field>
+        <operation>equals</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>startsWith</operation>
+        <value>560</value>
+    </filters>
+    <label>George Collections</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>NorthernEurope</group>
+    </sharedTo>
+</ListView>

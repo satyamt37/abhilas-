@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cat_CVA_with_No_Effective_Date</fullName>
+    <columns>NAME</columns>
+    <columns>Machine_Serial_Number__c</columns>
+    <columns>Account__c</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>Additional_Asset_Description__c</columns>
+    <columns>Effective_Date__c</columns>
+    <columns>CREATEDBY_USER</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Asset__c.Aftermarket</value>
+    </filters>
+    <filters>
+        <field>Effective_Date__c</field>
+        <operation>equals</operation>
+    </filters>
+    <filters>
+        <field>CVA_Serial_Number__c</field>
+        <operation>notContain</operation>
+        <value>Test</value>
+    </filters>
+    <label>Cat CVA with No Effective Date</label>
+</ListView>

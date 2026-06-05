@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Open_Mercantile_Cases</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Amount_Due__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>Total_Contracts_Added__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>CASES.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Legal Dept Only</value>
+    </filters>
+    <label>My Open Mercantile Cases</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>CFAL_Litigation</group>
+    </sharedTo>
+</ListView>

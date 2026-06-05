@@ -1,0 +1,42 @@
+<template>
+	<div if:true={currentContactLoaded} class="slds-grid slds-wrap text-area-label">
+		<div class="slds-col slds-small-size_1-of-1 slds-large-size_2-of-12 slds-medium-size_2-of-12 custom-class-for-label country-code">
+			<span>
+				<lightning-combobox    
+					required={code_required}
+					label={code_label}
+					name={code_name}
+					value={selectedCountryCode}
+					onchange={itemsValueChange}
+					options={options}
+					class={code_class}
+					placeholder={code_placeholder}
+				 
+					disabled={isCountryCodeDisabled}>
+				</lightning-combobox>
+			</span>
+		</div>
+		<div class="slds-col slds-small-size_1-of-1 slds-large-size_10-of-12 slds-medium-size_10-of-12 hide-requied-icon phone-number">
+			<span>
+				<lightning-input 
+					type="tel"
+					name={phone_name}
+					data-entry
+					required={phone_required}
+					variant={phone_variant}
+					onchange={itemsPhoneValueChange}
+					placeholder={phone_placeholder}
+					label={phone_placeholder}
+					class={phone_class}
+					value={completeMobileNumber}
+					maxlength="25"
+					minlength="3"
+					onblur={checkValidity}
+					onfocus={handleOnFocus}
+					onfocusout={handleOnFocusOut}
+					disabled={isPhoneNumberDisabled}>
+				</lightning-input>
+			</span>
+		</div>
+	</div>
+</template>

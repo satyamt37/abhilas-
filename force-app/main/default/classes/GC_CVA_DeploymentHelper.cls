@@ -1,0 +1,1 @@
+public with sharing class GC_CVA_DeploymentHelper {}

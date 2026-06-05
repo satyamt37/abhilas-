@@ -1,0 +1,402 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    10/30/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 10/30/18     dbacher          
+ -->
+<aura:component description="GC_OCA_OwnerForm" access="global" controller="GC_OnlineCreditAppController">
+	<aura:attribute name="ocaOwner" type="Online_Credit_Application_Owner__c"/>
+	<aura:attribute name="ocaOwnerContact" type="Contact"/>
+	<aura:attribute name="formSettings" type="Object"/>
+	<aura:attribute name="isRunningUserOwner" type="Boolean"/>
+	<aura:attribute name="ownerIndex" type="Integer"/>
+	<aura:attribute name="CountryList" type="List" default="[]"/>
+	<aura:attribute name="stateList" type="List" default="[]" access="private"/>
+	<aura:attribute name="enableState" type="Boolean" default="false" access="private"/>
+	<aura:attribute name="driverStateList" type="List" default="[]" access="private"/>
+	<aura:attribute name="driverEnableState" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="BirthStateList" type="List" default="[]" access="private"/>
+	<aura:attribute name="BirthEnableState" type="Boolean" default="false" access="private"/>
+    
+    <aura:attribute name="PreviousStateList" type="List" default="[]" access="private"/>
+	<aura:attribute name="PreviousEnableState" type="Boolean" default="false" access="private"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.init}"/>
+	<aura:handler name="change" value="{!v.isRunningUserOwner}" action="{!c.updateIsRunningUser}"/>
+	<aura:registerEvent name="removeOwner" type="c:GC_OCA_Events"/>
+	<aura:method name="runValidation" action="{!c.handleValidation}" access="PUBLIC"/>
+
+	<h3 class="sub-section">
+		{!if(v.isRunningUserOwner &amp;&amp; !empty(v.ownerIndex),
+			format($Label.c.GC_OCA_OwnerForm_Title, v.ownerIndex + ' (' + $Label.c.GC_OCA_Ownership_1_Title_Extra + ')'),
+			if(v.isRunningUserOwner &amp;&amp; empty(v.ownerIndex),
+				format($Label.c.GC_OCA_OwnerForm_Title, '(' + $Label.c.GC_OCA_Ownership_1_Title_Extra + ')'),
+				if(!v.isRunningUserOwner &amp;&amp; !empty(v.ownerIndex),
+					format($Label.c.GC_OCA_OwnerForm_Title, v.ownerIndex),
+					format($Label.c.GC_OCA_OwnerForm_Title, '')
+		)))}
+	</h3>
+
+	<div class="sub-body">
+		<aura:if isTrue="{! !v.isRunningUserOwner}">
+			<lightning:input style="display:inline-flex"
+			                 type="checkbox"
+							 aura:id="ocaRegistration"
+							 variant="label-hidden"
+							 checked="{!v.ocaOwner.Submitter_has_Owner_Information__c}"
+							 value="{!v.ocaOwner.Submitter_has_Owner_Information__c}"
+							 onchange="{! c.onChangeSubmitterHasOwnerInfo }" />
+			<label class="slds-text-body_small">
+				<strong>{!format($Label.c.GC_OCA_Ownership_Consent, ' ' + v.ownerIndex)}</strong>
+			</label>
+		</aura:if>
+
+		<p>
+			<aura:if isTrue="{!!empty(v.ownerIndex)}">
+				{!format($Label.c.GC_OCA_Ownership_Paragraph, ' ' + v.ownerIndex)}
+			</aura:if>
+		</p>
+		<aura:if isTrue="{!equals(v.formSettings.Owner_First_Name_Display__c,true)}">
+			<lightning:input aura:id="ocaRegistration" required="{!v.formSettings.Owner_First_Name_Required__c}"
+			                 name="firstName" label="{!$Label.c.GC_OCA_Field_Label_First_Name}"
+			                 value="{!v.ocaOwner.Contact__r.FirstName}"/>
+		</aura:if>
+		<aura:if isTrue="{!equals(v.formSettings.Owner_First_Name_Display__c,true)}">
+			<lightning:input aura:id="ocaRegistration" required="{!v.formSettings.Owner_Last_Name_Required__c}"
+			                 name="firstName" label="{!$Label.c.GC_OCA_Field_Label_Last_Name}"
+			                 value="{!v.ocaOwner.Contact__r.LastName}"/>
+		</aura:if>
+        
+         <!--- san add for Other countries -->
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Second_Last_Name_Display__c,true)}">
+			<lightning:input aura:id="ocaRegistration" required="{!v.formSettings.Owner_Second_Last_Name_Required__c}"
+			                 name="SecondLastName" label="{!$Label.c.GC_OCA_Field_Label_Second_Last_Name}"
+			                 value="{!v.ocaOwner.Contact__r.Second_Last_Name__c}"/>
+				</aura:if>
+                           
+         <!--- san end for Other countries -->
+                
+		<aura:if isTrue="{!equals(v.formSettings.Owner_Email_Address_Display__c,true)}">
+			<lightning:input aura:id="ocaRegistration"
+			                 required="{!v.formSettings.Owner_Email_Address_Required__c}" type="email"
+			                 pattern="[a-z0-9!#$%'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])"
+			                 messageWhenPatternMismatch="{!$Label.c.GC_OCA_Field_Label_Email_Validation_PatternMismatch}"
+			                 name="email" label="{!$Label.c.GC_OCA_Field_Label_Email}"
+			                 value="{!v.ocaOwner.Contact__r.Email}"/>
+		</aura:if>
+		<aura:if isTrue="{!equals(v.formSettings.Owner_Phone_Number_Display__c,true)}">
+			<lightning:input aura:id="ocaRegistration"
+			                 required="{!v.formSettings.Owner_Phone_Number_Required__c}" type="tel"
+			                 messageWhenPatternMismatch="{!$Label.c.GC_OCA_Field_Label_Phone_Validation_PatternMismatch}"
+			                 name="phone" label="{!$Label.c.GC_OCA_Field_Label_Phone}"
+			                 value="{!v.ocaOwner.Contact__r.Phone}"/>
+		</aura:if>
+
+		<aura:if isTrue="{!v.ocaOwner.Submitter_has_Owner_Information__c || v.isRunningUserOwner}">
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Date_of_Birth_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Date_of_Birth_Required__c}" type="date"
+				                 name="dob" label="{!$Label.c.GC_OCA_Field_Label_Date_Of_Birth}" onchange="{!c.birthvalidation}"
+				                 value="{!v.ocaOwner.Date_of_Birth__c}"/>
+			</aura:if>
+            
+         <!--- san add for Other countries -->
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Position_of_occupation_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Position_of_occupation_Required__c}" 
+				                 name="Position" label="{!$Label.c.GC_OCA_Position_Of_Occupation}"
+				                 value="{!v.ocaOwner.Position_of_Occupation__c}"/>
+			</aura:if> 
+         
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Nationality_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Nationality_Required__c}" 
+				                 name="Position" label="{!$Label.c.GC_OCA_Nationality}"
+				                 value="{!v.ocaOwner.Nationality__c}"/>
+			</aura:if> 
+                        
+            <aura:if isTrue="{!equals(v.formSettings.Owner_Gender_Display__c,true)}">
+				 <lightning:select aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Gender_Required__c}"
+				                 name="gender" label="{!$Label.c.GC_OCA_Gender}"
+				                 value="{!v.ocaOwner.Gender__c}" >  
+                   <option value="">{!$Label.c.GC_OCA_Blank_Option_Label} </option>
+                    <option value="{!$Label.c.GC_MALE}">{!$Label.c.GC_MALE}</option>
+    				<option value="{!$Label.c.GC_FEMALE}">{!$Label.c.GC_FEMALE}</option> 
+                </lightning:select> 
+                
+             </aura:if> 
+        
+            <aura:if isTrue="{!equals(v.formSettings.Owner_Country_Of_Birth_Display__c,true)}">
+				<lightning:select aura:id="ocaRegistration" name="BirthCountry"
+				                  required="{!v.formSettings.Owner_Country_Of_Birth_Required__c}"
+				                  label="{!$Label.c.GC_Owner_Country_Of_birth}"
+				                  onchange="{!c.checkBirthCountry}" value="{!v.ocaOwner.Country_of_Birth__c}">
+					<option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+					<aura:iteration items="{!v.CountryList}" var="BirthCountry" indexVar="index">
+						<option value="{!BirthCountry.value}">{!BirthCountry.label}</option>
+					</aura:iteration>
+				</lightning:select>
+            </aura:if> 
+            <aura:if isTrue="{!equals(v.formSettings.Owner_State_Of_Birth_Display__c,true)}">
+				<lightning:select aura:id="ownerBirthState"
+				                  required="{!v.formSettings.Owner_State_Of_Birth_Required__c}"
+				                  name="BirthState"
+                                  disabled="{!equals(v.BirthEnableState, false)}"
+				                  label="{!$Label.c.Gc_Owner_State_Of_birth}"
+				                  value="{!v.ocaOwner.State_of_Birth__c}">
+					<option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+					<aura:iteration items="{!v.BirthStateList}" var="BirthState" indexVar="index">
+						<option value="{!BirthState.Abbreviation__c}"
+						        selected="{!equals(v.ocaOwner.State_of_Birth__c, BirthState.Abbreviation__c)}">{!BirthState.Name}</option>
+					</aura:iteration>
+				</lightning:select>
+			</aura:if>            
+           
+			
+         <!--- san end for Other countries 
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Social_Security_Number_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Social_Security_Number_Required__c}"
+				                 pattern="[0-9]{3}-[0-9]{2}-[0-9]{4}"
+				                 messageWhenPatternMismatch="{!$Label.c.GC_OCA_Field_Label_SSN_Validation_PatternMismatch}"
+				                 name="ssn" label="{!$Label.c.GC_OCA_Field_Label_SSN}"
+				                 value="{!v.ocaOwner.Social_Security_Number__c}"/>
+			</aura:if> --> 
+            
+            <aura:if isTrue="{!equals(v.formSettings.Owner_Social_Security_Number_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Social_Security_Number_Required__c}"
+				                 name="ssn" label="{!$Label.c.GC_OCA_Field_Label_SSN}"
+				                 value="{!v.ocaOwner.Social_Security_Number__c}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Drivers_Licence_Number_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Drivers_Licence_Number_Required__c}"
+				                 name="DriversLicence" label="{!$Label.c.GC_OCA_Driver_Licence_Number}"
+				                 value="{!v.ocaOwner.Drivers_Licence_Number__c}"/>
+			</aura:if>
+
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Drivers_License_State_Display__c,true)}">
+				<lightning:select aura:id="ocaRegistration"
+				                  required="{!v.formSettings.Owner_Drivers_License_State_Required__c}"
+				                  name="DriverCountry" label="{!$Label.c.GC_OCA_Driver_Licence_Country}"
+				                  value="{!v.ocaOwner.Drivers_License_Country__c}"
+				                  onchange="{!c.checkDriverCountry}">
+					<option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+					<aura:iteration items="{!v.CountryList}" var="DriverCountryList" indexVar="index">
+						<option value="{!DriverCountryList.value}">{!DriverCountryList.label}</option>
+					</aura:iteration>
+				</lightning:select>
+
+				<lightning:select aura:id="ownerDriverState"
+				                  required="{!v.formSettings.Owner_Drivers_License_State_Required__c}"
+				                  name="DriverState"
+				                  disabled="{!equals(v.driverEnableState, false)}"
+				                  label="{!$Label.c.GC_OCA_Driver_Licence_State}"
+				                  value="{!v.ocaOwner.Drivers_License_State__c}">
+					<option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+					<aura:iteration items="{!v.driverStateList}" var="state" indexVar="index">
+						<option value="{!state.Abbreviation__c}"
+						        selected="{!equals(v.ocaOwner.Drivers_License_State__c, state.Abbreviation__c)}">{!state.Name}</option>
+					</aura:iteration>
+				</lightning:select>
+			</aura:if>
+
+			<aura:if isTrue="{!equals(v.formSettings.Owner_of_Ownership_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_of_Ownership_Required__c}"
+				                 name="percentOwnership" min="0" type="number"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Percentage_Of_Ownership}"
+				                 value="{!v.ocaOwner.of_Ownership__c}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Years_as_Owner_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Years_as_Owner_Required__c}" name="yearsAsOwner"
+				                 min="0" type="number"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Years_As_Business_Owner}"
+				                 value="{!v.ocaOwner.Contact__r.Years_As_Owner__c}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Total_Net_Personal_Assets_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Total_Net_Personal_Assets_Required__c}"
+				                 name="totalNetAssets" min="0" type="number" formatter="currency"
+				                 label="{!$Label.c.GC_OCA_Total_Net_Personal_Liabilities}"
+				                 value="{!v.ocaOwner.Total_Net_Personal_Assets__c}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Total_Net_Liabilities_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Total_Net_Liabilities_Required__c}"
+				                 name="totalNetLiabilities" min="0" type="number" formatter="currency"
+				                 label="{!$Label.c.GC_OCA_Total_Net_Personal_Assets}"
+				                 value="{!v.ocaOwner.Total_Net_Personal_Liabilities__c}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Net_Worth_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Net_Worth_Required__c}" name="netWorth"
+				                 min="0" type="number" formatter="currency"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Net_Worth}"
+				                 value="{!v.ocaOwner.Net_Worth__c}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Annual_Income_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Annual_Income_Required__c}"
+				                 name="annualIncome" min="0" type="number" formatter="currency"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Annual_Income}"
+				                 value="{!v.ocaOwner.Annual_Income__c}"/>
+			</aura:if>
+		
+            
+  <aura:if isTrue="{!equals(v.formSettings.Owner_Home_Owner_Display__c,true)}">
+<div class="slds-form-element">
+    <label class="slds-checkbox_toggle slds-grid">
+      <span class="slds-form-element__label slds-m-bottom_none">{!$Label.c.GC_OCA_HomeOwner}</span>
+       <ui:inputCheckbox change="{!c.selectChange}"/>
+      <span id="toggle-desc" class="slds-checkbox_faux_container" aria-live="assertive">
+        <span class="slds-checkbox_faux"></span>
+        <span class="slds-checkbox_on">{!$Label.c.GC_OCA_YES}</span>
+        <span class="slds-checkbox_off">{!$Label.c.GC_OCA_NO}</span>
+      </span>
+    </label>
+  </div> 
+      <div aura:id="DivID" class="slds-hide">
+     <ul>
+        <li> <lightning:input aura:id="ocaRegistration" isTrue="{!equals(v.formSettings.Owner_Property_Value_Display__c,true)}"
+				                 name="propertyvalue"
+				                 min="0" type="number" formatter="currency"
+				                 label="{!$Label.c.GC_OCA_PropertyValue}"
+				                 value="{!v.ocaOwner.Property_Value__c}"/> 
+            <lightning:input aura:id="ocaRegistration" isTrue="{!equals(v.formSettings.Owner_Mortgage_Display__c,true)}"
+				                 name="mortagevalue"
+				                 min="0" type="number" formatter="currency"
+				                 label="{!$Label.c.GC_OCA_Mortgage }"
+				                 value="{!v.ocaOwner.Mortgage__c}"/>
+         </li>
+        
+            
+     </ul>  
+   </div>          
+		</aura:if> 
+
+        
+            
+			<h4>
+				{!$Label.c.GC_OCA_OwnerForm_BusinessAddress}
+			</h4>
+
+			
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Address_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Address_Required__c}" name="Address"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}"
+				                 value="{!v.ocaOwner.Contact__r.MailingStreet}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Owner_City_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration" required="{!v.formSettings.Owner_City_Required__c}"
+				                 name="City" label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}"
+				                 value="{!v.ocaOwner.Contact__r.MailingCity}"/>
+			</aura:if>
+            
+            <aura:if isTrue="{!equals(v.formSettings.Owner_State_Province_Display__c,true)}">
+				<lightning:select aura:id="ocaRegistration" name="country"
+				                  required="{!v.formSettings.Owner_State_Province_Required__c}"
+				                  label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}"
+				                  onchange="{!c.checkCountry}"
+				                  value="{!v.ocaOwner.Contact__r.MailingCountry}">
+					<option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+					<aura:iteration items="{!v.CountryList}" var="country" indexVar="index">
+						<option value="{!country.value}">{!country.label}</option>
+					</aura:iteration>
+				</lightning:select>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Owner_State_Province_Display__c,true)}">
+				<lightning:select aura:id="ownerState"
+				                  required="{!v.formSettings.Owner_State_Province_Required__c}"
+				                  name="State"
+				                  disabled="{!equals(v.enableState, false)}"
+				                  label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_State}"
+				                  value="{!v.ocaOwner.Contact__r.MailingState}">
+					<option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+					<aura:iteration items="{!v.stateList}" var="state" indexVar="index">
+						<option value="{!state.Abbreviation__c}"
+						        selected="{!equals(v.ocaOwner.Contact__r.MailingState, state.Abbreviation__c)}">{!state.Name}</option>
+					</aura:iteration>
+				</lightning:select>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Owner_Zip_Postal_Code_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Owner_Zip_Postal_Code_Required__c}"
+				                 name="PostalCode"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}"
+				                 value="{!v.ocaOwner.Contact__r.MailingPostalCode}"/>
+			</aura:if>
+            <aura:if isTrue="{!equals(v.formSettings.Owner_Previous_Home_address_display__c,true)}">
+<div class="slds-form-element">
+    <label class="slds-checkbox_toggle slds-grid">
+      <span class="slds-form-element__label slds-m-bottom_none">{!$Label.c.GC_Previous_Address}</span>
+       <ui:inputCheckbox change="{!c.selectChange2}"/>
+      <span id="toggle-desc" class="slds-checkbox_faux_container" aria-live="assertive">
+        <span class="slds-checkbox_faux"></span>
+        <span class="slds-checkbox_on">{!$Label.c.GC_OCA_YES}</span>
+        <span class="slds-checkbox_off">{!$Label.c.GC_OCA_NO}</span>
+      </span>
+    </label>
+  </div> 
+      <div aura:id="DivID2" class="slds-hide">
+     <ul>
+        <li> 
+            <lightning:input aura:id="ocaRegistration" isTrue="{!equals(v.formSettings.Owner_Previous_address_Street__c,true)}"
+				                 name="propertyvalue"
+				                 label="{!$Label.c.GC_OCA_Previous_Street}"
+				                 value="{!v.ocaOwner.Previous_Home_Street__c}"/> 
+            <lightning:input aura:id="ocaRegistration" isTrue="{!equals(v.formSettings.Owner_Previous_address_City__c,true)}"
+				                 name="mortagevalue"				                 
+				                 label="{!$Label.c.GC_OCA_Previous_City }"
+				                 value="{!v.ocaOwner.Previous_Home_City__c}"/>           
+            <lightning:select aura:id="ocaRegistration" 
+				                 name="countryvalue"				                 
+				                 label="{!$Label.c.GC_OCA_Previous_Country }"
+                              value="{!v.ocaOwner.Previous_Home_Country__c}" onchange="{!c.checkpreviousCountry}" >
+					<option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+					<aura:iteration items="{!v.CountryList}" var="country" indexVar="index">
+						<option value="{!country.value}">{!country.label}</option>
+					</aura:iteration>
+           </lightning:select>
+            <lightning:select aura:id="previousState" 
+				                 name="statevalue"	
+                                 disabled="{!equals(v.PreviousEnableState, false)}"								 
+				                 label="{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_State }"
+                               value="{!v.ocaOwner.Previous_Home_State__c}" >
+								 <option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+					<aura:iteration items="{!v.PreviousStateList}" var="state" indexVar="index">
+						<option value="{!state.Abbreviation__c}"
+						        selected="{!equals(v.ocaOwner.Previous_Home_State__c, state.Abbreviation__c)}">{!state.Name}</option>
+					</aura:iteration>
+             </lightning:select>
+                       
+            <lightning:input aura:id="ocaRegistration" isTrue="{!equals(v.formSettings.Owner_Previous_address_PostalCode__c,true)}"
+				                 name="mortagevalue"				                 
+				                 label="{!$Label.c.GC_OCA_Previous_PostalCode }"
+				                 value="{!v.ocaOwner.Previous_Home_Postal_Code__c}"/>
+         </li>
+        
+            
+     </ul>  
+   </div>          
+		</aura:if>     
+		</aura:if>
+
+		<aura:if isTrue="{! !v.isRunningUserOwner}">
+			<lightning:button label="{!$Label.c.GC_Remove_Owner}" onclick="{!c.removeOwner}" />
+		</aura:if>
+
+	</div>
+
+</aura:component>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Country_Field_for_Country</fullName>
+    <active>true</active>
+    <description>Require a value for Country Field if Country is not blank</description>
+    <errorConditionFormula>NOT(ISBLANK(Country__c)) &amp;&amp; ISBLANK(Country_Field__c)</errorConditionFormula>
+    <errorDisplayField>Country_Field__c</errorDisplayField>
+    <errorMessage>Please enter the API name for the field where Country is stored.</errorMessage>
+</ValidationRule>

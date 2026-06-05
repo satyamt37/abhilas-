@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_FPDAsset_Record</name>
+        <label>Check FPDAsset Record</label>
+        <locationX>562</locationX>
+        <locationY>196</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>If_Condition_Matched</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Asset__r.Full_Term_Repo__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Repo</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Asset__r.Purchase_Option__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Cat Value Option</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Asset__r.Purchase_Option__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Fair Market Value</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Notice_of_Sale</targetReference>
+            </connector>
+            <label>If Condition Matched</label>
+        </rules>
+    </decisions>
+    <description>Auto complete notice of sale process for repo machines</description>
+    <environments>Default</environments>
+    <interviewLabel>Auto complete notice of sale process for repo machines {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Auto complete notice of sale process for repo machines</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Notice_of_Sale</name>
+        <label>Create Notice of Sale</label>
+        <locationX>543</locationX>
+        <locationY>368</locationY>
+        <inputAssignments>
+            <field>Asset__c</field>
+            <value>
+                <elementReference>$Record.Asset__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Date_Requested__c</field>
+            <value>
+                <elementReference>$Record.Date_Requested__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Sale_Type__c</field>
+            <value>
+                <stringValue>Private</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Notice_of_Sale__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>15</locationX>
+        <locationY>50</locationY>
+        <connector>
+            <targetReference>Check_FPDAsset_Record</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>012F0000000rlI6IAI</stringValue>
+            </value>
+        </filters>
+        <object>Remarketing_Related_Activities__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

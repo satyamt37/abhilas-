@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X43343_BR_Assets</fullName>
+    <columns>NAME</columns>
+    <columns>Contract_Number__c</columns>
+    <columns>Account__c</columns>
+    <columns>Asset_Status__c</columns>
+    <columns>RECORDTYPE</columns>
+    <columns>Non_CFSC_Customer_First_Name__c</columns>
+    <columns>Sold_To_Address2__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>contains</operation>
+        <value>BR</value>
+    </filters>
+    <filters>
+        <field>Asset_Status__c</field>
+        <operation>equals</operation>
+        <value>TERMINATED</value>
+    </filters>
+    <filters>
+        <field>Last_Created_Case_Type__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>43343 - Asset/Contract Last Created Case</label>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Code_Short__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF((MID(Dealer_Code_del__c, 1,10) = &quot;0000CSMOD0&quot;), &quot;CS.MOD&quot;, 
+If (BEGINS(Dealer_Code_del__c, &apos;0000CS&apos;), &quot;CS.&quot; &amp; MID(Dealer_Code_del__c, 7,2), 
+If (BEGINS(Dealer_Code_del__c, &apos;009&apos;), MID(Dealer_Code_del__c, 3,4) &amp; &quot;.&quot; &amp; MID(Dealer_Code_del__c, 7,4), 
+IF((BEGINS(Dealer_Code_del__c, &apos;00&apos; ) &amp;&amp; MID(Dealer_Code_del__c, 8,3) = &apos;LKE&apos;) , (MID(Dealer_Code_del__c, 3,4) &amp; &quot;.&quot; &amp; MID(Dealer_Code_del__c, 7,4)), 
+IF((BEGINS(Dealer_Code_del__c, &apos;00&apos; ) &amp;&amp; MID(Dealer_Code_del__c, 7,4) = &apos;SARL&apos;), (MID(Dealer_Code_del__c, 3,4) &amp; &quot;.SARL&quot;), 
+IF((BEGINS(Dealer_Code_del__c, &apos;00&apos; ) &amp;&amp; MID(Dealer_Code_del__c, 8,3) = &apos;1LK&apos;), (MID(Dealer_Code_del__c, 3,5) &amp; &quot;.1LK&quot;), 
+IF((BEGINS(Dealer_Code_del__c, &apos;00&apos; ) &amp;&amp; MID(Dealer_Code_del__c, 8,3) = &apos;SLB&apos;), (MID(Dealer_Code_del__c, 3,4) &amp; &quot;.SLB&quot;), 
+IF((BEGINS(Dealer_Code_del__c, &apos;00&apos; ) &amp;&amp; MID(Dealer_Code_del__c, 8,3) = &quot;CVT&quot;), (MID(Dealer_Code_del__c, 3,4) &amp; &quot;.CVT&quot;), 
+IF((BEGINS(Dealer_Code_del__c, &apos;00&apos; ) &amp;&amp; MID(Dealer_Code_del__c, 8,3) = &quot;HCE&quot;), (MID(Dealer_Code_del__c, 3,4) &amp; &quot;.HCE&quot;), 
+IF((BEGINS(Dealer_Code_del__c, &apos;00&apos; ) &amp;&amp; MID(Dealer_Code_del__c, 7,4) = &quot;0001&quot;), (MID(Dealer_Code_del__c, 3,4) &amp; &quot;.0001&quot;), 
+IF((MID(Dealer_Code_del__c, 1,10) = &quot;0B290B0000&quot;), &quot;B290B&quot;, 
+IF ((MID(Dealer_Code_del__c, 1,10) = &quot;00E1401HCE&quot;), &quot;E140.1HCE&quot;,
+IF(BEGINS(Dealer_Code_del__c, &apos;00&apos;), MID(Dealer_Code_del__c, 3,4), SUBSTITUTE(MID(Dealer_Code_del__c, 2,5),&apos;0&apos;,&quot;&quot;) 
+)))))))))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Dealer Code Short</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

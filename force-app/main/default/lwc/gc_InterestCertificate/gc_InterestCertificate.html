@@ -1,0 +1,56 @@
+<template>
+    <template if:true={isSpinner}>
+		<div class="mainbox">
+			<c-gc_-c-a_-page-header title={label.GC_InterestCertificateLabel} button-title={label.btnLabel}
+				cat-card-url={contractListUrl}></c-gc_-c-a_-page-header>
+		</div>
+		<h3 class="title" style="font-size: 28px">
+			<lightning-formatted-text class="strong" value={label.contractName}></lightning-formatted-text> -
+			<lightning-formatted-text class="strong" value={accName}></lightning-formatted-text>
+		</h3>
+		<h4 class="company" style="font-size: 18px;text-transform:capitalize">
+			<lightning-formatted-text class="slds-m-bottom_medium" value={label.accountName}></lightning-formatted-text>
+			- <lightning-formatted-text value={accNumber}></lightning-formatted-text>
+		</h4>
+	</template>
+	<br>
+	 <lightning-card>
+		<div class="slds-p-left_medium"><b>{label.GC_Select_Financial_Year}</b></div>
+    <div class="slds-p-around_medium">
+        <h2 class="slds-p-bottom_small">{label.GC_InterestCertificate_Header}</h2>
+		<div class='selectorStyle sids-p-top_small'>
+    		<lightning-combobox
+				name="year"
+				label={label.GC_Financial_Year}
+				class="null-value"
+				value={selectedYear}
+				required="true"
+				placeholder={label.GP_None}
+				options={yearOptions}
+				onchange={handleChange}>
+			</lightning-combobox>
+		</div>	
+		<div>
+			<template if:true={generatingLetter}>
+				<lightning-button class="generateButton" variant="brand" label={label.Loading} title={label.Loading} disabled="true">
+                </lightning-button>
+			</template>
+			<template if:false={generatingLetter}>
+				<lightning-button class="generateButton" variant="brand" label={label.GP_Generate_Letter} title={label.GP_Generate_Letter} disabled={disableGenerateButton}
+                        onclick={generateLetter}>
+                </lightning-button>
+				<div class="slds-p-top_medium slds-p-bottom_small"><p>{label.GC_Interest_Certificate_Description}</p></div>
+			</template>
+		</div>
+			<template if:true={pdfurl}>
+				<div><h2>{label.GC_InterestCertificateLabel}</h2></div>
+				<div>
+					<lightning-button class="generateButton" variant="neutral" label={label.GC_InterestCertificateLabel} title={label.GC_InterestCertificateLabel} icon-name="utility:download"
+                        onclick={openLetter}>
+                	</lightning-button>
+				</div>
+				<div class="slds-p-top_medium"><p>{label.Tax_latter_description}</p></div>
+			</template>
+    </div>
+	</lightning-card>
+</template>

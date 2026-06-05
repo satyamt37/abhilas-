@@ -1,0 +1,48 @@
+<template>
+<template if:true={showModal}>
+<div class="slds-backdrop"></div>
+<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+<div class="slds-modal__container">
+    <lightning-modal-header label="Upload Documents"></lightning-modal-header>
+    <lightning-modal-body>
+        <div style="padding-left: 10px;padding-right: 10px;">
+    <p>{label.GC_CVA_FileuploadTitle}</p><br/>
+    <template if:false={fileExist}>
+        <div class="largestyle">
+    <lightning-file-upload   name="fileUploader" accept={acceptedFormats} record-id={recordId} onuploadfinished={handleUploadFinished}
+        style="text-align:center;" class="file-selector-large"></lightning-file-upload>
+    </div>
+    </p>{label.GC_CVA_SupportFileType}</p>
+    <p>{label.GC_CVA_Max_Upload}</p>
+    </template> 
+    <template if:true={fileExist}>
+        <div id="fileUpload" class="c-gc_cva_fileupload_gc_cva_fileupload"> 
+
+            <lightning-datatable class=""
+            key-field="documentId"
+            data={files}
+            columns={columns}
+            hide-checkbox-column
+            onrowaction={handleRowAction} 
+            hide-table-border="true"
+        ></lightning-datatable>
+        </div>
+    </template>
+</div>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+    <div class="  slds-grid slds-gutters slds-grid_align-end  ">
+        <div class="slds-col">
+        <lightning-button class="black-button" variant="brand" label="Cancel" onclick={cancel}></lightning-button>
+        </div>
+        <div class="slds-col">
+        <lightning-button variant="brand" label="Done" class="next-button document-button" onclick={hide} disabled={disableButton}></lightning-button>
+        </div>
+    </div>
+    </lightning-modal-footer>
+</div>
+
+</section>
+<div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+</template>

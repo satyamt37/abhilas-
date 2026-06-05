@@ -1,0 +1,38 @@
+<aura:component controller="LEX_NewCaseAssetsController" implements="force:lightningQuickAction,force:hasRecordId" access="global" >
+	<aura:attribute name="recordId" type="string"/>
+    <aura:attribute name="assetColumns" type="List" access="private"/>
+    <aura:attribute name="activeCaseAssets" type="List" access="private"/>
+    <aura:attribute name="inactiveCaseAssets" type="List" access="private"/>
+    <aura:attribute name="selectedItems" type="List" access="private"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+	<aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowSelected}"/>
+    
+    <lightning:button aura:id="save" variant="brand"
+                          label="Save" title="Save"
+                          onclick="{!c.buttonHandler}"/>
+    
+    <c:GC_CC_DataTableClientSide aura:id="active"
+					HideCheckboxColumn="false"
+                    keyField="ID"
+                    ShowSearch="false"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="Active Assets"
+					pagesize="10"
+					Columns="{!v.assetColumns}"
+					Data="{!v.activeCaseAssets}"
+			/>
+    
+    <c:GC_CC_DataTableClientSide aura:id="inactive"
+					HideCheckboxColumn="false"
+                    keyField="ID"
+                    ShowSearch="false"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="Inactive Assets"
+					pagesize="10"
+					Columns="{!v.assetColumns}"
+					Data="{!v.inactiveCaseAssets}"
+			/>
+</aura:component>

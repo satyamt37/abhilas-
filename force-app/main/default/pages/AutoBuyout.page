@@ -1,0 +1,21 @@
+<apex:page standardController="Auto_Buyout__c" renderAs="pdf" applyBodyTag="false">
+    <head>
+        <style> 
+            body { font-family: 'Arial Unicode MS'; }
+            .companyName { font: bold 30px; color: red; }  
+        </style>
+    </head>
+    <body>
+        <center>
+        <h1>Auto Buyout</h1>
+     
+        <apex:panelGrid columns="1" width="100%">
+<apex:outputText value="{!Auto_Buyout__c.Good_Through_Date__c}" styleClass="Good Through Date"/>
+<apex:outputText value="{!Auto_Buyout__c.Amount__c}" styleClass="Buyout Amount"/>
+<apex:outputText value="{!Auto_Buyout__c.Late_Charges__c}" styleClass="Late Charges"/>
+            <apex:outputText value="{!NOW()}"></apex:outputText>
+        </apex:panelGrid>
+        </center>
+    </body>
+    
+ </apex:page>

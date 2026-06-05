@@ -1,0 +1,110 @@
+<template>
+     <h1 class="Heading1 slds-p-left_x-large">
+		{label.GC_NewCreditApplication}
+	</h1> 
+
+    <!--c-g-c_-o-c-a-landing_-dual></c-g-c_-o-c-a-landing_-dual-->
+    <div class={sldsSectionMargin}>
+        <div class="slds-grid slds-wrap">
+            <div class={sldsSizeDivClass1}>
+                <div class={sldsColumnMargin}>
+                    <div class="slds-grid">
+                        <div class={sldsColumnMargin}>
+                            <div class={sldsPaddingDivClass}>
+                                <p class={numberFormat}>{label.GC_OCA_One}</p>
+                            </div>
+                        </div>
+                        <div class={sldsColumnMargin2}>
+                            <div>
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Header1} class="slds-text-title_bold slds-text-heading_small"></lightning-formatted-rich-text>
+                            </div>             
+                            <template lwc:if={showIdvVerificationBanner}>
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Text1idv}></lightning-formatted-rich-text>
+                                <div>
+                                    <br/>
+                                    <lightning-formatted-rich-text value={label.GC_OCA_IDv_Verification_Banner} class="slds-text-heading_small slds-text-title_bold"></lightning-formatted-rich-text>
+                                </div>
+                            </template>
+                            <template lwc:else>
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Text1}></lightning-formatted-rich-text>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class={sldsSizeDivClass1}>
+                <div class={sldsColumnMargin}>
+                    <div class="slds-grid">
+                        <div class={sldsColumnMargin}>
+                            <div class={sldsPaddingDivClass}>
+                                <p class={numberFormat}>{label.GC_OCA_Two}</p>
+                            </div>
+                        </div>
+                        <div class={sldsColumnMargin2}>
+                            <div>
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Header2} class="slds-text-title_bold slds-text-heading_small"></lightning-formatted-rich-text>
+                            </div>
+                            <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Text2}></lightning-formatted-rich-text>            
+                        </div>
+                    </div>    
+                </div>
+            </div>
+            <div class={sldsSizeDivClass1}>
+                <div class={sldsColumnMargin}>
+                    <div class="slds-grid">
+                        <div class={sldsColumnMargin}>
+                            <div class={sldsPaddingDivClass}>
+                                <p class={numberFormat}>{label.GC_OCA_Three}</p>
+                            </div>
+                        </div>
+                        <div class={sldsColumnMargin2}>
+                            <div>
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Header3} class="slds-text-title_bold slds-text-heading_small"></lightning-formatted-rich-text>
+                            </div>
+                            <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Text3}></lightning-formatted-rich-text>            
+                        </div>
+                    </div>    
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="slds-p-left_x-large">
+        <h2 class="Heading2 slds-p-bottom_small">
+			{label.GC_OCA_PilotDealer}
+	</h2>
+    <lightning-formatted-rich-text
+			   value={label.GC_OCA_PilotDealerInterest}></lightning-formatted-rich-text>
+    <br/>
+    <div class ={sldsSizeFormat}>
+    <c-gc_oca_dealer-search
+										class="check_Dealer_valid"
+
+										ondealerselected={handleDealerSelected}
+										name="Dealer_Search"
+										required="true"
+										dealer_required ="true"
+										dealer_placeholder={label.GC_OCA_Dealer_Info}
+										onchange={handleChange}
+										variant="brand"
+										fieldlabel={label.GC_OCA_Dealer_Info}	>							
+									</c-gc_oca_dealer-search>
+                                    </div>
+    
+</div>
+    <!--ul class="slds-p-bottom_small slds-p-left_large slds-p-top_small">
+        <template for:each={pilotDealers} for:item="dealer">
+            <li key={dealer.Id}>{dealer.Dealer_Name__c}</li>
+        </template>
+    </ul-->
+    <!--lightning-radio-group name="radioGroup"
+                          options={dealerOptions}
+                          value={dealerPilotConfirmation}
+                          type="radio"
+                          onchange={handleDealerConfirmation}></lightning-radio-group-->
+
+    <div class="slds-grid slds-wrap slds-m-top_medium">
+			<div class="slds-col slds-size_1-of-1 slds-text-align_right">
+				<lightning-button label="Continue" class="custom-button slds-m-top_medium" onclick={continuePilotDealer} variant="brand"></lightning-button>
+            </div>
+    </div>
+</template>

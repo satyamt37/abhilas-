@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X1MM_Customer_Accounts_GMF</fullName>
+    <columns>Account_Manager__c</columns>
+    <columns>PARENT_NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CCAN__c</columns>
+    <columns>ACCOUNT.ADDRESS1_CITY</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>Cust_Number_of_Contracts__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Total_Original_Financed_Amt__c</columns>
+    <columns>Customer_Since__c</columns>
+    <columns>CIC_Code__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Customer_Account_Type</value>
+    </filters>
+    <filters>
+        <field>SHARING_CMF__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>2) GMF Accts</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>CFSARLGMFExecutives</group>
+        <group>CatMiningFinance</group>
+        <roleAndSubordinates>NA_Eastern_Region</roleAndSubordinates>
+    </sharedTo>
+</ListView>

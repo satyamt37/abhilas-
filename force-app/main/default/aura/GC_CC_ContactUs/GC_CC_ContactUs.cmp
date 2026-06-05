@@ -1,0 +1,145 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    7/16/18
+ - @group 
+ -
+ - @description
+ - Modified: https://help.salesforce.com/articleView?id=000247349&type=1
+ - Known Issue: https://success.salesforce.com/issues_view?id=a1p3A0000008gM8QAI&title=live-agent-chat-is-blocked-in-community-templates-with-locker-service
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 7/16/18     dbacher          
+ -->
+ <aura:component description="GC_ContactUs" controller="GC_CC_ContactUsController"
+ implements="forceCommunity:availableForAllPageTypes" access="global">
+<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.doInit}"/>
+
+<aura:attribute name="isGuestUser" type="Boolean" access="private" default="true"
+	 description="Is the current user a guest user" />
+<aura:attribute name="supportPhoneNumber" type="String" access="private" default=""
+	 description="Support phone number displayed"/>
+<aura:attribute name="retailSupportPhone" type="String"/>
+<aura:attribute name="cardSupportPhone" type="String"/>
+<aura:attribute name="retailSupportPhoneLink" type="String"/>
+<aura:attribute name="cardSupportPhoneLink" type="String"/>
+
+
+<aura:attribute name="CatVantageSupportPhoneLink" type="String"/>
+<aura:attribute name="CatVantageSupportPhone" type="String"/>
+
+<aura:attribute name="hascatvantageenabled" type="String"/>
+
+
+<aura:attribute name="hasCatCard" type="boolean" default="false"/>
+<aura:attribute name="isInternalUser" type="boolean" default="false"/>
+<!--<aura:attribute name="deploymentUrl" type="String"
+	 description="Live Agent deployment URL"/>
+<aura:attribute name="endpointUrl" type="String"
+	 description="Live Agent endpoint URL"/>
+<aura:attribute name="organizationId" type="String"
+	 description="Salesforce organization id" />
+<aura:attribute name="deploymentId" type="String"
+	 description="Live Agent deployment id" />
+<aura:attribute name="chatButtonId" type="String"
+	 description="Live Agent chat button id" />
+<aura:attribute name="userSessionData" type="Boolean" default="true"
+	 description="Send user session data to the new chat"/>
+<aura:attribute name="contact" type="Object"
+	 description="Contact record for the running community user"/>
+<aura:attribute name="isValidInput" type="Boolean" default="false" />
+<aura:attribute name="previousIsLiveAgentOnline" type="Boolean" default="false"/>
+<aura:attribute name="isLiveAgentOnline" type="Boolean" default="false"/>
+<aura:attribute name="isLoginDomain" type="Boolean" default="false"/>
+
+<aura:handler name="scriptLoaded" event="c:GC_CC_ScriptWrapperEvent" action="{!c.initChat}" />
+<c:GC_CC_ScriptWrapper paramURL="{!v.deploymentUrl}"/>  -->
+
+<!--<div> -->
+<h4 class="slds-text-title_caps slds-text-heading_small" style="padding-left:10px;">{!$Label.c.GC_GetInTouch}</h4> 
+<aura:if isTrue="{! !v.isGuestUser}">
+<!--<aura:if isTrue="{! v.isValidInput}">
+ <div aura:id="btONline" id="btONline" class="slds-border_bottom slds-m-horizontal_small slds-p-vertical_small toggle">
+	 <lightning:icon size="small" iconName="utility:chat" alternativeText="{!$Label.c.GC_ChatWithSupport}"/>
+	 <a onclick="{!c.startChat}"><span class="slds-p-left_small">{!$Label.c.GC_ChatWithSupport}</span></a>
+ </div>
+ <div aura:id="btOFFline" id="btOFFline"/>
+</aura:if> -->
+
+<div class="slds-m-horizontal_small slds-p-vertical_small">
+ <lightning:icon size="small" iconName="utility:email" alternativeText="{!$Label.c.GC_SendUsAnEmail}"/>
+ <a onclick="{!c.goToContactSupport}"><span class="slds-p-left_small">{!$Label.c.GC_SendUsAnEmail}</span></a>
+</div>
+
+<!--<div class="slds-border_bottom slds-m-horizontal_small slds-p-vertical_small">
+ <lightning:icon size="small" iconName="utility:call" alternativeText="{!$Label.c.GC_CallUs}"/>-->
+ <!--princmr - Added tel: to configure phone num to dial for mobile app -->
+ <!--<a href="{! 'tel:' + v.supportPhoneNumber}"><span class="slds-p-left_small">{! format($Label.c.GC_CallUs, v.supportPhoneNumber)}</span></a>
+</div>
+
+ <aura:set attribute="else">
+ <div class="slds-border_bottom slds-m-horizontal_small slds-p-vertical_small">
+ <aura:if isTrue="{! !v.isLoginDomain}">
+	 <a href="gc-globalcontact"><span class="slds-p-left_small">{!$Label.c.GP_ContactUS}</span></a>
+	 <aura:set attribute="else">
+		 <a href="../gc-globalcontact"><span class="slds-p-left_small">{!$Label.c.GP_ContactUS}</span></a>
+	 </aura:set>
+ </aura:if>
+ </div>
+</aura:set>
+</aura:if>
+-->    
+    
+    <h4 class="slds-text-heading_small slds-m-horizontal_x-small slds-m-top_medium">{!$Label.c.Call_us}</h4>
+    <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+        <div class="slds-m-vertical_medium slds-grid slds-wrap"> 
+            
+            <!-- {!$Label.c.GC_LeaseLoanInquiries} &emsp; <a href="{! 'tel:' + v.retailSupportPhoneLink}"><span class="slds-p-left_small">{!v.retailSupportPhone}</span></a> -->
+			<!-- {!$Label.c.GC_LeaseLoanInquiries} &emsp; <ui:outputURL value="{! 'tel:' + v.retailSupportPhoneLink}" label="{!v.retailSupportPhone}"/> -->
+            <div class="slds-col slds-size_1-of-2">
+				{!$Label.c.GC_LeaseLoanInquiries}
+			</div>
+			<div class="slds-col slds-size_1-of-2">
+				<ui:outputURL value="{! 'tel:' + v.retailSupportPhoneLink}" label="{!v.retailSupportPhone}"/>
+			</div>
+
+            <aura:if isTrue="{!v.hasCatCard || v.isInternalUser}">
+                <br/><br/>
+            	<!-- {!$Label.c.GC_CatCardInquiries} &emsp;&emsp; <a href="{! 'tel:' + v.cardSupportPhoneLink}"><span class="slds-p-left_small">{!v.cardSupportPhone}</span></a> -->
+				<!-- {!$Label.c.GC_CatCardInquiries} &emsp; <ui:outputURL value="{! 'tel:' + v.cardSupportPhoneLink}" label="{!v.cardSupportPhone}"/> -->
+				<div class="slds-col slds-size_1-of-2">
+					{!$Label.c.GC_CatCardInquiries}
+				</div>
+				<div class="slds-col slds-size_1-of-2">
+					<ui:outputURL value="{! 'tel:' + v.cardSupportPhoneLink}" label="{!v.cardSupportPhone}"/>
+				</div>
+			</aura:if>
+
+			<aura:if isTrue="{!v.hascatvantageenabled || v.isInternalUser}">
+                <br/><br/>
+            	<!-- {!$Label.c.GC_CatCardInquiries} &emsp;&emsp; <a href="{! 'tel:' + v.cardSupportPhoneLink}"><span class="slds-p-left_small">{!v.cardSupportPhone}</span></a> -->
+				<!-- {!$Label.c.GC_RR_Cat_Vantage}: &emsp; <ui:outputURL value="{! 'tel:' + v.CatVantageSupportPhoneLink}" label="{!v.CatVantageSupportPhone}"/> -->
+				<div class="slds-col slds-size_1-of-2">
+					{!$Label.c.GC_RR_Cat_Vantage}:
+				</div>
+				<div class="slds-col slds-size_1-of-2">
+					<ui:outputURL value="{! 'tel:' + v.CatVantageSupportPhoneLink}" label="{!v.CatVantageSupportPhone}"/>
+				</div>
+			</aura:if>
+            
+            <!--{!$Label.c.GC_LeaseLoanInquiries} &emsp; <lightning:formattedPhone value="{!v.retailSupportPhone}"/>
+        	<br/><br/>
+            <aura:if isTrue="{!v.hasCatCard || v.isInternalUser}">
+                {!$Label.c.GC_CatCardInquiries} &emsp;&emsp; <lightning:formattedPhone value="{!v.cardSupportPhone}"/>
+            </aura:if>-->
+        </div>
+    </div>
+
+    
+    
+
+</aura:if>
+
+</aura:component>

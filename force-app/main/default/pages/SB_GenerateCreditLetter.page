@@ -1,0 +1,52 @@
+<apex:page standardController="SB_Credit_Letter__c" extensions="SB_CreditLetterController">
+
+<apex:pageMessages />
+	
+	<apex:form >
+		<apex:pageBlock title="{!$Label.Credit_Letters}">
+			<apex:commandlink value="{!$Label.Back_to_Credit}" action="{!GoToCredit}" />
+			<apex:pageBlockSection title="" columns="1" showHeader="False">
+				<apex:pageBlockSectionItem >
+					<apex:outputPanel >
+						<apex:selectList value="{!selectedLetterType}" size="1" style="width:300px">
+							<apex:actionSupport event="onchange" rerender="detailPanel" />
+							<apex:selectOptions value="{!LetterType}" />
+						</apex:selectList> &nbsp;
+						
+						<apex:commandButton value="{!$Label.generate_letter}" title="" action="{!generateLetter}"></apex:commandButton>
+						
+						<apex:pageBlockSection title="" columns="1" showHeader="false">
+							<apex:outputPanel >&nbsp;</apex:outputPanel>
+						</apex:pageBlockSection>
+						
+						<apex:outputPanel id="detailPanel">
+							
+						</apex:outputPanel>
+						
+						<apex:pageBlockSection title="" columns="1" showHeader="false">
+							<apex:outputPanel >&nbsp;</apex:outputPanel>
+						</apex:pageBlockSection>
+						
+						<apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!ContainsLetterList}">
+							<apex:pageBlockTable value="{!LetterList}" var="ll">
+								<apex:column headerValue="{!$Label.letter_type}">
+									<apex:outputLink value="javascript:void(0);"
+										onClick="JavaScript:window.open('{!JSENCODE(ll.link)}','Letter','width=800,height=750,left=150,top=200,toolbar=0,status=1,');">{!ll.letter.Letter_Type__c}
+									</apex:outputLink>
+							</apex:column>
+							
+							<apex:column headerValue="{!$Label.letter_date}">
+							
+								<apex:outputField value="{!ll.letter.createddate}"></apex:outputField>
+							
+							</apex:column>
+						</apex:pageBlockTable>
+					</apex:pageBlockSection>
+						
+					</apex:outputPanel>
+				</apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+		</apex:pageBlock>
+	</apex:form>
+
+</apex:page>

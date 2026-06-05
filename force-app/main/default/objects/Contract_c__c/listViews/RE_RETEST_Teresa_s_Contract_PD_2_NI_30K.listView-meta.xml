@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RE_RETEST_Teresa_s_Contract_PD_2_NI_30K</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 and 5</booleanFilter>
+    <columns>Unison_Dealer__c</columns>
+    <columns>Branch_Code__c</columns>
+    <columns>CCAN__c</columns>
+    <columns>Account__c</columns>
+    <columns>NAME</columns>
+    <columns>Max_Past_Due__c</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Bank_Name__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Max_Past_Due__c</field>
+        <operation>greaterThan</operation>
+        <value>2</value>
+    </filters>
+    <filters>
+        <field>Branch_Code__c</field>
+        <operation>contains</operation>
+        <value>L N</value>
+    </filters>
+    <filters>
+        <field>Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>CNY 30000</value>
+    </filters>
+    <filters>
+        <field>Max_Past_Due__c</field>
+        <operation>notContain</operation>
+        <value>Non</value>
+    </filters>
+    <filters>
+        <field>Max_Past_Due__c</field>
+        <operation>notContain</operation>
+        <value>current</value>
+    </filters>
+    <label>TEST4 Teresa&apos;s Contracts View PD&gt;2NI&gt;30K</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>CCFLDealerWTC</group>
+    </sharedTo>
+</ListView>

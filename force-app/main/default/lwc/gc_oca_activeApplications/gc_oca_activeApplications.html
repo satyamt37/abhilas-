@@ -1,0 +1,162 @@
+<template>
+    <section class="slds-p-around_medium">
+        <template lwc:if={isLoading}>
+       
+        </template>
+        <template lwc:else>
+            <h2 class="slds-text-heading_small slds-m-bottom_small">{label.GC_OCA_ActiveApplication}</h2>
+            <div class="slds-box slds-box_border slds-box_x-small slds-m-bottom_small">
+                <!-- Reference Section -->
+                <div class="slds-m-around_small">
+                    <p class="slds-text-title_bold">
+                        <a href="#" class="slds-truncate" style="pointer-events: none;">
+                            {label.GC_INS_Reference}:&nbsp;{oca.Name}
+                        </a>
+                    </p>
+                    <div>
+                        <span class="slds-text-title_bold">{label.GC_OCA_Application_Type}:&nbsp;</span>
+                        <span>{applicationType}</span>
+                    </div>
+                    <div>
+                        <span class="slds-text-title_bold">{label.GC_CA_LastSavedLabel}&nbsp;</span>
+                        <span>{dateLastModifiedFormat}</span>
+                    </div>
+                </div>
+                <hr class="slds-m-around_none slds-p-around_none" />
+
+                <!-- Progress Section -->
+                <div class="slds-m-around_small">
+                    <div>
+                        <span class="slds-text-title_bold">{label.GC_OCA_CurrentProgress}:&nbsp;</span>
+                        <span>{currentProgress}</span>
+                    </div>
+                    <div>
+                        <span class="slds-text-title_bold">{label.GC_OCA_PaperApp_Next_Step}&nbsp;</span>
+                        <span>{nextStep}</span>
+                    </div>
+                    <!-- Status Message -->
+                    <div class="slds-m-vertical_small">
+                        <div class="slds-grid slds-gutters slds-grid_vertical-align-end slds-grid_align-spread">
+                            <div class="slds-col">
+                                <template lwc:if={continueBtnExist}>
+                                    <span>
+                                         {label.GC_OCA_CoApplicantNotExistHeader} 
+                                    </span> <br> <br>
+                                    <button
+                                        class="slds-button_brand slds-p-vertical_x-small slds-p-horizontal_xx-large"
+                                        onclick={continueApplication}>
+                                        {label.GC_OCA_Land_Continue}
+                                    </button>
+                                </template>
+                                <template lwc:else>
+                                    <span class="slds-text-title_bold">
+                                        {label.GC_OCA_CoApplicantExistHeader}
+                                    </span>
+                                </template> <br>
+                            </div>
+                            <div class="slds-col">
+                                <a class="slds-text-link" onclick={deleteApplication}>
+                                    {label.GC_OCA_DeleteApplication}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Co-Applicants -->
+                <template if:true={isCoApplicantExist}>
+                    <template for:each={localOwners} for:item="owner">
+                        <div key={owner.Id}>
+                            <hr class="slds-m-around_none slds-p-around_none" />
+                            <div class="slds-m-around_small">
+                                <div class="slds-m-top_small slds-m-bottom_x-small">
+                                    <span class="slds-text-title_bold">{label.GC_OCA_Coapp_Header}</span>
+                                </div>
+                                <div class="slds-grid slds-gutters slds-grid_vertical-align-end">
+                                    <div class="slds-col slds-size_7-of-12">
+                                        <div class="slds-grid">
+                                            <!-- Avatar -->
+                                            <div class="slds-col slds-size_2-of-12">
+                                                <span class="slds-avatar slds-avatar_circle slds-avatar_medium">
+                                                    <img src={avatarUrl} alt="User" />
+                                                </span>
+                                            </div>
+                                            <!-- Co-Applicant Info -->
+                                            <div class="slds-col">
+                                                <div class="slds-text-title_bold">{owner.Contact__r.Name}</div>
+                                                <template lwc:if={owner.isEditMode}>
+                                                    <input 
+                                                        type="email" 
+                                                        class="slds-input" 
+                                                        placeholder="Enter your email" 
+                                                        value={owner.Business_Email__c}
+                                                        data-ownerid={owner.Id}
+                                                        name={owner.Id}
+                                                        required
+                                                    />
+                                                </template>
+                                                <template lwc:else>
+                                                    <div>{owner.Business_Email__c}</div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-col slds-size_5-of-12">
+                                        <div class="slds-float_right">
+                                            <template lwc:if={owner.isEditMode}>
+                                                <button class="slds-button_reset slds-text-link" onclick={saveEmail} data-ownerid={owner.Id}>
+                                                    {label.GC_OCA_CA_Save_Email}
+                                                </button>
+                                                <button class="slds-button_reset slds-text-link slds-p-left_medium" onclick={cancelEmailUpdate} data-ownerid={owner.Id}>
+                                                    {label.GC_OCA_Button_Label_Cancel}
+                                                </button>
+                                            </template>
+                                            <template lwc:else>
+                                                <button class="slds-button_reset slds-text-link" onclick={editEmail} data-ownerid={owner.Id}>
+                                                    {label.GC_OCA_CA_Edit_Email} 
+                                                </button>
+                                                <button class="slds-button_reset slds-text-link slds-p-left_medium" 
+                                                    onclick={handleResendEmail} 
+                                                    data-ownername={owner.name} 
+                                                    data-owneremail={owner.Business_Email__c} 
+                                                    data-ownerid={owner.Id}
+                                                    >
+                                                    {label.GC_OCALand_ResendEmail}
+                                                </button>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+            </div>
+
+        <!-- Resend Modal -->
+        <div class={backdropClass}></div>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true" aria-describedby="modal-content-id-2" class={modalClass}>
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">
+                   {label.GC_OCALand_ResendEmail}
+                </h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <p>
+                   {label.GC_OCALand_ConfirmResendEmail}
+                </p>
+            </div>
+            <footer class="slds-modal__footer">
+               <button class="slds-button buttonCap slds-button_outline-brand" onclick={closeResendModal}>
+                   {label.GP_No}
+               </button>
+               <button class="slds-button buttonCap slds-button_brand" onclick={resendEmail}>
+                   {label.GP_Yes}
+               </button>
+            </footer>
+        </div>
+   </section>
+        </template>
+    </section>
+</template>

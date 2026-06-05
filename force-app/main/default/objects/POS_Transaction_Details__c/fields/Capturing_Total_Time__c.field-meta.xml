@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Capturing_Total_Time__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    ISPICKVAL(Batch_Status__c, &quot;Capturing&quot;)
+    &amp;&amp;
+    NOT(ISBLANK(Capturing_Start_Time__c)),
+    FLOOR((NOW() - Capturing_Start_Time__c) * 24),
+    0
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Capturing Total Time</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

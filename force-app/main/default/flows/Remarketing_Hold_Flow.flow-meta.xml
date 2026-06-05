@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>54.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Assign the RM Asset Status Value to Sales Hold</description>
+        <name>Assign_RM_Asset_Status</name>
+        <label>Assign RM Asset Status</label>
+        <locationX>50</locationX>
+        <locationY>695</locationY>
+        <assignmentItems>
+            <assignToReference>Get_FPD_Asset_Record.RM_Asset_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Sales Hold</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_FPD_Asset</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Clear_Hold_by_legal</name>
+        <label>Clear Hold by legal</label>
+        <locationX>314</locationX>
+        <locationY>695</locationY>
+        <assignmentItems>
+            <assignToReference>Get_FPD_Asset_Record.RM_Asset_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_FPD_Asset</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Clear the RM Asset Status Value</description>
+        <name>Clear_RM_Asset_Status</name>
+        <label>Clear RM Asset Status</label>
+        <locationX>578</locationX>
+        <locationY>695</locationY>
+        <assignmentItems>
+            <assignToReference>Get_FPD_Asset_Record.RM_Asset_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_FPD_Asset</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_for_Record_Type</name>
+        <label>Check for Record Type</label>
+        <locationX>578</locationX>
+        <locationY>335</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Label_Check_for_Record_Type</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hold by Legal</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Sales Hold</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_FPD_Asset_Record</targetReference>
+            </connector>
+            <label>Label Check for Record Type</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Decision to check to see if the Release Hold is Checked or Not</description>
+        <name>Check_Release_Hold</name>
+        <label>Check Release Hold</label>
+        <locationX>314</locationX>
+        <locationY>575</locationY>
+        <defaultConnector>
+            <targetReference>Clear_RM_Asset_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Checked Release Hold</defaultConnectorLabel>
+        <rules>
+            <name>Unchecked_Release_Hold</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Release_Sales_Hold__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Sales Hold</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_RM_Asset_Status</targetReference>
+            </connector>
+            <label>Unchecked Release Hold</label>
+        </rules>
+        <rules>
+            <name>Hold_by_legal</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Hold by Legal</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Release_Hold_by_Legal__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Clear_Hold_by_legal</targetReference>
+            </connector>
+            <label>Hold by legal</label>
+        </rules>
+    </decisions>
+    <description>Flow for the Remarketing Hold - Sales Hold Process - ALM3413</description>
+    <interviewLabel>Remarketing Hold Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Remarketing Hold Flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Get the associated FPD Asset Record</description>
+        <name>Get_FPD_Asset_Record</name>
+        <label>Get FPD Asset Record</label>
+        <locationX>314</locationX>
+        <locationY>455</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Release_Hold</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>FPDAssetID</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Asset__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>RM_Asset_Status__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Update the FPD Asset Record associated with the New RM Asset Status Value</description>
+        <name>Update_FPD_Asset</name>
+        <label>Update FPD Asset</label>
+        <locationX>314</locationX>
+        <locationY>911</locationY>
+        <inputReference>Get_FPD_Asset_Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_for_Record_Type</targetReference>
+        </connector>
+        <object>Remarketing_Hold__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>700</triggerOrder>
+    <variables>
+        <description>ID of the associated FPD Asset</description>
+        <name>FPDAssetID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <elementReference>$Record.Asset__c</elementReference>
+        </value>
+    </variables>
+    <variables>
+        <name>RecordTypeName</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>The RM Asset Status field of the Associated Asset</description>
+        <name>RMAssetStatus</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <elementReference>$Record.Asset__r.RM_Asset_Status__c</elementReference>
+        </value>
+    </variables>
+</Flow>

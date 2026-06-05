@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Other_competitor_name_is_must_be_blank</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(RecordType.Name  = &apos;Standard Opportunity Record Type&apos;  , !ISBLANK(Other_Competitor_Name__c),
+OR(!CONTAINS(UPPER(Competitor_Name__r.Name), &apos;OTHER&apos;), ISBLANK( Competitor_Name__r.Name )))</errorConditionFormula>
+    <errorDisplayField>Other_Competitor_Name__c</errorDisplayField>
+    <errorMessage>Please do not enter anything in this field unless you have chosen Other above.</errorMessage>
+</ValidationRule>

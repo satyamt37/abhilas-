@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Time_Until_Schedule__c</fullName>
+    <description>Formula field based on schedule_command__c which calculates how much time (in hours) is remaining until machine is set to have action taken. Used by the Visionlink scheduler which will kick off the disable process once the time remaining counts down to 0.</description>
+    <externalId>false</externalId>
+    <formula>(Schedule_Command__c - NOW()) * 24</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Formula field based on schedule_command__c which calculates how much time (in hours) is remaining until machine is set to have action taken. Used by the Visionlink scheduler which will kick off the disable process once the time remaining counts down to 0.</inlineHelpText>
+    <label>Time Until Schedule</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>3</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Approved_Amount_Req_w_Stage_Approved</fullName>
+    <active>true</active>
+    <description>Amount Approved is required from Stage Approved and all Stages following</description>
+    <errorConditionFormula>AND(ISBLANK(Amount_Approved__c),(OR(ISPICKVAL(Interaction_Stage__c, &quot;Approved&quot;),ISPICKVAL(Interaction_Stage__c, &quot;Closing Docs&quot;), ISPICKVAL(Interaction_Stage__c, &quot;Funded&quot;))))</errorConditionFormula>
+    <errorDisplayField>Amount_Approved__c</errorDisplayField>
+    <errorMessage>Please specify the Approved Amount</errorMessage>
+</ValidationRule>

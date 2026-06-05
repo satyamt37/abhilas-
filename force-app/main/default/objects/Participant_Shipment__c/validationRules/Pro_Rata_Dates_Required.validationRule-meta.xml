@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pro_Rata_Dates_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Pro_Rata__c = TRUE,
+    OR(
+       ISBLANK(Pro_Rata_Start__c),
+       ISBLANK(Pro_Rata_End__c)
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Pro_Rata__c</errorDisplayField>
+    <errorMessage>Start and end date are required if &apos;Pro Rata&apos; is selected.</errorMessage>
+</ValidationRule>

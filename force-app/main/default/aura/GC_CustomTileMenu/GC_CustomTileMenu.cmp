@@ -1,0 +1,32 @@
+<aura:component controller="GC_CustomTileMenuController" implements="forceCommunity:availableForAllPageTypes" access="global" >
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.doInit}"/>
+
+    <!--Attributes-->
+    <aura:attribute name="menuItems" type="Custom_Tile_Menu_Item__mdt[]"/>
+    <aura:attribute name="pageName" type="String" default="home"/>
+    <aura:attribute name="tileItems" type="Object[]" />
+    <aura:attribute name="tempLabelAttr" type="String"/>
+    <div class="slds-grid slds-wrap gc-tileMenuItemList" role="presentation">
+        <aura:iteration var="menuItem" items="{!v.tileItems}" >
+
+            <div class="slds-size_1-of-1 slds-small-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+                <div class="gc-tileMenuItemCard">
+                    <div class="gc-forceCommunityTileMenuItem">
+                        <a onclick="{!c.onClick}"
+                           href="javascript:void(0);"
+                           data-menu-item-id="{!menuItem.Id}"
+                           data-menu-item-link="{!menuItem.Page_Reference__c}"
+                           role="menuitem"
+                           title="{!menuItem.displayLabel}"
+                           class="gc-navTileLink"
+                        >
+                            <div class="gc-tileLabel">{!menuItem.displayLabel}</div>
+                            <div class="slds-align--absolute-center gc-imagePreview" style="{!'background-image: url(' + menuItem.Image_Title_URL__c + ');'}"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </aura:iteration>
+    </div>
+</aura:component>

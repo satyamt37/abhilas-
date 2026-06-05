@@ -1,0 +1,158 @@
+<template>
+     <!-- Mobile Layoutt -->
+    <template if:true={isPhone}>
+        <div class="slds-card__body_inner slds-border_bottom slds-p-around_x-small">
+            <template for:each={coOwners} for:item="co">
+                <div key={co.Id} class="slds-p-around_small">
+                    <lightning-layout multiple-rows="true">
+                        <lightning-layout-item size="3" class="slds-p-vertical_xx-small slds-border_bottom">
+                            <b>{gcOcaCoAppTableCoAppAU}</b> <!--US 71577 -->
+                        </lightning-layout-item>
+                        <lightning-layout-item size="9" class="slds-p-vertical_xx-small slds-text-align_right slds-border_bottom">
+                            {co.name}
+                        </lightning-layout-item>
+
+                        <template if:true={co.iseditemailmode}>
+                            <lightning-layout-item size="3" class="slds-p-vertical_xx-small slds-border_bottom">
+                                <b>{gcOcaCoAppTableEmail}</b>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="9" class="slds-p-vertical_xx-small slds-border_bottom">
+                                <lightning-input type="email" value={co.Business_Email__c} data-id={co.Id}></lightning-input>
+                            </lightning-layout-item>
+                        </template>
+                        <template if:false={co.iseditemailmode}>
+                            <lightning-layout-item size="3" class="slds-p-vertical_xx-small slds-border_bottom">
+                                <b>{gcOcaCoAppTableEmail}</b>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="9" class="slds-p-vertical_xx-small slds-text-align_right slds-border_bottom">
+                                {co.Business_Email__c}
+                            </lightning-layout-item>
+                        </template>
+
+                        <lightning-layout-item size="3" class="slds-p-vertical_xx-small slds-border_bottom">
+                            <b>{gcOcaCoAppTableStatus}</b>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="9" class="slds-p-vertical_xx-small slds-text-align_right slds-border_bottom">
+                            <div>{co.signed}</div>
+                        </lightning-layout-item>
+
+                        <lightning-layout-item size="3" class="slds-p-vertical_xx-small lastborder_bottom actionHeightCSS">
+                            <b>{gcOcaCoAppTableAction}</b>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="9" class="slds-p-vertical_xx-small slds-text-align_right lastborder_bottom">
+                           
+                            <template if:true={co.iseditemailmode}>
+                                <lightning-button title={co.Id} onclick={handleSaveEmail} variant="brand" label={saveEmail} class="slds-button_stretch"></lightning-button>
+                                | <a href="javascript:void(0)" data-ownername={co.name} data-owneremail={co.Business_Email__c} data-ownerid={co.Id} onclick={openEmailModalNew}>{gcOcaCaResendEmail}</a>
+                            </template>
+                            <template if:false={co.iseditemailmode}>
+                                <a href="javascript:void(0)" data-ownerid={co.Id} onclick={handleEditEmail}>{gcOcaCaEditEmail}</a>
+                                | <a href="javascript:void(0)" data-ownername={co.name} data-owneremail={co.Business_Email__c} data-ownerid={co.Id} onclick={openEmailModalNew}>{gcOcaCaResendEmail}</a>
+                            </template>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </template>
+        </div>
+         <!-- Added for US: 58372 by harshdeep to display resend email modal popup -->
+     <!-- Backdrop that appears behind the modal -->
+     <div class={backdropClass}></div>
+     <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class={modalClass}>
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                    {GC_OCALand_ResendEmail}
+                </h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-3" variant="brand-outline">
+                <p>
+                    {GC_OCALand_ConfirmResendEmail}
+                </p>
+            </div>
+            <footer class="slds-modal__footer">
+                <button class="slds-button buttonCap slds-button_outline-brand" onclick={closeResendModal}>
+                    {GP_No}
+                </button>
+                <button class="slds-button buttonCap slds-button_brand" onclick={resendEmail}>
+                    {GP_Yes}
+                </button>
+            </footer>
+        </div>
+    </section>
+   </template>
+
+   <!-- Desktop Layout -->
+   <template if:false={isPhone}>
+       <table width="100%" cellpadding="50">
+           <thead>
+               <tr style="border-bottom:1px solid rgb(204, 204, 204);">
+                   <th class="slds-p-vertical_x-small">{gcOcaCoAppTableCoAppAU}</th> <!--US 71577 -->
+                   <th>{gcOcaCoAppTableEmail}</th>
+                   <th>{gcOcaCoAppTableStatus}</th>
+                   <th>{gcOcaCoAppTableAction}</th> 
+               </tr>
+           </thead>
+           <tbody>
+               <template for:each={coOwners} for:item="co" for:index="index">
+                   <tr key={co.Id} style="border-bottom:1px solid rgb(204, 204, 204);">
+                       <td class="slds-p-vertical_x-small">{co.name}</td>
+                       <td>
+                           <template if:true={co.iseditemailmode}>
+                               <lightning-input style="width:90%;" type="email" value={co.Business_Email__c}></lightning-input>
+                           </template>
+                           <template if:false={co.iseditemailmode}>
+                               {co.Business_Email__c}
+                           </template>
+                       </td>
+                       <td>{co.signed}</td>
+                       <td>
+                           <div class="slds-grid slds-gutters">
+                               <template if:true={co.iseditemailmode}>
+                                   <div class="slds-size_3-of-7">
+                                       <lightning-button title={co.Id} onclick={handleSaveEmail} variant="brand" label={saveEmail} class="slds-button_stretch"></lightning-button>
+                                   </div>
+                                   <div class="slds-size_2-of-7">
+                                       <a href="javascript:void(0)" data-ownerid={co.Id} onclick={handleCancelEmail}>{gcOcaCaCancelEmail}</a>
+                                   </div>
+                               </template>
+                                <template if:false={co.iseditemailmode}> 
+                                   <div class="slds-size_2-of-7"> 
+                                       <a href="javascript:void(0)" data-ownerid={co.Id} onclick={handleEditEmail}>{gcOcaCaEditEmail}</a> 
+                                   </div> 
+                               </template>
+                               <div class="slds-size_3-of-7"> 
+                                   <a href="javascript:void(0)" data-ownername={co.name} data-owneremail={co.Business_Email__c} data-ownerid={co.Id} onclick={openEmailModalNew}>{gcOcaCaResendEmail}</a> 
+                               </div>
+                           </div>
+                       </td>
+                   </tr>
+               </template>
+           </tbody>
+       </table>
+   </template>
+   <!-- Added for US: 58372 by harshdeep to display resend email modal popup -->
+    <!-- Backdrop that appears behind the modal -->
+    <div class={backdropClass}></div>
+   <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true" aria-describedby="modal-content-id-2" class={modalClass}>
+       <div class="slds-modal__container">
+           <header class="slds-modal__header">
+               <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">
+                   {GC_OCALand_ResendEmail}
+               </h2>
+           </header>
+           <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1" variant="brand-outline">
+               <p>
+                   {GC_OCALand_ConfirmResendEmail}
+               </p>
+           </div>
+           <footer class="slds-modal__footer">
+               <button class="slds-button buttonCap slds-button_outline-brand" onclick={closeResendModal}>
+                   {GP_No}
+               </button>
+               <button class="slds-button buttonCap slds-button_brand" onclick={resendEmail}>
+                   {GP_Yes}
+               </button>
+           </footer>
+       </div>
+   </section>
+</template>

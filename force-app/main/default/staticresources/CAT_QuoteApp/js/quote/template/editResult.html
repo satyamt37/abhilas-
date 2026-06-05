@@ -1,0 +1,70 @@
+ <div class="modal-dialog width550 floatright">
+    <div class="modal-content">
+
+      <div class="modal-body edit-body" >
+       <div class="modal-header">
+	  <div class="well-sm"></div>
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <div class="modal-title" id="myModalLabel"><%-bundle.lbleditterm%></div>
+      </div>
+	 <div class="panel-heading clearfix cat-PaymentTimeFrm1">
+          <div class="panel-title pull-left" id="editQuoteResultTermValue"><strong><%-quoteTypeLabels[editedData.QuoteType]%> - <%-editedData.QuoteTerm%> - <%-bundle.lblterm%></strong></div>
+
+     </div>
+	    <div class="panel panel-default">
+          <div class="panel-body" >
+
+			<div class="panel panel-primary">
+
+
+				<%_.each(fieldlabel,function(item1,key1){
+					if((item1[0] == "QuoteDealerDiscount") || (item1[0] == "QuoteCustomerRate") || (item1[0] == "QuoteStandardRate")
+          || (item1[0] == "QuoteBalloonPayment" && quoteType=="Loan")
+          || (item1[0] == "QuoteResidualValue" && quoteType == "OperatingLease")
+          || (item1[0] == "QuoteOptions" && quoteType == "FinanceLease") ) {%>
+				  <div class="form-group mdl_formgrp resultspopup">
+					<div class="controls">
+					  <div class="input-group edit-group">
+						<label class="control-label input-group-addon modal_label"><%- item1[1] %></label>
+            <% if((item1[0]=="QuoteDealerDiscount" && editedData.QuoteCustomerRate=="0%") || ((item1[0] == "QuoteResidualValue" || item1[0] ==  "QuoteOptions") && equipmentListLength > 1)){%>
+              <input type="text" class="form-control modl_frmcntrl cat-quotretls-input number-textfield" name="strate" id="resultspopup-<%-item1[0]%>"  data-field-type="<%-item1[0]%>" readonly value= "<%-editedData[item1[0]]%>" >
+            <%}else{%>
+                <input type="text" class="form-control modl_frmcntrl cat-quotretls-input number-textfield" name="strate" id="resultspopup-<%-item1[0]%>"  data-field-type="<%-item1[0]%>" <% if(editedData[item1[0]]!=undefined){if (editedData[item1[0]].substr(editedData[item1[0]].lastIndexOf('%')) === '%'){%> value=<%-(editedData[item1[0]]).slice(0,-1)%> <%} else{%>  value=<%-editedData[item1[0]]%><%}}%> >
+            <%}%>
+
+						<%if(item1[0] == "QuoteCustomerRate" || item1[0] == "QuoteStandardRate"){%>
+						<span class="cat-input-suffix">%</span>
+						<%}%>
+					  </div>
+					</div>
+					<p id="<%-item1[0]%>Error" class="error hide"></p>
+				  </div>
+				  <%}
+				  else if(!(quoteType=="Loan" &&(item1[0] == "QuoteResidualValue" || item1[0] == "QuoteOptions"))
+				  		&& !(quoteType=="FinanceLease" &&(item1[0] == "QuoteResidualValue" || item1[0] == "QuoteBalloonPayment"))
+				  		&& !(quoteType=="OperatingLease" &&(item1[0] == "QuoteOptions" || item1[0] == "QuoteBalloonPayment"))){%>
+				  <div class="form-group mdl_formgrp resultspopup">
+					<div class="controls">
+					  <div class="input-group edit-group">
+						<label class="control-label input-group-addon modal_label"><%- item1[1] %></label>
+						<input type="text" class="form-control modl_frmcntrl cat-quotretls-input number-textfield" name="strate" id="resultspopup-<%-item1[0]%>"  data-field-type="<%-item1[0]%>" readonly value= "<%-editedData[item1[0]]%>" >
+
+					  </div>
+					</div>
+				  </div>
+				  <%}});%>
+						<input type="hidden" id="editedTerm" value="<%-editedData.QuoteTerm%>">
+						<input type="hidden" id="NewTransactionState" value="<%-editedData.NewTransactionState%>">
+						<input type="hidden" id="editedquoteType" value="<%-quoteType%>">
+            <input type="hidden" id="currMerchandisingvalue" value="<%-currMerchandisingvalue%>">
+		 </div>
+
+      </div>
+    </div>
+  </div>
+      <div class="modal-footer">
+        <button type="button" class="btn new" data-dismiss="modal" id="cat-quotretls-cancelBtn"><%-commonbundle.btncancel%></button>
+		<button type="button" class="btn"  id="cat-quotretls-saveBtn"><%-commonbundle.btnsave%></button>
+      </div>
+    </div>
+  </div>

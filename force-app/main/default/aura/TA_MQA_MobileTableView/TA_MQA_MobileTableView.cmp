@@ -1,0 +1,66 @@
+<aura:component
+                description="TA_MQA_MobileTableView"
+                implements="flexipage:availableForAllPageTypes"
+                access="global"
+                >
+    <aura:attribute name="Data" type="List" default="[]" />
+    <aura:attribute name="Columns" type="List" default="[]" />
+    <aura:attribute name="records" type="List" default="[]" />
+    <aura:attribute name="keyField" type="String" default="Id" />
+    <aura:attribute name="tableIdentifier" type="String" />
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    
+    <aura:attribute
+                    name="NoDataAvailableMessage"
+                    type="String"
+                    default="{!$Label.c.GP_No_Data_Available}"
+                    />
+    <aura:registerEvent name="rowSelected" type="c:GC_CC_DataTable_RowEvent" />
+    <aura:registerEvent name="rowAction" type="c:GC_CC_DataTable_RowEvent"/>
+    <aura:method
+                 name="selectRowItems"
+                 action="{!c.onSelectRowItems}"
+                 description="pre select rows based on function"
+                 >
+        <aura:attribute name="filterFunction" type="Object" />
+    </aura:method>
+  		<aura:if  isTrue="{!v.Data.length==0}" >
+            <div class="noDataFoundMessageContainer">
+                <p class="noDataFoundMessage">{!v.NoDataAvailableMessage}</p>
+            </div>
+        </aura:if>
+  		<aura:if  isTrue="{!v.Data.length>0}" >
+                <div class="slds-grid slds-wrap">
+        <div
+             class="slds-col slds-small-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_12-of-12"
+             >
+            <aura:iteration items="{!v.records}" var="record" indexVar="outerIdx">
+                <div class="slds-box slds-m-bottom_small slds-p- custom-slds-box"
+                     style="
+                            background-color: white;
+                            padding: 10px 10px 20px 10px;
+                            margin: 15px 15px 15px 15px;
+                            border: 0px;
+                            box-shadow: 0px 2px 4px rgb(67 72 92 / 80%);
+                            "
+                     >
+                    <a id="{!idx}" href="javascript:void(0)" onclick="{!c.selectRow}">
+                        <div data-recordIndex="{!outerIdx}">
+                            <aura:iteration items="{!record}" var="field" indexVar="idx">
+                                <div data-recordIndex="{!outerIdx}">
+                                    <b> <span class="slds-form-element__label" data-recordIndex="{!outerIdx}"> {!field.label}: </span> </b>
+                                    
+                                    <span class="slds-form-element__label" data-recordIndex="{!outerIdx}">
+                                        {!field.value}
+                                    </span>                               
+                                </div>
+                            </aura:iteration>
+                        </div>
+                    </a>                        
+                </div>
+            </aura:iteration>
+        </div>
+    </div>
+        </aura:if>    
+</aura:component>

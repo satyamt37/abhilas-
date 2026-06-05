@@ -1,0 +1,63 @@
+<div class="height35"></div>
+<div class="cat-finQuote cat-CQ">
+    <section class="cat-CQMain">
+        <div class="cat-CQHolder">
+            <div class="well">
+            	<div class="navbackbutton"></div>
+                <div class="h1"><%-bundle.createtemplateheader %></div>
+                <div class="create-sub-head"><%- bundle.createtemplatetext %></div>
+                <button type="button" class="btn cat-btn-smallIcon cat-removeBorder resetMargin" id="newTemplate"><%- bundle.createtemplatebutton %></button>
+            </div>
+            <div class="well-lg">
+                <div class="h3"><%- bundle.quotetemplate %></div>
+                <div><%- bundle.quotetemplatetext %></div>
+            </div>
+			 <%_.each(model.templateList,function(item,key) { %>
+			 	<%if(key%2!==0){%>	
+			 		<div class="listItemColor">
+		            <div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10 template<%-key%>" id="template-<%-key%>">
+		                <div class="h5"><strong><%-item.quoteTemplateName%></strong></div>
+		                <div class="cat-marginleft10 cat-marginBtm10"><%-item.description%></div>
+		                <div class="list-group cat-list-group resetMargin">
+		                  <div class="list-group-item listItemColor"> <span class="pull-left"><%- bundle.equipstatus %></span> <strong>
+								
+									<%-item.products%>
+								
+							
+						
+						</strong> </div>
+		                </div>
+		                <div class="cat-marginTop10 cat-marginBtm20">
+		                  
+		                  <button type="button" class="btn cat-btn-smallIcon cat-btn-usetemplate" id="<%-item.templateId%>"><span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%- bundle.btnedittemp %></button>
+		                  <a href="#" data-toggle="modal" data-target=".data-model001"><button type="button" class="btn cat-btn-smallIcon cat-btn-deletetemplate" id="<%-item.templateId%>" templateNo="template-<%-key%>"><span class="glyphicon glyphicon-remove-sign cat-beforeIcon"></span><%- bundle.btndeletetemp %></button></a>
+		                </div>
+		            </div>
+		           </div> 
+		       <%}else{%>   
+		       		  <div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10 template<%-key%>" id="template-<%-key%>">
+		                <div class="h5"><strong><%-item.quoteTemplateName%></strong></div>
+		                <div class="cat-marginleft10 cat-marginBtm10"><%-item.description%></div>
+		                <div class="list-group cat-list-group resetMargin">
+		                  <div class="list-group-item"> <span class="pull-left"><%- bundle.equipstatus %></span> <strong>
+								
+									<%-item.products%>
+								
+							
+						
+						</strong> </div>
+		                </div>
+		                <div class="cat-marginTop10 cat-marginBtm20">
+		                  
+		                  <button type="button" class="btn cat-btn-smallIcon cat-btn-usetemplate" id="<%-item.templateId%>"><span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%- bundle.btnedittemp %></button>
+		                  <a href="#" data-toggle="modal" data-target=".data-model001"><button type="button" class="btn cat-btn-smallIcon cat-btn-deletetemplate" id="<%-item.templateId%>" templateNo="template-<%-key%>"><span class="glyphicon glyphicon-remove-sign cat-beforeIcon"></span><%- bundle.btndeletetemp %></button></a>
+		                </div>
+		            </div>  
+			<% }}); %>
+           
+        </div>
+    </section>
+</div>
+<div class="modal fade cat-ModalFMPrograms data-model001">
+	<div id="confirmRemove"></div>
+</div>

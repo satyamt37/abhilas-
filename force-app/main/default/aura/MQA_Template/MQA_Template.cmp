@@ -1,0 +1,94 @@
+<aura:component controller="TA_MQA_TemplateController" description="TA_MQA_Accounts" implements="forceCommunity:availableForAllPageTypes" access="global" >
+
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+    <aura:attribute name="tableData" type="List" default="[]"/>
+    <aura:attribute name="Data" type="List" default="[]"/>
+    <aura:attribute name="Columns" type="List"/>
+    <aura:attribute name="additionalSearchColumns" type="List"/>
+    <aura:attribute name="activeLink" type="String" default="User" />
+    <aura:attribute name="startDateValue" type="Date" default=""/>
+    <aura:attribute name="endDateValue" type="Date" default=""/>
+    <aura:attribute name="unfilteredItems" type="List" default="[]"/>
+	<aura:attribute name="userType" type="String" default="[]"/>
+	<aura:attribute name="openDialog" type="Boolean" />
+    <aura:attribute name="delTemplate" type="String" />
+
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:handler name="UpdateData" event="c:GC_CC_DataTable_Events" action="{!c.filterData}" />
+    <aura:handler name="startDate" event="c:GC_DateFilterApplied" action="{!c.setStartDate}" />
+    <aura:handler name="endDate" event="c:GC_DateFilterApplied" action="{!c.setEndDate}" />
+    <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}" />
+	<aura:registerEvent name="cancelSection" type="c:GC_CC_Progress_Stepper_Events"/>
+    
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <div>
+
+        <aura:if isTrue="{!v.userType == 'DealerAdmin'}">
+        <lightning:button variant="neutral"
+                              label="{!$Label.c.MQA_Create_Template}"
+                              onclick="{!c.newTemplate}"
+                              class="slds-float_right" />
+        <br/>
+        </aura:if>
+        <div class="tabs-desktop account-header slds-grid slds-wrap">
+            <a onclick="{!c.loadData}" data-section="User" class="{!v.activeLink == 'User' ? 'AccountHeader activeLink  slds-size--1-of-1 slds-medium-size_1-of-4' : 'AccountHeader slds-size--1-of-1 slds-medium-size_1-of-4'}" id="myaccountslink" ><div class="link-content">{! $Label.c.MQA_My_Template}</div></a>
+                    </div>
+          
+<br/>
+
+ 
+        <c:GC_CC_DataTableClientSide aura:id="templateTable"
+                                     tableIdentifier="templateTable"
+                                     keyField="Id"
+                                     ShowSearch="true"
+                                     ShowPagination="true"
+                                     ShowTitle="false"
+                                     pagesize="10"
+                                     Title="{!$Label.c.MQA_Template}"
+                                     IsLoading="{!v.IsLoading}"
+                                     Columns="{!v.Columns}"
+                                     Data="{!v.tableData}"
+                                     sortedBy="CreatedDate"
+                                     sortedDirection="ASC" />
+
+    </div>
+    
+    <aura:if isTrue="{!v.openDialog}">
+        <section role="dialog"
+                 tabindex="-1"
+                 aria-labelledby="modal-heading-01"
+                 aria-modal="true"
+                 aria-describedby="modal-content-id-1"
+                 class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_medium">
+                    <span>{!$Label.c.MQA_QApp_DeleteTemplate}</span>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning:layout horizontalAlign="end">
+      <lightning:layoutItem>
+         
+                    <div >	
+                         <lightning:button variant="Brand-outline" 
+                                      label="{!$Label.c.No}" 
+                                      title="{!$Label.c.No}"
+                                      onclick="{!c.modalCanceled}"  />
+                        
+                    <lightning:button variant="brand" 
+                                      label="{!$Label.c.Yes}" 
+                                      title="{!$Label.c.Yes}"
+                                      onclick="{!c.modalConfirmed}" />
+        </div>
+                        </lightning:layoutItem></lightning:layout>
+                    
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+
+    
+</aura:component>

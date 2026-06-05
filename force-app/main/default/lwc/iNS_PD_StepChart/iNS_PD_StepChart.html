@@ -1,0 +1,19 @@
+<!--Stepchart-->
+<template>
+  <slot>
+    <div if:false={isVertical} class="slds-omniscript_stepform slds-size_1-of-1 slds-small-size_1-of-1 slds-large-size_1-of-1 slds-align_absolute-center slds-grid slds-m-top_x-large slds-m-bottom_x-large progressBar">
+      <div class="slds-size_1-of-1 stepper-shell">
+        <div class="slds-progress slds-size_1-of-1 custom-stepper">
+          <ol class="slds-progress__list stepper-list">
+            <template for:each={stepItems} for:item="step">
+              <c-i-n-s_-p-d_-step-chart-item key={step.key} json-def={step.stepDef} is-vertical={isVertical}
+                step-number={step.stepNumber} json-data={jsonDef.response} current-index={currentIndex} script-header-def={scriptHeaderDef} onstepclick={handleStepSelection}>
+              </c-i-n-s_-p-d_-step-chart-item>
+            </template>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+  </slot>
+</template>

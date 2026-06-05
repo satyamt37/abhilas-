@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Void_Advanced_Invoice</fullName>
+    <active>true</active>
+    <description>Prevents Users from voiding Invoices that are past the &quot;Pending&quot; Status</description>
+    <errorConditionFormula>AND(
+ISCHANGED(Voided__c),
+Voided__c = TRUE,
+NOT(ISPICKVAL(Invoice_Status__c,&quot;Pending&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Integration_Status__c</errorDisplayField>
+    <errorMessage>This Invoice has progressed to far to be voided.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,30 @@
+<!--
+        - @author  CAT FI Perficient
+        - @date    29 SEP 2021  
+        - @group 
+        -
+        - @description
+        - This Component  is used for Phone field on LWC with Country code
+        - @log
+        - =======================================================================================
+        - Date            Developer                               Description       
+        - =======================================================================================
+        - 29 SEP 2021     CAT FI Perficient(Amit Behere)          Initial Creation 
+        - AUG 2022        CPC(Dan Mallerdino)                          Update
+        -->
+        <template>
+        <div class="slds-grid slds-wrap text-area-label">
+        <div class="slds-col slds-size_1-of-1 slds-large-size_3-of-12">
+        <span>
+          <div data-id="labelchange" class="custom-class-for-label">
+            <lightning-combobox label={phoneLables.mobileNumber} name={phoneLables.code} value={selectedCountryCode} onchange={itemsValueChange} options={options} class="form-field pay_from_custom margin_top_custom managePayment slds-m-right_medium linkcontractinput" placeholder={code_placeholder} variant="" disabled={isCountryCodeDisabled}></lightning-combobox>
+          </div>
+        </span>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-large-size_9-of-12 hide-requied-icon">
+        <span>
+          <lightning-input type="tel" id="phone" name="phone" data-entry variant={mobileNumberVariant} onchange={itemsPhoneValueChange} placeholder={mobileNumber_placeholder} label="" class="form-field pay_from_custom margin_top_input_custom managePayment check_valid slds-m-right_medium linkcontractinput" value={completeMobileNumber} maxlength="25" minlength="3" onblur={checkValidity} onfocus={handleOnfocus} onfocusout={handleOnFcusOut} disabled={isPhoneNumberDisabled}></lightning-input>
+        </span>
+        </div>
+        </div>
+        </template>

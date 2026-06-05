@@ -1,0 +1,146 @@
+<apex:page controller="RPT_RMKTInventoryStatus" action="{!fetchData}" readOnly="true" showHeader="false" showChat="false" standardStylesheets="false">
+<style>
+  .headerStyle{
+    background-color:#eeeeee;
+    color:#4c4c4c;
+    border-style:solid;
+    border-width:1px;
+  } 
+</style>
+ <body>
+ <apex:pageBlock title="DW FDD Inventory Status Report"> 
+ <apex:pageBlockTable value="{!fpdAssetList}" var="fpd">
+    <apex:column headerValue="Asset Number" value="{!fpd.Name}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Asset Model" value="{!fpd.Model__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Asset Official Year" value="{!fpd.Year__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Asset Serial Year" value="{!fpd.SerialNumber__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Disposition Code" value="{!fpd.Disposition_Code__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Customer Name" value="{!fpd.Customer_Contact_Name__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Inventory Value" value="{!fpd.Inventory_Value__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>    
+    <apex:column headerValue="CATUsed Retail Asking Price" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_CAT_Used__r}" var="rcu">
+        {!rcu.Retail_Asking_Price__c}
+        </apex:repeat>
+    </apex:column>
+    <apex:column headerValue="Asset Net Investment" value="{!fpd.Net_Investment__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Inventory Date" value="{!fpd.Inventory_Date__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Title Date Received" value="{!fpd.Date_Received__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="SR Sales Rep" value="{!fpd.Sales_Rep__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Asset Current Address1" value="{!fpd.Sales_Rep__c}" style="border:solid 1px #000000" headerClass="headerStyle"/> 
+    <apex:column headerValue="Asset Current Address2" value="{!fpd.Sales_Rep__c}" style="border:solid 1px #000000" headerClass="headerStyle"/> 
+    <apex:column headerValue="Asset Current City" value="{!fpd.Sales_Rep__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Asset Current Country" value="{!fpd.Sales_Rep__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Transport Status" value="{!fpd.Transport__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Freight Requested Date" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_Related_Activities__r}" var="ract">
+        {!ract.Freight_Requested__c}
+        </apex:repeat>
+    </apex:column>
+    <apex:column headerValue="Freight Date of Arrival" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_Related_Activities__r}" var="ract">
+        {!ract.Date_of_Arrival__c}
+        </apex:repeat>
+    </apex:column>
+    <apex:column headerValue="SR Sales Type" value="{!fpd.Sales_Type__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Date NOS Requested" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Notice_of_Sales__r}" var="nos">
+        {!nos.Date_Requested__c}
+        </apex:repeat>
+    </apex:column>
+    <apex:column headerValue="NOS Sale Date" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Notice_of_Sales__r}" var="nos">
+        {!nos.NOS_Sale_Date__c}
+        </apex:repeat>
+    </apex:column>
+    <apex:column headerValue="Inspection Status" value="{!fpd.Inspection__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>    
+     <apex:column headerValue="Inspection Requested Date" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_Related_Activities__r}" var="ract">
+        {!ract.Inspection_Requested__c}
+        </apex:repeat>
+    </apex:column>
+      <apex:column headerValue="Inspection Received Date" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_Related_Activities__r}" var="ract">
+        {!ract.Inspected_Received__c}
+        </apex:repeat>
+    </apex:column>
+    <apex:column headerValue="Repair Status" value="{!fpd.Repair__c}" style="border:solid 1px #000000" headerClass="headerStyle"/> 
+    <apex:column headerValue="Repairs Requested" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_Related_Activities__r}" var="ract">
+        {!ract.Date_Requested__c}
+        </apex:repeat>
+    </apex:column>  
+    <apex:column headerValue="Repairs Completed" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_Related_Activities__r}" var="ract">
+        {!ract.Repairs_Completed__c}
+        </apex:repeat>
+    </apex:column> 
+    <apex:column headerValue="SR Auction Date" value="{!fpd.Auction_Date__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>    
+    <apex:column headerValue="SR Auction Date Committed" value="{!fpd.Consigned_Date__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Invoice Status" value="{!fpd.Invoice__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>
+    <apex:column headerValue="Invoice Date" value="{!fpd.Date_Invoiced__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>     
+     <apex:column headerValue="Invoice Paid Date" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Payables__r}" var="pb">
+        {!pb.Paid_Date__c}
+        </apex:repeat>
+    </apex:column>
+     <apex:column headerValue="SR Sold Status" value="{!fpd.Sold_Status__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>  
+     
+    <!-- Listed On CatUsed field missing on Asset-->
+     <apex:column headerValue="CatUsed Expired Date" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_CAT_Used__r}" var="rcu">
+        {!rcu.Cat_Used_Expired_Date__c}
+        </apex:repeat>
+    </apex:column>
+     <apex:column headerValue="Removed from CatUsed Date" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_CAT_Used__r}" var="rcu">
+        {!rcu.Removed_CatUsed__c}
+        </apex:repeat>
+    </apex:column>
+    <apex:column headerValue="CatUsed Average Auction Amount" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_CAT_Used__r}" var="rcu">
+        {!rcu.Average_Auction__c}
+        </apex:repeat>
+    </apex:column> 
+    <apex:column headerValue="Release Start Date" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Asset_Releases__r}" var="astRls">
+        {!astRls.Release_Start__c}
+        </apex:repeat>
+    </apex:column>  
+    
+    <apex:column headerValue="Legal Start Date" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_Holds__r}" var="rh">
+        {!rh.Start_Date__c}
+        </apex:repeat>
+    </apex:column>          
+     <apex:column headerValue="Legal End Date" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_Holds__r}" var="rh">
+        {!rh.End_Date__c}
+        </apex:repeat>
+    </apex:column>  
+    <apex:column headerValue="Release Inventory Hold" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_Holds__r}" var="rh">
+        {!rh.Release_Inventory_Hold__c}
+        </apex:repeat>
+    </apex:column> 
+    <apex:column headerValue="Inventory on Hold Until" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_Holds__r}" var="rh">
+        {!rh.Inventory_On_Hold_Until__c}
+        </apex:repeat>
+    </apex:column>         
+    <apex:column headerValue="Redeem Status" value="{!fpd.Redemption__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>       
+     <apex:column headerValue="Redeem Start Date" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_Holds__r}" var="rh">
+        {!rh.Start_Date__c}
+        </apex:repeat>
+    </apex:column>
+    <apex:column headerValue="Redeem Status" value="{!fpd.Redemption__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>       
+     <apex:column headerValue="Redeem End Date" style="border:solid 1px #000000" headerClass="headerStyle">
+        <apex:repeat value="{!fpd.Remarketing_Holds__r}" var="rh">
+        {!rh.End_Date__c}
+        </apex:repeat>
+    </apex:column>   
+    <apex:column headerValue=" SR Submitted to Auction" value="{!fpd.Consigned_Date__c}" style="border:solid 1px #000000" headerClass="headerStyle"/>   
+ </apex:pageBlockTable> 
+ </apex:pageBlock>
+ </body>
+</apex:page>

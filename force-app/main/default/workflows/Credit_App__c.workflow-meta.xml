@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Update_Credit_Portal_Dealer</fullName>
+        <field>Portal_Dealer_Name__c</field>
+        <formula>Dealer_Name__r.Name</formula>
+        <name>Update Credit Portal Dealer</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Credit_Portal_Dealer_Code</fullName>
+        <field>Portal_Dealer_Code__c</field>
+        <formula>Dealer_Code__c</formula>
+        <name>Update Credit Portal Dealer Code</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Exclude_For_Pending_Reports_Selec</fullName>
+        <field>Updated_by__c</field>
+        <formula>$User.FirstName +&apos; &apos;+ $User.LastName</formula>
+        <name>Update Exclude For Pending Reports Selec</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Default Request Recieved Date</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Credit_App__c.FE_Credit_App_Created_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Set Currency of Deal based off Credit App</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Credit_App__c.CurrencyIsoCode</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Exclude For Pending Reports Selected By</fullName>
+        <actions>
+            <name>Update_Exclude_For_Pending_Reports_Selec</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Credit_App__c.Exclude_from_Pending_Reports__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Portal Dealer</fullName>
+        <actions>
+            <name>Update_Credit_Portal_Dealer</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Credit_Portal_Dealer_Code</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>Update Portal Dealer when Credit App is created or updated</description>
+        <formula>OR((ISNEW()&amp;&amp; Dealer_Code__c &lt;&gt; &quot;&quot;), (ISCHANGED(Dealer_Code__c) &amp;&amp; Dealer_Code__c &lt;&gt; &quot;&quot;))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

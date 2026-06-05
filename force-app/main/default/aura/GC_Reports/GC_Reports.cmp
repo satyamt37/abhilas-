@@ -1,0 +1,74 @@
+<aura:component controller="GC_ReportsAdmin" implements="forceCommunity:availableForAllPageTypes" access="global" >
+	
+    <aura:attribute name="fdregion1" type="String[]"/>
+    <aura:attribute name="fdregion" type="List" />
+  <aura:attribute name="industryMap" type="Map"/>
+  
+    <aura:attribute name="isDealerUser" type="boolean" default="true"/>
+    <aura:attribute name="selectedRegion" type="string" default="ALL"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    
+    <c:GC_PageHeader title="{! $Label.c.Reports }"/>
+    <div class="slds-float_right">{!$Label.c.CP_Report_Need_Reporting_Help}</div>
+    <br/><br/>
+    <aura:if isTrue="{ !!v.isDealerUser}">
+      <lightning:select aura:id="select" class="slds-m-right_large slds-size_4-of-12" onchange="{!c.regionChange}" name="select" label="">
+			<aura:iteration items="{!v.fdregion1}" var="per">
+            	<option value="{!per}" text="{!per}" />  
+        	</aura:iteration>
+    	</lightning:select>
+    </aura:if>
+     
+    <div class="slds-box slds-grid slds-grid_vertical-align-center">
+        <a class="slds-m-right_small slds-size_1-of-12" id="pdf-funding" onclick="{!c.goToReport}" target="_blank">
+            <!--<lightning:icon iconName="doctype:pdf" size="medium" alternativeText="Doc image" />-->
+            <img src="{!$Resource.pdfdownload}" style="width:40%;" />
+        </a>
+        <a class="slds-m-right_small slds-size_1-of-12" id="xls-funding" onclick="{!c.goToReport}" target="_blank">
+            <!--<lightning:icon iconName="doctype:excel" size="medium" alternativeText="Doc image" />-->
+            <img src="{!$Resource.ExcelDownload}" style="width:40%;" />
+        </a>
+        <span class="slds-size_4-of-12">{!$Label.c.Daily_Funding_Detail}</span>
+    </div>
+    
+    <div class="slds-box slds-grid slds-grid_vertical-align-center">
+        <a class="slds-m-right_small slds-size_1-of-12"  id="pdf-funding-detail" onclick="{!c.goToReport}" target="_blank">
+            <!--<lightning:icon iconName="doctype:pdf" size="medium" alternativeText="Doc image" />-->
+            <img src="{!$Resource.pdfdownload}" style="width:40%;" />
+
+        </a>
+        <a class="slds-m-right_small slds-size_1-of-12"  id="xls-funding-detail" onclick="{!c.goToReport}" target="_blank">
+            <!--<lightning:icon iconName="doctype:excel" size="medium" alternativeText="Doc image" />-->
+            <img src="{!$Resource.ExcelDownload}" style="width:40%;" />
+
+        </a>
+        
+        <span class="slds-size_4-of-12" >{!$Label.c.Daily_Funding_Summary}</span>
+    </div>
+    
+    <div class="slds-box slds-grid slds-grid_vertical-align-center">
+        <a class="slds-m-right_small slds-size_1-of-12"  id="pdf-funding-detail7" onclick="{!c.goToReport}" target="_blank">
+            <!--<lightning:icon iconName="doctype:pdf" size="medium" alternativeText="Doc image" />-->
+            <img src="{!$Resource.pdfdownload}" style="width:40%;" />
+        </a>
+        <a class="slds-m-right_small slds-size_1-of-12"  id="xls-funding-detail7" onclick="{!c.goToReport}" target="_blank">
+            <!--<lightning:icon iconName="doctype:excel" size="medium" alternativeText="Doc image" />-->
+            <img src="{!$Resource.ExcelDownload}" style="width:40%;" />
+
+        </a>
+        <span class="slds-size_4-of-12" >{!$Label.c.Last_7_days_Funding_Details}</span>
+    </div>
+	<div class="slds-box slds-grid slds-grid_vertical-align-center">
+        <a class="slds-m-right_small slds-size_1-of-12"  id="pdf-funding-detail8" onclick="{!c.goToReport}" target="_blank">
+            <!--<lightning:icon iconName="doctype:pdf" size="medium" alternativeText="Doc image" />-->
+            <img src="{!$Resource.pdfdownload}" style="width:40%;" />
+        </a>
+        <a class="slds-m-right_small slds-size_1-of-12"  id="xls-funding-detail8" onclick="{!c.goToReport}" target="_blank">
+            <!--<lightning:icon iconName="doctype:excel" size="medium" alternativeText="Doc image" />-->
+            <img src="{!$Resource.ExcelDownload}" style="width:40%;" />
+        </a>
+        <span class="slds-size_4-of-12" >{!$Label.c.Pending_Funding_Report}</span>
+    </div>
+                       
+</aura:component>

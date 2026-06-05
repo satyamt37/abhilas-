@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_PSE_Leads_Thailand</fullName>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>Industry_Code__c</columns>
+    <columns>CORE.USERS.FIRST_NAME</columns>
+    <columns>CORE.USERS.LAST_NAME</columns>
+    <columns>Total_Opportunity_Amount__c</columns>
+    <columns>Eloqua_Dealer_Code__c</columns>
+    <columns>Product_Group__c</columns>
+    <columns>Dealer_Salesman__c</columns>
+    <columns>Branch__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Lead.PSE_Lead</value>
+    </filters>
+    <filters>
+        <field>Dealer_Name__c</field>
+        <operation>notEqual</operation>
+        <value>This is a Global View,please do not change the Filters</value>
+    </filters>
+    <filters>
+        <field>AccountCountry__c</field>
+        <operation>equals</operation>
+        <value>TH</value>
+    </filters>
+    <label>All PSE Leads - Thailand</label>
+    <sharedTo>
+        <role>ThailandTerritoryManager</role>
+    </sharedTo>
+</ListView>

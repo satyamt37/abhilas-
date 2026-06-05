@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FPD_Legal_Entity_Data_Rule_1</fullName>
+    <active>true</active>
+    <description>FPD_Legal_Entity__c field is mandatory when Program_Owner__c is : Cat Financial. It should be blank otherwise.</description>
+    <errorConditionFormula>AND(OR(
+AND(
+ISPICKVAL(Program_Owner__c, &quot;Cat Financial&quot;),
+ISBLANK(FPD_Legal_Entity__c )
+),
+AND(
+NOT(ISPICKVAL(Program_Owner__c, &quot;Cat Financial&quot;)),
+NOT(ISPICKVAL(Program_Owner__c, &quot;&quot;)),
+NOT(ISBLANK(FPD_Legal_Entity__c )
+)
+)
+),NOT($Profile.Name = &quot;System Administrator&quot;)
+, NOT( $Profile.Name = &quot;FPD-Integration User&quot;))</errorConditionFormula>
+    <errorMessage>FPD Legal Entity is mandatory when Program Owner is Cat Financial. It should be blank otherwise.</errorMessage>
+</ValidationRule>

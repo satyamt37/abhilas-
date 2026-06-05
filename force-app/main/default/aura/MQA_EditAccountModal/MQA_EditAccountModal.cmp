@@ -1,0 +1,26 @@
+<aura:component description="MQA_EditAccountModal" controller="TA_MQA_QuotesController">
+    <aura:attribute name="accountRecord" type="Account" default="{ 'sobjectType' : 'Account' }"/>
+    <aura:attribute name="accountId" type="String"/>
+    <aura:attribute name="showModal" type="Boolean" default="false" />
+
+    <aura:attribute name="serverAction" type="Boolean" default="false" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <c:MQA_ModalWrapper modalTitle="{!$Label.c.MQA_Edit_Account}" showModal="{!v.showModal}" actionTitle="{!$Label.c.GC_OCA_Button_Label_Save}" doAction="{!c.updateAccount}">
+        <div class="row">
+            <div class="row">
+                <div aura:id="cmpBody">
+                    <c:MQA_AccountCreateEditForm aura:id="AccountCreateEditFormId" mode="edit" acc="{!v.accountRecord}" accountId="{!v.accountId}" />
+                </div> 
+            </div>
+        </div>
+    </c:MQA_ModalWrapper>
+
+    <aura:if isTrue="{!v.serverAction}">
+        <lightning:spinner alternativeText="{!$Label.c.Loading}" size="large"/>
+    </aura:if>
+
+</aura:component>

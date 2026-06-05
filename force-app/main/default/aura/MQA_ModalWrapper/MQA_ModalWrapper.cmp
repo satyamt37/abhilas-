@@ -1,0 +1,42 @@
+<aura:component description="MQA_ModalWrapper" controller="TA_MQA_QuotesController">
+  <aura:attribute name="showModal" type="Boolean" default="false" />
+  <aura:attribute name="modalTitle" type="String" default="" />
+  <aura:attribute name="actionTitle" type="String" />
+    <aura:attribute name="displayFooter" type="Boolean" default="true"/>
+  <aura:attribute name="cancelTitle" type="String" default="{!$Label.c.GC_OCA_Button_Label_Cancel}" />
+  <aura:attribute name="isCancelAction" type="Boolean" default="false" description="Has an additional cancel action" />
+  <aura:registerEvent name="doAction" type="c:MQA_ModalEvent" />
+  <aura:registerEvent name="cancelAction" type="c:MQA_ModalEvent" />
+  <aura:if isTrue="{!v.showModal}">
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+      <div aura:id="sendQuoteContainer" class="slds-modal__container">
+        <header class="slds-modal__header">
+          <lightning:button variant="base" class="modalClosebutton"  label="X" onclick="{!c.hideModal}" />
+          <h3 id="modal-heading-01" class="heading">{!v.modalTitle} </h3> 
+        </header>
+        <div class="contentParent">
+          <div class="modal-content2">
+            <div class="slds-modal__content slds-p-around--medium" id="modal-content-id-1"> {!v.body} </div>
+          </div>
+        </div>
+          <aura:if isTrue="{! v.displayFooter == true}">
+          <footer class="slds-modal__footer">
+                    <lightning:button 
+                                      label="{!v.cancelTitle}"
+                                      onclick="{!c.hideModal}"
+                                      variant="Brand-outline"
+                                      />
+                    <aura:if isTrue="{! !empty(v.actionTitle)}">
+                        <lightning:button 
+                                          label="{!v.actionTitle}"
+                                          onclick="{!c.doAction}"
+                                          variant="Brand"
+                                          />
+                    </aura:if>
+                </footer>
+          </aura:if>
+       </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </aura:if>
+</aura:component>

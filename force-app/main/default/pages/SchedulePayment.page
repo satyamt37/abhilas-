@@ -1,0 +1,73 @@
+<apex:page controller="SchedulePaymentController" tabStyle="Task" cache="true" showHeader="{!conDisplay}">
+<apex:includeScript value="/support/console/20.0/integration.js"/>
+<apex:pagemessages />
+ <apex:form id="TakePaymentForm" >
+            <apex:pageblock title="Payment Details">
+                <apex:pageBlockSection >
+                    <apex:InputField value="{!cc.SP_Payment_Type__c}" id="PaymentType"/> 
+                    <apex:InputField value="{!cc.Payment_Amount__c}" id="paymentAmt"/>
+                    <apex:InputField value="{!cc.Payment_Date__c}" id="paymentDate"/>
+                    <apex:InputField value="{!cc.Check_Conf__c}" id="chequeNo" />
+                </apex:pageBlockSection>
+            </apex:pageblock>
+            <apex:pageblock title="Call Related Details">
+                <apex:pageBlockSection >
+                <apex:pageBlockSectionItem >
+                     <apex:outputLabel for="craeteCallCheck" >Create Collection Call</apex:outputLabel>
+                     <apex:inputCheckbox value="{!createCall}" style="align:left" id="craeteCallCheck"></apex:inputCheckbox>
+                     </apex:pageBlockSectionItem>
+                     <br/>
+                    
+                    <!-- <apex:outputField value="{!task.Collection_Contact_Outcome__c}"/>-->
+                    
+                    
+                    <apex:selectList value="{!task.Collection_Contact_Outcome__c}" size="1">
+                        <apex:selectOptions value="{!collectionContactOutcome}"/>
+                    </apex:selectList>
+                    
+                    
+                    <apex:InputField value="{!task.Call_Date__c}"/>
+                    <apex:InputField value="{!task.Call_Attempt_Type__c}"/>
+                    <apex:outputField value="{!task.Call_Status__c}"/>
+                    <apex:InputField value="{!task.ActivityDate}"/>
+                    </apex:pageBlockSection>
+                    <apex:pageBlockSection title="Call Wrap Up Notes">
+                        <apex:InputField value="{!task.Description}" style="width:500px;height:70px"/>
+                    </apex:pageBlockSection>
+            </apex:pageblock>
+            
+            <apex:pageblock >
+            <apex:pageBlockButtons location="bottom" >
+                <apex:commandButton value="Apply All" action="{!ApplyAll}"/>
+                <apex:commandButton value="Submit" action="{!submit}"  rendered="{!isApplyAll}"/>
+                <apex:commandButton value="Cancel" action="{!Cancel}"/>
+                
+            </apex:pageBlockButtons>
+            </apex:pageblock>
+
+       <apex:pageblock id="account" title="{!IF(isAllContracts,'Payment Details - For All Contracts','Payment Details')}">
+             <apex:pageblockTable value="{!acc}" var="a">
+                   <apex:column headerValue="Contract Num" value="{!a.Contract__c}" />
+                   <apex:column headerValue="Contract Schedule Payment Date">
+                           <apex:outputField value="{!a.Contract__r.Scheduled_Payment_Date__c}"/>
+                   </apex:column>
+                   <apex:column headerValue="Conf Number">
+                           <apex:outputField value="{!a.Check_Conf__c}"/>
+                   </apex:column>
+                   <apex:column headerValue="Payment Type">
+                           <apex:outputField value="{!a.SP_Payment_Type__c}"/>
+                   </apex:column>
+                   
+                   <apex:column headerValue="Contract Reportable Collection Status">
+                           <apex:outputField value="{!a.Contract__r.Reportable_Collection_Status__c}"/>
+                   </apex:column>
+                   
+           </apex:pageblockTable>
+            
+            <!-- apex:pageBlockButtons location="bottom">
+                <apex:commandButton value="Submit" action="{!submit}"  rendered="{!isApplyAll}"/>
+                <apex:commandButton value="Cancel" action="{!Cancel}"/>
+            </apex:pageBlockButtons-->
+       </apex:pageblock>
+    </apex:form>
+</apex:page>

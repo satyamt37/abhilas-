@@ -1,0 +1,39 @@
+<div class="modal-dialog">
+    <div class="modal-content">
+		<div class="modal-header">
+			<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+			<div class="modal-title" id="myModalLabel"><%-bundle.lblcnfrmdel%></div>
+		</div>
+		<div class="modal-body">
+			<div class="well-sm"><%-bundle.lblcnfirmtxt%></div>
+			<div class="delconfirm"></div>        
+			<div class="panel panel-default">		
+			   <p><strong><%-model.model%></strong></p>
+				<div class="list-group cat-list-group resetMargin">
+					  <div class="list-group-item"> <span class="pull-left cat-width150"><%-bundle.lblestatus%></span> <strong><%-model.status%></strong> </div>
+					  <div class="list-group-item"> <span class="pull-left cat-width150"><%-bundle.lblequant%></span> <strong><%-model.quantity%></strong> </div>
+					  <div class="list-group-item"> <span class="pull-left cat-width150"><%-bundle.lbltotalprice%></span> <strong><%-numeral(model.salePrice*model.quantity).format(numberFormat)  %></strong> </div>
+					</div>		
+					<%if(model.merchandisePrograms!==null ){%>
+					<%if(model.merchandisePrograms.length!=0 ){%>
+					<div class="panel-body">
+					<div class="h6 colorOrange cat-marginTop20"><%-bundle.lblmerch%></div>
+					<div class="list-group resetMargin cat-list-group cat-paddingB-10 cat-marginBtm25">
+					<%_.each(model.merchandisePrograms,function(item) { %>
+						 <div class="list-group-item"> <span class="pull-left cat-width150"><%-item.merchandisename%></span></div>
+					<%});%>
+				
+					 
+				</div>                
+			 </div>   
+			 <%}%>  
+			  <%}%>                  	  
+			</div>
+		</div>
+		<div class="modal-footer">
+			<button type="button" class="btn new delete_cancel" data-dismiss="modal" id="deletecancel-<%-index%>"><%-commonbundle.btncancel%></button>
+			<button type="button" class="btn delete_confirm" data-dismiss="modal" id="delleteconfirm-<%-index%>"><%-commonbundle.btnConfirm%></button>
+		</div>
+    </div>
+</div>
+ 

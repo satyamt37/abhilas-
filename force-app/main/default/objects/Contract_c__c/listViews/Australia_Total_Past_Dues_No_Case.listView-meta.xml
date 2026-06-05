@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Australia_Total_Past_Dues_No_Case</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 7</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Branch__c</columns>
+    <columns>Days__c</columns>
+    <columns>Account__c</columns>
+    <columns>Oldest_Reportable_Open_Billable_Date__c</columns>
+    <columns>Mod_Flag__c</columns>
+    <columns>Repossession__c</columns>
+    <columns>Net_Investment__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>AU_CFAL_OU</value>
+    </filters>
+    <filters>
+        <field>Reportable_Collection_Status__c</field>
+        <operation>equals</operation>
+        <value>Past Due</value>
+    </filters>
+    <filters>
+        <field>Contract_Status__c</field>
+        <operation>equals</operation>
+        <value>BOOKED</value>
+    </filters>
+    <filters>
+        <field>Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>AUD 1</value>
+    </filters>
+    <filters>
+        <field>Collection_Case_Open__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Past_Due_Total__c</field>
+        <operation>greaterThan</operation>
+        <value>AUD 1</value>
+    </filters>
+    <filters>
+        <field>Days__c</field>
+        <operation>greaterThan</operation>
+        <value>7</value>
+    </filters>
+    <label>Australia Total Past Dues - No Case</label>
+    <language>en_US</language>
+</ListView>

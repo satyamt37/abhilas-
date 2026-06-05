@@ -1,0 +1,72 @@
+<aura:component description="GC_ManageBankAccount" implements="forceCommunity:availableForAllPageTypes,force:hasRecordId" access="global" controller="GC_WesternUnion">
+    <aura:attribute name="walletRecords" type="List" default="[]" />
+    <aura:attribute name="bankAccountColumns" type="List" default="[]" />
+    <aura:attribute name="openConfirmationDialog" type="Boolean" default="false"/>
+    <aura:attribute name="actionObject" type="Object" default="[]"/>
+    <aura:attribute name="serverAction" type="Boolean" default="false"/>
+    <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}"/>
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <div>
+
+        <c:GC_PageHeader title="{!$Label.c.CP_WU_Manage_Bank_Info}"/> <!-- buttonVariantBrand="true" buttonLink="{! '/gc-add-bank-account?contractId=' + v.recordId }" buttonTitle="{!$Label.c.Add_New_Bank_Account}"-->
+
+        <c:GC_CC_DataTableClientSide aura:id="bankAccounts"
+                                     tableIdentifier="bankAccounts"
+                                     ShowSearch="false"
+                                     ShowPagination="true"
+                                     ShowTitle="true"
+                                     HideCheckboxColumn="true"
+                                     pagesize="10"
+                                     Columns="{!v.bankAccountColumns}"
+                                     Data="{!v.walletRecords}"
+                                     sortedBy="dueDate"
+                                     sortedDirection="DESC"
+                                     NoDataAvailableMessage="{!$Label.c.You_havent_set_up_any_bank_accounts}"
+        />
+        <!-- Added by DP for MCF story #4531 -->
+        <a data-url="gc-addNewBankAccount" onclick="{!c.navigateUrl}" href="javascript:void(0)">{!$Label.c.Add_New_Bank_Account}</a><br/>
+        <a data-url="gc-makeapayment" onclick="{!c.openUrl}" href="javascript:void(0)">{!$Label.c.CP_WU_GoToPaymentsPage}</a><br/>
+        <a onclick="{!c.openContractSummary}" href="javascript:void(0)">{!$Label.c.CP_WU_GoToContractSummary}</a><br/>
+        <a data-url="gc-buyout" onclick="{!c.openUrl}" href="javascript:void(0)">{!$Label.c.CP_WU_GoToPayoffPage}</a>
+
+    </div>
+
+    <!-- confirmation dialog for delete bank account -->
+    <aura:if isTrue="{!equals(v.openConfirmationDialog, true)}">
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium">{!$Label.c.Delete_Bank_Account}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-size--1-of-1 slds-medium-size_1-of-2 slds-align-top slds-hint-parent">{!$Label.c.RD_Account_Number}</div>
+                        <div class="slds-size--1-of-1 slds-medium-size_1-of-2 slds-align-top slds-p-bottom_medium">{!v.actionObject.accountType} - {!v.actionObject.accountNumber}</div>
+                        <div class="slds-size--1-of-1 slds-medium-size_1-of-2 slds-align-top">{!$Label.c.CP_WU_Transit_Routing_Numb}</div>
+                        <div class="slds-size--1-of-1 slds-medium-size_1-of-2 slds-align-top slds-p-bottom_medium">{!v.actionObject.routingNumber}</div>
+                        <div class="slds-size--1-of-1 slds-medium-size_1-of-2 slds-align-top">{!$Label.c.Account_Type}</div>
+                        <div class="slds-size--1-of-1 slds-medium-size_1-of-2 slds-align-top slds-p-bottom_medium">{!v.actionObject.accountType}</div>
+                        <div class="slds-size--1-of-1 slds-medium-size_1-of-2 slds-align-top">{!$Label.c.Name_on_Account}</div>
+                        <div class="slds-size--1-of-1 slds-medium-size_1-of-2 slds-align-top slds-p-bottom_medium">{!v.actionObject.nickName}</div>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning:button variant="brand-outline" label="{!$Label.c.cancel}" title="{!$Label.c.cancel}"
+                                      onclick="{!c.closeConfirmDeletePayment }"/>
+                    <lightning:button variant="destructive" label="{!$Label.c.CP_WU_Delete}" title="{!$Label.c.CP_WU_Delete}"
+                                      onclick="{!c.deletePayment}"/>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+    <!-- end of confirmation dialog -->
+
+    <aura:if isTrue="{!v.serverAction}">
+        <lightning:spinner alternativeText="{!$Label.c.Loading}" size="x-large"/>
+    </aura:if>
+
+</aura:component>

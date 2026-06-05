@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Location_ID__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>ID associated with the dealer&apos;s location.</description>
+    <label>Dealer Code</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>1 AND 2</booleanFilter>
+        <filterItems>
+            <field>Dealer_Location__c.Store_Type__c</field>
+            <operation>equals</operation>
+            <value>PRIMARY</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.Program_Owner__c</field>
+            <operation>equals</operation>
+            <value>Cat Dealer</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Dealer_Location__c</referenceTo>
+    <relationshipLabel>Cat Credit Programs</relationshipLabel>
+    <relationshipName>Cat_Credit_Programs</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

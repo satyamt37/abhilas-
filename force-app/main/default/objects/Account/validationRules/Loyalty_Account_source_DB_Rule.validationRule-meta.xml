@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loyalty_Account_source_DB_Rule</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(RecordType.DeveloperName = &apos;Commercial_Account_Type&apos;, RR_Loyalty_Account_ID__c  &lt;&gt; null, RIGHT(SOURCE__c , 2) + &quot;_LTY&quot; &lt;&gt; RR_Loyalty_Account_ID__r.SOURCE__c)</errorConditionFormula>
+    <errorMessage>You can link Loyalty Account that belongs to same source database country as the Cat Card source Database country. Example: For Cat Card source database TSYS_US you can only link loyalty account with source database US_LTY.</errorMessage>
+</ValidationRule>

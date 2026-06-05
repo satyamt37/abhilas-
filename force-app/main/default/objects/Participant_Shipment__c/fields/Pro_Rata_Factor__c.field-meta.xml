@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pro_Rata_Factor__c</fullName>
+    <formula>IF(
+Pro_Rata__c = TRUE,
+((Pro_Rata_End__c - Pro_Rata_Start__c)+1) / Participant_Policy_Coverage__r.Participant_Policy__r.Rate_Book__r.Calendar_Days__c,
+1
+)</formula>
+    <label>Pro Rata Factor</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>6</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

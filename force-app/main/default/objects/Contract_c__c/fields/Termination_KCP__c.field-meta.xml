@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Termination_KCP__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISNULL(Termination_Docs_Generated__c),Manual_Termination_Docs_Created__c - Last_Payment_Date__c,IF(!ISNULL(Manual_Termination_Docs_Created__c) &amp;&amp; Manual_Termination_Docs_Created__c &gt; Termination_Docs_Generated__c,Manual_Termination_Docs_Created__c - Last_Payment_Date__c,Termination_Docs_Generated__c - Last_Payment_Date__c))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Difference between the Last Payment date and system or manual termination docs generated date</inlineHelpText>
+    <label>Termination KCP</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

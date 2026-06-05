@@ -1,0 +1,13 @@
+<template>
+    <template if:false={showSpinner}>
+        <div style="height: 200px; display:flex; justify-content: center;align-items: center;color:green; font-size: 16px; font-weight: bold;">
+            <p> Generating documents </p>
+        </div>
+    </template>
+    <template if:true={showSpinner}>
+        <div
+            style="height: 200px; align-items: center; display:flex; justify-content: center; position: relative;display: inline-block;width: 80px;height: 80px;">
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </div>
+    </template>
+</template>

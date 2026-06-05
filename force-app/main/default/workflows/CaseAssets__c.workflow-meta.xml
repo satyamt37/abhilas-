@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Update_Asset_Last_Created_Case_Type</fullName>
+        <field>Last_Created_Case_Type__c</field>
+        <formula>Text(Case__r.Type)</formula>
+        <name>Update Asset Last Created Case Type</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Asset_Legal_Flag</fullName>
+        <field>Legal_Flag__c</field>
+        <literalValue>1</literalValue>
+        <name>Update Asset Legal Flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Asset_Repo_Flag</fullName>
+        <description>Update Asset Repo Flag</description>
+        <field>Repossession__c</field>
+        <literalValue>1</literalValue>
+        <name>Update Asset Repo Flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <rules>
+        <fullName>Update Asset Last Created Case Type</fullName>
+        <actions>
+            <name>Update_Asset_Last_Created_Case_Type</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Case.Type</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Case.Status</field>
+            <operation>notEqual</operation>
+            <value>Closed - First Call,Closed</value>
+        </criteriaItems>
+        <description>Update Last Created Case Type field on Asset when new record is created.</description>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Asset on Legal Case Creation</fullName>
+        <actions>
+            <name>Update_Asset_Legal_Flag</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Case.Type</field>
+            <operation>equals</operation>
+            <value>Legal</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Case.Status</field>
+            <operation>notEqual</operation>
+            <value>Closed - First Call,Closed</value>
+        </criteriaItems>
+        <description>Update Legal Flag on Asset when record is updated.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Asset on Repo Case Creation</fullName>
+        <actions>
+            <name>Update_Asset_Repo_Flag</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Case.Type</field>
+            <operation>equals</operation>
+            <value>Repossession</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Case.Status</field>
+            <operation>notEqual</operation>
+            <value>Closed - First Call,Closed</value>
+        </criteriaItems>
+        <description>Update Repo Flag on Asset when record is updated.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

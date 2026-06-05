@@ -1,0 +1,912 @@
+<template>
+    <c-gc_-c-a_-page-header title={labels.service_interval_details} show-button={showHeaderButton}></c-gc_-c-a_-page-header>
+
+        <div class="slds-grid title">
+            <div class="slds-col slds-align-bottom">
+                <h1 class="titleClass">{dealerName}</h1>
+            </div>
+        </div>
+		<template if:true={isLoading} class="slds-is-relative">
+			<lightning-spinner
+			  alternative-text="Loading"
+			  size="medium"
+			  style="z-index: 100000"
+			></lightning-spinner>
+		</template>
+<div class="big-screen">
+        <template if:false={isCorporate}>
+            <div class="slds-col slds-size_1-of-1">
+                <strong class="account-title">{accountName}</strong>
+            </div>
+        </template>
+        <template if:true={isCorporate}>
+            <div class="slds-col slds-size_1-of-1">
+                <strong class="account-title">{accountName} <lightning-helptext icon-name="utility:company" content={labels.corporateAccount} class="cva-corp-icon"></lightning-helptext></strong>
+            </div>
+        </template>
+        <br>
+        <div class="slds-col slds-size_1-of-1">
+         <strong class="labelcss">{labels.GC_CVA_Shipping_Address}</strong>&nbsp;-&nbsp;{address1} {address2} {city}, {state} {zipcode}
+        </div> 
+            <div>
+            <lightning-button label={labels.change_address} title={labels.change_address} onclick={showChangeAddressModal} variant="base" class="base-link">
+                </lightning-button>
+           </div>
+                            
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12 width">
+                <div class="custom-card">
+                    <div class="slds-grid slds-wrap slds-glutter">    
+                        <div class="preventative slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-m-vertical_medium slds-p-horizontal_small slds-text-align_left slds-bottom-align">
+                            <!--<h2>{model} / {productFamily} - {serial}</h2>-->
+                            <h2>{model}<span lwc:if={hasProductFamily}> / {productFamily}</span> - <a href="" class="contract-link" data-id={contractId} onclick={gc_cva_link} title={labels.GC_CVA_Manage_Contracts_Hover_Text}>{serial}</a></h2>
+                            
+                        </div>
+                        <div class=" slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-m-vertical_medium slds-p-horizontal_small slds-text-align_left slds-bottom-align">
+                            <lightning-input type="toggle" class="toggle-button dealer-labor left_align cva-details " checked={Fulfilled} disabled={disableToggle} onchange={updateToggleButton} message-toggle-active="" message-toggle-inactive=""></lightning-input>
+                            <p class="UpperCase">{labels.fulfilled_label}</p>
+                        </div>
+                    <!--Row 2-->
+                        <div class="effective slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-m-vertical_medium slds-p-horizontal_small slds-text-align_left slds-bottom-align">
+                            <h2>{currentHours}</h2> 
+                            <p class="UpperCase">{labels.current_hours}</p>                         
+                        </div>
+                        <div class="expiration slds-col slds-size_1-of-2 slds-medium-size_1-of-2  slds-m-vertical_medium slds-p-horizontal_small slds-text-align_left slds-text-align_left slds-bottom-align">
+                            <h2>{machineTimeStamp}</h2>
+                            <p class="UpperCase">{labels.last_reported}</p>
+                        </div>
+                    <!---Row 3-->
+                        <div class="starthours slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-m-vertical_small slds-p-horizontal_small slds-text-align_left slds-align-bottom">
+                            <h2> {cvainterval}</h2>
+                            <p class="UpperCase"> {labels.Type}</p>
+                        </div>
+                        <div class="endhours slds-col slds-size_1-of-2 slds-medium-size_1-of-2  slds-m-vertical_small slds-p-horizontal_small slds-text-align_left slds-align-bottom">
+                            <h2> {interval}</h2>
+                            <p class="UpperCase">{labels.interval}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> 
+  </div>                  
+
+  <div class="small-screen">
+    <template if:false={isCorporate}>
+        <div class="slds-col slds-size_1-of-1">
+            <strong class="account-title">{accountName}</strong>
+        </div>
+    </template>
+    <template if:true={isCorporate}>
+        <div class="slds-col slds-size_1-of-1">
+            <strong class="account-title">{accountName} <lightning-helptext icon-name="utility:company" content={labels.corporateAccount} class="cva-corp-icon"></lightning-helptext></strong>
+        </div>
+    </template>
+    <br>
+    <div class="slds-col slds-size_1-of-1  ">
+        {address1} {address2} {city}, {state}  {zipcode}
+    </div>
+       <div>
+        <lightning-button label={labels.change_address} title={labels.change_address} onclick={showChangeAddressModal} variant="base" class="base-link">
+            </lightning-button>
+       </div>
+                        
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12 width">
+            <div class="custom-card">
+                <div class="slds-grid slds-wrap slds-glutter">    
+                    <div class="preventative slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-m-vertical_medium slds-p-horizontal_small slds-text-align_left slds-bottom-align">
+                        <h2>{model}<span lwc:if={hasProductFamily}> / {productFamily}</span> - {serial}</h2>
+                    </div>
+                    <div class=" slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-m-vertical_medium slds-p-horizontal_small slds-text-align_left slds-bottom-align">   
+                    <lightning-input type="toggle" class="toggle-button cva-details left_align" checked={Fulfilled} disabled={disableToggle} onchange={updateToggleButton} message-toggle-active="" message-toggle-inactive=""></lightning-input>
+                    <p class="UpperCase">{labels.fulfilled_label}</p>
+                </div>
+                <!--Row 2-->
+                    <div class="effective slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-m-vertical_medium slds-p-horizontal_small slds-text-align_left slds-bottom-align">
+                        <h2>{currentHours}</h2> 
+                        <p class="UpperCase">{labels.current_hours}</p>                         
+                    </div>
+                    <div class="expiration slds-col slds-size_1-of-2 slds-medium-size_1-of-2  slds-m-vertical_medium slds-p-horizontal_small slds-text-align_left slds-text-align_left slds-bottom-align">
+                        <h2>{machineTimeStamp}</h2>
+                        <p class="UpperCase">{labels.last_reported}</p>
+                    </div>
+                <!---Row 3-->
+                    <div class="starthours slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-m-vertical_small slds-p-horizontal_small slds-text-align_left slds-align-bottom">
+                        <h2> {cvainterval}</h2>
+                        <p class="UpperCase"> {labels.Type}</p>
+                    </div>
+                    <div class="endhours slds-col slds-size_1-of-2 slds-medium-size_1-of-2  slds-m-vertical_small slds-p-horizontal_small slds-text-align_left slds-align-bottom">
+                        <h2> {interval}</h2>
+                        <p class="UpperCase">{labels.interval}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+</div>                  
+
+    <template if:true={changeAddressModal}>
+
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+        
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{labels.change_address_request}</h2>
+          </header>
+      
+          <!-- modal body start -->
+        
+          <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="custom-card1">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <h3>{labels.current_address}: </h3>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <p>{accountName}</p>
+                                    <p>{address1}</p>
+                                    <p>{city}, {state} &nbsp; {zipcode}</p>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>     
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="custom-card1">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <span class="required-input"><lightning-input type="text" class="gc-cva-form-input change-address-form input-border-bottom" label={labels.address_line_1} placeholder={labels.address_line_1} required name="addressLine1Change" variant="label-hidden" ></lightning-input></span>
+                                    <lightning-input type="text" class="gc-cva-form-input change-address-form input-border-bottom" label={labels.address_line_2} placeholder={labels.address_line_2} name="addressLine2Change" variant="label-hidden"></lightning-input>
+                                    <span class="required-input"><lightning-input type="text" class="gc-cva-form-input change-address-form input-border-bottom" label={labels.city} placeholder={labels.city} required name="cityChange" variant="label-hidden"></lightning-input></span>
+									<span class="required-input"><lightning-input type="text" class="gc-cva-form-input change-address-form input-border-bottom" label={labels.state} placeholder={labels.state} required name="stateChange" variant="label-hidden"></lightning-input></span>
+									<span class="required-input"><lightning-input type="text" class="gc-cva-form-input change-address-form input-border-bottom" label={labels.postal_code} placeholder={labels.postal_code} required name="zipCodeChange" variant="label-hidden" onblur={validatePostalCode}></lightning-input></span>
+									<lightning-textarea type="text" class="gc-cva-form-input change-address-form input-border-bottom" placeholder={labels.relevant_notes} maxlength="200" name="releventNotes" variant="label-hidden"></lightning-textarea> 
+                                </div>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- modal footer start-->
+            
+            <footer class="slds-modal__footer">
+
+                <lightning-button  variant="brand-outline" label={labels.cancel} title={labels.cancel} onclick={hideChangeAddressModal}>
+                </lightning-button> &nbsp;
+                <lightning-button  variant="brand" label={labels.submit} title={labels.submit} onclick={SaveChangeAddress}>
+                </lightning-button>
+                
+          </footer>
+        </div>
+    </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+ </template>
+
+	<!--<c-gc-_-c-v-a-_-export  accountinfo={accountinfo} columns={columns} table-data={data} filename={exportFilename}></c-gc-_-c-v-a-_-export>
+    <template if:true={enablePartDetails}>
+        <div class="big-screen">
+            <c-gc-_-c-v-a-_-data-table
+                column-list={columns} 
+                is-search={isSearch}
+                search={searchPlaceholderLabel} 
+                accdata={data} 
+                emptymessage={isBlankDataFound} 
+                is-big-header-required={setFlag} 
+                load-spinners={loadSpinners}
+                is-pegination-visible={hidePagination}
+                is-page-size-visible={hidePagination}
+            ></c-gc-_-c-v-a-_-data-table>
+        </div>
+        <div class="small-screen">
+            <c-gc-_-c-v-a-_-data-table
+                column-list={mobileColumns} 
+                is-search="false"
+                search={searchPlaceholderLabel} 
+                accdata={data} 
+                emptymessage={isBlankDataFound} 
+                is-big-header-required={setFlag} 
+                load-spinners={loadSpinners}
+                is-pegination-visible={hidePagination}
+                is-page-size-visible={hidePagination}
+            ></c-gc-_-c-v-a-_-data-table>
+        </div>
+        <div class="slds-grid slds-grid_align-end slds-m-top_large big-screen">
+            <div class="slds-col">
+                <div class="slds-box">
+                    <h2>{labels.reimbursement_total}</h2>
+                </div>
+            </div>
+            <div class="slds-col">
+                <div class="slds-box slds-text-align_right">
+                    <lightning-formatted-number value={reimbursement} format-style="currency" currency-code="USD" currency-display-as="code"></lightning-formatted-number>
+                </div>
+            </div>
+        </div>
+        <div class="small-screen">
+            <div class="slds-grid slds-grid_align-end slds-m-top_small">
+                <div class="slds-col">
+                    <div class="slds-box slds-text-align_right">
+                        <lightning-formatted-number class="machine-value" value={reimbursement} format-style="currency" currency-code="USD" currency-display-as="code"></lightning-formatted-number>
+                        <p class="mobile-label">{labels.reimbursement_total}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template if:false={displayPartDetails}>
+      
+      <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-border-bright-thick">
+      <h2 class="title">
+      {labels.GC_CVA_Reimbursement_Exception}
+      </h2>
+    </div>
+    </template>-->
+    <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-border-bright-thick">
+        <h2 class="title">
+           <!--Please refer to the <lightning-button variant="base" label="Parts and Reimbursement Lookup tool" onclick={handlePartsLookupClick} class="base-link"></lightning-button> in PowerBI platform-->
+           Please refer to the <a onclick={handlePartsLookupClick} class="contract-link">Parts and Reimbursement Lookup tool</a> in PowerBI platform
+          <!--Please refer to the <lightning-formatted-url value={partsReimbursementLookupLink} label="Parts and Reimbursement Lookup tool" target="_blank"></lightning-formatted-url> in PowerBI platform-->
+        </h2>
+      </div>
+    <template if:false={isLoaded}>
+                <lightning-spinner  alternative-text="Loading"
+                      size="medium"
+                      style="z-index: 100000"></lightning-spinner>
+    </template>
+    <div class="slds-form-element__control slds-align_absolute-center slds-m-top_xx-large big-screen">
+        <div class="slds-visual-picker slds-visual-picker_large slds-m-horizontal_small">
+            <input type="checkbox" id="visual-picker-80" value="visual-picker-80" name="example-unique-name-35" disabled={disableRRButton} onclick={displayRequestReimbursementModal}/>
+            <label for="visual-picker-80" class={disabledClass}>
+                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center" style="width: 250px; ">
+                    <span>
+                        <lightning-icon icon-name="utility:moneybag" alternative-text="Request Reimbursement" class="slds-m-bottom_medium cva-icon"></lightning-icon>
+                        <h2 class="slds-m-bottom_medium">{labels.reimbursement}</h2>
+                        <p class="slds-m-bottom_medium slds-m-horizontal_small">{labels.request_reimburse_text}</p>
+                        <lightning-button label={labels.request_reimbursement}  disabled={disableRRButton} onclick={displayRequestReimbursementModal}></lightning-button>
+                    </span>
+                </span>
+                <span class="slds-icon_container slds-visual-picker__text-check">
+                </span>
+            </label>
+        </div>
+        <div class="slds-visual-picker slds-visual-picker_large slds-m-horizontal_small">
+            <input type="checkbox" id="visual-picker-81" value="visual-picker-81" name="example-unique-name-35" onclick={showRequestTransferModal}/>
+            <label for="visual-picker-81">
+                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center" style="width: 250px; ">
+                    <span>
+                        <lightning-icon icon-name="utility:product_transfer" alternative-text="Request Transfer" class="slds-m-bottom_medium cva-icon" ></lightning-icon>
+                        <h2 class="slds-m-bottom_medium">{labels.transfer}</h2>
+                        <p class="slds-m-bottom_medium slds-m-horizontal_small">{labels.transfer_text}</p>
+                        <lightning-button label={labels.request_transfer} onclick={showRequestTransferModal}></lightning-button>
+                    </span>
+                </span>
+                <span class="slds-icon_container slds-visual-picker__text-check">
+                </span>
+            </label>
+        </div>
+        <div class="slds-visual-picker slds-visual-picker_large slds-m-horizontal_small">
+            <input type="checkbox" id="visual-picker-82" value="visual-picker-82" name="example-unique-name-35" onclick={showExtensionModal}/>
+            <label for="visual-picker-82" class={disabledClass}>
+                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center" style="width: 250px; ">
+                    <span>
+                        <lightning-icon icon-name="utility:clock" alternative-text="Request Extension" class="slds-m-bottom_medium cva-icon"></lightning-icon>
+                        <h2 class="slds-m-bottom_medium">{labels.extension}</h2>
+                        <p class="slds-m-bottom_medium slds-m-horizontal_small">{labels.extension_text}</p>
+                        <lightning-button label={labels.request_extension} onclick={showExtensionModal} class="extension-button" disabled={disableButton}></lightning-button>
+                    </span>
+                </span>
+                <span class="slds-icon_container slds-visual-picker__text-check">
+                </span>
+            </label>
+        </div>
+    </div>
+    <div class="slds-form-element__control slds-align_absolute-center slds-m-top_small small-screen">
+        <div class="slds-visual-picker slds-visual-picker_large slds-m-vertical_x-small">
+            <input type="checkbox" id="visual-picker-83" value="visual-picker-80" name="example-unique-name-35" disabled={disableRRButton} onclick={displayRequestReimbursementModal}/>
+            <label for="visual-picker-83" class={disabledClass}>
+                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center" style="width: 100%; ">
+                    <span class="visual-picker-interior">
+                        <lightning-icon icon-name="utility:moneybag" alternative-text="Request Reimbursement" class="slds-m-bottom_medium cva-icon"></lightning-icon>
+                        <h2 class="slds-m-bottom_medium">{labels.reimbursement}</h2>
+                        <p class="slds-m-bottom_medium slds-m-horizontal_x-large">{labels.request_reimburse_text}</p>
+                        <lightning-button class="mobile-visual-picker" label={labels.request_reimbursement}  disabled={disableRRButton} onclick={displayRequestReimbursementModal}></lightning-button>
+                    </span>
+                </span>
+                <span class="slds-icon_container slds-visual-picker__text-check">
+                </span>
+            </label>
+        </div>
+        <div class="slds-visual-picker slds-visual-picker_large slds-m-vertical_x-small">
+            <input type="checkbox" id="visual-picker-84" value="visual-picker-81" name="example-unique-name-35" onclick={showRequestTransferModal}/>
+            <label for="visual-picker-84">
+                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center" style="width: 100%; ">
+                    <span class="visual-picker-interior">
+                        <lightning-icon icon-name="utility:product_transfer" alternative-text="Request Transfer" class="slds-m-bottom_medium cva-icon" ></lightning-icon>
+                        <h2 class="slds-m-bottom_medium">{labels.transfer}</h2>
+                        <p class="slds-m-bottom_medium slds-m-horizontal_x-large">{labels.transfer_text}</p>
+                        <lightning-button class="mobile-visual-picker" label={labels.request_transfer} onclick={showRequestTransferModal}></lightning-button>
+                    </span>
+                </span>
+                <span class="slds-icon_container slds-visual-picker__text-check">
+                </span>
+            </label>
+        </div>
+        <div class="slds-visual-picker slds-visual-picker_large slds-m-vertical_x-small">
+            <input type="checkbox" id="visual-picker-85" value="visual-picker-82" name="example-unique-name-35" onclick={showExtensionModal}/>
+            <label for="visual-picker-85" class={disabledClass}>
+                <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center" style="width: 100%; ">
+                    <span class="visual-picker-interior">
+                        <lightning-icon icon-name="utility:clock" alternative-text="Request Extension" class="slds-m-bottom_medium cva-icon"></lightning-icon>
+                        <h2 class="slds-m-bottom_medium">{labels.extension}</h2>
+                        <p class="slds-m-bottom_medium slds-m-horizontal_x-large">{labels.extension_text}</p>
+                        <lightning-button label={labels.request_extension} onclick={showExtensionModal} class="extension-button mobile-visual-picker" disabled={disableButton}></lightning-button>
+                    </span>
+                </span>
+                <span class="slds-icon_container slds-visual-picker__text-check">
+                </span>
+            </label>
+        </div>
+    </div>
+    <template if:true={openRequestTransferModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">{labels.request_transfer}</h2>
+                </header>
+      
+          <!-- modal body start -->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+<br>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1">
+                            <div class="custom-card1">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 ">
+                                        <span class="required-input"><lightning-input type="text" class="gc-cva-form-input request-transfer-form input-border-bottom" label={labels.dealer_receiving_transfer} placeholder={labels.dealer_receiving_transfer} name="DealerReceivingTransfer" required onchange={addressLine1Change} variant="label-hidden" ></lightning-input></span>
+										<span class="required-input"><lightning-input type="text" class="gc-cva-form-input request-transfer-form input-border-bottom" label={labels.machine_address_line_1} placeholder={labels.machine_address_line_1} name="MachineAddressLine1" required variant="label-hidden"></lightning-input></span>
+                                        <lightning-input type="text" class = "gc-cva-form-input request-transfer-form input-border-bottom" label={labels.machine_address_line_2} placeholder={labels.machine_address_line_2} name="MachineAddressLine2"  variant="label-hidden"></lightning-input>
+                                        <span class="required-input"><lightning-input type="text" class="gc-cva-form-input request-transfer-form input-border-bottom" label={labels.city} placeholder={labels.city} required  name="City" variant="label-hidden"></lightning-input></span>
+										<span class="required-input"><lightning-input type="text" class="gc-cva-form-input request-transfer-form input-border-bottom" label={labels.state} placeholder={labels.state} required  name="stateChange" variant="label-hidden"></lightning-input></span>
+										<span class="required-input"><lightning-input type="text" class="gc-cva-form-input request-transfer-form input-border-bottom" label={labels.postal_code} placeholder={labels.postal_code} required name="zipCodeChange" variant="label-hidden" onblur={validatePostalCode}></lightning-input></span>
+										<span class="required-input"><lightning-input type="text" class="gc-cva-form-input request-transfer-form input-border-bottom" label={labels.customer_name} placeholder={labels.customer_name} required name="custName" variant="label-hidden"></lightning-input></span>
+										<span class="required-input"><lightning-input type="email" class="gc-cva-form-input request-transfer-form input-border-bottom" label={labels.customer_email} placeholder={labels.customer_email} required name="custEmail" variant="label-hidden"></lightning-input></span>
+                                        <div class="required-input-phone">
+                                            <c-gc-_-c-v-a-_-generic-phone-field 
+												ongetphoneflag={getPhoneFlag}  
+												code_class="gc-cva-form-input input-border-bottom"
+												phone_class="gc-cva-form-input input-border-bottom"
+                                                is-country-code-disabled ={isContactCodeDisabled} 
+                                                is-phone-number-disabled ={isContactNumDisabled}
+												phone_required={phoneRequired}
+												code_required={codeRequired}
+                                            >
+                                            </c-gc-_-c-v-a-_-generic-phone-field>
+                                        </div>
+                                        <lightning-textarea type="text" class="gc-cva-form-input request-transfer-form" placeholder={labels.notes} maxlength="200" name="releventNotes" variant="label-hidden"></lightning-textarea> 
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- modal footer start-->
+                
+                <footer class="slds-modal__footer">
+                    <lightning-button  variant="brand-outline" label={labels.cancel} title={labels.cancel} onclick={hideRequestTransferModal}>
+                    </lightning-button> &nbsp;
+                    <lightning-button  variant="brand" label={labels.submit} title={labels.submit} onclick={requestTransfer}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- Reimbursement Request Modal-->
+    <template if:true={openRequestReimbursementModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-04" class="slds-text-heading_medium slds-hyphenate">{labels.request_reimbursement}</h2>
+                </header>
+      
+          <!-- modal body start -->
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-4">
+<br>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1">
+                            <div class="custom-card1">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 ">
+                                        <span class="required-input"><lightning-input type="text" name = "dealerInvoiceNumber" class="gc-cva-form-input request-reimbursement-form input-border-bottom" label={labels.DealerInvoiceNumber} placeholder={labels.DealerInvoiceNumber} required variant="label-hidden" ></lightning-input></span>
+                                        <span><lightning-input type="number" value={defaultMachineHours} name="machineHours" onchange={handleMachineHours} onblur ={handleMachineHoursBlur} class="gc-cva-form-input request-reimbursement-form input-border-bottom" label={labels.Machine_Hours} placeholder={labels.Machine_Hours} variant="label-hidden" disabled={disableMachineHours}></lightning-input></span>
+										<p if:true={machineHoursError} class = 'error-message'>{labels.MachineHourValidation}</p>
+                                        <div if:true={showHoursUnknown}><lightning-input type="checkbox" label ={labels.hoursUnknownLabel} name = "hoursUnknown" placeholder={labels.hoursUnknownLabel} class = "request-reimbursement-form" onchange={handleHoursCheckbox}> </lightning-input>    </div>
+                                        <lightning-radio-group name="radioGroup" label="Radio Group" options={reimbursementoptions} disabled={disabledStandard}
+                                        value={reimbursementOptionsValue} onchange={handleRadioChange} type="radio" variant = "label-hidden" class = "gc-cva-form-input request-reimbursement-form radio-group custom-radio-group"></lightning-radio-group>
+                                        <div if:true = {disableReimbursementField}>
+                                            <output disabled="true" class="gc-cva-form-input slds-input request-reimbursement-form input-border-bottom"><lightning-formatted-number value= {defaultReimbursementAmount} format-style="currency" currency-code="USD" currency-display-as="code"></lightning-formatted-number></output>
+                                        </div>
+                                        <div if:false = {disableReimbursementField}>
+                                            <span class="required-input">
+                                                <lightning-input type="number" step="0.01" onchange = {handleReimbursementField} onblur = {handleReimbursementFieldOnBlur} placeholder={labels.Reimbursement_Amount} default = {reimbursementAmount} value = {reimbursementAmount} formatter="currency" class="gc-cva-form-input request-reimbursement-form input-border-bottom" label ={labels.Reimbursement_Amount} variant="label-hidden" name="reimbursementAmount"></lightning-input></span>
+                                           <p if:true={ReimbursementAmtRequiredError} class = 'error-message'>{labels.ReimbursementAmountZeroException}</p>
+                                           <p if:true={ReimbursementAmtError} class = 'error-message'>{labels.ReimbursementAmountValidation} {cost}</p>
+                                        </div>
+                                        <div if:true = {displayReasonField}>
+                                            <lightning-textarea name="reasonbox" data-id="reasonComment" label={labels.GC_CVA_Reason_Field} class="validate request-reimbursement-form" maxlength={labels.Character_Count} onkeyup={validateTextAreaInput} required></lightning-textarea>
+                                            <span class="floatToLeft">{characterCount} {labels.Character_remaining}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- modal footer start-->
+                
+                <footer class="slds-modal__footer">
+                    <lightning-button  variant="brand-outline" label={labels.cancel} title={labels.cancel} onclick={closeRequestReimbursementModal}>
+                    </lightning-button> &nbsp;
+                    <lightning-button  variant="brand" label={labels.submit} title={labels.submit} onclick={handleRequestReimbursement}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!--Reimbursement Request Modal ends-->
+
+    <!-- Extension Request Modal -->
+    <template if:true={extensionModalOpen}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-03" aria-modal="true" aria-describedby="modal-content-id-3" class="slds-modal slds-fade-in-open slds-align_absolute-center" style="width: 850px;">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_large" id="modal-content-id-3">
+                    <div class="slds-text-align_center slds-m-top_large">
+                        <h2>{labels.extension_request}</h2>
+                    </div>
+                    <div class="slds-grid slds-wrap slds-m-vertical_x-large">
+                        <div class="slds-col slds-size_1-of-1 slds-select_container">
+                            <select class="slds-select" id="select-01" onchange={handleExtensionChange} required>
+                                <option value="">{labels.extension_reason}</option>
+                                <template for:each={options} for:item="option">
+                                    <option key={option.value} value={option.label}>{option.label}</option>
+                                </template>
+                            </select>
+                        </div>
+						<lightning-input type="text" required name="extensionReason" variant="label-hidden" class="hidden-input extension-request-form extensionReason"></lightning-input>
+                        <br>
+                        <br>
+						<template if:true={requireNotes}>
+							<lightning-textarea required type="text" class="extension-reason-note extension-request-form" label={labels.notes} maxlength="100" name="Notes" onchange={handleExtensionNotes}></lightning-textarea> 
+						</template>
+                    </div>
+
+                    <div class="slds-text-align_right">
+                        <lightning-button variant="brand-outline" label={labels.cancel} title={labels.cancel} onclick={hideExtensionModal}></lightning-button>
+                        &nbsp;
+                        <lightning-button variant="brand" label={labels.submit} title={labels.submit} onclick={submitExtensionRequest}></lightning-button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+
+	<!-- accordions -->
+	<div class="slds-p-top_xx-large cva-accordion part-details-accordion">
+        <!-- Acordion for Dealer Comments -->
+        <div class="slds-p-top_medium">
+            <lightning-accordion onsectiontoggle={accordionToggleSection} allow-multiple-sections-open active-section-name={activeSections}>
+                
+				<lightning-accordion-section  name="DealerComments" label={labels.DealerComment}>
+                    
+                        <lightning-textarea name="Commentbox" data-id="dealerComment" class="validate" maxlength={labels.Character_Count} onkeyup={validateTextAreaInput} required></lightning-textarea>
+                        <span class="floatToLeft">{characterCount} {labels.Character_remaining}</span> 
+                        <div class="slds-text-align_right">
+                            <lightning-button variant="brand-outline" label={labels.cancel} title={labels.cancel} onclick={onCancelComment} class="cancel" ></lightning-button>
+                            &nbsp;
+                            <lightning-button variant="brand" label={labels.submit} title={labels.submit} onclick={onSaveComment} class="save" ></lightning-button>
+                            <br>
+                        </div>
+                        <div class="slds-scrollable_y" style="max-height:15rem">
+                        <template for:each={dealerComments} for:item="dealerComment">
+                            <div key={dealerComment.Created_By_Name__c}>
+                                <hr>
+                                <div>
+                                  <b> {dealerComment.Created_By_Name__c}</b>
+                                    &nbsp; &nbsp;
+                                <lightning-formatted-date-time
+                                    value={dealerComment.Created_Date__c}
+                                    year="numeric"
+                                    day="numeric"
+                                    month="numeric"
+                                    hour="2-digit"
+                                    minute="2-digit"
+                                >
+                                </lightning-formatted-date-time>
+                                </div>
+                                <lightning-formatted-rich-text value={dealerComment.Comments__c}></lightning-formatted-rich-text>
+                            
+                            </div>
+                            
+                          </template>
+                        </div>
+				</lightning-accordion-section>
+			</lightning-accordion>
+
+        </div>
+
+<div class="accordion-header">
+    <div class="slds-text-align_right addContactLinkdiv"><a href="#" onclick={showAddContactModel}>{labels.GC_CVA_Request_to_add_a_contact}</a></div>	
+        <div class=" cva-accordion part-details-accordion">
+
+		<!-- Accordion for Customer Details-->
+		<div class="slds-p-top_medium">
+			<lightning-accordion onsectiontoggle={accordionToggleSection} allow-multiple-sections-open>
+				<lightning-accordion-section  name="customerDetails" label={labels.Customer_Details}>
+					<div class="slds-grid slds-wrap slds-gutters cva-details">
+						<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+								<div class="customer-details">
+									<span class="big-screen">
+                                        <br>
+                                        <h2>{address1}</h2>
+                                        <template if:true={isShipAddress2}>
+                                        <h2>{address2}</h2>
+                                        </template>
+									    <h2>{city}, {state} &nbsp; {zipcode}</h2>
+                                    </span>
+                                    <span class="small-screen">
+                                        <h2>{address1} {address2} {city}, {state} {zipcode}</h2>
+                                    </span>
+                                    <p class="mobile-label slds-p-top_small UpperCase">{labels.Shipping_Address}</p>
+								</div>  
+						</div>
+						<template if:true={accountdetail} for:each={accountdetail} for:item="accDetails">
+							<div key={accDetails.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+									<div class="slds-p-top_small title-case customer-details">
+										<h2 class="contact-name">{accDetails.Name}
+                                            <lightning-button-icon 
+                                                icon-name="utility:edit"
+                                                variant="bare"
+                                                data-id={accDetails.customerIndex}
+                                                alternative-text={labels.GC_CVA_Edit} 
+                                                class="slds-m-left_x-large slds-m-bottom_medium" 
+                                                title={labels.GC_CVA_Edit}
+                                                onclick={showChangeContactModal}>
+                                            </lightning-button-icon>
+                                        </h2>
+                                    	<h1 class="contact-email">{accDetails.Email}</h1>
+                                        <template if:true={accDetails.Phone}>
+										    <p><span class="contact-phone remove-padding"><b>{labels.GC_CVA_Phone}:&nbsp;<lightning-formatted-phone value={accDetails.Phone}></lightning-formatted-phone></b></span></p>
+                                        </template>
+                                        <template if:false={accDetails.Phone}>
+                                            <h2 class="blank"></h2>
+                                        </template>
+                                        <template if:true={accDetails.MobilePhone}>
+										    <p><span class="contact-phone"><b>{labels.GC_CVA_Mobile}:&nbsp;<lightning-formatted-phone value={accDetails.MobilePhone}></lightning-formatted-phone></b></span></p>
+                                        </template>
+                                        <template if:false={accDetails.MobilePhone}>
+                                            <h2 class="blank"></h2>
+                                        </template>
+                                        <p class="mobile-label contactIndex UpperCase">{labels.GC_CVA_CVA_Contact} {accDetails.customerIndex}</p>
+                                    </div>
+							</div>
+						</template>
+					</div>
+				</lightning-accordion-section> 
+			</lightning-accordion>
+		</div>
+    </div>
+</div>
+
+<!--Model Popup For Contact change request (On Click of Pencil icon )-->
+
+<template if:true={changeContactModal}>
+	<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-05" aria-modal="true"
+		aria-describedby="modal-content-id-5" class="slds-modal slds-fade-in-open">
+		<div class="slds-modal__container">
+			<!-- modal header start -->
+			<header class="slds-modal__header">
+				<h2 id="modal-heading-05" class="slds-text-heading_medium slds-hyphenate">
+					{labels.GC_CVA_Change_Contact_Request}</h2>
+			</header>
+			<!-- modal body start -->
+
+			<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-5">
+				<div class="slds-grid slds-wrap">
+					<div class="slds-col slds-size_1-of-1">
+						<div class="custom-card1">
+							<div class="slds-grid slds-wrap">
+								<div class="slds-col slds-size_1-of-1">
+									<h3>{labels.GC_CVA_Current_Contact}: </h3>
+								</div>
+								<div class="slds-col slds-size_1-of-2">
+											<p><b>{labels.GC_CVA_Name}: </b>{cvaName}</p>
+											<p><b>{labels.GC_CVA_Phone}: <lightning-formatted-phone value={cvaPhone}></lightning-formatted-phone> </b></p>			
+											<p><b>{labels.GC_CVA_Email}: </b>{cvaEmail}</p>
+											<p><b>{labels.GC_CVA_Role}: </b>{labels.GC_CVA_CVA_Contact} {index}</p>	
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<br>
+				<div class="slds-grid slds-wrap">
+					<div class="slds-col slds-size_1-of-1">
+						<div class="custom-card1">
+							<div class="slds-grid slds-wrap">
+								<div class="slds-col slds-size_1-of-1">
+									<span class="required-input">
+										<lightning-input type="text"
+											class="gc-cva-form-input inputfield change-address-form input-border-bottom"
+											label={labels.GC_CVA_Name} placeholder={labels.GC_CVA_Name}
+											required name="nameChange" variant="label-hidden">
+										</lightning-input>
+									</span>
+									<div class="required-input-phone">
+										<c-gc-_-c-v-a-_-generic-phone-field 
+											ongetphoneflag={getPhoneFlag}  
+											code_class="gc-cva-form-input input-border-bottom"
+											phone_class="gc-cva-form-input input-border-bottom"
+											is-country-code-disabled ={isContactCodeDisabled} 
+											is-phone-number-disabled ={isContactNumDisabled}
+											phone_required={phoneRequired}
+											code_required={codeRequired}>
+                                           
+										</c-gc-_-c-v-a-_-generic-phone-field>
+									</div>
+									<span class="required-input">
+										<lightning-input type="email" pattern="[A-Za-z0-9\._\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}$" message-when-pattern-mismatch={labels.GC_CVA_Valid_Email_Alert}
+											class="gc-cva-form-input inputfield change-address-form input-border-bottom"
+											label={labels.GC_CVA_Email} placeholder={labels.GC_CVA_Email} required name="emailChange"
+											variant="label-hidden"></lightning-input>
+									</span>
+									<span class="required-input">
+										<lightning-combobox class="gc-cva-form-input inputfield change-address-form input-border-bottom" 
+											name="role" label={labels.GC_CVA_Role} variant="label-hidden" placeholder={labels.GC_CVA_Role} 
+											options={contactOptions} onchange={updateValue}>
+										</lightning-combobox>
+									</span>
+                                    <lightning-textarea type="text" class="gc-cva-form-input change-address-form input-border-bottom" placeholder={labels.relevant_notes} maxlength="200" name="releventNotes" variant="label-hidden"></lightning-textarea> 
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- modal footer start-->
+
+			<footer class="slds-modal__footer">
+				<lightning-button variant="brand-outline" label={labels.GC_CVA_Delete_Contact} title={labels.GC_CVA_Delete_Contact}
+					onclick={showDeleteContactModel}>
+				</lightning-button> &nbsp;
+				<lightning-button variant="brand-outline" label={labels.cancel} title={labels.cancel}
+					onclick={hideChangeContactModal}>
+				</lightning-button> &nbsp;
+				<lightning-button variant="brand" label={labels.submit} title={labels.submit}
+					onclick={contactChangeRequest}>
+				</lightning-button>
+			</footer>
+		</div>
+	</section>
+	<div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+<!--Model Popup For Contact change request  END-->
+
+<!--Model for Delete Contact Start-->
+<template if:true={deleteContactModel}>
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-06" aria-modal="true"
+			aria-describedby="modal-content-id-6" class="slds-modal slds-fade-in-open">
+			<div class="slds-modal__container slds-modal__content_headless slds-backdrop slds-backdrop_open">
+			<!-- modal header start -->
+				<header class="slds-modal__header"> 
+					<h2 id="modal-heading-06" class="slds-text-heading_medium slds-hyphenate">
+						{labels.GC_Delete_My_Account_Title}</h2>
+                        <lightning-textarea type="text" class="gc-cva-form-input change-address-form input-border-bottom" placeholder={labels.relevant_notes} maxlength="200" name="releventNotes" variant="label-hidden"></lightning-textarea> 
+						<div class="action_container">
+						<lightning-button class="product-card-button" variant="destructive" label={labels.GC_CVA_Yes_Request_to_Delete_Contact} title={labels.GC_CVA_Yes_Request_to_Delete_Contact}
+						onclick={contactDeleteRequest}>
+					</lightning-button> &nbsp;
+					<lightning-button class="cancelButton slds-button" stretch variant="brand-outline" label={labels.GC_CVA_No_Cancel} title={labels.GC_CVA_No_Cancel}
+						onclick={hideDeleteContactModal}>
+					</lightning-button>
+				</div>
+				</header> 
+			</div>
+		</section>
+</template>
+<!--Model for Delete Contact End-->
+
+<!--Add Contact Model On click of Hyperlink START-->
+<template if:true={addContactModel}>
+
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-07" aria-modal="true"
+				aria-describedby="modal-content-id-7" class="slds-modal slds-fade-in-open">
+			<div class="slds-modal__container">
+
+			<!-- modal header start -->
+				<header class="slds-modal__header">
+					<h2 id="modal-heading-07" class="slds-text-heading_medium slds-hyphenate">
+						{labels.GC_CVA_Add_Contact_Request}</h2>
+				</header>
+
+			<!-- modal body start -->
+			<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-7">
+				<div class="slds-grid slds-wrap">
+					<div class="slds-col slds-size_1-of-1">
+						<div class="custom-card1">
+							<div class="slds-grid slds-wrap">
+								<div class="slds-col slds-size_1-of-1">
+									<span class="required-input">
+										<lightning-input type="text"
+											class="gc-cva-form-input inputfield change-address-form input-border-bottom"
+											label={labels.GC_CVA_Name} placeholder={labels.GC_CVA_Name}
+											required name="nameChange" variant="label-hidden">
+										</lightning-input>
+									</span>
+									<div class="required-input-phone">
+										<c-gc-_-c-v-a-_-generic-phone-field 
+											ongetphoneflag={getPhoneFlag}  
+											code_class="gc-cva-form-input input-border-bottom"
+											phone_class="gc-cva-form-input input-border-bottom"
+											is-country-code-disabled ={isContactCodeDisabled} 
+											is-phone-number-disabled ={isContactNumDisabled}
+											phone_required={phoneRequired}
+											code_required={codeRequired}>
+                                        
+										</c-gc-_-c-v-a-_-generic-phone-field>
+									</div>
+									<span class="required-input">
+										<lightning-input type="email" pattern="[A-Za-z0-9\._\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}$" message-when-pattern-mismatch={labels.GC_CVA_Valid_Email_Alert}
+											class="gc-cva-form-input inputfield change-address-form input-border-bottom"
+											label={labels.GC_CVA_Email} placeholder={labels.GC_CVA_Email} required name="emailChange"
+											variant="label-hidden">
+										</lightning-input>
+									</span>
+									<span class="required-input">
+										<lightning-combobox class="gc-cva-form-input inputfield change-address-form input-border-bottom" 
+											name="roleChange" label={labels.GC_CVA_Role} variant="label-hidden" placeholder={labels.GC_CVA_Role} 
+											options={contactOptions} onchange={updateValue}>
+										</lightning-combobox>
+									</span>
+                                    <lightning-textarea type="text" class="gc-cva-form-input change-address-form input-border-bottom" placeholder={labels.relevant_notes} maxlength="200" name="releventNotes" variant="label-hidden"></lightning-textarea> 
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- modal footer start-->
+
+			<footer class="slds-modal__footer">
+				<lightning-button variant="brand-outline" label={labels.cancel} title={labels.cancel}
+					onclick={hideAddContactModal}>
+				</lightning-button> &nbsp;
+				<lightning-button variant="brand" label={labels.submit} title={labels.submit}
+					onclick={contactChangeRequest}>
+				</lightning-button>
+			</footer>
+		</div>
+	</section>
+	<div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+
+<!--Add Contact Model On click of Hyperlink END-->
+
+
+		<!-- Acordion for CVA Details -->
+
+		<div class="slds-p-top_medium">
+			<lightning-accordion onsectiontoggle={accordionToggleSection} allow-multiple-sections-open>
+				<lightning-accordion-section name="cvaDetails" label={labels.CVA_Details}>
+					<template if:true={assetdetail} for:each={assetdetail} for:item="astDetails" for:index="index">
+						<lightning-layout-item key={astDetails.Id}>
+                            <div class="big-screen">
+                                <div class="slds-grid slds-gutters cva-details">
+                                    <div class="slds-col slds-size_1-of-3">
+                                        <div class="">
+                                            <h2 class="fixed-align">{astDetails.Model__c}</h2>
+                                            <p class="UpperCase">{labels.Machine_Model}</p>
+                                        </div>
+                                        <div class="slds-p-top_large">
+                                            <h2 class="fixed-align">{astDetails.Preventative_Maintenance__c}</h2>
+                                            <p class="UpperCase">{labels.Preventative_Maint}</p>
+                                        </div>
+                                        <div class="slds-p-top_large">
+                                            <lightning-input type="toggle" class="dealer-labor cva-details left_align toggle-button" checked={DealerLabor} disabled={disableDealerLaborUpdate} onchange={updateDealerLabor} message-toggle-active="" message-toggle-inactive=""></lightning-input>
+                                            <p class="UpperCase">{labels.dealer_labor}</p>
+                                        </div>
+                                    </div>
+                                        
+                                    <div class="slds-col slds-size_1-of-3">
+                                        <div class="">
+                                            <h2 class="fixed-align">{astDetails.SerialNumber__c}</h2>
+                                            <p class="UpperCase">{labels.Machine_Serial_Number}</p>
+                                        </div>
+                                        <div class="slds-p-top_large">
+                                            <h2 class="fixed-align">{astDetails.cvaYears} {labels.YearsLabel}/{astDetails.CVA_Hours__c} {labels.HoursLabel}</h2>
+                                            <p class="UpperCase">{labels.CVA_Term}</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="slds-col slds-size_1-of-3">
+                                        <div class="">
+                                            <h2 class="fixed-align">{astDetails.Equipment_Configuration__c}</h2>
+                                            <p class="UpperCase">{labels.Machine_Cab_Configuration}</p>
+                                        </div>
+                                        <div class="slds-p-top_large">
+                                            <h2 class="fixed-align">{astDetails.Digital_Services__c}</h2>
+                                            <p class="UpperCase">{labels.digital_services}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="small-screen">
+                                <div class="slds-grid slds-wrap cva-details">
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <h2 class="fixed-align">{astDetails.Model__c}</h2>
+                                        <p class="mobile-label">{labels.Machine_Model}</p>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <h2 class="fixed-align">{astDetails.SerialNumber__c}</h2>
+                                        <p class="mobile-label">{labels.Machine_Serial_Number}</p>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-p-top_medium">
+                                        <h2 class="fixed-align">{astDetails.Equipment_Configuration__c}</h2>
+                                        <p class="mobile-label">{labels.Machine_Cab_Configuration}</p>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-p-top_medium">
+                                        <h2 class="slds-var-m-bottom_xx-small fixed-align">{astDetails.cvaYears} {labels.YearsLabel}/{astDetails.CVA_Hours__c} {labels.HoursLabel}</h2>
+                                        <p class="mobile-label">{labels.CVA_Term}</p>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-p-top_medium">
+                                        <h2 class="fixed-align">{astDetails.Preventative_Maintenance__c}</h2>
+                                        <p class="mobile-label">{labels.Preventative_Maint}</p>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-p-top_medium">
+                                        <h2 class="fixed-align">{astDetails.Digital_Services__c}</h2>
+                                        <p class="mobile-label">{labels.digital_services}</p>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-p-top_medium">
+                                        <lightning-input type="toggle" class="dealer-labor cva-details left_align toggle-button" checked={DealerLabor} disabled={disableDealerLaborUpdate} onchange={updateDealerLabor} message-toggle-active="" message-toggle-inactive=""></lightning-input>
+                                        <p class="mobile-label">{labels.dealer_labor}</p>
+                                    </div>
+                                </div>
+                            </div>
+						</lightning-layout-item>
+					</template>
+				</lightning-accordion-section>
+			</lightning-accordion>
+		</div>  
+	</div>
+    
+    
+    <br>
+    
+
+    <div class="no_border_card" >
+        <lightning-card>
+            <p class="slds-p-horizontal_small footer-note"><lightning-formatted-text value={labels.CVA_Service_Details_Footer_Note}></lightning-formatted-text></p>
+        </br>
+            <p class="slds-p-horizontal_small footer-dealer-note"><lightning-formatted-text value={labels.CVA_Service_Details_Footer_Dealer_Note}></lightning-formatted-text></p>
+			<template if:true={cfasShippingNumber}>
+				<p class="slds-p-horizontal_small slds-p-vertical_medium">{labels.GC_CVA_UPS_Account}: {cfasShippingNumber}</p>
+			</template>
+        </lightning-card>
+    </div>
+
+</template>
+<!-- autorabittrigger 12/14/22 -->

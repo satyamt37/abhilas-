@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_Case_Type</name>
+        <label>Check Case Type</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Early_Termanition</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Case__r.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Early Termination</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Case__r.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>End of Term</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Case_Letter_Date</targetReference>
+            </connector>
+            <label>Early Termination or End of Term</label>
+        </rules>
+    </decisions>
+    <description>Updates Case and Case Contract with manual termination docs created.</description>
+    <environments>Default</environments>
+    <interviewLabel>Manual Termination Case Letter Date {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Manual Termination Case Letter Date_1</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Case_Contract_Letter_Date</name>
+        <label>Update Case Contract Letter Date</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>Manual_Termination_Docs_Created__c</field>
+            <value>
+                <elementReference>$Record.Letter_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Case__r.CaseContracts__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Case_Letter_Date</name>
+        <label>Update Case Letter Date</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Update_Case_Contract_Letter_Date</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Manual_Termination_Docs_Created__c</field>
+            <value>
+                <elementReference>$Record.Letter_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Case__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Case_Type</targetReference>
+        </connector>
+        <object>SB_Case_Letter__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

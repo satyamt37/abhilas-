@@ -1,0 +1,1 @@
+define({lblDealerName:"Nazwa dealera ",lblTerritory:"Region",lblLanguage:"Język",lblEnglish:"Angielski",lblSpanish:"Hiszpański",lblJapanese:"Japoński",lblRussian:"Rosyjski",lblFrench:"Francuski",lblPortuguese:"Portugalski (brazylijski)",lblCatBusinessUnit:"Jednostka biznesowa Cat",presstoedit:"Naciśnij aby edytować"});

@@ -1,0 +1,308 @@
+<div class="height35"></div>
+<div class="cat-finQuote">
+  <div class="cat-quoteDetails">
+
+    <section>
+    	<div class="navbackbutton"></div>
+    	<% if(flow=="QuoteFlow"){%>
+      <div class="h1"><%-bundle.lblCreateNewQuote%></div>
+
+     <%} else if (flow=="TemplateFlow"){%>
+     	<div class="h1"><%-bundle.lblCreateNewTemplate%></div>
+     <%} else if (flow=="EditQuoteFlow"){%>
+     	<div class="h1"><%-bundle.lblEditQuote%></div>
+     <%}%>
+
+
+      <ul class="nav nav-tabs nav-justified" role="tablist" id="cat-quoteDetails">
+      	<% if(flow=="TemplateFlow"){%>
+
+      	 <li class="active"><a data-toggle="tab" href="#quoteDetails" id="tab1" class="hightChange"><span class="icon-copyblack"></span><span><%-bundle.lblTemplateDetails%></span></a></li>
+
+       <%} else{%>
+
+        <li class="active"><a data-toggle="tab" href="#quoteDetails" id="tab1" class="hightChange"><span class="icon-copyblack"></span><span><%-bundle.lblQuoteDetails%></span></a></li>
+
+        <%}%>
+
+        <li><a href="#addEquipment" id="tab2" class="hightChange" ><span class="icon-dozerwhite"></span><span><%-bundle.lblAddEquip%></span></a></li>
+        <li><a href="#finDetails" id="tab3" class="hightChange"><span class="icon-shieldblack"></span><span><%-bundle.lblFinance%></span></a></li>
+        <li><a href="#quoteResults" id="tab4" class="hightChange"><span class="icon-graphblack"></span><span><%-bundle.lblResults%></span></a></li>
+
+      </ul>
+      <div class="tab-content">
+        <div id="addEquipment" class="tab-pane fade">
+          <form class="form-horizontal cat-formControl" role="form" novalidate>
+            <div class="panel panel-primary">
+              <p><%-bundle.lblequipments%></p>
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-bundle.lblstatus%></label>
+                    <select class="selectpicker show-tick" data-live-search="false" name="eStatus" id="eStatus">
+                      <option value="New"><%-bundle.lblNew%></option>
+                      <option value="Used"><%-bundle.lblUsed%></option>
+                      <!-- <option value="Rental Conversion"><%-bundle.lblRentalConversion%></option> -->
+                    </select>
+                  </div>
+                </div>
+              </div>
+<div class="form-group form-group-borderbottom searchfamily" >
+                <div class="controls">
+                  <div class="input-group input-group-borderRemove">
+                    <label class="control-label input-group-addon"><%-bundle.lblsearch%></label>
+                  <div class="input-group disc pull-right">
+<input type="search" class="form-control search"  name="listfamily" id="listfamily" data-field-type="listfamily">
+                        <input type="hidden" name="selecttype" id="selecttype" >
+<% if(!((navigator.userAgent.indexOf("MSIE") != -1 ) || (!!document.documentMode == true ))) {%><span class="glyphicon glyphicon-remove form-control-feedback" aria-hidden="true"></span><%}%>
+<div class="input-group-btn modelsearch" data-target=".data-modellist">
+<button type="button" class="btn btn-default" >
+<span class="glyphicon glyphicon-search "></span>
+</button>
+</div>
+</div>
+
+                  </div>
+  <p id="familyError" class="error hide"></p>
+                </div>
+              </div>
+              <div class="form-group form-group-borderbottom" id="modelSelectField">
+                <div class="controls">
+                  <div class="input-group input-group-borderRemove">
+                    <label class="control-label input-group-addon"><%-bundle.lblmodel%>*</label>
+                  <input type="text" class="form-control validateInput"  name="listmodel" id="listmodel" data-field-type="listmodel" readonly>
+
+                  </div>
+  					<p id="modelError" class="error hide"></p>
+                </div>
+              </div>
+              <div class="form-group form-group-borderbottom hide" id="modelInputField">
+                <div class="controls">
+                  <div class="input-group input-group-borderRemove">
+                    <label class="control-label input-group-addon"><%-bundle.lblmodel%>*</label>
+					<input type="text" class="form-control" name="modelNonCat" id="modelNonCat" data-field-type="modelNonCat" data-error-field="modelNonCatError">
+                  </div>
+				  <p id="modelNonCatError" class="error hide"></p>
+                </div>
+              </div>
+              <div class="form-group form-group-borderbottom">
+                <div class="controls">
+                  <div class="input-group input-group-borderRemove">
+                    <label class="control-label input-group-addon"><%-bundle.lblyear%></label>
+                    <select class="selectpicker show-tick" data-live-search="false" name="year" id="year" >
+                    </select>
+
+					 <p id="yearError" class="error hide"></p>
+				  </div>
+                </div>
+              </div>
+              <div class="form-group form-group-borderbottom">
+                <div class="controls">
+                  <div class="input-group input-group-borderRemove">
+                    <label class="control-label input-group-addon"><%-bundle.lblquant%></label>
+                    <select class="selectpicker show-tick" data-live-search="false" name="quantity" id="quantity" >
+                    </select>
+					<p id="quantityError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="controls">
+                    <div class="input-group">
+                        <% if(userCountry == "AU"){%>
+                        <label class="control-label input-group-addon"><%-bundle.lblpriceAus%></label>
+                        <%}else{%>
+                        <label class="control-label input-group-addon"><%-bundle.lblprice%></label>
+                        <%}
+                        %>
+                        <input type="text" class="form-control validateInput number-textfield" maxlength="12" name="ppEquip" id="price" data-field-type="priceperEquip">
+
+                        <p id="priceError" class="error hide"></p>
+                    </div>
+                </div>
+              </div>
+              <div class="form-group ">
+				  <button type="button" data-toggle="tab" id="addbutton" class="btn cat-btn-success pull-right cat-footerBtn"><span class="glyphicon glyphicon-plus cat-paddingR-10"></span><%-bundle.btnAdd%></button>
+              </div>
+            </div>
+			<div class ="btn-height"></div>
+            <div class="panel panel-primary ">
+              <div class="panel-heading clearfix">
+                <div class="panel-title pull-left"><%-bundle.lblEquip%>&nbsp;(<span class="count"></span>)</div>
+                <div class="pull-right"><%-bundle.lbltotalprice%>&#160<strong><span class ="value"></strong></div>
+                <input type="hidden" value="0" id="equipmentsTotalPrice">
+              </div>
+
+             <div class="equipMessage show cat-marginleft10"><strong><%-bundle.lblEquipmessage%></strong></div>
+
+                <div id="equipments">
+              </div>
+            </div>
+            <div class="footerdiv"></div>
+          </form>
+          <div class="panel-footer navbar-fixed-bottom">
+
+              <div class="btn-toolbar" role="toolbar">
+              	<button class="btn cat-btn-cancel" id="cat-cancelBtn"><%-commonbundle.btncancel%></button>
+              	 <button type="button" id="financialDetails" class="btn cat-btn-success pull-right"><%-bundle.btnfinancial%></button>
+			  </div>
+            </div>
+        </div>
+        <div id="finDetails" class="tab-pane fade">
+          <div id="fr-financialdetails"></div>
+        </div>
+      <!-- Quote Result -->
+        <div id="quoteResults" class="tab-pane fade" id="hideresult">
+          <div id="quoteResult"></div>
+        </div>
+        <!-- Quote Result end -->
+
+        <div id="quoteDetails" class="tab-pane fade in active">
+          <form class="form-horizontal cat-formControl" role="form" novalidate>
+            <div class="panel panel-primary">
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group date">
+				                <% if(flow=="TemplateFlow"){%>
+                    <label class="control-label input-group-addon"><%-bundle.lblstartdate%></label>
+                    <input type="text" class="form-control controls input-append date form_date "  name="sDate" data-date-format="dd-mm-yyyy" id='sDatePicker' value="<%-dates.todaysDate%>" readonly>
+					             </span>
+					                  <%}else if(flow=="QuoteFlow"){%>
+      					<label class="control-label input-group-addon"><%-bundle.lblstartdate%></label>
+                    <input type="text" class="form-control"  name="sDate" data-date-format="dd-mm-yyyy" id='sDatePicker' value="<%-dates.todaysDate%>"   readonly>
+					             </span>
+					                  <%}else if (flow=="EditQuoteFlow"){%>
+					                         <label class="control-label input-group-addon"><%-bundle.lblstartdate%></label>
+                    <input type="text" class="form-control controls input-append date form_date "  name="sDate" data-date-format="dd-mm-yyyy" id='sDatePicker' value="<%-dates.todaysDate%>" readonly>
+					             </span>
+					                  <%}%>
+					                       <p id="startDateError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group date" id="enddatetimepicker">
+				                <% if(flow=="TemplateFlow"){%>
+                    <label class="control-label input-group-addon"><%-bundle.lblexpirationdate%></label>
+                    <input type="text" class="form-control controls input-append date form_date" name="eDate" data-date-format="dd-mm-yyyy" id='eDatePicker' value="<%-dates.expiryDate%>" data-field-type="endDate" data-error-field="endDateError" readonly>
+					               <span class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></span>
+					                    <%}else if(flow=="QuoteFlow"){%>
+					                           <label class="control-label input-group-addon"><%-bundle.lblexpirationdate%></label>
+                    <input type="text" class="form-control controls input-append date form_date" name="eDate" data-date-format="dd-mm-yyyy" id='eDatePicker' value="<%-dates.expiryDate%>" data-field-type="endDate" data-error-field="endDateError" readonly>
+					               <span class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></span>
+					                    <%}else if (flow=="EditQuoteFlow"){%>
+					                           <label class="control-label input-group-addon"><%-bundle.lblexpirationdate%></label>
+                    <input type="text" class="form-control controls input-append date form_date" name="eDate" data-date-format="dd-mm-yyyy" id='eDatePicker' value="<%-dates.expiryDate%>" data-field-type="endDate" data-error-field="endDateError" readonly>
+					               <span class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></span>
+					                    <%}%>
+					                         <p id="endDateError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-bundle.lblcurrency%></label>
+                    <select class="selectpicker show-tick" data-live-search="false" name="currency" id="currency">
+
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                  	<% if(flow=="TemplateFlow"){%>
+                  	<label class="control-label input-group-addon"><%-bundle.lbltemplatename%></label>
+					               <input type="text" class="form-control capitalize" rows="1" name="qName" id="templatename" data-field-type="templateName" data-error-field="templateNameError" value="<%-model.quoteTemplateName%>" maxlength="60">
+					                    <p id="templateNameError" class="error hide"></p>
+                  	<%}else if(flow=="QuoteFlow"){%>
+                    <label class="control-label input-group-addon"><%-bundle.lblquotename%></label>
+					               <input type="text" class="form-control capitalize" rows="1" name="qName" id="quoteName" data-field-type="quoteName" data-error-field="quoteNameError" maxlength="60"></input>
+					                    <p id="quoteNameError" class="error hide"></p>
+                    <%}else if (flow=="EditQuoteFlow"){%>
+                   <label class="control-label input-group-addon"><%-bundle.lblquotename%></label>
+					              <input type="text" class="form-control capitalize" rows="1" name="qName" id="quoteName" data-field-type="quoteName" data-error-field="quoteNameError" value="<%-model.quoteName%>" maxlength="60">
+					                   <p id="quoteNameError" class="error hide"></p>
+                    <%}%>
+
+
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                  	<% if(flow=="TemplateFlow"){%>
+                  	<label class="control-label input-group-addon"><%-bundle.lbltemplatedesc%></label>
+					               <textarea class="form-control capitalize" rows="2" name="qDesc" id="quoteDescription"><%-model.description%></textarea>
+                  	<%} else if(flow=="QuoteFlow"){%>
+                    <label class="control-label input-group-addon"><%-bundle.lblquotedesc%></label>
+					               <textarea class="form-control capitalize" rows="2" name="qDesc" id="quoteDescription"></textarea>
+                    <%}else if (flow=="EditQuoteFlow"){%>
+                    <label class="control-label input-group-addon"><%-bundle.lblquotedesc%></label>
+					               <textarea class="form-control capitalize" rows="2" name="qDesc" id="quoteDescription"><%-model.description%></textarea>
+                    <%}%>
+					               <span class="qtDesc"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-bundle.lbldealernotes%></label>
+                    <input type="text" class="form-control capitalize" name="dNotes" id="dealerNotes" value="<%-model.dealerNotes%>">
+					           <span class="dlrNotes"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group" id="divDealer" class="dealer">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-bundle.lblDealer%><span id="spanDealerMandatory">*</span></label>
+                    <select class="selectpicker show-tick" data-live-search="false" name="dealer" id="dealer" class="form-control">
+                      <option Value=""><%-bundle.lblSelectDealer%></option>
+                    </select>
+                    <p id="dealerError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+           <div class="footerdiv"></div>
+          </form>
+             <div class="panel-footer navbar-fixed-bottom">
+              <div class="btn-toolbar" role="toolbar">
+              	 <button class="btn cat-btn-cancel" id="cat-cancelBtn"><%-commonbundle.btncancel%></button>
+              	 <button type="button" id="cat-addEquipment" class="btn cat-btn-success pull-right"><%-bundle.btnAdd%></button>
+			        </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<!-- Modal Space -->
+<div class="modal fade cat-ModalProductSearch data-modellist merchPopup width105" style="z-index:9999">
+ 	<div id="productList"></div>
+</div>
+<div class="modal fade cat-ModalFMPrograms data-model1 merchPopup width105" style="z-index:9999;">
+ 	<div id="merchandisingProgram"></div>
+</div>
+<div class="modal fade cat-ModalFMPrograms data-model30 residualPopup" id="residualmodal" >
+ 	<div id="residuals"></div>
+</div>
+<div class="modal fade cat-ModalFMPrograms data-model0 editEquipPopup">
+	<div id="editEquipment"></div>
+</div>
+<div class="modal fade cat-ModalFMPrograms data-model2 deleteEquipPopup">
+    <div id="deleteEquipment"></div>
+</div>
+<!--SaveAs template Popup-->
+<div class="modal fade cat-ModalFMPrograms data-model20" id="">
+	<div id="saveTemplateScreen"></div>
+</div>
+<!--edit Popup-->
+<div class="modal fade cat-ModalFMPrograms data-model4 editPopup" id="cat-edit-term" style="overflow: hidden">
+
+</div>

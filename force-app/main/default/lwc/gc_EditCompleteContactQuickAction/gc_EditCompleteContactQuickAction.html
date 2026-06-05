@@ -1,0 +1,93 @@
+<template>    
+    <lightning-quick-action-panel header={modalTitle}>
+        <lightning-record-edit-form
+            object-api-name={objectApiName}
+            record-id={recordId}
+            density="compact"
+            onsuccess={handleSuccess}
+            onsubmit ={handleSubmit}>
+
+            <template if:true={isShowWarning}>
+                <p style="color:red;"><b>{completeContactLabels.complete_contact_warning}</b></p></br>
+            </template>
+            <p><span class="ccLabel">{completeContactLabels.accountName}</span> &emsp;&emsp;&emsp;&emsp; <span class="ccData">{accountName}</span></p></br>
+            <p><span class="ccLabel">{completeContactLabels.contactOrigin}</span> &emsp;&emsp;&emsp;&emsp; <span class="ccData">{description}</span></p>
+            </br></br>
+
+            <!-- <lightning-output-field field-name={accountField} class="slds-form-element_1-col"></lightning-output-field>
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_1-of-3">
+                    <label>Contact Description</label>
+                </div>
+                <div class="slds-col slds-size_2-of-3">
+                    <lightning-formatted-text label="Contact Description" value={description} ></lightning-formatted-text>               
+                </div>
+            </div> -->
+            
+            <lightning-input-field field-name={firstNameField} class="slds-form-element_1-col" required> </lightning-input-field>
+            <lightning-input-field field-name={lastNameField} class="slds-form-element_1-col" required> </lightning-input-field>
+
+            <template if:true={isEmailRequired}>
+                <lightning-input-field field-name={emailField} class="slds-form-element_1-col" required> </lightning-input-field>
+            </template>
+            <template if:false={isEmailRequired}>
+                <lightning-input-field field-name={emailField} class="slds-form-element_1-col"> </lightning-input-field>
+            </template>
+
+            <template if:true={isCodeRequired}>
+                <lightning-input-field
+                    field-name={mobileCountryCodeField}
+                    data-element="CountryCode"
+                    class="slds-form-element_1-col"
+                    value={mobileCountryCode}
+                    onchange={handleCodeChange}>
+                </lightning-input-field>
+                <div class="slds-form-element_1-col slds-form-element__help">
+                    <p style="color:red;margin-left:4px;">{completeContactLabels.mobile_country_code_required_error}</p><br>
+                </div>
+            </template>
+            <template if:false={isCodeRequired}>
+                <lightning-input-field
+                    field-name={mobileCountryCodeField}
+                    data-element="CountryCode"
+                    class="slds-form-element_1-col"
+                    value={mobileCountryCode}
+                    onchange={handleCodeChange}>
+                </lightning-input-field>
+            </template>
+
+            <template if:true={isMobileInvalid}>
+                <lightning-input-field
+                    field-name={mobileField}
+                    data-element="MobileNumber"
+                    class={mobileFieldClass}
+                    value={mobile}
+                    onchange={handleMobileChange}>
+                </lightning-input-field>
+                <div class="slds-form-element_1-col slds-form-element__help">
+                    <p style="color:red;margin-left:4px;">{mobileFieldError}</p><br>
+                </div>
+            </template>
+            <template if:false={isMobileInvalid}>
+                <lightning-input-field
+                    field-name={mobileField}
+                    data-element="MobileNumber"
+                    class={mobileFieldClass}
+                    value={mobile}
+                    onchange={handleMobileChange}>
+                </lightning-input-field>
+            </template>
+
+            <lightning-input-field field-name={contactTypeField} class="slds-form-element_1-col" required> </lightning-input-field>
+            <lightning-input-field field-name={roleField} class="slds-form-element_1-col" required> </lightning-input-field>
+        
+            <lightning-button class="hidden" style="display: none;" variant="brand" type="submit" label="Save"></lightning-button>
+        
+        </lightning-record-edit-form>
+
+        <div slot="footer">
+            <lightning-button variant="neutral" label={completeContactLabels.cancel} onclick={closeQuickAction}></lightning-button>&nbsp;&nbsp;
+            <lightning-button variant="brand" label={completeContactLabels.save} onclick={saveRecord}></lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

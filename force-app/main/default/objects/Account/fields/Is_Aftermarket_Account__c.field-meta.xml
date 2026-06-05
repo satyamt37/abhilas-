@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Aftermarket_Account__c</fullName>
+    <description>Evaluates to true if record type and source match the criteria.</description>
+    <formula>AND(
+  RecordType.Name = &quot;Unison Customer Account Type&quot;,
+  CONTAINS(SOURCE__c, &quot;CFAS&quot;)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Is Aftermarket Account</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

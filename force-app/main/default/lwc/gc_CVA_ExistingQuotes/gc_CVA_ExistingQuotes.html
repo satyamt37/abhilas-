@@ -1,0 +1,146 @@
+<template>
+	<c-gc_-c-a_-page-header title={labels.GC_CVA_Existing_Quote_Tile} show-button={showHeaderButton}></c-gc_-c-a_-page-header>
+	<template if:true={isDealer}>
+		<div class="slds-grid title">
+			<div class="slds-col slds-align-bottom">
+				<h1 class="titleClass">{accountName}</h1>
+			</div>
+		</div>
+	</template>
+    <div class="slds-p-vertical_xx-large cva-existing-quotes">
+		<div class="slds-box gc-cva-filters">
+			<div class="slds-grid slds-wrap slds-gutters">
+				<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+					<c-gc-_-c-v-a-_-generic-suggestion-field
+						onsearch={handleCustomerSearch}
+						onsuggestionclick={handleCustomerSuggestion}
+						onclear={handleCustomerClear}
+						label={labels.GC_CVA_Customer_Name}
+						suggestions={customerSearchData}
+						label-variant="label-hidden"
+						input-class= "slds-p-bottom_x-small quote-filter-input"
+						placeholder={labels.GC_CVA_Customer_Name}
+					></c-gc-_-c-v-a-_-generic-suggestion-field>
+				</div>
+				<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">  
+					<c-gc-_-c-v-a-_-generic-suggestion-field
+						onsearch={handleSerialNumberSearch}
+						onsuggestionclick={handleSerialNumberSuggestion}
+						onclear={handleSerialNumberClear}
+						label={labels.GC_CVA_Serial_Number}
+						suggestions={serialNumberSearchData}
+						label-variant="label-hidden"
+						input-class="slds-p-bottom_x-small quote-filter-input"
+						placeholder={labels.GC_CVA_Serial_Number}
+					></c-gc-_-c-v-a-_-generic-suggestion-field>
+				</div>
+				
+				<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">  
+					<c-gc-_-c-v-a-_-generic-suggestion-field
+						onsearch={handleReferenceNumberSearch}
+						onsuggestionclick={handleReferenceNumberSuggestion}
+						onclear={handleReferenceNumberClear}
+						label={labels.GC_CVA_Reference_Number}
+						suggestions={referenceNumberSearchData}
+						label-variant="label-hidden"
+						input-class="slds-p-bottom_x-small quote-filter-input"
+						placeholder={labels.GC_CVA_Reference_Number}
+						is-numeric="true"
+					></c-gc-_-c-v-a-_-generic-suggestion-field>
+				</div>
+				<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">  
+					<c-gc-_-c-v-a-_-generic-suggestion-field
+						onsearch={handleCreatorSearch}
+						onsuggestionclick={handleCreatorSuggestion}
+						onclear={handleCreatorClear}
+						label={labels.GC_CVA_Created_By}
+						suggestions={creatorSearchData}
+						label-variant="label-hidden"
+						input-class="slds-p-bottom_x-small quote-filter-input"
+						placeholder={labels.GC_CVA_Created_By}
+					></c-gc-_-c-v-a-_-generic-suggestion-field>
+				</div>
+				<template if:true={isInternal}>
+					
+				<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">  
+					
+						<c-gc-_-c-v-a-_-generic-suggestion-field
+							onsearch={handleDealerSearch}
+							onsuggestionclick={handleDealerSuggestion}
+							onclear={handleDealerClear}
+							label={labels.GC_CVA_Dealer_Name}
+							suggestions={dealerSearchData}
+							label-variant="label-hidden"
+							input-class="slds-p-bottom_x-small quote-filter-input"
+							placeholder={labels.GC_CVA_Dealer_Name}
+						></c-gc-_-c-v-a-_-generic-suggestion-field>
+					
+				</div>
+				<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-bottom_x-small big-screen">  
+				</div>
+			</template>
+				<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2"> 
+					<lightning-input class="slds-p-bottom_x-small quote-filter-input date-input" name="startDate" label={labels.GC_CVA_Start_Date} type="date" value={startDate} onchange={updateValue}></lightning-input>
+				</div>
+				<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">  
+					<lightning-input class="slds-p-bottom_x-small quote-filter-input date-input" name="endDate" label={labels.GC_CVA_End_Date} type="date" value={endDate} onchange={updateValue}></lightning-input>
+				</div>
+			</div>
+			
+
+			<div class="big-screen">
+				<div class="space"></div>
+				<div class="space"></div>
+				<div class="slds-clearfix">
+					<div class="slds-float_right slds-p-right_xx-small">
+						<lightning-button class="reset-button mobile-button-wide" variant="brand-outline" label={labels.GC_CVA_Reset} onclick={resetSearch}></lightning-button>
+							<div class="space big-screen"></div>
+						<lightning-button class="return-result-button mobile-button-wide" variant="brand" label={labels.GC_CVA_Apply} onclick={getResults}></lightning-button>
+					</div>
+				</div>
+			</div>
+			<div class="small-screen">
+				<lightning-button class="return-result-button mobile-button-wide" variant="brand" label={labels.GC_CVA_Apply} onclick={getResults}></lightning-button>
+				<lightning-button class="reset-button mobile-button-wide" variant="brand-outline" label={labels.GC_CVA_Reset} onclick={resetSearch}></lightning-button>
+			</div>
+		</div>
+		<br><br>
+
+		<c-gc-_-c-v-a-_-export columns={exportColumns} table-data={data} filename={exportFilename}></c-gc-_-c-v-a-_-export>
+		<template if:true={isLoaded} class="slds-is-relative ">
+			<div class="big-screen">
+				<c-gc-_-c-v-a-_-data-table 
+					column-list={columns} 
+					is-search={isSearch} 
+					search={searchPlaceholderLabel} 
+					accdata={data} 
+					emptymessage={isBlankDataFound} 
+					is-big-header-required={setFlag} 
+					load-spinners={loadSpinners}
+					onrowclick={handleRowClick}
+					onrowselection={handleRowSelection}
+				></c-gc-_-c-v-a-_-data-table>
+			</div>
+			<div class="small-screen">
+				<c-gc-_-c-v-a-_-data-table 
+					column-list={mobileColumns} 
+					is-search={isSearch} 
+					search={searchPlaceholderLabel} 
+					accdata={data} 
+					emptymessage={isBlankDataFound} 
+					is-big-header-required={setFlag} 
+					load-spinners={loadSpinners}
+					onrowclick={handleRowClick}
+					onrowselection={handleRowSelection}
+				></c-gc-_-c-v-a-_-data-table>
+			</div>
+		</template>
+		<template if:false={isLoaded} class="slds-is-relative">
+			<lightning-spinner
+				alternative-text="Loading"
+				size="medium"
+				style="z-index: 1"
+			></lightning-spinner>
+		</template>
+    </div> 
+</template>

@@ -1,0 +1,71 @@
+<apex:page controller="PromiseToPayController" tabStyle="Task" showHeader="{!conDisplay}">
+<apex:pagemessages />
+ <apex:form id="PromiseToPayForm">
+        
+        <apex:pageblock title="{!$Label.Promise_To_Pay_Details}">
+            <apex:pageBlockSection >
+                <apex:InputField value="{!cc.PTP_Payment_Type__c}" id="PaymentType"/>
+                <apex:InputField value="{!cc.Payment_Amount__c}" id="paymentAmt"/>
+                <apex:InputField value="{!cc.Promise_to_Pay_Date__c}" id="PromiseToPayDate"/>
+                <apex:InputField value="{!cc.Check_Conf__c}" id="chequeNo"/ >
+                <apex:InputField value="{!cc.Reason_for_Non_Payment__c}" id="ReasonForNonPayment" />
+            </apex:pageBlockSection>
+        </apex:pageblock>
+        
+        <apex:pageblock title="{!$Label.Call_Related_Details}">
+                <apex:pageBlockSection >
+                     <apex:pageBlockSectionItem >
+                        <apex:outputLabel for="craeteCallCheck" >{!$Label.Create_Collection_Call}</apex:outputLabel>
+                        <apex:inputCheckbox value="{!createCall}" style="align:left" id="craeteCallCheck"></apex:inputCheckbox>
+                     </apex:pageBlockSectionItem>
+                     <br/>
+                    <!-- <apex:outputField value="{!task.Collection_Contact_Outcome__c}"/>-->
+                    
+                    
+                    <apex:selectList value="{!task.Collection_Contact_Outcome__c}" size="1">
+                        <apex:selectOptions value="{!collectionContactOutcome}"/>
+                    </apex:selectList>
+                    
+                    
+                    <apex:InputField value="{!task.Call_Date__c}"/>
+                    <apex:InputField value="{!task.Call_Attempt_Type__c}"/>
+                    <apex:outputField value="{!task.Call_Status__c}"/>
+                    <apex:InputField value="{!task.ActivityDate}"/>
+                </apex:pageBlockSection>
+            </apex:pageblock>
+            
+            <apex:pageblock title="{!$Label.Call_Wrap_Up_Notes}">
+                <apex:pageBlockSection >
+                <apex:InputField value="{!task.Description}" style="width:500px;height:70px"/>
+                </apex:pageBlockSection>
+            </apex:pageblock>
+            
+            <apex:pageblock >
+            <apex:pageBlockButtons location="bottom" >
+                <apex:commandButton value="{!$Label.Apply_All}" action="{!ApplyAll}"/>
+                <apex:commandButton value="{!$Label.site.submit}" action="{!submit}"  rendered="{!isApplyAll}"/>
+                <apex:commandButton value="{!$Label.Cancel_x}" action="{!Cancel}"/>
+            </apex:pageBlockButtons>
+            </apex:pageblock>
+
+       <apex:pageblock id="account" title="{!IF(isAllContracts,$Label.P2P_All,$Label.Promise_to_Pay)}">
+             <apex:pageblockTable value="{!acc}" var="a">
+            <apex:column headerValue="Contract Num" value="{!a.Contract__c}" >
+            </apex:column>
+            <apex:column headerValue="Contract Promise to Pay">
+                    <apex:outputField value="{!a.Contract__r.Promise_to_Pay__c}"/>
+                    </apex:column>
+            <apex:column headerValue="Conf Number">
+                    <apex:outputField value="{!a.Check_Conf__c}"/>
+                    </apex:column>
+            <apex:column headerValue="Payment Type">
+                    <apex:outputField value="{!a.PTP_Payment_Type__c}"/>
+                    </apex:column>
+           </apex:pageblockTable>
+            <apex:pageBlockButtons location="bottom">
+            <apex:commandButton value="{!$Label.site.submit}" action="{!submit}"  rendered="{!isApplyAll}"/>
+                <apex:commandButton value="{!$Label.Cancel_x}"  action="{!Cancel}"/>
+            </apex:pageBlockButtons>
+          </apex:pageblock>         
+    </apex:form>
+</apex:page>

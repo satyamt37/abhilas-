@@ -1,0 +1,90 @@
+<aura:component description="MQA_AccountCreateEditForm" controller="TA_MQA_AccountCreateEditController" access="global">
+
+    <aura:attribute name="accountId" type="Id"/>
+    <aura:attribute name="acc" type="Account" default="{ 'sobjectType' : 'Account' }"/>
+    <aura:attribute name="mode" type="String" default="edit"/>
+    <aura:attribute name="accountTypeOptions" type="List" default="[]"/>
+    <aura:attribute name="dealerAccountName" type="String"/>
+    <aura:attribute name="countryOptions" type="List" default="[]"/>
+    <aura:attribute name="stateOptions" type="List" default="[]"/>
+    <!--the isRequired attribute is used to solve the required fields issue -->
+    <aura:attribute name="isRequired" type="Boolean" default="true" />
+    <aura:attribute name="Show_State" type="Boolean" default="true" />
+
+
+    <!--added by Michael B for #8044 -->
+    <aura:method name="clearAddressModal" action="{!c.doInit}" access="PUBLIC"/> 
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    
+    
+        <!-- ============================ Show message =================== -->
+        <div class="row slds-m-left_none slds-m-right_none slds-p-left_none slds-p-right_none">
+            <div class="slds-text-align_center slds-m-left_none slds-m-right_none slds-p-left_none slds-p-right_none">
+                <lightning:formattedText value="{!$Label.c.MQA_Address_Modal_Description}"/>
+            </div>
+        </div>
+        <br/>
+        
+        <!-- ======================Country dropdown =================== -->
+        <lightning:combobox aura:id="countryField"
+                                    value="{!v.acc.BillingCountry}"
+                                    name="country"
+                                    label="{!$Label.c.MQA_Country}"
+                                    required="true"
+                                    options="{!v.countryOptions}"
+                                    placeholder="{! '* ' + $Label.c.MQA_Country}"
+									onchange="{!c.itemsChange}"
+                                    />
+        
+        <!-- ======================Address input field =================== -->
+		<lightning:input aura:id="addressField" 
+                                     value="{!v.acc.BillingStreet}"
+                                     placeholder="{! '* ' + $Label.c.MQA_Address}"
+                         			 required="true"
+                                     label="{!$Label.c.MQA_Address}"
+                                     ariaLabel="{!$Label.c.MQA_Address}" 
+									 onchange="{!c.itemsChange}"
+                                     variant="label-hidden"
+                                     />     
+        
+        <!-- ======================City input field =================== -->
+		<lightning:input aura:id="cityField" 
+                                     value="{!v.acc.BillingCity}" 
+                                     placeholder="{! '* ' + $Label.c.MQA_City}"
+                         			 required="true"
+                                     label="{!$Label.c.MQA_City}"
+                                     ariaLabel="{!$Label.c.MQA_City}" 
+									 onchange="{!c.itemsChange}"
+                                     variant="label-hidden"
+                                     />
+        
+        <!-- ======================State dropdown =================== 
+			TODO: Autofill options based on country selected-->
+    <aura:if isTrue="{!v.Show_State}" >
+        <lightning:combobox aura:id="stateField"
+                            value="{!v.acc.BillingState}"
+                            name="currency"
+                            label="{!$Label.c.MQA_State}"
+                            required="true"
+                            options="{!v.stateOptions}"
+                            placeholder="{! '* ' + $Label.c.MQA_State}"
+                            onchange="{!c.itemsChange}"
+                            variant="label-hidden"
+                            />
+        
+    </aura:if>        
+        <!-- ======================Zip/Postal Code input field =================== -->
+		<lightning:input aura:id="zipField" 
+                                     value="{!v.acc.BillingPostalCode}"
+                                     placeholder="{! '* ' +$Label.c.MQA_Zip}"
+                                     label="{!$Label.c.MQA_Zip}"
+                                     required="true"
+                                     ariaLabel="{!$Label.c.MQA_Zip}" 
+									 onchange="{!c.itemsChange}"
+                                     variant="label-hidden"
+                                     />
+
+</aura:component>

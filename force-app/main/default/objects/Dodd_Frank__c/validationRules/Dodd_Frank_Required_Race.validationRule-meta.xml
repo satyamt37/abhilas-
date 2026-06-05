@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dodd_Frank_Required_Race</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Race__c) &amp;&amp;  ISBLANK(Sub_Race__c)  &amp;&amp; 
+			 ISBLANK(Other_American_Indian_or_Alaska_Native__c )  &amp;&amp; 
+			 ISBLANK(Other_Asian_Race__c ) &amp;&amp; 
+			 ISBLANK(Other_Pacific_Islander_Race__c ) &amp;&amp; 
+			 ISBLANK(Other_Black_or_African_American_Race__c )
+    &amp;&amp; NOT(ISBLANk(Principal_Owner__c))&amp;&amp; 
+				RecordType.DeveloperName = &apos;US_Dodd_Frank&apos;</errorConditionFormula>
+    <errorMessage>Race is required</errorMessage>
+</ValidationRule>

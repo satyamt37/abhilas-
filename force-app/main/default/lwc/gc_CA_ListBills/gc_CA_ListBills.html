@@ -1,0 +1,43 @@
+<!--
+ - @author  Perficient 
+ - @date    23 NOV 2020
+ - @group 
+ -
+ - @description
+ - This Component is used to show Statement_Bill and Invoice_Bill data   
+ - @log
+ - SM :- Redesigned and added logic to make the component and data table more generic.
+ -->
+ <template>
+    
+    <div>
+        <template if:true={cmp_visibility}>
+            <div class="contract-header">
+    
+    
+                <a id="activelink" onclick={loadStatementData} onkeypress={handleStatementTab} tabindex="0" class={divClass}
+                    role="button" variant="brand">
+                    {label.statementBillTab}</a>
+                    <template if:false={disableData}>
+                        <a id="inactivelink" onclick={loadInvoiceData} onkeypress={handleInvoiceTab} tabindex=0 class={divClass1}
+                            role="button" variant="brand">{label.invoiceBillTab}</a>
+                    </template>
+            </div>
+        </template>
+        <!-- START: under story 25088 -->
+      <template if:false={disableData}>
+            <c-gc-_-c-a-_-data-table-generic is-invoice={isInvoiceTab} accdata={accdata} load-spinners={loadSpinners} column-list={columnsList} is-search={isSearch}>
+            </c-gc-_-c-a-_-data-table-generic>
+        </template>
+
+        <template if:true={disableData}>
+            <c-gc-_-c-a-_-data-table-generic is-invoice={isInvoiceTab} accdata={accdata} load-spinners={loadSpinners} column-list={slicedColumns} is-search={isSearch}>
+            </c-gc-_-c-a-_-data-table-generic>
+        </template>
+        <!-- END: under story 25088 -->
+
+
+
+    </div>
+
+</template>

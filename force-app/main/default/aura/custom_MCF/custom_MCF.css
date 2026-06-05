@@ -1,0 +1,443 @@
+.THIS {
+    position: relative;
+    z-index: 1;
+}
+
+.THIS .removeOutline {
+    outline: 0;
+}
+
+.THIS .forceSearchInputDesktop .contentWrapper.focused {
+    border: none;
+}
+
+.THIS .navigation {
+    background: #060606 !important;
+    width: 100%;
+    /*height: 100%;*/
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+}
+
+.THIS .navWidth {
+    max-width: 1140px;
+}
+
+.THIS .themeNav {
+    justify-content: flex-start;
+    display: flex;
+    flex-direction: row;
+}
+
+/* princmr - this removes bullet points from other ul/li elements across MCF, so removing */
+/*.THIS ul {
+    list-style: none;
+}*/
+
+.THIS img:focus {
+    outline: 0;
+}
+
+.THIS .icon-size {
+    width: 30px;
+    height: 30px;
+    /*width: 100%;
+    max-width: 30px;
+    height: auto;*/
+}
+
+.THIS .icon-hover {
+    display: inline-block;
+    position: relative;
+    z-index: 0;
+}
+
+.THIS .icon-hover .img-top {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 99;
+}
+
+.THIS .notification[data-mail-count="0"]:after {
+    display: none;
+}
+
+.THIS .notification:after {
+    content: attr(data-mail-count);
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #FFCC00;
+    top: -3px;
+    right: -5px;
+    border-radius: 50%;
+    z-index: 999;
+    text-align: center;
+    float: center;
+    margin: 0 auto;
+    margin-right: 0;
+    margin-left: 0;
+    color: black;
+}
+
+/* MCF UI: princmr - only hover on devices that support hover events */
+@media (hover: hover) {
+
+    /*modifed for 5730 */
+    .THIS .icon-hover:hover .img-top,
+    .THIS .icon-hover:active .img-top,
+    .THIS .icon-hover:focus .img-top {
+        display: inline;
+    }
+}
+
+/* 5730 starts*/
+.THIS .iconSpacing:focus-within,
+.THIS .iconSpacing.active.tab-focused {
+    border: #FFFFFF 1px solid !important;
+    border-radius: 5px !important;
+    outline: #000000;
+}
+
+.THIS .iconSpacing:active,
+.THIS .iconSpacing:hover,
+.THIS .iconSpacing:focus {
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 4px #FFCC00 solid;
+    border-left: 0;
+    border-radius: 0;
+    outline: #000000;
+}
+
+.THIS .iconSpacing.active {
+    border-top: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 4px #FFCC00 solid !important;
+    border-left: 0 !important;
+    border-radius: 0;
+    outline: #000000 !important;
+}
+
+.THIS .iconSpacing:active .img-top,
+.THIS .iconSpacing:hover .img-top,
+.THIS .iconSpacing:focus .img-top {
+    display: inline;
+}
+
+.THIS .icon-hover:focus {
+    outline: #000000 !important;
+}
+
+.THIS .icon-hover:focus-within {
+    border: none !important;
+}
+
+/*.THIS icon-size img-top:focus{
+    border-top: 0 !important;  
+    border-right: 0 !important;   
+    border-bottom: 4px #FFCC00 solid !important;   
+    border-left: 0 !important; 
+    border-radius: 0;
+    outline: #000000 !important;
+}
+/* 5730 Ends*/
+.THIS .inputWrapper {
+    /* if nav height is 60px, use this */
+    /*padding-top: .80rem;
+    padding-bottom: .80rem;*/
+
+    /* if nav height is larger, use this */
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+    padding-left: 2.5rem;
+
+}
+
+.THIS .uiInputTextForAutocomplete {
+    padding: 0;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-stretch: condensed;
+}
+
+.THIS .forceSearchInputDesktop .contentWrapper {
+    border-radius: 0;
+    border-top: 0;
+    border-bottom: 0;
+    outline: none;
+}
+
+.THIS .forceSearchInputDesktop .inputSpinner {
+    display: none;
+}
+
+.THIS .mainContentArea {
+    max-width: 1140px;
+    /*max-height: 100%;*/
+    /* MCF UI: princmr - height must be set to this to ensure bg reaches height of cmps */
+    min-height: 88vh;
+    background-color: #FFFFFF;
+    padding: 20px;
+}
+
+.THIS .bannerContentArea {
+    max-width: 1140px;
+    margin: auto;
+}
+
+.THIS .slds-input__icon.inputIcon {
+    color: #FFFFFF;
+}
+
+.THIS .icon {
+    color: #FFFFFF;
+}
+
+.THIS .iconSpacing {
+    padding-right: 10px;
+    padding-bottom: 15px;
+    padding-top: 20px;
+    padding-left: 10px;
+    border-bottom: 4px solid transparent;
+}
+
+.THIS .iconSpacing:hover,
+.THIS .iconSpacing:active,
+.THIS span.active {
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 4px solid #FFCC00;
+}
+
+.THIS svg:hover {
+    cursor: pointer;
+    text-decoration: none;
+    fill: #FFCC00;
+}
+
+/* MCF UI: princmr - styling for phones */
+@media only screen and (max-device-width: 480px) {
+    .THIS .mainContentArea {
+        max-width: 1140px;
+        /*min-height: 88vh;*/
+    }
+
+    .THIS .inputWrapper {
+        padding: 0 !important;
+        /*width: 100%;*/
+    }
+
+    /*.THIS input.slds-input { */
+    .THIS input.uiInput {
+        /* princmr - removed so that search icon is displayed fully on phones */
+        /*  padding-right: 0 !important; */
+        padding-top: 21px;
+        padding-bottom: 21px;
+        /*width: 100%;*/
+    }
+
+    /* .THIS .cSearchPublisher {
+        width: 100%;
+    }*/
+
+    .THIS .uiInputTextForAutocomplete {
+        /*padding: 0 !important; */
+        padding-right: 50px !important;
+        font-size: 11px;
+    }
+
+    .THIS .uiLabel {
+        display: none;
+    }
+
+    .THIS .forceSearchInputDesktop .contentWrapper {
+        border-radius: 0;
+        border: 0;
+        /* width: 100%;*/
+    }
+
+    .THIS .iconSpacing {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    .THIS .iconSpacing:hover,
+    .THIS .iconSpacing:active,
+    .THIS span.active {
+        border-bottom: 4px solid transparent;
+    }
+
+    .THIS .forceSearchInputDesktop .uiInput {
+        display: inline-block;
+        /* width: 100%;*/
+    }
+
+    .THIS .icon-size {
+        height: 20px;
+        width: 20px;
+        /* width: 100%;
+        max-width: 24px;
+        height: auto; */
+    }
+
+    .THIS .mobileImg {
+        padding-left: 10px;
+        height: 30px;
+        width: 125px;
+    }
+
+    .THIS .slds-input__icon.inputIcon {
+        /* princmr - set to 100px per Bug 4164 */
+        padding-left: 80px;
+        /*padding-left: 100px;*/
+    }
+
+    .THIS .searchIcon svg {
+        width: 24px;
+        height: 24px;
+        padding-bottom: 5px;
+    }
+
+    /* MCF UI: princmr - this ensures only the search bar input hides placeholder text */
+    .THIS .slds-input.uiInputTextForAutocomplete::placeholder {
+        /* Chrome, Firefox, Opera, Safari 10.1+ */
+        color: transparent;
+        opacity: 0;
+        /* Firefox */
+        display: none;
+    }
+
+    .THIS .slds-input.uiInputTextForAutocomplete:-ms-input-placeholder {
+        /* Internet Explorer 10-11 */
+        color: transparent;
+        opacity: 0;
+        display: none;
+    }
+
+    .THIS .slds-input.uiInputTextForAutocomplete::-ms-input-placeholder {
+        /* Microsoft Edge */
+        color: transparent;
+        opacity: 0;
+        display: none;
+    }
+}
+
+@media (max-device-width: 768px) and (min-device-width: 481px) {
+    .THIS .mobileImg {
+        max-width: 70%;
+    }
+}
+
+/* MCF UI: princmr - styling for smaller tablets  - was max-width: 1024*/
+@media only screen and (min-device-width: 481px) and (max-device-width: 767px) {
+    .THIS .mainContentArea {
+        max-width: 1140px;
+        min-height: 92vh;
+    }
+
+    .THIS .inputWrapper {
+        padding: 0 !important;
+        width: 100%;
+    }
+
+    .THIS input.slds-input {
+        padding-right: 0 !important;
+        padding-left: 5px;
+        padding-top: 21px;
+        padding-bottom: 21px;
+        width: 100%;
+    }
+
+    .THIS .cSearchPublisher {
+        width: 100%;
+    }
+
+    .THIS .uiInputTextForAutocomplete {
+        /*padding: 0 !important; */
+        /*padding-right: 50px;*/
+        font-size: 11px;
+    }
+
+    .THIS .uiLabel {
+        /* display: none; */
+    }
+
+    .THIS .forceSearchInputDesktop .contentWrapper {
+        /*  border-radius: 0;
+        border: 0;*/
+        width: 100%;
+    }
+
+    .THIS .iconSpacing {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    .THIS .iconSpacing:hover,
+    .THIS .iconSpacing:active,
+    .THIS span.active {
+        border-bottom: 4px solid transparent;
+        content: url(/resource/GC_Question_Icon) !important;
+    }
+
+    .THIS .forceSearchInputDesktop .uiInput {
+        display: inline-block;
+        width: 100%;
+        padding-left: 5px;
+    }
+
+    .THIS .icon-size {
+        height: 20px;
+        width: 20px;
+        /*width: 100%;
+        max-width: 24px;
+        height: auto; */
+    }
+
+    .THIS .mobileImg {
+        height: 30px;
+        width: 125px;
+    }
+
+    /*.THIS .mobileImg {
+        
+        max-width:70%;
+    }*/
+
+    /*
+    .THIS .slds-input__icon.inputIcon {
+        padding-left: 300px;
+	}*/
+
+    .THIS .searchIcon svg {
+        width: 24px;
+        height: 24px;
+        padding-bottom: 5px;
+    }
+
+    /*    
+    .THIS .slds-size_2-of-12 {
+        width: 12%;
+    }
+    
+    .THIS .slds-size_1-of-12 {
+        width: 2%;
+    }
+    
+    .THIS .slds-size_5-of-12 {
+        width: 45%;
+    }*/
+}
+
+.THIS img:hover,
+.THIS img.active {
+    background-color: #000000;
+    color: #FFDF68;
+}

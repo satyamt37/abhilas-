@@ -1,0 +1,77 @@
+<apex:page controller="RPT_DailyFundingSummary_NEW" showHeader="false" showChat="false" contentType="{!IF($CurrentPage.Parameters.RenderType=='xls','application/x-excel#DailyFundingSummary.xls','')}"  renderAs="{!IF($CurrentPage.Parameters.RenderType=='pdf','pdf','')}" readOnly="true">
+<apex:stylesheet value="{!URLFOR($Resource.ReportStyles)}"/>
+<apex:outputPanel rendered="{!IF($CurrentPage.Parameters.RenderType=='xls',false,true)}">
+<c:ReportsHeaderFooter TYPE="header">
+    <br/>
+    <div style="margin-bottom:100px;"> 
+        <apex:outputText value="Daily Funding Summary Details" style="font-size:20px; font-family: Arial, Helvetica, sans-serif;"></apex:outputText><br/>
+            <apex:outputText value="{!currentDate}" style="font-size:10px;font-family: Arial, Helvetica, sans-serif"></apex:outputText>
+        <hr style="height: 5px; border: 0px solid #FFCC00; border-top-width: 5px;" ></hr>
+        
+    </div>
+</c:ReportsHeaderFooter>
+<br/>
+
+
+<c:ReportsHeaderFooter type="footer">
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:left;">{!currentDate}</div>
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:center;">Page <span class="pagenumber"> </span>of <span class="pagecount"></span></div>
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:right;">{!currentTime}</div>
+</c:ReportsHeaderFooter>
+</apex:outputPanel>
+ <body>
+ <apex:outputPanel id="pagemessages" >
+        <apex:pageMessages ></apex:pageMessages>
+    </apex:outputPanel>
+    
+    <div class="NoBreak">
+    <apex:outputPanel rendered="{!IF($CurrentPage.Parameters.RenderType=='xls',false,true)}">
+    <apex:outputText value="Daily Funding Summary Details" style="font-size:10px; font-family: Arial, Helvetica, sans-serif"></apex:outputText>
+    <hr style="height: 5px; border: 0px solid ; border-top-width: 1px;"/>
+    </apex:outputPanel>
+    <apex:pageBlock >  
+            <apex:repeat value="{!swlist2}" var="r" >
+                            <br/>{!if(r.delCode =='','Grand Total :','Dealer Code :')}<apex:outputText value="{!r.delCode}"/><br/><br/>
+            
+                    <apex:pageBlockTable value="{!r.spList2}"  var="m" style="{!IF($CurrentPage.Parameters.RenderType=='pdf', 'font-size:6px;font-family: Arial, Helvetica, sans-serif;page-break-inside: avoid;', '')}"  columnsWidth="6.25%,6.25%,6.25%,6.25%,6.25%,6.25%,6.25%,6.25%,6.25%,6.25%,6.25%,6.25%,6.25,6.25,6.25%,6.25%">
+                                <apex:column headerValue=""  value="{!m.title}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" ></apex:column>
+                                
+                                <apex:column headerValue="Interest"  value="{!m.convertedInterest}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="Payments Ded"  value="{!m.convertedPayment}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="Over Rate"  value="{!m.convertedOverRate}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="Doc Fees" value="{!m.convertedDocFee}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="Additional Fee" value="{!m.convertedAddlFee}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="Dealer Discount" value="{!m.convertedDiscount}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="Dealer Business" value="{!m.convertedDealerBus}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="LKE Funds"  value="{!m.convertedLKEFund}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="Merchandising" value="{!m.convertedFMP}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="Equipment Funding" value="{!m.convertedEqipFunding}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="Insurance" value="{!m.convertedInsurance}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                    
+                                <apex:column headerValue="PST" value="{!m.convertedPST}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="HST"  value="{!m.convertedHST}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="GST" value="{!m.convertedGST}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="Total Funding" value="{!m.convertedTotal}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="Number Of Credit App" value="{!m.numofcrapp}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                                
+                                <apex:column headerValue="Number Of Serial Num" value="{!m.numofserial}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!if(r.delCode =='','border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px; font-weight:bold;','')}"></apex:column>
+                    </apex:pageBlockTable>
+            </apex:repeat>
+    </apex:pageBlock>
+    </div>
+</body>
+</apex:page>

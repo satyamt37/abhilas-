@@ -1,0 +1,40 @@
+<template>
+    <lightning-spinner 
+        alternative-text="Loading" 
+        size="medium"	
+        variant="base"
+        if:true={isLoading}
+    ></lightning-spinner>
+
+    <div>
+        <lightning-quick-action-panel header={label.GC_Transfer_to_DocExpress}> 
+            <!-- when we dont have any files to transfer, either because there are no files or all files are been already transferred -->
+            <template if:true={noFilestoTransfer}>
+                <div class="slds-text-color_default slds-text-align_center slds-m-around_medium">
+                    {label.GC_NoFilesToTransfer}
+                </div>
+            </template>
+
+            <!-- when we have files to transfer -->
+            <template if:false={noFilestoTransfer}>
+                <lightning-datatable
+                    key-field="id"
+                    data={fileData}
+                    columns={columns}
+                    hide-checkbox-column
+                    onrowaction={handleRowAction}>
+                </lightning-datatable>
+            </template>
+            
+        </lightning-quick-action-panel>
+            
+        <div class="slds-modal__footer">
+            <div class="slds-text-body_regular slds-text-align_left">
+                {label.GC_DocExpressDisclaimer}
+            </div>
+            <lightning-button label="Send All Files" variant="brand" onclick={handleSendAllFiles} class="slds-m-top_medium slds-m-right_medium"></lightning-button>
+            <button class="slds-button slds-button_brand" aria-label="close" onclick={handleCancel}>{label.GC_Close}</button>    
+        </div>
+    </div>
+    
+    </template>

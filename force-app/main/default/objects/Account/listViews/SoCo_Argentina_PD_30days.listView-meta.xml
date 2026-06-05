@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SoCo_Argentina_PD_30days</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>CCAN__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>AR_CFSA_OU</value>
+    </filters>
+    <filters>
+        <field>Total_Past_Due_31_60__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Cust_Number_of_Contracts__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Total_Active_Assets__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <label>SoCo-Argentina-PD &gt;30days</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <group>SouthernCone</group>
+    </sharedTo>
+</ListView>

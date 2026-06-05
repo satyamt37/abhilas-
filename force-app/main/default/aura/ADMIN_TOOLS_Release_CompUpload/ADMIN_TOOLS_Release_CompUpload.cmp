@@ -1,0 +1,46 @@
+<aura:component controller="ADMIN_TOOLS_Release_Controller" implements="flexipage:availableForRecordHome,force:hasRecordId" access="global">
+    <aura:attribute name="releaseItemId" type="String" />
+	<aura:attribute name="actionName" type="String" />
+    <aura:attribute name="saveAction" type="String" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <aura:attribute name="stringCsvFileName" type="string"/>
+     
+    <aura:attribute name="boolCSVUploaded" type="Boolean" default="true" />
+    <aura:attribute name="boolCSVSelected" type="Boolean" default="false" />
+    <aura:attribute name="boolCSVSelectedUploaded" type="Boolean" default="false" />
+    
+    <aura:attribute name="listRecAttachment" type="list"/>
+    
+    
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    
+    
+    <div class="slds-m-around_small">
+        <aura:if isTrue="{!v.boolCSVUploaded}" >
+            <lightning:layout verticalAlign="space">
+                <lightning:layoutItem padding="horizontal-small">
+                    <lightning:select aura:id="csvFileName" label="Select CSV" onchange="{!c.csvSelected}">       
+                        <option value="">Choose one...</option>
+                        <aura:iteration items="{!v.listRecAttachment}" var="item">
+                            <option text="{!item.label}" value="{!item.value}"/>
+                        </aura:iteration>
+                    </lightning:select>
+                </lightning:layoutItem>
+                <lightning:layoutItem padding="around-medium">
+                    <aura:if isTrue="{!v.boolCSVSelected}">    
+                        <lightning:button aura:id="sendAttSelect" variant="brand"
+                                          label="Select CSV" title="Select" onclick='{!c.selectCSV}'
+                                          class="slds-m-right_large"/> 
+                    </aura:if>
+                    <aura:if isTrue="{!v.boolCSVSelectedUploaded}">                      
+                        <div class="slds-p-around--medium" style="position:relative">
+                            <lightning:spinner alternativeText="Uploading" size="medium" variant="brand" />
+                        </div>
+                    </aura:if>
+                </lightning:layoutItem>
+            </lightning:layout>
+        </aura:if>
+    </div>
+</aura:component>

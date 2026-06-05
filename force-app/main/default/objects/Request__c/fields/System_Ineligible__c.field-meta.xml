@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>System_Ineligible__c</fullName>
+    <description>Formula field based on equipment details and additional details.</description>
+    <formula>IF(OR(ISPICKVAL(gc_INS_Sustained_Damage__c, &quot;Yes&quot;), OFAC_Failed__c = TRUE, ISPICKVAL(Primary_Operations__c, &quot;3rd Party Equipment Rental&quot;), ISPICKVAL(Primary_Operations__c, &quot;Dredging or other Waterborne Operations&quot;), ISPICKVAL(Primary_Operations__c, &quot;Underground Mining or Tunneling&quot;)), TRUE, FALSE)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>System Ineligible</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

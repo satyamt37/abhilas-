@@ -1,0 +1,43 @@
+<!-- Stepchart item -->
+<template>
+  <!-- Completed Step -->
+  <template if:true={completed}>
+    <li data-index={jsonDef.indexInParent}
+      class="slds-progress__item slds-is-relative slds-is-completed omni-hz-stepchart-list-item omni-hz-stepchart-completed">
+      <button class="slds-button slds-button_neutral omni-hz-stepchart-label omni-hz-stepchart-label_completed"
+        type="button" onclick={handleStepClick} data-index={jsonDef.indexInParent}>
+        {displayStepLabel}
+      </button>
+    </li>
+  </template>
+
+  <!-- In Progress Step -->
+  <template if:true={inProgress}>
+    <li data-index={jsonDef.indexInParent} class="slds-progress__item slds-is-active omni-hz-stepchart-list-item">
+      <button class="slds-button slds-button_brand omni-hz-stepchart-label"
+        type="button" onclick={handleStepClick} data-index={jsonDef.indexInParent} aria-describedby={jsonDef.name}>
+        {displayStepLabel}
+      </button>
+    </li>
+  </template>
+
+  <!-- Pristine Step -->
+  <template if:true={pristine}>
+    <li data-index={jsonDef.indexInParent} class="slds-progress__item omni-hz-stepchart-list-item">
+      <button class="slds-button slds-button_neutral omni-hz-stepchart-label"
+        type="button" onclick={handleStepClick} data-index={jsonDef.indexInParent}>
+        {displayStepLabel}
+      </button>
+    </li>
+  </template>
+
+  <!-- Non-Pristine Step -->
+  <template if:true={nonpristine}>
+    <li data-index={jsonDef.indexInParent} class="slds-progress__item omni-hz-stepchart-list-item">
+      <button class="slds-button slds-button_neutral omni-hz-stepchart-label"
+        type="button" onclick={handleStepClick} data-index={jsonDef.indexInParent}>
+        {displayStepLabel}
+      </button>
+    </li>
+  </template>
+</template>

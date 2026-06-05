@@ -1,0 +1,51 @@
+<apex:page standardController="Online_Credit_Application__c" showHeader="false" extensions="GC_OCA_Dealer_Model_AppendExtension" action="{!getContentVersionId}" lightningStylesheets="true" >
+  
+
+<apex:form >
+     <apex:inputHidden value="{!Online_Credit_Application__c.Name}"/> 
+       <apex:inputHidden value="{!Online_Credit_Application__c.Dealer_Name__c}"/> 
+  
+ <!--Aishwarya added below code as part of #64154 story to rearrange the PDF modal -->
+    <!-- start of rearrangement code -->
+        <object
+        data="{!$Site.Prefix}/apex/GC_OCA_DealerTC_Modal_PDF?id={!currentOCA.Id}"
+        width="100%"
+        style="height:400px;" 
+        type="application/pdf" >
+        
+       
+        </object>
+ 
+     <object data="{!contentDistributionUrl}"
+        width="100%"
+        style="height:600px;" 
+        type="application/pdf" >
+        
+       </object>
+       
+  <!-- end of rearrangement code -->
+    
+    <!-- below is the existing code before rearrangement -->
+	<!--
+    <object data="{!contentDistributionUrl}"
+        width="100%"
+        style="height:600px;" 
+        type="application/pdf" >
+        
+       </object> 
+   
+     -->   
+     <!--GC_OCA_DealerTC_Modal_Pdf will replace test -->
+     <!--   <object
+        data="{!$Site.Prefix}/apex/GC_OCA_DealerTC_Modal_PDF?id={!currentOCA.Id}"
+        width="100%"
+        style="height:400px;" 
+        type="application/pdf" >
+        
+       
+        </object>
+      -->
+      
+    </apex:form>
+    
+</apex:page>

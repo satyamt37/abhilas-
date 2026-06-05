@@ -1,0 +1,281 @@
+<template>
+	<c-gc_-c-a_-page-header title={quoteDetailsLabel} show-button={showHeaderButton}></c-gc_-c-a_-page-header>
+    <div class="slds-p-vertical_x-large quote-details">
+		<div class="slds-p-around_medium sub-body2">
+			{quoteExpiresLabel} &nbsp; &nbsp; &nbsp;
+			<lightning-formatted-text 
+				value={quoteDetail.expirationDate}
+			></lightning-formatted-text>
+			<br>
+			<lightning-input 
+				type="text" placeholder={quoteNameLabel} value={quoteDetail.quoteName}
+				name="quoteName" required="true" label={quoteNameLabel}
+				class="input-text-style slds-border_bottom quoteName required-data quoteInfo" onchange={handleQuoteName} max-length="50">
+		  	</lightning-input>
+			<lightning-input
+				type="text"
+				placeholder={dealerSalespersonLabel}
+				label={dealerSalespersonLabel}
+				name="dealerSalesperson"
+				value={quoteDetail.dealerSalesperson}
+				class="input-text-style slds-border_bottom quoteName slds-p-top_small quoteInfo not-required-data" onchange={handleDealerSalesperson}>
+			</lightning-input>
+			<br>		 
+			<lightning-input 
+				type="checkbox"
+				name="dealerManagingInvoice" 
+				checked={quoteDetail.dealerManagingInvoice}
+				onchange={updateDealerManagingInvoice}
+				label={dealerManagingInvoiceLabel}
+				class="checkbox"
+			></lightning-input> 
+			<template if:true={isInternal}>
+				<lightning-input 
+					type="checkbox"
+					name="CVARenewal" 
+					checked={quoteDetail.CVARenewal}
+					onchange={updateCVARenewal}
+					label={CVARenewalLabel}
+					class="checkbox"
+				></lightning-input>					
+			</template>
+		</div>
+		<template if:true={isLoading} class="slds-is-relative">
+			<lightning-spinner
+			  alternative-text="Loading"
+			  size="medium"
+			  style="z-index: 100000"
+			></lightning-spinner>
+		</template>
+		<div class="slds-grid title">
+			<div class="slds-col slds-align-bottom">
+				<h1 class="titleClass">{customerInformationLabel}</h1>
+			</div>
+		</div>
+		<div class="slds-p-around_medium sub-body2">
+			<div class={radioGroupClass}>
+				<lightning-radio-group 
+					name="customerType"
+					options={customerTypes}
+					value={customerType}
+					type="radio"
+					variant="label-hidden"
+					onchange={updateCustomerType}
+					required="true"
+					disabled={disableCustomerType}
+				></lightning-radio-group>
+			</div>
+	<!--If Select Existing Account Radio Option-->	
+			<template if:true={isExistingSelected}>
+				<c-gc-_-c-v-a-_-generic-suggestion-field
+					data-context="customer"
+					onsearch={handleSearch}
+					onsuggestionclick={handleSuggestion}
+					onclear={handleClear}
+					suggestions={suggestionData}
+					placeholder={placeholder}
+					label-variant="standard"
+					label={placeholder}
+					input-class="input-text-style slds-border_bottom"
+					onrendered={handleCustomerRendered}
+					class="suggestion-field customer-search"
+				></c-gc-_-c-v-a-_-generic-suggestion-field>
+				<br>
+				<lightning-input 
+					type="checkbox"
+					name="taxRate" 
+					onchange={updateTaxExempt}
+					label={taxExemptLabel}
+					class="checkbox not-required-data"
+				></lightning-input>
+				<!-- contact Detail accordion for existingselected-->
+				<lightning-accordion class="cva-accordion slds-accordion" onsectiontoggle={handleToggleSection} allow-multiple-sections-open active-section-name={activeSections}>
+					<lightning-accordion-section name="contact" label={contactDetailLabel} class="format-accordion contact">
+						<template for:each={quoteContacts} for:item="contact" for:index="index">
+							<c-gc-_-c-v-a-_-quote-contact-card 
+								key={contact.contactId} 
+								contact-index={index} 
+								contact-map={contactMap} 
+								contact-picklist-values={contactPicklistValues} 
+								has-contacts={hasContacts}
+								contact-id={contact.contactId}
+								first-name={contact.firstName}
+								last-name={contact.lastName}
+								mobile={contact.mobile}
+								email={contact.email}
+								contact-type={contact.contactType}
+								signor={contact.signor}
+								oncontactupdate={handleContactUpdate}
+								oncontactdelete={handleContactDelete}
+								onsignorupdate={handleSignorUpdate}
+							></c-gc-_-c-v-a-_-quote-contact-card>
+						</template>
+						<div class="slds-p-vertical_small slds-col slds-size_1-of-2"><p><span onclick={handleAddContact} class="add-contact-button">+</span><span class="add-contact-subtext">Add a contact &nbsp;</span><span class="add-contact-subtext_italic">(maximum of 3)</span></p></div>
+                    </lightning-accordion-section>
+					
+					<lightning-accordion-section name="address" label={addressDetailLabel} class="format-accordion address slds-m-top_x-large">
+						<h2 class="titleClass">{shipToAddress}</h2>
+						<c-gc-_-c-v-a-_-address-form address={accountAddress} context="shipToAddress" onsendaddress={populateAddress}></c-gc-_-c-v-a-_-address-form>
+				<h2 class="titleClass">{equipmentLocationLabel}</h2>
+				<template if:true={isDifferentAddressSelected}>
+					<c-gc-_-c-v-a-_-address-form address={equipmentAddress} context="equipmentAddress" isexistingaccount=false onsendaddress={populateAddress}></c-gc-_-c-v-a-_-address-form>
+					</template>
+
+				<h2 class="titleClass">{billToAddress}</h2>
+				<template if:true={isDifferentBillingAddressSelected}>
+					<c-gc-_-c-v-a-_-address-form address ={billingAddress} context="billToAddress" isexistingaccount=false onsendaddress={populateAddress}></c-gc-_-c-v-a-_-address-form>
+				</template>
+			</lightning-accordion-section>
+		</lightning-accordion>
+		<br>
+	</template>
+			
+<!--If Create New Account Radio Option-->
+			<template if:true={isNewSelected}>
+				<lightning-input 
+					type="text" label={customerAccountNameLabel}
+					placeholder={customerAccountNameLabel} 
+					name="acctName" required="true" value={quoteDetail.accountInfo.acctName}
+					class="input-text-style slds-border_bottom quoteInfo" onchange={handleAccountInput} max-length="250" >
+				</lightning-input>
+				<br>
+				<lightning-input 
+					type="checkbox" 
+					name="taxRate" 
+					onchange={updateTaxExempt}
+					label={taxExemptLabel}
+				></lightning-input>
+				<!--Contact and Address Detail Accordion (Optional) -->
+				<lightning-accordion class="cva-accordion  slds-accordion" onsectiontoggle={handleToggleSection} allow-multiple-sections-open active-section-name={activeSections}>
+					<lightning-accordion-section name="contact" label={contactDetailLabel} class="format-accordion contact">
+						<template for:each={quoteContacts} for:item="contact" for:index="index">
+							<c-gc-_-c-v-a-_-quote-contact-card 
+								key={contact.contactId} 
+								contact-index={index} 
+								contact-map={contactMap} 
+								contact-picklist-values={contactPicklistValues} 
+								has-contacts={hasContacts}
+								contact-id={contact.contactId}
+								first-name={contact.firstName}
+								last-name={contact.lastName}
+								mobile={contact.mobile}
+								email={contact.email}
+								contact-type={contact.contactType}
+								signor={contact.signor}
+								oncontactupdate={handleContactUpdate}
+								oncontactdelete={handleContactDelete}
+								onsignorupdate={handleSignorUpdate}
+							></c-gc-_-c-v-a-_-quote-contact-card>
+						</template>
+						<div class="slds-p-top_small slds-col"><p><span onclick={handleAddContact} class="add-contact-button">+</span><span class="add-contact-subtext">Add a contact &nbsp;</span><span class="add-contact-subtext_italic">(maximum of 3)</span></p></div>
+					</lightning-accordion-section>
+					<lightning-accordion-section name="address" label={addressDetailLabel} class="format-accordion address slds-m-top_x-large">
+						<h2 class="titleClass">{shipToAddress}</h2>
+
+						<c-gc-_-c-v-a-_-address-form address ={accountAddress} context="shipToAddress" isexistingaccount=false onsendaddress={populateAddress}></c-gc-_-c-v-a-_-address-form>
+
+						<h2 class="titleClass">{equipmentLocationLabel}</h2>
+						<lightning-input
+							name="shippingAddress"
+							type="checkbox"
+							onchange={updateAddressType}
+							value={selectedvalue}
+							label={GC_CVA_Same_as_Ship_To_Address}
+							checked={isSameAddressSelected}>
+						</lightning-input>
+
+						<template if:true={isDifferentAddressSelected}>
+							<c-gc-_-c-v-a-_-address-form address ={equipmentAddress} context="equipmentAddress" isexistingaccount=false onsendaddress={populateAddress}></c-gc-_-c-v-a-_-address-form>
+						</template>
+
+						<h2 class="titleClass">{billToAddress}</h2>
+						<lightning-input
+							name="billingAddress"
+							type="checkbox"
+							onchange={updateBillingAddressType}
+							value={billingselectedvalue}
+							label={GC_CVA_Same_as_Ship_To_Address}
+							checked={isSameBillingAddressSelected}>
+						</lightning-input>
+
+						<template if:true={isDifferentBillingAddressSelected}>
+							<c-gc-_-c-v-a-_-address-form address ={billingAddress} context="billToAddress" isexistingaccount=false onsendaddress={populateAddress}></c-gc-_-c-v-a-_-address-form>
+						</template>						
+					</lightning-accordion-section>
+				</lightning-accordion>
+				<br>
+			</template>
+			<template if:true={customerTypeSelected}>
+				<template if:false={isInternal}>
+					<c-gc-_-c-v-a-_-required-checkbox
+						name="verification"
+						base-class="no-margin"
+						value={GC_CVA_Verify_Cust_Authenticity}
+						label={GC_CVA_Verify_Cust_Authenticity}
+						checked={quoteDetail.verification}
+						onchange={updateHiddenInput}>
+					</c-gc-_-c-v-a-_-required-checkbox>
+					<c-gc-_-c-v-a-_-required-checkbox
+						name="disclosure"
+						base-class="margin-top"
+						value={GC_CVA_Auth_Cust_Info}
+						label={GC_CVA_Auth_Cust_Info}
+						checked={quoteDetail.disclosure}
+						onchange={updateHiddenInput}>
+					</c-gc-_-c-v-a-_-required-checkbox>
+				</template>
+			</template>
+		</div>
+	</div>
+	<div>
+		<template if:true={showUpdate}> 
+			<lightning-button name="Update" label={updateLabel} variant="brand" onclick={handleUpdate} 
+				class="specific-styling slds-m-around_xx-small slds-float_right">
+			</lightning-button>
+		</template>
+		<template if:false={showUpdate}>
+            <lightning-button class="save-exit-button" label={saveAndExitButton} variant="brand-outline" onclick={saveAndExit}></lightning-button>
+            &nbsp;&nbsp;
+            <lightning-button class="save-continue-button" label={saveAndContinueButton} variant="brand" disabled={disableSaveBtn} onclick={saveAndContinue}></lightning-button>
+		</template>
+	</div>
+	
+	<!-- Delete contact confirmation modal -->
+	<template lwc:if={showContactModal}>  
+        <div class="slds-modal slds-fade-in-open slds-backdrop slds-modal_small"> 
+            <div class="slds-modal__container cancel-modal">  
+				<div class="slds-modal__content slds-p-around_medium slds-modal__content_headless">
+					<p>{removeContactLabel}</p>
+				</div>
+				<div class="slds-modal__footer">
+					<lightning-button 
+							label={yesLabel} variant="brand" onclick={confirmDelete} 
+							class="slds-m-around_xx-small">
+					</lightning-button> 
+					<lightning-button 
+							label={noLabel} variant="brand" onclick={cancelDelete} 
+							class="black-button slds-m-around_xx-small slds-p-left_x-small">
+					</lightning-button>  
+				</div>	
+            </div>
+         </div>  
+    </template>
+	<template if:true={openCancelQuotePopup}>  
+        <div class="slds-modal slds-fade-in-open slds-backdrop">
+            <div class="slds-modal__container slds-align_absolute-center">  
+                <!---HEADER Section-->  
+                <div class="slds-modal__header" style="border: 3px solid black; width:70% ; height: 50%;">  
+                    <h6>{cancelModalHeader}</h6>
+                    <br>
+                    <h1>{exitQuoteInfo}</h1>
+                    <br>
+                    <div class="slds-m-around_xx-small slds-align_absolute-center">
+                        <lightning-button label={cancelButton} variant="brand-outline" onclick={closeCancelQuotePopup} class="cancel-button"></lightning-button>
+                        &nbsp;
+                        <lightning-button label={doNotSaveButton} variant="brand" onclick={cancelConfirm} class="do-not-save-button"></lightning-button>
+                    </div>
+                </div>
+            </div>
+         </div>  
+    </template>
+</template>

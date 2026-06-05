@@ -1,0 +1,79 @@
+<!-- sldsValidatorIgnore
+- @author  CAT FI Perficient
+- @date    01 JULY 2024
+- @area    Customer Portal View
+- @group 
+-
+- @description
+- This Component is used to display Cat Credits DataTable View
+- @log
+- =======================================================================================
+- Date             Developer                               Description       
+- =======================================================================================
+- 01 JULY 2024     CAT FI Perficient(Sakshi Sayre)         Initial Creation
+- 03 JULY 2024     CAT FI Perficient(Prajakta Themdeo)     Added Export to spreadsheet functionality
+-->
+<template>
+  <template if:true={isSpinner}>
+    <div class="slds-p-left_medium slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap slds-box slds-m-top_large .set-perpage-in-top">
+      <div class="slds-col slds-size_1-of-1">
+        <div class="slds-col slds-size_1-of-1">
+          <template if:false={isNAPage}>
+            <lightning-formatted-text class="rewardsFieldLabel" value={label.catCredits}></lightning-formatted-text>
+          </template>
+          <template if:true={isNAPage}>
+            <lightning-formatted-text class="rewardsFieldLabel makeUppercase" value={label.catCredits}></lightning-formatted-text>
+          </template>
+          
+          <!-- Export link -->
+          <div class="slds-float_right slds-p-top_small">
+            <a href={hrefdata} target="_self"  download={exportFileName} onclick={exportToExcel} onkeypress={exportToExcel} tabindex="0">Export Full Transaction History <lightning-icon icon-name="doctype:gsheet" alternative-text="Spreadsheet" title="Spreadsheet" size="small" class="slds-m-left_x-small"></lightning-icon></a>
+          </div> 
+        </div>
+      </div>
+      <br><br><br>
+
+      <!-- Active and Inactive Tabs -->
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1"> 
+        <div class="contract-header">
+          <a id="activelink" onclick={loadActiveData} onkeypress={handleActiveTab} tabindex="0" class={divClass} role="button" variant="brand">{label.active}</a>
+          <a id="inactivelink" onclick={loadInactiveData} onkeypress={handleInactiveTab} tabindex="0" class={divClass1} role="button" variant="brand">{label.inactive}</a>
+        </div>
+        
+        <!-- <template if:true={isSMCEnabled}> -->
+        <!--Active Table-->
+        <template if:true={DataProcessed}>
+          <template if:true={isActiveTabVisible}>
+              <c-gc-_-c-p-_-cat-credits-data-table 
+                prepaid-cat-credits-data={prepaidCatCreditsData}
+                column-list={activeColumns} 
+                load-spinners={loadSpinners}
+                prepaid-account-id={accountId}
+                is-n-a-page={isNAPage}
+                is-s-m-c-enabled={isSMCEnabled}>
+              </c-gc-_-c-p-_-cat-credits-data-table>
+          </template>
+          <!--Inactive Table-->
+          <template if:false={isActiveTabVisible}>
+              <c-gc-_-c-p-_-cat-credits-data-table 
+              prepaid-cat-credits-data={prepaidCatCreditsData}
+              column-list={inActiveColumns} 
+              load-spinners={loadSpinners}
+              prepaid-account-id={accountId}
+              is-n-a-page={isNAPage}
+              is-s-m-c-enabled={isSMCEnabled}>
+            </c-gc-_-c-p-_-cat-credits-data-table>
+          </template>
+        </template>
+        <!-- </template> -->
+      </div>
+    </div>
+  </template>
+  <template if:false={isSpinner} class="slds-is-relative">
+    <lightning-spinner
+      alternative-text="Loading"
+      size="medium"
+      style="z-index: 1">
+    </lightning-spinner>
+  </template>
+</template>

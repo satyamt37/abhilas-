@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expiration_Date_Update_Draft_Or_ProRata</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISCHANGED(Expiration_Date__c),
+    OR(
+       ISPICKVAL(Status__c,&quot;Issued&quot;),
+       ISPICKVAL(Status__c,&quot;Flat Cancel&quot;)
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>You may only update the expiration date for Policies in a &quot;Draft&quot; or &quot;Pro-Rata Cancel&quot; Status.</errorMessage>
+</ValidationRule>

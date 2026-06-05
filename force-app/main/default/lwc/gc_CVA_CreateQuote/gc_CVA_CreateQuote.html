@@ -1,0 +1,74 @@
+<template>
+	<template if:true={isLoading} class="slds-is-relative">
+		<lightning-spinner
+		  alternative-text="Loading"
+		  size="medium"
+		  style="z-index: 100000"
+		></lightning-spinner>
+	</template>
+	<div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+			<c-gc-_-c-v-a-_-quote-stepper
+				id={id} current-step={currentStep} onnavigate={handleNavigation} max-step={maxStep} is-expired={isExpired}>
+			</c-gc-_-c-v-a-_-quote-stepper>
+		</div>
+		<div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-4">
+			<div class="stepComponent slds-clearfix">
+				<!-- make sure each child component includes a handleNextClick function that sends a custom event called "savestep" 
+					with data that should be saved to the quote (after performing any necessary validations) 
+				-->
+				<template if:true={currentStepDetails}>
+					<c-gc-_-c-v-a-_-quote-details 
+						onsavestep={saveStep}
+						quote={quote}
+						section={section}
+						from-clone={fromClone}
+						is-internal={isInternal}
+						dealer-name={dealerName}
+						participant-override={participantOverride}
+						dealer-id={dealerId}
+						next-step={nextStep}
+						previous-step={previousStep}>
+					</c-gc-_-c-v-a-_-quote-details>
+				</template>
+				<template if:true={currentStepOffers}>
+					<c-gc-_-c-v-a-_-offers
+						onproductrefresh={refreshProducts}
+						onsavestep={saveStep}
+						quote={quote}
+						section={section}
+						is-internal={isInternal}
+						dealer-name={dealerName}
+						participant-override={participantOverride}
+						dealer-id={dealerId}
+						next-step={nextStep}
+						previous-step={previousStep}>
+					</c-gc-_-c-v-a-_-offers>
+				</template>
+				<template if:true={currentStepSummary}>
+					<c-gc-_-c-v-a-_-quote-summary-screen 
+						onsavestep={saveStep}
+						onacceptoffer={acceptOffer}
+						quote={quote}
+						is-expired={isExpired}
+						next-step={nextStep}
+						is-internal={isInternal}
+						previous-step={previousStep}>
+					</c-gc-_-c-v-a-_-quote-summary-screen>
+				</template>
+				<template if:true={currentStepContractDocuments}>
+					 <!-- Contract documents LWC goes here  -->
+					<c-gc-_-c-v-a-_-contract-documents
+						onsavestep={saveStep}
+						quote={quote}
+						is-expired={isExpired}
+						next-step={nextStep}
+						is-internal={isInternal}
+						previous-step={previousStep}>
+					</c-gc-_-c-v-a-_-contract-documents>
+				
+				</template>
+			</div>
+		</div>
+	</div>
+</template>

@@ -1,0 +1,1 @@
+define({lblDealerName:"经销商名称",lblTerritory:"区域",lblLanguage:"语言",lblEnglish:"英文",lblSpanish:"西班牙语",lblJapanese:"日语",lblRussian:"俄语",lblFrench:"法语",lblPortuguese:"葡萄牙语（巴西）",lblCatBusinessUnit:"Cat业务部门（BU）",presstoedit:"点击后退出",lblusercountry:"User 国家",lblavailablecountry:"Available Countries"});

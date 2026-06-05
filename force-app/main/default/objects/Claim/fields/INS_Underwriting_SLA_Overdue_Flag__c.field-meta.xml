@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INS_Underwriting_SLA_Overdue_Flag__c</fullName>
+    <complianceGroup>Insurance</complianceGroup>
+    <description>This was created as part of the CE Claims project.
+
+Created By: Toluwani Aina-Badejo  
+Description: US-76595 - Created to indicate whether the Underwriting SLA Due Time has passed without completion on a report of loss claim.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+  ISBLANK(INS_Underwriting_SLA_Due_Time__c),
+  NULL,
+  IF(
+    OR(
+      AND(
+        ISBLANK(INS_Underwriting_SLA_Completion_Time__c),
+        NOW() &gt; INS_Underwriting_SLA_Due_Time__c
+      ),
+      INS_Underwriting_SLA_Completion_Time__c &gt; INS_Underwriting_SLA_Due_Time__c
+    ),
+    IMAGE(&quot;/resource/INSRedBall&quot;,&quot;&quot;, 16, 16) &amp; &quot; Claim Underwriting SLA Not Met&quot;,
+    IMAGE(&quot;/resource/INSGreenBall&quot;,&quot;&quot;, 16, 16) &amp; &quot; Claim Underwriting SLA Met&quot;
+  )
+)</formula>
+    <label>Underwriting SLA Overdue Flag</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

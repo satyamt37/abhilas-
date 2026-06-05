@@ -1,0 +1,52 @@
+<aura:component controller="TA_MQA_QuotesController" description="TA_MQA_Accounts" implements="forceCommunity:availableForAllPageTypes" access="global" >
+
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+    <aura:attribute name="tableData" type="List" default="[]"/>
+    <aura:attribute name="Data" type="List" default="[]"/>
+    <aura:attribute name="Columns" type="List"/>
+    <aura:attribute name="additionalSearchColumns" type="List"/>
+    <aura:attribute name="activeLink" type="String" default="User" />
+    <aura:attribute name="startDateValue" type="Date" default=""/>
+    <aura:attribute name="endDateValue" type="Date" default=""/>
+    <aura:attribute name="unfilteredItems" type="List" default="[]"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:handler name="UpdateData" event="c:GC_CC_DataTable_Events" action="{!c.filterData}" />
+    <aura:handler name="startDate" event="c:GC_DateFilterApplied" action="{!c.setStartDate}" />
+    <aura:handler name="endDate" event="c:GC_DateFilterApplied" action="{!c.setEndDate}" />
+    <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}" />
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <div>
+
+        <div class="tabs-mobile">
+            <lightning:select label="" variant="label-hidden" onchange="{! c.getDataContent }" value="{!v.activeLink}">
+                <option text="{!$Label.c.MQA_My_Accounts}" value="User" selected="{!equals('User', v.activeLink)}"/>
+                <option text="{!$Label.c.Customers}" value="Customers" selected="{!equals('Customers', v.activeLink)}"/>
+                <option text="{!$Label.c.MQA_Prospects}" value="Prospects" selected="{!equals('Prospects', v.activeLink)}"/>
+            </lightning:select>
+        </div>
+
+        <div class="tabs-desktop account-header slds-grid slds-wrap">
+            <a onclick="{!c.loadData}" data-section="User" class="{!v.activeLink == 'User' ? 'AccountHeader activeLink  slds-size--1-of-1 slds-medium-size_1-of-4' : 'AccountHeader slds-size--1-of-1 slds-medium-size_1-of-4'}" id="myaccountslink" ><div class="link-content">{! $Label.c.MQA_My_Accounts}</div></a>
+            <a onclick="{!c.loadData}" data-section="Customers" class="{!v.activeLink == 'Customers' ? 'AccountHeader activeLink slds-size--1-of-1 slds-medium-size_1-of-4' : 'AccountHeader slds-size--1-of-1 slds-medium-size_1-of-4'}" id="customerslink"><div class="link-content">{! $Label.c.Customers}</div></a>
+            <a onclick="{!c.loadData}" data-section="Prospects" class="{!v.activeLink == 'Prospects' ? 'AccountHeader activeLink slds-size--1-of-1 slds-medium-size_1-of-4' : 'AccountHeader slds-size--1-of-1 slds-medium-size_1-of-4'}" id="prospectslink"><div class="link-content">{! $Label.c.MQA_Prospects}</div></a>
+        </div>
+
+        <c:GC_CC_DataTableClientSide aura:id="accountsTable"
+                                     keyField="id"
+                                     ShowSearch="true"
+                                     ShowPagination="true"
+                                     ShowTitle="false"
+                                     pagesize="10"
+                                     Title="{!$Label.c.MQA_ExistingAccounts}"
+                                     IsLoading="{!v.IsLoading}"
+                                     Columns="{!v.Columns}"
+                                     additionalSearchColumns="{!v.additionalSearchColumns}"
+                                     Data="{!v.tableData}"
+                                     sortedBy="lastActivityDate"
+                                     sortedDirection="ASC" />
+
+    </div>
+</aura:component>

@@ -1,0 +1,546 @@
+     <div class="panel panel-primary cat-formControl ">
+
+            <div class="cat-marginTop10 cat-marginleft12 cat-marginright12  ">
+
+					<% if(displayQuoteTypeBtns==true){
+            			if(loanLabel!==undefined){%>
+
+					<div class="btn-group active" data-toggle="buttons" id="loanLegend">
+					<label id="cat-loanLegend" class="btn cat-yellowBtn quotetypetoggle active">
+						<input type="checkbox" checked>
+						<%-loanLabel%>
+					</label>
+				</div>
+				<%}   if(financeLeaseLabel!== undefined){%>
+				<div class="btn-group" data-toggle="buttons" id="financeleaseLegend">
+					<label id="cat-finLeaseLegend" class="btn cat-yellowBtn quotetypetoggle active">
+						<input type="checkbox" checked>
+						<%-financeLeaseLabel%>
+					</label>
+				</div>
+				<%}if (operatingLeaseLabel!== undefined){ %>
+				<div class="btn-group" data-toggle="buttons" id="opratingleaseLegend">
+					<label id="cat-oprtngLeaseLegend" class="btn cat-yellowBtn quotetypetoggle active">
+						<input type="checkbox" checked>
+						<%-operatingLeaseLabel%>
+					</label>
+				</div>
+				<%}
+				}%>
+				<%if($("#Term").val()!="DEFAULT"){%>
+				<div class="btn-group pull-right" data-toggle="buttons">
+					<label id="cat-viewOnlySltTerms" class="btn cat-grayBtn">
+						<input type="checkbox">
+						<%-bundle.btnview%>
+					</label>
+				</div>
+				<%}%>
+            </div>
+
+            <div class="h2"><%-bundle.lblmonthly%></div>
+            <div class="floatlegend">
+
+            		<%if (operatingLeaseLabel!== undefined){
+            	 			if(operatingLeaseType!== undefined){%>
+
+            	 			<div class="label cat-label-legend-blackTag pull-right cat-graph-legend"><%-operatingLeaseLabel%></div>
+
+            			<%
+            				}
+            			}
+            		 if(financeLeaseLabel!== undefined){
+            			if(financeLeaseType !== undefined){%>
+
+							<div class="label cat-label-legend-grayTag pull-right cat-graph-legend"><%-financeLeaseLabel%></div>
+
+						<%}
+					}
+            			if(loanType !== undefined){%>
+
+							<div class="label cat-label-legend-yellowTag pull-right cat-graph-legend"><%-loanLabel%></div>
+
+						<%
+					}
+				%>
+            </div>
+            <div class="panel-footer navbar-fixed-bottom">
+              <div class="btn-toolbar" role="toolbar">
+                	<button class="btn cat-btn-cancel" id="cat-cancelBtn"><%-commonbundle.btncancel%></button>
+               <% if(flow=="QuoteFlow" ||flow=="EditQuoteFlow" ){%>
+                <button id="saveQuote" type="button" class="btn cat-btn-success pull-right" ><%-bundle.btnsav%></button>
+                <% if(userRole=="DealerAdmin"){%>
+				<a href="#" data-toggle="modal" data-target=".data-model20"><button id="saveAsTemplateBtn" type="button" class="btn cat-btn-success pull-right"><%-bundle.btnsavAsTemp%></button></a>
+				<%}}%>
+
+				 <% if(flow=="TemplateFlow"){%>
+                <button id="saveNewTemplate" type="button" class="btn cat-btn-success pull-right"><%-bundle.btnsavtemp%></button>
+
+				<%}%>
+			  </div>
+            </div>
+            <div class="emailPreviewaCancas"><span class="cat-chartXaxisTxt"><%-bundle.lblpayment%></span>
+			<canvas id="canvas"></canvas>
+
+            </div>
+
+            <% if(loanType!== undefined && loan.length !=0){
+            	_.each(quotetypes,function(quotetypeitem,quotetypekey){
+            			if(quotetypeitem.databaseField=="Loan"){%>
+           	<div id="loan"  class="active">
+            	<div class="cat-loanGrid panel panel-primary cat-formControl">
+                    <div class="panel-heading clearfix">
+                        <div class="panel-title pull-left"><%-quotetypeitem.fieldLabel%></div>
+                    </div>
+                   <%if(quotetypeitem.availablePayTime == "Both"){%>
+                   <div class="panel-heading clearfix cat-PaymentTimeFrm cat-marginTop20">
+                        <div class="panel-title pull-left"><%-bundle.lbltimframe%></div>
+                        <div class="btn-group pull-left cat-marginleft12" data-toggle="buttons">
+                          <label class="btn btn-default cat-pyttimeframe-advance <% if (loanType=="Advance") { %> active <%}%>" id="loan-Advance"><%-bundle.btnadvnc%>
+                            <input type="radio" name="payment" >
+                          </label>
+                          <label class="btn btn-default cat-pyttimeframe-arrears <% if (loanType=="Arrears") { %> active <%}%>" id="loan-Arrears"><%-bundle.btnArrears%>
+                            <input type="radio" name="payment">
+                          </label>
+                        </div>
+                    </div>
+                   <%}%>
+
+            		<div class="cat-mobile">
+                    	<table class="table table-hover table-striped">
+                            <thead>
+
+                            </thead>
+                            <tbody>
+							<%_.each(loan,function(item,key) {%>
+									<tr class="sendEmailOuterLoan term<%-item.QuoteTerm%>">
+										<td class="text-left cat-width190">
+
+											<div class="list-group cat-list-group resetMargin">
+											<div class="list-group-item clearfix show redBorder" >
+													<span class="pull-left cat-width110"></span>
+														<table width="100%">
+															<tr><td>&#160;</td><td><button type="button" class="cat-edit-term1 .cat-equip-e cat-editBtn fontWeigthNormal <%-item.QuoteType%>" value="" id="<%-loanType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>"><%-bundle.btnedit1%></button></td></tr>
+															<tr><td>&#160; </td></tr>
+															<tr><td><%-termlabel%></td><td><%-item.QuoteTerm%></td></tr>
+														<% _.each(orderedFieldLabels,function(item2) {
+                                                           if(item && item2){
+                                                           	if(item2[0]!="QuoteType" && item2[0]!="QuotePaymentTimeFrame" && item2[0]!="QuoteTerm" && item2[0] != "QuoteResidualValue" && item2[0] != "QuoteOptions"){ %>
+                                                                  <tr><td><%-item2[1]%></td>
+                                                                  <%if(item[item2[0]]>999){%>
+                                                                  	<td><%-numeral(item[item2[0]]).format("0,0")%></td></tr>
+                                                                  <%}else{%>
+                                                                  	<td><%-item[item2[0]]%></td></tr>
+                                                                  <%}%>
+
+                                                           <% }}}); %>
+															<tr><td>&#160;</td> </tr>
+															<tr><td><%-bundle.lblEMAIL%></td><td><div class="btn-group cat-yesNoBtn " data-toggle="buttons">
+													  <label class="btn btn-default cat-emailbtn" id="<%-loanType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>">
+														<span class="yes-nobtn"><%-bundle.lblNo%></span>
+														<input type="checkbox">
+													  </label>
+													</div></td></tr>
+													<tr><td>&#160;</td> </tr>
+
+														</table>
+													</div>
+											</div>
+										</td>
+
+									</tr>
+
+
+								<% }); %>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Ipad -->
+
+                    <div class="table-responsive cat-removeBorder cat-ipad">
+                        <table class="table table-hover table-striped">
+                            <thead>
+                                 <tr>
+                                  <th class='empty'></th>
+							<%_.each(loan,function(item,key) {%>
+									<th class="term<%-item.QuoteTerm%>"><button type="button" class="cat-edit-term1 fontWeigthNormal .cat-equip-e cat-editBtn"  value="" id="<%-loanType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>"><%-bundle.btnedit1%></button></th>
+                            <%}); %>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            	<tr>
+
+                            	<td class='fieldlabel'><%-termLabel%></td>
+                            	<%_.each(loan,function(item1,key1){%>
+                            				<td class='term<%-item1["QuoteTerm"]%>'><%-item1["QuoteTerm"]%></td>
+                            			<%});%>
+                            	</tr>
+                            	<%_.each(orderedFieldLabels,function(item) {%>
+                            		<%if(item[0]!="QuoteType" && item[0]!="QuotePaymentTimeFrame" && item[0]!="QuoteTerm" && item[0]!= "QuoteResidualValue" && item[0]!= "QuoteOptions"){ %>
+                            		<tr>
+                            			<td class='fieldlabel'><%-item[1]%></td>
+                            			<%_.each(loan,function(item1,key1){%>
+                            				<%if(item1[item[0]] > 999){%>
+                            					<td class='term<%-item1["QuoteTerm"]%>'><%- numeral(item1[item[0]]).format("0,0")  %></td>
+                            				<%}else{%>
+                            					<td class='term<%-item1["QuoteTerm"]%>'><%-	item1[item[0]] %></td>
+                            				<%}%>
+                            			<%});%>
+                            		</tr>
+
+                            	<% }}); %>
+
+							</tbody>
+							  <tfoot>
+                    <% if(showFinalQuote == true){%>
+                  <tr>
+                 <th class='empty'></th>
+<%_.each(loan,function(item,key) {%>
+ <th class="term<%-item.QuoteTerm%>">
+   <button type="button" class="fontWeigthNormal cat-final-quote-btn"  value="" id="<%-loanType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>"><%-bundle.btnFinalQuote%></button></th>
+           <%}); %>
+               </tr>
+             <%}%>
+                                <tr>
+                                    <th class="text-left"><%-bundle.lblemails%></th>
+                                 <%_.each(loan,function(item,key) {%>
+								 				<th class="term<%-item.QuoteTerm%>">
+													<div class="btn-group cat-yesNoBtn" data-toggle="buttons">
+													  <label class="btn btn-default cat-emailbtn" id="<%-loanType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>">
+														<span class="yes-nobtn"><%-bundle.lblNo%></span>
+														<input type="checkbox">
+													  </label>
+													</div>
+												</th>
+                                <% }); %>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- IPAD-->
+                     </div>
+            </div>
+            <%}
+            	});
+            }%>
+              <% if(financeLeaseType!== undefined && financeLease.length !=0){
+            	_.each(quotetypes,function(quotetypeitem,quotetypekey){
+            			if((quotetypeitem.databaseField=="FinanceLease")){%>
+           	<div id="financeLease"  class="active">
+            	<div class="cat-loanGrid panel panel-primary cat-formControl">
+                    <div class="panel-heading clearfix">
+                        <div class="panel-title pull-left"><%-quotetypeitem.fieldLabel%></div>
+                    </div>
+                   <%if(quotetypeitem.availablePayTime == "Both"){%>
+                   <div class="panel-heading clearfix cat-PaymentTimeFrm cat-marginTop20">
+                        <div class="panel-title pull-left"><%-bundle.lbltimframe%></div>
+                        <div class="btn-group pull-left cat-marginleft12" data-toggle="buttons">
+                          <label class="btn btn-default cat-pyttimeframe-advance <% if (financeLeaseType=="Advance") { %> active <%}%>" id="financeLease-Advance"><%-bundle.btnadvnc%>
+                            <input type="radio" name="payment" >
+                          </label>
+                          <label class="btn btn-default cat-pyttimeframe-arrears <% if (financeLeaseType=="Arrears") { %> active <%}%>" id="financeLease-Arrears"><%-bundle.btnArrears%>
+                            <input type="radio" name="payment">
+                          </label>
+                        </div>
+                    </div>
+                   <%}%>
+
+            		<div class="cat-mobile">
+                    	<table class="table table-hover table-striped">
+                            <thead>
+
+                            </thead>
+                            <tbody>
+							<%_.each(financeLease,function(item,key) {%>
+									<tr class="sendEmailOuterLoan term<%-item.QuoteTerm%>">
+										<td class="text-left cat-width190">
+
+													<span class="pull-left cat-width110"></span>
+
+														<table width="100%">
+															<tr><td>&#160;</td><td><button type="button" class="cat-edit-term1 fontWeigthNormal .cat-equip-e cat-editBtn <%-item.QuoteType%>" value="" id="<%-financeLeaseType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>"><%-bundle.btnedit1%></button></td></tr>
+															<tr><td>&#160;</td></tr>
+															<tr><td><%-termlabel%></td><td><%-item.QuoteTerm%></td></tr>
+														  <% _.each(orderedFieldLabels,function(item2) {
+                                if(item && item2){
+                                  if(item2[0]!="QuoteType" && item2[0]!="QuotePaymentTimeFrame" && item2[0]!="QuoteTerm" && item2[0] != "QuoteResidualValue" && item2[0] != "QuoteBalloonPayment"){ %>
+                                    <tr><td><%-item2[1]%></td>
+                                    <%if(showLeaseProducts == false){%>
+                                      <td>-</td></tr>
+                                    <%}else{%>
+                                      <%if(item[item2[0]] > 999){%>
+                                        <td><%-numeral(item[item2[0]]).format("0,0")%></td></tr>
+                                      <%}else{%>
+                                        <td><%-item[item2[0]]%></td></tr>
+                                      <%}%>
+                                    <%}%>
+                                  <%}
+                                }
+                              }); %>
+														  <tr><td><%-bundle.lblEMAIL%></td><td><div class="btn-group cat-yesNoBtn " data-toggle="buttons">
+													  <label class="btn btn-default cat-emailbtn" id="<%-financeLeaseType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>">
+														<span class="yes-nobtn"><%-bundle.lblNo%></span>
+														<input type="checkbox">
+													  </label>
+													</div></td></tr>
+													<tr><td>&#160;</td> </tr>
+														</table>
+													</div>
+											</div>
+										</td>
+
+									</tr>
+
+
+								<% }); %>
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Ipad -->
+
+                    <div class="table-responsive cat-removeBorder cat-ipad">
+                        <table class="table table-hover table-striped">
+                            <thead>
+                              <%if(showLeaseProducts == false){%>
+                                <tr>
+                                  <td  colspan='<%-financeLeaseTerms%>' style='text-align:center; color:red'>
+                                    Residual information must be entered for all products in Equipment tab to quote lease product pricing.
+                                    <a href="#gotoEquipment" id="gotoEquipment" style='text-align:center; color:red'>Click here</a> for Equipment tab.
+                                  </td>
+                                </tr>
+                              <%}else{%>
+                                <tr>
+                                 <th class='empty'></th>
+                                 <%_.each(financeLease,function(item,key) {%>
+                                <th class="term<%-item.QuoteTerm%>"><button type="button" class="cat-edit-term1 fontWeigthNormal .cat-equip-e cat-editBtn"  value="" id="<%-financeLeaseType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>"><%-bundle.btnedit1%></button></th>
+                                <%}); %>
+                               </tr>
+                              <%}%>
+                            </thead>
+                            <tbody>
+                            	<tr>
+
+                            	<td class='fieldlabel'><%-termLabel%></td>
+                            	<%_.each(financeLease,function(item1,key1){%>
+                            				<td class='term<%-item1["QuoteTerm"]%>'><%-item1["QuoteTerm"]%></td>
+                            			<%});%>
+                            	</tr>
+                            	<%_.each(orderedFieldLabels,function(item) {%>
+                            	<%if(item[0]!="QuoteType" && item[0]!="QuotePaymentTimeFrame" && item[0]!="QuoteTerm" && item[0]!= "QuoteResidualValue" && item[0]!= "QuoteBalloonPayment"){ %>
+                                <tr>
+                            			<td class='fieldlabel'><%-item[1]%></td>
+                                    <%_.each(financeLease,function(item1,key1){%>
+                                      <%if(showLeaseProducts == false){%>
+                                        <td class='term<%-item1["QuoteTerm"]%>'>-</td>
+                                      <%}else{%>
+                                          <%if(item1[item[0]] > 999){%>
+                                                 <td class='term<%-item1["QuoteTerm"]%>'><%- numeral(item1[item[0]]).format("0,0")  %></td>
+                                         <%}else{%>
+                                                <td class='term<%-item1["QuoteTerm"]%>'><%-	item1[item[0]] %></td>
+                                         <%}%>
+                                      <%}%>
+                                    <%});%>
+                            		</tr>
+
+                            	<% }}); %>
+							</tbody>
+							  <tfoot>
+                  <%if(showLeaseProducts == true){%>
+                    <% if(showFinalQuote == true){%>
+                    <tr>
+                      <th class='empty'></th>
+                      <%_.each(financeLease,function(item,key) {%>
+                        <th class="term<%-item.QuoteTerm%>">
+                          <button type="button" class="fontWeigthNormal cat-final-quote-btn"  value="" id="<%-financeLeaseType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>"><%-bundle.btnFinalQuote%></button></th>
+                      <%}); %>
+                    </tr>
+                    <%}%>
+                  <tr>
+                    <th class="text-left"><%-bundle.lblemails%></th>
+                    <%_.each(financeLease,function(item,key) {%>
+								 		<th class="term<%-item.QuoteTerm%>">
+                      <div class="btn-group cat-yesNoBtn" data-toggle="buttons">
+											<label class="btn btn-default cat-emailbtn" id="<%-financeLeaseType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>">
+											<span class="yes-nobtn"><%-bundle.lblNo%></span>
+											<input type="checkbox">
+											</label>
+											</div>
+										</th>
+                    <% });%>
+                  </tr>
+                  <%}%>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- IPAD-->
+                     </div>
+            </div>
+            <%}
+            	});
+            }%>
+
+            <%if(operatingLeaseType!== undefined && operatingLease.length != 0) {
+            	_.each(quotetypes,function(quotetypeitem,quotetypekey){
+		<!-- princmr - Removing logic to check if userRole == CATInternalUser to enable op leases for dealers -->									       
+            	if((quotetypeitem.databaseField=="OperatingLease")){%>
+            	 <div id="operatingLease"  class="active">
+            	<div class="cat-loanGrid panel panel-primary cat-formControl">
+                    <div class="panel-heading clearfix">
+                        <div class="panel-title pull-left"><%-quotetypeitem.fieldLabel%></div>
+                    </div>
+                    <%if(quotetypeitem.availablePayTime == "Both"){%>
+                       <div class="panel-heading clearfix cat-PaymentTimeFrm cat-marginTop20">
+                        <div class="panel-title pull-left"><%-bundle.lbltimframe%></div>
+                        <div class="btn-group pull-left cat-marginleft12" data-toggle="buttons">
+                          <label class="btn btn-default cat-pyttimeframe-advance <% if (operatingLeaseType=="Advance") { %> active <%}%>" id="operatingLease-Advance"><%-bundle.btnadvnc%>
+                            <input type="radio" name="payment" >
+                          </label>
+                          <label class="btn btn-default cat-pyttimeframe-arrears <% if (operatingLeaseType=="Arrears") { %> active <%}%>" id="operatingLease-Arrears"><%-bundle.btnArrears%>
+                            <input type="radio" name="payment">
+                          </label>
+                        </div>
+                    </div>
+                    <%}%>
+            		<div class="cat-mobile">
+                    	<table class="table table-hover table-striped">
+                            <thead>
+
+                            </thead>
+                            <tbody>
+							<%_.each(operatingLease,function(item,key) {%>
+									<tr class="sendEmailOuterLoan term<%-item.QuoteTerm%>">
+										<td class="text-left cat-width190">
+
+													<span class="pull-left cat-width110"></span>
+
+														<table width="100%">
+															<tr><td>&#160;</td><td><button type="button" class="cat-edit-term1 fontWeigthNormal .cat-equip-e cat-editBtn <%-item.QuoteType%>" value="" id="<%-operatingLeaseType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>"><%-bundle.btnedit1%></button></td></tr>
+															<tr><td>&#160;</td></tr>
+															<tr><td><%-termlabel%></td><td><%-item.QuoteTerm%></td></tr>
+                              <% _.each(orderedFieldLabels,function(item2) {
+                                                             if(item && item2){
+                                                             	if(item2[0]!="QuoteType" && item2[0]!="QuotePaymentTimeFrame" && item2[0]!="QuoteTerm" && item2[0] != "QuoteOptions" && item2[0] != "QuoteBalloonPayment"){ %>
+                                                                    <tr><td><%-item2[1]%></td>
+                                                                    <%if(item[item2[0]] > 999){%>
+                                                                    <td><%-numeral(item[item2[0]]).format("0,0")%></td></tr>
+                                                                    <%}else{%>
+                                                                    <td><%-item[item2[0]]%></td></tr>
+                                                                    <%}%>
+                                                             <% }}}); %>
+														<tr><td><%-bundle.lblEMAIL%></td><td><div class="btn-group cat-yesNoBtn " data-toggle="buttons">
+													  <label class="btn btn-default cat-emailbtn" id="<%-operatingLeaseType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>">
+														<span class="yes-nobtn"><%-bundle.lblNo%></span>
+														<input type="checkbox">
+													  </label>
+													</div></td></tr>
+													<tr><td>&#160;</td> </tr>
+
+														</table>
+
+
+													</div>
+											</div>
+										</td>
+
+									</tr>
+
+
+								<% }); %>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                         <!-- Ipad -->
+
+                    <div class="table-responsive cat-removeBorder cat-ipad">
+                        <table class="table table-hover table-striped">
+                            <thead>
+                              <%if(showLeaseProducts == false){%>
+                                <tr>
+                                  <td  colspan='<%-financeLeaseTerms%>' style='text-align:center; color:red'>
+                                    Residual information must be entered for all products in Equipment tab to quote lease product pricing.
+                                    <a href="#gotoEquipment" id="gotoEquipment" style='text-align:center; color:red'>Click here</a> for Equipment tab.
+                                  </td>
+                                </tr>
+                              <%}else{%>
+                                 <tr>
+                                  <th class='empty'></th>
+							<%_.each(operatingLease,function(item,key) {%>
+									<th class="term<%-item.QuoteTerm%>"><button type="button" class="cat-edit-term1 fontWeigthNormal .cat-equip-e cat-editBtn"  value="" id="<%-operatingLeaseType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>"><%-bundle.btnedit1%></button></th>
+                            <%}); %>
+                          </tr>
+                                <%}%>
+                            </thead>
+                            <tbody>
+                            	<tr>
+
+                            	<td class='fieldlabel'><%-termLabel%></td>
+                            	<%_.each(operatingLease,function(item1,key1){%>
+                            				<td class='term<%-item1["QuoteTerm"]%>'><%-item1["QuoteTerm"]%></td>
+                            			<%});%>
+                            	</tr>
+                              <%_.each(orderedFieldLabels,function(item) {%>
+                            		<%if(item[0]!="QuoteType" && item[0]!="QuotePaymentTimeFrame" && item[0]!="QuoteTerm" && item[0]!= "QuoteOptions" && item[0]!= "QuoteBalloonPayment"){ %>
+                            		<tr>
+                            			<td class='fieldlabel'><%-item[1]%></td>
+                            			<%_.each(operatingLease,function(item1,key1){%>
+                                    <%if(showLeaseProducts == true){%>
+                                      <%if(item1[item[0]] > 999){%>
+                                			     <td class='term<%-item1["QuoteTerm"]%>'><%- numeral(item1[item[0]]).format("0,0")  %></td>
+                                      <%}else{%>
+                                			     <td class='term<%-item1["QuoteTerm"]%>'><%-	item1[item[0]] %></td>
+                                			<%}%>
+                                    <%}else{%>
+                                      <td>-</td>
+                                    <%}%>
+                            			<%});%>
+                            		</tr>
+
+                            	<% }}); %>
+							</tbody>
+							  <tfoot>
+                  <%if(showLeaseProducts == true){%>
+                  <% if(showFinalQuote == true){%>
+                  <tr>
+                 <th class='empty'></th>
+<%_.each(operatingLease,function(item,key) {%>
+ <th class="term<%-item.QuoteTerm%>">
+   <button type="button" class="fontWeigthNormal cat-final-quote-btn"  value="" id="<%-operatingLeaseType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>"><%-bundle.btnFinalQuote%></button></th>
+           <%}); %>
+               </tr>
+               <%}%>
+                                <tr>
+                                    <th class="text-left"><%-bundle.lblemails%></th>
+                                 <%_.each(operatingLease,function(item,key) {%>
+								 				<th class="term<%-item.QuoteTerm%>">
+													<div class="btn-group cat-yesNoBtn " data-toggle="buttons">
+													  <label class="btn btn-default cat-emailbtn" id="<%-operatingLeaseType%>-<%-item.QuoteType%>-<%-item.QuoteTerm%>">
+														<span class="yes-nobtn"><%-bundle.lblNo%></span>
+														<input type="checkbox">
+													  </label>
+													</div>
+												</th>
+                                <% }); %>
+                                </tr>
+                              <%}%>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- IPAD-->
+
+                </div>
+            </div>
+            <%
+            }
+            	});
+            }%>
+
+
+
+	</div>
+    <div class="height43"></div>

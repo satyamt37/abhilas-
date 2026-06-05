@@ -1,0 +1,1021 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>BO_Man_Interest_Rate</fullName>
+        <field>BO_Man_Interest_Rate__c</field>
+        <formula>IF(ISBLANK(BO_Man_Interest_Rate__c), 
+IF(ISBLANK(Contract__r.Customer_Rate__c),0,Contract__r.Customer_Rate__c), BO_Man_Interest_Rate__c)</formula>
+        <name>BO Man Interest Rate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Caculate_Contract_Net_Sale_Proceeds1</fullName>
+        <field>Def_Net_Sale_Proceeds__c</field>
+        <formula>Sale_Net__c</formula>
+        <name>Caculate Contract Net Sale Proceeds</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Calc_Contract_Total_Cost1</fullName>
+        <field>Def_Total_Costs__c</field>
+        <formula>Asset_Recovery_and_Transport_Fee__c + Repairs_and_Storage__c + Legal__c</formula>
+        <name>Calc Contract Total Cost</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Calculate_Contract_Legal_Expenses1</fullName>
+        <field>Legal_Expenses__c</field>
+        <formula>Legal__c</formula>
+        <name>Calculate Contract Legal Expenses</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Calculate_Contract_Repo_Expenses</fullName>
+        <field>Repo_Expenses__c</field>
+        <formula>Asset_Recovery_and_Transport_Fee__c +  Repairs_and_Storage__c</formula>
+        <name>Calculate Contract Repo Expenses</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Calculate_Deficiency_Buyout1</fullName>
+        <field>Deficiency_Buyout__c</field>
+        <formula>IF(ISBLANK(SA_Man_Total_Buyout__c),  
+IF(ISBLANK(SA_Tax_Pre_Sale_Buyout__c),0,SA_Tax_Pre_Sale_Buyout__c), Total_Pre_Sale_Buyout_SA_Manual__c)</formula>
+        <name>Calculate Deficiency Buyout</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Calculate_Overage_Amount1</fullName>
+        <field>Overage_Amount__c</field>
+        <formula>0</formula>
+        <name>Calculate Overage Amount</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Man_Amt_of_Current_Past_Due_Pay</fullName>
+        <field>BO_Man_Amt_of_Current_Past_Due_Payment__c</field>
+        <name>Clear BO_Man_Amt_of_Current_Past_Due_Pay</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Man_Days_Interest_c</fullName>
+        <field>BO_Man_Days_Interest__c</field>
+        <name>Clear BO_Man_Days_Interest__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Man_PST_Amount_c</fullName>
+        <field>BO_Man_PST_Amount__c</field>
+        <name>Clear BO_Man_PST_Amount__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Man_Pass_Fail_Amount_c</fullName>
+        <field>BO_Man_Pass_Fail_Amount__c</field>
+        <name>Clear BO_Man_Pass_Fail_Amount__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Man_Pass_Fail_c</fullName>
+        <field>BO_Man_Pass_Fail__c</field>
+        <name>Clear BO_Man_Pass_Fail__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Man_Perdiem_Interest_c</fullName>
+        <field>BO_Man_Perdiem_Interest__c</field>
+        <name>Clear BO_Man_Perdiem_Interest__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Man_Sales_Tax_Amount_c</fullName>
+        <field>BO_Man_Sales_Tax_Amount__c</field>
+        <name>Clear BO_Man_Sales_Tax_Amount__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Man_Sub_Total_c</fullName>
+        <field>BO_Man_Sub_Total__c</field>
+        <name>Clear BO_Man_Sub_Total__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Man_Total_Buyout_Less_Insurance</fullName>
+        <field>BO_Man_Total_Buyout_Less_Insurance__c</field>
+        <name>Clear BO_Man_Total_Buyout_Less_Insurance</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Man_Total_Buyout_c</fullName>
+        <field>BO_Man_Total_Buyout__c</field>
+        <name>Clear BO_Man_Total_Buyout__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Man_Total_Past_Due_Amount_c</fullName>
+        <field>BO_Man_Total_Past_Due_Amount__c</field>
+        <name>Clear BO_Man_Total_Past_Due_Amount__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_Calculated_Casualty_Value</fullName>
+        <field>BO_Tax_Calculated_Casualty_Value__c</field>
+        <name>Clear BO_Tax_Calculated_Casualty_Value__</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_Higher_of_FMV_Casualty_Valu</fullName>
+        <field>BO_Tax_Higher_of_FMV_Casualty_Value__c</field>
+        <name>Clear BO_Tax_Higher_of_FMV_Casualty_Valu</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_PST_Amount_c</fullName>
+        <field>BO_Tax_PST_Amount__c</field>
+        <name>Clear BO_Tax_PST_Amount__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_Pass_Fail_Amount_c</fullName>
+        <field>BO_Tax_Pass_Fail_Amount__c</field>
+        <name>Clear BO_Tax_Pass_Fail_Amount__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_Pass_Fail_c</fullName>
+        <field>BO_Tax_Pass_Fail__c</field>
+        <name>Clear BO_Tax_Pass_Fail__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_Sales_Tax_amount_c</fullName>
+        <field>BO_Tax_Sales_Tax_Amount__c</field>
+        <name>Clear BO_Tax_Sales_Tax_amount__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_Sales_Tax_on_PPT_c</fullName>
+        <field>BO_Tax_Sales_Tax_on_PPT__c</field>
+        <name>Clear BO_Tax_Sales_Tax_on_PPT__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_Sub_Total_c</fullName>
+        <field>BO_Tax_Sub_Total__c</field>
+        <name>Clear BO_Tax_Sub_Total__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_Total_Buyout_Less_Insurance</fullName>
+        <field>BO_Tax_Total_Buyout_Less_Insurance__c</field>
+        <name>Clear BO_Tax_Total_Buyout_Less_Insurance</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_Total_Buyout_c</fullName>
+        <field>BO_Tax_Total_Buyout__c</field>
+        <name>Clear BO_Tax_Total_Buyout__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_Total_PPT_Due_c</fullName>
+        <field>BO_Tax_Total_PPT_Due__c</field>
+        <name>Clear BO_Tax_Total_PPT_Due__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_Total_Past_Due_Amount_c</fullName>
+        <field>BO_Tax_Total_Past_Due_Amount__c</field>
+        <name>Clear BO_Tax_Total_Past_Due_Amount__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_BO_Tax_Total_Payments_Due_c</fullName>
+        <field>BO_Tax_Total_Payments_Due__c</field>
+        <name>Clear BO_Tax_Total_Payments_Due__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Man_Buyout_c</fullName>
+        <field>SA_Man_Buyout__c</field>
+        <name>Clear SA_Man_Buyout__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Man_Calc_Principal_c</fullName>
+        <field>SA_Man_Calc_Principal__c</field>
+        <name>Clear SA_Man_Calc_Principal__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Man_Per_Diem_Post_Sale_Actual</fullName>
+        <field>SA_Man_Per_Diem_Post_Sale_Actual__c</field>
+        <name>Clear SA_Man_Per_Diem_Post_Sale_Actual__</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Man_Per_Diem_Post_Sale_c</fullName>
+        <field>SA_Man_Per_Diem_Post_Sale__c</field>
+        <name>Clear SA_Man_Per_Diem_Post_Sale__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Man_Per_Diem_Pre_Sale_c</fullName>
+        <field>SA_Man_Per_Diem_Pre_Sale__c</field>
+        <name>Clear SA_Man_Per_Diem_Pre_Sale__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Man_Pre_Sale_Buyout_c</fullName>
+        <field>SA_Man_Pre_Sale_Buyout__c</field>
+        <name>Clear SA_Man_Pre_Sale_Buyout__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Man_Principal_Remaining_After_S</fullName>
+        <field>SA_Man_Principal_Remaining_After_Sale__c</field>
+        <name>Clear SA_Man_Principal_Remaining_After_S</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Man_Total_Buyout_c</fullName>
+        <field>SA_Man_Total_Buyout__c</field>
+        <name>Clear SA_Man_Total_Buyout__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Man_Total_Fees_c</fullName>
+        <field>SA_Man_Total_Fees__c</field>
+        <name>Clear SA_Man_Total_Fees__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Man_Total_Per_Diem_Post_Sale_c</fullName>
+        <field>SA_Man_Total_Per_Diem_Post_Sale__c</field>
+        <name>Clear SA_Man_Total_Per_Diem_Post_Sale__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Man_Total_Per_Diem_Pre_Sale_c</fullName>
+        <field>SA_Man_Total_Per_Diem_Pre_Sale__c</field>
+        <name>Clear SA_Man_Total_Per_Diem_Pre_Sale__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Man_Total_Principal_c</fullName>
+        <field>SA_Man_Total_Principal__c</field>
+        <name>Clear SA_Man_Total_Principal__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Tax_Casualty_Value_Rental_Due</fullName>
+        <field>SA_Tax_Casualty_Value_Rental_Due__c</field>
+        <name>Clear SA_Tax_Casualty_Value_Rental_Due__</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Tax_Pre_Sale_Buyout_c</fullName>
+        <field>SA_Tax_Pre_Sale_Buyout__c</field>
+        <name>Clear SA_Tax_Pre_Sale_Buyout__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Tax_Remaining_Due_After_Sale_Ne</fullName>
+        <field>SA_Tax_Remaining_Due_After_Sale_Net_App__c</field>
+        <name>Clear SA_Tax_Remaining_Due_After_Sale_Ne</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Tax_Total_Buyout_c</fullName>
+        <field>SA_Tax_Total_Buyout__c</field>
+        <name>Clear SA_Tax_Total_Buyout__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Tax_Total_Fee_c</fullName>
+        <field>SA_Tax_Total_Fee__c</field>
+        <name>Clear SA_Tax_Total_Fee__c</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_SA_Tax_Total_Sales_Tax</fullName>
+        <field>Total_Sales_Tax_OR_GST_HST_Rate__c</field>
+        <name>Clear SA Tax Total Sales Tax</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Contract_Deficiency_Balance</fullName>
+        <field>Deficiency_Balance__c</field>
+        <formula>IF(ISBLANK(SA_Man_Total_Buyout__c), 
+IF(ISBLANK(SA_Tax_Total_Buyout__c),0,SA_Tax_Total_Buyout__c), SA_Man_Total_Buyout__c)</formula>
+        <name>Contract Deficiency Balance</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Gross_Contract_Amount</fullName>
+        <description>For Tax Lease Buyout only</description>
+        <field>BO_Tax_Gross_Contract_Amount__c</field>
+        <formula>Contract__r.Gross_Contract_Amount__c</formula>
+        <name>Gross Contract Amount</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Net_Investment</fullName>
+        <field>Net_Investment__c</field>
+        <formula>IF(ISBLANK(Net_Investment__c),
+IF(ISBLANK(Contract__r.Net_Investment__c),0,Contract__r.Net_Investment__c),Net_Investment__c)</formula>
+        <name>Net Investment</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Next_Payment_Due_Date</fullName>
+        <field>Next_Payment_Due_Date__c</field>
+        <formula>IF(ISBLANK(Next_Payment_Due_Date__c),Contract__r.Next_Due_Date__c,Next_Payment_Due_Date__c)</formula>
+        <name>Next Payment Due Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Number_of_Days_Post_Sale_Per_Diem</fullName>
+        <field>SA_Man_Number_of_days_Post_Sale_Per_Diem__c</field>
+        <name>Number of Days Post Sale Per Diem</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Number_of_Days_Pre_Sale_Per_Diem</fullName>
+        <field>SA_Man_Number_of_days_Pre_Sale_Per_Diem__c</field>
+        <name>Number of Days Pre Sale Per Diem</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Payment_Amount</fullName>
+        <field>Payment_Amount__c</field>
+        <formula>IF(ISBLANK(Payment_Amount__c),IF(ISBLANK(Contract__r.Payment_Amount__c),0,Contract__r.Payment_Amount__c),Payment_Amount__c)</formula>
+        <name>Payment Amount</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>SA_Man_Interest_Rate</fullName>
+        <field>SA_Man_Interest_Rate__c</field>
+        <formula>IF(ISBLANK(SA_Man_Interest_Rate__c),IF(ISBLANK( Contract__r.Customer_Rate__c),0,Contract__r.Customer_Rate__c) ,SA_Man_Interest_Rate__c)</formula>
+        <name>SA Man Interest Rate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Sales_Tax</fullName>
+        <field>Sales_Tax_OR_GST_HST_Rate__c</field>
+        <formula>IF(ISBLANK( Sales_Tax_OR_GST_HST_Rate__c),IF(ISBLANK(  Contract__r.Tax_Amount__c),0,Contract__r.Tax_Amount__c ),Sales_Tax_OR_GST_HST_Rate__c)</formula>
+        <name>Sales Tax or GST HST Rate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Deficiency_Balance1</fullName>
+        <field>Deficiency_Balance__c</field>
+        <formula>IF(ISBLANK(SA_Man_Total_Buyout__c),
+IF(ISBLANK(SA_Tax_Total_Buyout__c),0,SA_Tax_Total_Buyout__c), Total_Post_Sale_Buyout_SA_Manual__c)</formula>
+        <name>Set Deficiency Balance</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Deficiency_Balance_to_Zero1</fullName>
+        <field>Deficiency_Balance__c</field>
+        <formula>0</formula>
+        <name>Set Deficiency Balance to Zero</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Overage_Amount_to_Total_Buyout1</fullName>
+        <field>Overage_Amount__c</field>
+        <formula>IF(ISBLANK(Total_Post_Sale_Buyout_SA_Manual__c),IF(ISBLANK(SA_Tax_Total_Buyout__c),0, ABS( Total_Post_Sale_Buyout_SA_Manual__c)),SA_Tax_Total_Buyout__c)
+
+
+/* Previous Logic IF(ISBLANK(SA_Tax_Total_Buyout__c),SA_Man_Total_Buyout__c, SA_Tax_Total_Buyout__c)*/</formula>
+        <name>Set Overage Amount to Total Buyout</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Total_PST_Rate_SA_Manual</fullName>
+        <field>Total_PST_Rate_SA_Manual__c</field>
+        <name>Total PST Rate (SA Manual)</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Total_Post_Sale_Buyout_SA_Manual</fullName>
+        <field>Total_Post_Sale_Buyout_SA_Manual__c</field>
+        <name>Total Post Sale Buyout (SA Manual)</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Total_Pre_Sale_Buyout_SA_Manual</fullName>
+        <field>Total_Pre_Sale_Buyout_SA_Manual__c</field>
+        <name>Total Pre Sale Buyout (SA Manual)</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Total_Sales_Tax_OR_GST_HST_Rate</fullName>
+        <field>Total_Sales_Tax_OR_GST_HST_Rate__c</field>
+        <name>Total Sales Tax OR GST/HST Rate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Overage_Amount</fullName>
+        <field>Overage_Amount__c</field>
+        <formula>ABS(Total_Post_Sale_Buyout_SA_Manual__c)</formula>
+        <name>Update Overage Amount</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Overage_Amount_SA_Tax</fullName>
+        <field>Overage_Amount__c</field>
+        <formula>ABS(SA_Tax_Total_Buyout__c)</formula>
+        <name>Update Overage Amount SA Tax</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Contract__c</targetObject>
+    </fieldUpdates>
+    <rules>
+        <fullName>Clear Manual Buyout Calculations Upon Edit</fullName>
+        <actions>
+            <name>Clear_BO_Man_Amt_of_Current_Past_Due_Pay</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Man_Days_Interest_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Man_PST_Amount_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Man_Pass_Fail_Amount_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Man_Pass_Fail_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Man_Perdiem_Interest_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Man_Sales_Tax_Amount_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Man_Sub_Total_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Man_Total_Buyout_Less_Insurance</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Man_Total_Buyout_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>OR(ISCHANGED(BO_Man_Net_Present__c), ISCHANGED(BO_Man_Interest_Rate__c), ISCHANGED(BO_Man_Additional_Days_Interest__c), ISCHANGED(Number_of_Payments_Due__c), ISCHANGED(Payment_Amount__c),  ISCHANGED(Partial_Payment__c), ISCHANGED(Sales_Tax_OR_GST_HST_Rate__c), ISCHANGED(PST_Rate__c),  ISCHANGED(Net_Investment__c),  ISCHANGED(BO_Tax_Casualty_Value__c),  ISCHANGED(BO_Tax_Casualty_Value_Percent__c), ISCHANGED(BO_Tax_Gross_Contract_Amount__c),  ISCHANGED(Net_Investment__c), ISCHANGED(BO_Tax_Fair_Market_Value__c),  ISCHANGED(BO_Tax_Include_Sales_Tax_on_PPT__c),  ISCHANGED(BO_Tax_PPT_Actual__c),  ISCHANGED(BO_Tax_PPT_Estimated__c),  ISCHANGED(Additional_Taxes__c), ISCHANGED(Late_Charges_Due__c), ISCHANGED(Misc_Charges_Due__c),  ISCHANGED(Buyout_Fee__c),  ISCHANGED(Over_Payment__c),  ISCHANGED(Suspended_Cash__c), ISCHANGED(CAT_Insurance_BO__c), ISCHANGED(Pre_Pay_premium__c), ISCHANGED(SA_Man_Principal_Balance_Remaining__c), ISCHANGED(SA_Man_Interest_Rate__c),  ISCHANGED(Asset_Recovery_and_Transport_Fee__c), ISCHANGED(Repairs_and_Storage__c),  ISCHANGED(Legal__c), ISCHANGED(Sale_Net__c), ISCHANGED(SA_Tax_Casualty_Value__c), ISCHANGED(SA_Tax_Unpaid_Rentals__c), ISCHANGED(SA_Tax_Property_Tax__c),  ISCHANGED(SA_Tax_Estimated_Property_Tax__c), ISCHANGED(Good_Through_Date__c), ISCHANGED(SA_Last_Full_Payment_Made__c),  ISCHANGED(Proceeds_Date__c), ISCHANGED(SA_Tax_SMM_TERP_TAX__c))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Clear SA Man Buyout Calculations Upon Edit5</fullName>
+        <actions>
+            <name>Clear_SA_Man_Total_Per_Diem_Pre_Sale_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Number_of_Days_Post_Sale_Per_Diem</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Number_of_Days_Pre_Sale_Per_Diem</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Total_PST_Rate_SA_Manual</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Total_Post_Sale_Buyout_SA_Manual</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Total_Pre_Sale_Buyout_SA_Manual</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Total_Sales_Tax_OR_GST_HST_Rate</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>OR(ISCHANGED(BO_Man_Net_Present__c), ISCHANGED(BO_Man_Interest_Rate__c), ISCHANGED(BO_Man_Additional_Days_Interest__c), ISCHANGED(Number_of_Payments_Due__c), ISCHANGED(Payment_Amount__c),  ISCHANGED(Partial_Payment__c), ISCHANGED(Sales_Tax_OR_GST_HST_Rate__c), ISCHANGED(PST_Rate__c),  ISCHANGED(Net_Investment__c),  ISCHANGED(BO_Tax_Casualty_Value__c),  ISCHANGED(BO_Tax_Casualty_Value_Percent__c), ISCHANGED(BO_Tax_Gross_Contract_Amount__c),  ISCHANGED(Net_Investment__c), ISCHANGED(BO_Tax_Fair_Market_Value__c),  ISCHANGED(BO_Tax_Include_Sales_Tax_on_PPT__c),  ISCHANGED(BO_Tax_PPT_Actual__c),  ISCHANGED(BO_Tax_PPT_Estimated__c),  ISCHANGED(Additional_Taxes__c), ISCHANGED(Late_Charges_Due__c), ISCHANGED(Misc_Charges_Due__c),  ISCHANGED(Buyout_Fee__c),  ISCHANGED(Over_Payment__c),  ISCHANGED(Suspended_Cash__c), ISCHANGED(CAT_Insurance_BO__c), ISCHANGED(Pre_Pay_premium__c), ISCHANGED(SA_Man_Principal_Balance_Remaining__c), ISCHANGED(SA_Man_Interest_Rate__c),  ISCHANGED(Asset_Recovery_and_Transport_Fee__c), ISCHANGED(Repairs_and_Storage__c),  ISCHANGED(Legal__c), ISCHANGED(Sale_Net__c), ISCHANGED(SA_Tax_Casualty_Value__c), ISCHANGED(SA_Tax_Unpaid_Rentals__c), ISCHANGED(SA_Tax_Property_Tax__c),  ISCHANGED(SA_Tax_Estimated_Property_Tax__c), ISCHANGED(Good_Through_Date__c), ISCHANGED(SA_Last_Full_Payment_Made__c),  ISCHANGED(Proceeds_Date__c), ISCHANGED(SA_Tax_SMM_TERP_TAX__c))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Clear SA Man and SA Tax  Buyout Calculations Upon Edit</fullName>
+        <actions>
+            <name>Clear_SA_Man_Buyout_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Man_Per_Diem_Post_Sale_Actual</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Man_Per_Diem_Post_Sale_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Man_Total_Buyout_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Man_Total_Per_Diem_Post_Sale_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Tax_Casualty_Value_Rental_Due</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Tax_Pre_Sale_Buyout_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Tax_Remaining_Due_After_Sale_Ne</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Tax_Total_Buyout_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Tax_Total_Fee_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>OR(ISCHANGED(BO_Man_Net_Present__c), ISCHANGED(BO_Man_Interest_Rate__c), ISCHANGED(BO_Man_Additional_Days_Interest__c), ISCHANGED(Number_of_Payments_Due__c), ISCHANGED(Payment_Amount__c),  ISCHANGED(Partial_Payment__c), 
+ISCHANGED(SA_Tax_Fair_Market_Value__c), 
+ISCHANGED(Sales_Tax_OR_GST_HST_Rate__c),
+ISCHANGED(PST_Rate__c),  ISCHANGED(Net_Investment__c),  ISCHANGED(BO_Tax_Casualty_Value__c),  ISCHANGED(BO_Tax_Casualty_Value_Percent__c), ISCHANGED(BO_Tax_Gross_Contract_Amount__c),  ISCHANGED(Net_Investment__c), ISCHANGED(BO_Tax_Fair_Market_Value__c),  ISCHANGED(BO_Tax_Include_Sales_Tax_on_PPT__c),  ISCHANGED(BO_Tax_PPT_Actual__c),  ISCHANGED(BO_Tax_PPT_Estimated__c),  ISCHANGED(Additional_Taxes__c), ISCHANGED(Late_Charges_Due__c), ISCHANGED(Misc_Charges_Due__c),  ISCHANGED(Buyout_Fee__c),  ISCHANGED(Over_Payment__c),  ISCHANGED(Suspended_Cash__c), ISCHANGED(CAT_Insurance_BO__c), ISCHANGED(Pre_Pay_premium__c), ISCHANGED(SA_Man_Principal_Balance_Remaining__c), ISCHANGED(SA_Man_Interest_Rate__c),  ISCHANGED(Asset_Recovery_and_Transport_Fee__c), ISCHANGED(Repairs_and_Storage__c),  ISCHANGED(Legal__c), ISCHANGED(Sale_Net__c), ISCHANGED(SA_Tax_Casualty_Value__c), ISCHANGED(SA_Tax_Unpaid_Rentals__c), ISCHANGED(SA_Tax_Property_Tax__c),  ISCHANGED(SA_Tax_Estimated_Property_Tax__c), ISCHANGED(Good_Through_Date__c), ISCHANGED(SA_Last_Full_Payment_Made__c),  ISCHANGED(Proceeds_Date__c), ISCHANGED(SA_Tax_SMM_TERP_TAX__c))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Clear SA Man and Tax Buyout Calculations Upon Edit</fullName>
+        <actions>
+            <name>Clear_BO_Tax_Total_Buyout_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Tax_Total_PPT_Due_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Tax_Total_Past_Due_Amount_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Tax_Total_Payments_Due_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Man_Calc_Principal_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Man_Per_Diem_Pre_Sale_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Man_Pre_Sale_Buyout_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Man_Principal_Remaining_After_S</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Man_Total_Fees_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_SA_Man_Total_Principal_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>OR(ISCHANGED(BO_Man_Net_Present__c), ISCHANGED(BO_Man_Interest_Rate__c), ISCHANGED(BO_Man_Additional_Days_Interest__c), ISCHANGED(Number_of_Payments_Due__c), ISCHANGED(Payment_Amount__c),  ISCHANGED(Partial_Payment__c), ISCHANGED(Sales_Tax_OR_GST_HST_Rate__c), ISCHANGED(PST_Rate__c),  ISCHANGED(Net_Investment__c),  ISCHANGED(BO_Tax_Casualty_Value__c),  ISCHANGED(BO_Tax_Casualty_Value_Percent__c), ISCHANGED(BO_Tax_Gross_Contract_Amount__c),  ISCHANGED(Net_Investment__c), ISCHANGED(BO_Tax_Fair_Market_Value__c),  ISCHANGED(BO_Tax_Include_Sales_Tax_on_PPT__c),  ISCHANGED(BO_Tax_PPT_Actual__c),  ISCHANGED(BO_Tax_PPT_Estimated__c),  ISCHANGED(Additional_Taxes__c), ISCHANGED(Late_Charges_Due__c), ISCHANGED(Misc_Charges_Due__c),  ISCHANGED(Buyout_Fee__c),  ISCHANGED(Over_Payment__c),  ISCHANGED(Suspended_Cash__c), ISCHANGED(CAT_Insurance_BO__c), ISCHANGED(Pre_Pay_premium__c), ISCHANGED(SA_Man_Principal_Balance_Remaining__c), ISCHANGED(SA_Man_Interest_Rate__c),  ISCHANGED(Asset_Recovery_and_Transport_Fee__c), ISCHANGED(Repairs_and_Storage__c),  ISCHANGED(Legal__c), ISCHANGED(Sale_Net__c), ISCHANGED(SA_Tax_Casualty_Value__c), ISCHANGED(SA_Tax_Unpaid_Rentals__c), ISCHANGED(SA_Tax_Property_Tax__c),  ISCHANGED(SA_Tax_Estimated_Property_Tax__c), ISCHANGED(Good_Through_Date__c), ISCHANGED(SA_Last_Full_Payment_Made__c),  ISCHANGED(Proceeds_Date__c), ISCHANGED(SA_Tax_SMM_TERP_TAX__c))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Clear SA Tax Total Sales Tax on Edit</fullName>
+        <actions>
+            <name>Clear_SA_Tax_Total_Sales_Tax</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>OR(ISCHANGED(BO_Man_Net_Present__c), ISCHANGED(BO_Man_Interest_Rate__c), ISCHANGED(BO_Man_Additional_Days_Interest__c), ISCHANGED(Number_of_Payments_Due__c), ISCHANGED(Payment_Amount__c), ISCHANGED(Partial_Payment__c), 
+ISCHANGED(SA_Tax_Fair_Market_Value__c), 
+ISCHANGED(Sales_Tax_OR_GST_HST_Rate__c), 
+
+ISCHANGED(PST_Rate__c), ISCHANGED(Net_Investment__c), ISCHANGED(BO_Tax_Casualty_Value__c), ISCHANGED(BO_Tax_Casualty_Value_Percent__c), ISCHANGED(BO_Tax_Gross_Contract_Amount__c), ISCHANGED(Net_Investment__c), ISCHANGED(BO_Tax_Fair_Market_Value__c), ISCHANGED(BO_Tax_Include_Sales_Tax_on_PPT__c), ISCHANGED(BO_Tax_PPT_Actual__c), ISCHANGED(BO_Tax_PPT_Estimated__c), ISCHANGED(Additional_Taxes__c), ISCHANGED(Late_Charges_Due__c), ISCHANGED(Misc_Charges_Due__c), ISCHANGED(Buyout_Fee__c), ISCHANGED(Over_Payment__c), ISCHANGED(Suspended_Cash__c), ISCHANGED(CAT_Insurance_BO__c), ISCHANGED(Pre_Pay_premium__c), ISCHANGED(SA_Man_Principal_Balance_Remaining__c), ISCHANGED(SA_Man_Interest_Rate__c), ISCHANGED(Asset_Recovery_and_Transport_Fee__c), ISCHANGED(Repairs_and_Storage__c), ISCHANGED(Legal__c), ISCHANGED(Sale_Net__c), ISCHANGED(SA_Tax_Casualty_Value__c), ISCHANGED(SA_Tax_Unpaid_Rentals__c), ISCHANGED(SA_Tax_Property_Tax__c), ISCHANGED(SA_Tax_Estimated_Property_Tax__c), ISCHANGED(Good_Through_Date__c), ISCHANGED(SA_Last_Full_Payment_Made__c), ISCHANGED(Proceeds_Date__c), ISCHANGED(SA_Tax_SMM_TERP_TAX__c))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Clear Tax Buyout Calculations Upon Edit</fullName>
+        <actions>
+            <name>Clear_BO_Man_Total_Past_Due_Amount_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Tax_Calculated_Casualty_Value</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Tax_Higher_of_FMV_Casualty_Valu</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Tax_PST_Amount_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Tax_Pass_Fail_Amount_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Tax_Pass_Fail_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Tax_Sales_Tax_amount_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Tax_Sales_Tax_on_PPT_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Tax_Sub_Total_c</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Clear_BO_Tax_Total_Buyout_Less_Insurance</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>OR(ISCHANGED(BO_Man_Net_Present__c), ISCHANGED(BO_Man_Interest_Rate__c), ISCHANGED(BO_Man_Additional_Days_Interest__c), ISCHANGED(Number_of_Payments_Due__c), ISCHANGED(Payment_Amount__c),  ISCHANGED(Partial_Payment__c), ISCHANGED(Sales_Tax_OR_GST_HST_Rate__c), ISCHANGED(PST_Rate__c),  ISCHANGED(Net_Investment__c),  ISCHANGED(BO_Tax_Casualty_Value__c),  ISCHANGED(BO_Tax_Casualty_Value_Percent__c), ISCHANGED(BO_Tax_Gross_Contract_Amount__c),  ISCHANGED(Net_Investment__c), ISCHANGED(BO_Tax_Fair_Market_Value__c),  ISCHANGED(BO_Tax_Include_Sales_Tax_on_PPT__c),  ISCHANGED(BO_Tax_PPT_Actual__c),  ISCHANGED(BO_Tax_PPT_Estimated__c),  ISCHANGED(Additional_Taxes__c), ISCHANGED(Late_Charges_Due__c), ISCHANGED(Misc_Charges_Due__c),  ISCHANGED(Buyout_Fee__c),  ISCHANGED(Over_Payment__c),  ISCHANGED(Suspended_Cash__c), ISCHANGED(CAT_Insurance_BO__c), ISCHANGED(Pre_Pay_premium__c), ISCHANGED(SA_Man_Principal_Balance_Remaining__c), ISCHANGED(SA_Man_Interest_Rate__c),  ISCHANGED(Asset_Recovery_and_Transport_Fee__c), ISCHANGED(Repairs_and_Storage__c),  ISCHANGED(Legal__c), ISCHANGED(Sale_Net__c), ISCHANGED(SA_Tax_Casualty_Value__c), ISCHANGED(SA_Tax_Unpaid_Rentals__c), ISCHANGED(SA_Tax_Property_Tax__c),  ISCHANGED(SA_Tax_Estimated_Property_Tax__c), ISCHANGED(Good_Through_Date__c), ISCHANGED(SA_Last_Full_Payment_Made__c),  ISCHANGED(Proceeds_Date__c), ISCHANGED(SA_Tax_SMM_TERP_TAX__c))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Populate Buyout fields from Contract</fullName>
+        <actions>
+            <name>Gross_Contract_Amount</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Net_Investment</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Next_Payment_Due_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Payment_Amount</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>SA_Man_Interest_Rate</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Sales_Tax</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Buyout__c.RecordTypeId</field>
+            <operation>notEqual</operation>
+            <value>SA Manual Buyout,SA Tax Lease Buyout</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>SA Pursue Deficiency Set to True</fullName>
+        <actions>
+            <name>Caculate_Contract_Net_Sale_Proceeds1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Calc_Contract_Total_Cost1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Calculate_Contract_Legal_Expenses1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Calculate_Contract_Repo_Expenses</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Calculate_Deficiency_Buyout1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Buyout__c.Pursue_Deficiency__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>SA Tax Total Buyout less than 0</fullName>
+        <actions>
+            <name>Set_Deficiency_Balance_to_Zero1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Overage_Amount_SA_Tax</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>SA_Tax_Total_Buyout__c &lt; 0</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>SA Total Buyout greater than 0</fullName>
+        <actions>
+            <name>Calculate_Overage_Amount1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Set_Deficiency_Balance1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>Buyout__c.SA_Man_Total_Buyout__c</field>
+            <operation>greaterThan</operation>
+            <value>USD 0</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Buyout__c.SA_Tax_Total_Buyout__c</field>
+            <operation>greaterThan</operation>
+            <value>USD 0</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>SA Total Buyout less than 0</fullName>
+        <actions>
+            <name>Set_Deficiency_Balance_to_Zero1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Set_Overage_Amount_to_Total_Buyout1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <booleanFilter>1 AND 2</booleanFilter>
+        <criteriaItems>
+            <field>Buyout__c.Total_Post_Sale_Buyout_SA_Manual__c</field>
+            <operation>lessOrEqual</operation>
+            <value>USD 0</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Buyout__c.SA_Tax_Total_Buyout__c</field>
+            <operation>lessOrEqual</operation>
+            <value>USD 0</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>SA Total Post Sale Buyout less than 0</fullName>
+        <actions>
+            <name>Set_Deficiency_Balance_to_Zero1</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Overage_Amount</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>Total_Post_Sale_Buyout_SA_Manual__c &lt; 0</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

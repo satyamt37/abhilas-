@@ -1,0 +1,22 @@
+<apex:page controller="GP_AmortizationController" showHeader="false">
+    <apex:form >
+    <apex:actionFunction name="generatePDFLightning" action="{!generatePDFLightning}" oncomplete="callSubmit('{!isError}','{!pdfurl}')"/>
+    </apex:form>
+    <script>
+        
+        window.onload = function(){
+            
+            generatePDFLightning();
+         }
+        function callSubmit(isError, pdfurl){
+           
+           if(isError == 'true'){
+               window.opener.location.href=encodeURI(pdfurl);
+               window.close();
+            }
+            else{
+                window.location.href = encodeURI(pdfurl);
+            }
+        }
+    </script>    
+</apex:page>

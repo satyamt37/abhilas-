@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <masterLabel>INS SLA Countdown Timer</masterLabel>
+    <description>This generic component is used to display SLA countdowns, supporting dynamic field configuration, pause control, and customizable UI elements</description>
+	<isExposed>true</isExposed>
+	<targets>
+		<target>lightning__RecordPage</target>
+	</targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="recordId" type="String" label="Record ID"
+                description="If the recordId needs to be passed from a community page, use {!recordId} to populate it."/>
+            <property name="objectApiName" type="String" label="SObject API Name"
+                description="Specify the Salesforce object API name (e.g., Claim)."/>
+            <property name="countdownFieldApiName" type="String" label="Countdown Field API Name"
+                description="Specify the API name of the DateTime field used as the countdown target."/>
+            <property name="pauseCountdownFieldApiName" type="String" label="Pause Countdown Field API Name"
+                description="Specify the API name of the DateTime field to use as the reference time when the countdown is paused (if applicable)."/>
+            <property name="pauseCountdown" type="Boolean" label="Pause Countdown"
+                description="Check to enable the countdown pause functionality."/>
+            <property name="cardHeaderLabel" type="String" label="Card Header Label"
+                description="Specify the text to display as the main header of the countdown card."/>
+            <property name="cardSubHeaderLabel" type="String" label="Card Subheader Label"
+                description="Specify the text to display as the subheader beneath the main header."/>
+            <property name="iconName" type="String" label="Icon Name"
+                description="Specify the name of the SLDS icon to display in the card (e.g., 'standard:case_milestone')."/>
+            <property name="iconColor" type="String" label="Icon Color"
+                description="Specify the color to apply to the icon."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

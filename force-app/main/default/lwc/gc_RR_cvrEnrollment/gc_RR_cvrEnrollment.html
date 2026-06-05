@@ -1,0 +1,213 @@
+<!-- sldsValidatorIgnore
+- @author  CAT FI Perficient
+- @date    24 NOV 2020
+- @group 
+-
+- @description
+- This Component is used as Link Contract  
+- @log
+- =======================================================================================
+- Date            Developer                               Description       
+- =======================================================================================
+- 24 NOV 2020     CAT FI Perficient(Amit Behere)          Initial Creation 
+- 09 NOV 2021     fusteeb                                 B2C Sign In
+-->
+<template>
+
+    <template if:true={requesteddate}>
+    <c-gc_-reactivate-user></c-gc_-reactivate-user>
+    </template>
+  
+    <!-- <form id="myform"> --><!--US-31949: commented the form tag for issue of Cross-Site Request Forgery-->
+     
+      <div class="slds-grid slds-gutters_direct-large slds-grid_align-center slds-wrap slds-p-around_medium cGC_OCA">
+        <div class="slds-col slds-size_1-of-1 slds-m-top_x-small">
+    
+          <template if:true={showEmpty}>
+            <template if:true={numberloaded}>
+              <b><h2 class="slds-align_absolute-center slds-text-heading_medium"><lightning-formatted-rich-text value={labelsArr.GC_RR_Enroll_Welcome}></lightning-formatted-rich-text>, {name}  </h2></b>
+              <br />
+              <h3 class="slds-align_absolute-center slds-text-heading_small">{labelsArr.welcome_prompt}</h3>
+            </template>
+          </template>
+         
+          <div class="contract-desktop-menu navFieldsetClass slds-p-top_large">
+            <fieldset class="slds-form-element ">
+              <!--<legend class="slds-form-element__legend slds-form-element__label">Menu</legend>-->
+              <div class="slds-form-element__control slds-align_absolute-center">
+         
+         
+                <!-- Enroll CAT vantage rewards tile-->
+  
+             <template if:true={hasEnroll}>
+                  <div class="slds-visual-picker slds-visual-picker_medium">
+                    <input type="radio" id="visual-picker-84" value="visual-picker-84" name="example-unique-name-35"
+                      onchange={ApplyRewards} />
+                    <label for="visual-picker-84">
+                      <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center "
+                      style="width: 165px; height: 165px;">
+                        <span>                        
+                          <img src={imagesArr.enroll_rewards} style="width: 165px">                       
+                        </span>
+                      </span>
+                      <span class="slds-icon_container slds-visual-picker__text-check">
+                       
+                      </span>
+                    </label>
+                    <span class="slds-m-bottom_x-small" style="text-transform: uppercase; width: 165px;"><b>{labelsArr.enroll_rewards_title}<br>{labelsArr.cvr_title}</b></span>
+                  </div>
+                </template> 
+  
+  
+              </div>
+            </fieldset>
+           
+          </div>
+    
+          <div class="contract-mobile-menu slds-p-top_large">
+            <fieldset class="slds-form-element" style="width:100%;">
+              <span style="font-family: arial; font-size: 14px; font-weight: bold;">{labelsArr.menu_header}</span>
+              <div id="navFieldset" class={navFieldsetClass}>
+    
+                <div class="slds-form-element__control">
+                 
+                                        <!-- Enroll CAT vantage rewards tile-->
+  
+                  <template if:true={hasRewards}>
+                    <div class="slds-visual-picker slds-visual-picker_vertical" style="width: 100%;" tabindex="0">
+                      <input type="radio" id="visual-picker-94" value="visual-picker-94" name="example-unique-name-35"
+                        onchange={ApplyRewards} />
+                      <label for="visual-picker-94">
+                        <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center" style="width: 100%;">
+                          <span>
+                            <span class="slds-text-heading_medium slds-m-bottom_x-small" style="text-align: center;">{labelsArr.enroll_rewards_title} {labelsArr.cvr_title}</span>
+  
+                          </span>
+                        </span>
+                        <span class="slds-icon_container slds-visual-picker__text-check">
+                         
+                        </span>
+                      </label>
+                    </div>
+                  </template>
+  
+                
+                 </div>
+    
+              </div>
+            </fieldset>
+    
+            <span class="slds-button" onclick={toggleCollapse} if:false={isCollapsed}>
+              {labelsArr.hideoptions}
+              <lightning-icon icon-name="utility:up" alternative-text="Hide Options"></lightning-icon>
+            </span>
+            <span class="slds-button" onclick={toggleCollapse} if:true={isCollapsed}>
+              {labelsArr.showoptions}
+              <lightning-icon icon-name="utility:down" alternative-text="Show Options"></lightning-icon>
+            </span>
+    
+            </div>
+      
+  
+       <!-- Enroll a CAT Vantage reward info-->
+        <template if:true={showApplyRewards}>
+            <div class="slds-col slds-grid slds-grid_align-center slds-m-top_x-large">
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-12 slds-large-size_6-of-12">
+                <p>{formattedSubheader}</p>
+                <br>
+                <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">
+                  <b>{labelsArr.Enroll_BusinessInfo}</b></h2>
+                  <br>
+                <div class="slds-form-element">
+                  <lightning-input type="text" variant={contractVariant} required="true"
+                    class="linkcontractinput checkContractValue" value={BusinessName} disabled="true">
+                  </lightning-input>
+                  <lightning-input type="text" variant={serialVariant} required="true"
+                    class="linkcontractinput checkSerialValue" value={addressValue} disabled="true">
+                  </lightning-input>
+                  <lightning-input type="text" variant={serialVariant} required="true"
+                    class="linkcontractinput checkSerialValue" value={cityNameValue} disabled="true">
+                  </lightning-input>
+                  <lightning-input type="text" variant={serialVariant} required="true"
+                    class="linkcontractinput checkSerialValue" value={StateName} disabled="true">
+                  </lightning-input>
+                  <lightning-input type="text" variant={serialVariant} required="true"
+                    class="linkcontractinput checkSerialValue" value={postalCode} disabled="true" >
+                  </lightning-input>
+                  <lightning-input type="text" variant={serialVariant} required="true"
+                    class="linkcontractinput checkSerialValue" value={ContryCode} disabled="true">
+                  </lightning-input>
+                  {labelsArr.GC_RR_Enroll_MoreInfo} </br>
+                  <lightning-formatted-url value={labelsArr.GC_RR_RewardsMoreInfoURL} label={labelsArr.GC_RR_Enroll_LearnMore} target="_blank"></lightning-formatted-url> | <lightning-formatted-url value={labelsArr.GC_RR_Enroll_TermsURL} label={labelsArr.GC_RR_Enroll_TermsAndConditions} target="_blank"></lightning-formatted-url>
+                </div>
+                <div class="slds-float_right">
+                    <lightning-button variant="brand-outline" label={labelsArr.Enroll_Cancel} title={labelsArr.Enroll_Cancel}
+                      onclick={EnrollCancel}>
+                    </lightning-button> &nbsp;
+                    <lightning-button variant="brand" label={labelsArr.Enroll_Button} title={labelsArr.Enroll_Button}
+                      onclick={EnrollSubmit}>
+                    </lightning-button>
+               </div>
+              </div>
+            </div>
+            <template if:true={isSpinner}>
+              <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+        </template>
+  
+  
+  
+          <template if:true={showError}>
+            <div class="slds-col slds-grid slds-grid_align-center slds-m-top_x-large">
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_8-of-12">
+                <span>
+                  {labelsArr.error_text1}
+                  <br>
+                  <br>
+                  {labelsArr.error_text2}
+                  <div class="rr-points-list">
+                      <span class="rr-large-number">1</span>
+                      <span class="rr-number-text">{labelsArr.error_point1} <a href={labelsArr.partsLink}  target="_blank" style="color: #1991eb">{labelsArr.parts_cat_com}</a> {labelsArr.error_point1_2}</span>
+                  </div>
+              
+                  <div class="rr-points-list">
+                      <span class="rr-large-number">2</span>
+                      <span class="rr-number-text">{labelsArr.error_point2}</span>
+                  </div>
+              
+                  <div class="rr-points-list">
+                      <span class="rr-large-number">3</span>
+                      <span class="rr-number-text">{labelsArr.error_point3} <a href={labelsArr.partsLink}  target="_blank" style="color: #1991eb">{labelsArr.parts_cat_com}</a>!</span>
+                  </div>
+                  
+              </span>
+              </div>
+            </div>
+          </template>
+  
+    
+        <!--US 10508 policy/T&C pop up start -->
+            <div class="Modal" style="height: 640px;" if:true={showModal}>
+              <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open"> 
+               <div class="slds-modal__container"> 
+                      <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">                             
+                        <div class="slds-p-vertical_medium">
+                          <lightning-formatted-rich-text value={labelsArr.modalDesc}>
+                          </lightning-formatted-rich-text>
+                        </div>
+                      </div> 
+                    <footer class="slds-modal__footer" style="display: flex;justify-content: flex-end;"> 
+                        <div >
+                        <lightning-button onclick={cancelModal} label={labelsArr.disagreebutton} style="padding-right: 10px;"></lightning-button>
+                        </div>
+                        <lightning-button onclick={confirmModal} variant="brand-outline" label={labelsArr.agreebutton} class="my-button " ></lightning-button>
+                      </footer> 
+                  </div> 
+                  </section>
+                  </div>
+          <!--US 10508 policy/T&C pop up end-->
+        
+        </div>
+      </div>
+    <!-- </form> -->
+</template>

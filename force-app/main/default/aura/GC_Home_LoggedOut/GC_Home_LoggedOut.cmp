@@ -1,0 +1,25 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    7/13/18
+ - @group
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 7/13/18     dbacher
+ -->
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_CC_HomeController">
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+
+	<aura:attribute name="dynamicTileSettings" type="GC_Logged_Out_Landing_Tiles__mdt" access="private"/>
+	<aura:attribute name="contentTileData" type="Object[]" access="private"/>
+
+	<aura:attribute name="tempTitleLabel" type="String" access="private"/>
+	<aura:attribute name="tempTagLabel" type="String" access="private"/>
+	<aura:attribute name="tempButtonLabel" type="String" access="private"/>
+
+	<c:GC_CC_ContentTiles contentTileData="{!v.contentTileData}"/>
+</aura:component>

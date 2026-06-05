@@ -1,0 +1,1 @@
+define({checkInternetMsg:"Veuillez vérifier votre connexion Internet.",accessTknInvalidMsg:"Le jeton d’accès n’est pas valide",msgNetworkConnectivity:"Veuillez vérifier les paramètres de votre connectivité au réseau.",loginUrlMsg:"URL de connexion impossible à atteindre."});

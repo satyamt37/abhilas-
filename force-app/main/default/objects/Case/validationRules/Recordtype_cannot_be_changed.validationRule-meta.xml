@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Recordtype_cannot_be_changed</fullName>
+    <active>true</active>
+    <description>Case record type cannot be changed.</description>
+    <errorConditionFormula>AND(
+  Enforce_Validation_Rules__c,
+  ISCHANGED(RecordTypeId)
+)</errorConditionFormula>
+    <errorMessage>Recordtype of a case cannot be changed. Please create new case !!</errorMessage>
+</ValidationRule>

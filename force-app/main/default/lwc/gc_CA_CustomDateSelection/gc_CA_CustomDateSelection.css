@@ -1,0 +1,89 @@
+.error-message {
+    margin-left:auto; 
+    margin-top: -15px;
+    margin-bottom: 5px;
+}
+@media (max-width: 767px) { /* For small screens (phones) */
+    .mobile-col {
+        display: block; 
+    }
+    .desktop-col {
+        display: none; 
+    }
+    .date-input-container {
+        display: flex;
+        align-items: center;
+        align-content: center;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 5px;
+        position: relative;
+    }
+
+    .date-input {
+        flex-grow: 1;
+        border: none;
+        outline: none;
+        padding: 0 5px;
+    }
+    .custom-placeholder {
+        color: #aaa;
+        font-style: normal;
+        font-size: 13px;
+        opacity: 0.8;
+        font-family: Arial, sans-serif;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        cursor: pointer;
+        align-content: center;
+    }
+    .calendar-icon {
+        cursor: pointer;
+        position: absolute;
+        right: 10%;
+        z-index: 1;
+    }
+    input[type="date"][name="mobileDateFields"] {
+        position: relative;
+        color:transparent;
+        background: transparent;
+        border:none;
+        width: inherit;
+        height: 1.5rem;
+        z-index: 100;
+    }
+    input[type="date"][name="mobileDateFields"]::-webkit-calendar-picker-indicator {
+        position: absolute;
+        top:0;
+        left:0;
+        right:0;
+        bottom:0;
+        width:auto;
+        height: auto;
+        color: transparent;
+        background: transparent;/*Hides the icon visually*/
+        cursor: pointer;/*Ensure click anywhere trigges the calendar*/
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) { /* For medium screens (tablets) */
+    .mobile-col {
+        display: none; 
+    }
+    .desktop-col {
+        display: block; 
+    }
+}
+
+/* For large screens (desktops), no float right */
+@media (min-width: 1024px) {
+    .mobile-col {
+        display: none; 
+    }
+    .desktop-col {
+        display: block; 
+    }
+}

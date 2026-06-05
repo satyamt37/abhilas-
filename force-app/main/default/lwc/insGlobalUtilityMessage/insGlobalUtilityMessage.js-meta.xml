@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <masterLabel>INS Global Utility Message</masterLabel>
+    <description>This generic component is used to display alert various types of alert messages to users</description>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage, lightning__FlowScreen">
+            <property name="alertTitle" type="String" label= "Alert Title"
+                description="Specify the title for the alert. If not provided, it defaults to the alert type (e.g., Info, Warning, or Error)."/>
+            <property name="alertMessage" type="String" label="Alert Message" 
+                description="Enter the message to display in the alert."/>
+            <property name="alertType" type="String" label="Alert Type"
+                description="Specify the type of alert: info, warning, or error."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

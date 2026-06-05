@@ -1,0 +1,1000 @@
+<apex:page controller="GP_RelatedReceiptscontroller_Offsystems" showHeader="false" renderAs="{!renderAs}">
+    <!---------------------------Mobile----------------------------------------------------------------->
+    <apex:outputPanel rendered="{!isMobileDetect}">
+        <apex:composition template="{!IF(renderAs!='PDF','GP_SiteTemplate_mobile','GP_PDFTemplate_Mobile')}">
+            <apex:define name="body">
+                <body style="color: #576470;">
+                    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport' />
+                    <apex:outputPanel rendered="{!IF(renderAs=='PDF','false','true')}">
+                        <div class="container-fluid displayBlock" id="hide1">
+                            <TITLE>{!$Label.GP_Payment_History}</TITLE>
+                            <apex:form id="theForm" styleClass="filterForm">
+                                <div class="CAccountSummary" id="CAccountSummary" >
+                                    <div class="row">
+                                        <div class="col-sm-7 col-xs-7 col-ms-7 col-lg-7 backgroundColor" style="padding-top:10px;padding-right:0px;">
+                                            <c:GP_Contract_Menu_Dropdown_Mobile contractObj="{!contract}" />
+                                        </div>
+                                        <div class="text-right col-sm-5 col-xs-5 col-ms-5 col-lg-5 viewallStyle1">
+                                            <a href="GP_Contracts">
+                                                <button type="button"  class="viewAllButtonStyle">{!$Label.GP_View_All}</button>
+                                            </a>
+                                        </div>
+                                        <div class="col-xs-12 hrspacing" style="padding-left:15px;padding-right:15px;">
+                                            <hr class="hrcolor"/>
+                                        </div>
+                                        <div class="col-sm-6 col-xs-6 col-ms-6 col-lg-6 marginTop15">
+                                            <Span class="contractSpan fontSize16">
+                                                <b>{!contract.name}</b>
+                                            </span>
+                                            <br/>
+                                            <Span class="contractSpan fontSize14">{!contract.Account__r.name}
+                                            </span>
+                                        </div>
+                                        <div class="text-right col-sm-6 col-xs-6 col-ms-6 col-lg-6 paddingTop15">
+                                            <apex:commandLink rendered="{!renderAs!='PDF'}" styleClass="pull-right" action="{!printPDF}" target="_blank">
+                                                <apex:image value="{!$Resource.RD_PDFicon}" styleClass="height20" /> 
+    {!$Label.GP_Print_View}
+    
+                                            </apex:commandLink>
+                                        </div>
+                                    </div>
+                                </div>
+                                <c:GP_DatePickerCustom nearDates="false" lessYears="9" plusYears="1"/>
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <div class="panel panel-default mainPanel errorMessage">
+                                            <div class="panel-body" >
+                                                <div class="row">
+                                                    <div class="col-xs-12">
+                                                        <h5>
+                                                            <b>{!$Label.GP_Filter}</b>
+                                                        </h5>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-xs-12">
+                                                        <br></br>
+                  {!$Label.GP_Please_choose_a_date_range_for_date_filtering}:
+    
+      
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-xs-12">
+                                                        <br></br>
+                          {!$Label.GP_Start_Date}:
+    
+      
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-xs-12" >
+                                                        <apex:inputField id="startDate"  value="{!proxyObject.Start_Date__c}" styleClass="width85" style="height:30px;"/>
+                                                        <apex:outputlabel for="startDate" styleClass="floatLeft outputLabel3" >
+                    &nbsp;
+                                                            <apex:image url="{!$Resource.RD_CalendarIcon}" />
+                                                            <!--<apex:image url="{!URLFOR($Resource.CP_Styles, 'images/calendarIcon.png')}" />-->
+                                                        </apex:outputlabel>
+                                                    </div>
+                                                    <br/>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-xs-12">
+                                                        <br></br>
+                          {!$Label.GP_End_Date}:
+    
+      
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class=" col-xs-12">
+                                                        <apex:inputField id="endDate" value="{!proxyObject.End_Date__c}" styleClass="width85" style="height:30px;"/>
+                                                        <apex:outputlabel for="endDate" styleClass="floatLeft outputLabel3">
+                &nbsp;
+                                                            <apex:image url="{!$Resource.RD_CalendarIcon}" />
+                                                            <!--<apex:image url="{!URLFOR($Resource.CP_Styles, 'images/calendarIcon.png')}" />-->
+                                                        </apex:outputlabel>
+                                                    </div>
+                                                </div>
+                                                <apex:pageMessages id="warning"/>
+                                                
+                                                <div class="row">
+                                                    <div class="col-xs-4">
+                                                        <br></br>
+                                                        <apex:commandButton action="{!dateFilter}" style="border: solid #36aeea 1px !important;" value="{!$Label.GP_Apply_Filter}" id="applyFilter" reRender="amortTable,warning" styleClass="amoritizationFilterButton"/>
+                                                    </div>
+                                                    <div class="col-xs-4" style="margin-left:20px;">
+                                                        <br></br>
+                                                        <apex:commandButton action="{!clearDateFilter}" style="background: #b8bbbc !important;" value="{!$Label.GP_Reset_01}" id="clear"   reRender="amortTable,warning,startDate,endDate" styleClass="amoritizationResetButton"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="container-fluid">
+                                                <div class="row" ></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                           <!--      <div style="margin-bottom:-8px;"  >
+                                    <span  class="ContractHeader1">
+                                        <b>{!$Label.GP_Related_Receipts}</b>
+                                        <apex:outputPanel rendered="{!renderAs=='PDF'}">
+                                            <br/>
+                                            <br/>
+                                        </apex:outputPanel>
+                                    </span>
+                                </div>  -->
+                                <br/>
+                                <apex:actionStatus id="pageStatus1">
+                                    <apex:facet name="start">
+                                        <img id="img_start_mode_select" src="{!$Resource.AjaxLoader}" />
+                                    </apex:facet>
+                                </apex:actionStatus>
+                                <apex:outputText rendered="{!ISNULL(relatedReceipts)}">
+                                    <div class="formIntDiv">
+                                        <p>
+                                            <b>{!$Label.GP_No_Related_Receipts}</b>
+                                        </p>
+                                        <div class="fillerDiv10">&nbsp;</div>
+                                    </div>
+                                </apex:outputText>
+                                <apex:outputPanel id="amortTable" rendered="{!NOT(ISNULL(relatedReceipts))}">
+                                    <apex:outputPanel rendered="{!relatedReceiptsPages.size==0}" >
+                                        <b>{!$Label.GP_No_Data_Table}</b>
+                                        <br/>
+                                        <br/>
+                                    </apex:outputPanel> 
+                                     <apex:outputText >
+                                       <div class="formIntDiv">
+                                         <apex:outputPanel rendered="{!NOT(ISNULL(relatedReceiptsPages))}"><p><b>{!$Label.GP_Related_Receipts}</b></p>
+                                         </apex:outputPanel>
+                                         <div class="fillerDiv10">&nbsp;</div>
+                                       </div>
+                                     </apex:outputText>
+                                     <apex:outputPanel rendered="{!ISNULL(relatedReceiptsPages)}" ><b>{!$Label.GP_No_Related_Receipts}</b><br/><br/></apex:outputPanel> 
+                                    <apex:repeat value="{!relatedReceiptsPages}"  var="p" rendered="{!NOT(ISNULL(relatedReceipts))}">
+                                        <div class="row">
+                                            <div class="col-sm-12 col-xs-12 col-ms-12 col-lg-12 col-xsm-12 tableStyle3">
+                                                <div class="panel panel-default mainPanel" >
+                                                    <div class="panel-body" >
+                                                        <div class="row paddingTop20">
+                                                            <div class="lineshrink col-xs-6" >
+                                                                <b>{!$Label.GP_Due_Date}</b>
+                                                            </div>
+                                                            <div  class="lineshrink col-xs-6" >
+                                                                <apex:outputText id="dueDatemb" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                                    <apex:param value="{!p.dueDateBR }" />
+                                                                </apex:outputText>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row paddingTop20">
+                                                            <div class="lineshrink col-xs-6">
+                                                                <b>{!$Label.GP_Invoice_Number}</b>
+                                                            </div>
+                                                            <div  class="lineshrink col-xs-6">
+                                                                <apex:outputText value="{!p.invoicenumberBR}" styleClass="contracttd">
+                                                                </apex:outputText>                                                           
+                                                            </div>
+                                                        </div>
+                                                        <div class="row paddingTop20">
+                                                            <div class="lineshrink col-xs-6" >
+                                                                <b>{!$Label.GP_Date_Received}</b>
+                                                            </div>
+                                                            <div  class="lineshrink col-xs-6" >
+                                                                <apex:outputText id="dueDate33" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                                    <apex:param value="{!p.daterecievedBR }" />
+                                                                </apex:outputText>
+                                                            </div>
+                                                        </div>
+                                                        <div class="row paddingTop20">
+                                                            <div class="lineshrink col-xs-6" >
+                                                                <b>{!$Label.GP_Amount_Received}</b>
+                                                            </div>
+                                                            <div  class="lineshrink col-xs-6" >
+                                                                    <apex:outputText value="{!p.AmountRecievedBRText}" styleClass="contracttd"/>
+                                                            </div>
+                                                     <!--   <div class="row paddingTop20">
+                                                            <div class="lineshrink col-xs-6" >
+                                                                <b>{!$Label.GP_Amount_Received}</b>
+                                                            </div>
+                                                            <div  class="lineshrink col-xs-6" >
+                                                                <apex:outputText value="{!p.AmountRecievedBR}">
+                                                                 
+                                                                </apex:outputText>
+                                                            </div>-->
+                                                        </div>
+                                                   
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </apex:repeat>
+                                <!--     <br class="respbreak"/> -->
+                                    <br class="respbreak"/>
+                             <!--       <table class="table nowrap" id="pTable11" style="margin-bottom:0px;margin-right:0px;margin-left:-15px;width:100%;" >
+                                        <thead>
+                                            <tr class="contracttr">
+                                                <th class="contractth" style="text-align:left;background: #e0e0e0;">{!$Label.GP_Due_Date}</th>
+                                                <th class="contractth" style="text-align:left;background: #e0e0e0;">{!$Label.GP_Invoice_Number}</th>  
+                                                <th class="contractth" style="text-align:left;background: #e0e0e0;">{!$Label.GP_Date_Received}</th>
+                                                <th class="contractth" style="text-align:left;background: #e0e0e0;">{!$Label.GP_Amount_Received}</th>                         
+                                            </tr>
+                                           
+                                        </thead>
+                                        <tbody>
+                                        
+                                            <apex:repeat value="{!relatedReceiptsPages}" var="p" rendered="{!NOT(ISNULL(relatedReceipts))}"  >
+                                                <tr class="Contracttable">
+                                                    <td>
+                                                        <apex:outputText id="dueDate20" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                            <apex:param value="{!p.dueDateBR }" />
+                                                        </apex:outputText>
+                                                    </td>
+                                                    <td style="text-align:right;">
+                                                        <apex:outputText value="{p.invoicenumberBR}" styleClass="contracttd">                                   
+                                                        </apex:outputText>
+                                                    </td>
+                                                    <apex:outputText id="dueDate21" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                            <apex:param value="{!p.daterecievedBR }" />
+                                                        </apex:outputText>
+                                                    <td style="text-align:right;">
+                                                        <apex:outputText value="{0,number,{!currencyCode} {!number_format}}" styleClass="contracttd">
+                                                            <apex:param value="{!p.AmountRecievedBR}" />
+                                                        </apex:outputText>
+                                                    </td>                        
+                                                </tr>
+                                            </apex:repeat>
+                                            
+                                        </tbody>
+                                           
+                                    </table>  
+                                        <apex:outputPanel styleClass="nodataTemplate" rendered="{!relatedReceiptsPages.size == 0}">
+                                            <p style="text-align:Center;">
+                                            {!$Label.GP_No_Data_Available}
+                                            </p>
+                                        </apex:outputPanel>  -->
+                                </apex:outputPanel>
+                                <div>
+                                    <br></br>
+                                    <p class="ContractNormalText" style="text-align:justify;  padding-left: 15px;padding-right:15px;">
+                                        <b>{!$Label.GP_Payment_Note}</b>
+                                    </p>
+                                </div>
+                            </apex:form>
+                        </div>
+                    </apex:outputPanel>
+                </body>
+                <!--</apex:define></apex:composition>-->
+                <!---PDF--------------------------------------------->
+                <apex:outputPanel rendered="{!IF(renderAs=='PDF','true','false')}">
+                    <div class="panel panel-default mainPanel" >
+                        <div class="panel-body" >
+                            <apex:define name="body">
+                                <apex:image url="{!$Resource.GP_Catpdflogo}" styleClass="letterHeaderLogo"/>
+                                <br />
+                                <table style="padding-top:10px;" class="letterHeaderAddress">
+                                    <tr>
+                                        <td>{!settings.GP_financialCorporationName__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{!settings.GP_CorpAddress1__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{!settings.GP_CorpAddress2__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{!settings.GP_CorpAddress3__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{!settings.GP_SupportPhone__c}</td>
+                                    </tr>
+                                </table>
+                                <!-- Added by DP -->
+                                <br />
+                                <table style="padding-top:10px;" class="letterHeaderAddress">
+                                    <tr>
+                                        <td>
+                                         <span class="ContractHeader1">
+                                            <b>{!$Label.GP_Customer_Service}:</b>
+                                        </span>                                     
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>{!$Label.GP_Email}: {!settings.GP_ContactUs_EMail__c}  {!$Label.GP_Tel}.: {!settings.GP_Telephone1__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{!$Label.GP_PABX}: {!settings.GP_Telephone2__c}</td>
+                                    </tr>                                    
+                                </table>
+                                
+                                <div class="fillerDiv20">&nbsp;</div>
+                                <table class="addressTable">
+                                    <span class="ContractHeader1">
+                                        <b>{!$Label.GP_Contract} - {!contract.name}</b>
+                                    </span>
+                                    <br/>
+                                    <span class="ContractHeader1">{!$Label.GP_Account_Name}  - {!contract.Account__r.name} </span>
+                                    <br/>
+                                    <br/>
+                                    <!--<tr><th>{!$Label.GP_TodayDate}:</th><td>&nbsp;&nbsp;{!currentDate}</td></tr><br/>-->
+                                    <!--  <tr><th>{!$Label.Contract} -</th><td> {!contract.name}</td></tr><tr><th>{!$Label.Contract_Details} -</th><td>{!contract.Account__r.name}</td></tr>-->
+                                </table>
+                                <br/>
+                                <br/>
+                                <apex:outputText rendered="{!renderAs=='PDF'}">
+                                    <b class="fontSize16">{!$Label.GP_Payment_History}</b>
+                                    <br/>
+                                </apex:outputText>
+                                <br/>
+                                <apex:outputText rendered="{!ISNULL(relatedReceipts)}">
+                                    <div class="formIntDiv">
+                                        <p>
+                                            <b>{!$Label.GP_No_Related_Receipts}</b>
+                                        </p>
+                                        <div class="fillerDiv10">&nbsp;</div>
+                                    </div>
+                                </apex:outputText>
+                                <!--<apex:outputPanel id="amortTable">-->
+                                <apex:outputpanel id="payTable1" rendered="{!IF(renderAs=='PDF','true','false')}">
+                                    <div  id="amorPDFTableWrap">
+                                     
+                                      <!-------------------------------------------------------------->
+                                       <!-- <table  id="dtablePDF"  style="width:100%; "-->
+                                        <table class="table" id="dtablePDF" style="margin-right:0px;margin-left:0px;width:100%;">
+                                            <thead>
+                                                <tr class="contracttr">
+                                                    <th class="contractth" style="text-align:left;">{!$Label.GP_Due_Date}</th>
+                                                    <th class="contractth" style="text-align:left;">{!$Label.GP_Invoice_Number}</th>
+                                                    <th class="contractth" style="text-align:left;">{!$Label.GP_Date_Received}</th>
+                                                    <th class="contractth" style="text-align:right;">{!$Label.GP_Amount_Received}</th>
+                                                    
+                                                </tr>
+                                              
+                                           </thead>
+                                            <tbody>
+                                                <apex:repeat value="{!relatedReceiptsPages}" var="p" rendered="{!NOT(ISNULL(relatedReceiptsPages))}"  >
+                                                    <tr class="Contracttable">
+                                                        <td>
+                                                            <apex:outputText id="dueDate22" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                                <apex:param value="{!p.dueDateBR }" />
+                                                            </apex:outputText>
+                                                        </td>
+                                                        <td style="text-align:left;">
+                                                            <apex:outputText value="{!p.invoicenumberBR}" styleClass="contracttd">                                   
+                                                            </apex:outputText>
+                                                        </td>
+                                                        <td style="text-align:left;">
+                                                        <apex:outputText id="dueDate33" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                                <apex:param value="{!p.daterecievedBR }" />
+                                                            </apex:outputText>
+                                                        </td>
+                                                         <td style="text-align:right;">
+                                                                    <apex:outputText value="{!p.AmountRecievedBRText}" styleClass="contracttd"/>
+                                                                </td> 
+                                                    </tr>
+                                                </apex:repeat>
+                                            </tbody>
+                                        </table>  
+                                        
+                                        
+                                    </div>
+                                    <br/>
+                                    <div>
+                                        <br></br>
+                                        <p class="ContractNormalText" style="text-align:justify;">
+                                            <b>{!$Label.GP_Payment_Note}</b>
+                                        </p>
+                                    </div>
+                                    <!--------------------------------------------------------------->
+                                </apex:outputPanel>
+                            </apex:define>
+                        </div>
+                    </div>
+                </apex:outputPanel>
+                <!-----end PDF--------------------------------------->
+            </apex:define>
+        </apex:composition>
+    </apex:outputPanel>
+    <!---------------------------Desktop------------------------------------------------------------------->
+    <apex:outputPanel rendered="{!!isMobileDetect}">
+        <html>
+            <apex:composition template="{!IF(renderAs!='PDF','GP_SiteTemplate','GP_PDFTemplate')}">
+                <apex:define name="body">
+                    <style>
+                        table.dataTable td.dataTables_empty, table.dataTable th.dataTables_empty {
+                         
+                          font-family: Helvetica;
+                          color: #576470 !important;
+                        }
+                        .respbreak{
+                                display:none !important;
+                            }
+                        @media screen and (max-width: 1000px) {
+                            .hideclass{  
+                                display:none;
+                            }
+                           .dropdown{
+                                display:inline-block;
+                            }
+                        }
+                        @media screen and (max-width: 800px) {
+                        .container{
+                            margin-left:10px !important;
+                            margin-right:10px !important;
+                            }
+                            .respbreak{
+                                display:block !important;
+                            }
+                        }
+                        /*@media screen and (max-width: 600px) {
+                        .ContractCalender{
+                        padding-top: 8px !important;
+                          padding-bottom: 7px !important;
+                        }
+                        }*/
+                        @media screen and (max-width: 500px) {
+                        .dataTables_filter input {
+                            width:150px !important;}
+                            
+                            .bluebreak{
+                            display:block !important;
+                        }
+                            }
+                            
+
+                          @media screen and (max-width: 400px) {  
+                            .bluebreak{
+                            display:block !important;
+                            }
+                            .bluebreak{
+                            display:block !important;
+                        }
+                        }
+                        .dropdown-menu { left: -162px; margin: 8px 0 0; }
+                        .nodataTemplate 
+                                {
+                                width: 100%;
+                                text-align: center;
+                                display: block;
+                                border: 1px solid #f2f2f2!important;
+                                padding-top: 10px;
+                                }
+</style>
+                    <body style="color: #576470;">
+                        <div id="wrapper">
+                            <apex:outputPanel rendered="{!IF(renderAs=='PDF','true','false')}">
+                                <apex:image url="{!$Resource.GP_Catpdflogo}" styleClass="letterHeaderLogo"/>
+                                <br />
+                                <table style="padding-top:10px;" class="letterHeaderAddress">
+                                    <tr>
+                                        <td>{!settings.GP_financialCorporationName__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{!settings.GP_CorpAddress1__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{!settings.GP_CorpAddress2__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{!settings.GP_CorpAddress3__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{!settings.GP_SupportPhone__c}</td>
+                                    </tr>
+                                </table>
+                                
+                                <!-- Added by DP -->
+                                <br />
+                                <table style="padding-top:10px;" class="letterHeaderAddress">
+                                    <tr>
+                                        <td>
+                                         <span class="ContractHeader1">
+                                            <b>{!$Label.GP_Customer_Service}:</b>
+                                        </span>                                     
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>{!$Label.GP_Email}: {!settings.GP_ContactUs_EMail__c}  {!$Label.GP_Tel}.: {!settings.GP_Telephone1__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>{!$Label.GP_PABX}: {!settings.GP_Telephone2__c}</td>
+                                    </tr>                                    
+                                </table>
+                                
+                                <div class="fillerDiv20">&nbsp;</div>
+                                <table class="addressTable">
+                                    <!--<tr><th>{!$Label.GP_Contract_Number}: </th><td>{!contract.name}</td></tr>-->
+                                    <span class="ContractHeader1">
+                                        <b>{!$Label.GP_Contract} - {!contract.name}</b>
+                                    </span>
+                                    <br/>
+                                    <span class="ContractHeader1">{!$Label.GP_Account_Name}  - {!contract.Account__r.name} </span>
+                                    <br/>
+                                    <br/>
+                                </table>
+                            </apex:outputPanel>
+                            <div class="container" id="hide3"   style="display: block;">
+                                <apex:outputPanel rendered="{!renderAs!='PDF'}">
+                                    <br />
+                                    <div >
+                                        <c:GP_Contract_Menu_Dropdown contractObj="{! contract}" />
+                                    </div>
+                                    <div>
+                                        <div style="padding-top:10px;">
+                                            <div  class="blueline" style="width:160px;"></div>
+                                            <div class="greyline"></div>
+                                        </div>
+                                    </div>
+                                </apex:outputPanel>
+                                <br/>
+                            </div>
+                            <div class="container" style="margin-left:auto;margin-right:auto;">
+                                <div class="col-md-9 border" style="padding-left:0px;" >
+                                    <apex:outputPanel rendered="{!renderAs!='PDF'}">
+                                        <span class="ContractHeader1">
+                                            <b>{!$Label.GP_Contract} - {!contract.name}</b>
+                                        </span>
+                                        <br/>
+                                        <span class="ContractHeader1">{!$Label.GP_Account_Name}  - {!contract.Account__r.name} </span>
+                                        <br/>
+                                        <!--<span class="ContractHeader1"><b>{!$Label.Filter}</b></span>-->
+                                        <br/>
+                                    </apex:outputPanel>
+                                    <apex:outputPanel id="dateFilter" rendered="{!IF(renderAs=='PDF','false','true')}">
+                                        <div class="panel panel-default" style="padding:30px;">
+                                            <c:GP_DatePickerCustom nearDates="false" lessYears="9" plusYears="1"/>
+                                            <div class="formDiv">
+                                                <div class="formIntDiv">
+                                                    <apex:form id="theForm" styleClass="filterForm">
+                                                        <span class="pleaseChoose">{!$Label.GP_Please_choose_a_date_range_for_date_filtering}: </span>
+                                                        <br/>
+                                                        <br/>
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <apex:outputLabel for="startDate" styleClass="ContractNormalText" value="{!$Label.GP_Start_Date}:"/>
+                                                                <br/>
+                                                                <apex:inputField id="startDate" value="{!proxyObject.Start_Date__c}" styleClass="Contractinputbox"/>
+                                                                <apex:outputLabel for="startDate" styleClass="ContractCalender floatLeft startDateLabel">
+                        &nbsp;
+                                                                    <apex:image url="{!$Resource.RD_CalendarIcon}" />
+                                                                </apex:outputLabel>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <apex:outputLabel for="endDate" styleClass="ContractNormalText" value="{!$Label.GP_End_Date}:"/>
+                                                                <br/>
+                                                                <apex:inputField id="endDate" value="{!proxyObject.End_Date__c}" styleClass="Contractinputbox"/>
+                                                                <apex:outputLabel for="endDate" styleClass="ContractCalender floatLeft startDateLabel">
+                        &nbsp;
+                                                                    <apex:image url="{!$Resource.RD_CalendarIcon}" />
+                                                                </apex:outputLabel>
+                                                            </div>
+                                                        </div>
+                                                        <apex:pageMessages id="warning"/>
+                                                        <div class="fillerDiv20">&nbsp;</div>
+                                                        <apex:actionFunction name="applyFilter" status="filterStatus" reRender="payTable, startDate, endDate, warning" action="{!dateFilter}" oncomplete="loadTable();" />
+                                                        <apex:commandbutton styleClass="ContractBlueButton" 
+                 id="apply" value="{!$Label.GP_Apply_Filter}" onclick="applyFilter(); return false;" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;                                   
+
+                
+                                                        <apex:actionFunction name="clearFilter" status="filterStatus" reRender="payTable, startDate, endDate, warning" action="{!clearDateFilter}" oncomplete="loadTable();" />
+                                                        <apex:commandbutton styleClass="Contractgreybutton plainLink" 
+                 id="clear"  value="{!$Label.GP_Reset}" onclick="clearFilter(); return false;"/>
+                                                        <!--<input class="btn Contractgreybutton" id="cancelChangeAddress" type="reset" value="{!$Label.GP_Reset}" /><br/><br/>-->
+                                                        <apex:actionStatus id="filterStatus">
+                                                            <apex:facet name="start">
+                                                                <img id="img_start_mode_select" src="{!$Resource.AjaxLoader}" />
+                                                            </apex:facet>
+                                                        </apex:actionStatus>
+                                                        <div class="clear fillerDiv18"></div>
+                                                        <br/>
+                                                    </apex:form>
+                                                    <div class="clear"></div>
+                                                </div>
+                                                <!-- formIntDiv -->
+                                            </div>
+                                            <!-- formDiv -->
+                                        </div>
+                                    </apex:outputPanel>
+                                </div>
+                                <apex:outputPanel rendered="{!renderAs!='PDF'}">
+                                    <div class="hideclass">
+                                        <div class="col-md-3" >
+                                            <br/>
+                                            <span class="ContractHeader">{!$Label.GP_Contract_Menu}</span>
+                                            <br/>
+                                            <br/>
+                                            <div class="panel panel-default ContractSideMenuPanel" style= "background-color: #f4f4f4;margin-top:8px;width:106%">
+                                                <c:GP_Contract_Menu contractObj="{! contract}" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </apex:outputPanel>
+                            </div>
+                            <div class="container" style="margin-left:auto;margin-right:auto;">
+                                <div class="row">
+                                    <div class="col-md-9" >
+                                        <apex:form id="theTableForm">
+                                            <!--<span  class="ContractHeader1"><b>{!$Label.Payment_History}</b></span>-->
+                                            <apex:commandLink rendered="{!renderAs!='PDF'}" styleClass="pull-right" action="{!printPDF}" target="_blank"  style="margin-bottom:30px;">
+                                                <apex:image value="{!$Resource.RD_PDFicon}" style="height:20px" /> 
+    {!$Label.GP_Print_View}
+    
+                                            </apex:commandLink>
+                                            <br/>
+                                            <br/>
+                                            <div style="margin-bottom:-8px;"  >
+                                                <span  class="ContractHeader1">
+                                                    <b>{!$Label.GP_Related_Receipts}</b>
+                                                    <br/>
+                                                    <br/>
+                                                    <apex:outputPanel rendered="{!renderAs=='PDF'}">
+                                                        <br/>
+                                                        <br/>
+                                                    </apex:outputPanel>
+                                                </span>
+                                            </div>
+                                            <apex:actionStatus id="pageStatus1">
+                                                <apex:facet name="start">
+                                                    <img id="img_start_mode_select" src="{!$Resource.AjaxLoader}" />
+                                                </apex:facet>
+                                            </apex:actionStatus>
+                                            <apex:outputText rendered="{!ISNULL(relatedReceipts)}">
+                                                <div class="formIntDiv">
+                                                    <p>
+                                                        <b>{!$Label.GP_No_Related_Receipts}</b>
+                                                    </p>
+                                                    <div class="fillerDiv10">&nbsp;</div>
+                                                </div>
+                                            </apex:outputText>
+                                            <!--
+                                            <apex:outputpanel id="payTable" rendered="{!IF(renderAs=='PDF','false','true')}">
+                                                <br class="respbreak"/>
+                                                <br class="respbreak"/>
+                                                <table class="table nowrap" id="pTable" style="margin-right:0px;margin-left:0px;width:100%;" >
+                                                    <thead>
+                                                        <tr class="contracttr">
+                                                            <th class="contractth" style="padding-left:30px;" width="15%">{!$Label.GP_Due_Date}
+                </th>
+                                                            <th class="contractth" width="15%">{!$Label.GP_Receipt_Date}
+                </th>
+                                                            <th class="contractth" width="25%">{!$Label.GP_Payment_Method}
+                </th>
+                                                            <th class="contractth" style="text-align:right" width="20%">{!$Label.GP_Applied_Amount}
+                </th>
+                                                            <th class="contractth" width="25%">{!$Label.GP_Item}
+                </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <apex:repeat value="{!relatedReceiptsPages}" var="p" rendered="{!NOT(ISNULL(relatedReceipts))}"  >
+                                                            <tr class="Contracttable">
+                                                                <td style="font-family:Helvetica; font-size: 14px; color: #576470 !important;padding-left:30px;" width="15%">
+                                                                    <apex:outputText id="dueDate" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                                        <apex:param value="{!p.dueDateX }" />
+                                                                    </apex:outputText>
+                                                                </td>
+                                                                <td style="font-family:Helvetica; font-size: 14px;color: #576470 !important;" width="15%">
+                                                                    <apex:outputText id="receiptDate" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                                        <apex:param value="{!p.receiptDatex}" />
+                                                                    </apex:outputText>
+                                                                </td>
+                                                                <td style="font-family:Helvetica; font-size: 14px; color: #576470 !important;" width="25%">
+                                                                    <apex:outputText value="{!p.paymentMethodx}" styleClass="contracttd" />
+                                                                </td>
+                                                                <td style="font-family:Helvetica; font-size: 14px; color: #576470 !important;text-align:right;padding-right:30px;" width="20%">
+                                                                    <apex:outputText value="{0,number,{!currencyCode} {!number_format}}" styleClass="contracttd">
+                                                                        <apex:param value="{!p.appliedAmountx}" />
+                                                                    </apex:outputText>
+                                                                </td>
+                                                                <td style="color: #576470 !important;" width="25%">
+                                                                    <apex:outputText value="{!p.invoicelinetypex}" styleClass="contracttd" />
+                                                                </td>
+                                                            </tr>
+                                                        </apex:repeat>
+                                                    </tbody>
+                                                </table>
+                                            </apex:outputpanel>
+                                            <apex:outputpanel id="payTable1" rendered="{!IF(renderAs=='PDF','true','false')}">
+                                                <div  id="amorPDFTableWrap">
+                                                    <table  id="dtablePDF"  style="width:100%; ">
+                                                        <thead>
+                                                            <tr >
+                                                                <th style="padding: 15px 8px; border: 1px solid #E6E6E6;">{!$Label.GP_Due_Date}
+                </th>
+                                                                <th style="padding: 15px 8px; border: 1px solid #E6E6E6;">{!$Label.GP_Receipt_Date}
+                </th>
+                                                                <th style="padding: 15px 8px; border: 1px solid #E6E6E6;">{!$Label.GP_Payment_Method}
+                </th>
+                                                                <th style="padding: 15px 8px; border: 1px solid #E6E6E6;text-align:right;">{!$Label.GP_Applied_Amount}
+                </th>
+                                                                <th style="padding: 15px 8px; border: 1px solid #E6E6E6;width:30%">{!$Label.GP_Item}
+                </th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <apex:repeat value="{!relatedReceiptsPages}" var="p" rendered="{!NOT(ISNULL(relatedReceipts))}"  >
+                                                                <tr class="Contracttable">
+                                                                    <td>
+                                                                        <apex:outputText id="dueDate" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                                            <apex:param value="{!p.dueDateX }" />
+                                                                        </apex:outputText>
+                                                                    </td>
+                                                                    <td>
+                                                                        <apex:outputText id="receiptDate" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                                            <apex:param value="{!p.receiptDatex}" />
+                                                                        </apex:outputText>
+                                                                    </td>
+                                                                    <td>
+                                                                        <apex:outputText value="{!p.paymentMethodx}" styleClass="contracttd" />
+                                                                    </td>
+                                                                    <td style="text-align:right;">
+                                                                        <apex:outputText value="{0,number,{!currencyCode} {!number_format}}" styleClass="contracttd">
+                                                                            <apex:param value="{!p.appliedAmountx}" />
+                                                                        </apex:outputText>
+                                                                    </td>
+                                                                    <td style="width:30%">
+                                                                        <apex:outputText value="{!p.invoicelinetypex}" styleClass="contracttd" />
+                                                                    </td>
+                                                                </tr>
+                                                            </apex:repeat>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </apex:outputpanel>
+                                            -->
+                                            <!--<c:GP_RelatedReceiptsComponent /-->
+                                              <!--Added by DP-->
+                                            <apex:outputpanel id="payTable"  rendered="{!IF(renderAs=='PDF','false','true')}">
+                                                <br class="respbreak"/>
+                                                <br class="respbreak"/>
+                                                <table class="table nowrap" id="pTable" style="margin-bottom:0px;margin-right:0px;margin-left:0px;width:100%;">
+                                                    <thead>
+                                                        <tr class="contracttr">
+                                                            <th class="contractth" style="padding-center:30px;background: #e0e0e0;" width="20%">{!$Label.GP_Due_Date}</th>
+                                                            <th class="contractth" style="text-align:left;background: #e0e0e0;" width="25%">{!$Label.GP_Invoice_Number}</th>  
+                                                            <th class="contractth" style="text-align:left;background: #e0e0e0;" width="16%">{!$Label.GP_Date_Received}</th>
+                                                            <th  style="text-align:right;padding-right:8px;background: #e0e0e0;" width="16%" >{!$Label.GP_Amount_Received}</th>                       
+                                                        </tr>
+                                                       
+                                                    </thead>
+                                                    <tbody>
+                                                    
+                                                        <apex:repeat value="{!relatedReceiptsPages}" var="p" rendered="{!NOT(ISNULL(relatedReceipts))}"  >
+                                                            <tr class="Contracttable">
+                                                              <td>
+                                                                    <apex:outputText id="dueDate20" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                                        <apex:param value="{!p.dueDateBR}" />
+                                                                    </apex:outputText>
+                                                                </td> 
+                                                                <td style="text-align:left;color:#576470 !important;">
+                                                                    <apex:outputText value="{!p.invoicenumberBR}" styleClass="contracttd">                                   
+                                                                    </apex:outputText>
+                                                                </td> 
+                                                                <td style="text-align:left;color:#576470 !important;">                                                          
+                                                                <apex:outputText id="dueDate21" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                                        <apex:param value="{!p.daterecievedBR}" />
+                                                                    </apex:outputText>
+                                                                </td>
+                                                                
+                                                          <!--      <td style="text-align:right;">
+                                                                    <apex:outputText value="{!p.AmountRecievedBR}" styleClass="contracttd">                                   
+                                                                    </apex:outputText>
+                                                                </td> -->
+                                                                
+                                                                
+                                                          <!--      <td style="text-align:right;">
+                                                                    <apex:outputText value="{0,number,#####0.00}" styleClass="contracttd">
+                                                                        <apex:param value="{!p.AmountRecievedBR}" />
+                                                                    </apex:outputText>
+                                                                </td>  -->
+                                                                
+                                                               <td style="text-align:right;">
+                                                                    <apex:outputText value="{!p.AmountRecievedBRText}" styleClass="contracttd"/>
+                                                                </td>                     
+                                                            </tr>
+                                                        </apex:repeat>
+                                                        
+                                                    </tbody>
+                                                       
+                                                </table>
+                                             <!--   <apex:outputPanel styleClass="nodataTemplate" rendered="{!relatedReceiptsPages.size == 0}">
+                                                    <p style="text-align:Center;">
+                                                     {!$Label.GP_No_Data_Available}
+                                                    </p>
+                                                </apex:outputPanel> 
+                                               -->  
+                                            </apex:outputpanel>
+                                            
+                                           <apex:outputpanel id="payTable22"  rendered="{!IF(renderAs=='PDF','true','false')}">
+                                                <div  id="amorPDFTableWrap">
+                                                    <table  id="dtablePDF"  style="width:100%; ">
+                                                        <thead>
+                                                            <tr >
+                                                                <th style="padding: 15px 8px; border: 0px solid #E6E6E6;width:200px;background: #e0e0e0;">{!$Label.GP_Due_Date}</th>
+                                                                <th style="padding: 15px 8px; border: 0px solid #E6E6E6;text-align:left;background: #e0e0e0;">{!$Label.GP_Invoice_Number}</th>  
+                                                                <th style="padding: 15px 8px; border: 0px solid #E6E6E6;text-align:left;background: #e0e0e0;">{!$Label.GP_Date_Received}</th>
+                                                                <th style="padding: 15px 8px; border: 0px solid #E6E6E6;text-align:right;background: #e0e0e0;">{!$Label.GP_Amount_Received}</th>                        
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                           
+                                                            <apex:repeat value="{!relatedReceiptsPages}" var="p" rendered="{!NOT(ISNULL(relatedReceipts))}"  >
+                                                                <tr class="Contracttable">
+                                                                    <td>
+                                                                        <apex:outputText id="dueDate22" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                                            <apex:param value="{!p.dueDateBR }" />
+                                                                        </apex:outputText>
+                                                                    </td>
+                                                                    <td style="text-align:left;">
+                                                                        <apex:outputText value="{!p.invoicenumberBR}" styleClass="contracttd">                                   
+                                                                        </apex:outputText>
+                                                                    </td>
+                                                                    <td style="text-align:left;">
+                                                                    <apex:outputText id="dueDate33" value="{0,date,{!date_format}}" styleClass="contracttd">
+                                                                            <apex:param value="{!p.daterecievedBR }" />
+                                                                        </apex:outputText>
+                                                                    </td>
+                                                                     <td style="text-align:right;">
+                                                                    <apex:outputText value="{!p.AmountRecievedBRText}" styleClass="contracttd"/>
+                                                                </td> 
+                                                                     
+                                                                </tr>
+                                                            </apex:repeat>
+                                                           
+                                                        </tbody>
+                                                         
+                                                    </table>
+                                                </div>
+                                            </apex:outputpanel>
+                                            <br/>
+                                           <!-- <apex:outputPanel rendered="{!IF(renderAs=='PDF','true','false')}">
+                                                <div>
+                                                    <br></br>
+                                                    <p class="ContractNormalText" style="text-align:justify;">
+                                                        <b>{!$Label.GP_Payment_Note}</b>
+                                                    </p>
+                                                </div>
+                                            </apex:outputPanel>
+                                            <apex:outputPanel rendered="{!IF(renderAs=='PDF','false','true')}">
+                                                <div>
+                                                    <br></br>
+                                                    <p class="ContractNormalText" style="text-align:justify;  padding-left: 15px;padding-right:15px;">
+                                                        <b>{!$Label.GP_Payment_Note}</b>
+                                                    </p>
+                                                </div>
+                                            </apex:outputPanel> - INC1439369 - Commented code from print view of payment history - SM 09/16 -->
+                                        </apex:form>
+                                    </div>
+                                </div>
+                            </div>
+                            <br/>
+                        </div>
+                    </body>
+                    <script>
+//script related to drop down
+    $(document).ready(function () {
+        $('.dropdown-toggle').dropdown();
+        
+    });
+    
+   $(document).ready(function(){
+
+   
+   $('#pTable td:nth-child(2) span').each(function(){ $(this).parent().html( $(this).text() ); });
+   $('#pTable td:nth-child(3) span').each(function(){ $(this).parent().html( $(this).text() ); });
+   
+   
+   
+    $('#pTable').DataTable({   
+    responsive: true,
+    "info": false,
+     "lengthChange": true, 
+      "pageLength" : 10,   
+      "lengthMenu": [[5, 10, 25, 50,100 ],["5 ","10 ","25 ","50","100 " ]], 
+      
+         "fnDrawCallback": function(oSettings) {        
+        } 
+        ,
+        "aoColumnDefs": [
+     { type: 'sort-numbers-ignore-text', targets : 3 } 
+  ],
+  "oLanguage": 
+            {
+                "sEmptyTable": "{!$Label.GP_No_Data_Available}",
+                "sZeroRecords": "{!$Label.GP_No_Matching_Records}",
+                "sLengthMenu": "{!$Label.GP_View} _MENU_  {!$Label.GP_Per_Page}",
+                 "sSearch": "",
+                "oPaginate": 
+                {
+                    "sNext": "&gt &gt",
+                    "sPrevious": "&lt &lt"
+                }
+            }        
+        });  
+         $('.dataTables_filter input').attr("placeholder", "{!$Label.GP_Search}" );
+         $('.dataTables_filter input').css("background", "#f4f4f4  url('{!$Resource.RD_icon_search}') no-repeat scroll 7px 7px" );
+});
+  
+  function refreshPage(){
+    window.location.reload();
+}
+function refreshTable(){
+    $('#pTable').DataTable({   
+    responsive: true,
+    "info": false,
+     "lengthChange": true, 
+      "pageLength" : 10,   
+      "lengthMenu": [[5, 10, 25, 50,100 ],["5","10 ","25 ","50","100" ]], 
+      
+         "fnDrawCallback": function(oSettings) {        
+        },
+        "aoColumnDefs": [
+     { type: 'sort-numbers-ignore-text', targets : 3 } 
+  ],
+  "oLanguage": 
+            {
+                "sLengthMenu": "{!$Label.GP_View} _MENU_  {!$Label.GP_Per_Page}",
+                 "sSearch": "",
+                "oPaginate": 
+                {
+                    "sNext": "&gt &gt",
+                    "sPrevious": "&lt &lt"
+                }
+            }         
+        });
+        $('.dataTables_filter input').attr("placeholder", "{!$Label.GP_Search}" );
+        $('.dataTables_filter input').css("background", "#f4f4f4  url('{!$Resource.RD_icon_search}') no-repeat scroll 7px 7px" );
+}
+
+
+
+    var size = [750,550];
+    $(window).resize(function(){
+           if(window.innerWidth
+                        <550){
+              
+               window.resizeTo(600,550);
+               
+           }
+});
+
+ function loadTable(){
+  $('#pTable td:nth-child(2) span').each(function(){ $(this).parent().html( $(this).text() ); });
+   $('#pTable td:nth-child(3) span').each(function(){ $(this).parent().html( $(this).text() ); });
+    $('#pTable').DataTable({   
+    responsive: true,
+    "info": false,
+     "lengthChange": true, 
+      "pageLength" : 10,   
+      "lengthMenu": [[5, 10, 25, 50,100 ],["5","10","25","50","100" ]], 
+      
+         "fnDrawCallback": function(oSettings) {        
+        } ,
+        "aoColumnDefs": [
+     { type: 'sort-numbers-ignore-text', targets : 3 } 
+  ],
+  "oLanguage": 
+            {
+                "sEmptyTable": "{!$Label.GP_No_Data_Table}",
+                "sZeroRecords": "{!$Label.GP_No_Matching_Records}",
+                "sLengthMenu": "{!$Label.GP_View} _MENU_  {!$Label.GP_Per_Page}",
+                 "sSearch": "",
+                 "sEmptyTable": "{!$Label.GP_No_Data_Table}",
+                "oPaginate": 
+                {
+                    "sNext": "&gt &gt",
+                    "sPrevious": "&lt &lt"
+                }
+            }            
+        }); 
+        $('.dataTables_filter input').attr("placeholder", "{!$Label.GP_Search}" );
+        $('.dataTables_filter input').css("background", "#f4f4f4  url('{!$Resource.RD_icon_search}') no-repeat scroll 7px 7px" );
+ }
+
+                        </script>
+                    </apex:define>
+                </apex:composition>
+            </html>
+        </apex:outputPanel>
+        <!---------------------------Desktop------------------------------------------------------------------->
+    </apex:page>

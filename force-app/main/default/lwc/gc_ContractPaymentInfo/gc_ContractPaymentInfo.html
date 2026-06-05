@@ -1,0 +1,26 @@
+<template>
+  <div class="slds-col slds-size_1-of-1" if:true={paymentStatusIndicator}>
+    <div class="statusIndicator slds-m-bottom_large" if:true={isAutoPay}>
+        <div style="display: flex;align-items: center;" class="slds-m-bottom_medium">
+          <div><b>{label.directPay}</b></div>
+        </div>
+        
+        <div>{label.directPayMessage}</div>
+    </div>
+    
+    <div class="statusIndicator slds-m-bottom_large" if:true={isAutoPayEnrolled}>
+        <div style="display: flex;align-items: center;">
+            <span><img src={autoPayEnrolledReference} alt="Auto Pay" class="image" width="35" height="35" /></span>
+            <lightning-formatted-text class="font2 slds-p-left_x-small" value={label.autoPayEnrolledLabel} style="font-weight: 700;"></lightning-formatted-text>
+        </div>
+    </div>
+    <div class="statusIndicator slds-m-bottom_large" if:true={isPastDue}>
+        <div style="display: flex;align-items: center;">
+            <span><img src={pastDueLogoReference} alt="Past Due" class="image" width="35" height="35" /></span>
+            <lightning-formatted-text class="font1 slds-p-left_x-small" value={label.pastDueLabel} style="font-weight: 700;"></lightning-formatted-text>
+        </div>
+    </div>
+   <!-- <div class="slds-m-bottom_small"><b>{label.wireTransferInstructions}</b></div>-->
+  </div>
+  <lightning-formatted-rich-text value={bankInfo}></lightning-formatted-rich-text>
+</template>

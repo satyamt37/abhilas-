@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Transaction_Amount_Rule_1</fullName>
+    <active>true</active>
+    <description>Transaction Amount should be Negative when the Transaction Type is  PURCHASE.</description>
+    <errorConditionFormula>AND( CPC_Transaction_Amount__c &gt; 0,  ISPICKVAL(CPC_Transaction_Type__c, &apos;PURCHASE&apos;))</errorConditionFormula>
+    <errorDisplayField>CPC_Transaction_Amount__c</errorDisplayField>
+    <errorMessage>Transaction Amount should be Negative when the Transaction Type is  PURCHASE.</errorMessage>
+</ValidationRule>

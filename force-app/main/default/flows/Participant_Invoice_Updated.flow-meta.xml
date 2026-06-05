@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>assignBundle_Line_Items</name>
+        <label>Bundle Line Items</label>
+        <locationX>138</locationX>
+        <locationY>1055</locationY>
+        <assignmentItems>
+            <assignToReference>varUpdatedLineItems</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varSingleLineItem</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>loopLoop_Lines</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>assignSet_PDF_Date</name>
+        <label>Set PDF Date</label>
+        <locationX>138</locationX>
+        <locationY>947</locationY>
+        <assignmentItems>
+            <assignToReference>varSingleLineItem.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>loopLoop_Lines.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varSingleLineItem.Invoice_PDF_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.PDF_Generated_On__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>assignBundle_Line_Items</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>decisionDelivered_Date_Check</name>
+        <label>Delivered Date Check</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>decisionIntegration_Check</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>outcomeDelivered_On_Missing</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Delivered_On__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Invoice_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Invoiced</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>updateStamp_Delivered_Date</targetReference>
+            </connector>
+            <label>Delivered On Missing</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisionDue_On_Required</name>
+        <label>Due On Required</label>
+        <locationX>182</locationX>
+        <locationY>1439</locationY>
+        <defaultConnectorLabel>Date Provided</defaultConnectorLabel>
+        <rules>
+            <name>oucomeNo_Date_Provided</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Due_On__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>formDueDateCalculation</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>updateStamp_Due_On</targetReference>
+            </connector>
+            <label>No Date Provided</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisionIntegration_Check</name>
+        <label>Integration Check</label>
+        <locationX>182</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>decisionDue_On_Required</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>PDF Generated Not Changed</defaultConnectorLabel>
+        <rules>
+            <name>outcomePDF_Generated_On_Is_Changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.PDF_Generated_On__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>getLine_Items</targetReference>
+            </connector>
+            <label>PDF Generated On Is Changed</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>formDueDateCalculation</name>
+        <dataType>Date</dataType>
+        <expression>IF(TEXT({!$Record.Invoice_Type__c}) == &apos;EOY True Up&apos; , ADDMONTHS(
+                        DATE(
+                                  VALUE({!$Record.Fiscal_Year__c}) +1 ,
+                                  VALUE({!$Record.Fiscal_Month__c}),
+                                 25)
+,1
+),
+ADDMONTHS(
+                        DATE(
+                                  VALUE({!$Record.Fiscal_Year__c}),
+                                  VALUE({!$Record.Fiscal_Month__c}),
+                                 25)
+,1
+))</expression>
+    </formulas>
+    <interviewLabel>Participant Invoice Updated {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Participant Invoice Updated</label>
+    <loops>
+        <name>loopLoop_Lines</name>
+        <label>Loop Lines</label>
+        <locationX>50</locationX>
+        <locationY>839</locationY>
+        <collectionReference>getLine_Items</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>assignSet_PDF_Date</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>updateStamp_PDF_Date_Line_Items</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>getLine_Items</name>
+        <label>Line Items</label>
+        <locationX>50</locationX>
+        <locationY>731</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>loopLoop_Lines</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Participant_Invoice__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Participant_Invoice_Line_Item__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>updateStamp_Delivered_Date</name>
+        <label>Stamp Delivered Date</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>decisionIntegration_Check</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Delivered_On__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>updateStamp_Due_On</name>
+        <label>Stamp Due On</label>
+        <locationX>50</locationX>
+        <locationY>1547</locationY>
+        <inputAssignments>
+            <field>Due_On__c</field>
+            <value>
+                <elementReference>formDueDateCalculation</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>updateStamp_PDF_Date_Line_Items</name>
+        <label>Stamp PDF Date (Line Items)</label>
+        <locationX>50</locationX>
+        <locationY>1247</locationY>
+        <connector>
+            <targetReference>decisionDue_On_Required</targetReference>
+        </connector>
+        <inputReference>varUpdatedLineItems</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>decisionDelivered_Date_Check</targetReference>
+        </connector>
+        <object>Participant_Invoice__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>varSingleLineItem</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Participant_Invoice_Line_Item__c</objectType>
+    </variables>
+    <variables>
+        <name>varUpdatedLineItems</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Participant_Invoice_Line_Item__c</objectType>
+    </variables>
+</Flow>

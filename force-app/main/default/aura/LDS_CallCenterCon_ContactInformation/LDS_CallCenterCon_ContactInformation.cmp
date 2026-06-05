@@ -1,0 +1,72 @@
+<!-- Author: S.P
+	 Description: This component is to display Contact details as a "Related List" on the Account Page and also to
+				  display Account fields in the "Customer Information" section underneath the Contact Details within
+				  the same component.
+			      This component also calls another component "LDS_CallCenterCon_CreateContact" upon clicking the "New" buton.
+	 User Story: 3396, 3371, 3372.	 		  
+-->
+<aura:component controller="LDS_CallCenterConsole_AppController" implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    
+    <aura:attribute name="Title" type="String" default="Contacts" />
+    <aura:attribute name="NoOfContacts" type="integer" default="5"/>
+    <aura:attribute name="columns" type="List" />
+    <aura:attribute name="Contacts" type="Object" />
+    <aura:attribute name="RecTypeIL" type="boolean" />
+    <aura:attribute name="RecTypeOEBS" type="boolean" />
+    <aura:attribute name="ilFields" type="String[]" default="['BillingAddress','Account_AR_Address__c', 'County__c', 'Account_AR_City__c', 'Account_Country__c', 'Account_AR_State__c', 'Phone', 'Account_AR_Zip__c', 'Fax', 'Account_AR_Country__c' ]" /> 
+    <aura:attribute name="oebsFields" type="String[]" default="['Account_Addressee_Name__c','Account_Ship_To_City__c', 'Account_Ship_To_Address1__c', 'Account_Ship_To_County__c', 'Account_Ship_To_Address2__c', 'Account_Ship_To_State_Province__c', 'Account_Ship_To_Address3__c', 'Account_Ship_To_Zip_Postal_Code__c', 'Account_Ship_To_Address4__c', 'Account_Ship_To_Country__c' ]" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+	<aura:handler event="force:refreshView" action="{!c.doInit}" />
+    
+    <lightning:card	title="{!v.Title}" iconName="standard:contact">
+        
+        <aura:set attribute="actions">
+            <lightning:button label="{!$Label.c.FPD_CallCenterCon_New}" name="New" onclick="{!c.showModal}"/>
+        </aura:set>
+        
+        <div class="slds-m-around_small" style="height: 250px">
+            <lightning:dataTable 
+                             keyField="Id"
+                             data="{!v.Contacts}"
+                             columns="{!v.columns}"
+                             hideCheckboxColumn="true"
+                             onrowaction="{!c.showModal}"
+                             />
+        </div>
+        
+        <div class="slds-align_absolute-center" >        
+            <a href="javascript:void(0)" onclick="{!c.navigateToRelatedList}">
+                View All
+            </a>
+        </div>
+                                       
+        <aura:if isTrue="{!v.RecTypeIL}">
+            <lightning:accordion aura:id="accordion" allowMultipleSectionsOpen="true" activeSectionName="Customer Information">
+                <lightning:accordionSection name="Customer Information" label="Customer Information">
+                    <lightning:recordForm 
+                                          objectApiName="Account"
+                                          fields="{!v.ilFields}"
+                                          columns = "2"
+                                          recordId="{!v.recordId}"
+                                          mode="readonly"
+                                          />
+                </lightning:accordionSection>
+            </lightning:accordion>
+        </aura:if>
+        <aura:if isTrue="{!v.RecTypeOEBS}">
+            <lightning:accordion aura:id="accordion" allowMultipleSectionsOpen="true" activeSectionName="Customer Information">
+                <lightning:accordionSection name="Customer Information" label="Customer Information">
+                    <lightning:recordForm 
+                                          objectApiName="Account"
+                                          fields="{!v.oebsFields}"
+                                          columns = "2"
+                                          recordId="{!v.recordId}"
+                                          mode="readonly"
+                                          />
+                </lightning:accordionSection>
+            </lightning:accordion>
+        </aura:if>       
+
+    </lightning:card>
+</aura:component>

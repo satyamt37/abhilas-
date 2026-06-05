@@ -1,0 +1,39 @@
+<template>
+    <div lwc:if={showModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open relative">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-modal__content_headless modalContent">
+                    <lightning-layout horizontal-align="spread">
+                        <lightning-layout-item>
+                            <div class="slds-p-top_small slds-p-left_medium modalTitle">
+                                {modalTitle}
+                            </div>
+                        </lightning-layout-item>
+                        <lightning-layout-item>
+                            <div class="slds-p-right_medium closeIcon">
+                                <lightning-button-icon
+                                    icon-name="utility:close"
+                                    variant="bare"
+                                    size="small"
+                                    alternative-text="Close"
+                                    title="Close"
+                                    onclick={closeModal}
+                                    class="closeButton">
+                                </lightning-button-icon>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <p class="modalParagraph slds-p-top_x-small slds-p-bottom_medium slds-p-left_medium slds-p-right_medium">
+                        {modalBody}
+                    </p>
+                    <div class="slds-p-left_medium slds-p-bottom_medium">
+                        <button class="slds-button slds-button_outline-brand button" onclick={interact}>
+                            <div class={actionButtonTextClasses}>{actionButtonText}</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </div>
+</template>

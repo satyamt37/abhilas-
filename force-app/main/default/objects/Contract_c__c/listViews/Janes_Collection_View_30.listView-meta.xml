@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Janes_Collection_View_30</fullName>
+    <columns>Account__c</columns>
+    <columns>NAME</columns>
+    <columns>Past_Due_1_30__c</columns>
+    <columns>Past_Due_31_60__c</columns>
+    <columns>Past_Due_61_90__c</columns>
+    <columns>Past_Due_91__c</columns>
+    <columns>Booking_Date__c</columns>
+    <columns>Collection_Case_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>AU</value>
+    </filters>
+    <filters>
+        <field>Total_Past_Due__c</field>
+        <operation>greaterThan</operation>
+        <value>AUD 0</value>
+    </filters>
+    <filters>
+        <field>Collection_Case_Status__c</field>
+        <operation>contains</operation>
+        <value>past due</value>
+    </filters>
+    <label>Janes Collection View &gt; 30</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>Australia</group>
+    </sharedTo>
+</ListView>

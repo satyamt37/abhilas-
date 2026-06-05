@@ -1,0 +1,68 @@
+.rewardsFieldValue {
+    font-family: arial !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+.rewardsFieldLabel {
+    font-family: arial !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+.message-label{
+    font-family: arial !important;
+    color:black !important;
+    margin-top: -2.5%;
+}
+.shift-redeem-button{
+    margin-top: 16%;
+}
+.record-text-view{
+    padding: .2em; 
+    font-size: 14px;
+}
+.record-text-bold{
+   font-weight: bold;
+}
+
+/* prepare wrapper element */
+.addon {
+    display: inline-block;
+    position: relative;
+  }
+  
+  /* position the unit to the right of the wrapper */
+  .addon::after {
+    position: absolute;
+    font-size: 17px;
+    right: 1.5em;
+    transition: all .05s ease-in-out;
+  }
+  
+  /* move unit more to the left on hover or focus within
+     for arrow buttons will appear to the right of number inputs */
+  div:hover::after,
+  div:focus-within::after {
+    right: 1.5em;
+  }
+  .conform-redeem-reward-model{
+    margin-left: -70%;
+    z-index: 1;
+    margin-right: -70%;
+  }
+  /* handle Firefox (arrows always shown) */
+  @supports (-moz-appearance:none) {
+    div::after {
+      right: 1.5em;
+    }
+  }
+  
+  .addon::after {
+    content: '.00';
+  }
+
+  .addon-after-shift::after {
+    top: 33%;
+  }
+  .addon-before-shift::after {
+    top: 13.5%;
+}

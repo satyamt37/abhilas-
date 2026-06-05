@@ -1,0 +1,295 @@
+<template>
+    <div class="slds-p-vertical_small">
+        <template if:true={hideDatatableHeader}>
+            <div class="slds-grid slds-wrap slds-tabs_card data-table-custom cGC_CC_DataTable rewards-active-hide">
+                <div class="slds-col slds-size_1-of-1">
+                    <div class="slds-grid slds-wrap slds-gutters slds-grid_vertical-align-center data-table-header">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-m-bottom_small slds-order_2 slds-medium-order_1 slds-large-order_1">    
+                            <template if:true ={isSearch}> 
+                                <span>
+                                    <lightning-input
+                                        placeholder={search}
+                                        id="enter-search"
+                                        name="inline-search-input"
+                                        label=""
+                                        type="search"
+                                        value =""
+                                        variant="label-hidden"
+                                        onchange={searchData}
+                                        class="searchInputClass"
+                                    ></lightning-input>
+                                </span>
+                            </template>
+
+                            <!-- Use JS to control the overlap with Search input -->
+                            <template if:true ={showTitle}>
+                                <span class="data-table-main-title">{mainTitle}</span>                      
+                            </template>
+                        </div>
+
+                        <div class="slds-col slds-large-size_4-of-8 slds-size_1-of-1 mobile-margin slds-medium-size_4-of-8 slds-clearfix slds-medium-order_2 slds-large-order_2" if:true={showDateFilter}>
+                            <div class="slds-float_right">
+                                <!--54145 removed default-value={label.last_month_label} and handled in JS-->
+                                <c-gc-_-html-select
+                                    slds-icon-url="/_slds/icons/utility-sprite/svg/symbols.svg#date_input"
+                                    select-options={dateFilterOptions}                                    
+                                    bubbles={dateFilterEventBubbles}
+                                    composed={dateFilterEventComposed}>
+                                </c-gc-_-html-select>
+                            </div>
+                        </div>
+
+                        <!--54145 Custom Date Selection visble only When Custom Date Filter Option is selected. -->
+                        <div class="slds-col slds-size_1-of-1 mobile-margin slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-order_1 slds-medium-order_2 slds-large-order_2" if:true={showCustomDateSelection}>    
+                            <c-gc-_-c-a-_-custom-date-selection
+                                start-date={startDate}
+                                end-date={endDate}
+                                bubbles={dateFilterEventBubbles}
+                                composed={dateFilterEventComposed}>
+                            </c-gc-_-c-a-_-custom-date-selection>
+                        </div>
+                        
+                        <!--
+                        <template if:true ={isPageSizeVisible}> 
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-text-align_right">
+                                {label.viewLbl}
+                                <div class="slds-form-element data-table-search per-page">
+                                    <div class="slds-form-element__control slds-grow">
+                                        <div class="slds-select_container">
+                                            <select class="slds-select" onchange={updatePageSize}>
+                                                <option key={defaultPage} value={defaultPage} selected="selected">5</option>
+                                                <template for:each={options} for:item="item">
+                                                    <option key={item.value} value={item.value}>{item.label}</option>
+                                                </template>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                {label.perPageLbl}
+                            </div>
+                        </template>
+                        -->
+                    </div>
+                </div>
+            </div>
+        </template>
+        <template if:false={isBigHeaderRequired}>
+            <div class="slds-grid slds-wrap slds-tabs_card data-table-custom slds-table_bordered slds-cell-wrap">
+                <div class="slds-col slds-size_1-of-1 data-table-body">
+                    <template if:false ={trackSpin}> 
+                        <lightning-spinner size="small">
+                            </lightning-spinner>
+                    </template>
+    
+                    <template if:true={useCustomDataTypes}>
+                        <c-gc-_-c-p-c-_-custom-data-types
+                            key-field="Id" data={currentPageData} columns={columns}
+                            class="slds-max-medium-table_stacked-horizontal" hide-checkbox-column={hideCheckboxColumn}
+                            onrowaction={onClickRowAction} sorted-by={sortBy} sorted-direction={sortDirection}  show-row-number-column={enableRowNumber}
+                            onsort={handleSortdata}  onrowselection={handleRowSelection} selected-rows={selection}  data-id="datarow">
+                        </c-gc-_-c-p-c-_-custom-data-types>
+                    </template>
+
+                    <template if:false={useCustomDataTypes}>
+                        <div class="borderlessTable slds-no-cell-focus">
+                            <lightning-datatable
+                                key-field="Id" 
+                                data={currentPageData} 
+                                columns={columns}
+                                class="slds-max-medium-table_stacked-horizontal" 
+                                hide-checkbox-column={hideCheckboxColumn}
+                                onrowaction={onClickRowAction} 
+                                sorted-by={sortBy} 
+                                sorted-direction={sortDirection}  
+                                show-row-number-column={enableRowNumber}
+                                onsort={handleSortdata}  
+                                onrowselection={handleRowSelection} 
+                                selected-rows={selection}  
+                                data-id="datarow"
+                                hide-border="true"
+                                resize-column-disabled>
+                            </lightning-datatable>
+                        </div>
+                    </template>
+    
+                    <template if:true={emptymessage}>
+                        <template if:true={useCustomEmptyMessage}>
+                            <h3 class="slds-text-align_center no-available-data">
+                                {customEmptyMessageLabel}
+                            </h3>
+                        </template>
+                        <template if:false={useCustomEmptyMessage}>
+                            <h3 class="slds-text-align_center no-available-data">
+                                {label.noDataAvailable}
+                            </h3>
+                        </template>
+                    </template>
+            
+                    <template if:true ={isPeginationVisible}> 
+                        <div class="slds-grid slds-gutters data-table-footer">
+                            <div class="slds-col slds-size_2-of-8 slds-float_left viewperpage">
+                                {label.viewingLbl} {startCount} - {endCount} {label.ofLbl} {totalRecords}
+                            </div> 
+                            <div class="slds-col slds-large-size_4-of-8 cGC_CC_DataTable_Pagination">
+                                <div class="pagination">
+                                    <template if:true={hasPrev}>
+                                        <button class="slds-button slds-button_neutral" onclick={onPrev}>
+                                            <lightning-icon icon-name='utility:chevronleft' variant="neutral"
+                                                class="pagination-left" size='x-small'>
+                                            </lightning-icon>
+                                        </button>
+                                    </template>
+                                    <template if:false={hasPrev}>
+                                        <button disabled class="slds-button slds-button_neutral" onclick={onPrev}>
+                                            <lightning-icon icon-name='utility:chevronleft' variant="neutral"
+                                                class="pagination-left" size='x-small'>
+                                            </lightning-icon>
+                                        </button>
+                                    </template>
+                                    <template for:each={totalpages} for:item="pageNumber">
+                                        <button data-id={pageNumber} key={pageNumber} onclick={onPageClick} class="slds-button slds-button_neutral">{pageNumber}</button>
+                                    </template>
+                                    <template if:true={hasNext}>
+                                        <button class="slds-button slds-button_neutral" onclick={onNext}>
+                                            <lightning-icon icon-name='utility:chevronright' variant="neutral"
+                                                class="pagination-right" size='x-small'>
+                                            </lightning-icon>
+                                        </button>
+                                    </template>
+                                    <template if:false={hasNext}>
+                                        <button disabled class="slds-button slds-button_neutral" onclick={onNext}>
+                                            <lightning-icon icon-name='utility:chevronright' variant="neutral"
+                                                class="pagination-right" size='x-small'>
+                                            </lightning-icon>
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+                            <div class="slds-col slds-size_2-of-8 slds-text-align_right showpage">
+                                <span><b>{label.showLbl}</b></span>
+                                <span class="pagecount">
+                                    <select class="showpagecount" onchange={updatePageSize}>
+                                        <option key={defaultPage} value={defaultPage} selected="selected">5</option>
+                                        <template for:each={options} for:item="item">
+                                            <option key={item.value} value={item.value}>{item.label}</option>
+                                        </template>
+                                    </select>
+                                </span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+        <template if:true={isBigHeaderRequired}>
+            <div class="slds-grid slds-wrap slds-tabs_card data-table-custom cGC_CC_DataTable data-generic-table-trans">
+                <div class="slds-col slds-size_1-of-1 data-table-body">
+                    <template if:false ={trackSpin}> 
+                        <lightning-spinner  size="small">
+                            </lightning-spinner>
+                    </template>
+
+                    <template if:true={useCustomDataTypes}>
+                        <c-gc-_-c-p-c-_-custom-data-types
+                            key-field="Id" data={currentPageData} columns={columns}
+                            class="slds-max-medium-table_stacked-horizontal" hide-checkbox-column={hideCheckboxColumn}
+                            onrowaction={onClickRowAction} sorted-by={sortBy} sorted-direction={sortDirection} show-row-number-column={enableRowNumber}
+                            onsort={handleSortdata} onrowselection={handleRowSelection} selected-rows={selection}  data-id="datarow">
+                        </c-gc-_-c-p-c-_-custom-data-types>
+                    </template>
+
+                    <template if:false={useCustomDataTypes}>
+                        <div class="borderlessTable slds-no-cell-focus">
+                            <lightning-datatable
+                                key-field="Id" 
+                                data={currentPageData} 
+                                columns={columns}
+                                class="slds-max-medium-table_stacked-horizontal" 
+                                hide-checkbox-column={hideCheckboxColumn}
+                                onrowaction={onClickRowAction} 
+                                sorted-by={sortBy} 
+                                sorted-direction={sortDirection} 
+                                show-row-number-column={enableRowNumber}
+                                onsort={handleSortdata} 
+                                onrowselection={handleRowSelection} 
+                                selected-rows={selection}  
+                                data-id="datarow"
+                                hide-border="true"
+                                resize-column-disabled>
+                            </lightning-datatable>
+                        </div>
+                    </template>
+
+                    <template if:true={emptymessage}>
+                        <template if:true={useCustomEmptyMessage}>
+                            <h3 class="slds-text-align_center no-available-data">
+                                {customEmptyMessageLabel}
+                            </h3>
+                        </template>
+                        <template if:false={useCustomEmptyMessage}>
+                            <h3 class="slds-text-align_center no-available-data">
+                                {label.noDataAvailable}
+                            </h3>
+                        </template>
+                    </template>
+
+                    <template if:true ={isPeginationVisible}> 
+                        <div class="slds-grid slds-gutters data-table-footer">
+                            <div class="slds-col slds-size_2-of-8 slds-float_left viewperpage">
+                                {label.viewingLbl} {startCount} - {endCount} {label.ofLbl} {totalRecords}
+                            </div>
+                            <!-- US:41354 - Pagination alignment to footer -->
+                            <div class="slds-col slds-large-size_4-of-8 cGC_CC_DataTable_Pagination">
+                                <div class="pagination">
+                                    <template if:true={hasPrev}>
+                                        <button class="slds-button slds-button_neutral" onclick={onPrev}>
+                                            <lightning-icon icon-name='utility:chevronleft' variant="neutral"
+                                                class="pagination-left" size='x-small'>
+                                            </lightning-icon>
+                                        </button>
+                                    </template>
+                                    <template if:false={hasPrev}>
+                                        <button disabled class="slds-button slds-button_neutral" onclick={onPrev}>
+                                            <lightning-icon icon-name='utility:chevronleft' variant="neutral"
+                                                class="pagination-left" size='x-small'>
+                                            </lightning-icon>
+                                        </button>
+                                    </template>
+                                    <template for:each={totalpages} for:item="pageNumber">
+                                        <button data-id={pageNumber} key={pageNumber} onclick={onPageClick} class="slds-button slds-button_neutral">{pageNumber}</button>
+                                    </template>
+                                    <template if:true={hasNext}>
+                                        <button class="slds-button slds-button_neutral" onclick={onNext}>
+                                            <lightning-icon icon-name='utility:chevronright' variant="neutral"
+                                                class="pagination-right" size='x-small'>
+                                            </lightning-icon>
+                                        </button>
+                                    </template>
+                                    <template if:false={hasNext}>
+                                        <button disabled class="slds-button slds-button_neutral" onclick={onNext}>
+                                            <lightning-icon icon-name='utility:chevronright' variant="neutral"
+                                                class="pagination-right" size='x-small'>
+                                            </lightning-icon>
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+                            <!-- US:41354 - Added showpage css class for the right aligned footer-->
+                            <div class="slds-col slds-size_2-of-8 slds-text-align_right showpage">
+                                <span><b>{label.showLbl}</b></span>
+                                <span class="pagecount">
+                                    <select class="showpagecount" onchange={updatePageSize}>
+                                        <option key={defaultPage} value={defaultPage} selected="selected">5</option>
+                                        <template for:each={options} for:item="item">
+                                            <option key={item.value} value={item.value}>{item.label}</option>
+                                        </template>
+                                    </select>
+                                </span>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

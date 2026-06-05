@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NABC_CR_Direct_Debit_Open_Cases</fullName>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>Source_Database__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Date_Due__c</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>Age_Of_Case__c</columns>
+    <columns>Case_Age_Days__c</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Cash Apps Instructions</value>
+    </filters>
+    <filters>
+        <field>Sub_Type__c</field>
+        <operation>equals</operation>
+        <value>Direct Debit/WU – Direct Lending,Direct Debit/WU – US,Direct Debit – Canada,Direct Debit - Comm Acct,Direct Debit – US</value>
+    </filters>
+    <filters>
+        <field>Sub_Type_1__c</field>
+        <operation>equals</operation>
+        <value>DD Authorization Form,DD Cancellation Form</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open,On Hold,Escalated,Pending</value>
+    </filters>
+    <label>NABC CR Direct Debit Open Cases</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

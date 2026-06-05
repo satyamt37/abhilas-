@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_New_Unless_Policy_Issued</fullName>
+    <active>true</active>
+    <description>Prevents the creation of new Coverage records if the parent Policy is not in a Status of Issued</description>
+    <errorConditionFormula>AND(
+    ISNEW(),
+    NOT(ISPICKVAL(Participant_Policy__r.Status__c,&quot;Issued&quot;))
+)</errorConditionFormula>
+    <errorMessage>Coverage records can not be created before the Policy is set to a Status of &quot;Issued&quot;</errorMessage>
+</ValidationRule>

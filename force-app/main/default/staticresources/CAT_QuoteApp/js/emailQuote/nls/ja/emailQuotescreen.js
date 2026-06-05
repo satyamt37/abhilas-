@@ -1,0 +1,1 @@
+define({lblEmailQuote:"見積りをメール送信する",lblcustfirstname:"コンタクト先の名",lblcustlastname:"連絡先の姓",lblcustemail:"顧客のEメールアドレス",lbldealeremail:"ディーラー Eメールアドレス",lbladditionalemail:"追加EメールID",lblAdditionalNotes:"その他のメモ",lblLanguage:"Send Quote Letter in",btnSendEmail:"Eメールを送信",congratulationsTxt:"送付メール",lblEmailSent:"宛先にメールを送信しました",btnAccountDetails:"アカウント詳細",btnHome:"ホーム"});

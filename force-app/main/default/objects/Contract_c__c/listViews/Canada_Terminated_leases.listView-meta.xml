@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Canada_Terminated_leases</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
+    <columns>Contract_Status__c</columns>
+    <columns>Product_Description__c</columns>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Residual__c</columns>
+    <columns>Option_Balloon__c</columns>
+    <columns>Net_Investment_After_Write_Down__c</columns>
+    <columns>Active_Assets__c</columns>
+    <columns>Profit_Center_Code__c</columns>
+    <columns>Termination_Date__c</columns>
+    <columns>DealerName__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>CA_CFSL_OU,CA_CFSLU_OU</value>
+    </filters>
+    <filters>
+        <field>Contract_Status__c</field>
+        <operation>equals</operation>
+        <value>EXPIRED,TERMINATED,ASSUMED</value>
+    </filters>
+    <filters>
+        <field>Termination_Date__c</field>
+        <operation>equals</operation>
+        <value>THIS_YEAR</value>
+    </filters>
+    <filters>
+        <field>Profit_Center_Code__c</field>
+        <operation>equals</operation>
+        <value>030 CANADA,03H Canada Syndicated</value>
+    </filters>
+    <label>Canada - EXPIRED/TERMINATED</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>CAEast</role>
+        <role>CAWest</role>
+        <role>Canada</role>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,60 @@
+<template>
+  <template if:true={isLoaded} >
+    <div
+      class="slds-p-right_xx-large slds-m-top_medium">
+      <h4 class="mainTitleClass">
+      {labels.contractsPromoFirstMainHeading}
+      </h4>
+    </div>
+    <div
+      class="slds-p-bottom_medium slds-p-right_xx-large slds-m-top_medium">
+      <h5 class="slds-text-heading_small">
+        {labels.contractsPromoFirstSubHeading}
+      </h5>
+    </div>
+    
+    
+      <div class="slds-clearfix">
+        <div class="slds-float_right slds-p-right_xx-large">
+        <lightning-button  variant="brand" 
+        onclick={redirectToAddAccountsPage}
+        label={labels.contractsPromoButtonLinkYourAccount} 
+        title={labels.contractsPromoButtonLinkYourAccount} 
+        class=""
+        > </lightning-button>
+        </div>
+  </div>
+  <div
+      class="slds-p-right_xx-large slds-m-top_medium">
+      <h4 class="mainTitleClass">
+        {labels.contractsPromoSecondMainHeading} 
+      </h4>
+    </div>
+    <div
+      class="slds-p-bottom_medium slds-p-right_xx-large slds-m-top_medium">
+      <h5 class="slds-text-heading_small">
+        {labels.contractsPromoSecondSubHeading1} 
+    </h5>
+    <h5 class="slds-m-top_medium slds-text-heading_small">
+      {labels.contractsPromoSecondSubHeading2} 
+      </h5>
+    </div>
+    <div class="slds-clearfix">
+      <div class="slds-float_right slds-p-right_xx-large">
+        
+ 
+        <lightning-button  variant="" 
+        onclick={redirectpage}
+        label={labels.contractsPromoButtonViewYourOptions}  
+        title={labels.contractsPromoButtonViewYourOptions}  
+        class="slds-m-left_x-small custom-p-cls"
+        > </lightning-button>
+       
+    
+  </div>
+  </div>
+</template>
+  <template if:false={isLoaded} class="slds-is-relative">
+    <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+  </template>
+</template>

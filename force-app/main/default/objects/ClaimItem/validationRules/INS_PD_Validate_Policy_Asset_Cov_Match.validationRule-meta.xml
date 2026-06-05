@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INS_PD_Validate_Policy_Asset_Cov_Match</fullName>
+    <active>true</active>
+    <description>This rule ensures that when populated, the Insurance Policy Asset matches the Claim&apos;s Policy, and any selected Coverage is linked to that Asset.</description>
+    <errorConditionFormula>AND(
+   !$Setup.INS_Application_Settings__c.INS_Disable_Mandatory_Validation_VR__c,
+   RecordType.DeveloperName = 
+   TRIM($CustomMetadata.INS_Application_Defaults__mdt.INS_PD_CLM_Item_RT_Dev_Name.INS_Short_Text_Value__c),
+   OR(
+      ISNEW(),
+      ISCHANGED(InsurancePolicyAssetId),
+      ISCHANGED(InsurancePolicyCoverageId)
+   ),
+   OR(
+      AND(
+         NOT(ISBLANK(InsurancePolicyAssetId)),
+         NOT(ISBLANK(Claim.PolicyNumberId)),
+          InsurancePolicyAsset.InsurancePolicyId != Claim.PolicyNumberId
+      ),
+      AND(
+         NOT(ISBLANK(InsurancePolicyCoverageId)),
+         NOT(ISBLANK(InsurancePolicyAssetId)),
+         InsurancePolicyAssetId != InsurancePolicyCoverage.InsurancePolicyAssetId 
+      )
+   )
+)</errorConditionFormula>
+    <errorMessage>Please ensure the selected Policy Asset belongs to the same Policy as the Claim, and that any selected Policy Coverage is linked to that Asset.</errorMessage>
+</ValidationRule>

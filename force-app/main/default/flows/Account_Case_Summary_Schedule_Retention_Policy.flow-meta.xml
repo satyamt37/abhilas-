@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_Case_Summary_Expired</name>
+        <label>Check Case Summary Expired</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Check_UCV_Summary_Expired</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Expired</defaultConnectorLabel>
+        <rules>
+            <name>Case_Summary_Is_Expired</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fCaseSummaryExpired</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Clear_Case_Summary</targetReference>
+            </connector>
+            <label>Case Summary Is Expired</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_UCV_Summary_Expired</name>
+        <label>Check UCV Summary Expired</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Not Expired</defaultConnectorLabel>
+        <rules>
+            <name>UCV_Summary_Is_Expired</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fUCVSummaryExpired</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Clear_UCV_Summary</targetReference>
+            </connector>
+            <label>UCV Summary Is Expired</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>fCaseSummaryExpired</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(ISBLANK({!$Record.Summary_Last_Generated__c}), false, NOW() - {!$Record.Summary_Last_Generated__c} &gt;= 1)</expression>
+    </formulas>
+    <formulas>
+        <name>fUCVSummaryExpired</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(ISBLANK({!$Record.UCV_Summary_Last_Generated__c}), false, NOW() - {!$Record.UCV_Summary_Last_Generated__c} &gt;= 1)</expression>
+    </formulas>
+    <interviewLabel>Account Summary Retention Policy {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Account Summary Retention Policy</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Clear_Case_Summary</name>
+        <label>Clear Case Summary</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_UCV_Summary_Expired</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Account_Summary__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Summary_Last_Generated__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Clear_UCV_Summary</name>
+        <label>Clear UCV Summary</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>UCV_Summary_Last_Generated__c</field>
+        </inputAssignments>
+        <inputAssignments>
+            <field>UCV_Summary__c</field>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Case_Summary_Expired</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Summary_Last_Generated__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>UCV_Summary_Last_Generated__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2026-02-27</startDate>
+            <startTime>00:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

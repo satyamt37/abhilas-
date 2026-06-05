@@ -1,0 +1,96 @@
+<!--CPC Project Sprint 1-->
+<template lwc:render-mode='light'>
+  <article class="slds-card" style="border: 0;">
+    <!-- Tittle and Action's Buttons -->
+    <div class="slds-card__header" style="padding-left: 0px; padding-right: 0px;">
+      <div class="slds-grid slds-gutters" style="padding-top: 10px; border:0; border-bottom: 2px #ffcc00; border-style: solid; padding-bottom: 10px; margin-left: 5px; margin-right: 5px;">
+        <div class="slds-col slds-size_3-of-4" style="padding-left: 0;">
+          <span style="color: black !important; font-size: 22px !important; text-transform: uppercase;">
+            <strong> {labels.GC_CPC_ProgramSummaryTitle} </strong>
+          </span>
+        </div>
+        <div class="slds-col slds-size_1-of-4" style="text-align: end; padding-right: 0;">
+          <button data-id="view-all-button" class="view-all-button slds-button slds-button_outline-brand" onclick={onClickViewAll}>{labels.GC_CPC_ProgramSummaryViewAllButton}</button>
+        </div>
+      </div>
+      <div class="slds-grid slds-gutters" style="padding-top: 10px; margin-left: 5px; margin-right: 5px;">
+        <div class="slds-col slds-size_3-of-4" style="padding-left: 0;">
+          <template if:true={noProgramNumber}>
+            <span>{programsData.programName} - {labels.GC_CPC_ProgramSummaryNonData} </span>
+          </template>
+          <template if:false={noProgramNumber}>
+            <span>{programsData.programName} - {programsData.programNumber} </span>
+          </template>
+        </div>
+        <div class="slds-col slds-size_1-of-4" style="text-align: end; padding-right: 0;">
+          <button data-id="new-order-button" class="new-order-button slds-button slds-button_brand" onclick={onClickNewOrder}>{labels.GC_CPC_ProgramSummaryNewOrder}</button>
+        </div>
+      </div>
+    </div>
+    <!-- Program Summary Data -->
+    <div class="slds-card__body slds-card__body_inner" style="padding-left: 0px; padding-right: 0px;">
+      <div class="program-data-card slds-grid slds-gutters" style="padding-left: 5px; padding-right: 15px;">
+       
+        <!-- Total Amount Issued Chart -->
+        <div class="charts slds-col">
+          <span>
+            <strong> {labels.GC_CPC_ProgramSummaryAmmountIssued} </strong>
+          </span>
+          <br>
+          <p>
+            {labels.GC_CPC_ProgramSummaryAllTimeHelpText}
+          </p>
+          <br>
+          <span class="slds-align_absolute-center" style="font-size: 20px;">
+            {labels.GC_CPC_ProgramSummaryCurrencyHelpText} {programsData.amountIssued}
+          </span>
+        </div>
+
+        <!-- Total Amount Spent Chart -->
+        <div class="charts slds-col">
+          <span>
+            <strong> {labels.GC_CPC_ProgramSummaryAmmountSpent} </strong>
+          </span>
+          <br>
+          <p>
+            {labels.GC_CPC_ProgramSummaryAllTimeHelpText}
+          </p>
+          <br>
+          <span class="slds-align_absolute-center" style="font-size: 20px;">
+            {labels.GC_CPC_ProgramSummaryCurrencyHelpText} {programsData.amountSpent}
+          </span>
+        </div>
+
+        <!-- Total Unused Credits Chart -->
+        <div class="charts slds-col">
+          <span>
+            <Strong> {labels.GC_CPC_ProgramSummaryTotalUnusedCredits} </Strong>
+          </span>
+          <br>
+          <p>
+            {labels.GC_CPC_ProgramSummaryActiveCertificatesHelpText}
+          </p>
+          <br>
+          <span class="slds-align_absolute-center" style="font-size: 20px;">
+            {labels.GC_CPC_ProgramSummaryCurrencyHelpText} {programsData.amountRemaining}
+          </span>
+        </div>
+
+        <!-- Total Amount Expired Chart -->
+        <div class="charts slds-col">
+          <span>
+            <strong> {labels.GC_CPC_ProgramSummaryTotalAmountExpiring} </strong>
+          </span>
+          <p>
+            {labels.GC_CPC_ProgramSummaryNextDaysHelpText}
+          </p>
+          <br>
+          <span class="slds-align_absolute-center" style="font-size: 20px;">
+            {labels.GC_CPC_ProgramSummaryCurrencyHelpText} {programsData.amountExpiring}
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </article>
+</template>

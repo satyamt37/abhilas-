@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>StatusCapturingError</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+
+($Profile.Name &lt;&gt; &quot;System Administrator&quot;),
+($Profile.Name &lt;&gt; &quot;FPD-Integration User&quot;),
+($Profile.Name &lt;&gt; &quot;Third Party Integration User&quot;),
+
+OR(
+
+AND(NOT(ISCHANGED(Batch_Status__c)),ISPICKVAL(Batch_Status__c, &quot;Capturing&quot;)),
+
+AND(ISCHANGED(Batch_Status__c),ISPICKVAL(PRIORVALUE(Batch_Status__c),&quot;Capturing&quot;))
+
+)
+
+)</errorConditionFormula>
+    <errorMessage>you can&apos;t modify record in capturing status</errorMessage>
+</ValidationRule>

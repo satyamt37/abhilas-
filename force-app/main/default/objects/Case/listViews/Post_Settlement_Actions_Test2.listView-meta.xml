@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Post_Settlement_Actions_Test2</fullName>
+    <booleanFilter>(1 AND 3 AND 4 AND 5) OR (1 and 2 and 3 and 5)</booleanFilter>
+    <columns>Date_Due__c</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>Amount_Due__c</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Source_Database__c</columns>
+    <columns>RM_Transaction_Decision_Type__c</columns>
+    <columns>Age_Of_Case__c</columns>
+    <columns>CASES.STATUS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Contract Modification,Payoff</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>Australia,New Zealand</value>
+    </filters>
+    <filters>
+        <field>Sub_Type_1__c</field>
+        <operation>equals</operation>
+        <value>Due Date Change</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>equals</operation>
+        <value>Australia Customer Service,Australia ccc</value>
+    </filters>
+    <label>Post Settlement Actions - Test2</label>
+</ListView>

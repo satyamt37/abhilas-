@@ -1,0 +1,986 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Line_of_Credit</fullName>
+    <active>true</active>
+    <description>Use this credit app for a line of credit that would be used for future equipment financing needs (See Credit App).</description>
+    <label>Line of Credit</label>
+    <picklistValues>
+        <picklist>CPF_Industry_Sub_Type__c</picklist>
+        <values>
+            <fullName>01 - Fishing - Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>02 - Tow%26Tug%28sup svcs not AHT%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>03 - Other Passenger Vessel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 - P%2FC Wholesale</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>11 - P%2FC Retail-Prod %28%3C80%27%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>13 - Gaming</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>14 - Fishing - Shrimp</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>16 - Fishing - Crab</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>17 - Fishing - Tuna</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>18 - Fishing - Finfish</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>19 - Fishing - Lobster</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>20 - Fish - Other Shellfish</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>21 - Fast Ferry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>22 - Dinner %26%2For Sightseeing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>23 - Barge %28support services%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>24 - Oil Work Boat - Crew</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25 - Ocean - Container</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>26 - Oil Work Boat - Supply</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>27 - Oil Workboat-Anchor Handl</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>28 - Other Work Boat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>29 - Ocean - Bulk %26 Dry Cargo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>30 - Ocean %28only%29 - Tow %26 Tug</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>31 - Ocean-Barge%28incl self pr</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>32 - Ocean - Other Cargo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>33 - Inland %28only%29 - Tow %26 Tug</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>34 - Inland-Barge%28incl self pr</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>35 - Inland - Ocean</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>36 - Inland - Bulk %26 Dry Cargo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>37 - Inland - Other Cargo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>38 - Government - All</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>39 - Dredge - All</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>40 - Conventional Ferry %3E49px</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>41 - P%2FC Charter %28not fishing%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>42 - Dive Boats</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>43 - Commercial Sport Fish</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>44 - P%2FC Retail-Custom %28%3E80%27%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>45 - Ocean - Multipurpose Con</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>46 - Ocean - Tankers</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>47 - Oil Work Boat - Liftboat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>48 - Industrial Engine</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5 - Gen Sets - Cogeneration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>50 - Gen Sets-Epg Primary Pwr</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>51 - Gen Set-Epg Standby Power</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>52 - Gen Set-Epg-Peak Shaving</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>53 - Gen Set-Petroleum%2FOil%26Gas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>54 - Gen Set - Landfill</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>55 - OEM - Cat Content</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>56 - OEM - No Cat Content</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>57 - Solar Turbines</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>58 - Inventory Financing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>59 - Rental Fleet Financing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>70 - Ocean - Prod%2FChem %28US Tan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>71 - Ocean - Tug %28US Tanker Pr</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>72 - Inland - Tug %28US Tanker P</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>73 - Ocean - Barge %28US Tanker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>74 - Inland - Barge %28US Tanker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>75 - Ocean - ATB%2FITB %28US Tanke</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>86 - Natural Gas Storage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>87 - Midstream Energy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>88 - Onshore Drilling</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>89 - Offshore Drilling</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>90 - Wrkovr Rigs %26 Oil Fld Svc</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>91 - Compression</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>92 - Drill Rigs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>93 - Well Service Rigs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>94 - Gas Storage</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>98 - Marine Whsl%2FInventory</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>99 - Non-Marine Whsl%2FInventory</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>CPF_Industry_Type__c</picklist>
+        <values>
+            <fullName>Cargo Inland</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cargo Ocean</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Dealer Financing</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dredge</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Electric Power</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Fish Boat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Industrial OEM</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Passenger Vessel</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Petroleum</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pleasure Craft%2F Personal Use</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Work Boat</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Country__c</picklist>
+        <values>
+            <fullName>ANGUILLA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ANTIGUA-BARBUDA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ARMENIA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ARUBA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AUSTRALIA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>AZERBAIJAN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BELARUS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BOUVET ISLAND</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BRIT IND OCN TR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BRUNEI DARUSS%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>BULGARIA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CAPE VERDE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CHRISTMAS IS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>COCOS ISLANDS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>COMOROS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CONGO%2C DEM REP%2E</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>COOK ISLANDS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CUBA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Canada</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>China</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DENMARK</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DJIBOUTI</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DOMINICA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EAST TIMOR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>EQUATOR%2E GUINEA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ESTONIA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ETHIOPIA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FAEROE ISLANDS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FALKLAND IS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FINLAND</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>FRANCE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GREENLAND</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HONG KONG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ICELAND</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IRAQ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IRELAND</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Japan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KOREA%2C NORTH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>KOREA%2C SOUTH</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LUXEMBOURG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MALDIVES</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NETHERLANDS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NEW ZEALAND</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NORFOLK ISLAND</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NORWAY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PHILIPPINES</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RUSSIA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SAINT LUCIA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SAMOA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SCOTLAND</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SOMALIA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ST%2E HELENA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SWEDEN</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>TURKEY</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UNITED ARAB EMIRATES</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>US</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>UZBEKISTAN</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Disaster__c</picklist>
+        <values>
+            <fullName>Fall 2007 California Wildfires</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GOZ</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hurricane Isaac</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hurricane Katrina</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hurricane Rita</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hurricane Sandy</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hurricane%3A 2008</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Logging Letter</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Middle TN Flood 2010</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Division__c</picklist>
+        <values>
+            <fullName>AMF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CA - CREDIT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CA - OPERATIONS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CA-EAST</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CA-WEST</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CBC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CBC - CREDIT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFCS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFSL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CFSLU</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CHARLOTTE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CREDIT - RETAIL CENTRAL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CUSTOMER RELATIONS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DOCUMENT SERVICES</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GPF</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GPF - Americas</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GPF - EAME</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HOUSTON</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MINING - US</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SALES SUPPORT</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>FE_Credit_App_Region__c</picklist>
+        <values>
+            <fullName>CA-EAST</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CA-POWER FINANCE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CA-WEST</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>CHARLOTTE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>DENVER</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GMF-EAST</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>GMF-WEST</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HARRISBURG</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HOUSTON</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>INDIANAPOLIS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>JACKSONVILLE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LOS ANGELES</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>MINNEAPOLIS</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NASHVILLE</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>PEORIA</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>SEATTLE</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Finance_Type__c</picklist>
+        <values>
+            <fullName>CSC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Cat Value Option</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Constr Loan %26 Term Fin Lease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Constr Loan %26 Term Loan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Constr Loan %26 Term Tax%2FOpLease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Constr Loan Only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finance Lease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Floorplan</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Governmental</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>ISC</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LTR with FMV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Non-Standard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Operating Lease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Promissory Note</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RRR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Split Trac Lease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Syndication</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Term Loan Only</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Trac Lease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wholesale</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Flag_Registration__c</picklist>
+        <values>
+            <fullName>USA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Industry_Type__c</picklist>
+        <values>
+            <fullName>Agriculture</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Direct</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engines</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Forestry</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>General</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>General Construction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Governmental</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Heavy Construction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Heavy Equipment</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marine</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Petroleum</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pipeline</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Power</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RENT-TRUE RENT%2FRENTTOSELL</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>RENTAL-CAPTIVE%2FEQUIP HOLD</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rental Yard</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wholesale</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>LOC_Decision__c</picklist>
+        <values>
+            <fullName>Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Dead</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Declined</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Lien_search_Required__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Secretary_of_State__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inactive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Source_System__c</picklist>
+        <values>
+            <fullName>FinancExpress</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Infolease</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manual</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

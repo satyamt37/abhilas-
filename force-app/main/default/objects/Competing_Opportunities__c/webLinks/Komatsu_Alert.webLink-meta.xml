@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Komatsu_Alert</fullName>
+    <availability>online</availability>
+    <description>Used to execute the Komatsu email alert workflow.</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Komatsu Alert</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/24.0/connection.js&quot;)}
+
+var CO = new sforce.SObject(&quot;Competing_Opportunities__c&quot;);
+if ({!CONTAINS(Competing_Opportunities__c.Trimmed_Competitor_Name__c , &quot;Komatsu&quot;)})
+{     
+     CO.id = &quot;{!Competing_Opportunities__c.Id}&quot;;
+     CO.Strategic_Competitor__c = &quot;TRUE&quot;; 
+     var result = sforce.connection.update([CO]);
+
+         if (result[0].getBoolean(&quot;success&quot;))
+         {
+            // Refresh window
+             window.location.reload();
+         }
+         else
+         {
+         alert(&quot;The CloseDate for the associated Opportunity must be later than today.&quot;);
+         };
+}else
+{
+    alert(&quot;This record does not meet the criteria for triggering this alert.  Alerts are only triggered for Opportunities competing with Komatsu.&quot;);
+}</url>
+</WebLink>

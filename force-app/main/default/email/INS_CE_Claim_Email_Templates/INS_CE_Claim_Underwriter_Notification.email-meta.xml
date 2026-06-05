@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email to be sent to the Underwriting team when the claim is assigned.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>INS_CAT_Insurance</letterhead>
+    <name>PD Claim Underwriter Notification</name>
+    <style>formalLetter</style>
+    <subject>New Claim Notification: Reference Number: {!Claim.Name}</subject>
+    <textOnly>Claim Number: {!Claim.Name} has been assigned to the Underwriting Queue for review. Please log in to the system or click on the link below to view the record and take the necessary action.
+
+{!Claim.Link}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

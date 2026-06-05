@@ -1,0 +1,15 @@
+<apex:page standardController="Attachment__c" extensions="FN_ViewDocumentController" action="{!downloadFileFromServer}">
+    <apex:form >
+        <apex:pageBlock Title="Attachment Detail">
+            <apex:pageMessages />
+            <apex:pageBlockSection rendered="{!FNdocReceived}" columns="1">
+            	<apex:outputField value="{!Attachment__c.Document_UploadedBy__c}" />
+                <apex:outputField value="{!Attachment__c.Name}" />
+                <apex:outputField value="{!Attachment__c.Description__c}" />
+                <apex:outputField value="{!Attachment__c.createddate}"/>
+                <apex:outputLink value="{!URLFOR($Action.Document.Download,SFDocId)}" onclick="DeleteDocCache()">{!$Label.FN_View_Document}</apex:outputLink>
+                <apex:actionFunction name="DeleteDocCache" action="{!DeleteDcoumentCache}"/>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+        </apex:form> 
+</apex:page>

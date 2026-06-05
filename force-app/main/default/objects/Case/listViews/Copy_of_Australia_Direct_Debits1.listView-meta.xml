@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Copy_of_Australia_Direct_Debits1</fullName>
+    <booleanFilter>3 AND 1 AND 2 AND 4</booleanFilter>
+    <columns>Date_Due__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>Sub_Type_1__c</columns>
+    <columns>Months_Due__c</columns>
+    <columns>Amount_Due__c</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.STATUS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Cash Apps Instructions</value>
+    </filters>
+    <filters>
+        <field>CASES.CURRENCY_ISO_CODE</field>
+        <operation>equals</operation>
+        <value>AUD</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>contains</operation>
+        <value>Open</value>
+    </filters>
+    <filters>
+        <field>CREATEDBY_USER.ALIAS</field>
+        <operation>notContain</operation>
+        <value>ncaus</value>
+    </filters>
+    <label>Copy of Australia - Direct Debits</label>
+</ListView>

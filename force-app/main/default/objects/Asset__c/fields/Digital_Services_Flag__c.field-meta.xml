@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Digital_Services_Flag__c</fullName>
+    <description>This formula checkbox will be checked if the Digital Services field matches with the Digital Subscription field requirements for a given Product Link device.</description>
+    <formula>IF(
+OR(
+AND(
+UPPER(Digital_Services__c) = &quot;CONNECT&quot;,
+OR(
+UPPER(Digital_Subscription__c) = &quot;CONNECT&quot;,
+UPPER(Digital_Subscription__c) = &quot;CONNECTPRO&quot;,
+UPPER(Digital_Subscription__c) = &quot;PERFORMANCE&quot;,
+UPPER(Digital_Subscription__c) = &quot;PERFORMANCEPRO&quot;
+)
+),
+AND(
+UPPER(Digital_Services__c) = &quot;CONNECTPRO&quot;,
+OR(
+UPPER(Digital_Subscription__c) = &quot;CONNECTPRO&quot;,
+UPPER(Digital_Subscription__c) = &quot;PERFORMANCE&quot;,
+UPPER(Digital_Subscription__c) = &quot;PERFORMANCEPRO&quot;
+)
+),
+AND(
+UPPER(Digital_Services__c) = &quot;PERFORMANCE&quot;,
+OR(
+UPPER(Digital_Subscription__c) = &quot;PERFORMANCE&quot;,
+UPPER(Digital_Subscription__c) = &quot;PERFORMANCEPRO&quot;
+)
+),
+AND(
+UPPER(Digital_Services__c) = &quot;PERFORMANCEPRO&quot;,
+UPPER(Digital_Subscription__c) = &quot;PERFORMANCEPRO&quot;
+)
+),
+TRUE,
+FALSE
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Checked = Subscription satisfies CVA requirement
+Unchecked = Subscription does not satisfy CVA requirement</inlineHelpText>
+    <label>Digital Services Flag</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

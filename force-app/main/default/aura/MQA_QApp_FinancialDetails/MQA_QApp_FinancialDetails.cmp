@@ -1,0 +1,653 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    1/28/19
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 1/28/19     dbacher 
+ - 12/15/20    MBhagwat         US - 5837  Currency same as Quote Detail Page   
+ - 12/16/20    DKhamele			US - 5814  Align footer buttons to the right of the page
+ - 1/15/2021   dKhmele
+ -->
+<aura:component description="MQA_QApp_FinancialDetails" access="global">
+  <aura:attribute
+    name="quoteWrapper"
+    type="Object"
+    description="Wrapper object for Opp or Quote Template"
+  />
+  <aura:attribute name="quoteInputSettings" type="Object" />
+  <aura:attribute name="debugMode" type="Boolean" default="false" />
+
+  <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+  <aura:registerEvent
+    name="nextSection"
+    type="c:GC_CC_Progress_Stepper_Events"
+  />
+  <aura:registerEvent
+    name="cancelSection"
+    type="c:GC_CC_Progress_Stepper_Events"
+  />
+  <aura:registerEvent
+    name="calculateQuoteResult"
+    type="c:GC_CC_Progress_Stepper_Events"
+  />
+
+  <aura:registerEvent
+    name="previousSection"
+    type="c:GC_CC_Progress_Stepper_Events"
+  />
+
+  <!-- <h3 class="sub-section">{!$Label.c.MQA_BasicInputs}</h3> -->
+  <ul>
+    <li>
+      <lightning:accordion
+        aura:id="accordion"
+        allowMultipleSectionsOpen="true"
+        onsectiontoggle="{! c.handleSectionToggle }"
+        activeSectionName="basicInputs"
+      >
+        <lightning:accordionSection
+          name="basicInputs"
+          label="{!$Label.c.MQA_BasicInputs}"
+          class="accordion"
+        >
+          <div class="sub-body">
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.DownPayment, v.quoteInputSettings.DownPayment.visibleToUser)}"
+            >
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.DownPayment}"
+                inputValue="{!v.quoteWrapper.downPayment}"
+                isRequired="true"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.PartnershipLevel, v.quoteInputSettings.PartnershipLevel.visibleToUser)}"
+            >
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.PartnershipLevel}"
+                inputValue="{!v.quoteWrapper.partnershipLevel}"
+                isRequired="true"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.Term, v.quoteInputSettings.Term.visibleToUser)}"
+            >
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.Term}"
+                inputValue="{!v.quoteWrapper.termInMonths}"
+                isRequired="true"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.PaymentFrequency, v.quoteInputSettings.PaymentFrequency.visibleToUser)}"
+            >
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.PaymentFrequency}"
+                inputValue="{!v.quoteWrapper.paymentFrequency}"
+                isRequired="true"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.DealerVariance, v.quoteInputSettings.DealerVariance.visibleToUser)}"
+            >
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.DealerVariance}"
+                inputValue="{!v.quoteWrapper.dealerDiscount}"
+                isRequired="true"
+                aura:id="inputField"
+              />
+            </aura:if>
+          </div>
+        </lightning:accordionSection>
+        <!-- ===========================         Advanced Inputs ============================  -->
+        <lightning:accordionSection
+          name="advanceInputs"
+          label="{!$Label.c.MQA_AdvancedInputs}"
+          class="accordion"
+        >
+          <div class="sub-body">
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.SkipPayment, v.quoteInputSettings.SkipPayment.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:
+                  {!v.quoteInputSettings.skipMonthsPayment.fieldLabel}
+                  Type:{!v.quoteInputSettings.skipMonthsPayment.fieldType}
+                  Subtype:{!v.quoteInputSettings.skipMonthsPayment.fieldSubType}
+                </p>
+              </aura:if>
+
+              <!-- SKHAN - 5836 -->
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.SkipPayment}"
+                inputValue="{!v.quoteWrapper.skipMonthsPayment}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.EPP_ECS, v.quoteInputSettings.EPP_ECS.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:{!v.quoteInputSettings.EPP_ECS.fieldLabel} Type:
+                  "{!v.quoteInputSettings.EPP_ECS.fieldType}" Subtype:
+                  "{!v.quoteInputSettings.EPP_ECS.fieldSubType}"
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.EPP_ECS}"
+                inputValue="{!v.quoteWrapper.EPP_ESC}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.GracePeriod, v.quoteInputSettings.GracePeriod.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:> {!v.quoteInputSettings.GracePeriod.fieldLabel}
+                  Type:> {!v.quoteInputSettings.GracePeriod.fieldType} Subtype:>
+                  {!v.quoteInputSettings.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.GracePeriod}"
+                inputValue="{!v.quoteWrapper.gracePeriod}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.TradeIn, v.quoteInputSettings.TradeIn.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:> {!v.quoteInputSettings.TradeIn.fieldLabel} Type:>
+                  {!v.quoteInputSettings.TradeIn.fieldType} Subtype:>
+                  {!v.quoteInputSettings.TradeIn.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.TradeIn}"
+                inputValue="{!v.quoteWrapper.tradeIn}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.TradeInPayoff, v.quoteInputSettings.TradeInPayoff.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:> {!v.quoteInputSettings.TradeInPayoff.fieldLabel}
+                  Type:> {!v.quoteInputSettings.TradeInPayoff.fieldType}
+                  Subtype:> {!v.quoteInputSettings.TradeInPayoff.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.TradeInPayoff}"
+                inputValue="{!v.quoteWrapper.tradeInPayoff}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.SkipPaymentInterestOnly, v.quoteInputSettings.SkipPaymentInterestOnly.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:>
+                  {!v.quoteInputSettings.SkipPaymentInterestOnly.fieldLabel}
+                  Type:>
+                  {!v.quoteInputSettings.SkipPaymentInterestOnly.fieldType}
+                  Subtype:>
+                  {!v.quoteInputSettings.SkipPaymentInterestOnly.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.SkipPaymentInterestOnly}"
+                inputValue="{!v.quoteWrapper.skipMonthsInterest}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.PhysicalDamageInsurance, v.quoteInputSettings.PhysicalDamageInsurance.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:>
+                  {!v.quoteInputSettings.PhysicalDamageInsurance.fieldLabel}
+                  Type:>
+                  {!v.quoteInputSettings.PhysicalDamageInsurance.fieldType}
+                  Subtype:>
+                  {!v.quoteInputSettings.PhysicalDamageInsurance.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.PhysicalDamageInsurance}"
+                inputValue="{!v.quoteWrapper.physicalDamageInsurance}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.Tax1, v.quoteInputSettings.Tax1.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:> {!v.quoteInputSettings.Tax1.fieldLabel} Type:>
+                  {!v.quoteInputSettings.Tax1.fieldType} Subtype:>
+                  {!v.quoteInputSettings.Tax1.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.Tax1}"
+                inputValue="{!v.quoteWrapper.tax1}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.Tax2, v.quoteInputSettings.Tax2.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:> {!v.quoteInputSettings.Tax2.fieldLabel} Type:>
+                  {!v.quoteInputSettings.Tax2.fieldType} Subtype:>
+                  {!v.quoteInputSettings.Tax2.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.Tax2}"
+                inputValue="{!v.quoteWrapper.tax2}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.Tax3, v.quoteInputSettings.Tax3.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:> {!v.quoteInputSettings.Tax3.fieldLabel} Type:>
+                  {!v.quoteInputSettings.Tax3.fieldType} Subtype:>
+                  {!v.quoteInputSettings.Tax3.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.Tax3}"
+                inputValue="{!v.quoteWrapper.tax3}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.AdditionalFees, v.quoteInputSettings.AdditionalFees.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:> {!v.quoteInputSettings.AdditionalFees.fieldLabel}
+                  Type:> {!v.quoteInputSettings.AdditionalFees.fieldType}
+                  Subtype:> {!v.quoteInputSettings.AdditionalFees.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.AdditionalFees}"
+                inputValue="{!v.quoteWrapper.additionalFees}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.AdditionalCosts, v.quoteInputSettings.AdditionalCosts.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:> {!v.quoteInputSettings.AdditionalCosts.fieldLabel}
+                  Type:> {!v.quoteInputSettings.AdditionalCosts.fieldType}
+                  Subtype:> {!v.quoteInputSettings.AdditionalCosts.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.AdditionalCosts}"
+                inputValue="{!v.quoteWrapper.additionalCosts}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.NonFinanceableFees, v.quoteInputSettings.NonFinanceableFees.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:>
+                  {!v.quoteInputSettings.NonFinanceableFees.fieldLabel} Type:>
+                  {!v.quoteInputSettings.NonFinanceableFees.fieldType} Subtype:>
+                  {!v.quoteInputSettings.NonFinanceableFees.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.NonFinanceableFees}"
+                inputValue="{!v.quoteWrapper.nonFinanceableFees}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.NonFinanceableCosts, v.quoteInputSettings.NonFinanceableCosts.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:>
+                  {!v.quoteInputSettings.NonFinanceableCosts.fieldLabel} Type:>
+                  {!v.quoteInputSettings.NonFinanceableCosts.fieldType}
+                  Subtype:>
+                  {!v.quoteInputSettings.NonFinanceableCosts.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.NonFinanceableCosts}"
+                inputValue="{!v.quoteWrapper.nonFinanceableCosts}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.DealerSpecificTax1, v.quoteInputSettings.DealerSpecificTax1.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:>
+                  {!v.quoteInputSettings.DealerSpecificTax1.fieldLabel}
+                  Type:>
+                  {!v.quoteInputSettings.DealerSpecificTax1.fieldType}
+                  Subtype:>
+                  {!v.quoteInputSettings.DealerSpecificTax1.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.DealerSpecificTax1}"
+                inputValue="{!v.quoteWrapper.dealerSpecificTax1}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.DealerSpecificTax2, v.quoteInputSettings.DealerSpecificTax2.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:>
+                  {!v.quoteInputSettings.DealerSpecificTax2.fieldLabel} Type:>
+                  {!v.quoteInputSettings.DealerSpecificTax2.fieldType} Subtype:>
+                  {!v.quoteInputSettings.DealerSpecificTax2.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.DealerSpecificTax2}"
+                inputValue="{!v.quoteWrapper.dealerSpecificTax2}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.DealerSpecificTax3, v.quoteInputSettings.DealerSpecificTax3.visibleToUser)}"
+            >
+              <aura:if isTrue="{!debugMode}">
+                <p>
+                  Rendering:>
+                  {!v.quoteInputSettings.DealerSpecificTax3.fieldLabel} Type:>
+                  {!v.quoteInputSettings.DealerSpecificTax3.DealerSpecificTax3.fieldType}
+                  Subtype:> {!v.quoteInputSettings.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.DealerSpecificTax3}"
+                inputValue="{!v.quoteWrapper.dealerSpecificTax3}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.DealerSpecificAdditionalFees, v.quoteInputSettings.DealerSpecificAdditionalFees.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:>
+                  {!v.quoteInputSettings.DealerSpecificAdditionalFees.fieldLabel}
+                  Type:>
+                  {!v.quoteInputSettings.DealerSpecificAdditionalFees.fieldType}
+                  Subtype:>
+                  {!v.quoteInputSettings.DealerSpecificAdditionalFees.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.DealerSpecificAdditionalFees}"
+                inputValue="{!v.quoteWrapper.dealerSpecificAdditionalFees}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.DealerSpecificAdditionalCosts, v.quoteInputSettings.DealerSpecificAdditionalCosts.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:>
+                  {!v.quoteInputSettings.DealerSpecificAdditionalCosts.fieldLabel}
+                  Type:>
+                  {!v.quoteInputSettings.DealerSpecificAdditionalCosts.fieldType}
+                  Subtype:>
+                  {!v.quoteInputSettings.DealerSpecificAdditionalCosts.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.DealerSpecificAdditionalCosts}"
+                inputValue="{!v.quoteWrapper.dealerSpecificAdditionalCosts}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.DealerSpecificNonFinanceableFees, v.quoteInputSettings.DealerSpecificNonFinanceableFees.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:>
+                  {!v.quoteInputSettings.DealerSpecificNonFinanceableFees.fieldLabel}
+                  Type:>
+                  {!v.quoteInputSettings.DealerSpecificNonFinanceableFees.fieldType}
+                  Subtype:>
+                  {!v.quoteInputSettings.DealerSpecificNonFinanceableFees.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.DealerSpecificNonFinanceableFees}"
+                inputValue="{!v.quoteWrapper.dealerSpecificNonFinanceableFees}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.DealerSpecificNonFinanceableCosts, v.quoteInputSettings.DealerSpecificNonFinanceableCosts.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:>
+                  {!v.quoteInputSettings.DealerSpecificNonFinanceableCosts.fieldLabel}
+                  Type:>
+                  {!v.quoteInputSettings.DealerSpecificNonFinanceableCosts.fieldType}
+                  Subtype:>
+                  {!v.quoteInputSettings.DealerSpecificNonFinanceableCosts.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.DealerSpecificNonFinanceableCosts}"
+                inputValue="{!v.quoteWrapper.dealerSpecificNonFinanceableCosts}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.NonFinancedTax1, v.quoteInputSettings.NonFinancedTax1.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:> {!v.quoteInputSettings.NonFinancedTax1.fieldLabel}
+                  Type:> {!v.quoteInputSettings.NonFinancedTax1.fieldType}
+                  Subtype:> {!v.quoteInputSettings.NonFinancedTax1.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.NonFinancedTax1}"
+                inputValue="{!v.quoteWrapper.nonFinancedTax1}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.NonFinancedTax2, v.quoteInputSettings.NonFinancedTax2.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:> {!v.quoteInputSettings.NonFinancedTax2.fieldLabel}
+                  Type:> {!v.quoteInputSettings.NonFinancedTax2.fieldType}
+                  Subtype:> {!v.quoteInputSettings.NonFinancedTax2.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.NonFinancedTax2}"
+                inputValue="{!v.quoteWrapper.nonFinancedTax2}"
+                aura:id="inputField"
+              />
+            </aura:if>
+            <!-- ================= Input Field =============== -->
+            <aura:if
+              isTrue="{!and(v.quoteInputSettings.NonFinancedFee2, v.quoteInputSettings.NonFinancedFee2.visibleToUser)}"
+            >
+              <aura:if isTrue="{!v.debugMode}">
+                <p>
+                  Rendering:> {!v.quoteInputSettings.NonFinancedFee2.fieldLabel}
+                  Type:> {!v.quoteInputSettings.NonFinancedFee2.fieldType}
+                  Subtype:> {!v.quoteInputSettings.NonFinancedFee2.fieldSubType}
+                </p>
+              </aura:if>
+
+              <c:MQA_QApp_FinancialDetails_DynamicInput
+                quoteWrapper="{!v.quoteWrapper}"
+                inputSettings="{!v.quoteInputSettings.NonFinancedFee2}"
+                inputValue="{!v.quoteWrapper.nonFinancedFee2}"
+                aura:id="inputField"
+              />
+            </aura:if>
+          </div>
+        </lightning:accordionSection>
+      </lightning:accordion>
+      <!-- === Changes done by Dinesh Khamele against user story #5814 on 12/16/2020 ===  -->
+    </li>
+    <li>
+      <br />
+      <br />
+      <lightning:layout horizontalAlign="end" class="slds-p-top_medium">
+        <lightning:layoutItem>
+          <div>
+ <lightning:button
+              label="{!$Label.c.MQA_Previous}"
+              onclick="{!c.previousSection}"
+              variant="neutral"
+            />
+            </div>
+          </lightning:layoutItem>
+        <lightning:layoutItem alignmentBump="left">
+            <div>
+ <lightning:button
+              label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+              onclick="{!c.cancelSection}"
+              variant="Brand-outline"
+            />
+
+            <lightning:button
+              label="{!$Label.c.GC_OCA_Button_Label_Next}"
+              onclick="{!c.nextSection}"
+              variant="brand"
+            />
+          </div>
+        </lightning:layoutItem>
+      </lightning:layout>
+    </li>
+  </ul>
+</aura:component>

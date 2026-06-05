@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Australia_Customer_Service_Case</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>CASES.ORIGIN</columns>
+    <columns>UPDATEDBY_USER.ALIAS</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>Total_Contracts_Added__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open,On Hold,Escalated,Approved,Pending</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.Customer_Service,Case.Customer_Services</value>
+    </filters>
+    <filters>
+        <field>Source_Database__c</field>
+        <operation>startsWith</operation>
+        <value>AU,NZ</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>notEqual</operation>
+        <value>Documents</value>
+    </filters>
+    <filters>
+        <field>Sub_Type__c</field>
+        <operation>notEqual</operation>
+        <value>Payment Relief</value>
+    </filters>
+    <filters>
+        <field>Sub_Type_1__c</field>
+        <operation>notEqual</operation>
+        <value>CFCA Balance Transfer,CFCA Payment Adjustment,CFCA Payment Relief – Mod,CFCA Program Adjustment,Contract Errors,Guarantor/Co-Debtor Release</value>
+    </filters>
+    <filters>
+        <field>FPD_Division__c</field>
+        <operation>notEqual</operation>
+        <value>Mining</value>
+    </filters>
+    <filters>
+        <field>CASES.CREATED_DATE_DATE_ONLY</field>
+        <operation>greaterThan</operation>
+        <value>1/1/2022 12:00 AM</value>
+    </filters>
+    <label>Australia Customer Service</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

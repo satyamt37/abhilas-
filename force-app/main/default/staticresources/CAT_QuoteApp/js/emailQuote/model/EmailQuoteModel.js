@@ -1,0 +1,1 @@
+define(["Model"],function(a){return a.extend({constructor:function(){a.prototype.constructor.apply(this,arguments)},setQuoteId:function(a){this.set("quoteId",a)},getQuoteId:function(){return this.get("quoteId")},setAccountId:function(a){this.set("accId",a)},getAccountId:function(){return this.get("accId")}})});

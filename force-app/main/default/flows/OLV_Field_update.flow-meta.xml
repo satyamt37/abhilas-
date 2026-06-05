@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the: OLV Field update workflow rule
+Workflow rule description: OLV = update the field with with Collateral Value from the asset when the Writedown record gets created
+
+OLV updated - Collateral vale modified date&quot;</description>
+    <formulas>
+        <name>OLV_updatedFormula</name>
+        <dataType>DateTime</dataType>
+        <expression>DATETIMEVALUE($Record.Asset__r.Collateral_Value_Last_Updated__c)</expression>
+    </formulas>
+    <label>OLV Field update</label>
+    <migratedFromWorkflowRuleName>OLV Field update</migratedFromWorkflowRuleName>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>mainUpdate</name>
+        <label>mainUpdate</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>OLV_Updated__c</field>
+            <value>
+                <elementReference>OLV_updatedFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OLV_del__c</field>
+            <value>
+                <elementReference>$Record.Asset__r.Collateral_Value__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>mainUpdate</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CreatedById</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Asset_Write_down__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

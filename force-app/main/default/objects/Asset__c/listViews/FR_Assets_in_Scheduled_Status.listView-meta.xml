@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FR_Assets_in_Scheduled_Status</fullName>
+    <columns>Profit_Center_Code__c</columns>
+    <columns>Account__c</columns>
+    <columns>Contract_Number__c</columns>
+    <columns>NAME</columns>
+    <columns>Return_Status__c</columns>
+    <columns>Return_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Return_Status__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>DE_CFSHS_OU,DE_CFSHA_OU,DE_CFSHG_OU,DE_CLLGR_OU</value>
+    </filters>
+    <label>CEA-Assets in Scheduled Status</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+    </sharedTo>
+</ListView>

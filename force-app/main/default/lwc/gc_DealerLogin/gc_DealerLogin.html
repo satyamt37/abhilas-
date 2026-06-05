@@ -1,0 +1,28 @@
+<template>
+    <div class="dealer-login slds-grid slds-grid_vertical">
+        <main class="dealer-login__main slds-col slds-size_1-of-1">
+            <section class="dealer-login__hero">
+                <img src={bannerImage} alt="Dealer login banner" class="dealer-login__hero-media" />
+
+                <article class="dealer-login__card slds-card slds-grid slds-grid_vertical">
+                    <h1 class="dealer-login__title">{label.loginTheme}</h1>
+
+                    <button
+                        class="slds-button slds-button_stretch dealer-login__button"
+                        onclick={handleSignIn}
+                    >
+                        {label.signInBtn}
+                    </button>
+
+                    <p class="dealer-login__note slds-text-body_regular slds-m-bottom_none">
+                        {label.loginNote}&nbsp;
+                        <a href={supportMailto} class="dealer-login__link slds-text-link">{label.linklabel}</a>.
+                    </p>
+                </article>
+            </section>
+        </main>
+    </div>
+    <div class={footerWrapperClass}>
+        <c-gc-_-login-_-footer></c-gc-_-login-_-footer>
+    </div>
+</template>

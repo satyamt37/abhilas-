@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Syndicated_Contracts_Active</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Syndication__c</columns>
+    <columns>Perfect_Pay_Date__c</columns>
+    <columns>Branch__c</columns>
+    <columns>Region__c</columns>
+    <columns>Last_Payment_Date__c</columns>
+    <columns>Final_Payment_Date__c</columns>
+    <columns>Next_Due_Date__c</columns>
+    <columns>First_Payment_Date__c</columns>
+    <columns>Billing_Cycle__c</columns>
+    <columns>Payment_Amount__c</columns>
+    <columns>Active_Assets__c</columns>
+    <columns>Repo_Flag__c</columns>
+    <columns>Mod_Flag__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Syndication__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>Active_Assets__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>US</value>
+    </filters>
+    <filters>
+        <field>Perfect_Pay_Date__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>Syndicated Contracts - Active</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <group>Syndications</group>
+        <group>USFCC</group>
+    </sharedTo>
+</ListView>

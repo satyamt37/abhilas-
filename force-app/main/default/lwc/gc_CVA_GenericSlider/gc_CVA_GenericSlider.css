@@ -1,0 +1,156 @@
+:host {
+    --slider-width: 100%;
+    --slider-height: 3px;
+    --slider-top-position: 15px;
+    --range-width: 20px;
+    --range-left-position: 20px;
+    --thumb-height: 17px;
+    --thumb-width: 17px;
+    --thumb-left-position: 30px;
+    --thumb-active-color: #FFCD2F;
+	--tick-active-color: black;
+	--tick-height: 10px;
+	--tick-width: 10px;
+	--scale-width: 60px;
+}
+
+.genericSlider{
+	background-color: white;
+	-webkit-user-select: none; /* Safari */
+	-ms-user-select: none; /* IE 10 and IE 11 */
+	user-select: none; /* Standard syntax */
+}
+
+.slider {
+    border-radius: 5px;
+    background: black;
+    width: var(--slider-width);
+    height: var(--slider-height);
+    margin-top: var(--slider-top-position);
+    margin-bottom: var(--slider-top-position);
+}
+
+.range {
+    position: relative;
+    width: var(--range-width);
+    height: var(--slider-height);
+    left: calc(var(--range-left-position) + var(--thumb-width)/2);
+    background: #FFCD2F;
+    cursor: default;
+	z-index: 1;
+}
+
+.range::after, .range::before {
+    content: " ";
+    display: block;
+    width: 100%;
+    position: absolute;
+    height: calc(var(--thumb-height) + var(--tick-height));
+    top: var(--slider-height);
+    cursor: default;
+}
+
+.range::before {
+    top: auto;
+    bottom: var(--slider-height);
+    height: var(--slider-top-position);
+}
+
+.thumb, .ticks li {
+	box-shadow: -1px 3px rgb(0 0 0 / 10%);
+    position: relative;
+    width: var(--thumb-width);
+    height: var(--thumb-height);
+    border-radius: 50%;
+    background: var(--thumb-active-color);
+    cursor: pointer;
+    left: var(--thumb-left-position);
+}
+
+.thumb{
+	z-index: 3;
+}
+
+.start {
+    top: calc((var(--slider-height) + var(--slider-top-position) + var(--thumb-height)*0) * -0.55);
+	/* background-color: red; */
+}
+
+.end {
+    top: calc((var(--slider-height) + var(--slider-top-position) + var(--thumb-height)*1) * -0.76);
+	/* background-color: green; */
+}
+
+.thumb span{
+	display: block;
+    position: absolute;
+    width: var(--scale-width);
+    height: var(--thumb-height);
+    z-index: 1;
+    background: transparent;
+    top: var(--thumb-height);
+    left: calc(0px - var(--scale-width)/2 + var(--tick-width)/2);
+    cursor: default;
+}
+
+.ticks, .scale {
+	height: var(--slider-height);
+    position: absolute;
+	top: var(--slider-top-position);
+    width: var(--slider-width);
+}
+
+.scale{
+	top: calc(var(--slider-top-position) + var(--tick-height));
+}
+
+.ticks li{
+	background: var(--tick-active-color);
+	box-shadow: none;
+	height: var(--tick-height);
+	position: absolute;
+	left: auto;
+	top: calc(0px - var(--tick-height)/3);
+	width: var(--tick-width);
+}
+
+.ticks li.max{
+	left: calc(100% - var(--tick-width));
+}
+
+.ticks li.min{
+	left: 0;
+}
+
+.scale li{
+	display: inline-block;
+	left: auto;
+	position: absolute;
+	text-align: center;
+	width: var(--scale-width);
+}
+
+.scale li.min{
+	left: 0;
+	text-align: left;
+}
+
+.scale li.max{
+	left: calc(100% - var(--scale-width));
+    text-align: right;
+}
+
+.scale li > span{
+	cursor: pointer;
+}
+
+.slider-coverup{
+	cursor: not-allowed;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: calc(100% + var(--tick-height));
+	background-color: rgb(255 255 255 / 80%);
+	z-index: 100;
+}

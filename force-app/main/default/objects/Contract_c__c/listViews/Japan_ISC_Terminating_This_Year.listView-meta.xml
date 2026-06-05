@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Japan_ISC_Terminating_This_Year</fullName>
+    <columns>NAME</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>Account__c</columns>
+    <columns>Termination_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>JP_CFKK_OU</value>
+    </filters>
+    <filters>
+        <field>Program_Type__c</field>
+        <operation>contains</operation>
+        <value>ISC</value>
+    </filters>
+    <filters>
+        <field>Termination_Date__c</field>
+        <operation>greaterThan</operation>
+        <value>8/1/2011</value>
+    </filters>
+    <filters>
+        <field>Active_Assets__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Termination_Date__c</field>
+        <operation>lessThan</operation>
+        <value>10/1/2011</value>
+    </filters>
+    <label>Japan ISC Terminating (This Year)</label>
+    <language>ja</language>
+</ListView>

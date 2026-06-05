@@ -1,0 +1,47 @@
+<aura:component controller="GC_MenuController" implements="forceCommunity:availableForAllPageTypes" access="global">
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.doInit}"/>
+
+    <aura:attribute name="customMenuItems" type="Object[]" />
+    <aura:attribute name="customSubMenuItems" type="Object[]" />
+	<aura:attribute name="tempLabelAttr" type="String"/>
+    <aura:attribute name="tempLabelAttrSubMenu" type="String"/>
+    <aura:attribute name="tempLabelMenuType" type="String"/>
+    
+    <div aura:id="mobileHeader" class="gc-cc-custom-menu">
+        <lightning:icon class="slds-float_left iconStyle" iconName="utility:close" variant="bare" onclick="{!c.closeMenu}" alternativeText="Close" title="Close" />
+        <ul class="">
+            <li>
+                <!-- MCF UI: princmr - removing link to home page for mobile menu -->
+                <a class="linkPadding background-header">
+                	<img class="slds-align_absolute-center mobileImgMenu" src="{!$Resource.GC_MCF_Logo_Transparent}"/>
+                </a>
+            </li>
+            <aura:iteration items="{!v.customMenuItems}" var="item">
+                <li aura:id="mainMenu" class="{!(item.active ? 'active' : '')}">
+                    <a aura:id="mainMenuLink" class="{!(item.active ? 'active' : '')}" onclick="{!c.onClick}"
+                       href="#"
+                       data-menu-item-id="{!item.id}"
+                       data-menu-item-link="{!item.Page_Reference}"
+                    >
+                        {!item.displayLabel}
+                    </a>
+                </li>
+            </aura:iteration> 
+        	
+          <!-- MCF UI: princmr - menu items contained in "More" dropdown -->
+          <aura:if isTrue="{!not(empty(v.customSubMenuItems))}">
+             <aura:iteration items="{!v.customSubMenuItems}" var="item"> 
+              <li aura:id="activeSubMenu" class="{!(item.active ? 'active' : '')}">
+                    <a aura:id="actionMenuItems" class="{!(item.active ? 'active' : '')}" onclick="{!c.onClick}"
+                       href="#"
+                       data-menu-item-id="{!item.id}"
+                       data-menu-item-link="{!item.Page_Reference__c}"
+                    >
+                        {!item.displayLabel}
+                    </a>
+                </li>
+              </aura:iteration>
+         </aura:if>
+        </ul>
+      </div>
+</aura:component>

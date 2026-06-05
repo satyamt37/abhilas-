@@ -1,0 +1,80 @@
+<template>
+    <template lwc:if={showFooter}>
+        <footer class="footer-shell" role="contentinfo">
+            <div class="footer-inner">
+                <div class="footer-row slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
+                    <div class="footer-links slds-grid slds-wrap slds-grid_vertical-align-center">
+                        <button class="text-link" type="button" onclick={handleCookieSettingsClick}>{label.cookieNotice}</button>
+                        <span class="divider">|</span>
+
+                        <template lwc:if={data.isManagePersonalInfoEnabled}>
+                            <a class="text-link" href={data.managePersonalInformationUrl} target="_blank" rel="noopener noreferrer">{label.managePersonalInfo}</a>
+                            <span class="divider">|</span>
+                        </template>
+
+                        <a class="text-link" href={data.legalTermsUrl} target="_blank" rel="noopener noreferrer">{label.legalTerms}</a>
+                        <span class="divider">|</span>
+                        <a class="text-link" href={data.marketingPreferencesUrl} target="_blank" rel="noopener noreferrer">{label.marketingPreferences}</a>
+                        <span class="divider">|</span>
+                        <a class="text-link" href={data.websitePrivacyUrl} target="_blank" rel="noopener noreferrer">{label.privacy}</a>
+                    </div>
+
+                    <div class="social-links slds-grid slds-grid_vertical-align-center">
+                        <template lwc:if={data.showWeChat}>
+                            <a href={weChatUrl} target="_blank" rel="noopener noreferrer" aria-label="WeChat">
+                                <img src={weChatIcon} alt="WeChat" class="social-icon social-icon-large" />
+                            </a>
+                        </template>
+                        <template lwc:else>
+                            <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                                <img src={facebookIcon} alt="Facebook" class="social-icon" />
+                            </a>
+                            <a href={twitterUrl} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                                <img src={twitterIcon} alt="Twitter" class="social-icon" />
+                            </a>
+                            <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                                <img src={youtubeIcon} alt="YouTube" class="social-icon" />
+                            </a>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="footer-row footer-row-bottom slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
+                    <div class="footer-links slds-grid slds-wrap slds-grid_vertical-align-center">
+                        <a class="text-link" href={data.localPrivacyUrl} target="_blank" rel="noopener noreferrer">{label.localPrivacy}</a>
+                        <template lwc:if={data.isGiveFeedbackEnabled}>
+                            <span class="divider">|</span>
+                            <a class="text-link" href={data.giveFeedbackUrl} target="_blank" rel="noopener noreferrer">{label.giveFeedback}</a>
+                        </template>
+                    </div>
+
+                    <div class="footer-meta slds-grid slds-wrap slds-grid_vertical-align-center">
+                        <button class="text-link language-value" type="button" aria-label="Open Global Gateway" onclick={handleLanguageClick}>{displayLanguage}</button>
+                        <span class="divider">|</span>
+                        <span>{copyrightText}</span>
+                    </div>
+
+                    <!-- Mobile-only: social icons repositioned to bottom-right -->
+                    <div class="social-links-mobile">
+                        <template lwc:if={data.showWeChat}>
+                            <a href={weChatUrl} target="_blank" rel="noopener noreferrer" aria-label="WeChat">
+                                <img src={weChatIcon} alt="WeChat" class="social-icon social-icon-large" />
+                            </a>
+                        </template>
+                        <template lwc:else>
+                            <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                                <img src={facebookIcon} alt="Facebook" class="social-icon" />
+                            </a>
+                            <a href={twitterUrl} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                                <img src={twitterIcon} alt="Twitter" class="social-icon" />
+                            </a>
+                            <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                                <img src={youtubeIcon} alt="YouTube" class="social-icon" />
+                            </a>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </template>
+</template>

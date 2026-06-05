@@ -1,0 +1,54 @@
+<messaging:emailTemplate renderUsingSystemContextWithoutSharing="True"
+ subject="{!$Label.GC_OCA_Add_Owner_Reminder_Email_Subject_1} {!relatedTo.Online_Credit_Application__r.Name} {!$Label.GC_OCA_Add_Owner_Reminder_Email_Subject_2}" 
+    language="{!recipient.Portal_Locale__c}" 
+    recipientType="Contact" 
+    relatedToType="Online_Credit_Application_Owner__c"
+>
+    <messaging:HtmlEmailBody >
+
+        <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180801-53400-54523"/>
+        <apex:outputPanel rendered="{!IF(relatedTo.Co_Applicant_Type__c !='Business',true, false)}">
+            <p>{!$Label.GC_OCA_CA_Greeting} <b> {!JSINHTMLENCODE(relatedTo.First_Name__c)} </b>,</p>
+        </apex:outputPanel>
+        <apex:outputPanel rendered="{!IF(relatedTo.Co_Applicant_Type__c =='Business', true, false)}">
+            <p>{!$Label.GC_OCA_CA_Greeting} <b> {!JSINHTMLENCODE(relatedTo.Business_Name__c)} </b>,</p>
+        </apex:outputPanel>
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_CA_Add_Owner_Reminder_Email_Paragraph_1}" escape="false">
+                <apex:param value="{!JSINHTMLENCODE(relatedTo.Online_Credit_Application__r.Business_Contact__r.Name)}"/>
+                <apex:param value="{!JSINHTMLENCODE(relatedTo.Online_Credit_Application__r.Account__r.Name)}"/>
+            </apex:outputText>
+        </p>
+
+            
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_CA_Add_Owner_Reminder_Email_Paragraph_2_CA}" escape="false">
+            </apex:outputText>
+        </p>
+        
+         <p>{!$Label.GC_OCA_CA_Add_Owner_Reminder_Email_Paragraph_5} <b> {!relatedTo.Online_Credit_Application__r.Business_Contact__r.Name} </b> {!$Label.GC_OCA_CA_Add_Owner_Reminder_Email_Paragraph_6}</p>
+         
+          <p>{!$Label.GC_OCA_CA_Add_Owner_Reminder_Email_Paragraph_3}</p>
+
+      <!--  <p><c:GC_OCA_RelatedPartyLink linkString="{!relatedTo.Encrypted_String__c}"/></p> -->
+
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_CA_Add_Owner_Reminder_Email_Paragraph_4}" escape="false">
+                <apex:param value="{!relatedTo.Online_Credit_Application__r.Name}"/>
+            </apex:outputText>
+        </p>
+        
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_CA_Add_Owner_Reminder_Email_Paragraph_7}" escape="false">
+            </apex:outputText>
+        </p>
+                
+        <p>{!$Label.GC_OCA_CA_Add_Owner_Reminder_Email_Paragraph_8}</p>
+
+        <c:GC_OCA_RelatedPartyButton buttonLabel="{!$Label.GC_Button_Label_Complete_My_Application}" linkString="{!relatedTo.Encrypted_String__c}" 
+                                        language="{!relatedTo.Online_Credit_Application__r.Contact_Language__c}"/>
+
+        <c:GC_MCF_Email_Footer />
+
+    </messaging:HtmlEmailBody>
+</messaging:emailTemplate>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Incoterms_Required_If_Barge_And_Excess</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Excess_Insured_Value__c &gt; 0,
+    ISPICKVAL(Incoterms__c,&quot;&quot;),
+    OR(
+       Participant_Policy_Coverage__r.Coverage_Code__c = &quot;CBRG&quot;,
+       Participant_Policy_Coverage__r.Coverage_Code__c = &quot;CBWB&quot;
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Incoterms__c</errorDisplayField>
+    <errorMessage>You must provide a value for &quot;Incoterms&quot; for barge shipments exceeding the Insured value limit.</errorMessage>
+</ValidationRule>

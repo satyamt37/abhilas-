@@ -1,0 +1,31 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_ContractSummaryController">
+    <!-- Attributes for Contract information -->
+    <aura:attribute name="recordId" type="String" default="{!recordId}" />
+    <aura:attribute name="contractFields" type="String[]" default="['Name', 'Term__c', 'Next_Due_Date__c', 'Booking_Date__c', 'Last_Cash_Applied_Date__c', 'Balance_Remaining__c', 'Termination_Date__c', 'Final_Payment_Date__c']" />
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+    <aura:attribute name="tableData" type="List" default="[]"/>
+    <aura:attribute name="activeLink" type="string" default="active" />
+    <aura:attribute name="Columns" type="List"/>
+
+    <!-- Handlers -->
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+    <c:GC_PageHeader title="{! $Label.c.GP_Contract_Summary }" buttonTitle="{! $Label.c.GP_View_All }" buttonLink="/gc-contracts" />
+
+    <c:GC_CC_ContractView
+            recordId="{!v.recordId}" />
+    <br/>
+
+        <c:GC_CC_DataTableClientSide aura:id="assetsTable"
+                ShowSearch="true"     
+                ShowPagination="true"
+                ShowTitle="true"
+                pagesize="5"
+                Title="{!$Label.c.Equipment}"
+                IsLoading="{!v.IsLoading}"
+                Columns="{!v.Columns}"
+                Data="{!v.tableData}"
+                sortedBy="SerialNumber__c"
+                sortedDirection="DESC" />
+
+</aura:component>

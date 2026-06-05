@@ -1,0 +1,121 @@
+<template>
+    <lightning-card>
+        <div slot="title" class="card-title">
+            <lightning-icon 
+                icon-name="utility:warning" 
+                size="small"
+                class="slds-m-right_x-small title-icon">
+            </lightning-icon>
+            <span>Alerts and Actions</span>
+        </div>
+        <template if:true={isLoading}>
+            <div class="slds-p-around_medium">
+                <lightning-spinner alternative-text="Loading alerts..." size="small"></lightning-spinner>
+            </div>
+        </template>
+        
+        <template if:false={isLoading}>
+            <template if:true={hasAlerts}>
+                <table class="slds-table slds-table_cell-buffer slds-table_header-fixed">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th scope="col" style="width: 15%;">
+                                <div class="slds-truncate" title="Alert Type">Alert Type</div>
+                            </th>
+                            <th scope="col" style="width: 55%;">
+                                <div class="slds-truncate" title="Message">Message</div>
+                            </th>
+                            <th scope="col" style="width: 30%;">
+                                <div class="slds-truncate" title="Record">Record</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={alertRows} for:item="alert">
+                            <tr key={alert.alertType} class="slds-hint-parent">
+                                <td data-label="Alert Type">
+                                    <div class="slds-truncate" title={alert.alertLabel}>
+                                        <lightning-icon 
+                                            icon-name={alert.iconName} 
+                                            size="x-small" 
+                                            class="slds-m-right_x-small"
+                                            alternative-text={alert.alertLabel}>
+                                        </lightning-icon>
+                                        {alert.alertLabel}
+                                    </div>
+                                </td>
+                                <td data-label="Message">
+                                    <div class="message-cell" title={alert.message}>
+                                        {alert.message}
+                                    </div>
+                                </td>
+                                <td data-label="Record">
+                                    <div class="record-cell">
+                                        <template if:true={alert.hasGroups}>
+                                            <template for:each={alert.recordGroups} for:item="group">
+                                                <span key={group.label} class="record-group">
+                                                    <template if:false={group.isFirst}> | </template>
+                                                    <template if:true={group.hasLabel}>
+                                                        <strong class="slds-m-right_xx-small">{group.label}:</strong>
+                                                    </template>
+                                                    <template for:each={group.records} for:item="record">
+                                                        <span key={record.recordId}>
+                                                            <template if:false={record.isFirst}>, </template>
+                                                            <a href={record.recordUrl} 
+                                                               data-record-id={record.recordId}
+                                                               onclick={handleRecordClick}>
+                                                                {record.recordName}
+                                                            </a>
+                                                        </span>
+                                                    </template>
+                                                </span>
+                                            </template>
+                                        </template>
+                                        <template if:false={alert.hasGroups}>
+                                            <template for:each={alert.records} for:item="record">
+                                                <span key={record.recordId}>
+                                                    <template if:false={record.isFirst}>, </template>
+                                                    <a href={record.recordUrl}
+                                                       data-record-id={record.recordId}
+                                                       onclick={handleRecordClick}>
+                                                        {record.recordName}
+                                                    </a>
+                                                </span>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+            
+            <template if:false={hasAlerts}>
+                <div class="slds-p-around_medium slds-text-align_center slds-text-color_weak">
+                    <lightning-icon 
+                        icon-name="utility:check" 
+                        size="small" 
+                        class="slds-m-right_x-small"
+                        alternative-text="No alerts"
+                        variant="success">
+                    </lightning-icon>
+                    No alerts
+                </div>
+            </template>
+        </template>
+        
+        <template if:true={hasError}>
+            <div class="slds-p-around_medium slds-text-color_error">
+                <lightning-icon 
+                    icon-name="utility:error" 
+                    size="small" 
+                    class="slds-m-right_x-small"
+                    alternative-text="Error"
+                    variant="error">
+                </lightning-icon>
+                {errorMessage}
+            </div>
+        </template>
+    </lightning-card>
+</template>

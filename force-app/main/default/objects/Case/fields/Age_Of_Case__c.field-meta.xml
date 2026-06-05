@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Age_Of_Case__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(ISPICKVAL(Status,&quot;Closed&quot;), (Text(Floor((ClosedDate - CreatedDate)))+&quot; Days - &quot;+ 
+Text(Floor(Mod(((ClosedDate - CreatedDate)*24),24)))+ &quot; Hours -  &quot;
++Text(Floor((Mod((Mod(((ClosedDate - CreatedDate)*24),24)*60),60))))+&quot; Mins&quot;), (&quot;Days: &quot;+Text(Floor((now()- CreatedDate)))+&quot; Days - &quot;
++Text(Floor(Mod(((now()- CreatedDate)*24),24)))+ 
+&quot; Hours -  &quot;+Text(Floor((Mod((Mod(((now()- CreatedDate)*24),24)*60),60))))+&quot; Mins&quot;))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Age of Case</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

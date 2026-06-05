@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manual_Adjustment_Rule</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(OR( RR_Transaction_Amount__c &lt;&gt; 0, RR_Reward_Eligible_Amount__c &lt;&gt; 0), ISPICKVAL(RR_Reward_Transaction_Type__c, &apos;Manual Adjustment&apos;))</errorConditionFormula>
+    <errorMessage>You can Manually adjust only Rewards Units earned. The Transaction Amount and Reward Eligible Amount are not applicable for Manual Adjustment transaction.</errorMessage>
+</ValidationRule>

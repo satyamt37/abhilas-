@@ -1,0 +1,59 @@
+<template>
+    <div class="container" style="margin-bottom: 20px;">
+        <template if:true={isLoading} class="slds-is-relative">
+            <lightning-spinner
+            alternative-text="Loading"
+            size="medium"
+            style="z-index: 100000"
+            ></lightning-spinner>
+        </template>
+       
+        <template if:false={errorOrMissingData}>
+            <div data-id="main-marker-container" style="display: flex;">
+                
+                <template if:true={displayOverdue}>
+                    <div class="bubble" style={overdueMarker} data-id="Overdue-current-bubble">
+                        <div class='pin grey-pin'>
+                            <span title={labels.GC_CVA_Past_Due} >{overdueSequence}</span>
+                        </div> 
+                    </div>
+                </template>
+                
+
+                <template if:true={displayCurrentTime}>
+                    <div class="bubble" style={currentTimeMarker} data-i="Yellow-current-bubble">
+                        <div class='pin yellow-pin'>
+                            <span title={labels.GC_CVA_Current_Hours}>{currentHoursFormatted}</span>
+                        </div> 
+                    </div>
+                </template>
+                
+                <template if:true={displayNextService}>
+                    <div class="bubble" style={nextServiceMarker}>
+                        <div class='pin grey-pin' >
+                            <span title={labels.GC_CVA_Next_Fulfillment}>{nextServiceIntervalFormatted}</span>
+                        </div> 
+                    </div>
+                </template>
+            </div>
+
+            <div>
+                <lightning-progress-bar class="yellow-bar" value={progressBarCurrentPercentage} size="small" ></lightning-progress-bar>
+                <div style="display: inline-block; width: 100%">
+                    <div style="float: left" title={labels.GC_CVA_Effective_Date} >{effectiveDateFormatted}</div>
+                    <template if:true={displayMachineTimeStamp}>
+                        <div style={machineStatusTimeStampStyle} class="machine-status-timestamp" title={labels.GC_CVA_Machine_Status_TimeStamp}>{machineStatusTimeStampFormatted}</div>
+                    </template>
+
+                    <template if:true={completed}>
+                        <div style="width:57%;" class="machine-status-timestamp" >{labels.GC_CVA_Completed}</div>
+                    </template>
+
+                        
+                    <div style="display: inline-block; float: right;" title={labels.GC_CVA_Expected_Termination_Date}>{expectedTerminationDateFormatted}</div>
+                </div>
+            </div>
+        </template>
+    
+    </div>
+</template>

@@ -1,0 +1,96 @@
+<!--
+ - @author  MCF Perficient
+ - @date    22/03/2033
+ - @group 
+ -
+ - @description
+ - This Component is used for Contract Summary page view 7.  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 22 MAR 2022     MCF Perficient(Pratyu TSetty)          Initial Creation 
+ - Redesign of Contract Summary view 7
+ -->
+
+
+ <template>
+    <!--<div class="slds-p-top_medium slds-grid slds-wrap" if:true={remainingContractBalanceSection}>
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+            <template if:true={countrySettings.GC_Enable_Contract_Balance_Remaining__c}>
+                <b><lightning-formatted-number value={currentContract.Balance_Remaining__c} format-style="currency"
+                    currency-code={currentContract.CurrencyIsoCode} currency-display-as="code" class="font">
+                </lightning-formatted-number></b>
+            </template>
+            <template if:false={countrySettings.GC_Enable_Contract_Balance_Remaining__c}>
+                <b><lightning-formatted-number value={currentContract.Net_Investment__c} format-style="currency"
+                    currency-code={currentContract.CurrencyIsoCode} currency-display-as="code" class="font">
+                </lightning-formatted-number></b>
+            </template>
+            <template if:true={countrySettings.GC_Enable_Contract_Balance_Tooltip__c}>
+            
+                <b><lightning-helptext content={toolTipLabel}></lightning-helptext></b>
+
+            </template>
+            <br />
+            <lightning-formatted-text value={contractBalanceLabel}></lightning-formatted-text>
+        </div>
+       
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12 slds-m-bottom_medium">
+            <template if:true={showProgressBar}>                
+                <c-gc_-payment-completion-progress-bar contract-data={currentContract}
+                    country-setting={countrySettings}></c-gc_-payment-completion-progress-bar>
+            </template>
+        </div>
+    </div>-->
+
+    <c-gc_contract-balance-info
+        is-operating-lease={isOperatingLease}
+        if:true={isContractAndSettingLoaded}
+        contract={currentContract}
+        country-setting={countrySettings}
+    ></c-gc_contract-balance-info>
+
+    <c-gc_payment-info
+        contract={currentContract}
+        country-setting={countrySettings}
+    ></c-gc_payment-info>
+    <br />
+    <div class="slds-border_top slds-border_right slds-border_bottom slds-border_left">
+        <lightning-accordion allow-multiple-sections-open active-section-name="ContractDetails" class="accordian">
+            <lightning-accordion-section name="ContractDetails" class="slds-button-texttransform" label={contractDetailsLabel}> 
+                <div class= "slds-p-left_medium slds-p-top_small slds-p-bottom_small slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">                
+
+                        <lightning-formatted-text class="contractDetails" value={currentContract.CCAN__c}></lightning-formatted-text>
+                        <br>
+                        <lightning-formatted-text value={customerNumberLabel}></lightning-formatted-text>
+                        <br></br>
+                         
+                            <lightning-formatted-date-time class="contractDetails" value={currentContract.Commencement_Date__c} year="numeric" time-zone="UTC"
+                                month="numeric" day="numeric"></lightning-formatted-date-time>
+                        <br/>
+                        <lightning-formatted-text value={commencementDateLabel}>
+                        </lightning-formatted-text>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <lightning-formatted-number class="contractDetails" value={currentContract.Term__c}></lightning-formatted-number>
+                        <br>
+                        <lightning-formatted-text value={termsInMonthsLabel}></lightning-formatted-text>
+                        <br><br>
+                                <lightning-formatted-date-time class="contractDetails" value={currentContract.Termination_Date__c} time-zone="UTC"
+                                    year="numeric" month="numeric" day="numeric"></lightning-formatted-date-time>
+                            </br>
+                            <lightning-formatted-text value={terminationDateLabel}>
+                            </lightning-formatted-text>
+                        
+                        </br>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        
+                    </div>
+                </div>
+            </lightning-accordion-section>
+        </lightning-accordion>
+    </div>   
+</template>

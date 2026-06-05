@@ -1,0 +1,156 @@
+<apex:page controller="RPT_PendingFunding_NEW" showHeader="false" showChat="false" contentType="{!IF($CurrentPage.Parameters.RenderType=='xls','application/x-excel#PendingFunding.xls','')}"  renderAs="{!IF($CurrentPage.Parameters.RenderType=='pdf','pdf','')}">
+     
+<apex:stylesheet value="{!URLFOR($Resource.ReportStyles)}"/>
+<apex:outputPanel rendered="{!IF($CurrentPage.Parameters.RenderType=='xls',false,true)}">
+<c:ReportsHeaderFooter TYPE="header">
+    <br/>
+    <div style="margin-bottom:100px;"> 
+        <apex:outputText value="Pending Funding Details" style="font-size:20px; font-family: Arial, Helvetica, sans-serif;"></apex:outputText><br/>
+            <apex:outputText value="{!currentDate}" style="font-size:10px;font-family: Arial, Helvetica, sans-serif"></apex:outputText>
+        <hr style="height: 5px; border: 0px solid #FFCC00; border-top-width: 5px;" ></hr>
+        
+    </div>
+</c:ReportsHeaderFooter>
+<br/>
+<c:ReportsHeaderFooter type="footer">
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:left;">{!currentDate}</div>
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:center;">Page <span class="pagenumber"> </span>of <span class="pagecount"></span></div>
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:right;">{!currentTime}</div>
+</c:ReportsHeaderFooter>
+</apex:outputPanel>
+  <body >
+        <!-- Error and Warning messages display -->
+        <apex:outputPanel id="pagemessages" >
+        <apex:pageMessages ></apex:pageMessages>
+        </apex:outputPanel>
+<!--      <apex:pageBlock >  
+          <apex:pageBlockTable value="{!listRW}" var="r" style="{!IF($CurrentPage.Parameters.RenderType=='pdf', 'font-size:8px;page-break-inside: avoid;', '')}" >   
+            <apex:column headerValue="CS Transaction" value="{!r.deals.CS_Transaction_ID__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+              <apex:column headerValue="Customer Name" value="{!r.deals.Report_Customer_Name__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" style="{!IF(r.custName=='Total:', 'font-weight:bold; text-align: center;', '')}"/> 
+              <apex:column headerValue="Docs Received Date"  headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6">
+              <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+              <apex:param value="{!r.deals.Deal_Received_Date__c}" /> 
+                            </apex:outputText> 
+                            </apex:column> 
+              <apex:column headerValue="Decision Amount" value="{!r.deals.Decision_Amount__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="font-weight:bold; text-align: center;"/>
+              <apex:column headerValue="Currency" value="{!r.CurrencyIsoCode}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+              
+              <apex:column headerValue="Serial Number(s)" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6">
+                  <apex:repeat value="{!r.customizedserialnum}" var="ca" >
+                      <apex:outputText value="{!ca}" ></apex:outputText><br/>     
+                  </apex:repeat> 
+              </apex:column>
+              <apex:column headerValue="VIN" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6">
+                  <apex:repeat value="{!r.customizedvin}" var="ca" >
+                      <apex:outputText value="{!ca}" ></apex:outputText><br/>     
+                  </apex:repeat> 
+              </apex:column>
+              
+              <apex:column headerValue="CO Number" value="{!r.deals.CO_Number__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+              
+              <apex:column headerValue="Days Pending" value="{!r.daysPending}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+              <apex:column headerValue="Responsible Party" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6">
+                  <apex:repeat value="{!r.deals}" var="d" >
+                      <apex:repeat value="{!d.Pending_Reasons__r}" var="pr" >
+                      <apex:outputText value="{!pr.Responsible_Party__c}" rendered="{!IF(pr.Responsible_Party__c != '', true, false)}"/><br/>
+                      </apex:repeat>
+                  </apex:repeat>
+              </apex:column>
+              
+              <apex:column headerValue="Reason" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6">
+                  <apex:repeat value="{!r.deals}" var="d" >
+                      <apex:repeat value="{!d.Pending_Reasons__r}" var="pr" >
+                      <apex:outputText value="{!pr.Pending_Reason__c}" rendered="{!IF(pr.Pending_Reason__c != '', true, false)}"/><br/>
+                      </apex:repeat>
+                  </apex:repeat>
+              </apex:column>
+              <apex:column headerValue="Comments" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6">
+                  <apex:repeat value="{!r.deals}" var="d" >
+                      <apex:repeat value="{!d.Pending_Reasons__r}" var="pr" >
+                      <apex:outputText value="{!pr.Comments__c}" rendered="{!IF(pr.Comments__c != '', true, false)}"/><br/>
+                      </apex:repeat>
+                  </apex:repeat>
+              </apex:column>
+                          
+              <apex:column headerValue="Dealer Rep" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6">
+                  
+                            <apex:outputText value="{!r.deals.DealerSalesRep__c}"/>
+                  
+              </apex:column>
+              <apex:column headerValue="Dealer Code" value="{!r.deals.Dealer_Code__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6"  />
+          </apex:pageBlockTable>
+      </apex:pageBlock>
+-->
+      
+      <apex:pageBlock rendered="{!IF(logincountry==true,false,true)}">
+                <apex:pageBlockTable value="{!listRW}" var="r" style="{!IF($CurrentPage.Parameters.RenderType=='pdf', 'font-size:8px;page-break-inside: avoid;', '')}" > 
+                    <apex:column headerValue="CS Transaction" value="{!r.csTrx}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+                  <apex:column headerValue="Customer Name" value="{!r.customerName}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" style="{!IF(r.customerName=='Total:', 'font-weight:bold; text-align: center;', '')}"/> 
+    				<apex:column headerValue="Dealer Code" value="{!r.dealerCode}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6"  />
+                  <apex:column headerValue="Dealer Rep"  value="{!r.dealerRep}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+                    <apex:column headerValue="Model" value="{!r.modelNum}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+                   <apex:column headerValue="Serial Number(s)" value="{!r.serNum}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+                    <apex:column headerValue="Decision Amount"  headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style=" text-align: center;">	
+                      <apex:outputText value="{0, Number, ###,###,###,##0.00}">
+                          <apex:param value="{!r.decisionAmt}" />
+                      </apex:outputText> 
+                  </apex:column> 
+                    <apex:column headerValue="Responsible Party" value="{!r.responsibleParty}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6"/>
+                  <apex:column headerValue="Reason" value="{!r.reason}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6"/>
+                    <apex:column headerValue="Comment" value="{!r.comment}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6"/>
+                    <apex:column headerValue="Docs Received Date"  headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6">
+                  <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                  <apex:param value="{!r.recDate}" /> 
+                                </apex:outputText> 
+                                </apex:column>
+                    <apex:column headerValue="Date Requested"  headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6">
+                  <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                  <apex:param value="{!r.dateRequested}"/>
+                </apex:outputText> 
+                </apex:column> 
+                    <apex:column headerValue="Days Pending" value="{!r.daysPending}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+                    <apex:column rendered="{!IF(currentUserCountry =='US', true, false)}" headerValue="Profit Center" value="{!r.d.Business_Division__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" style="mso-number-format:\@;"></apex:column>
+                  </apex:pageBlockTable>
+		</apex:pageBlock> 
+      <apex:pageBlock rendered="{!IF(logincountry==false,false,true)}">
+               <apex:pageBlockTable value="{!listRW}" var="r" style="{!IF($CurrentPage.Parameters.RenderType=='pdf', 'font-size:8px;page-break-inside: avoid;', '')}" >   
+    				<apex:column headerValue="Dealer Code" value="{!r.dealerCode}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6"  />
+                  <apex:column headerValue="Dealer Rep"  value="{!r.dealerRep}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+ 	              <apex:column headerValue="CS Transaction" value="{!r.csTrx}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+                  <apex:column headerValue="Customer Name" value="{!r.customerName}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" style="{!IF(r.customerName=='Total:', 'font-weight:bold; text-align: center;', '')}"/> 
+                  <apex:column headerValue="Docs Received Date"  headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6">
+                  <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                  <apex:param value="{!r.recDate}" /> 
+                                </apex:outputText> 
+                                </apex:column> 
+                  <apex:column headerValue="Currency" value="{!r.CurrencyIsoCode}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+                  <apex:column headerValue="Decision Amount"  headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style=" text-align: center;">	
+                      <apex:outputText value="{0, Number, ###,###,###,##0.00}">
+                          <apex:param value="{!r.decisionAmt}" />
+                      </apex:outputText> 
+                  </apex:column>     
+                  <apex:column headerValue="Serial Number(s)" value="{!r.serNum}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+                  <apex:column headerValue="VIN" value="{!r.vinNum}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+                  <apex:column headerValue="CO Number" value="{!r.coNum}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+                  <apex:column headerValue="Days Pending" value="{!r.daysPending}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" />
+                  <apex:column headerValue="Responsible Party" value="{!r.responsibleParty}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6"/>
+                  <apex:column headerValue="Reason" value="{!r.reason}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6"/>
+                  
+                  <apex:column headerValue="Date Requested"  headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6">
+                  <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                  <apex:param value="{!r.dateRequested}"/>
+                </apex:outputText> 
+                </apex:column> 
+                  <apex:column headerValue="Date Received"  headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6">
+                  <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                  <apex:param value="{!r.dateReceived}"/>
+                </apex:outputText> 
+                </apex:column> 
+
+                  <apex:column headerValue="Comment" value="{!r.comment}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6"/>
+                  </apex:pageBlockTable>
+      </apex:pageBlock>
+
+      
+  </body>
+</apex:page>

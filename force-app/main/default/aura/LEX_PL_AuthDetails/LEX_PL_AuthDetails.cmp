@@ -1,0 +1,32 @@
+<!--
+ - @author  fusteeb 
+ - @date    5/30/19
+ - @group 
+ - 
+ - @description Hidden component to handle authorization for MMT
+ -
+ - @log
+ - =============================================================================
+ - Date     Developer       Description
+ - =============================================================================
+ - 5/30/19	fusteeb			ALM2519
+ -
+ -->
+<aura:component description="LEX_PL_Detail" controller="LEX_PL_DetailController"
+                implements="flexipage:availableForRecordHome,force:hasRecordId"
+                access="global">
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}"/>
+
+    <aura:attribute name="userVLAccess" type="Integer" access="private"/>
+    <aura:attribute name="assetRecord" type="Asset__c" access="private"/>
+	<aura:attribute name="openStartModeModal" type="Boolean" default="false" access="private"/>
+	<aura:attribute name="isSpinner" default="false" type="Boolean" access="private"/>
+	<aura:attribute name="isSMSpinner" default="false" type="Boolean" access="private"/>
+
+	<force:recordData aura:id="forceRecord"
+	                  recordId="{!v.recordId}"
+	                  targetFields="{!v.assetRecord}"
+	                  fields="Id, PL_Current_Start_Mode__c, PL_Current_Tamper_Level__c, Current_Hours__c, PL_CurrentStatus__c, PL_Machine_Status_TimeStamp__c, PL_Schedule_Command__c, PL_Start_Mode__c, PL_Start_Mode_TimeStamp__c, PL_Tamper_Level__c, PL_Tamper_Level_Timestamp__c, SerialNumber__c, SOURCE__c"
+	                  mode="VIEW"
+                      recordUpdated="{!c.onRecordLoaded}" />
+</aura:component>

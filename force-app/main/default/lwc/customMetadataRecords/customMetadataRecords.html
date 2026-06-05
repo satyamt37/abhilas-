@@ -1,0 +1,27 @@
+<template>
+<lightning-card title="Intergration Configs" icon-name="standard:custom">
+<template if:true={records}>
+<table class="slds-table slds-table_bordered slds-table_cell-buffer">
+<thead>
+<tr>
+<th>Service Name</th>
+<th>EBS Instance</th>
+<th>DWH Instance</th>
+</tr>
+</thead>
+<tbody>
+<template for:each={records} for:item="record">
+<tr key={record.DeveloperName}>
+<td>{record.MasterLabel}</td>
+<td>{record.EBS_Instance__c}</td>
+<td>{record.DWH_Instance__c}</td>
+</tr>
+</template>
+</tbody>
+</table>
+</template>
+<template if:true={error}>
+<p class="slds-text-color_error">Error: {error.body.message}</p>
+</template>
+</lightning-card>
+</template>

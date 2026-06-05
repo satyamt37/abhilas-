@@ -1,0 +1,420 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes,force:hasRecordId" access="global" controller="GC_OCA_DetailController">
+	<aura:attribute name="formSettings" type="GC_Credit_App_Setting__mdt" />
+	<aura:attribute name="prelimQuestionsSettings" type="GC_Credit_App_Prelim_Questions_Setting__mdt" />
+	<aura:attribute name="businessContactSettings" type="GC_Credit_App_Business_Contact_Setting__mdt" />
+	<aura:attribute name="businessBackgroundSettings" type="GC_Credit_App_Business_Bkgrd_Setting__mdt" />
+	<aura:attribute name="ownershipSettings" type="GC_Credit_App_Ownership_Setting__mdt" />
+	<aura:attribute name="referenceSettings" type="GC_Credit_App_References_Setting__mdt" />
+	<aura:attribute name="signSubmitSettings" type="GC_Credit_App_Sign_Submit_Setting__mdt" />
+	<aura:attribute name="ocaRegistration" type="Online_Credit_Application__c"/>
+	<aura:attribute name="ocaOwners" type="List"/>
+	<aura:attribute name="ocaBankRef1" type="Online_Credit_Application_Bank_Reference__c" default="{ 'sobjectType': 'Online_Credit_Application_Bank_Reference__c' }" />
+	<aura:attribute name="ocaBankRef2" type="Online_Credit_Application_Bank_Reference__c" default="{ 'sobjectType': 'Online_Credit_Application_Bank_Reference__c' }" />
+	<aura:attribute name="recordId" type="String"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+	<div>
+		<p class="sub-summary">
+			<lightning:formattedRichText value="{! format($Label.c.GC_Application_Reference_Number, v.ocaRegistration.Name) }"/>
+		</p>
+
+		<!-- Preliminary questions section -->
+		<aura:if isTrue="{!equals(v.formSettings.Display_Preliminary_Questions__c,true)}">
+			<h3 class="sub-section">
+				{!$Label.c.GC_OCA_Preliminary_Questions_Title}
+			</h3>
+
+			<aura:if isTrue="{!equals(v.prelimQuestionsSettings.Display_Business_Info_Section__c,true)}">
+				<div class="slds-m-bottom_medium">
+					{!$Label.c.GC_OCA_Additional_Owner_Review_Business_Details_Sub_Section_Title}
+				</div>
+
+				<aura:if isTrue="{!equals(v.prelimQuestionsSettings.Legal_Business_Name_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Legal_Business_Name}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Account__r.Name}</span>
+					</div>
+				</aura:if>
+
+				<aura:if isTrue="{!equals(v.prelimQuestionsSettings.Doing_Business_As_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Doing_Business_As}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Account__r.Cust_DBA__c}</span>
+					</div>
+				</aura:if>
+
+				<aura:if isTrue="{!equals(v.prelimQuestionsSettings.Description_of_Business_Display__c,true)}">
+					<div class="slds-m-bottom_large">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Business_Description}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Account__r.Description}</span>
+					</div>
+				</aura:if>
+			</aura:if>
+
+			<aura:if isTrue="{!equals(v.prelimQuestionsSettings.Display_Business_Info_Section__c,true)}">
+				<aura:if isTrue="{!equals(v.prelimQuestionsSettings.Type_of_Business_Display__c,true)}">
+					<div class="slds-m-bottom_large">
+						<div class="slds-m-bottom_x_small"> {!$Label.c.GC_OCA_Field_Label_Business_Type} </div>
+						<span class="output-value">{!v.ocaRegistration.Account__r.Customer_Classification__c}</span>
+					</div>
+				</aura:if>
+			</aura:if>
+
+			<aura:if isTrue="{!equals(v.prelimQuestionsSettings.Display_Line_of_Credit_Details_Section__c,true)}">
+				<div class="slds-m-bottom_small">
+					{!$Label.c.GC_OCA_Additional_Owner_Review_Line_of_Credit_Sub_Section_Title}
+				</div>
+
+				<aura:if isTrue="{!equals(v.prelimQuestionsSettings.Request_Revolve_Line_of_Credit_Display__c,true)}">
+					<div class="slds-m-bottom_large">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Line_At_Amount}</span><br/>
+						<span class="output-value"><ui:outputCurrency value="{!v.ocaRegistration.Credit_Amount__c}"/></span>
+					</div>
+				</aura:if>
+			</aura:if>
+
+			<aura:if isTrue="{!equals(v.prelimQuestionsSettings.Display_Type_of_Equip_Purchase_Section__c,true)}">
+				<div class="slds-m-bottom_x_small">
+					{!$Label.c.GC_OCA_Additional_Owner_Review_Type_of_Equipment_Sub_Section_Title}
+				</div>
+				<div class="slds-m-bottom_large">
+					<strong><span class="output-value">{!v.ocaRegistration.Type_of_Equipment__c}</span></strong>
+				</div>
+			</aura:if>
+		</aura:if>
+
+		<!-- BUSINESS CONTACT Section -->
+		<aura:if isTrue="{!equals(v.formSettings.Display_Business_Contact__c,true)}">
+			<h3 class="sub-section">
+				{!$Label.c.GC_OCA_Additional_Owner_Review_Business_Contact_Title}
+			</h3>
+
+			<aura:if isTrue="{!equals(v.businessContactSettings.Display_Primary_Business_Contact_Section__c,true)}">
+				<div class="slds-m-bottom_small">
+					{!$Label.c.GC_OCA_Additional_Owner_Review_Primary_Business_Contact_Sub_Section_Title}
+				</div>
+				<aura:if isTrue="{!notequals(v.ocaRegistration.Business_Contact__r, null)}">
+					<div class="slds-m-bottom_x-large">
+						<div class="output-value">
+							<aura:if isTrue="{!equals(v.businessContactSettings.Primary_Contact_First_Name_Display__c,true)}">
+								{!v.ocaRegistration.Business_Contact__r.FirstName}
+							</aura:if>
+							<aura:if isTrue="{!equals(v.businessContactSettings.Primary_Contact_Last_Name_Display__c,true)}">
+								&nbsp;{!v.ocaRegistration.Business_Contact__r.LastName}
+							</aura:if>
+                 <!--- san add for Other countries -->
+
+                            <aura:if isTrue="{!equals(v.businessContactSettings.Primary_Contact_Second_Last_Name_Display__c,true)}">
+								&nbsp;{!v.ocaRegistration.Business_Contact__r.Second_Last_Name__c}
+							</aura:if>
+                 <!--- san add end for Other countries -->
+
+						</div>
+						<table>
+							<aura:if isTrue="{!equals(v.businessContactSettings.Primary_Contact_Title_Display__c,true)}">
+								<tr>
+									<td><span class="slds-text-body_small slds-m-right_medium">{!$Label.c.GC_OCA_Field_Label_Title}:</span></td>
+									<td><span class="output-value">{!v.ocaRegistration.Business_Contact__r.Title}</span></td>
+								</tr>
+							</aura:if>
+							<aura:if isTrue="{!equals(v.businessContactSettings.Primary_Contact_Email_Display__c,true)}">
+								<tr>
+									<td><span class="slds-text-body_small slds-m-right_medium">{!$Label.c.GC_OCA_Field_Label_Email}:</span></td>
+									<td><span class="output-value">{!v.ocaRegistration.Business_Contact__r.Email}</span></td>
+								</tr>
+							</aura:if>
+							<aura:if isTrue="{!equals(v.businessContactSettings.Primary_Contact_Phone_Display__c,true)}">
+								<tr>
+									<td><span class="slds-text-body_small slds-m-right_medium">{!$Label.c.Phone}:</span></td>
+									<td><span class="output-value">{!v.ocaRegistration.Business_Contact__r.Phone}</span></td>
+								</tr>
+							</aura:if>
+							<aura:if isTrue="{!equals(v.businessContactSettings.Primary_Contact_Fax_Display__c,true)}">
+								<tr>
+									<td><span class="slds-text-body_small slds-m-right_medium">{!$Label.c.Fax}:</span></td>
+									<td><span class="output-value">{!v.ocaRegistration.Business_Contact__r.Fax}</span></td>
+								</tr>
+							</aura:if>
+						</table>
+					</div>
+				</aura:if>
+			</aura:if>
+
+			<aura:if isTrue="{!equals(v.businessContactSettings.Display_Business_Physical_Addr_Section__c,true)}">
+				<div class="slds-m-bottom_x_small">
+					{!$Label.c.GC_OCA_Business_Contact_Section_2_title}
+				</div>
+				<div class="slds-m-bottom_x-large">
+					<aura:if isTrue="{!and(equals(v.businessContactSettings.Physical_Address_Display__c,true), notequals(v.ocaRegistration.Account__r.ShippingStreet, null))}">
+						<span class="output-value">{!v.ocaRegistration.Account__r.ShippingStreet}</span><br/>
+					</aura:if>
+					<aura:if isTrue="{!and(equals(v.businessContactSettings.Physical_City_Display__c,true), notequals(v.ocaRegistration.Account__r.ShippingCity, null))}">
+						<span class="output-value">{!v.ocaRegistration.Account__r.ShippingCity}</span>,
+					</aura:if>
+					<aura:if isTrue="{!and(equals(v.businessContactSettings.Physical_State_Province_Display__c,true), notequals(v.ocaRegistration.Account__r.ShippingState, null))}">
+						<span class="output-value">{!v.ocaRegistration.Account__r.ShippingState}</span>,
+					</aura:if>
+					<aura:if isTrue="{!and(equals(v.businessContactSettings.Physical_Zip_Postal_Code_Display__c,true), notequals(v.ocaRegistration.Account__r.ShippingPostalCode, null))}">
+						<span class="output-value">{!v.ocaRegistration.Account__r.ShippingPostalCode}</span>
+					</aura:if>
+					<br/>
+					<aura:if isTrue="{!and(equals(v.businessContactSettings.Physical_Country_Display__c,true), notequals(v.ocaRegistration.Account__r.ShippingCountry, null))}">
+						<span class="output-value">{!v.ocaRegistration.Account__r.ShippingCountry}</span>
+					</aura:if>
+				</div>
+			</aura:if>
+
+			<aura:if isTrue="{!equals(v.businessContactSettings.Display_Business_Billing_Addr_Section__c,true)}">
+				<div class="slds-m-bottom_x_small">
+					{!$Label.c.GC_OCA_Business_Contact_Section_3_title}
+				</div>
+				<div class="slds-m-bottom_x-large">
+					<aura:if isTrue="{!and(equals(v.businessContactSettings.Billing_Address_Display__c,true), notequals(v.ocaRegistration.Account__r.BillingStreet, null))}">
+						<span class="output-value">{!v.ocaRegistration.Account__r.BillingStreet}</span><br/>
+					</aura:if>
+					<aura:if isTrue="{!and(equals(v.businessContactSettings.Billing_City_Display__c,true), notequals(v.ocaRegistration.Account__r.BillingCity, null))}">
+						<span class="output-value">{!v.ocaRegistration.Account__r.BillingCity}</span>,
+					</aura:if>
+					<aura:if isTrue="{!and(equals(v.businessContactSettings.Billing_State_Province_Display__c,true), notequals(v.ocaRegistration.Account__r.BillingState, null))}">
+						<span class="output-value">{!v.ocaRegistration.Account__r.BillingState}</span>,
+					</aura:if>
+					<aura:if isTrue="{!and(equals(v.businessContactSettings.Billing_Zip_Postal_Code_Display__c,true), notequals(v.ocaRegistration.Account__r.BillingPostalCode, null))}">
+						<span class="output-value">{!v.ocaRegistration.Account__r.BillingPostalCode}</span>
+					</aura:if>
+					<br/>
+					<aura:if isTrue="{!and(equals(v.businessContactSettings.Billing_Country_Display__c,true), notequals(v.ocaRegistration.Account__r.Billing_Country_OCA__c, null))}">
+						<span class="output-value">{!v.ocaRegistration.Account__r.Billing_Country_OCA__c}</span>
+					</aura:if>
+				</div>
+			</aura:if>
+		</aura:if>
+
+		<!-- BUSINESS BACKGROUND section-->
+		<aura:if isTrue="{!equals(v.formSettings.Display_Business_Background__c,true)}">
+			<h3 class="sub-section">
+				{!$Label.c.GC_OCA_Additional_Owner_Review_Business_Bacground_Title}
+			</h3>
+
+			<aura:if isTrue="{!equals(v.businessBackgroundSettings.Display_Business_Information_Section__c,true)}">
+				<div class="slds-m-bottom_small">{!$Label.c.GC_OCA_Preliminary_Questions_Section_1_title}</div>
+
+				<div class="slds-m-bottom_medium">
+					<span class="slds-text-body_small">{!$Label.c.Industry}</span><br/>
+					<span class="output-value">{!v.ocaRegistration.Account__r.OCA_Industry__c}</span>
+				</div>
+				<aura:if isTrue="{!equals(v.businessBackgroundSettings.Business_Start_Date_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Business_Start_Date}</span><br/>
+						<span class="output-value">
+		  			<ui:outputDate aura:id="oDate" value="{!v.ocaRegistration.Account__r.Cust_Business_Start_Date__c}" />
+		  		</span>
+					</div>
+				</aura:if>
+				<aura:if isTrue="{!equals(v.businessBackgroundSettings.State_Incorporated_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_State_Incorporated}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Account__r.State_Incorporated__c}</span>
+					</div>
+				</aura:if>
+                <aura:if isTrue="{!equals(v.businessBackgroundSettings.Country_of_Incorporation_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Country_of_incorportaion}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Account__r.Country_of_incorporation__c}</span>
+					</div>
+				</aura:if>
+                <aura:if isTrue="{!equals(v.businessBackgroundSettings.Total_Net_Asset_position_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Total_Net_Personal_Assets}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Total_Net_Asset_Position__c}</span>
+					</div>
+				</aura:if>
+                <aura:if isTrue="{!equals(v.businessBackgroundSettings.Total_Revenues_Turnover_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Total_Revenues_Turnover}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Total_Revenues_Turnover__c}</span>
+					</div>
+				</aura:if>
+				<aura:if isTrue="{!equals(v.businessBackgroundSettings.Federal_Tax_ID_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Federal_Tax_ID_Number}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Federal_Tax_ID_Number__c}</span>
+					</div>
+				</aura:if>
+                <aura:if isTrue="{!equals(v.businessBackgroundSettings.Number_of_Employees_display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Number_Of_Employees}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Number_of_Employees__c}</span>
+					</div>
+				</aura:if>
+				<aura:if isTrue="{!equals(v.businessBackgroundSettings.ACN_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_ACN_Number}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.ACN__c}</span>
+					</div>
+				</aura:if>
+                <aura:if isTrue="{!equals(v.businessBackgroundSettings.Work_on_Hand_Amount_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_WORK_on_Hand_Amount}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Work_on_Hand_Amount__c}</span>
+					</div>
+				</aura:if>
+                <aura:if isTrue="{!equals(v.businessBackgroundSettings.Work_on_Hand_Amount_Information_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Work_on_Hand_information}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Work_On_Hand_Information__c}</span>
+					</div>
+				</aura:if>
+                  <aura:if isTrue="{!equals(v.businessBackgroundSettings.Business_Background_Website_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_Business_Website}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Website__c}</span>
+					</div>
+				</aura:if>
+				<aura:if isTrue="{!equals(v.businessBackgroundSettings.Sales_Tax_Exempt_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Sales_Tax_Exempt}</span><br/>
+						<span class="output-value">
+		  			<aura:if isTrue="{!equals(v.ocaRegistration.Sales_Tax_Exempt__c,true)}">
+		  				{!$Label.c.Yes}
+					    <aura:set attribute="else">
+				        {!$Label.c.GP_No}
+				    	</aura:set>
+		  			</aura:if>
+		  		</span>
+					</div>
+				</aura:if>
+				<aura:if isTrue="{!equals(v.businessBackgroundSettings.Prior_Bankruptcy_Display__c,true)}">
+					<div class="slds-m-bottom_medium">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Prior_Bankruptcy}</span><br/>
+						<span class="output-value">{!v.ocaRegistration.Prior_Bankruptcy__c}</span>
+					</div>
+					<aura:if isTrue="{! !equals(v.ocaRegistration.Bankruptcy_Description__c,null)}">
+						<div class="slds-m-bottom_medium">
+							<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Bankruptcy_Description}</span><br/>
+							<span class="output-value">{!v.ocaRegistration.Bankruptcy_Description__c}</span>
+						</div>
+					</aura:if>
+				</aura:if>
+			</aura:if>
+		</aura:if>
+
+		<!-- Ownership section -->
+		<aura:if isTrue="{!equals(v.formSettings.Display_Ownership__c,true)}">
+			<h3 class="sub-section">
+				{!$Label.c.GC_OCA_Additional_Owner_Review_Business_Ownership_Title}
+			</h3>
+
+			<aura:if isTrue="{!equals(v.ownershipSettings.Display_Owner_Section__c,true)}">
+
+				<aura:iteration var="owner" items="{!v.ocaOwners}" indexVar="index">
+					<div class="slds-m-bottom_x-large">
+						<div class="slds-m-bottom_x_medium"> {!format($Label.c.GC_OCA_OwnerForm_Title, (index+1))} </div>
+						<span class="output-value">
+							<aura:if isTrue="{!equals(v.ownershipSettings.Owner_First_Name_Display__c,true)}">
+				                {!owner.Contact__r.FirstName}
+				            </aura:if>
+				            <aura:if isTrue="{!equals(v.ownershipSettings.Owner_Last_Name_Display__c,true)}">
+				                &nbsp;{!owner.Contact__r.LastName}
+				            </aura:if>
+                    <!--- san add for Other countries -->
+
+                            <aura:if isTrue="{!equals(v.ownershipSettings.Owner_Second_Last_Name_Display__c,true)}">
+				                {!owner.Contact__r.Second_Last_Name__c}
+				            </aura:if>
+                    <!--- san end for Other countries -->
+
+						</span>
+						<aura:if isTrue="{!equals(v.ownershipSettings.Owner_Email_Address_Display__c,true)}">
+							<div class="slds-m-bottom_xx-small">
+								<span class="slds-text-body_small slds-m-right_xx-large">{!$Label.c.GC_OCA_Field_Label_Email}:</span>
+								<span class="output-value">{!owner.Contact__r.Email}</span>
+							</div>
+						</aura:if>
+						<aura:if isTrue="{!equals(v.ownershipSettings.Owner_Phone_Number_Display__c,true)}">
+							<div class="slds-m-bottom_xx-small">
+								<span class="slds-text-body_small slds-m-right_xx-large">{!$Label.c.Phone}:</span>
+								<span class="output-value">{!owner.Contact__r.Phone}</span>
+							</div>
+						</aura:if>
+					</div>
+				</aura:iteration>
+
+			</aura:if>
+		</aura:if>
+
+		<!--REFERENCES Section -->
+		<aura:if isTrue="{!equals(v.formSettings.Display_References__c,true)}">
+			<h3 class="sub-section">
+				{!$Label.c.GC_OCA_Additional_Owner_Review_References_Title}
+			</h3>
+
+			<aura:if isTrue="{!equals(v.referenceSettings.Display_Primary_Bank_Deposit_Section__c,true)}">
+				<div class="slds-m-bottom_x_medium"> {!$Label.c.GC_OCA_References_Section_1_title} </div>
+
+				<aura:if isTrue="{!equals(v.referenceSettings.Primary_Bank_Deposit_Info_Display__c,true)}">
+					<div class="slds-m-bottom_large">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Facility_Name}</span><br/>
+						<span class="output-value">{!v.ocaBankRef1.Bank_Name__c}</span>
+					</div>
+				</aura:if>
+				<aura:if isTrue="{!equals(v.referenceSettings.Primary_Bank_Deposit_Contact_Display__c,true)}">
+					<div class="slds-m-bottom_large">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Contact_Name}</span><br/>
+						<span class="output-value">{!v.ocaBankRef1.Contact_First_Name__c}</span>
+					</div>
+					<div class="slds-m-bottom_large">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Contact_Last_Name}</span><br/>
+						<span class="output-value">{!v.ocaBankRef1.Contact_Last_Name__c}</span>
+					</div>
+				</aura:if>
+				<aura:if isTrue="{!equals(v.referenceSettings.Primary_Bank_Deposit_Account_Display__c,true)}">
+					<div class="slds-m-bottom_large">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Account_Number}</span><br/>
+						<span class="output-value">{!v.ocaBankRef1.Account_Number__c}</span>
+					</div>
+				</aura:if>
+				<aura:if isTrue="{!equals(v.referenceSettings.Primary_Bank_Deposit_Phone_Display__c,true)}">
+					<div class="slds-m-bottom_large">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Phone}</span><br/>
+						<span class="output-value">{!v.ocaBankRef1.Contact_Number__c}</span>
+					</div>
+				</aura:if>
+			</aura:if>
+
+			<aura:if isTrue="{!equals(v.referenceSettings.Display_Prm_Bank_Credit_Facility_Section__c,true)}">
+				<div class="slds-m-bottom_x_medium">{!$Label.c.GC_OCA_References_Section_2_title} </div>
+
+				<aura:if isTrue="{!equals(v.referenceSettings.Primary_Bank_Deposit_Info_Display__c,true)}">
+					<div class="slds-m-bottom_large">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Facility_Name}</span><br/>
+						<span class="output-value">{!v.ocaBankRef2.Bank_Name__c}</span>
+					</div>
+				</aura:if>
+				<aura:if isTrue="{!equals(v.referenceSettings.Primary_Bank_Deposit_Contact_Display__c,true)}">
+					<div class="slds-m-bottom_large">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Contact_Name}</span><br/>
+						<span class="output-value">{!v.ocaBankRef2.Contact_First_Name__c}</span>
+					</div>
+					<div class="slds-m-bottom_large">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Contact_Last_Name}</span><br/>
+						<span class="output-value">{!v.ocaBankRef2.Contact_Last_Name__c}</span>
+					</div>
+				</aura:if>
+				<aura:if isTrue="{!equals(v.referenceSettings.Primary_Bank_Deposit_Account_Display__c,true)}">
+					<div class="slds-m-bottom_large">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Account_Number}</span><br/>
+						<span class="output-value">{!v.ocaBankRef2.Account_Number__c}</span>
+					</div>
+				</aura:if>
+				<aura:if isTrue="{!equals(v.referenceSettings.Primary_Bank_Deposit_Phone_Display__c,true)}">
+					<div class="slds-m-bottom_large">
+						<span class="slds-text-body_small">{!$Label.c.GC_OCA_Field_Label_Phone}</span><br/>
+						<span class="output-value">{!v.ocaBankRef2.Contact_Number__c}</span>
+					</div>
+				</aura:if>
+			</aura:if>
+		</aura:if>
+
+	</div>
+</aura:component>

@@ -1,0 +1,214 @@
+<template>
+
+  <template if:true={isSpinner}>
+    <!-- <div class="slds-m-left_large slds-p-left_medium slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap set-perpage-in-top"> -->
+      <div class="slds-p-bottom_medium slds-grid slds-wrap set-perpage-in-top">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" > 
+          <c-gc_-c-p-c-_-p-o-s-_-main-title
+            onselecteddealer={addDealerName}>
+          </c-gc_-c-p-c-_-p-o-s-_-main-title>
+        <template if:true={isTwotabsVisible}>
+          <div class="contract-header">
+            <a id="activelink" onclick={loadActiveData} onkeypress={handleActiveTab} tabindex="0" style="width: 50%" class={divClassActive} role="button" variant="brand">{labels.CPC_POS_NewTransaction}</a>
+            <a id="inactivelink" onclick={loadInactiveData} onkeypress={handleInactiveTab} tabindex="0" style="width: 50%" class={divClassInActive} role="button" variant="brand">{labels.CPC_POS_ExistingTransactions}</a>
+          </div>
+        </template>
+          <br>
+
+          <!--Active Table class="set-perpage-in-top"-->
+          <template if:true={isActiveTabVisible}>
+
+            <!-- [SB] Put Cat Credit related child components here -->
+            <template if:true={isCatCredit}>
+              <!-- GACCA Loyalty Cloud Component (if toggle enabled) -->
+              <template if:true={isLoyaltyCloudEnabled}>
+                <c-gacca_-p-o-s_-process-sale
+                  showheader={showheaderDisplay}
+                ></c-gacca_-p-o-s_-process-sale>
+              </template>
+              
+              <!-- Legacy Cat Credits Component (if toggle disabled) -->
+              <template if:false={isLoyaltyCloudEnabled}>
+                <c-gc-_-c-p-c-_-process-sale
+                showheader={showheaderDisplay}
+              ></c-gc-_-c-p-c-_-process-sale>
+              </template>
+            </template>
+            <!-- END: Cat Credit related child components -->
+
+            <!-- [SB] Put Cat Card related child components here -->
+            <template if:true={isCatCard}>
+              <!--Kevin 44088-->
+              <div style="display: block;">
+                <div style="display: inline-block;"><lightning-formatted-text value={labels.CPC_POS_AccountDetails} class="containerTitle"></lightning-formatted-text></div>
+                <div style="display: inline-block; font-weight: bold; float: right;"><c-gc_-c-p-c-_-p-o-s-_-dealer-selector 
+                  onselecteddealer={addDealerName}>
+                </c-gc_-c-p-c-_-p-o-s-_-dealer-selector></div>
+              </div>
+
+              <div class="accountDetails"> 
+                <!--Kevin Change-->
+                <!-- START: Added for 28630  -->
+                <div if:true={showSameDaySaleHyperLink} class="slds-m-top_x-small slds-m-right_x-small linkSameDaySale">
+                  <a onclick={handleSameDaySale}>{labels.POS_SameDaySale}</a>
+                  <span class="containerHelpText">
+                    <lightning-helptext content={labels.POS_SameDaySaleHelpText}></lightning-helptext>
+                  </span>
+                </div>
+                <!-- END: Added for 28630  -->
+
+                <!-- US 28535: Account Lookup UI - Cat Card -->
+                <div class="slds-p-left_medium searchContainer">
+                  <div>
+                      <c-gc-_-c-p-c-_-search-console
+                          object={object}
+                          fields={fields}
+                          searches={searches}
+                          constraints={constraints}
+                          selection={selection}
+                          search-placeholder={labels.CPC_POS_SearchForCatCard}
+                          ontypeahead={handleObjects}
+                          onclick={handleSearchClickEvent}
+                          oncleardetail={handleClearResult}
+                          paramvalue={urlparam}
+                          >
+                      </c-gc-_-c-p-c-_-search-console>
+                  </div>
+                  <div class={showSearchResult}>
+                      <c-gc-_-c-p-c-_-search-data-table
+                          class={resultTablePosition}
+                          objects={objects}
+                          viewable={viewable}
+                          onrowclick={handleRowClick}
+                          onclick={handleSearchClickEvent}
+                          >
+                      </c-gc-_-c-p-c-_-search-data-table>
+                  </div>
+                </div>
+
+              <!-- START: Block Code Message -->
+              <div class="slds-m-top_xx-small slds-m-bottom_xx-small slds-m-left_large" lwc:if={blockCodeMessage}>
+                <lightning-layout>
+                  <lightning-layout-item>
+                    <lightning-icon icon-name={blockCodeIcon} alternative-text={blockCodeIconTitle} title={blockCodeIconTitle} size="x-small" class={blockCodeIconClass}></lightning-icon>
+                  </lightning-layout-item>
+                  <lightning-layout-item class="slds-clearfix">
+                    <div class="slds-float_left slds-m-left_x-small slds-m-top_xxx-small">
+                      <div class={blockCodeMessageClass}>{blockCodeMessage}</div>
+                    </div>
+                  </lightning-layout-item>
+                </lightning-layout>
+              </div>
+              <!-- END: Block Code Message -->
+                
+                <!-- START: Account Info fields -->
+                <div class="slds-m-bottom_large">
+                  <c-gc-_-c-p-c-_-p-o-s-_-account-info onenablepostransactionsevent={handlePOSTransactionsEnablement}>
+                  </c-gc-_-c-p-c-_-p-o-s-_-account-info>
+                </div>
+                <!-- END: Account Info fields -->
+
+              </div>
+
+              <!-- START: calling this child component under 28631 -->
+              <div class={trxDetails} if:true={showTransactionDetails}>
+                <div class="slds-p-bottom_xx-small">
+                  <lightning-formatted-text value={labels.CPC_POS_OrderSummary} class="containerTitle"></lightning-formatted-text>
+                </div>
+                
+                <!-- Trigger 'handleResetData' from 'gc_CPC_POS_AuthInput' component for 34847 -->
+                <c-gc-_-c-p-c-_-p-o-s-_-auth-input
+                  oncleardetail={handleResetData}
+                  selected-account={selection}
+                  individual-acc-detail={selection}
+                  accnt-edit-flag={accntEditFlag}
+                  default-dealer={defaultDealer}
+                  show-financing-offer={showFinancingOffer}
+                  edit-section={flag}
+                  show-auth={showAuth}
+                  show-sale={showSale} 
+                  edit-flag={flag}
+                  disable-del-edit-btn={isDeleditBtndisabled}>
+                </c-gc-_-c-p-c-_-p-o-s-_-auth-input>
+              </div>
+              <!-- END: calling this child component under 28631 -->
+
+            </template>
+            <!-- END: Cat Card related child components -->
+
+          </template>
+
+          <!--In Active Table-->
+          <template if:false={isActiveTabVisible}>
+            <!-- STRAT: Added under 28912 -->
+            <template if:true={isCatCard}>
+                <!-- START: Filter Section -->
+                <c-gc-_-c-p-c-_-p-o-s-_-transaction-filter
+                  contact-id={contactId}>
+                </c-gc-_-c-p-c-_-p-o-s-_-transaction-filter>
+                <!-- END: Filter Section -->
+            </template>
+            <!-- END: Added under 28912 -->
+            
+            <!-- [SB] Put child component here -->
+            <template if:true={isCatCredit}>
+              <c-gc-_-c-p-c-_-transactions
+              showheadertransactionreport={showheadertransactionreportDisplay}
+              ></c-gc-_-c-p-c-_-transactions>
+           </template>
+          </template>
+        </div>
+    </div>
+
+  </template>
+  <!--If user have permission to access the report tab then it will display the report details- Added under 33935-->
+  <template if:true={isReport}>
+    <div class="slds-m-top_xxx-small slds-m-bottom_medium">
+      <lightning-formatted-text value={labels.GC_CA_Cat_Card_Reports} class="containerTitle"></lightning-formatted-text>
+    </div>
+      <c-gc-_-c-p-c-_-p-o-s-_-cat-card-_-reports 
+        currency-code = {userCurrencyIsoCode}
+      ></c-gc-_-c-p-c-_-p-o-s-_-cat-card-_-reports>
+  </template>
+
+  <template if:false={isSpinner} class="slds-is-relative">
+    <lightning-spinner
+        alternative-text="Loading"
+        size="medium"
+        style="z-index: 1">
+    </lightning-spinner>
+  </template>
+
+  <!-- START: modal for 28630 -->      
+  <template if:true={showSameDaySalePopUp}>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+      <template if:true={isSpinnerSDS} style="height: 100%;width: 100%;">
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+      </template>
+      <div class="slds-modal__container containerBox">
+        <!-- START: modal body -->
+        <div class="slds-modal__content slds-p-around_medium slds-modal__content_headless" id="modal-content-id-1">
+          <div class="containerCloseBtn">
+            <lightning-button-icon icon-name="utility:close" onclick={handleCloseModal}  variant="bare" alternative-text="Close" class="slds-m-left_xx-small slds-float_right" title="Close"></lightning-button-icon>
+          </div>
+          <div class="slds-align_absolute-center slds-var-p-around_xx-large containerBody">
+            <div class="slds-align_absolute-center slds-p-bottom_large popupTitle">
+              <h3>{labels.POS_SixteenDigitTitle}</h3>
+            </div>
+              <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left">
+                <lightning-icon size="x-small" class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default" icon-name="utility:search"></lightning-icon>
+                <input type="text" onfocusout={handleKeyChange} onchange={handleKeyChange}  oninput={handleKeyChange} value={selectedValue}  id="text-input-id-1" placeholder={labels.POS_IndividualAccountNumberPlaceholder} class="slds-input inputsearchstyle2" required />
+            </div>
+            <span if:true={showValidation} class="validationMsg">{validationMsg}</span>
+            <div class="slds-align_absolute-center slds-m-top_medium">
+              <lightning-button variant="brand" label={labels.POS_Search} title={labels.POS_Search} onclick={handleSearch} class="slds-m-left_x-small"></lightning-button>
+            </div>
+          </div>
+        </div>
+        <!-- END: modal body -->
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+<!-- END: modal for 28630 -->  
+</template>

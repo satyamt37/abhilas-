@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INS_PD_Restrict_Denied_Sub_Status_Update</fullName>
+    <active>true</active>
+    <description>This rule prevents users from changing the status of a PD Claim Item to &quot;Closed&quot; with sub status &quot;Denied&quot; until the record has been approved through an approval process.</description>
+    <errorConditionFormula>AND(
+   !$Setup.INS_Application_Settings__c.INS_Disable_Block_Status_Change_VR__c,
+   RecordType.DeveloperName = 
+   TRIM($CustomMetadata.INS_Application_Defaults__mdt.INS_PD_CLM_Item_RT_Dev_Name.INS_Short_Text_Value__c),
+   OR(
+      ISCHANGED(INS_Status__c),
+      ISCHANGED(INS_Sub_Status__c)
+   ),
+   NOT(ISPICKVAL(PRIORVALUE(INS_Status__c), &quot;Adjudication&quot;)),
+   NOT(ISPICKVAL(PRIORVALUE(INS_Sub_Status__c), &quot;Request for Denial&quot;)),
+   ISPICKVAL(INS_Status__c, &quot;Closed&quot;),
+   ISPICKVAL(INS_Sub_Status__c, &quot;Denied&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>INS_Sub_Status__c</errorDisplayField>
+    <errorMessage>Status can only be changed to &quot;Closed&quot; with Sub Status &quot;Denied&quot; until the record has been approved through an approval process. Please change the Status to &quot;Adjudication&quot; and the Sub Status to &quot;Request for Denial&quot;.</errorMessage>
+</ValidationRule>

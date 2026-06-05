@@ -1,0 +1,83 @@
+<template>
+    <!--Plus Icon Button Model START-->
+    <template if:true={modalDataVisible}>
+        <!-- Modal/Popup Box LWC starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box LWC header here -->
+                <header class="slds-modal__header more-info-model-header">
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_11-of-12">
+                            <b>
+                                <h2 id="modal-heading-01" class="slds-text-heading_small slds-hyphenate close-more-info-model-heading">{modalHeader}</h2>
+                            </b>
+                        </div>
+                        <!-- Close icon on header -->
+                        <div class="slds-col slds-size_1-of-12">
+                            <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse more-info-model" title="Close" onclick={closeModal}>
+                                <lightning-icon icon-name="utility:close"
+                                    alternative-text="close"
+                                    variant="inverse"
+                                    size="small">
+                                </lightning-icon>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                        </div>
+																																							   
+                    </div>    
+                </header>
+                <!-- Modal/Popup Box LWC body starts here -->
+                <div class="slds-modal__content model-trans-datatable" id="modal-content-id-1">
+                    <!-- Popup Upper Body: Displays Cat Credit/Virtual Account Details -->
+                    <div class="slds-p-around_small slds-grid slds-wrap row-detial-main-div">
+                        <template for:each={modalPopupDetails} for:item="detail">
+                            <div key={detail.id} class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 bottom-margin grid-padding">
+                                <!-- Checking for datatype passed(each time to be true) to render the tags accordingly -->
+                                <template if:true={detail.text}>
+                                    <p class="row-detail">{detail.label}</p>
+                                    <p class="padding-for-row-detail">{detail.value}</p>
+                                </template>
+                                <template if:true={detail.currency}>
+                                    <p class="row-detail">{detail.label}</p>
+                                    <lightning-formatted-number value={detail.value} format-style="currency" currency-code={detail.currencyIsoCode} currency-display-as="code" class="padding-for-row-detail"></lightning-formatted-number>
+                                </template>
+                                <template if:true={detail.datetime}>
+                                    <p class="row-detail">{detail.label}</P>
+                                    <lightning-formatted-date-time value={detail.value} class="padding-for-row-detail"></lightning-formatted-date-time>
+                                </template>
+                                <!-- To Do: Add the tags if necessary -->
+                            </div>
+                        </template>
+                    </div>
+                    <!-- Popup Lower Body: Datatable to show Transaction History associated to Cat Credit/Virtual Account -->
+                    <template if:true={loadMoreInfo}>
+                    <!-- Generic Datatable -->
+                    <c-gc-_-data-table-generic
+                        accdata={modalTableData} 
+                        column-list={modalTableColumns} 
+                        is-big-header-required={isBigHeaderRequired}
+                        load-spinners={loadMoreInfo}
+                        is-page-size-visible={ispageSizeVisible}
+                        is-pegination-visible={ispeginationVisible}
+                        hide-datatable-header={hideDatatableHeader}
+                        perpage={perpage}
+				        default-page={defaultPage}>
+                    </c-gc-_-data-table-generic>
+                    </template>
+                </div>
+                <!-- Modal/Popup Box LWC footer starts here
+                <footer class="slds-modal__footer"></footer> -->
+            </div>
+            <template if:false={loadMoreInfo} class="slds-is-relative">
+                <lightning-spinner
+                  alternative-text="Loading"
+                  size="medium"
+                  style="z-index:1;"
+                  class="model-edit-cancel"
+                ></lightning-spinner>
+              </template> 
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <!--Plus Icon Button Model END-->
+</template>

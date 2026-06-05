@@ -1,0 +1,1 @@
+define({lblEmailQuote:"通过电子邮件发送报价",lblcustfirstname:"联系人名",lblcustlastname:"联系人姓",lblcustemail:"客户的电子邮件地址",lbldealeremail:"经销商电子邮箱ID",lbladditionalemail:"其他邮箱ID",lblAdditionalNotes:"其他说明",lblLanguage:"Send Quote Letter in",btnSendEmail:"发送电子邮件",congratulationsTxt:"电子邮件已发送。",lblEmailSent:"电子邮件已发送致收件人",btnAccountDetails:"账户明细",btnHome:"首页"});

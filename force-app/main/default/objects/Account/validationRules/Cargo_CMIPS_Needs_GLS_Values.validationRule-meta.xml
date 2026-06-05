@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cargo_CMIPS_Needs_GLS_Values</fullName>
+    <active>true</active>
+    <description>Fires if the record type is Cargo, CMIPS is TRUE and one of the GLS fields is blank.</description>
+    <errorConditionFormula>AND(
+    OR(
+       RecordType.DeveloperName = &quot;Cargo_Insurance&quot;,
+       RecordType.DeveloperName = &quot;Cargo_Insurance_Child&quot;
+    ),
+    CMIPS_Indicator__c = TRUE,
+    OR(
+       ISBLANK(GLS_Account_Code__c),
+       ISBLANK(GLS_Distribution_Code__c)
+    )
+)</errorConditionFormula>
+    <errorDisplayField>GLS_Account_Code__c</errorDisplayField>
+    <errorMessage>When CMIPS is indicated &apos;GLS Account Code&apos; and &apos;GLS Distribution Code&apos; are required.</errorMessage>
+</ValidationRule>

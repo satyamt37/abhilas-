@@ -1,0 +1,166 @@
+<apex:page standardController="SB_Asset_Letter__c" extensions="SB_AssetLetterController" lightningStylesheets="True" >
+    
+    <apex:pageMessages />
+    
+    <apex:form >
+        <apex:pageBlock title="{!$Label.Asset_Letters}">
+            <apex:commandlink value="{!$Label.Back_to_Asset}" action="{!GoToAsset}" />
+            <apex:pageBlockSection title="" columns="1" showHeader="False">
+                <apex:pageBlockSectionItem >
+                    <apex:outputPanel >
+                        <apex:selectList value="{!selectedLetterType}" size="1" style="width:300px">
+                            <apex:actionSupport event="onchange" rerender="detailPanel" />
+                            <apex:selectOptions value="{!LetterType}" />
+                        </apex:selectList> &nbsp;
+                        <apex:commandButton value="{!$Label.generate_letter}" title="" action="{!generateLetter}"></apex:commandButton>
+                        
+                        <apex:pageBlockSection title="" columns="1" showHeader="false">
+                            <apex:outputPanel >&nbsp;</apex:outputPanel>
+                        </apex:pageBlockSection>
+                        
+                        <apex:outputPanel id="detailPanel">
+                            
+                            <apex:outputPanel rendered="{!IF((selectedLetterType == 'RMKT - Wholesale Invoice') && source != 'CA',true,false)}">
+                                <apex:pageBlockSection title="" columns="1" showHeader="false" >
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Country_of_Origin__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9118__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9915__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9030__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9984__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9974__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9210__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9921__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Other_Debits__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Un_S_031__c}" /> 
+                                </apex:pageBlockSection>
+                            </apex:outputPanel>
+                            
+                            <apex:outputPanel rendered="{!IF(( selectedLetterType == 'RMKT - Wholesale Invoice') && source == 'CA',true,false)}">
+                                <apex:pageBlockSection title="" columns="1" showHeader="false" >
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Country_of_Origin__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Canadian_Tax_Type__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Canadian_Tax_Rate__c}" /> 
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Sales_Price__c}" />
+                                </apex:pageBlockSection>
+                            </apex:outputPanel>
+                            
+                            <!--MED Changes-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((selectedLetterType == 'MED - IT - Delega Ritiro'),true,false)}">
+                                <apex:inputField value="{!SB_Asset_Letter__c.Ufficiale_Giudiziario_del_Tribunale_di__c}" required="true"/>
+                                <apex:inputField value="{!SB_Asset_Letter__c.Deposito__c}" required="true" id="deposito"/>
+                                <apex:inputField value="{!SB_Asset_Letter__c.Other__c}"/> <!-- MED SV2 Changes -->
+                            </apex:pageBlockSection>
+                            
+                            <!--MED Changes-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!selectedLetterType == 'MED - IT - Dichiarazione Liberatoria'}">
+                                <apex:inputField value="{!SB_Asset_Letter__c.Che_la_fattura_di_anticipo_N__c}"/> <!-- MED SV2 Changes -->
+                                <apex:inputField value="{!SB_Asset_Letter__c.Che_la_fattura_di_vendita__c}"/>
+                                <apex:inputField value="{!SB_Asset_Letter__c.Payment_Amount__c}"/>
+                                <apex:inputField value="{!SB_Asset_Letter__c.Payoff_Amount__c}"/>
+                            </apex:pageBlockSection>
+                            
+                            <!--MED Changes-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!selectedLetterType == 'MED - IT - Liberatoria regolarità dei pagamenti'}">
+                                <apex:inputField value="{!SB_Asset_Letter__c.Last_Payment_Received_on_Asset__c}"/> <!-- MED SV2 Changes -->
+                            </apex:pageBlockSection>
+                            
+                            <!--MED Changes-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!selectedLetterType == 'MED - IT - Verbale di riconsegna successivo alla risoluzione'}">
+                                <apex:inputField value="{!SB_Asset_Letter__c.Contract_In_Resolution_Date__c}"/> <!-- MED SV2 Changes -->
+                            </apex:pageBlockSection>
+                            
+                            <!--2516-->    
+                            <apex:outputPanel rendered="{!IF((selectedLetterType == 'RMKT - Invoice' || selectedLetterType =='RMKT - Non Compliant Invoice') && source == 'CA',true,false)}">
+                                <apex:pageBlockSection title="" columns="1" showHeader="false" >
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Country_of_Origin__c}" rendered="{!IF((selectedLetterType == 'RMKT - Invoice'), true , false)}"/>
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Sales_Price__c}" rendered="{!IF((selectedLetterType == 'RMKT - Invoice'), true , false)}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.GST__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.HST__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.PST__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.QST__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.GST_Amount__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.HST_Amount__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.PST_Amount__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.QST_Amount__c}" />
+                                </apex:pageBlockSection>
+                            </apex:outputPanel>
+                            
+                            <!--- 659 start --> 
+                            <!--   <apex:outputPanel rendered="{!IF(selectedLetterType == 'RMKT - NOS Affidavit',true,false)}"> -->
+                            <apex:outputPanel rendered="{!IF(selectedLetterType == 'RMKT - NOS Affidavit' || selectedLetterType == 'RMKT - NOS Affidavit - OEBS' ,true,false)}">
+                                <apex:pageBlockSection title="" columns="1" showHeader="false" >
+                                    <apex:inputField value="{!SB_Asset_Letter__c.FPD_Notaries_Group_List__c}" />
+                                    <!--- 659 end --> 
+                                </apex:pageBlockSection>
+                            </apex:outputPanel>
+                            
+                            
+                            <apex:outputPanel rendered="{!IF(selectedLetterType == 'RMKT - Invoice - CapSol',true,false)}">
+                                <apex:pageBlockSection title="" columns="1" showHeader="false" >
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Country_of_Origin__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X4504__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9984__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X4503__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X016__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9915__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9052__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9100__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.UAS018__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Other_Debits__c}" />
+                                </apex:pageBlockSection>
+                            </apex:outputPanel>
+                            
+                            <apex:outputPanel rendered="{!IF(selectedLetterType == 'RMKT - LKE Invoice' || selectedLetterType ==  'RMKT - Sales Invoice for Financed Deals (LKE)' || selectedLetterType == 'RMKT - Wholesale Invoice (LKE)',true,false)}">
+                                <apex:pageBlockSection title="" columns="1" showHeader="false" >
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Country_of_Origin__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9118__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9052__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9030__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9984__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9974__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9210__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.X9921__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Other_Debits__c}" />
+                                    <apex:inputField value="{!SB_Asset_Letter__c.Un_S_031__c}" /> 
+                                </apex:pageBlockSection>
+                            </apex:outputPanel>
+                            
+                            <apex:outputPanel rendered="{!IF(selectedLetterType == 'US-Affidavit of Lien Release by Asset Letter',true,false)}">
+                                <apex:pageBlockSection title="" columns="1" showHeader="false" >
+                                    <apex:inputField value="{!SB_Asset_Letter__c.State__c}" />
+                                    <apex:inputField label="County" value="{!SB_Asset_Letter__c.Country_of_Origin__c}"/>
+                                </apex:pageBlockSection>
+                            </apex:outputPanel>
+                            
+                            
+                        </apex:outputPanel>
+                        
+                        
+                        
+                        <apex:pageBlockSection title="" columns="1" showHeader="false">
+                            <apex:outputPanel >&nbsp;</apex:outputPanel>
+                        </apex:pageBlockSection>
+                        
+                        <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!ContainsLetterList}">
+                            <apex:pageBlockTable value="{!LetterList}" var="ll">
+                                <apex:column headerValue="{!$Label.letter_type}">
+                                    <apex:outputLink value="javascript:void(0);"
+                                                     onClick="JavaScript:window.open('{!JSENCODE(ll.link)}','Letter','width=800,height=750,left=150,top=200,toolbar=0,status=1,');">{!ll.letter.Letter_Type__c}
+                                    </apex:outputLink>
+                                </apex:column>
+                                
+                                <apex:column headerValue="{!$Label.letter_date}">
+                                    
+                                    <apex:outputField value="{!ll.letter.createddate}"></apex:outputField>
+                                    
+                                </apex:column>
+                            </apex:pageBlockTable>
+                        </apex:pageBlockSection>
+                        
+                    </apex:outputPanel>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+    
+</apex:page>

@@ -1,0 +1,1 @@
+define({checkInternetMsg:"Koneksi jaringan tidak ditemukan.  Aplikasi ini memerlukan internet untuk dapat digunakan.",accessTknInvalidMsg:"Token akses tidak valid.",msgNetworkConnectivity:"Koneksi jaringan tidak ditemukan.  Aplikasi ini memerlukan internet untuk dapat digunakan.",loginUrlMsg:"Gagal masuk.  Coba lagi, atau hubungi petugas Cat Financial lokal."});

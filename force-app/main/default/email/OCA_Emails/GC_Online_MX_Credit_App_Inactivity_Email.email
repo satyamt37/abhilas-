@@ -1,0 +1,64 @@
+<messaging:emailTemplate renderUsingSystemContextWithoutSharing="True"
+     subject="{!$Label.GC_OCA_CA_Incomplete_APP_Email_Subject_Part_1} {!relatedTo.Name} {!$Label.GC_OCA_CA_Incomplete_APP_Email_Subject_Part_2}" 
+     language="{!relatedTo.Business_Contact__r.Portal_Locale__c}" 
+     recipientType="User" 
+     relatedToType="Online_Credit_Application__c">
+    <messaging:HtmlEmailBody >
+
+        <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20240823-d03c1-2919e" style="width:100%;height:Auto"/>
+
+        <p>{!$Label.GC_OCA_CA_Greeting} <b>{!relatedTo.Business_Contact__r.FirstName}</b>,</p>
+
+        <p>
+            {!$Label.GC_OCA_CA_Incomplete_APP_Email_Paragraph_1}
+        </p>
+
+        <p>
+            {!$Label.GC_OCA_CA_Incomplete_APP_Email_Paragraph_2} <b>{!relatedTo.Account_Name__c}</b> {!$Label.GC_OCA_CA_Incomplete_APP_Email_Paragraph_2_2}
+        </p>
+        
+        <p>
+            {!$Label.GC_OCA_CA_Incomplete_APP_Email_Paragraph_3}
+        </p>
+
+        <p>
+         {!$Label.GC_OCA_CA_Incomplete_APP_Email_Paragraph_4} <b>{!relatedTo.Name}</b>.
+        </p>
+        
+        <p> 
+            {!$Label.GC_OCA_CA_Incomplete_APP_Email_Paragraph_4_2}&nbsp;
+            <c:GC_MCF_Login_Link languageLocale="{!recipient.LocaleSidKey}"/>&nbsp;{!$Label.GC_OCA_CA_Incomplete_APP_Email_Paragraph_4_3}
+        </p>
+                 
+         <p>
+           
+            <apex:outputText value="{!$Label.GC_OCA_CA_Incomplete_APP_Email_Paragraph_5}" escape="false"
+                rendered="{!relatedTo.Account__r.Billing_Country_OCA__c !='AU'}" >
+             </apex:outputText>
+             &nbsp;
+             <apex:outputText value="" escape="false"
+                rendered="{!relatedTo.Account__r.Billing_Country_OCA__c !='AU'}" >
+               <!--    <apex:param value="{!relatedTo.Dealer_Email__c}"/>-->
+             </apex:outputText>
+              <apex:outputText value="{!$Label.GC_OCA_CA_Incomplete_APP_Email_Paragraph_5_1}" escape="false"
+                rendered="{!relatedTo.Account__r.Billing_Country_OCA__c !='AU'}" >
+             </apex:outputText>           
+         </p>
+        
+         <p> <apex:outputText value="{!$Label.GC_OCA_CA_Incomplete_APP_Email_AU}" escape="false"
+                rendered="{!relatedTo.Account__r.Billing_Country_OCA__c =='AU'}" >
+                   <apex:param value="{!relatedTo.Dealer_Email__c}"/>
+             </apex:outputText>
+         </p>
+
+        <p>
+            {!$Label.GC_OCA_CA_Incomplete_APP_Email_Paragraph_6}
+        </p>
+
+        <c:GC_MCF_OCA_TAB_Button buttonLabel="{!$Label.GC_Button_Label_Finish_My_Application}" languageLocale="{!recipient.LocaleSidKey}"/>
+        &nbsp;
+
+        <c:GC_MCF_Email_Footer />
+
+    </messaging:HtmlEmailBody>
+</messaging:emailTemplate>

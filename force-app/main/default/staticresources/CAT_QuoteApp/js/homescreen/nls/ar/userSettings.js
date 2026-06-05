@@ -1,0 +1,1 @@
+define({lblDealerName:"اسم الوكيل",lblTerritory:"إقليم",lblLanguage:"اللغة",lblEnglish:"الإنجليزية",lblSpanish:"الأسبانية",lblJapanese:"اليابانية",lblRussian:"الروسية",lblFrench:"اللغة الفرنسية",lblPortuguese:"البرتغالية (البرازيلية)",lblCatBusinessUnit:"وحدة أعمال كات",presstoedit:"اضغط للتحرير",lblusercountry:"User Country",lblavailablecountry:"Available Countries"});

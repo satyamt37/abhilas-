@@ -1,0 +1,601 @@
+<template>
+    <!-- Main 2-Column Layout (starts at top) -->
+    <div class="slds-grid slds-gutters slds-wrap">
+        
+        <!-- LEFT COLUMN: Header + Account Details + Transactions (65%) -->
+        <div class="slds-col slds-size_12-of-12 slds-large-size_8-of-12">
+            
+            <!-- Header Section -->
+            <div class="pos-header slds-p-around_medium">
+                <h1 class="slds-text-heading_large slds-m-bottom_x-small">
+                    Create New Transaction
+                </h1>
+                <p class="slds-text-body_regular slds-text-color_weak slds-m-bottom_medium">
+                    Search for Loyalty Account then Apply Cat Credits for sale
+                </p>
+                
+                <!-- Dealer Location Row with Action Buttons -->
+                <div class="dealer-location-row">
+                    <div class="dealer-location-left">
+                        <div style="width: 300px;">
+                            <lightning-input
+                                label="Dealer Location"
+                                value="Williams Adams PTY. LTD"
+                                required
+                                readonly
+                                class="dealer-location-input">
+                            </lightning-input>
+                        </div>
+                        <lightning-button-icon
+                            icon-name="utility:clear"
+                            variant="bare"
+                            alternative-text="Clear"
+                            title="Clear dealer location"
+                            class="slds-m-horizontal_x-small">
+                        </lightning-button-icon>
+                        <lightning-button-icon
+                            icon-name="utility:edit"
+                            variant="bare"
+                            alternative-text="Edit"
+                            title="Edit dealer location">
+                        </lightning-button-icon>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <lightning-button-menu
+                            alternative-text="Reports"
+                            label="Reports"
+                            variant="border-filled"
+                            icon-size="medium"
+                            menu-alignment="right">
+                            <lightning-menu-item value="report1" label="Cat Credits Report"></lightning-menu-item>
+                        </lightning-button-menu>
+                        
+                        <div class="existing-transactions-btn-wrapper slds-m-left_x-small">
+                            <button class="custom-yellow-btn">
+                                Existing Transactions
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Account Details Section -->
+            <div class="account-details-section slds-m-bottom_medium">
+                <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+                    <h2 class="slds-col account-details-heading">
+                        {mandatePaymentLabels.Account_Details_Label}
+                    </h2>
+                    <div class="slds-col slds-no-flex">
+                        <div class="same-day-sale-btn-wrapper">
+                            <button class="custom-neutral-btn">
+                                Same Day Sale
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Search -->
+                <div class="slds-m-bottom_small">
+                    <label class="slds-form-element__label account-name-label">
+                        Account Name <span class="slds-text-color_error">(required)</span>
+                    </label>
+                    <c-gacca-_-p-o-s-_-search-console
+                        object={object}
+                        fields={fields}
+                        searches={searches}
+                        constraints={constraints}
+                        selection={selection}
+                        search-placeholder="*Search for Cat Credit Account Name or number"
+                        input-classes={accountSearchInpClasses}
+                        ontypeahead={handleObjects}
+                        onclick={handleSearchClickEvent}
+                        oncleardetail={resetPage}
+                        onfocusinput={interactWithAccountSearch}>
+                    </c-gacca-_-p-o-s-_-search-console>
+                   
+                    <div lwc:if={showAccountRequiredMessage}>
+                        <label class="input-label-error">
+                            {mandatePaymentLabels.Account_Required_Label}
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Search Results Table - Hidden when account is selected -->
+                <div class="slds-is-relative" lwc:if={showSearchResultsTable}>
+                    <c-gc-_-c-p-c-_-search-data-table
+                        class={resultTablePosition}
+                        objects={objects}
+                        viewable={viewable}
+                        onrowclick={handleRowClick}
+                        onclick={handleSearchClickEvent}>
+                    </c-gc-_-c-p-c-_-search-data-table>
+                </div>
+
+                <!-- Account Info Card (shown after selection) -->
+                <template if:true={selection}>
+                    <div class="account-info-card">
+                        <!-- Account Name Display with X button -->
+                        <div class="account-header">
+                            <span class="account-name-display">{selection.Name}</span>
+                            <lightning-button-icon
+                                icon-name="utility:close"
+                                variant="bare"
+                                alternative-text="Clear Selection"
+                                title="Clear Selection"
+                                onclick={resetPage}
+                                class="clear-account-btn">
+                            </lightning-button-icon>
+                        </div>
+
+                        <div class="account-details-grid">
+                            <!-- Spend Account Name -->
+                            <div class="detail-item">
+                                <label class="detail-label">Spend Account Name:</label>
+                                <span class="detail-value">{selection.Name}</span>
+                            </div>
+
+                            <!-- Cat Commercial Account Company Name -->
+                            <div class="detail-item">
+                                <label class="detail-label">Cat Commercial Account Company Name:</label>
+                                <span class="detail-value">{selection.Corporate_Name__c}</span>
+                            </div>
+
+                            <!-- Cat Commercial Account Number -->
+                            <div class="detail-item">
+                                <label class="detail-label">Cat Commercial Account Number:</label>
+                                <span class="detail-value">{maskedCommercialAccountNumber}</span>
+                            </div>
+
+                            <!-- Cat Credit Account# -->
+                            <div class="detail-item">
+                                <label class="detail-label">Cat Credit Account#:</label>
+                                <span class="detail-value">{maskedAccountNumber}</span>
+                            </div>
+
+                            <!-- Address -->
+                            <div class="detail-item">
+                                <label class="detail-label">Address:</label>
+                                <span class="detail-value">{selection.Account_Addressee_Name__c}</span>
+                            </div>
+
+                            <!-- Balance Fields -->
+                            <div class="balance-section">
+                                <div class="balance-item">
+                                    <div class="balance-label">Commercial Account Credit Limit</div>
+                                    <div class="balance-currency">{displayCurrencyCode}</div>
+                                    <div class="balance-value">${formattedCreditLimit}</div>
+                                </div>
+
+                                <div class="balance-item">
+                                    <div class="balance-label">Commercial Account Credit Available</div>
+                                    <div class="balance-currency">{displayCurrencyCode}</div>
+                                    <div class="balance-value">${formattedCreditAvailable}</div>
+                                </div>
+
+                                <div class="balance-item">
+                                    <div class="balance-label">Cat Credit Account Balance</div>
+                                    <div class="balance-value balance-success">{displayCurrencyCode} ${formattedCatCreditBalance}</div>
+                                </div>
+                            </div>
+
+                            <!-- View Details Dropdown -->
+                            <div class="view-details-section">
+                                <lightning-button
+                                    label="View Details"
+                                    icon-name="utility:chevrondown"
+                                    icon-position="right"
+                                    variant="base"
+                                    class="view-details-btn">
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Dealer Customer Number (Top Level) - Only shown after account selection -->
+            <div class="slds-form-element slds-m-bottom_medium" lwc:if={selection}>
+                <label class="slds-form-element__label">
+                    <abbr class="slds-required" title="required">* </abbr>
+                    {mandatePaymentLabels.GC_CPC_dealer_customer_number}
+                </label>
+                <div class="slds-form-element__control">
+                    <input
+                        type="text"
+                        class={customerNumberInpClasses}
+                        placeholder={mandatePaymentLabels.GC_CPC_dealer_customer_number}
+                        value={customerNumber}
+                        oninput={updateCustomerNumber}
+                        onfocus={interactWithCustomerNumberInput}
+                        onblur={checkIfRequiredFieldsPopulated}
+                        required />
+                </div>
+                <div lwc:if={isCustomerNumberRequired}>
+                    <label class="input-label-error">
+                        {mandatePaymentLabels.GC_CPC_dealer_customer_number_required}
+                    </label>
+                </div>
+            </div>
+
+            <!-- Transactions Section -->
+            <div class="transactions-section slds-m-bottom_medium">
+                <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium">
+                    <h2 class="slds-col">
+                        Transactions
+                    </h2>
+                    
+                </div>
+
+                <!-- Transaction Accordion - Dynamic Multiple Transactions -->
+                <lightning-accordion allow-multiple-sections-open active-section-name={activeTransactionSections}>
+                    
+                    <!-- Iterate through transactions array -->
+                    <template for:each={transactions} for:item="transaction" for:index="index">
+                        <lightning-accordion-section 
+                            key={transaction.id} 
+                            name={transaction.id} 
+                            label={transaction.label}>
+                            
+                            <!-- Delete Button (only show if more than 1 transaction) -->
+                            <div slot="actions" if:true={showDeleteButton}>
+                                <lightning-button-icon
+                                    icon-name="utility:delete"
+                                    variant="bare"
+                                    alternative-text="Delete Transaction"
+                                    title="Delete Transaction"
+                                    data-index={index}
+                                    onclick={handleDeleteTransaction}>
+                                </lightning-button-icon>
+                            </div>
+                            
+                            <div class="transaction-form">
+                                
+                                <!-- 2-Column Grid Layout -->
+                                <div class="slds-grid slds-wrap slds-gutters_small">
+                                    
+                                    <!-- LEFT COLUMN -->
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                        
+                                        <!-- Invoice Number -->
+                                        <div class="slds-form-element slds-m-bottom_small">
+                                            <label class="slds-form-element__label">
+                                                <abbr class="slds-required" title="required">* </abbr>
+                                                {mandatePaymentLabels.GC_CPC_invoice_number}
+                                            </label>
+                                            <div class="slds-form-element__control">
+                                                <input
+                                                    type="text"
+                                                    class={transaction.invoiceNumberClasses}
+                                                    placeholder={mandatePaymentLabels.GC_CPC_invoice_number}
+                                                    value={transaction.invoiceNumber}
+                                                    data-index={index}
+                                                    data-field="invoiceNumber"
+                                                    oninput={handleTransactionFieldChange}
+                                                    onfocus={handleTransactionFieldFocus}
+                                                    onblur={handleTransactionFieldBlur}
+                                                    required />
+                                            </div>
+                                            <template if:true={transaction.showInvoiceNumberError}>
+                                                <label class="input-label-error">
+                                                    {mandatePaymentLabels.GC_CPC_invoice_number_required}
+                                                </label>
+                                            </template>
+                                        </div>
+
+                                        <!-- Invoice Type -->
+                                        <div class="slds-form-element slds-m-bottom_small">
+                                            <label class="slds-form-element__label">
+                                                <abbr class="slds-required" title="required">* </abbr>
+                                                {mandatePaymentLabels.GC_CPC_invoice_type}
+                                            </label>
+                                            <div class="slds-form-element__control">
+                                                <lightning-combobox
+                                                    class={transaction.invoiceTypeClasses}
+                                                    value={transaction.invoiceType}
+                                                    placeholder="Select Invoice Type"
+                                                    options={invoiceTypeOptions}
+                                                    data-index={index}
+                                                    data-field="invoiceType"
+                                                    onchange={handleTransactionFieldChange}
+                                                    onfocus={handleTransactionFieldFocus}
+                                                    required>
+                                                </lightning-combobox>
+                                            </div>
+                                            <template if:true={transaction.showInvoiceTypeError}>
+                                                <label class="input-label-error">
+                                                    {mandatePaymentLabels.GC_CPC_invoice_type_required}
+                                                </label>
+                                            </template>
+                                        </div>
+
+                                        <!-- Purchase Order Number -->
+                                        <div class="slds-form-element slds-m-bottom_small">
+                                            <label class="slds-form-element__label">
+                                                {mandatePaymentLabels.GC_CPC_work_order_number}
+                                            </label>
+                                            <div class="slds-form-element__control">
+                                                <input
+                                                    type="text"
+                                                    class="slds-input"
+                                                    placeholder={mandatePaymentLabels.GC_CPC_work_order_number}
+                                                    value={transaction.purchaseOrderNumber}
+                                                    data-index={index}
+                                                    data-field="purchaseOrderNumber"
+                                                    oninput={handleTransactionFieldChange} />
+                                            </div>
+                                        </div>
+
+                                        <!-- Financing Offer -->
+                                        <div class="slds-form-element slds-m-bottom_small">
+                                            <label class="slds-form-element__label">
+                                                Financing Offer
+                                            </label>
+                                            <div class="slds-form-element__control">
+                                                <lightning-combobox
+                                                    value={transaction.financingOffer}
+                                                    placeholder="Select Offer"
+                                                    options={financingOfferOptions}
+                                                    data-index={index}
+                                                    data-field="financingOffer"
+                                                    onchange={handleTransactionFieldChange}>
+                                                </lightning-combobox>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    
+                                    <!-- RIGHT COLUMN -->
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                                        
+                                        <!-- Invoice Total -->
+                                        <div class="slds-form-element slds-m-bottom_small">
+                                            <label class="slds-form-element__label">
+                                                <abbr class="slds-required" title="required">* </abbr>
+                                                {mandatePaymentLabels.GC_CPC_invoice_amount}
+                                            </label>
+                                            <div class="slds-form-element__control">
+                                                <input
+                                                    type="text"
+                                                    class={transaction.invoiceTotalClasses}
+                                                    placeholder={mandatePaymentLabels.GC_CPC_invoice_amount}
+                                                    value={transaction.invoiceTotal}
+                                                    data-index={index}
+                                                    data-field="invoiceTotal"
+                                                    oninput={handleTransactionFieldChange}
+                                                    onfocus={handleTransactionFieldFocus}
+                                                    onblur={handleTransactionFieldBlur}
+                                                    required />
+                                            </div>
+                                            <template if:true={transaction.showInvoiceTotalError}>
+                                                <label class="input-label-error">
+                                                    {mandatePaymentLabels.GC_CPC_invoice_amount_required}
+                                                </label>
+                                            </template>
+                                        </div>
+
+                                        <!-- Cat Credits Amount to Apply -->
+                                        <div class="slds-form-element slds-m-bottom_small">
+                                            <label class="slds-form-element__label">
+                                                {mandatePaymentLabels.Cat_Credits_Amount_to_Apply_Label}
+                                            </label>
+                                            <div class="slds-form-element__control">
+                                                <input
+                                                    type="text"
+                                                    class={transaction.catCreditsAmountClasses}
+                                                    placeholder={mandatePaymentLabels.Cat_Credits_Amount_to_Apply_Label}
+                                                    value={transaction.catCreditsAmount}
+                                                    data-index={index}
+                                                    data-field="catCreditsAmount"
+                                                    oninput={handleTransactionFieldChange}
+                                                    onfocus={handleTransactionFieldFocus} />
+                                            </div>
+                                            <template if:true={catCreditBalance}>
+                                                <div class="slds-form-element__help">
+                                                    Credit Available: {accountCurrencyIsoCode} {catCreditBalance}
+                                                </div>
+                                            </template>
+                                        </div>
+
+                                        <!-- Cat Commercial Account Amount -->
+                                        <div class="slds-form-element slds-m-bottom_small">
+                                            <label class="slds-form-element__label">
+                                                Cat Commercial Account Amount
+                                            </label>
+                                            <div class="slds-form-element__control">
+                                                <input
+                                                    type="text"
+                                                    class={transaction.catCommercialAccountAmountClasses}
+                                                    placeholder="Cat Commercial Account Amount"
+                                                    value={transaction.catCommercialAccountAmount}
+                                                    data-index={index}
+                                                    data-field="catCommercialAccountAmount"
+                                                    oninput={handleTransactionFieldChange} />
+                                            </div>
+                                            <template if:true={commercialCreditAvailable}>
+                                                <div class="slds-form-element__help">
+                                                    Remaining Credit Available: {accountCurrencyIsoCode} {commercialCreditAvailable}
+                                                </div>
+                                            </template>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </lightning-accordion-section>
+                    </template>
+
+                </lightning-accordion>
+            </div>
+
+            <!-- Identity Verification + Customer Contact -->
+            <div class="slds-m-bottom_medium">
+                
+                <!-- Customer Contact -->
+                <div class="slds-form-element slds-m-bottom_small" lwc:if={ShowLabelForCustomerContact}>
+                    <label class="slds-form-element__label">
+                        <abbr class="slds-required" title="required">* </abbr>
+                        {mandatePaymentLabels.GC_CPC_customer_contact}
+                    </label>
+                    <div class="slds-form-element__control">
+                        <select
+                            class={contactSelectClasses}
+                            onchange={handleCustomerContact}
+                            onfocus={interactWithContactSelect}>
+                            <option value={mandatePaymentLabels.CUSTOMER_CONTACT_NONE}>
+                                {mandatePaymentLabels.CUSTOMER_CONTACT_NONE}
+                            </option>
+                            <template for:each={availableCustomerContacts} for:item="contact">
+                                <option key={contact.Id} value={contact.Name}>
+                                    {contact.Name}
+                                </option>
+                            </template>
+                            <option value={mandatePaymentLabels.GP_Other}>
+                                {mandatePaymentLabels.GP_Other}
+                            </option>
+                        </select>
+                    </div>
+                    <template if:true={isCustomerContactRequired}>
+                        <label class="input-label-error">
+                            {mandatePaymentLabels.GC_CPC_customer_contact_required}
+                        </label>
+                    </template>
+                </div>
+
+                <!-- Customer Contact Other -->
+                <template if:true={showCustomerContactOther}>
+                    <div class="slds-form-element slds-m-bottom_small">
+                        <label class="slds-form-element__label">
+                            <abbr class="slds-required" title="required">* </abbr>
+                            Customer Contact Name
+                        </label>
+                        <div class="slds-form-element__control">
+                            <input
+                                type="text"
+                                class={contactOtherInputClasses}
+                                placeholder="Enter Customer Contact Name"
+                                value={customerContactOther}
+                                oninput={updateCustomerContactOther}
+                                onfocus={interactWithContactOtherInput} />
+                        </div>
+                        <template if:true={isCustomerContactOtherRequired}>
+                            <label class="input-label-error">
+                                Customer Contact Name is required
+                            </label>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- Identity Verification Checkbox -->
+                <div class="slds-form-element">
+                    <div class="slds-form-element__control">
+                        <div class="slds-checkbox">
+                            <input
+                                type="checkbox"
+                                id="identity-verification"
+                                name="identity-verification"
+                                checked={contactVerified}
+                                onchange={toggleContactVerification} />
+                            <label class="slds-checkbox__label" for="identity-verification">
+                                <span class="slds-checkbox_faux"></span>
+                                <span class="slds-form-element__label">
+                                    {contactVerificationLabel}
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <template if:true={isContactVerifiedRequired}>
+                        <label class="input-label-error">
+                            {contactVerificationErrorLabel}
+                        </label>
+                    </template>
+                </div>
+                 <div class="slds-col_bump-left">
+                        <button class="custom-black-add-btn" onclick={handleAddTransaction} disabled={addTransactionDisabled}>
+                            <svg class="add-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                                <path fill="#ffffff" d="M26 10c-1.1 0-2 .9-2 2v12H12c-1.1 0-2 .9-2 2s.9 2 2 2h12v12c0 1.1.9 2 2 2s2-.9 2-2V28h12c1.1 0 2-.9 2-2s-.9-2-2-2H28V12c0-1.1-.9-2-2-2z"/>
+                            </svg>
+                            Add Another Transaction
+                        </button>
+                    </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: Sale Summary (35%) -->
+        <div class="slds-col slds-size_12-of-12 slds-large-size_4-of-12" style="position: sticky; top: 0; align-self: flex-start;">
+            <div class="slds-box sale-summary-panel">
+                <h2 class="slds-text-heading_small slds-m-bottom_medium">
+                    Sale Summary
+                </h2>
+
+                <!-- Summary Metrics -->
+                <div class="summary-metrics">
+                    
+                    <!-- Total Invoices -->
+                    <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
+                        <div class="slds-col">
+                            <span class="slds-text-body_small">Total Invoices</span>
+                        </div>
+                        <div class="slds-col_bump-left">
+                            <span class="slds-text-heading_small">{accountCurrencyIsoCode} ${totalInvoiceAmount}</span>
+                        </div>
+                    </div>
+
+                    <!-- Cat Credits (as negative) -->
+                    <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
+                        <div class="slds-col">
+                            <span class="slds-text-body_small">Cat Credits</span>
+                        </div>
+                        <div class="slds-col_bump-left">
+                            <span class="slds-text-heading_small">{accountCurrencyIsoCode} -${totalCatCreditsApplied}</span>
+                        </div>
+                    </div>
+
+                    <!-- Transactions Count -->
+                    <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_small">
+                        <div class="slds-col">
+                            <span class="slds-text-body_small">Transactions</span>
+                        </div>
+                        <div class="slds-col_bump-left">
+                            <span class="slds-text-heading_small">{transactionCount}</span>
+                        </div>
+                    </div>
+
+                    <!-- Remaining Balance -->
+                    <div class="slds-grid slds-grid_vertical-align-center slds-m-bottom_medium">
+                        <div class="slds-col">
+                            <span class="slds-text-body_small">Remaining Balance</span>
+                        </div>
+                        <div class="slds-col_bump-left">
+                            <span class="slds-text-heading_small remaining-balance-value">
+                                {accountCurrencyIsoCode} ${catCreditBalance}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="custom-yellow-sale-btn slds-m-bottom_x-small" onclick={handleProcessSale}>
+                        Sale
+                    </button>
+                    <button class="custom-red-clear-btn" onclick={resetPage}>
+                        Clear
+                    </button>
+                </div>
+
+                <!-- Contact Information -->
+                
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Spinner Overlay -->
+    <div lwc:if={showSpinner} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+    </div>
+
+</template>

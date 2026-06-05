@@ -1,0 +1,69 @@
+<messaging:emailTemplate subject="Strategic Competitor Alert - {!relatedTo.opportunity__r.account.name} - {!relatedTo.Trimmed_Competitor_Name__c}" recipientType="User" relatedToType="Competing_Opportunities__c">
+<messaging:htmlEmailBody >
+<html> 
+     <body> 
+      <STYLE type="text/css"> 
+            TH {font-size: 16px; font-face: arial black;background: #CCCCCC; border-width: 1; text-align: left }   
+            TD  {font-size: 10px; font-face: verdana }   
+            TABLE {border: solid #CCCCCC; border-width: .5}  
+            TR {border: solid #CCCCCC; border-width: 1}
+            P {font-size: 13px; font-face: verdana;line-height: 80% }  
+            
+      </STYLE>
+          <font face="arial">
+          <a href = "https://catfinancial.my.salesforce.com/{!relatedTo.id}" style="text-decoration:none"> 
+          <th> <div style="font-size: 60px;"> <b>KOMATSU</b> </div> </th>
+          </a>
+          </font>
+          <font face="arial" size="2">
+          <p1><b>{!relatedTo.opportunity__r.owner.name} has engaged in a competitive deal involving {!relatedTo.opportunity__r.account.name}.</b></p1> 
+          <br/><br/>
+          <p1><b>Alert Comments: </b></p1>
+          <p1>{!relatedTo.Alert_Comments__c}</p1>
+          
+     <table border="1" > 
+         <tr >  
+             <br><th><u><b>{!relatedTo.opportunity__r.account.name}</b></u></th></br>
+         </tr>
+     </table>
+         
+         <p>Customer Since : 
+         <apex:outputText value="{0, date, dd MMM yyyy}">
+         <apex:param value="{!relatedTo.opportunity__r.account.Customer_Since__c}"/>
+         </apex:outputText></p>
+         <p> Customer Number : {!relatedTo.opportunity__r.account.CCAN__c} </p>
+         <p> Contracts Financed : {!relatedTo.opportunity__r.account.Total_Contracts_Financed__c}</p>
+         <p>Active Contracts : {!relatedTo.opportunity__r.account.Cust_Number_of_Contracts__c}</p>
+         <p>Active Assets : {!relatedTo.opportunity__r.account.Total_Active_Assets__c} </p>
+         <p>Total Net Investment : <c:vfCurrencyConv amount="{!relatedTo.opportunity__r.account.Total_Net_Investment__c}"/> </p>
+                  
+     <table border="1" >
+         <tr >
+             <th><u><b>Opportunity - {!relatedTo.opportunity__r.name}</b></u></th>
+         </tr>
+     </table>
+         <p>Stage : {!relatedTo.opportunity__r.stagename} </p>
+         <p>Amount: {!relatedTo.opportunity__r.CurrencyIsoCode} <c:vfCurrencyConv amount="{!relatedTo.opportunity__r.amount}"/></p>
+         <p>Close Date: 
+         <apex:outputText value="{0, date, dd MMM yyyy}">
+         <apex:param value="{!relatedTo.opportunity__r.CloseDate}"/>
+         </apex:outputText></p>
+                  
+     <table border="1" >
+         <tr >
+             <th><u><b>{!relatedTo.competitor__r.name}</b></u></th>
+         </tr> 
+     </table>
+         <p>Competitor Region : {!relatedTo.competitor__r.Competitor_Region__c} </p>
+         <p>Competitor Rate Range : {!relatedTo.competitor__r.Interest_Rates_Standard_Min__c} - {!relatedTo.competitor__r.Interest_Rates_Standard_Max__c} </p>
+       
+      
+
+         </font> 
+      </body> 
+</html> 
+
+</messaging:htmlEmailBody>
+
+
+</messaging:emailTemplate>

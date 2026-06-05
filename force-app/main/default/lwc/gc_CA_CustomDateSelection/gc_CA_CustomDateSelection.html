@@ -1,0 +1,103 @@
+<template>
+    <div class="slds-grid slds-wrap slds-gutters">
+        <div class="mobile-col slds-col slds-size_1-of-2"></div>
+        <div class="slds-col slds-size_1-of-2">
+            <template if:true={displayDesktopDateFields}> <!--For Desktop Start Date -->
+                <lightning-input class="desktop-col" type="date" name={label.start_date} label={label.start_date} variant="label-hidden" placeholder={label.start_date}
+                    value={startDate} onchange={onStartDateChange} onclick={onStartDateChange}>
+                </lightning-input>
+
+                <div class="error-message slds-text-color_error" if:true={startDateEmpty}>
+                    {label.complete_field_error_label}
+                </div>
+                <div class="error-message slds-text-color_error" if:true={startDateInvalid}>
+                    {label.start_date_invalid_error_label}
+                </div>
+            </template>
+
+            <template if:true={displayMobileDateFields}><!--For Mobile Start Date-->
+                <div class="slds-float_right">
+                    <lightning-input type="date" name={label.start_date} label={label.start_date} value={startDate} onchange={onStartDateChange}>
+                    </lightning-input>
+                
+                <!--<div class="date-input-container slds-input" onclick={hideStartDatePlaceholder}>
+                    <span class="custom-placeholder date-input start-date-placeholder" onclick={hideStartDatePlaceholder}>
+                        {label.start_date}
+                    </span>
+                    <label for="startDate" class="date-input start-date-field">{label.start_date}</label>
+                    <input type="date" id="startDate" name="mobileDateFields" class="date-input start-date-field" placeholder={label.start_date} value={startDate} onchange={onStartDateChange}>
+
+                    <span class="calendar-icon" onclick={hideStartDatePlaceholder}>
+                        <lightning-icon icon-name="utility:event" alternative-text={label.start_date} size="x-small"
+                            title={label.start_date}></lightning-icon>
+                    </span>
+                </div>
+                <br>-->
+                </div>
+                <div class="slds-float_right slds-text-align_right">
+                    <div class="error-message slds-text-color_error" if:true={startDateEmpty}>
+                        {label.complete_field_error_label}
+                    </div>
+                    <div class="error-message slds-text-color_error" if:true={startDateInvalid}>
+                        {label.start_date_invalid_error_label}
+                    </div>
+                </div>
+            </template>
+        
+        </div>
+
+        <div class="mobile-col slds-col slds-size_1-of-2"></div>
+        <div class="slds-col slds-size_1-of-2">
+            <template if:true={displayDesktopDateFields}><!--For Desktop End Date-->
+                <lightning-input class="desktop-col" type="date" name={label.end_date} label={label.end_date} variant="label-hidden" placeholder={label.end_date}
+                    value={endDate} onchange={onEndDateChange} onclick={onEndDateChange}>
+                </lightning-input>
+
+                <div class="error-message slds-text-color_error" if:true={endDateEmpty}>
+                    {label.complete_field_error_label}
+                </div>
+                <div class="error-message slds-text-color_error" if:true={endDateInvalid}>
+                    {label.date_range_invalid_error_label}
+                </div>
+            </template>
+
+            <template if:true={displayMobileDateFields}><!--For Mobile End Date-->   
+                <div class="slds-float_right">             
+                    <lightning-input type="date" name={label.end_date} label={label.end_date} value={endDate} onchange={onEndDateChange}>
+                    </lightning-input>
+                </div>
+                <!--<div class="date-input-container slds-input" onclick={hideEndDatePlaceholder}>
+                    <span class="custom-placeholder date-input end-date-placeholder" onclick={hideEndDatePlaceholder}>
+                        {label.end_date}
+                    </span>
+                    <input type="date" name="mobileDateFields" class="date-input end-date-field" placeholder={label.end_date} value={endDate} onchange={onEndDateChange}>
+                    <span class="calendar-icon" onclick={hideEndDatePlaceholder}>
+                        <lightning-icon icon-name="utility:event" alternative-text={label.end_date} size="x-small"
+                            title={label.end_date}></lightning-icon>
+                    </span>
+                </div>
+                <br>-->
+
+                <div class="slds-float_right slds-text-align_right">
+                    <div class="error-message slds-text-color_error" if:true={endDateEmpty}>
+                        {label.complete_field_error_label}
+                    </div>
+                    <div class="error-message slds-text-color_error" if:true={endDateInvalid}>
+                        {label.date_range_invalid_error_label}
+                    </div>
+                </div>
+            </template>
+            
+        </div>
+        <div class="slds-col slds-size_1-of-1">
+            <div class="slds-float_right">
+                <!--54145 On Click of Cancel in Custom Date Selection, Show Date Filter Options.-->
+                <lightning-button variant="base" name={label.cancel_label} label={label.cancel_label} style="padding-right: 10px;"
+                    title={label.cancel_label} onclick={displayDateFilterOptions}></lightning-button>
+                <lightning-button variant="brand" name={label.apply_label}
+                    label={label.apply_label} title={label.apply_label}
+                    onclick={applyFilter}></lightning-button>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,40 @@
+<messaging:emailTemplate renderUsingSystemContextWithoutSharing="True"
+ subject="{!$Label.GC_OCA_Add_Owner_Expired_Email_Subject_1} {!relatedTo.Name} {!$Label.GC_OCA_Add_Owner_Expired_Email_Subject_2}" 
+    language="{!relatedTo.Business_Contact__r.Portal_Locale__c}" recipientType="User"
+    relatedToType="Online_Credit_Application__c"
+>
+    <messaging:HtmlEmailBody >
+        <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180801-53400-21045 " style="width:100%;height:Auto"/>
+        <p>{!$Label.GC_OCA_Greeting} {!relatedTo.Business_Contact__r.FirstName},</p>
+       
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_Add_Owner_Expired_Email_Paragraph_1}" escape="false">
+                <apex:param value="{!relatedTo.Account__r.Name}"/>
+            </apex:outputText>
+        </p>
+
+            
+        <p>{!$Label.GC_OCA_Add_Owner_Expired_Email_Paragraph_2}</p>
+        
+         <p>{!$Label.GC_OCA_Add_Owner_Expired_Email_Paragraph_3_1} <c:GC_MCF_Login_Link languageLocale="{!recipient.LocaleSidKey}"/>{!$Label.GC_OCA_Add_Owner_Expired_Email_Paragraph_3_2}</p>
+         
+          <p>{!$Label.GC_OCA_Add_Owner_Expired_Email_Paragraph_4}</p>
+
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_Add_Owner_Expired_Email_Paragraph_5}" escape="false" rendered="{!IF(relatedTo.OCA_Locale__c == 'en_AU', true, false)}">
+                <apex:param value="{!relatedTo.Dealer_Email__c}"/>
+                <apex:param value="{!relatedTo.Name}"/>
+            </apex:outputText>
+            <apex:outputText value="{!$Label.GC_OCA_Add_Owner_Expired_Email_Paragraph_5_alt}" escape="false" rendered="{!IF(relatedTo.OCA_Locale__c != 'en_AU', true, false)}">
+                <apex:param value="{!relatedTo.Name}"/>
+            </apex:outputText>
+        </p>
+        
+        <p>{!$Label.GC_OCA_Add_Owner_Expired_Email_Paragraph_6}</p>
+
+        <c:GC_MCF_OCA_TAB_Button buttonLabel="{!$Label.GC_OCA_Add_Owner_Expired_Button}" languageLocale="{!recipient.LocaleSidKey}"/>
+
+        <c:GC_MCF_Email_Footer />
+
+    </messaging:HtmlEmailBody>
+</messaging:emailTemplate>

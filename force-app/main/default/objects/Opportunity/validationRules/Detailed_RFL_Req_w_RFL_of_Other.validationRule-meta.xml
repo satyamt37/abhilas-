@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Detailed_RFL_Req_w_RFL_of_Other</fullName>
+    <active>true</active>
+    <description>Detailed Reason for Win/Loss required if the Reason for Win/Loss is Other
+Currently only used for SYN Opportunities by specifying stage</description>
+    <errorConditionFormula>ISPICKVAL(Reason_for_Loss__c , &quot;Other&quot;)&amp;&amp;ISBLANK( Detailed_Reason_for_Loss__c)&amp;&amp; RecordTypeId  = &apos;012A0000000TgBKIA0&apos;</errorConditionFormula>
+    <errorDisplayField>Detailed_Reason_for_Loss__c</errorDisplayField>
+    <errorMessage>Please explain the reason this deal was lost.</errorMessage>
+</ValidationRule>

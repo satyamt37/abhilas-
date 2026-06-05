@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>E_Signature_Docs_Required</fullName>
+    <active>true</active>
+    <description>Require the Picklist Value cannot be “None” to close the Origination Case Type &gt; Funding.</description>
+    <errorConditionFormula>AND(
+  Enforce_Validation_Rules__c,
+  RecordType.Id = &apos;012F0000000rlHq&apos;, 
+  OR(
+    ISPICKVAL(Status, &apos;Closed&apos;),
+    ISPICKVAL(Status, &apos;Closed - First Call&apos;)
+  ), 
+  ISPICKVAL(Type, &apos;Funding&apos;), 
+  OR(
+    ISPICKVAL(E_Signature_Documents_Received__c, &apos;None&apos;),
+    ISPICKVAL(E_Signature_Documents_Received__c, &apos;&apos;)
+  )
+)</errorConditionFormula>
+    <errorDisplayField>E_Signature_Documents_Received__c</errorDisplayField>
+    <errorMessage>Please select Yes or No for Case Type Funding</errorMessage>
+</ValidationRule>

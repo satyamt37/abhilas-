@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CallBackPTP_Date</fullName>
+    <active>false</active>
+    <description>Call Back/PTP Date is a required field when Collection Status is Promise to Pay or Call Back</description>
+    <errorConditionFormula>AND ( 
+OR ( 
+ISPICKVAL(Collection_Status__c, &quot;Promise To Pay&quot;), 
+ISPICKVAL(Collection_Status__c, &quot;Call Back&quot;)), 
+ISBLANK(Call_Back_PTP_date__c) 
+)</errorConditionFormula>
+    <errorDisplayField>Call_Back_PTP_date__c</errorDisplayField>
+    <errorMessage>Call Back/PTP Date is a required field when Collection Status is Promise to Pay or Call Back</errorMessage>
+</ValidationRule>

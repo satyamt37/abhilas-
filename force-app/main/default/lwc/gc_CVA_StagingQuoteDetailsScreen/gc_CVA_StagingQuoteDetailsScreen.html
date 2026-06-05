@@ -1,0 +1,221 @@
+<template>
+  <lightning-modal-header label={labels.GC_CVA_CVA_Details}></lightning-modal-header>
+  <lightning-modal-body>
+    <div>
+      <template if:true={showSpinner}>
+        <lightning-spinner
+          alternative-text="Loading"
+          class="spinner"
+        ></lightning-spinner>
+      </template>
+    </div>
+	<div data-id="recordForm" class={recordFormClass}>
+      <lightning-record-edit-form
+        object-api-name="CVA_EBS_Staging__c"
+        record-id={recordId}
+        density="comfy"
+      >
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field
+              data-id="machineStatus"
+              field-name={machineStatus}
+              value={oppNameChange} class="validate" required
+            >
+            </lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <template lwc:if={productBuilderActive}>
+                <lightning-combobox data-id="startingIntervalPosition" name="StartingIntervalPosition" label={labels.GC_CVA_Starting_Interval_Position} value={startingIntervalPositionValue}
+                placeholder={labels.GC_CVA_Starting_Interval_Position} options={startingIntervalPositionPicklistValues.data.values}  class="validate" required>
+              </lightning-combobox>
+            </template>
+            <template lwc:else>
+                &nbsp;<br>&nbsp;<br>
+            </template>
+          </div>
+
+         <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field data-id="model" field-name={model}   class="validate" required>
+            </lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input
+              data-id="generation"
+              value={generation}  class="validate" required
+              label={labels.GC_CVA_Generation}  
+            >
+            </lightning-input>
+          </div>
+          
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field
+              data-id="serialNumber"
+              field-name={serialNumber} class="validate" required
+            >
+            </lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field
+              data-id="contractType"
+              field-name={contractType} class="validate" required
+            >
+            </lightning-input-field>
+          </div>
+
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field
+              data-id="digitalService"
+              field-name={digitalService} class="validate" required
+            >
+            </lightning-input-field>
+          </div>
+		  <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+			  <label class="slds-form-element__label" for="text-input-id-47">
+				<abbr class="slds-required" title="required">*</abbr>
+				Dealer Name
+			  </label>
+			  <template if:true={showDealerField}>
+				  <c-gc_-c-v-a_-standard-lookup-field
+					record={dealerAccName}
+					obj-name="Account"
+					icon-name="standard:account"
+					class="custom-lookup"
+					onlookupselected={getNewDealer}
+					ondealerremoved={handleDealerRemoved}
+				  ></c-gc_-c-v-a_-standard-lookup-field>
+			  </template>
+		  </div>
+		  <!--
+			  <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+				<lightning-input-field
+				  data-id="dealerName"
+				  field-name={dealerName} class="validate" required
+				>
+				</lightning-input-field>
+			  </div>
+		  -->
+
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field
+              data-id="pmDescription"
+              field-name={pmDescription} class="validate" required
+            >
+            </lightning-input-field>
+          </div>
+		  <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+			  <label class="slds-form-element__label" for="text-input-id-47">
+				<abbr class="slds-required" title="required">*</abbr>
+				Dealer Code
+			  </label>
+			  <div class="slds-form-element__control">
+				<input
+					type="text"
+					id="text-input-id-47"
+					value={dealerCode}
+					disabled=""
+					class="slds-input"
+				/>
+			  </div>
+		  </div>
+          <!--<div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field data-id="dealerCode" field-name={dealerCode} class="validate" required>
+            </lightning-input-field>
+          </div>-->
+
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field data-id="term" field-name={term} class="validate" required>
+            </lightning-input-field>
+          </div>
+
+         <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input data-id="assetLocation" field-name={assetLocation} value={assetLocationValue} label={labels.GC_CVA_Asset_Location} disabled>
+            </lightning-input>
+          </div>
+         
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field data-id="cvaHours" field-name={cvaHours} class="validate" required>
+            </lightning-input-field>
+          </div>
+
+          <!-- <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <label class="slds-form-element__label">
+              <span>{labels.GC_CVA_Machine_Status_TimeStamp_label}</span>
+              <span class="slds-assistive-text">Hidden label</span>
+          </label>
+            <lightning-input-field data-id="machineStatusStamp" field-name={machineStatusStamp}  class="validate"  variant="label-hidden" disabled>
+            </lightning-input-field>
+          </div> -->
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <label class="slds-form-element__label" for="machineStatusStamp">{labels.GC_CVA_Machine_Status_TimeStamp_label}</label>
+            <div data-id="machineStatusStamp" class="slds-form-element__static bordered-container slds-text-body_large">
+                {formattedMachineStatusStamp}
+            </div>
+        </div>
+
+        
+        
+
+        </div>
+		<!--
+			<div class="slds-section slds-is-open">
+			  <h3 class="slds-section__title slds-theme_shade">
+				<span
+				  class="slds-truncate slds-p-horizontal_small"
+				  title="Section Title"
+				  >Required Entries</span
+				>
+			  </h3>
+			</div>
+		-->
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input-field
+              data-id="equipmentConfig"
+              field-name={equipmentConfig}
+              class="validate" required
+            >
+            </lightning-input-field>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input
+              data-id="cvaStartingHours"
+              field-name={cvaStartingHours}
+              value={cvaStartingHoursValue}
+              label={labels.GC_CVA_Starting_Hours}
+              class="validate" required
+            >
+            </lightning-input>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <template if:true={machineConnectivityPicklistValues.data}>
+              <lightning-combobox data-id="machineConnectivity" name="MachineConnectivity" label={labels.GC_CVA_Machine_Connectivity} value={machineConnectivityValue}
+                placeholder={labels.GC_CVA_Machine_Connectivity} options={machineConnectivityPicklistValues.data.values}  class="validate" required>
+              </lightning-combobox>
+            </template>
+          </div>
+		  <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+			<lightning-input-field
+				data-id="effectiveDate"
+				field-name={effectiveDate} class="validate" required
+				
+			></lightning-input-field>
+		  </div>
+          
+           
+          
+        </div>
+      </lightning-record-edit-form>
+    </div>
+  </lightning-modal-body>
+  <lightning-modal-footer>
+	<c-gc_-c-v-a_-staging-buttons
+		show-previous={showPrevious}
+		show-next={showNext}
+		onprevious={handlePrevButton}
+		onnext={handleNextButton}
+		onsaveexit={handleSaveExit}
+	>
+	</c-gc_-c-v-a_-staging-buttons>
+  </lightning-modal-footer>
+</template>

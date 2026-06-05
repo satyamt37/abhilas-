@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Close_Case_on_FPD_Support</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+Enforce_Validation_Rules__c,
+ISPICKVAL(FPD_Office__c , &apos;Support&apos;),
+ISPICKVAL( Status , &apos;Closed&apos;),
+NOT(ISPICKVAL( Origin, &apos;Portal&apos;)),
+NOT(ISPICKVAL( Origin, &apos;Online&apos;)),
+$User.Alias &lt;&gt; &quot;mapi&quot;
+)</errorConditionFormula>
+    <errorMessage>Cannot Close Case with FPD office of Support. User must select their office</errorMessage>
+</ValidationRule>

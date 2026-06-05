@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Local_Policy_Enforcement</fullName>
+    <active>true</active>
+    <description>If the &apos;Policy Type&apos; contains the word Local a value is required in &apos;Local Policy Number&apos;</description>
+    <errorConditionFormula>AND(
+ISBLANK(Local_Policy_Number__c),
+CONTAINS(TEXT(Policy_Type__c),&quot;Local&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Local_Policy_Number__c</errorDisplayField>
+    <errorMessage>Local policies required a number identifying them</errorMessage>
+</ValidationRule>

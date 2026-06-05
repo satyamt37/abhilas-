@@ -1,0 +1,29 @@
+<template> 
+    <lightning-quick-action-panel header="Transfer to DocExpress"> 
+         <div>
+            <!--lightning-datatable
+                key-field="id"
+                data={filesData}
+                columns={columns}
+                hide-checkbox-column="true"
+                onrowaction={handleRowAction}
+            ></lightning-datatable-->
+            
+            <c-gc_oca_custom-type-datatable
+                key-field="id"
+                data={filesData}
+                columns={cols}
+                hide-checkbox-column="true"
+                onrowaction={handleRowAction}
+                onpicklistchanged={picklistchanged}
+                ></c-gc_oca_custom-type-datatable>
+            <!--onpicklistchanged={picklistchanged}-->
+            <div lwc:if={isSending} class="slds-align--absolute-center">
+                <lightning-spinner variant="brand" size="large"></lightning-spinner>
+            </div>
+         </div>
+        <div slot="footer"> 
+            <lightning-button variant="brand" label="Close" onclick={closeAction}></lightning-button> 
+        </div> 
+    </lightning-quick-action-panel> 
+</template>

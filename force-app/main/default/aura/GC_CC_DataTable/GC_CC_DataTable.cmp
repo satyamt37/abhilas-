@@ -1,0 +1,104 @@
+<aura:component access="global" >
+  <aura:attribute name="Data" type="List" default="[]"/>
+  <aura:attribute name="Columns" type="List" default="[
+      {label:'Name', fieldName:'Name', type:'text'},
+      {label:'Description', fieldName:'Description', type:'text'},
+      {label:'Date', fieldName:'Date', type:'date'}
+  ]" />
+  
+  <aura:attribute name="ShowTitle" type="Boolean" default="true"/>
+  <aura:attribute name="ShowSearch" type="Boolean" default="true"/>
+  <aura:attribute name="ShowPagination" type="Boolean" default="true"/>
+  <aura:attribute name="IsLoading" type="Boolean" default="false"/>
+  <aura:attribute name="HideCheckboxColumn" type="Boolean" default="true" />
+  <aura:attribute name="Title" type="String" default="Default Title to DataTable" />
+  <aura:attribute name="loadMoreOffset" type="Integer" default="20" />
+  <aura:attribute name="sortedBy" type="String"/>
+  <aura:attribute name="sortedDirection" type="String"/>
+  <aura:attribute name="defaultSortDirection" type="String"/>
+  <aura:attribute name="NoDataAvailableMessage" type="String" default="{!$Label.c.GP_No_Data_Available}" />
+  <aura:attribute name="PerPageUpdate" type="Integer" default="25" />
+  <aura:attribute name="PerPageOptions" type="List" default="[5,10,25,50,100]"/>
+  <aura:attribute name="PaginationList" type="String[]" default="[]"/>
+  <aura:attribute name="ViewAllLink" type="String"/>
+  <aura:attribute name="Page" type="Integer" default="1"/>
+  <aura:attribute name="Pages" type="Integer" default="1"/>
+  <aura:attribute name="Total" type="Integer" default="0"/>
+
+  <aura:registerEvent name="CurrentPage" type="c:GC_CC_DataTable_Events"/>
+  <aura:registerEvent name="CurrentPerPage" type="c:GC_CC_DataTable_Events"/>
+  <aura:registerEvent name="CurrentSortedBy" type="c:GC_CC_DataTable_Events"/>
+  <aura:registerEvent name="CurrentSortedDirection" type="c:GC_CC_DataTable_Events"/>
+  <aura:registerEvent name="UpdateData" type="c:GC_CC_DataTable_Events"/>
+
+  <div class="slds-grid slds-wrap slds-tabs_card data-table-custom">
+    <div class="slds-col slds-size_1-of-1">
+      <div class="slds-grid slds-wrap slds-gutters slds-grid_vertical-align-center data-table-header">   
+        <aura:if isTrue="{!and(v.Title, v.ShowTitle)}">
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+            <h2 class="data-table-title"><span>{! v.Title }</span></h2>
+          </div>
+        </aura:if>
+        <aura:if isTrue="{!or(or(v.ShowSearch, v.ShowPagination), v.ViewAllLink)}">
+          <div class="{! 'slds-col slds-grid slds-wrap slds-grid_align-end slds-grid_vertical-align-center slds-size_1-of-1 ' + if((or(empty(v.Title), equals(v.ShowTitle, false))), ' slds-medium-size_1-of-1', 'slds-medium-size_2-of-3') }">
+            <aura:if isTrue="{!v.ShowSearch}">
+              <div class="slds-col slds-p-left_none slds-p-right_none slds-size_1-of-1 slds-medium-size_3-of-5 slds-text-align_right slds-order_2 slds-medium-order_1">
+                <c:GC_CC_DataTable_Search />
+              </div>
+            </aura:if>
+            
+            <aura:if isTrue="{!v.ShowPagination}">
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-5 slds-text-align_right slds-order_1 slds-medium-order_2">
+	              {!$Label.c.GP_View}
+                <lightning:select class="data-table-search" aura:id="search-lookup"  name="per_page" label=""  variant="label-hidden" onchange="{! c.PerPageUpdate }" value="{!v.PerPageUpdate}">
+                  <aura:iteration items="{!v.PerPageOptions}" var="option">
+                    <option text="{!option}" value="{!option}" selected="{!equals(option, v.PerPageUpdate)}"/>
+                  </aura:iteration>
+                </lightning:select>
+	              {!$Label.c.GP_Per_Page}
+                <p class="slds-hide_medium slds-p-bottom_x-small" />
+              </div>
+            </aura:if>
+            <aura:if isTrue="{!v.ViewAllLink}">
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-5 button-padding slds-text-align_right slds-order_1 slds-medium-order_2">
+                <lightning:button label="{! $Label.c.GP_View_All }" iconName="utility:chevronright" iconPosition="right" onclick="{!c.goToLink}" name="{!v.ViewAllLink}"/>
+                <p class="slds-hide_medium slds-p-bottom_x-small" />
+              </div>
+            </aura:if>
+          </div>
+        </aura:if>
+      </div>
+    </div>
+    <div class="slds-col slds-size_1-of-1 data-table-body">
+      <lightning:datatable 
+        class="slds-max-medium-table_stacked-horizontal"
+        data="{! v.Data }" 
+        columns="{! v.Columns }" 
+        keyField="Id" 
+        hideCheckboxColumn="{!v.HideCheckboxColumn}"
+        enableInfiniteLoading="{! equals(v.ShowPagination, false) }"
+        loadMoreOffset="{! v.loadMoreOffset }"
+        onloadmore="{! equals(v.ShowPagination, false) ?  c.loadMoreData : null }"
+        defaultSortDirection="{! v.defaultSortDirection }"
+        sortedBy="{! v.sortedBy }"
+        sortedDirection="{! v.sortedDirection }"
+        onsort="{! c.updateColumnSorting }"
+      />
+      <aura:if isTrue="{!v.IsLoading}">
+        <lightning:spinner alternativeText="Loading" size="small" />
+      </aura:if>
+      <aura:if isTrue="{!equals(v.Data.length, 0)}">
+        <h3 class="slds-text-align_center no-available-data">
+          {! v.NoDataAvailableMessage }
+        </h3>
+      </aura:if>
+      <c:GC_CC_DataTable_Pagination
+        ClassName="slds-text-align_right data-table-footer"
+        ShowPagination="{!v.ShowPagination}"
+        PaginationList="{!v.PaginationList}"
+        Total="{!v.Total}"
+        Page="{!v.Page}"
+        Pages="{!v.Pages}"/>
+    </div>
+  </div>    
+</aura:component>

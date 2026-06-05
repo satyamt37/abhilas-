@@ -1,0 +1,262 @@
+<!--
+  @description       : 
+  @author            : 
+  @group             : 
+  @last modified on  : 03-27-2026
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+  <template if:true={isSpinner}>
+    <div>
+    <template if:false={isINTUser}>
+              <div class="slds-col slds-large-size_1-of-2 slds-medium-size_1-of-2 slds-small-size_1-of-1">
+                <button class="slds-button slds-button_outline-brand buttonAddCatCredit" onclick={handleOpenModal}>{label.add_cat_credit}</button>
+              </div>
+            </template>
+    </div>
+    <br>
+    <br>        
+            
+    <div class="slds-p-left_medium slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap slds-box slds-m-top_large set-perpage-in-top">
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+            <template if:false={isINTUser}>
+              <div class="slds-col slds-size_1-of-1">
+                <lightning-formatted-text class="rewardsFieldLabel" value={label.catCreditsLabel}></lightning-formatted-text>
+              </div>
+            </template>
+            <template if:true={isINTUser}>
+              <div class="slds-col slds-size_1-of-1">
+                <lightning-formatted-text class="rewardsFieldLabel" value={label.catCreditsLabel}></lightning-formatted-text>
+              </div>
+              <div class="slds-col slds-size_1-of-1">
+                  <!-- {label.GC_CA_Account_Number} {cpcAccountName} -->
+                {accEndingIn}
+              </br>
+              </div>
+            </template>
+          </div>
+        
+         <!--<template if:false={isCvrEnabled}>
+            START: Added button and one br for 24536 
+           <template if:false={isINTUser}>
+              <div class="slds-col slds-large-size_1-of-2 slds-medium-size_1-of-2 slds-small-size_1-of-1">
+                <button class="slds-button slds-button_outline-brand buttonAddCatCredit" onclick={handleOpenModal}>{label.add_cat_credit}</button>
+              </div>
+            </template>
+            <br>
+            <br>-->
+            <!-- END: Added button and one br for 24536 -->
+          <!--</template>-->
+          <template if:true={isCvrEnabled}>
+            <!-- Export Link -->
+            <div class="slds-col slds-size_2-of-3">
+              <div class="slds-float_right slds-p-top_small">
+                <a href={hrefdata} target="_self"  download={exportFileName} onclick={exportToExcel} onkeypress={exportToExcel} tabindex="0">{label.fullTransaction} <lightning-icon icon-name="doctype:gsheet" alternative-text="Spreadsheet" title="Spreadsheet" size="small" class="slds-m-left_x-small"></lightning-icon></a>
+              </div> 
+            </div>
+          </template>
+          <br>
+          <br>
+        
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 rewards-table" > 
+          <div class="contract-header">
+              <a id="activelink" onclick={loadActiveData} onkeypress={handleActiveTab} tabindex="0" class={divClass} role="button" variant="brand">{label.active}</a>
+              <a id="inactivelink" onclick={loadInactiveData} onkeypress={handleInactiveTab} tabindex="0" class={divClass1} role="button" variant="brand">{label.inactive}</a>
+          </div>
+          
+          <br>
+          <template if:true={isNAUser}>
+              <!--Active Table class="set-perpage-in-top"-->
+              <!--securityfixes-->
+              <template if:true={isActiveTabVisible}>
+                <c-gc-_-r-r-_-rewards-data-table
+                  lty-account-id={accountId} 
+                  rewards-prepaid-credits-data={prepaidCreditsData}
+                  column-list={activeColumns} 
+                  load-spinners={loadSpinners}
+                  cont-email={contactEmail}
+                  is-i-n-t-user={loadINTPage}>
+                </c-gc-_-r-r-_-rewards-data-table>
+              </template>
+              <!--securityfixes-->
+
+            <!--In Active Table-->
+            <!--securityfixes-->
+            <template if:false={isActiveTabVisible}>
+                <c-gc-_-r-r-_-rewards-data-table 
+                  lty-account-id={accountId}
+                  rewards-prepaid-credits-data={prepaidCreditsData}
+                  column-list={inActiveColumns} 
+                  load-spinners={loadSpinners}
+                  cont-email={contactEmail}
+                  is-i-n-t-user={loadINTPage}>
+                </c-gc-_-r-r-_-rewards-data-table>
+            </template>
+          </template>
+          <!--securityfixes-->
+          
+          <template if:true={isINTUser}>
+            <!--Active Table class="set-perpage-in-top"-->
+            <!--securityfixes-->
+            <template if:true={isActiveTabVisible}>
+              <c-gc-_-r-r-_-rewards-data-table 
+                lty-account-id={accountId}
+                rewards-prepaid-credits-data={prepaidCreditsData}
+                column-list={intActiveColumns} 
+                load-spinners={loadSpinners}
+                cont-email={contactEmail}
+                is-i-n-t-user={loadINTPage}>
+              </c-gc-_-r-r-_-rewards-data-table>
+            </template>
+            <!--securityfixes-->
+
+            <!--In Active Table-->
+            <!--securityfixes-->
+            <template if:false={isActiveTabVisible}>
+                <c-gc-_-r-r-_-rewards-data-table 
+                   lty-account-id={accountId}
+                  rewards-prepaid-credits-data={prepaidCreditsData}
+                  column-list={inActiveColumns} 
+                  load-spinners={loadSpinners}
+                  cont-email={contactEmail}
+                  is-i-n-t-user={loadINTPage}>
+                </c-gc-_-r-r-_-rewards-data-table>
+            </template>
+          </template>
+          <!--securityfixes-->
+    
+          
+          <!--
+          <div class="cat-credits-balance slds-box slds-grid slds-wrap slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-m-top_large">   
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_10-of-12">
+                <lightning-formatted-text
+                    value={label.catCreditsBalanceLabel}>
+                </lightning-formatted-text>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-12 slds-clearfix slds-float_right">
+                <lightning-formatted-number
+                    value={catCreditsBalance}
+                    format-style="currency"
+                    currency-code={currencyIsoCode}
+                    currency-display-as="code">
+                </lightning-formatted-number>
+            </div>
+          </div>
+          -->
+        </div>
+    </div>
+    <br>
+    <!-- 31701 User Story - User Section -->
+      <template if:true={authContactFound}>
+        <div class="user-section">
+          <article class="slds-card" style="border-radius: 0%;">
+              <div class="slds-card__header slds-grid">
+                  <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                      <span style="font-size: large; font-weight: bold;">  {label.GC_RR_Reward_Contact_Chart_Title} </span>
+                       <lightning-helptext class="slds-m-left_xx-small slds-m-bottom_xx-small" size="large" 
+                       content={label.GC_RR_CVR_Member_Representative_Info_Icon}></lightning-helptext>
+                  </header>
+              </div>
+              <div class="slds-media__body">
+                  <span style="margin-top: 10px; margin-bottom: 20px; margin-left: 20px;"> {rewardContactName} </span>
+                  <br>
+                  <span style="margin-top: 10px; margin-bottom: 20px; margin-left: 20px;"> {rewardContactEmail} </span>
+                  <br><br>
+              </div>
+          </article>
+          <br>
+          <span> <lightning-formatted-rich-text value={formattedLables.GC_RR_Reward_Contact_Chart_Footer}></lightning-formatted-rich-text>  </span>
+
+          <br><br>
+      </div>
+      </template>
+      
+      <div class="">
+        <!--<template if:true={showMarketingMessage}>
+          <div class="slds-m-horizontal_xx-small">
+             <p><lightning-formatted-rich-text value={label.rewardsMarketingMessageLabel}></lightning-formatted-rich-text></p>
+          </div>
+      </template>
+        <div class="slds-m-horizontal_xx-small slds-m-top_x-small">
+          <p><lightning-formatted-rich-text value={formattedLables.GC_RR_RewardsAvailBalanceUpdateMessage}></lightning-formatted-rich-text></p>
+        </div>-->
+        <div class="slds-m-horizontal_xx-small slds-m-top_x-small">
+          <p><lightning-formatted-rich-text  value={label.rewards_more_info_msg}></lightning-formatted-rich-text>
+            <a href={label.GC_RR_Reward_Contact_Support_URL} target="_blank"> {label.rewards_more_info_url}</a>.
+          </p>
+        </div>
+      </div>
+  </template>
+
+    <!-- START: Added Modal for 24536 -->
+    <template if:true={isModalOpen}>
+      <!-- Modal/Popup Box LWC starts here -->
+      <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+          <header class="slds-modal__header" style="text-align: left;border: none;padding-bottom: 0;">
+            <!-- <lightning-button variant="base" title="Close" icon-name="utility:close" onclick={handleCloseModal} style="float: right;
+            position: relative;
+            top: -22px;
+            right: -14px;"></lightning-button> -->
+
+            <button title={label.close} onclick={handleCloseModal} class="close-utility">
+            <lightning-icon icon-name="utility:close" variant="inverse" alternative-text={label.close} size="small" class="close-icon">
+            </lightning-icon>
+          </button>
+
+            <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate slds-p-horizontal_medium">{label.add_cat_credit_to_account}</h2>
+          </header>
+              <!-- Modal/Popup Box LWC body starts here -->
+              <div class="slds-modal__content slds-p-around_medium slds-p-top_none" id="modal-content-id-1">
+                  <!-- Form strat -->
+                  <div class="slds-m-around_medium">
+                      <lightning-input 
+                      onchange={handlechange} 
+                      onfocus={handleFocus}
+                      name="certificatenumbername"
+                      value={certificatenumbervalue} 
+                      type="text" 
+                      class="redeemrewardsinput checkRedeemAmount redeemAmount"
+                      placeholder={label.certificate_number}
+                      minlength="16"
+                      message-when-too-short={label.certificate_number_should_be}
+                      maxlength="16" 
+                      variant="label-hidden"
+                      required="true"></lightning-input>
+                      <lightning-input 
+                      onchange={handlechange}
+                      onfocus={handleFocus}
+                      name="expirationdatename" 
+                      value={expirationdatevalue} 
+                      type="date" 
+                      class="redeemrewardsinput checkRedeemAmount redeemAmount"
+                      placeholder={label.expiration_date}
+                      min={curentDate}
+                      message-when-range-underflow={label.expiration_date_should_be}
+                      message-when-bad-input={label.invalid_expiration_date}
+                      variant="label-hidden"
+                      required="true"></lightning-input>
+                      <div class="slds-float_right">
+                          <lightning-button variant="brand" type="submit" name="save" label={label.submit} onclick={submit}></lightning-button>
+                     </div>
+                     <!-- <span if:true={noDataFound} style="color: red;margin-right: 10px;">
+                      {label.unable_add_cat_credit_msg} {phoneCatVantageRewardsCustomerService}
+                     </span> -->
+                 </div>
+                  <!-- Form end -->
+              </div>
+          </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <!-- END: Added Modal for 24536 -->
+
+  <template if:false={isSpinner} class="slds-is-relative">
+    <lightning-spinner
+        alternative-text="Loading"
+        size="medium"
+        style="z-index: 1">
+    </lightning-spinner>
+  </template>
+
+</template>

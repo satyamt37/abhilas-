@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>RM Asset Status IS NOT Hold by Legal</description>
+        <name>Check_RM_Asset_Status</name>
+        <label>Check RM Asset Status</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Not_Legal_Hold</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Asset__r.RM_Asset_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Hold by Legal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_RM_Asset_Status</targetReference>
+            </connector>
+            <label>Not Hold by Legal</label>
+        </rules>
+    </decisions>
+    <description>When Remarketing Hold is created with &quot;Inventory Hold&quot; Record Type</description>
+    <environments>Default</environments>
+    <interviewLabel>Inventory On Hold {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Inventory On Hold</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Update Flag Check to TRUE</description>
+        <name>Update_Inventory_On_Hold_Flag_Check</name>
+        <label>Update Inventory On Hold Flag Check</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <connector>
+            <targetReference>Check_RM_Asset_Status</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Inventory_On_Hold__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Asset__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update Remarketing Hold related Asset &quot;RM Asset Status&quot; field to &quot;Inventory Hold&quot; value</description>
+        <name>Update_RM_Asset_Status</name>
+        <label>Update RM Asset Status</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>RM_Asset_Status__c</field>
+            <value>
+                <stringValue>Inventory Hold</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Asset__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Inventory_On_Hold_Flag_Check</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>012F0000000rlI1IAI</stringValue>
+            </value>
+        </filters>
+        <object>Remarketing_Hold__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>100</triggerOrder>
+</Flow>

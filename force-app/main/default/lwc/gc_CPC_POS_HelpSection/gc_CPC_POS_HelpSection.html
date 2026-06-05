@@ -1,0 +1,29 @@
+<template>
+    <div class="slds-box slds-box_small">
+        <div>
+             <h3><b>{labels.GC_CPC_Need_Help}</b></h3>
+        </div>
+
+        <div>
+            <a >
+                <lightning-icon icon-name="utility:phone_portrait"
+                    alternative-text={labels.GC_Send_Us_An_Email}
+                    title={labels.GC_Send_Us_An_Email} size="x-small">
+                </lightning-icon>
+                <span class="slds-p-left_small">{supportPhoneNumber}</span>
+            </a><br/>
+            <template if:true={emailVisibilityChecked}>
+                <template if:false={emailVisible}>
+                    <a href={labels.GC_Send_Email_URL}>
+                        <lightning-icon icon-name="utility:email"
+                            alternative-text={labels.GC_Send_Us_An_Email}
+                            title={labels.GC_Send_Us_An_Email} size="x-small">
+                        </lightning-icon>
+                        <span class="slds-p-left_small">{labels.GC_Send_Us_An_Email}</span>
+                    </a>
+                </template>
+            </template>
+        </div>
+    </div>
+
+</template>

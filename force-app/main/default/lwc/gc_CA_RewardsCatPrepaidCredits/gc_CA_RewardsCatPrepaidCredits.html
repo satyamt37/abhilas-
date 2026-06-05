@@ -1,0 +1,65 @@
+<template>
+  <template if:true={isSpinner}>
+    <div class="slds-p-left_medium slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap slds-box slds-m-top_large set-perpage-in-top">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+            <lightning-formatted-text class="rewardsFieldLabel" value={label.catPrepaidCredits}></lightning-formatted-text>
+        </div>
+
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" > 
+            <span class="slds-text-title" style="color:black;">{label.rewardsMarketingMessageLabel}</span>
+        
+        <div class="contract-header">
+            <a id="activelink" onclick={loadActiveData} onkeypress={handleActiveTab} tabindex="0" class={divClass}
+                role="button" variant="brand">
+                {label.active}</a>
+            <a id="inactivelink" onclick={loadInactiveData} onkeypress={handleInactiveTab} tabindex="0" class={divClass1}
+                role="button" variant="brand">{label.inactive}</a>
+        </div>
+        
+        <!--Active Table class="set-perpage-in-top"-->
+        <template if:true={isActiveTabVisible}>
+          <c-gc-_-c-a-_-rewards-data-table 
+          rewards-prepaid-credits-data={prepaidCreditsData}
+          column-list={activeColumns} 
+          load-spinners={loadSpinners}
+          cont-email={contactEmail}>
+        </c-gc-_-c-a-_-rewards-data-table>
+
+        </template>
+        <!--In Active Table-->
+        <template if:false={isActiveTabVisible}>
+          <c-gc-_-c-a-_-rewards-data-table 
+          rewards-prepaid-credits-data={prepaidCreditsData}
+          column-list={inActiveColumns} 
+          load-spinners={loadSpinners}
+          cont-email={contactEmail}>
+        </c-gc-_-c-a-_-rewards-data-table>
+      </template>
+    
+        <div>
+           
+             <div class="slds-m-horizontal_xx-small">
+               <p><b>{label.rewards_avail_bal_msg}</b></p>
+              </div>
+           <div class="slds-m-horizontal_xx-small slds-m-top_x-small">
+            <p>
+                <b>{label.rewards_more_info_msg}
+               </b>
+               <a href="https://www.cat.com/catcardrewards" target="_blank"> {label.rewards_more_info_url}</a>.
+            </p>
+          
+        </div>
+       </div>
+
+    </div>
+    
+    </div>
+  </template>
+    <template if:false={isSpinner} class="slds-is-relative">
+        <lightning-spinner
+          alternative-text="Loading"
+          size="medium"
+          style="z-index: 1"
+        ></lightning-spinner>
+      </template>
+</template>

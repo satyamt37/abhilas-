@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Disposed_Lease_Assets_This_Year</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Contract_Number__c</columns>
+    <columns>Disposition_Date__c</columns>
+    <columns>Inventory_Date__c</columns>
+    <columns>Option_Balloon__c</columns>
+    <columns>Purchase_Option__c</columns>
+    <columns>New_Used__c</columns>
+    <columns>Manufacturer__c</columns>
+    <columns>Model__c</columns>
+    <columns>ASSET.SERIAL_NUMBER</columns>
+    <columns>Detailed_Description__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Disposition_Date__c</field>
+        <operation>equals</operation>
+        <value>THIS_YEAR</value>
+    </filters>
+    <filters>
+        <field>Purchase_Option__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>us</value>
+    </filters>
+    <label>Disposed Lease Assets (This Year)</label>
+    <language>en_US</language>
+    <sharedTo>
+        <roleAndSubordinates>NABCSalesMgr</roleAndSubordinates>
+    </sharedTo>
+</ListView>

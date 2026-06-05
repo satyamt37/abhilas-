@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Account_Owner_Read_Only</fullName>
+    <active>false</active>
+    <description>Forces the customer account name to be read only for the FPD Standard user.</description>
+    <errorConditionFormula>ISCHANGED (OwnerId) &amp;&amp; 
+(RecordTypeId =&apos;012A0000000TYdp&apos; || RecordTypeId =&apos;012F0000000qEXH&apos;) &amp;&amp;
+($Profile.Name != &apos;System Administrator&apos; &amp;&amp; $Profile.Name != &apos;FPD-Integration User&apos;)</errorConditionFormula>
+    <errorMessage>The Account Owner is Read-Only.</errorMessage>
+</ValidationRule>

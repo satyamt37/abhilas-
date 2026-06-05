@@ -1,0 +1,145 @@
+<template>
+    <template if:true ={loadSpinners}>
+        <c-gc-_-data-table-generic 
+            accdata={rewardsPrepaidCreditsData}
+            onopenmoreinfomodel={openMoreInfoModel}
+            onopenresendmodel={openResendModel}
+            search={searchPlaceholderLabel}
+            load-spinners={loadSpinners}
+            column-list={columnList}
+            is-search={isSearch}
+            emptymessage={emptymessage}
+            is-big-header-required={setBigHeaderFlag}
+            is-page-size-visible={pageSizeVisibleInDataTable}
+            is-pegination-visible={peginationVisibleInDataTable}>
+        </c-gc-_-data-table-generic>
+    </template>
+
+    <template if:false ={loadSpinners}> 
+        <lightning-spinner
+        alternative-text="Loading"
+        size="medium"
+        style="z-index:1;"
+      ></lightning-spinner>
+    </template>
+    
+    <!--Popup START-->
+    <!-- Added Generic Modal Popup - structure contains cat credits/virtual account details and datatable containing transaction details -->
+    <template if:true={isMoreInfoModalOpen}>
+        <!-- For NA User -->
+        <template if:false={isINTUser}>
+            <c-gc-_-generic-modal-popup
+                load-more-info={loadSpinnersMoreInfoModal}
+                modal-data-visible={isMoreInfoModalOpen}
+                modal-header={modalHeader}
+                modal-table-columns={transColumnList}
+                modal-table-data={transResponse}
+                modal-popup-details={accountDetails}
+                is-big-header-required={setBigHeaderFlag}
+                is-page-size-visible={pageSizeVisible} 
+                is-pegination-visible={peginationVisible}
+                onclosevalue={closeMoreInfoModal}
+            ></c-gc-_-generic-modal-popup>
+        </template>
+        <!-- For International User -->
+        <template if:true={isINTUser}>
+            <c-gc-_-generic-modal-popup
+                load-more-info={loadSpinnersMoreInfoModal}
+                modal-data-visible={isMoreInfoModalOpen}
+                modal-header={modalHeader}
+                modal-table-columns={transColumnListINT}
+                modal-table-data={transResponse}
+                modal-popup-details={accountDetails}
+                is-big-header-required={setBigHeaderFlag}
+                is-page-size-visible={pageSizeVisible} 
+                is-pegination-visible={peginationVisible}
+                onclosevalue={closeMoreInfoModal}
+            ></c-gc-_-generic-modal-popup>
+        </template>
+    </template>
+    <!--Popup END-->
+
+    <!--Resend Button Model START-->
+    <template if:true={isResendModalOpen}>
+        <!-- Modal/Popup Box LWC starts here -->
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box LWC header here -->
+                <header class="slds-modal__header more-info-model-header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse more-info-model" title="Close" onclick={closeResendModal}>
+                        <lightning-icon icon-name="utility:close"
+                            alternative-text="close"
+                            variant="inverse"
+                            size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                   <b>
+                       <h2 id="modal-heading-02" class="slds-text-heading_small slds-hyphenate close-more-info-model-heading">{label.rewardModalResendCatCredit}</h2>
+                   </b> 
+                </header>
+                <!-- Modal/Popup Box LWC body starts here -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                    <div class="slds-m-bottom_medium">
+                      <div class="slds-p-around_small">
+                        <div  class="slds-grid slds-wrap">
+                          <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view record-text-bold">
+                           {label.rewardModelCreditNumber}
+                          </div>
+                          <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                           {model_creditNum}
+                          </div>  
+                          
+                          <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view record-text-bold">
+                            {label.rewardModelEmail}
+                          </div>
+                          <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                           {email}
+                          </div>  
+                          
+                          <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view record-text-bold">
+                            {label.rewardModelAmountIssued}
+                           </div>
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 margin-label-model record-text-view">
+                             <lightning-formatted-number value={model_CreditAmt} format-style="currency" currency-code={CurrencyIsoCode} currency-display-as="code"></lightning-formatted-number>  
+                           </div>  
+
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view record-text-bold">
+                            {label.rewardModelAmountAvailable}
+                           </div>
+                           <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 margin-label-model record-text-view">
+                             <lightning-formatted-number value={model_AvailBal} format-style="currency" currency-code={CurrencyIsoCode} currency-display-as="code"></lightning-formatted-number>  
+                           </div>
+              
+                          </div>
+                    </div>
+                  
+                    </div>
+            
+                  </div>
+                
+                <!-- Modal/Popup Box LWC footer starts here -->
+                <footer class="slds-modal__footer">
+                
+                    <lightning-button variant="brand"
+                        name={label.confirm_button}
+                        label={label.confirm_button}
+                        title={label.confirm_button}
+                        onclick={submitConfirmDetails}
+                    ></lightning-button>
+
+                    <lightning-button variant="brand-outline" 
+                        name={label.cancel_button}
+                        label={label.cancel_button}
+                        title={label.cancel_button}
+                        onclick={closeResendModal} 
+                        class="slds-m-left_medium"
+                    ></lightning-button>
+
+                </footer> 
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <!--Resend Button Model END-->
+
+</template>

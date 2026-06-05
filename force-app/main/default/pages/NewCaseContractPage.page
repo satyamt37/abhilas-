@@ -1,0 +1,318 @@
+<apex:page standardController="CaseContract__c" extensions="CaseContract" action="{!init}">
+    <apex:sectionHeader title="{!$Label.Case}"  subtitle="{!$Label.Add_Contracts}" description=""/>
+    
+    
+    <apex:form >
+        <apex:outputPanel id="pagemessages">
+            <apex:pageMessages ></apex:pageMessages>
+        </apex:outputPanel> 
+        <apex:pageBlock >
+            <apex:pageBlockButtons location="top">
+                <apex:commandButton value="{!$Label.save}" action="{!SaveCaseContract}" rendered="{!NOT(error<>null)}" reRender="pagemessages" status="savestatus"/>
+                <apex:commandButton value="{!$Label.cancel}" action="{!cancel}" reRender="pagemessages"/>
+                <apex:actionStatus id="savestatus" startText="Saving selected records, Please Wait..." />
+            </apex:pageBlockButtons> 
+            
+            <apex:pageBlockSection title="{!$Label.Information}" columns="3" rendered="{!NOT(error<>null)}">         
+                <apex:pageBlockSectionItem >
+                    <apex:actionRegion >
+                        <apex:outputText value="{!$Label.Case}"/>
+                        <apex:inputField value="{!newCaseContract.Case__c}">
+                            <apex:actionSupport event="onchange" rerender="cList"/>
+                        </apex:inputField>   
+                        
+                        
+                        <label>Contract Search</label>&nbsp;
+                        <!-- <input class="basicFormInput"/> -->
+                        <apex:inputText value="{!mySearch}"  />
+                        &nbsp;&nbsp;
+                        <apex:commandButton id="searchButton" 
+                                            action="{!executeSearch}" status="searchStatus"
+                                            reRender="Lists, pagemessages"
+                                            value="{!$Label.Search}" />
+                        <apex:actionStatus id="searchStatus" startText="Loading list, Please Wait..." />
+                    </apex:actionRegion>       
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            <apex:outputpanel id="Lists">
+                <apex:pageBlockSection title="Related Contracts - Active" collapsible="true" columns="1" rendered="{!NOT(error<>null)}">
+                    <apex:pageBlockSectionItem >
+                        <apex:outputpanel id="cList">
+                            <apex:outputText value=""/>
+                            <apex:pageBlockTable value="{!ActiveList}" var="c"  id="dataTable">
+                                <apex:column >
+                                    <apex:facet name="header"> <apex:inputCheckbox id="chkAll" value="{!selectAllActive}" onclick="checkAll(this)"/></apex:facet>
+                                    <apex:inputCheckbox value="{!c.selected}" id="checkActive"/>
+                                </apex:column> 
+                                <apex:column value="{!c.contract.Name}" >
+                                    <apex:facet name="header">rer
+                                        <apex:commandLink value="Contract Name {!IF(sortExp=='ContractName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="ContractName" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='ContractName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:column value="{!c.contract.RecordTypeId}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Record Type {!IF(sortExp=='RecordType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="RecordType" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='RecordType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>                
+                                </apex:column>                
+                                <apex:column value="{!c.contract.Contract_Type__c}">
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Contract Type {!IF(sortExp=='ContractType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="ContractType" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='ContractType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>                
+                                </apex:column>
+                                <apex:column value="{!c.contract.Default_Flag__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Default Flag {!IF(sortExp=='DefaultFlag', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="DefaultFlag" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='DefaultFlag',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>                
+                                </apex:column>
+                                <apex:column value="{!c.contract.Next_Due_Date__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Next Due Date {!IF(sortExp=='NextDueDate', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="NextDueDate" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='NextDueDate',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>                
+                                </apex:column>
+                                <apex:column value="{!c.contract.Balance_Remaining__c}">
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Balance Remaining {!IF(sortExp=='BalanceRemaining', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="BalanceRemaining" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='BalanceRemaining',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:column headerValue="Active Assets" value="{!c.contract.Active_Assets__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Active Assets {!IF(sortExp=='ActiveAssets', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="ActiveAssets" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='ActiveAssets',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:column headerValue="Repo Flag" value="{!c.contract.Repo_Flag__c}">
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Repo Flag {!IF(sortExp=='RepoFlag', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="RepoFlag" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='RepoFlag', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>                
+                                </apex:column>
+                                <apex:column headerValue="Total Past Due" value="{!c.contract.Past_Due_Total__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Total Past Due {!IF(sortExp=='TotalPastDue', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="TotalPastDue" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='TotalPastDue', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:column value="{!c.contract.Mod_Flag__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Modification Flag {!IF(sortExp=='ModificationFlag', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="ModificationFlag" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='ModificationFlag', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:column value="{!c.contract.Contract_Status__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Contract Status {!IF(sortExp=='ContractStatus', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="ContractStatus" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='ContractStatus', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>                
+                                </apex:column>
+                                <apex:column headerValue="Reportable Collection Status" value="{!c.contract.Reportable_Collection_Status__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Reportable Collection Status {!IF(sortExp=='CollectionCaseStatus', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="CollectionCaseStatus" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='CollectionCaseStatus', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:facet name="footer">
+                                    <apex:panelGrid columns="5" rendered="{!(totalPages > 0)}">Showing Page # {!pageNumber} of {!totalPages}
+                                        <apex:commandButton action="{!Beginning}" title="Beginning" value="<<" disabled="{!disablePrevious}" reRender="dataTable" status="loadstatus"/> 
+                                        <apex:commandButton action="{!Previous}" title="Previous" value="<" disabled="{!disablePrevious}" reRender="dataTable" status="loadstatus"/>                
+                                        <apex:commandButton action="{!Next}" title="Next" value=">" disabled="{!disableNext}" reRender="dataTable" status ="loadstatus"/>        
+                                        <apex:commandButton action="{!End}" title="End" value=">>" disabled="{!disableNext}" reRender="dataTable" status ="loadstatus"/>
+                                    </apex:panelGrid>
+                                </apex:facet>
+                            </apex:pageBlockTable>
+                            <apex:actionStatus id="loadstatus" startText="Loading list, Please Wait..." />
+                        </apex:outputpanel>
+                        
+                    </apex:pageBlockSectionItem>
+                    
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="Related Contracts - Inactive" collapsible="true" columns="1" rendered="{!NOT(error<>null)}">
+                    <apex:pageBlockSectionItem >
+                        <apex:outputpanel id="cListInactive">
+                            <apex:outputText value=""/>
+                            <apex:pageBlockTable value="{!InactiveList}" var="c"  id="dataTableInactive">
+                                <apex:column >
+                                    <apex:facet name="header"> <apex:inputCheckbox id="chkAllIa" value="{!selectAllInactive}" onclick="checkAllInactive(this)"/></apex:facet>
+                                    <apex:inputCheckbox value="{!c.selected}" id="checkInactive"/>
+                                </apex:column> 
+                                <apex:column value="{!c.contract.Name}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Contract Name {!IF(sortExp=='ContractName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTableInactive, pagemessages" status="statusNavigate1">
+                                            <apex:param value="ContractName" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='ContractName', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:column value="{!c.contract.RecordTypeId}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Record Type {!IF(sortExp=='RecordType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTableInactive, pagemessages" status="statusNavigate1">
+                                            <apex:param value="RecordType" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='RecordType', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>                
+                                </apex:column>                
+                                <apex:column value="{!c.contract.Contract_Type__c}">
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Contract Type {!IF(sortExp=='ContractType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTableInactive, pagemessages" status="statusNavigate1">
+                                            <apex:param value="ContractType" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='ContractType', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:column value="{!c.contract.Default_Flag__c}">
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Default Flag {!IF(sortExp=='DefaultFlag', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTableInactive, pagemessages" status="statusNavigate1">
+                                            <apex:param value="DefaultFlag" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='DefaultFlag', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>                
+                                </apex:column>
+                                <apex:column value="{!c.contract.Next_Due_Date__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Next Due Date {!IF(sortExp=='NextDueDate', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTableInactive, pagemessages" status="statusNavigate1">
+                                            <apex:param value="NextDueDate" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='NextDueDate', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>                
+                                </apex:column>
+                                <apex:column value="{!c.contract.Balance_Remaining__c}">
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Balance Remaining {!IF(sortExp=='BalanceRemaining', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTableInactive, pagemessages" status="statusNavigate1">
+                                            <apex:param value="BalanceRemaining" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='BalanceRemaining', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>                 
+                                </apex:column>
+                                <apex:column headerValue="" value="{!c.contract.Active_Assets__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Active Assets {!IF(sortExp=='ActiveAssets', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTableInactive, pagemessages" status="statusNavigate1">
+                                            <apex:param value="ActiveAssets" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='ActiveAssets', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:column value="{!c.contract.Repo_Flag__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Repo Flag {!IF(sortExp=='RepoFlag', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTableInactive, pagemessages" status="statusNavigate1">
+                                            <apex:param value="RepoFlag" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='RepoFlag', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:column value="{!c.contract.Past_Due_Total__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Total Past Due {!IF(sortExp=='TotalPastDue', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTableInactive, pagemessages" status="statusNavigate1">
+                                            <apex:param value="TotalPastDue" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='TotalPastDue', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:column value="{!c.contract.Mod_Flag__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Modification Flag {!IF(sortExp=='ModificationFlag', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTableInactive, pagemessages" status="statusNavigate1">
+                                            <apex:param value="ModificationFlag" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='ModificationFlag', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:column value="{!c.contract.Contract_Status__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Contract Status {!IF(sortExp=='ContractStatus', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTableInactive, pagemessages" status="statusNavigate1">
+                                            <apex:param value="ContractStatus" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='ContractStatus', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                <apex:column headerValue="Reportable Collection Status" value="{!c.contract.Reportable_Collection_Status__c}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Reportable Collection Status {!IF(sortExp=='CollectionCaseStatus', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTableInactive, pagemessages" status="statusNavigate1">
+                                            <apex:param value="CollectionCaseStatus" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='CollectionCaseStatus', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>               
+                                <apex:facet name="footer">
+                                    <apex:panelGrid columns="5" rendered="{!(totalPagesIn > 0)}">Showing Page # {!pageNumberIn} of {!totalPagesIn}
+                                        <apex:commandButton action="{!BeginningIn}" title="Beginning" value="<<" disabled="{!disablePreviousIn}" reRender="dataTableInactive" status="loadstatusIa"/> 
+                                        <apex:commandButton action="{!PreviousIn}" title="Previous" value="<" disabled="{!disablePreviousIn}" reRender="dataTableInactive" status="loadstatusIa"/>                
+                                        <apex:commandButton action="{!NextIn}" title="Next" value=">" disabled="{!disableNextIn}" reRender="dataTableInactive" status ="loadstatusIa"/>        
+                                        <apex:commandButton action="{!EndIn}" title="End" value=">>" disabled="{!disableNextIn}" reRender="dataTableInactive" status ="loadstatusIa"/>
+                                    </apex:panelGrid>
+                                </apex:facet>
+                            </apex:pageBlockTable>
+                            <apex:actionStatus id="loadstatusIa" startText="Loading list, Please Wait..." />
+                        </apex:outputpanel>
+                        
+                    </apex:pageBlockSectionItem>
+                    
+                </apex:pageBlockSection>
+                
+            </apex:outputpanel>
+        </apex:pageBlock>  
+        <script>
+        function checkAll(flag){
+            var inputElem = document.getElementsByTagName("input");
+            for(var i=0; i<inputElem.length; i++){
+                if(inputElem[i].id.indexOf("checkActive")!=-1)
+                    inputElem[i].checked = flag.checked;
+            }
+        }
+        
+        function checkAllInactive(flag){
+            var inputElem = document.getElementsByTagName("input");
+            for(var i=0; i<inputElem.length; i++){
+                if(inputElem[i].id.indexOf("checkInactive")!=-1)
+                    inputElem[i].checked = flag.checked;
+            }
+        }   
+        
+        function checkActiveValue(flag){
+            var inputElem = document.getElementsByTagName("input");
+            for(var i=0; i<inputElem.length; i++){
+                if(inputElem[i].id.indexOf("chkActive")!=-1)
+                    inputElem[i].checked = flag.checked;
+            }
+            
+        } 
+        function checkInactiveValue(flag){
+            alert('hello');
+            var inputElem = document.getElementsByTagName("input");
+            for(var i=0; i<inputElem.length; i++){
+                if(inputElem[i].id.indexOf("chkInActive")!=-1)
+                    inputElem[i].checked = flag.checked;
+            }
+        } 
+        
+        </script>     
+    </apex:form>
+</apex:page>

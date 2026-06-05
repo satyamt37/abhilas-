@@ -1,0 +1,385 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_OnlineCreditAppController">
+	  <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+		<aura:handler event="c:dynamicMenu" action="{!c.isDynamicMenu}"/>
+
+		<aura:attribute name="businessTypeFromEvent" type="String"/>
+		<aura:attribute name="ocaRegistration" type="Online_Credit_Application__c" default="{ 'sobjectType': 'Online_Credit_Application__c' }" />
+		<aura:attribute name="ocaOwners" type="List" default="[]" />
+		<aura:attribute name="ocaInitialOwners" type="List"/>
+		<aura:attribute name="ocaBusinessTypeList" type="List"/>
+		<aura:attribute name="ocaBankRef1" type="Online_Credit_Application_Bank_Reference__c" default="{ 'sobjectType': 'Online_Credit_Application_Bank_Reference__c' }" />
+		<aura:attribute name="ocaBankRef2" type="Online_Credit_Application_Bank_Reference__c" default="{ 'sobjectType': 'Online_Credit_Application_Bank_Reference__c' }" />
+		<aura:attribute name="formSettings" type="Object"/>    
+		<aura:attribute name="formSettings_PreliminaryQuestions" type="Object"/>
+		<aura:attribute name="formSettings_OCAModels" type="Object"/>
+		<aura:attribute name="formSettings_PrimaryApplicant" type="Object"/>
+		<aura:attribute name="formSettings_BusinessContact" type="Object"/>
+		<aura:attribute name="formSettings_BusinessBackground" type="Object"/>
+		<aura:attribute name="formSettings_CoApplicants" type="Object"/>
+		<aura:attribute name="formSettings_OCAReview" type="Object"/>
+		<aura:attribute name="formSettings_SignandSubmit" type="Object"/>
+		<aura:attribute name="isCatCard" type="Boolean" default="false" />
+		<!--aura:attribute name="requiredFields" type="Object"/-->
+		<aura:attribute name="progressTitle" type="String"/>
+		<aura:attribute name="baseURL" type="String"/>
+		<aura:attribute name="progressStepper" type="List" default="[]"/>
+		<aura:attribute name="progressPercentage" type="Integer" default="0"/>
+		<aura:attribute name="currentStep" type="String"/>
+		<aura:attribute name="savingForm" type="Boolean" default="false"/>
+		<aura:attribute name="currentIndex" type="Integer" default="0"/>
+		<aura:attribute name="savedStateIndex" type="Integer" default="{!v.ocaRegistration.OCA_Saved_State_Index_Number__c}"/>
+		<aura:attribute name="totalSteps" type="Integer" default="0"/>
+		<aura:attribute name="ocaStatus" type="String" default="new"/>
+		<aura:attribute name="getAccountIndustryList" type="List" default="[]"/>	
+		<aura:attribute name="getOCAIndustrycountry" type="List" default="[]"/>
+		<aura:attribute name="ModelFamily" type="List" default="[]"/>
+		<aura:attribute name="finalClosure" type="List" default="[]"/>
+		<aura:attribute name="modelPriceRange" type="List" default="[]"/>
+		<aura:attribute name="modelDefaultPrice" type="Integer" default="0"/>
+		<aura:attribute name="getCountryList" type="List" default="[]"/>
+		<aura:attribute name="closeModal" type="Boolean" default="false"/>
+		<aura:attribute name="closeModalMsg" type="String" default="{!$Label.c.GC_OCA_Additional_Owner_Save_Exit_Modal_Message}"/>
+		<aura:attribute name="DisableCustomerFields" type="Boolean" default="false"/>
+		<aura:attribute name="BusinessContact_StateList" type="List" default="[]"/>
+		<aura:attribute name="BusinessContact_enableState" type="Boolean" default="false"/>
+		<aura:attribute name="isOwnerOrPrincipal" type="String" />
+		<aura:attribute name="modelLoaded" type="Boolean" default="false"/>
+		<aura:attribute name="PrimeAppLoaded" type="Boolean" default="false"/>
+		<aura:attribute name="minCreditLimitAmt" type="Integer" default="0"/>
+		
+		<!-- san change starts -->
+		<aura:attribute name="businessType" type="String"/>
+		<aura:attribute name="creditAppSettingId" type="id"/>
+		<!-- san change ends -->
+
+		<aura:method name="locateDealer" action="{!c.locateDealerService}">                      
+		<aura:attribute name="postalCode" type="String" default=""/>
+		<aura:attribute name="callback" type="Function" />
+		</aura:method>
+		<aura:method name="searchDealerAccount" action="{!c.searchDealerAccount}">                      
+		<aura:attribute name="searchString" type="String" default=""/>
+		<aura:attribute name="countryCode" type="string" default=""/>
+		<aura:attribute name="callback" type="Function" />
+		</aura:method>
+		<aura:method name="populateModel" action="{!c.getOCAModels}">                      
+		<aura:attribute name="family" type="String" default=""/>
+		<aura:attribute name="callback" type="Function" />
+		</aura:method>
+		<aura:method name="getUpdatedOCA" action="{!c.getUpdatedOCA}">                      
+		<aura:attribute name="ocaId" type="String" default=""/>
+		<aura:attribute name="componentName" type="String" default=""/>
+		<aura:attribute name="callback" type="Function" />
+		</aura:method>
+		<aura:method name="getApplicants" action="{!c.getApplicantsData}">                      
+		<aura:attribute name="oca" type="Online_Credit_Application__c" />
+		<aura:attribute name="isPrimary" type="boolean" />
+		<aura:attribute name="callback" type="Function" />
+		</aura:method>
+		<aura:method name="manageApplicantInfo" action="{!c.manageApplicantData}">                      
+		<aura:attribute name="owner" type="String" />
+		<aura:attribute name="ocaId" type="String" default=""/>
+		<aura:attribute name="actionName" type="String" />
+		<aura:attribute name="callback" type="Function" />
+		</aura:method>
+		<!--aura:attribute name="dealerSearchResult" type="Account"/-->
+		<aura:attribute name="dealerLocatorLink" type="String"/>
+		<aura:attribute name="isMobile" type="boolean"/>
+    	<aura:attribute name="fromSave" type="boolean"  default="false"/>
+    	<aura:attribute name="businessBackgroundNextDisabled" type="Boolean" default="true"/>
+		<aura:attribute name="PrimaryApplicantNextDisabled" type="Boolean" default="true"/>
+		<aura:attribute name="signAndSubmitNextDisabled" type="Boolean" default="true"/>
+        <aura:attribute name="businessTypeFromBusinessBackgrd" type="String"/>
+		<aura:handler name="init" value="{!this}" action="{!c.init}"/>
+		<aura:handler name="saveAndExit" event="c:GC_CC_Progress_Stepper_Events" action="{!c.saveAndExit}"/>
+		<aura:handler name="nextSection" event="c:GC_CC_Progress_Stepper_Events" action="{!c.nextSection}"/>
+		<aura:handler name="createCase" event="c:GC_CC_Progress_Stepper_Events" action="{!c.createCase}"/>
+
+		<aura:handler name="BusinessContact_Update" event="c:GC_OCA_Events" action="{!c.businessContact_Update}"/>
+		<aura:handler name="jumpToSection" event="c:GC_CC_Progress_Stepper_Events" action="{!c.jumpToSection}"/>
+		<aura:handler name="goBack" event="c:GC_CC_Progress_Stepper_Events" action="{!c.goBack}"/>
+    	<!--aura:handler name="BusinessContact" event="c:Business_Contact_Evt" action="{!c.fireNextSection}"/-->
+		<!--<aura:handler event="c:OCA_CatCard_Evt" action="{!c.handlerCatCardEvts}"/>-->
+
+	<div>
+		<h1 class="slds-text-heading_large slds-p-bottom_large">
+			{!$Label.c.GC_NewCreditApplication}
+		</h1>
+		<c:GC_CC_Progress_Stepper
+				progressStatus="{!if(equals(v.ocaRegistration.Status__c, 'Submitted'), 'done', '')}"
+				currentStep="{!v.currentStep}"
+				currentIndex="{!v.currentIndex}"
+				progressStepper="{!v.progressStepper}"
+				progressPercentage="{!v.progressPercentage}">
+			<div class="stepper-list">
+				<aura:if isTrue="{!and(notequals(v.ocaRegistration.Status__c, 'Submitted'), notequals(v.ocaRegistration.Status__c, 'Pending Validation'))}">
+
+               <aura:iteration items="{!v.progressStepper}" var="obj" indexVar="index">
+				<!--  CatCard starts here Added by Santoshi -->
+				<aura:if isTrue="{!v.isCatCard}"> 
+                    
+									<aura:if isTrue="{!and(equals(index, v.currentIndex), equals(obj.component, 'GC_OCA_Preliminary_Questions'))}">
+										<c:GC_OCA_Preliminary_Questions SectionIndex="{!index}" formSettings="{!v.formSettings_PreliminaryQuestions}"
+																		ocaRegistration="{!v.ocaRegistration}"
+																		DisableCustomerFields="false"
+																		parentMethod="{!this}"
+																		isCatCard="{!v.isCatCard}"
+																		businessTypeList="{!v.ocaBusinessTypeList}"
+																		dealerLocatorLink="{!v.dealerLocatorLink}"
+																		progressStepper="{!v.progressStepper}"
+																		baseURL="{!v.baseURL}"
+																		aura:id="GC_OCA_Preliminary"/><!--dealerAccount="{!v.dealerSearchResult}"-->
+									</aura:if>
+									<aura:if isTrue="{!and(equals(index,v.currentIndex),equals(obj.component,'GC_OCA_Model'))}">
+										<aura:if isTrue="{!v.modelLoaded}">
+										 <!-- passing min credit limit to model cmp US:45809 -->
+										<c:GC_OCA_Model SectionIndex="{!index}"
+														formSettings="{!v.formSettings_OCAModels}"
+														ocaRegistration="{!v.ocaRegistration}"
+														FamilyList="{!v.ModelFamily}"
+														isCatCard="{!v.isCatCard}"
+														parentMethod="{!this}"
+														DisableCustomerFields="false"
+														progressStepper="{!v.progressStepper}"
+														PriceRange="{!v.modelPriceRange}"
+														DefaultPrice="{!v.modelDefaultPrice}"
+														preliminaryFormSettings="{!v.formSettings_PreliminaryQuestions}"
+														minCreditLimitAmt ="{!v.minCreditLimitAmt}"
+														finalCLosure = "{!v.finalClosure}"/>
+
+											</aura:if>
+									</aura:if>
+									<aura:if isTrue="{!and(equals(index, v.currentIndex),equals(obj.component,'GC_OCA_Primary_Applicant'))}">
+									<aura:if isTrue="{!v.PrimeAppLoaded}">
+									 
+										<c:GC_OCA_Primary_Applicant CountryList="{!v.getCountryList}" SectionIndex="{!index}"
+																formSettings="{!v.formSettings_PrimaryApplicant}"
+																ocaRegistration="{!v.ocaRegistration}"
+																DisableCustomerFields="false"
+																ocaOwners="{!v.ocaOwners}"
+																parentMethod="{!this}"
+																ocaInitialOwners="{!v.ocaInitialOwners}"
+																progressStepper="{!v.progressStepper}"
+																isCatCard="{!v.isCatCard}"
+																ocamobile="{!v.isMobile}" 
+																validateCoApplicants = "true"
+																DisableNextSection="{!v.PrimaryApplicantNextDisabled}"/><!--requiredFields = "{!v.requiredFields}"-->
+                                          <aura:if isTrue="{!v.ocaRegistration.Mexico_Business_type__c == false}">
+										<c:GC_OCA_CoApplicants SectionIndex="{!index}" formSettings="{!v.formSettings_CoApplicants}"
+																ocaRegistration="{!v.ocaRegistration}"
+																parentMethod="{!this}"
+																CountryList="{!v.getCountryList}"
+																isCatCard="{!v.isCatCard}"
+																progressStepper="{!v.progressStepper}"
+																PrimaryApplicantNextDisabled ="{!v.PrimaryApplicantNextDisabled}"
+																triggerNextValidation="true"/>			
+															</aura:if>		
+									</aura:if>
+								    </aura:if>
+									<aura:if isTrue="{!and(equals(index, v.currentIndex),equals(obj.component,'GC_OCA_Business_Contact'))}">
+										<c:GC_OCA_Business_Contact CountryList="{!v.getCountryList}" SectionIndex="{!index}"
+																formSettings="{!v.formSettings_BusinessContact}"
+																ocaRegistration="{!v.ocaRegistration}"
+																parentMethod="{!this}"
+																DisableCustomerFields="false"
+																progressStepper="{!v.progressStepper}"
+																triggerNextValidation="true"
+																/><!--requiredFields = "{!v.requiredFields}"-->
+									</aura:if>
+							
+									<aura:if isTrue="{!and(equals(index,v.currentIndex), equals(obj.component, 'GC_OCA_Business_Background'))}">                                          
+											<c:GC_OCA_Business_Background IndustryList="{!v.getAccountIndustryList}"
+																	OCAIndustryList="{!v.getOCAIndustrycountry}"
+																	BusinessContact_StateList="{!v.BusinessContact_StateList}"
+																	CountryList="{!v.getCountryList}"
+																	BusinessContact_enableState="{!v.BusinessContact_enableState}"
+																	SectionIndex="{!index}" formSettings="{!v.formSettings_BusinessBackground}"
+																	businessTypeList="{!v.ocaBusinessTypeList}"
+																	ocaRegistration="{!v.ocaRegistration}"
+																	parentMethod="{!this}"
+																	DisableCustomerFields="false"
+																	progressStepper="{!v.progressStepper}"
+                                                                    validateBusinessContact = "true"
+                                                                    DisableNextSection="{!v.businessBackgroundNextDisabled}"
+																
+																	/><!--requiredFields = "{!v.requiredFields}"-->
+																	
+																	<c:GC_OCA_Business_Contact CountryList="{!v.getCountryList}" SectionIndex="{!index}"
+																	formSettings="{!v.formSettings_BusinessContact}"
+																	ocaRegistration="{!v.ocaRegistration}"
+																	parentMethod="{!this}"
+																	isCatCard="{!v.isCatCard}"
+																	DisableCustomerFields="false"
+																	progressStepper="{!v.progressStepper}"
+																	triggerNextValidation="true"
+                                                                    businessBackgroundNextDisabled="{!v.businessBackgroundNextDisabled}"/>
+																	</aura:if>
+
+								<aura:if isTrue="{!and(equals(index, v.currentIndex), equals(obj.component, 'GC_OCA_CoApplicants'))}">
+							                <c:GC_OCA_CoApplicants SectionIndex="{!index}" formSettings="{!v.formSettings_CoApplicants}"
+                                                   ocaRegistration="{!v.ocaRegistration}"
+                                                   parentMethod="{!this}"
+                                                   progressStepper="{!v.progressStepper}"/>
+						        </aura:if>
+								<!--Merged the Review and Sign&Submit Cmp-->
+									<aura:if isTrue="{!and(equals(index, v.currentIndex), equals(obj.component, 'GC_OCA_Review'))}">
+										<c:GC_OCA_Review SectionIndex="{!index}" formSettings="{!v.formSettings_OCAReview}"
+															   ocaRegistration="{!v.ocaRegistration}"
+															   parentMethod="{!this}"
+															   isCatCard="{!v.isCatCard}"
+															   progressStepper="{!v.progressStepper}"
+															   validateSignSubmit = "true"
+															   DisableNextSection="{!v.signAndSubmitNextDisabled}"
+															   />
+										 <c:GC_OCA_Sign_and_Submit SectionIndex="{!index}" formSettings="{!v.formSettings_SignandSubmit}" isCatCard="{!v.isCatCard}"
+																  ocaRegistration="{!v.ocaRegistration}" 
+																  signAndSubmitNextDisabled ="{!v.signAndSubmitNextDisabled}"
+																  triggerNextValidation="true"
+																  isSubmitButtonPressed ="{!v.isSubmitButtonPressed}"/>
+									</aura:if>	
+
+						    
+					
+					<aura:set attribute="else"> <!-- Retail starts here added by Santoshi-->
+
+						<aura:if isTrue="{!and(equals(index, v.currentIndex), equals(obj.component, 'GC_OCA_Preliminary_Questions'))}">
+							<c:GC_OCA_Preliminary_Questions SectionIndex="{!index}" formSettings="{!v.formSettings_PreliminaryQuestions}"
+							                                ocaRegistration="{!v.ocaRegistration}"
+							                                DisableCustomerFields="false"
+                                                            parentMethod="{!this}"
+															isCatCard="{!v.isCatCard}"
+                                                            businessTypeList="{!v.ocaBusinessTypeList}"
+                                                            dealerLocatorLink="{!v.dealerLocatorLink}"
+                                                            progressStepper="{!v.progressStepper}"
+															baseURL="{!v.baseURL}"
+                                                            aura:id="GC_OCA_Preliminary"/><!--dealerAccount="{!v.dealerSearchResult}"-->
+						</aura:if>
+                        <aura:if isTrue="{!and(equals(index,v.currentIndex),equals(obj.component,'GC_OCA_Model'))}">
+                            <aura:if isTrue="{!v.modelLoaded}">
+							<c:GC_OCA_Model SectionIndex="{!index}"
+                                            formSettings="{!v.formSettings_OCAModels}"
+                                            ocaRegistration="{!v.ocaRegistration}"
+                                            FamilyList="{!v.ModelFamily}"
+											isCatCard="{!v.isCatCard}"
+											parentMethod="{!this}"
+                                            DisableCustomerFields="false"
+                                            progressStepper="{!v.progressStepper}"
+                                            PriceRange="{!v.modelPriceRange}"
+                                            DefaultPrice="{!v.modelDefaultPrice}"
+											
+											finalCLosure = "{!v.finalClosure}"/>
+
+                                </aura:if>
+						</aura:if>
+                        <aura:if isTrue="{!and(equals(index, v.currentIndex),equals(obj.component,'GC_OCA_Primary_Applicant'))}">
+							<aura:if isTrue="{!v.PrimeAppLoaded}">
+                            <c:GC_OCA_Primary_Applicant CountryList="{!v.getCountryList}" SectionIndex="{!index}"
+							                           formSettings="{!v.formSettings_PrimaryApplicant}"
+							                           ocaRegistration="{!v.ocaRegistration}"
+							                           DisableCustomerFields="false"
+                                                       ocaOwners="{!v.ocaOwners}"
+                                                       parentMethod="{!this}"
+													   ocaInitialOwners="{!v.ocaInitialOwners}"
+													   progressStepper="{!v.progressStepper}"
+													   ocamobile="{!v.isMobile}"/><!--requiredFields = "{!v.requiredFields}"-->
+							</aura:if>
+                        </aura:if>
+						<aura:if isTrue="{!and(equals(index, v.currentIndex),equals(obj.component,'GC_OCA_Business_Contact'))}">
+							<c:GC_OCA_Business_Contact CountryList="{!v.getCountryList}" SectionIndex="{!index}"
+							                           formSettings="{!v.formSettings_BusinessContact}"
+							                           ocaRegistration="{!v.ocaRegistration}"
+                                                       parentMethod="{!this}"
+							                           DisableCustomerFields="false"
+                                                       progressStepper="{!v.progressStepper}"/><!--requiredFields = "{!v.requiredFields}"-->
+						</aura:if>
+						
+				
+						
+						<aura:if isTrue="{!and(equals(index, v.currentIndex), equals(obj.component, 'GC_OCA_Business_Background'))}">
+								<c:GC_OCA_Business_Background IndustryList="{!v.getAccountIndustryList}"
+                                                          OCAIndustryList="{!v.getOCAIndustrycountry}"
+							                              BusinessContact_StateList="{!v.BusinessContact_StateList}"
+                                                          CountryList="{!v.getCountryList}"
+							                              BusinessContact_enableState="{!v.BusinessContact_enableState}"
+							                              SectionIndex="{!index}" formSettings="{!v.formSettings_BusinessBackground}"
+							                              ocaRegistration="{!v.ocaRegistration}"
+                                                          parentMethod="{!this}"
+							                              DisableCustomerFields="false"
+                                                          businessTypeList="{!v.ocaBusinessTypeList}"
+                                                          progressStepper="{!v.progressStepper}"/><!--requiredFields = "{!v.requiredFields}"-->
+						
+						</aura:if>
+						
+						
+                        <aura:if isTrue="{!and(equals(index, v.currentIndex), equals(obj.component, 'GC_OCA_CoApplicants'))}">
+							<c:GC_OCA_CoApplicants SectionIndex="{!index}" formSettings="{!v.formSettings_CoApplicants}"
+                                                   ocaRegistration="{!v.ocaRegistration}"
+                                                   parentMethod="{!this}"
+                                                   progressStepper="{!v.progressStepper}"/>
+						</aura:if>
+                        <aura:if isTrue="{!and(equals(index, v.currentIndex), equals(obj.component, 'GC_OCA_Review'))}">
+							<c:GC_OCA_Review SectionIndex="{!index}" formSettings="{!v.formSettings_OCAReview}"
+                                                   ocaRegistration="{!v.ocaRegistration}"
+                                                   parentMethod="{!this}"
+												   isCatCard="{!v.isCatCard}"
+                                                   progressStepper="{!v.progressStepper}"/>
+						</aura:if>						
+						<aura:if isTrue="{!and(equals(index, v.currentIndex), and(equals(obj.completed, false), equals(obj.component, 'GC_OCA_Sign_and_Submit')))}">
+							<c:GC_OCA_Sign_and_Submit SectionIndex="{!index}" formSettings="{!v.formSettings_SignandSubmit}" isCatCard="{!v.isCatCard}"
+							                          ocaRegistration="{!v.ocaRegistration}"  />
+						</aura:if>
+                        
+                         </aura:set>
+						 </aura:if>
+					</aura:iteration>
+     					<aura:set attribute="else">
+						<c:GC_OCA_Completed ocaRegistration="{!v.ocaRegistration}"/>
+					</aura:set>
+				</aura:if>
+				<aura:if isTrue="{!v.savingForm}">
+					<lightning:spinner alternativeText="Loading" size="x-large"/>
+				</aura:if>
+			</div>
+           
+		</c:GC_CC_Progress_Stepper>
+        
+       		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+		         aria-describedby="modal-content-id-1"
+		         class="{! 'slds-modal ' + if(v.closeModal, 'slds-fade-in-open','')}">
+			<div class="slds-modal__container">
+				<header class="slds-modal__header">
+					<h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+						{!$Label.c.GC_NewCreditApplication_Exit}
+					</h2>
+				</header>
+				<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+					<p>
+						{!v.closeModalMsg}
+					</p>
+				</div>
+				<footer class="slds-modal__footer">
+					<button class="slds-button slds-button_outline-brand" onclick="{!c.closeModal}">
+						{!$Label.c.GC_NewCreditApplication_Cancel}
+					</button>
+					<aura:if isTrue="{!equals(v.ocaRegistration.Status__c, 'Submitted')}">
+						<button class="slds-button slds-button_brand" onclick="{!c.goToHome}">
+							{!$Label.c.GC_NewCreditApplication_Exit}
+						</button>
+						<aura:set attribute="else">
+							<button class="slds-button slds-button_brand" onclick="{!c.saveModal}">
+								{!$Label.c.GC_NewCreditApplication_Save}
+							</button>
+						</aura:set>
+					</aura:if>
+				</footer>
+			</div>
+		</section>
+		<div class="{! 'slds-backdrop ' + if(v.closeModal, 'slds-backdrop_open','')}"></div>
+	</div>
+    
+       <div class="slds-grid slds-wrap">        
+   <aura:if isTrue="{!equals(v.formSettings_PreliminaryQuestions.Show_the_address_column__c,true)}">  
+ <c:GC_CC_CountryAddressinfo />  
+   </aura:if> 
+ </div>  
+
+</aura:component>

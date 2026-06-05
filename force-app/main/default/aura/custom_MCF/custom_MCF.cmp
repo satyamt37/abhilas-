@@ -1,0 +1,198 @@
+<aura:component controller="custom_MCFController"
+    implements="forceCommunity:themeLayout,forceCommunity:availableForAllPageTypes" access="global"
+    description="Sample Custom Theme Layout">
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.doInit}" />
+    <!--<ltng:require scripts="{!$Resource.libphonenumberjs}" afterScriptsLoaded="{!c.doInit}" />-->
+    <ltng:require scripts="{!$Resource.libphonenumberjsmax}" afterScriptsLoaded="{!c.doInit}" />
+    <!--<ltng:require styles="{!$Resource.GC_CA_CSS + '/user_maintenance.css'}"/>-->
+
+    <!--START of BFX-12467 By Pratyu-->
+    <aura:html tag="style">
+        svg.slds-button__icon.slds-button__icon--large {
+        color: white;
+        }
+    </aura:html>
+    <!--END of BFX-12467 By Pratyu-->
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInits}" />
+    <aura:attribute name="search" type="Aura.Component[]" required="false" />
+    <aura:attribute name="profileMenu" type="Aura.Component[]" required="false" />
+    <aura:attribute name="navBar" type="Aura.Component[]" required="false" />
+    <aura:attribute name="newHeader" type="Aura.Component[]" required="false" />
+    <aura:attribute name="blueBackground" type="Boolean" default="false" />
+    <aura:attribute name="smallLogo" type="Boolean" default="false" />
+    <aura:attribute name="isGuestUser" type="String" default="false" />
+    <aura:attribute name="isDealerUser" type="String" default="false" />
+    <aura:attribute name="isInternalUser" type="String" default="false" />
+    <aura:attribute name="isVendorUser" type="String" default="false" />
+    <aura:attribute name="isIpadPotrait" type="boolean" default="true" />
+    <aura:attribute name="enableMessageCenter" type="Boolean" default="false" />
+    <aura:attribute name="unReadMailCount" type="Integer" default="0" />
+    <aura:attribute name="hideFooterOnPrivacyNotice" type="Boolean" default="false" />
+    <aura:handler event="aura:locationChange" action="{!c.doInit}" />
+    <aura:handler event="forceCommunity:routeChange" action="{!c.handleRouteChange}" />
+    <!--START of US-177847 By Pratyu-->
+    <!--Added init for displaying the bell icon count upon load of page without clicking bell icon to refresh for count-->
+    <!--Line 37 when ever there is new message on Message center this handle message will get triggered-->
+    <lightning:messageChannel type="notifycount__c" aura:id="SMC" scope="APPLICATION"
+        onMessage="{!c.handleReceiveMessage}" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <!--END of US-177847 By Pratyu-->
+
+    <div id="page-container">
+        <div id="content-wrap">
+            <div class="navigation">
+                <div class="slds-grid slds-container--center navWidth">
+
+                    <aura:if isTrue="{!and(v.isIpadPotrait,$Browser.formFactor == 'DESKTOP')}">
+                        <div class="slds-small-size_8-of-12 slds-medium-size_8-of-12 slds-large-size_8-of-12 themeNav">
+                            <span>
+                                <c:GC_HeaderMenuComponent />
+                            </span>
+                        </div>
+                        <div
+                            class="slds-small-size_3-of-12 slds-medium-size_2-of-12 slds-large-size_2-of-12 slds-float_right">
+                            <aura:if isTrue="{!and(not(v.isGuestUser),not(v.isVendorUser))}">
+                                <div class="cSearchPublisher">
+                                    <span>{!v.search}</span>
+                                </div>
+                            </aura:if>
+                        </div>
+
+
+                        <div class="slds-small-size_1-of-12 slds-medium-size_2-of-12 slds-large-size_2-of-12 slds-align_absolute-center removeOutline"
+                            tabindex="-1">
+
+                            <aura:if isTrue="{!v.enableMessageCenter}">
+                                <!--<aura:if isTrue="{!or(v.isGuestUser, v.isGuestUser)}"> -->
+                                <aura:if isTrue="{!not(or(v.isGuestUser, v.isInternalUser))}">
+                                    <span id="notificationIcon" class="iconSpacing" onclick="{!c.gotoMessageCenter}"
+                                        tabindex="-1" aura:id="notificationIcon">
+                                        <a class="icon-hover notification" tabindex="0" onfocus="{!c.focused}"
+                                            onblur="{!c.lostfocus}" data-mail-count="{!v.unReadMailCount}">
+                                            <!-- MCF UI: princmr - the first img is white help icon, second is the hover (yellow) img -->
+                                            <img class="icon-size" src="{!$Resource.GC_Bell_Icon}"
+                                                alternativeText="{!$Label.c.GC_SecureMessageCenter}"
+                                                title="{!$Label.c.GC_SecureMessageCenter}" />
+                                            <img id="bellIcon" class="icon-size img-top"
+                                                src="{!$Resource.GC_Bell_Icon_Hover}"
+                                                alternativeText="{!$Label.c.GC_SecureMessageCenter}"
+                                                title="{!$Label.c.GC_SecureMessageCenter}" />
+                                        </a>
+                                    </span>
+                                </aura:if>
+                            </aura:if>
+
+                            <!--<span class="iconSpacing"><lightning:icon class="iconButton" iconName="utility:question" variant="bare" onclick="{!c.gotoURL}" alternativeText="Contact Us" title="Contact Us" /></span>-->
+                            <aura:if isTrue="{!or(v.isDealerUser, and(not(v.isGuestUser), not(v.isInternalUser), not(v.isVendorUser)))}">
+                                <span id="cmpQuestionIcon" class="iconSpacing" onclick="{!c.gotoURL}" tabindex="-1"
+                                    aura:id="cmpQuestionIcon">
+                                    <a class="icon-hover" tabindex="0" onfocus="{!c.focused}" onblur="{!c.lostfocus}">
+                                        <!-- MCF UI: princmr - the first img is white help icon, second is the hover (yellow) img -->
+                                        <img class="icon-size" src="{!$Resource.GC_Question_Icon}"
+                                            alternativeText="{!$Label.c.GC_Contact_Us}"
+                                            title="{!$Label.c.GC_Contact_Us}" />
+                                        <img id="contactIcon" class="icon-size img-top"
+                                            src="{!$Resource.GC_Question_Icon_Hover}"
+                                            alternativeText="{!$Label.c.GC_Contact_Us}"
+                                            title="{!$Label.c.GC_Contact_Us}" />
+                                    </a>
+                                </span>
+                            </aura:if>
+
+                            <span id="userIcon" class="iconSpacing" onclick="{!c.stylingChange}"
+                                tabindex="-1">{!v.profileMenu}</span>
+                        </div>
+
+                        <aura:set attribute="else">
+                            <div class="slds-size_1-of-12 slds-align_absolute-center" onclick="{!c.showMenu}">
+                                <span class="iconSpacing">
+                                    <lightning:icon class="icon" iconName="utility:rows" variant="bare" size="small"
+                                        alternativeText="Menu" title="Menu" />
+                                </span>
+                            </div>
+                            <div class="slds-size_4-of-12 themeNav slds-align_absolute-center">
+                                <span><a onclick="{!c.gotoHome}">
+                                        <img class="mobileImg" src="{!$Resource.GC_MCF_Logo}" />
+                                    </a></span>
+                            </div>
+                            <div class="slds-size_4-of-12 slds-align_absolute-center">
+                                <aura:if isTrue="{!not(v.isGuestUser)}">
+                                    <div class="cSearchPublisher mobileSearch">
+                                        <span id="search" class="searchIcon">{!v.search}</span>
+                                    </div>
+                                </aura:if>
+                            </div>
+                            <div class="slds-size_3-of-12 slds-align_absolute-center removeOutlinen" tabindex="-1">
+                                <!--<span class="iconSpacing"><lightning:icon class="iconButton" iconName="utility:question" variant="bare" onclick="{!c.gotoURL}" alternativeText="Contact Us" title="Contact Us" /></span>-->
+                                
+                                <aura:if isTrue="{!v.enableMessageCenter}">
+                                    <!--<aura:if isTrue="{!or(v.isGuestUser, v.isGuestUser)}"> -->
+                                    <aura:if isTrue="{!not(or(v.isGuestUser, v.isInternalUser))}">
+                                        <span id="notificationIcon" class="iconSpacing" onclick="{!c.gotoMessageCenter}"
+                                            tabindex="-1" aura:id="notificationIcon">
+                                            <a class="icon-hover notification" tabindex="0" onfocus="{!c.focused}"
+                                                onblur="{!c.lostfocus}" data-mail-count="{!v.unReadMailCount}">
+                                                <img class="icon-size" src="{!$Resource.GC_Bell_Icon}"
+                                                    alternativeText="{!$Label.c.GC_SecureMessageCenter}"
+                                                    title="{!$Label.c.GC_SecureMessageCenter}" />
+                                                <img id="bellIcon" class="icon-size img-top"
+                                                    src="{!$Resource.GC_Bell_Icon_Hover}"
+                                                    alternativeText="{!$Label.c.GC_SecureMessageCenter}"
+                                                    title="{!$Label.c.GC_SecureMessageCenter}" />
+                                            </a>
+                                        </span>
+                                    </aura:if>
+                                </aura:if>
+
+
+                                <aura:if isTrue="{!or(v.isDealerUser, and(not(v.isGuestUser), not(v.isInternalUser), not(v.isVendorUser)))}">
+                                    <span class="iconSpacing slds-align_absolute-center iconTablet">
+                                        <a class="icon-hover" onclick="{!c.gotoURL}" tabindex="-1">
+                                            <!-- MCF UI: princmr - the first img is white help icon, second is the hover (yellow) img -->
+                                            <img class="icon-size" src="{!$Resource.GC_Question_Icon}"
+                                                alternativeText="{!$Label.c.GC_Contact_Us}"
+                                                title="{!$Label.c.GC_Contact_Us}" tabindex="0" />
+                                            <img class="icon-size img-top" src="{!$Resource.GC_Question_Icon_Hover}"
+                                                alternativeText="{!$Label.c.GC_Contact_Us}"
+                                                title="{!$Label.c.GC_Contact_Us}" tabindex="0" />
+                                        </a>
+                                    </span>
+                                </aura:if>
+
+                                <span id="userIcon" class="iconSpacing RRRR" onclick="{!c.stylingChange}"
+                                    tabindex="-1">{!v.profileMenu}</span>
+                                <!--<span class="iconSpacing slds-align_absolute-center iconTablet" >
+                                    <a class="icon-hover" onclick="" tabindex="-1">
+                                    	<lightning:icon iconName="utility:notification" variant="inverse" size="x-small" alternativeText="{!$Label.c.GC_SecureMessageCenter}" title="{!$Label.c.GC_SecureMessageCenter}"/>
+                                    </a>
+                                </span>-->
+                            </div>
+                            <div id="mobileMenu" class="mobile slds-hide">
+                                <span>
+                                    <c:GC_HeaderMenuComponentMobile />
+                                </span>
+                            </div>
+                        </aura:set>
+                    </aura:if>
+                </div>
+            </div>
+            <!-- Added by Pratyu on 02 APRIL 2022 START-->
+            <aura:if isTrue="{!!v.isDealerUser}">
+                <div class="bannerContentArea">
+                    <!-- Removed banned under #12252 -->
+                    <!-- <c:gc_OCA_Banner></c:gc_OCA_Banner> -->
+                </div>
+            </aura:if>
+            <div class="slds-container--large slds-container--center mainContentArea">
+                {!v.body}
+            </div>
+            <!-- Added by Pratyu on 02 APRIL 2022 END-->
+            <aura:if isTrue="{!not(v.hideFooterOnPrivacyNotice)}">
+                <span id="footer">
+                    <c:GC_CC_Footer />
+                </span>
+            </aura:if>
+        </div>
+    </div>
+</aura:component>

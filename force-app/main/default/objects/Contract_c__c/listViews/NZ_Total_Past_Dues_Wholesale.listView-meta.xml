@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NZ_Total_Past_Dues_Wholesale</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 7 AND 8 AND 9</booleanFilter>
+    <columns>Account__c</columns>
+    <columns>NAME</columns>
+    <columns>Program_Type__c</columns>
+    <columns>Total_Past_Due__c</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Past_Due_Months__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>AU</value>
+    </filters>
+    <filters>
+        <field>Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 500</value>
+    </filters>
+    <filters>
+        <field>Collection_Case_Status__c</field>
+        <operation>equals</operation>
+        <value>Past Due - No Collections Case Open,Past Due - Collections Case Open</value>
+    </filters>
+    <filters>
+        <field>Branch_Code__c</field>
+        <operation>equals</operation>
+        <value>963</value>
+    </filters>
+    <filters>
+        <field>NAME</field>
+        <operation>startsWith</operation>
+        <value>007,020,018</value>
+    </filters>
+    <filters>
+        <field>Past_Due_Rental__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 1</value>
+    </filters>
+    <filters>
+        <field>Next_Due_Date__c</field>
+        <operation>lessThan</operation>
+        <value>N_DAYS_AGO:7</value>
+    </filters>
+    <filters>
+        <field>Past_Due_Months__c</field>
+        <operation>equals</operation>
+        <value>Last Month,Current Month,Multiple Months</value>
+    </filters>
+    <filters>
+        <field>Program_Type__c</field>
+        <operation>equals</operation>
+        <value>88 - Wholesale TL NonTax</value>
+    </filters>
+    <label>NZ Total Past Dues - Wholesale</label>
+    <language>en_US</language>
+</ListView>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INDONESIA_SURVEY_VOC</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Status__c</columns>
+    <columns>Due_Date__c</columns>
+    <columns>Interview_Date__c</columns>
+    <columns>Internal_Comments__c</columns>
+    <columns>Contract__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Regional_Office__c</field>
+        <operation>contains</operation>
+        <value>ID_PTCFI</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Open,Closed,Pending</value>
+    </filters>
+    <filters>
+        <field>Interview_Date__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>9/30/2023</value>
+    </filters>
+    <label>Indonesia Survey</label>
+</ListView>

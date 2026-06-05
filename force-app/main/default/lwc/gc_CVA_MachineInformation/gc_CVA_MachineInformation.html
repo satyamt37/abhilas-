@@ -1,0 +1,203 @@
+<template>
+    <div class="title">
+        <template if:true={isLoading} class="slds-is-relative">
+            <lightning-spinner alternative-text="Loading" size="medium" style="z-index: 100000"></lightning-spinner>
+        </template>
+        
+        <template for:each={assestData} for:item="assest">
+            <div key={assest.Id}>
+                <div class="slds-col slds-align-bottom border_cls">
+                    <lightning-formatted-rich-text class="titleClass"
+                        value={MachineInfoHeadding}></lightning-formatted-rich-text>
+                </div>
+                <div class="slds-col slds-align-bottom slds-p-vertical_x-small">
+                    <lightning-formatted-text class="acctName" value={assest.accountName}>
+                    </lightning-formatted-text>
+                </div>
+
+                <div class="summaryTitle">
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_3-of-5 summaryDesc">
+                            {headerlables.CVA_Label}
+                        </div>
+                        <div class="slds-col slds-size_2-of-5 summaryDesc">
+                            {assest.preventativeMaintenance}
+                        </div>
+                    </div>
+                    <div class="slds-grid ">
+                        <div class="slds-col slds-size_3-of-5 summaryModel">
+                            <b>{labels.cva_Model}: </b>{assest.model}
+                        </div>
+                        <div class="slds-col slds-size_2-of-5 summaryModel">
+                            {headerlables.GC_PreventativeMaint}
+                        </div>
+                    </div>
+                    <div class="slds-grid ">
+                        <div class="slds-col slds-size_3-of-5 summarySerial">
+                            <b>{labels.cva_SerialNumber}: </b>{assest.serial}
+                        </div>
+                    </div>
+
+                    <template lwc:if={isActive}>
+                        <div class="slds-grid ">
+                            <div class="slds-col slds-size_3-of-5 summaryModel bottom-margin">
+                                <b>{labels.cva_Status}: </b>{assest.status}<div class="green-dot"></div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <c-gc-_-c-v-a-_-time-line></c-gc-_-c-v-a-_-time-line>
+
+                </div>
+
+                <!-- Accordian -->
+                <div class="slds-border_top slds-border_right slds-border_bottom slds-border_left">
+                    <lightning-accordion allow-multiple-sections-open active-section-name="MachineDetails"
+                        class="accordian">
+                        <lightning-accordion-section name="MachineDetails" class="slds-button-texttransform"
+                            label="Machine Details">
+                            <div class="slds-p-left_medium slds-p-top_small slds-p-bottom_small slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                                    <lightning-formatted-number class="machineDetails" value={assest.currentHours}
+                                        maximum-fraction-digits="0">
+                                    </lightning-formatted-number>
+                                    <br>
+                                    <lightning-formatted-text value="Current Hours"></lightning-formatted-text>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                                    <lightning-formatted-date-time class="contractDetails"
+                                        value={assest.lastProductLinkConnection} year="numeric" month="numeric"
+                                        day="numeric" hour="2-digit" minute="2-digit" time-zone={timeZone}
+                                        hour12={ampm}></lightning-formatted-date-time>
+                                    <br />
+                                    <lightning-formatted-text value="Last Product Link"> </lightning-formatted-text>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                                    <lightning-formatted-text class="contractDetails"
+                                        value={assest.digitalServices}></lightning-formatted-text>
+                                    <br />
+                                    <lightning-formatted-text value="Digital Services"> </lightning-formatted-text>
+                                </div>
+                            </div>
+                        </lightning-accordion-section>
+                    </lightning-accordion>
+                </div>
+                <!-- End Accordian -->
+
+                <div class="slds-p-vertical_large">
+                    <div class="slds-p-bottom_large slds-grid slds-wrap" if:true={assest.assestAdd1}>
+                        <lightning-map map-markers={assestMapMarker} zoom-level="14" class="mapboarder">
+                        </lightning-map>
+                        <div class="slds-p-left_large addresscls">
+                            <div class="addresstextbold">{headerlables.MachineLocation}</div>
+                            <div class="boldtext">{assest.assestAdd1}, <br>{assest.assestCity}, {assest.assestState},
+                                <br>{assest.assestCou} {assest.assestZip}</div>
+                        </div>
+                    </div>
+                    <div class="slds-p-bottom_large slds-grid slds-wrap" if:true={assest.shipAdd1}>
+                        <lightning-map map-markers={accMapMarker} zoom-level="14" class="mapboarder"> </lightning-map>
+                        <div class="slds-p-left_large addresscls">
+                            <div class="addresstextbold">{headerlables.ShipToAdress}</div>
+                            <lightning-button-icon class="edit-icon" variant="bare" icon-name="utility:edit" alternative-text="Edit" title="Edit" size="small" onclick={showChangeAddressModal}></lightning-button-icon>
+                            <div class="boldtext">{assest.shipAdd1}, <br>{assest.shipCity}, {assest.shipState},
+                                <br>{assest.shipCou} {assest.shipZip}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--Model Popup For Address change request-->
+                <template if:true={showChangeContactInfoModal}>
+                    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                        aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                        <div class="slds-modal__container">
+                            <!-- modal header start -->
+                            <header class="slds-modal__header">
+                                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                                    {labels.change_address_request}</h2>
+                            </header>
+                            <!-- modal body start -->
+                            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1">
+                                        <div class="custom-card1">
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col slds-size_1-of-1">
+                                                    <h3>{labels.current_address}: </h3>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <p>{assest.shipAdd1},</p>
+
+                                                    <p>{assest.shipCity}, {assest.shipState},</p>
+
+                                                    <p>{assest.shipCou} {assest.shipZip} </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1">
+                                        <div class="custom-card1">
+                                            <div class="slds-grid slds-wrap">
+                                                <div class="slds-col slds-size_1-of-1">
+                                                    <span class="required-input">
+                                                        <lightning-input type="text"
+                                                            class="gc-cva-form-input change-address-form inputfield input-border-bottom required-input"
+                                                            label={labels.address_line_1} placeholder={labels.address_line_1}
+                                                            required name="addressLine1Change" variant="label-hidden" onchange={inputsAreValid}>
+                                                        </lightning-input>
+                                                    </span>
+                                                    <lightning-input type="text"
+                                                        class="gc-cva-form-input change-address-form input-border-bottom"
+                                                        label={labels.address_line_2} placeholder={labels.address_line_2}
+                                                        name="addressLine2Change" variant="label-hidden" onchange={inputsAreValid}></lightning-input>
+                                                    <span class="required-input">
+                                                        <lightning-input type="text"
+                                                            class="gc-cva-form-input change-address-form inputfield input-border-bottom required-input"
+                                                            label={labels.city} placeholder={labels.city} required name="cityChange"
+                                                            variant="label-hidden" onchange={inputsAreValid}></lightning-input>
+                                                    </span>
+                                                    <span class="required-input">
+                                                        <lightning-input type="text"
+                                                            class="gc-cva-form-input change-address-form inputfield input-border-bottom required-input"
+                                                            label={labels.state} placeholder={labels.state} required
+                                                            name="stateChange" variant="label-hidden" onchange={inputsAreValid}></lightning-input>
+                                                    </span>
+                                                    <span class="required-input">
+                                                        <lightning-input type="text"
+                                                            class="gc-cva-form-input change-address-form inputfield input-border-bottom required-input"
+                                                            label={labels.postal_code} placeholder={labels.postal_code} required
+                                                            name="zipCodeChange" variant="label-hidden" onblur={validatePostalCode} onchange={inputsAreValid}>
+                                                        </lightning-input>
+                                                    </span>
+                                                    <lightning-textarea type="text"
+                                                        class="gc-cva-form-input change-address-form input-border-bottom"
+                                                        placeholder={labels.RelevantNotesLabel} maxlength="200" name="releventNotes"
+                                                        variant="label-hidden"></lightning-textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- modal footer start-->
+
+                            <footer class="slds-modal__footer">
+                                <lightning-button variant="brand-outline" label={labels.cancel} title={labels.cancel}
+                                    onclick={hideChangeAddressModal}>
+                                </lightning-button> &nbsp;
+                                <lightning-button variant="brand" label={labels.submit} title={labels.submit}
+                                    onclick={saveChangeAddress} disabled={requiredFieldsMissing}>
+                                </lightning-button>
+                            </footer>
+                        </div>
+                    </section>
+                    <div class="slds-backdrop slds-backdrop_open"></div>
+                </template>
+                <!--Model Popup For Address change request  END-->
+            </div>
+        </template>
+
+    </div>
+</template>

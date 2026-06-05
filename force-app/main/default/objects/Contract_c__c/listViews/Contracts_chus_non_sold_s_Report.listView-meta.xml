@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contracts_chus_non_sold_s_Report</fullName>
+    <columns>Dealer_Name__c</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>Account__c</columns>
+    <columns>NAME</columns>
+    <columns>Termination_Date__c</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Residual__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Contract_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Termination_Date__c</field>
+        <operation>equals</operation>
+        <value>NEXT_90_DAYS</value>
+    </filters>
+    <filters>
+        <field>Program_Type__c</field>
+        <operation>contains</operation>
+        <value>02</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>UK_CFUL_OU</value>
+    </filters>
+    <label>Contracts échus non soldés Report</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <group>France</group>
+    </sharedTo>
+</ListView>

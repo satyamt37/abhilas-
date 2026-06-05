@@ -1,0 +1,43 @@
+<template>
+    <template if:true={isSpinner}>
+		<div class="mainbox">
+			<c-gc_-c-a_-page-header title={label.GP_Tax_Letter} button-title={label.btnLabel}
+				cat-card-url={contractListUrl}></c-gc_-c-a_-page-header>
+		</div>
+		<h3 class="title" style="font-size: 28px">
+			<lightning-formatted-text class="strong" value={label.contractName}></lightning-formatted-text> -
+			<lightning-formatted-text class="strong" value={accName}></lightning-formatted-text>
+		</h3>
+		<h4 class="company" style="font-size: 18px;text-transform:capitalize">
+			<lightning-formatted-text class="slds-m-bottom_medium" value={label.accountName}></lightning-formatted-text>
+			- <lightning-formatted-text value={accNumber}></lightning-formatted-text>
+		</h4>
+	</template>
+	<br>
+    <h4 style="font-size: 18px;text-transform:capitalize"><b>{label.GP_Tax_Letter}</b></h4>
+    <lightning-card>
+        <div class="slds-p-bottom_small slds-p-left_small textStyle">{label.GP_Important}</div>
+        <div class="slds-p-around_small infotextStyle">{label.GC_BR_TaxLetter_Instruction1}</div>
+        <div class="slds-p-around_small infotextStyle">{label.GC_BR_TaxLetter_Instruction2}</div>
+        <div class="slds-p-around_small infotextStyle">{label.GC_BR_TaxLetter_Instruction3}</div>
+    </lightning-card>
+    <br>
+    <lightning-card>
+        <div>
+            <div class="slds-m-left_medium">
+                <h4 style="font-size: 18px;text-transform:capitalize"><b>{label.GP_Tax_Letter}</b></h4>
+            </div>
+            <!-- <template if:true={pdfurl}> -->
+                <div class="slds-p-around_small">
+                    <a href={TaxLetterPDF} class="labelStyle" onclick={openAttachment}>
+                        <lightning-icon icon-name="doctype:pdf" size="small"></lightning-icon>
+                        <span>
+                            &nbsp;{label.GP_Tax_Letter}
+                        </span>
+                    </a>
+                </div>
+            <!-- </template> -->
+        </div>
+        <div class="slds-p-horizontal_small infotextStyle">{label.GC_BR_TaxLetter_Instruction4}</div>
+    </lightning-card>
+</template>

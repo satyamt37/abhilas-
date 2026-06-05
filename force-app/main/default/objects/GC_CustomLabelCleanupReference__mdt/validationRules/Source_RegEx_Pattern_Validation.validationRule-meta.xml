@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_RegEx_Pattern_Validation</fullName>
+    <active>true</active>
+    <description>When Source = RegEx Pattern,  Regex_Pattern__c is required</description>
+    <errorConditionFormula>IF( ISPICKVAL( Source__c, &quot;RegEx Pattern&quot; ) &amp;&amp; ISBLANK(  Regex_Pattern__c ), true, false )</errorConditionFormula>
+    <errorDisplayField>Regex_Pattern__c</errorDisplayField>
+    <errorMessage>Please enter the regular expression to validate custom labels against</errorMessage>
+</ValidationRule>

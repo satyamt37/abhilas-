@@ -1,0 +1,228 @@
+<!--
+ - @author dbacher, salesforce.com
+ - @date  8/16/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date    Developer    Description
+ - =============================================================================
+ - 8/16/18   dbacher     
+ - 12/16/20  mbhagwat   US 5908  Refresh upon Delete
+ -->
+<aura:component description="GC_CC_DataTableClientSide">
+
+    <aura:attribute name="Title" type="String" default=""/>
+    <aura:attribute name="Data" type="List" default="[]"/>
+    <aura:attribute name="Columns" type="List" default="[]"/>
+    <aura:attribute name="additionalSearchColumns" type="List" default="[]"/>
+    <aura:attribute name="HideCheckboxColumn" type="Boolean" default="true"/>
+    <aura:attribute name="showRowNumberColumn" type="Boolean" default="false"/>
+    <aura:attribute name="NoDataAvailableMessage" type="String" default="{!$Label.c.GP_No_Data_Available}"/>
+    <aura:attribute name="ViewAllLink" type="String"/>
+    <aura:attribute name="ShowTitle" type="Boolean" default="true"/>
+    <aura:attribute name="ShowSearch" type="Boolean" default="true"/>
+    <aura:attribute name="keyField" type="String" default="Id"/>
+    <aura:attribute name="ShowPagination" type="Boolean" default="true"/>
+    <aura:attribute name="pageSize" type="Integer" default="10"/>
+    <aura:attribute name="tableIdentifier" type="String"/>
+    <aura:attribute name="IsLoading" type="Boolean" default="false"/>
+    <aura:attribute name="loadMoreOffset" type="Integer" default="10"/>
+    <aura:attribute name="sortedBy" type="String" default=""/>
+    <aura:attribute name="sortedDirection" type="String"/>
+    <aura:attribute name="defaultSortDirection" type="String"/>
+    <aura:attribute name="maxRowSelection" type="Integer"/>    
+
+    <aura:attribute name="sortableColumns" type="List" access="private"/>
+    <aura:attribute name="searchValue" type="String" access="private"/>
+    <aura:attribute name="filteredData" type="List" default="[]" access="private"/>
+    <aura:attribute name="draftValues" type="List" default="[]" access="private"/>
+
+	<aura:attribute name="errors" type="Object" default="[]"/>
+    <aura:attribute name="primaryApplicantEmail" type="String"/>
+    <aura:attribute name="uniqueFieldApiName" type="String"/>
+
+    <aura:attribute name="selectedRowsByPage" type="List" default="[]" access="private"/>
+    <aura:attribute name="selectedKeys" type="List" default="[]" access="private"/>
+
+    <aura:attribute name="PerPageOptions" type="List" default="[5,10,25,50,100]" access="private"/>
+    <aura:attribute name="PaginationList" type="List" access="private"/>
+    <aura:attribute name="startPage" type="Integer" access="private"/>
+    <aura:attribute name="endPage" type="Integer" access="private"/>
+    <aura:attribute name="currentPage" type="Integer" default="1" access="private"/>
+    <aura:attribute name="totalPages" type="Integer" default="1" access="private"/>
+    <aura:attribute name="pageButtons" type="String[]" default="[]" access="private"/>
+    <aura:attribute name="totalRecords" type="Integer" access="private"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+    <aura:handler name="change" value="{!v.Data}" action="{!c.coreDataUpdated}"/>
+    <aura:handler name="change" value="{!v.Columns}" action="{!c.columnsUpdated}"/>
+
+    <aura:registerEvent name="rowsEdited" type="c:GC_CC_TableSaveEvent"/>
+    <aura:registerEvent name="rowSelected" type="c:GC_CC_DataTable_RowEvent"/>
+    <aura:registerEvent name="rowAction" type="c:GC_CC_DataTable_RowEvent"/>
+    <aura:registerEvent name="cellEditAction" type="c:GC_CC_DataTable_RowEvent"/>
+    <aura:registerEvent name="enrollBlocker" type="c:GC_CC_DataTable_RowEvent"/>
+    
+    <aura:method name="selectRowItems" action="{!c.onSelectRowItems}"
+                 description="pre select rows based on function">
+        <aura:attribute name="filterFunction" type="Object"/>
+    </aura:method>
+
+    <aura:method name="resetSort" action="{!c.onResetSort}"
+                 description="Set sort order and direction from parent">
+        <aura:attribute name="newSortField" type="String"/>
+        <aura:attribute name="newSortOrder" type="String"/>
+    </aura:method>
+    <!-- MNB12/16/2020 -->
+    <aura:method name="reInit" action="{!c.init}" description="Runs the init method again ">    
+    </aura:method>   
+    <aura:method name="resetRows" action="{!c.resetRows}" access="PUBLIC">
+    </aura:method>
+    <div class="slds-p-vertical_small">
+        <div class="slds-grid slds-wrap slds-tabs_card data-table-custom cGC_CC_DataTable">
+            <aura:if isTrue="{!and(v.Title, v.ShowTitle) || v.sortableColumns || v.ShowSearch || v.ShowPagination || not(empty(v.ViewAllLink))}">
+                <div class="slds-col slds-size_1-of-1">
+                    <div class="slds-grid slds-wrap slds-gutters slds-grid_vertical-align-center data-table-header">
+                        <aura:if isTrue="{!and(v.Title, v.ShowTitle)}">
+                            <div class="slds-col slds-size_1-of-1">
+                                <h2 class="slds-text-heading_small">{! v.Title }</h2>
+                            </div>
+                        </aura:if>
+
+                        <div class="{! 'slds-col slds-grid slds-size_1-of-1 data-table-custom mobile-sort-menu' + if(v.sortableColumns,'','-hidden') }">
+                            <lightning:select aura:id="dataTableMobileSortMenu"
+                                              label="{!$Label.c.GC_Sort_By}"
+                                              onchange="{! c.mobileSortChanged }"
+                                              value="{!v.sortedBy}">
+                                <aura:iteration items="{!v.sortableColumns}" var="item">
+                                    <option selected="{!equals(v.sortedBy, item.fieldName)}"
+                                            value="{!item.fieldName}">
+                                        {!item.label}
+                                    </option>
+                                </aura:iteration>
+                            </lightning:select>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <aura:if isTrue="{!v.ShowSearch}">
+                                <span>
+                                    <!-- MCF UI: princmr - updated search input with UI/UX styling -->
+                                    <lightning:input
+                                        placeholder="{!$Label.c.GP_Search_Value}"
+                                        id="enter-search"
+                                        aura:id="enter-search"
+                                        name="inline-search-input"
+                                        label=""
+                                        type="search"
+                                        required="false"
+                                        disabled ="false"
+                                        value ="{!v.searchValue}"
+                                        variant="label-hidden"
+                                        onchange="{!c.searchData}"
+                            		/>
+                                </span>
+                            </aura:if>
+                        </div>
+
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-text-align_right ">
+                            <aura:if isTrue="{!v.ShowPagination}">
+                                {!$Label.c.GP_View}
+                                <lightning:select class="data-table-search per-page" aura:id="pageSizeSelector"
+                                                  name="per_page" label="" variant="label-hidden"
+                                                  onchange="{! c.updatePageSize }" value="{!v.pageSize}">
+                                    <aura:iteration items="{!v.PerPageOptions}" var="option">
+                                        <option text="{!option}" value="{!option}"
+                                                selected="{!equals(option, v.pageSize)}"/>
+                                    </aura:iteration>
+                                </lightning:select>
+                                {!$Label.c.GP_Per_Page}
+                            </aura:if>
+                            <aura:if isTrue="{!not(empty(v.ViewAllLink))}">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning:button variant="brand-outline" label="{! $Label.c.GP_View_All }" iconName="utility:chevronright"
+                                                      iconPosition="right" onclick="{!c.goToLink}" name="{!v.ViewAllLink}"/>
+                                </div>
+                            </aura:if>
+                        </div>
+                    </div>
+                </div>
+            </aura:if>
+            <div class="slds-col slds-size_1-of-1 data-table-body">
+                <aura:if isTrue="{!v.IsLoading}">
+                    <lightning:spinner alternativeText="Loading" size="small"/>
+                </aura:if>
+
+                <lightning:datatable
+                        aura:id="dataTable"
+                        class="slds-max-medium-table_stacked-horizontal"
+                        data="{! if(v.ShowPagination, v.PaginationList, v.filteredData) }"
+                        columns="{! v.Columns }"
+                        keyField="{ !v.keyField }"
+                        onrowaction="{! c.handleRowAction }"
+                        hideCheckboxColumn="{! v.HideCheckboxColumn }"
+                        onrowselection="{! c.handleRowSelection }"
+                        enableInfiniteLoading="{! equals(v.ShowPagination, false) }"
+                        oncellchange="{! c.handleCellChange }"
+                        loadMoreOffset="{! v.loadMoreOffset }"
+                        onloadmore="{! c.loadMoreData }"
+                        defaultSortDirection="{! v.defaultSortDirection }"
+                        sortedBy="{! v.sortedBy }"
+                        sortedDirection="{! v.sortedDirection }"
+                        onsort="{! c.updateColumnSorting }"
+                        draftValues="{! v.draftValues }"
+                        onsave="{! c.handleSave }"
+                        maxRowSelection="{! v.maxRowSelection }" 
+                        errors="{!v.errors}" 
+                      
+                />
+
+                <aura:if isTrue="{!empty(v.Data)}">
+                    <h3 class="slds-text-align_center no-available-data">
+                        {! v.NoDataAvailableMessage }
+                    </h3>
+                </aura:if>
+
+                <aura:if isTrue="{!v.ShowPagination}">
+                    <div class="slds-col slds-size_1-of-1 slds-text-align_right data-table-footer ">
+                        <div class="data-table-pagination cGC_CC_DataTable_Pagination">
+                            <lightning:buttonGroup>
+                                <lightning:button label="" disabled="{!v.startPage == 0}"
+                                                  onclick="{!c.goToPrevPage}"
+                                                  variant="neutral"
+                                                  class="pagination-left"
+                                                  iconName='utility:chevronleft'/>
+
+                                <aura:iteration items="{!v.pageButtons}" var="obj" indexVar="index">
+                                    <aura:if isTrue="{!equals(obj.status, 'current')}">
+                                        <lightning:button label="{!obj.page}" variant="brand"/>
+
+                                        <aura:set attribute="else">
+                                            <aura:if isTrue="{!equals(obj.status, 'goto-page')}">
+                                                <lightning:button label="{!obj.page}" onclick="{!c.goToPage}"
+                                                                  name="{!obj.page}"/>
+                                                <aura:set attribute="else">
+                                                    <aura:if isTrue="{!equals(obj.status, 'dots')}">
+                                                        <lightning:button class="black-text" label="{!obj.page}"/>
+                                                    </aura:if>
+                                                </aura:set>
+                                            </aura:if>
+                                        </aura:set>
+                                    </aura:if>
+                                </aura:iteration>
+
+                                <lightning:button label="" disabled="{!v.endPage >= v.totalRecords - 1}" 
+                                                  onclick="{!c.goToNextPage}"
+                                                  variant="neutral"
+                                                  class="pagination-right"
+                                                  iconName='utility:chevronright' iconPosition='right'/>
+                            </lightning:buttonGroup>
+                        </div>
+                    </div>
+                </aura:if>
+            </div>
+        </div>
+    </div>
+</aura:component>

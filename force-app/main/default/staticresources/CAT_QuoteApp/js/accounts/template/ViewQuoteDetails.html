@@ -1,0 +1,145 @@
+<div class="height35"></div>
+<div class="cat-finQuote cat-viewQuoteDetails">
+	<div class="cat-selectAccount">
+		<div>
+			<div class="navbackbutton"></i></div>
+
+			<h1><%-custName%></h1>
+
+			<div class="panel-body cat-paddingB-10 yellowBrdBottom">
+			<div class="container">
+			<div class="row">
+				<div class="col-md-2">
+					<strong><%-bundle.lblCreationDate%></strong>
+				</div>
+				<div class="col-md-2">
+					<span><%-moment(createdDate).format(dateformat)%></span>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-2">
+					<strong><%-bundle.lblCreationBy%></strong>
+				</div>
+				<div class="col-md-2">
+					<span><%-createdBy%></span>
+				</div>
+			</div>
+		</div>
+	</div>
+
+		<section>
+
+			<%_.each(model,function(item,key) { %>
+				<%if(key%2!==0){%>
+					<div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10"id="<%-item.actid%>">
+						<div class="list-group cat-list-group resetMargin">
+							<div class="list-group-item ">
+								<table width="width75P" class="table table-quotedetails">
+									<tr>
+									<td class="quoteDetailsTd ">
+										<strong>Term</strong><br />
+		              	<%if(item.IST__Term__c!=null ){%>
+		                  <span><%-item.IST__Term__c%></span>
+		              	<%}else{%>
+		                	<span></span>
+		              	<%}%>
+									</td>
+		              <td class="quoteDetailsTd">
+										<strong>Financial Product</strong><br />
+		              	<%if(item.IST__FinanceType__c!=null ){%>
+		                  <span><%-item.IST__FinanceType__c%></span>
+		              	<%}else{%>
+		                	<span></span>
+		              	<%}%>
+		              </td>
+									<td class="quoteDetailsTd">
+										<strong>Payment</strong><br />
+		              	<%if(item.IST__Payment__c!=null ){%>
+		                  <span><%-item.IST__Payment__c.toFixed(2)%></span>
+		              	<%}else{%>
+		                	<span></span>
+		              	<%}%>
+		              </td>
+		              <td>
+										<table class="table-quoteDetails-btn">
+											<tr>
+												<td>
+													<button type="button" class="btn cat-btn-smallIcon cat-marginTop10 final-quote-btn" param="<%-item.Id%>" id="<%-item.Id%>">
+														<span class="glyphicon"></span><%-bundle.btnFinalQuote%>
+													</button>
+												</td>
+											</tr>
+											<tr>
+												<td>
+													<button type="button" class="btn cat-btn-smallIcon cat-marginTop10" param="<%-item.Id%>" id="sendQuote">
+														<span class="glyphicon"></span><%-bundle.btnSendQuote%>
+													</button>
+												</td>
+											</tr>
+										</table>
+		              </tr>
+								</table>
+							</div>
+						</div>
+					</div>
+				<%}else{%>
+					<div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10 listItemColor"id="<%-item.actid%>">
+						<div class="list-group cat-list-group resetMargin">
+							<div class="list-group-item listItemColor">
+								<table width="width75P" class="table table-quotedetails">
+									<tr>
+									<td class="quoteDetailsTd">
+										<strong>Term</strong><br />
+		              	<%if(item.IST__Term__c!=null ){%>
+		                  <span><%-item.IST__Term__c%></span>
+		              	<%}else{%>
+		                	<span></span>
+		              	<%}%>
+									</td>
+		              <td class="quoteDetailsTd">
+										<strong>Financial Product</strong><br />
+		              	<%if(item.IST__FinanceType__c!=null ){%>
+		                  <span><%-item.IST__FinanceType__c%></span>
+		              	<%}else{%>
+		                	<span></span>
+		              	<%}%>
+		              </td>
+									<td class="quoteDetailsTd">
+										<strong>Payment</strong><br />
+		              	<%if(item.IST__Payment__c!=null ){%>
+		                  <span><%-item.IST__Payment__c.toFixed(2)%></span>
+		              	<%}else{%>
+		                	<span></span>
+		              	<%}%>
+		              </td>
+		              <td>
+										<table class="table-quoteDetails-btn">
+											<tr>
+												<td>
+													<button type="button" class="btn cat-btn-smallIcon cat-marginTop10 final-quote-btn" param="<%-item.Id%>" id="<%-item.Id%>">
+														<span class="glyphicon"></span><%-bundle.btnFinalQuote%>
+													</button>
+												</td>
+											</tr>
+											<tr>
+												<td>
+													<button type="button" class="btn cat-btn-smallIcon cat-marginTop10" param="<%-item.Id%>" id="sendQuote">
+														<span class="glyphicon"></span><%-bundle.btnSendQuote%>
+													</button>
+												</td>
+											</tr>
+										</table>
+									</td>
+		              </tr>
+								</table>
+							</div>
+						</div>
+					</div>
+				<%}%>
+			<%});%>
+
+
+  </div>
+		</section>
+	</div>
+</div>

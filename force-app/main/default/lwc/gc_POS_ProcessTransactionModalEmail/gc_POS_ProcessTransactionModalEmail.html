@@ -1,0 +1,88 @@
+<template>
+    <template if:true={isLoaded}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+    <template if:false={isLoaded}>
+    <template if:true={modalop}>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-backdrop slds-fade-in-open slds-modal_small">
+    <div class="slds-modal__container" style="width:10%;">
+    <!-- modal header start -->
+    <header class="slds-modal__header modal-header">
+        <!--Change by Kevin-->
+        <h5 id="modal-heading-01" class="headercls">{customLabels.posEmailTR}</h5>
+    </header>
+    
+    <!-- modal body editedvy Kevin since this part does not currently apply for this modal-->
+    <div class="slds-modal__content slds-p-around_small" id="modal-content-id-1">
+    <template if:true={modalvalue}>
+    <!--<div class="slds-p-around_small greencolor">
+    <div class="slds-align_absolute-center"> 
+    <table>
+        <tr ><td style="text-align:center;font-weight:bold;">{customLabels.OrderSuccess}</td></tr>
+        <tr><td style="text-align:center;">{customLabels.OrderSuccessMsg}</td></tr>
+    </table>
+    </div>
+    
+    </div>-->
+    </template>
+    
+    <template if:false={modalvalue}>
+    <!--<div class="slds-p-around_medium yellowClass">
+    <div class="slds-align_absolute-center"> 
+    <table>
+        <tr><td style="text-align:center;font-weight:bold;">{customLabels.OrderProcess}</td></tr>
+        <tr><td style="text-align:center;">{customLabels.OrderProcessMSG} </td></tr>
+    </table>
+    </div>
+    
+    </div>-->
+    </template>
+<!-- </template> -->
+
+    <div class="slds-p-horizontal_x-small searchContainer">
+    <div class="slds-align_absolute-center" style="padding-left: 100px;"> 
+        <input
+        placeholder={customLabels.GC_POS_EmailAddress} 
+        value={searchInput}
+        type="email" 
+        oninput={handleSearch}
+        class="slds-m-bottom_small inputsearchstyle2 search-bar"    
+        />
+        <lightning-icon icon-name="utility:add" alternative-text="add icon"
+        size="x-small" class="yellow-background-icon" onclick={handleAddIcon}></lightning-icon><br> 
+        <template if:true={emailErrMsg}>
+            <div class="slds-col slds-form-element_1-col slds-form-element__help" 
+            style="position:absolute;margin-top:55px;margin-left:-190px;">
+                <p style="color:red;margin-left:4px;">{customLabels.posEmailMSG}</p>
+            </div>
+        </template>
+    </div>
+    </div>
+    <template if:true={emailAddress} >
+        <template for:each={emailId} for:item="inits">
+    <div key={inits} class ='email_props' style="margin-left:106px;padding:10px;">
+        <p >{inits.email}</p>
+    <div class="slds-grid alignment-class buttons"  style="top:-30px;position:relative;">
+        <div class="button-common close-cross">
+            <Button class="slds-button slds-m-left_small" data-initval={inits.uniq} onclick={closeEmail} style="color:black;font-size:16px;margin-left:370px;margin-top:-3px;" >X</Button>
+        </div>
+    </div>
+    </div>
+    </template>
+    </template>
+<!-- </template> -->
+            
+    </div>
+    
+    <!-- modal footer start-->
+    <footer class="slds-modal__footer">
+        <lightning-button class="slds-button" variant="brand-outline" label ={customLabels.posClose} onclick={hideModalBox}></lightning-button>
+        <!--<lightning-button class="slds-button" variant="neutral"  label ={customLabels.posPrint} onclick={hideModalBox}></lightning-button>
+        <lightning-button class="slds-button" variant ="brand" label ={customLabels.posEmail} onclick={hideModalBox}></lightning-button>-->
+        <lightning-button class="slds-button" variant="brand" label ={customLabels.posSend} onclick={handleSendEmail}></lightning-button>
+    </footer>
+    </div>
+    </section>
+    </template>
+    </template>
+    </template>

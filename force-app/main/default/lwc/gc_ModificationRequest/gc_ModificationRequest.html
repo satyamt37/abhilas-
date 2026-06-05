@@ -1,0 +1,426 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    29 SEP 2021  
+ - @group 
+ -
+ - @description
+ - This Component  is used for Modification Request for COntract 
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 29 SEP 2021     CAT FI Perficient(Amit Behere)          Initial Creation 
+ -->
+<template>
+  <template if:true={loadSpinners}>
+  <div class="slds-m-bottom_x-small">
+    <c-gc_-c-a_-page-header title={modificationRequestLabels.modification_request}  button-title={modificationRequestLabels.view_all}  cat-card-url={contractListUrl} show-button={showViewAllButton}></c-gc_-c-a_-page-header>
+  </div>
+
+  <!--START Section 1-->
+    <div class="slds-p-left_xx-small slds-p-top_small slds-p-bottom_small slds-p-right_xx-small slds-grid slds-wrap slds-box slds-m-top_small margin-bottom-for-paragram-first">
+            <p>
+                <span class="slds-text-title--caps impotant-label">{modificationRequestLabels.important_label}</span> <br/>
+                {modificationRequestLabels.modification_note}
+            </p>
+        </div>
+        
+        <div class="modification-form">
+        <div class="slds-p-left_xx-small slds-p-top_small slds-p-bottom_small slds-p-right_xx-small slds-grid slds-wrap slds-m-top_small set-top-margin-low">
+          <div class="contract-header slds-m-bottom_small">
+               <b> 1.*<lightning-formatted-text  value={modificationRequestLabels.select_contract_label}></lightning-formatted-text>: </b>    
+         </div>
+        <!--START TABLE of Contracts-->
+       
+        <c-gc-_-c-a-_-data-table-generic  onrowselection={performRowSeletionAction}
+        accdata={accountAssociatedContractsData}  load-spinners={loadSpinners} 
+        column-list={columnList} is-search={isSearch} emptymessage={emptymessage} is-big-header-required={setBigHeaderFlag} is-page-size-visible={pageSizeVisibleInDataTable} 
+        is-pegination-visible={peginationVisibleInDataTable} hide-checkbox-column={hideCheckboxColumn} 
+        for-which-row-selection={rowSelectionFor} is-mobile-num-set={isMobileNumSet} search={modificationRequestLabels.contract_number}>
+       </c-gc-_-c-a-_-data-table-generic>
+     
+        <!--END TABLE of Contracts-->
+        </div>
+        <!-- START Phone and Email-->
+      <c-gc-_-generic-phone-field ongetphoneflag={getPhoneFlag}  
+      is-country-code-disabled ={isContactCodeDisabled} 
+      is-phone-number-disabled ={isContactNumDisabled} 
+        >
+      </c-gc-_-generic-phone-field>
+      
+      <lightning-input type="email"
+                       label={modificationRequestLabels.email_label}
+                       required="true"
+                       value={contactEmail}
+                       disabled={isEmailDisabled}
+                       class="slds-m-right_medium"
+                       placeholder={modificationRequestLabels.email_label}>
+      </lightning-input>
+      <!-- END Phone and Email-->
+<!--END Section 1-->
+
+<!--START Section 2-->
+      <div class="slds-p-left_xx-small slds-p-top_small slds-p-bottom_small slds-p-right_xx-small slds-grid slds-wrap slds-m-top_small">
+      <div>
+
+        <div class="slds-m-bottom_medium">
+          <b> 2.*<lightning-formatted-text class="slds-m-bottom_medium" value={modificationRequestLabels.select_option_below_label}></lightning-formatted-text>: </b> 
+        </div>
+        <!--START Newly Added for showing error message-->
+        <template if:true ={isCheckBoxChecked}>
+          <div class="slds-m-bottom_medium">
+            <lightning-icon icon-name="utility:error" alternative-text="Error!" variant="error"
+            title="error variant small" class="removeHover" size="small"></lightning-icon>
+            <span class="impotant-label">{modificationRequestLabels.select_option_below_label}</span> <br/>
+          </div>
+            </template>
+     <!--START Newly Added for showing error message-->
+        <div class="slds-m-bottom_medium">
+          <span>  <lightning-input type="checkbox" data-id="modification_checkbox" name="Partial Payments" class="custom-checkbox-css"  onclick={getCheckBoxValuesFromUser}></lightning-input> <lightning-formatted-rich-text value={modificationRequestLabels.partial_payments}></lightning-formatted-rich-text></span>
+        </div>
+        <div class="slds-m-bottom_medium">
+          <span>  <lightning-input type="checkbox" data-id="modification_checkbox" name="Interest Only Payment" class="custom-checkbox-css" onclick={getCheckBoxValuesFromUser}></lightning-input> <lightning-formatted-rich-text value={modificationRequestLabels.interest_only_payments}></lightning-formatted-rich-text></span>
+        </div> 
+      
+        <div class="slds-m-bottom_medium">
+          <span>  <lightning-input type="checkbox" data-id="modification_checkbox" name="seasonalannualskippayments" class="custom-checkbox-css" onclick={getCheckBoxValuesFromUser}></lightning-input> <lightning-formatted-rich-text value={modificationRequestLabels.seasonal_annual_skip_payments}></lightning-formatted-rich-text></span>
+        </div> 
+       
+        <div class="slds-m-bottom_medium">
+          <span>  <lightning-input type="checkbox" data-id="modification_checkbox" name="onetimeskippayments" class="custom-checkbox-css" onclick={getCheckBoxValuesFromUser}></lightning-input> <lightning-formatted-rich-text value={modificationRequestLabels.one_time_skip_payments}></lightning-formatted-rich-text></span>
+        </div>
+       
+        <div class="slds-m-bottom_medium">
+          <span>  <lightning-input type="checkbox" data-id="modification_checkbox" name="Refinance" class="custom-checkbox-css" onclick={getCheckBoxValuesFromUser}></lightning-input> <lightning-formatted-rich-text value={modificationRequestLabels.refinance}></lightning-formatted-rich-text></span>
+        </div> 
+
+      </div>
+
+     
+    </div> 
+
+    <div class="slds-m-bottom_medium text-area-label">
+      <lightning-textarea name="detailExplanation"  value={detailExplanationValue} label={modificationRequestLabels.provide_detail_explanation} maxlength="300" onchange={getValuesFromUser}  required></lightning-textarea>
+    </div>
+    <div class="slds-m-bottom_medium text-area-label">
+      <lightning-textarea name="timeFrame"  value={timeFrameValue}  label={modificationRequestLabels.provide_time_frame} maxlength="300" onchange={getValuesFromUser} required></lightning-textarea>
+    </div>
+    <div class="slds-m-bottom_medium text-area-label">
+      <lightning-textarea name="yearBusiness"  value={yearBusinessValue}  label={modificationRequestLabels.provide_year_business} maxlength="300" onchange={getValuesFromUser} required></lightning-textarea>
+    </div>
+
+<!--END Section 2-->
+
+
+
+<!--START Section 3-->
+<div class="">
+  
+  <b> 3.<lightning-formatted-text  value={modificationRequestLabels.pleaseCompleteBelowSection}></lightning-formatted-text>: </b><br></br>
+  <b> *<lightning-formatted-text  value={modificationRequestLabels.anyAccountReceivables} class="slds-m-top_xx-small"></lightning-formatted-text></b>       
+  <lightning-radio-group
+    name="anyAccountReceivablesRadioGroup"
+    label=""
+    options={options}
+    value={anyAccountReceivablesValue}
+    type="radio"
+    onchange={anyAccountReceivablesCheckedRadio}
+  > </lightning-radio-group>
+
+
+<template if:true ={isAnyAccountReceivablesValue}>
+ <lightning-formatted-text  value={modificationRequestLabels.listYourAccount}></lightning-formatted-text>:
+  <div class="slds-grid slds-gutters position_magage">
+  <div class="slds-col slds-size_2-of-3">
+     <lightning-formatted-text  value={modificationRequestLabels.customerLabel}></lightning-formatted-text>:
+     
+     <lightning-input type="text"
+     label=""               
+     name="listYourAccountCustomerLineOne"
+     required={isAnyAccountReceivablesValue}
+     class="hide-requied-icon"
+     value={listYourAccountCustomerLineOneValue}
+     onchange={getInputValue}
+     maxlength="100"
+     >
+    </lightning-input>
+    
+    <lightning-input type="text"
+     label=""               
+     name="listYourAccountCustomerLineTwo"
+     value={listYourAccountCustomerLineTwoValue}
+     onchange={getInputValue}
+     maxlength="100">
+    </lightning-input>
+
+    <lightning-input type="text"
+     label=""               
+     name="listYourAccountCustomerLineThree"
+     value={listYourAccountCustomerLineThreeValue}
+     onchange={getInputValue}
+     maxlength="100">
+    </lightning-input>
+
+ </div>
+ <div class="slds-col slds-size_1-of-3">
+     <lightning-formatted-text  value={modificationRequestLabels.dollarvalue}></lightning-formatted-text>:
+     <lightning-input type="text"
+     label=""                
+     name="listYourAccountDollarLineOne"
+     required={isAnyAccountReceivablesValue}
+     class="hide-requied-icon"
+     value={listYourAccountDollarLineOneValue}
+     onchange={getInputValue}
+     maxlength="100">
+   </lightning-input>
+
+   <lightning-input type="text"
+     label=""                
+     name="listYourAccountDollarLineTwo"
+     value={listYourAccountDollarLineTwoValue}
+     onchange={getInputValue}
+     maxlength="100">
+   </lightning-input>
+
+   <lightning-input type="text"
+     label=""                
+     name="listYourAccountDollarLineThree"
+     value={listYourAccountDollarLineThreeValue}
+     onchange={getInputValue}
+     maxlength="100">
+   </lightning-input>
+
+ </div>
+</div>
+</template>
+  <b> *<lightning-formatted-text  value={modificationRequestLabels.anyworkOnHand}></lightning-formatted-text> </b>       
+  
+  <lightning-radio-group
+  name="workOnHandRadioGroup"
+  label=""
+  options={options}
+  value={workOnHandValue}
+  type="radio"
+  onchange={workOnHandValueCheckedRadio}>
+</lightning-radio-group>
+
+
+
+<template if:true ={isWorkOnHandValue}>
+  <lightning-formatted-text  value={modificationRequestLabels.listAllWorkOnHand}></lightning-formatted-text>:</br>
+ <div class="slds-grid slds-gutters position_magage">
+ <div class="slds-col slds-size_2-of-3">
+
+     <lightning-formatted-text  value={modificationRequestLabels.customerJobDescription}></lightning-formatted-text>:
+     <lightning-input type="text"
+     label=""               
+     name="workOnHandValueCustomerLineOne"
+     required={isWorkOnHandValue}
+     class="hide-requied-icon"
+     value={workOnHandValueCustomerLineOneValue}
+     onchange={getInputValue}
+     maxlength="100">
+    </lightning-input>
+
+    <lightning-input type="text"
+     label=""               
+     name="workOnHandValueCustomerLineTwo"
+     value={workOnHandValueCustomerLineTwoValue}
+     onchange={getInputValue}
+     maxlength="100" >
+    </lightning-input>
+
+    <lightning-input type="text"
+     label=""               
+     name="workOnHandValueCustomerLineThree"
+     value={workOnHandValueCustomerLineThreeValue}
+     onchange={getInputValue}
+     maxlength="100">
+    </lightning-input>
+
+ </div>
+ <div class="slds-col slds-size_1-of-3">
+     <lightning-formatted-text  value={modificationRequestLabels.dollarvalue}></lightning-formatted-text>:
+     <lightning-input type="text"
+     label=""                
+     name="workOnHandValueDollarLineOne"
+     required={isWorkOnHandValue}
+     class="hide-requied-icon"
+     value={workOnHandValueDollarLineOneValue}
+     onchange={getInputValue}
+     maxlength="100" >
+   </lightning-input>
+
+   <lightning-input type="text"
+     label=""                
+     name="workOnHandValueDollarLineTwo"
+     value={workOnHandValueDollarLineTwoValue}
+     onchange={getInputValue}
+     maxlength="100">
+   </lightning-input>
+
+   <lightning-input type="text"
+     label=""                
+     name="workOnHandValueDollarLineThree"
+     value={workOnHandValueDollarLineThreeValue}
+     onchange={getInputValue}
+     maxlength="100">
+   </lightning-input>
+
+ </div>
+</div>
+</template>
+  
+    <div class="text-area-label">
+      <lightning-input type="text"
+        label={whatPercentageOfEquipment_placeholder}
+        required=true
+        name="whatPercentageOfEquipment"
+        class="hide-requied-icon"
+        placeholder={whatPercentageOfEquipment_placeholder}
+        variant={whatPercentageOfEquipmentVariant}
+        value={whatPercentageOfEquipmentValue}
+        onchange={getInputValue} >
+     </lightning-input>
+   </div>
+   
+<b> *<lightning-formatted-text  value={modificationRequestLabels.otherCreditorsForAnyRestructuring}></lightning-formatted-text> </b>       
+  <lightning-radio-group
+  name="otherCreditorsForAnyRestructuringRadioGroup"
+  label=""
+  options={options}
+  value={otherCreditorsForAnyRestructuringValue}
+  type="radio"
+  onchange={otherCreditorsForAnyRestructuringValueCheckedRadio}
+></lightning-radio-group>
+
+<template if:true ={isOtherCreditorsForAnyRestructuringValue}>
+ <div class="slds-m-bottom_medium text-area-label">
+     <lightning-textarea name="pleaseDescribe" 
+       label={modificationRequestLabels.pleaseDescribe}
+       maxlength="300" 
+       value={pleaseDescribeValue}
+       onchange={getInputValue}
+       required={isOtherCreditorsForAnyRestructuringValue}
+       class="hide-requied-icon"
+     ></lightning-textarea>
+
+   </div>
+</template>
+  <div class="text-area-label">
+    <lightning-input type="text"
+      label={monthlyFixedExpense_placeholder}
+      required="true"
+      name="monthlyFixedExpense"
+      class="hide-requied-icon"
+      placeholder={monthlyFixedExpense_placeholder}
+      variant={monthlyFixedExpenseVariant}
+      value={monthlyFixedExpenseValue}
+      onchange={getInputValue}
+      maxlength="100">
+    </lightning-input>
+  </div>
+</div>
+<div class="slds-p-left_xx-small slds-p-top_small slds-p-bottom_small slds-p-right_xx-small slds-grid slds-wrap slds-box slds-m-top_small margin-bottom-for-paragram">
+
+ <span class="slds-text-title--caps impotant-label" style="margin-top: 3px;"> {modificationRequestLabels.importantLabel} </span> &nbsp; <lightning-formatted-text  value={modificationRequestLabels.additionalStepsToComplete}></lightning-formatted-text>:</br></br>
+ <span><b>1)&nbsp;</b><lightning-formatted-rich-text value={modificationRequestLabels.email_us_financials_statement} class="slds-m-top_x-small"></lightning-formatted-rich-text></span></br>
+ <span><b>2)&nbsp;</b><lightning-formatted-rich-text value={modificationRequestLabels.email_us_driver} class="slds-m-top_x-small"></lightning-formatted-rich-text></span></br>
+ <span><b>3)&nbsp;</b><lightning-formatted-rich-text value={getEmailCreditLabel} class="slds-m-top_x-small"></lightning-formatted-rich-text></span></br>
+ <span><b>4)&nbsp;</b><lightning-formatted-rich-text value={modificationRequestLabels.forster_Customer_only} class="slds-m-top_x-small"></lightning-formatted-rich-text></span>
+
+</div>
+
+<div class="slds-p-right_x-large slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-text-align_right addBankInfo-btn">
+  <lightning-button id="submitRequest" variant="brand" 
+                              label={modificationRequestLabels.modificationRequestSubmitButton} 
+                              title={modificationRequestLabels.modificationRequestSubmitButton}
+                              type="submit"
+                              onclick={submitRequestHandle}>
+                              </lightning-button>
+</div>
+<!--END Section 3-->
+      </div>
+
+       <!-- START Modification Request Submit Success Model-->
+    <template if:true={isSubmitModalOpen}>
+      <!-- Modal/Popup Box LWC starts here -->
+      <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+          <div class="slds-modal__container">
+              <!-- Modal/Popup Box LWC header here -->
+               <!--<header class="slds-modal__header more-info-model-header">
+              </header>-->
+              <!-- Modal/Popup Box LWC body starts here -->
+              <div class="slds-modal__content model-trans-datatable" id="modal-content-id-1">
+              <div class="slds-align_absolute-center slds-m-top_large">
+                <b>
+                  <h2 id="modal-heading-01" class="slds-text-heading_small slds-hyphenate close-more-info-model-heading slds-m-left_small">{modificationRequestLabels.modification_request_submit}</h2>
+                </b> 
+              </div>
+                <div class="slds-p-right_xx-small slds-grid slds-wrap slds-m-left_medium slds-m-right_small slds-m-top_medium">
+                    <p>
+                        <span class="slds-text-title--caps impotant-label">{modificationRequestLabels.important_label}</span> &nbsp;
+                        {modificationRequestLabels.email_receive_shortyl_message}
+                    </p>
+                </div>
+                <div class="slds-p-left_xx-small slds-p-right_xx-small slds-grid slds-wrap slds-m-top_small slds-m-around_x-large submit-model-background link-color-to-black">
+                  <div>
+            
+                    <div class="slds-m-bottom_medium">
+                      <span><b>1)&nbsp;</b> <lightning-formatted-rich-text value={modificationRequestLabels.email_us_financials_statement}></lightning-formatted-rich-text></span>
+                    </div>
+                    <div class="slds-m-bottom_medium">
+                      <span><b>2)&nbsp;</b> <lightning-formatted-rich-text value={modificationRequestLabels.email_us_driver}></lightning-formatted-rich-text></span>
+                    </div> 
+                    <div class="slds-m-bottom_medium">
+                      <span><b>3)&nbsp;</b> <lightning-formatted-rich-text value={modificationRequestLabels.email_credit_app}></lightning-formatted-rich-text>&nbsp; <a href="" onclick={redirectToFormsPage}> {modificationRequestLabels.credit_application}</a>.</span>
+                    </div> 
+                   
+                    <div class="slds-m-bottom_medium">
+                      <span><b>4)&nbsp;</b> <lightning-formatted-rich-text value={modificationRequestLabels.forster_Customer_only}></lightning-formatted-rich-text></span>
+                    </div> 
+                   
+            
+                  </div>
+                </div> 
+                
+                <div class="slds-clearfix slds-m-bottom_small slds-m-right_small slds-m-bottom_x-small">
+                  <div class="slds-float_right">
+                    <lightning-button variant="brand-outline" 
+                      name={modificationRequestLabels.close_label} 
+                      label={modificationRequestLabels.close_label}
+                      title={modificationRequestLabels.close_label}
+                      onclick={closeSubmitModal} 
+                   ></lightning-button>  
+                  </div>
+                </div>
+                   
+              </div>
+              
+              <!-- Modal/Popup Box LWC footer starts here-->
+             <!-- <footer class="slds-modal__footer">
+              </footer> -->
+          </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+      
+  </template>
+  <!--END Modification Request Submit Success Model-->
+    </template>
+      <template if:false={loadSpinners} class="slds-is-relative">
+        <lightning-spinner
+          alternative-text="Loading"
+          size="medium"
+          style="z-index:1;"
+        ></lightning-spinner>
+      </template> 
+      <!--START Spinner for Submit-->
+      <template if:false={isSubmitSpinnersLoad} class="slds-is-relative">
+        <lightning-spinner
+          alternative-text="Loading"
+          size="medium"
+          style="z-index:1;"
+        ></lightning-spinner>
+      </template> 
+      <!--END Spinner for Submit-->
+</template>

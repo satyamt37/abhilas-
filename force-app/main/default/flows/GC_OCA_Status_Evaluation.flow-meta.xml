@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>GC_Online_Credit_Approved_Email_Alert</name>
+        <label>GC Online Credit Approved Email Alert</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <actionName>GC_MCEmailFlowHandler</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>contactId</name>
+            <value>
+                <elementReference>$Record.Business_Contact__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>relatedRecordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>source</name>
+            <value>
+                <stringValue>GC_OCA_Status_Evaluation</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>templateName</name>
+            <value>
+                <stringValue>OCA_Primary_Applicant_Approval</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>GC_MCEmailFlowHandler</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <actionCalls>
+        <name>GC_Online_Credit_Declined_Email_Alert</name>
+        <label>GC Online Credit Declined Email Alert</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <actionName>Online_Credit_Application__c.GC_Online_Credit_Declined_Email_Alert</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Online_Credit_Application__c.GC_Online_Credit_Declined_Email_Alert</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Evaluate_Application_Status</name>
+        <label>Evaluate Application Status</label>
+        <locationX>314</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Approved</name>
+            <conditionLogic>( 1 OR 2 ) AND 3 AND 4</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved with Conditions</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account__r.Billing_Country_OCA__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>AU</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.OCA_Locale__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>en_US</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GC_Online_Credit_Approved_Email_Alert</targetReference>
+            </connector>
+            <label>Approved</label>
+        </rules>
+        <rules>
+            <name>Declined</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Declined</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.OCA_Locale__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>en_US</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GC_Online_Credit_Declined_Email_Alert</targetReference>
+            </connector>
+            <label>Declined</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>GC_OCA_ {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>GC_OCA_Status_Evaluation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Evaluate_Application_Status</targetReference>
+        </connector>
+        <filterFormula>AND(
+  {!$Record.RecordType.DeveloperName} == &apos;OCA_Retail_Record_Type&apos;,
+  OR(
+    AND(
+      OR(
+        ISPICKVAL({!$Record.Status__c} , &apos;Approved&apos;),
+        ISPICKVAL({!$Record.Status__c} , &apos;Approved with Conditions&apos;)
+      ),
+      {!$Record.Account__r.Billing_Country_OCA__c} != &apos;AU&apos;
+    ),
+    AND(
+      ISPICKVAL({!$Record.Status__c} , &apos;Declined&apos;),
+     {!$Record.OCA_Locale__c} != &apos;en_US&apos;
+    )
+  )
+)</filterFormula>
+        <object>Online_Credit_Application__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

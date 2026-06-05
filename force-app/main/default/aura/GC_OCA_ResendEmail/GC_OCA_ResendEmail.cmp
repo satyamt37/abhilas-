@@ -1,0 +1,27 @@
+<aura:component implements="force:lightningQuickAction,force:hasRecordId"  access="global" controller="GC_OCALandingController">
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}" />
+	<aura:attribute name="user" type="User"/>
+	<aura:attribute name="onlineCreditApp" type="Online_Credit_Application__c"/>
+	<aura:attribute name="owners" type="List" />
+    <aura:attribute name="resendEmailOwner" type="Online_Credit_Application_Owner__c"/>
+	<aura:attribute name="recordId" type="String" />    
+
+     <force:recordData aura:id="ownerRecordLoader"
+	                  recordId="{!v.recordId}"
+	                  targetFields="{!v.resendEmailOwner}"
+	                  fields="Id, Name, Business_Email__c"
+	                  mode="VIEW"/>
+    
+    
+                    <b>  <p>
+                        {!$Label.c.GC_OCALand_ConfirmResendEmail}
+                    </p> </b>
+                
+   <br> </br> 
+                    <button class="slds-button slds-button_brand" onclick="{!c.resendEmail}">
+                        {!$Label.c.GP_Yes}
+                    </button>
+       
+        
+    
+</aura:component>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Code_Format_validation</fullName>
+    <active>true</active>
+    <description>Validate Dealer Code is alphanumeric and does not contain spaces or special characters.
+
+Use RegEx function for validation so it is in correct format.</description>
+    <errorConditionFormula>NOT(REGEX( RR_Dealer_Code__c,&quot;^[a-zA-Z0-9]*$&quot;))</errorConditionFormula>
+    <errorMessage>Dealer code should be alphanumeric and should not contains spaces or special characters.</errorMessage>
+</ValidationRule>

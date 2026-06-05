@@ -1,0 +1,26 @@
+<template>
+	<div class="slds-grid slds-wrap">
+		<div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium" if:false={isOperatingLease}>
+			<template if:true={currentCountrySetting.GC_Enable_Contract_Balance_Remaining__c}> <b><lightning-formatted-number value={currentContract.Balance_Remaining__c} format-style="currency"
+                    currency-code={currentContract.CurrencyIsoCode} currency-display-as="code" class="font">
+                </lightning-formatted-number></b> </template>
+			<template if:false={currentCountrySetting.GC_Enable_Contract_Balance_Remaining__c}> <b><lightning-formatted-number value={currentContract.Net_Investment__c} format-style="currency"
+                    currency-code={currentContract.CurrencyIsoCode} currency-display-as="code" class="font">
+                </lightning-formatted-number></b> </template>
+			<template if:true={currentCountrySetting.GC_Enable_Contract_Balance_Tooltip__c}> 
+                <template if:false={isRecordFound}>
+                    <b><lightning-helptext if:true={currentCountrySetting.GC_Enable_Contract_Balance_Remaining__c} content={label.balanceRemainingLabel}></lightning-helptext></b> 
+                    <b><lightning-helptext if:false={currentCountrySetting.GC_Enable_Contract_Balance_Remaining__c} content={label.netInvestmentTooltipTextLabel}></lightning-helptext></b> 
+                </template>
+                <template if:true={isRecordFound}>
+                    <b><lightning-helptext content={tooltipText}></lightning-helptext></b> 
+                </template>
+            </template>
+			<br />
+			<lightning-formatted-text value={label.contractBal}></lightning-formatted-text>
+		</div>
+		<div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12 slds-m-top_medium" if:true={showProgressBar}>
+			<c-gc_-payment-completion-progress-bar contract-data={currentContract} country-setting={currentCountrySetting}> </c-gc_-payment-completion-progress-bar>
+		</div>
+	</div>
+</template>

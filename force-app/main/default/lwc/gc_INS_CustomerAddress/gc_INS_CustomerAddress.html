@@ -1,0 +1,164 @@
+<template>
+  <div class="container">
+    
+    <div if:true={openAddressChangeModal}>
+      <c-gc-_-i-n-s-_-address-change-modal onclose={closeAddressModal}
+      onrequestsent={showRequestSentToast}
+      ba-st-addr={requestDetail.accountInfo.billingAddress.street}
+      ba-city={requestDetail.accountInfo.billingAddress.city}
+      ba-zipcode={requestDetail.accountInfo.billingAddress.postalCode}
+      ba-state-selected-value={requestDetail.accountInfo.billingAddress.state}
+      ba-country-selected-value={requestDetail.accountInfo.billingAddress.country}
+      pa-st-addr={requestDetail.accountInfo.shipToAddress.street}
+      pa-city={requestDetail.accountInfo.shipToAddress.city}
+      pa-zipcode={requestDetail.accountInfo.shipToAddress.postalCode}
+      pa-state-selected-value={requestDetail.accountInfo.shipToAddress.state}
+      pa-country-selected-value={requestDetail.accountInfo.shipToAddress.country}
+      acc-id={requestDetail.accountInfo.accountId}
+      req-id={reqId}
+      ></c-gc-_-i-n-s-_-address-change-modal>
+    </div>
+    
+    <div class="full-width-header slds-p-around_medium">
+      <p>{label.GC_Ins_Addresses}</p>
+    </div>
+    <br />
+    <div if:true={showRequestAddressLink} class="slds-m-bottom_small slds-m-right_small">
+      <span class="">{label.gc_INS_RequestAddressUpdateLink}&nbsp;<a class="slds-text-link" onclick={requestAddressChange}>{label.gc_INS_RequestAddressChange}</a></span>
+    </div>
+    <br />
+    <div class="strong-text">
+      <p>{label.GC_INS_PhysicalAdresss}</p>
+    </div>
+     <br />
+    <div class="slds-grid slds-wrap slds-gutters phAddress">
+      <div class="slds-col slds-size_2-of-2 ">
+        <lightning-input
+          label={label.GC_INS_StreetAddress}
+          type="text"
+          name="paStAddr"
+          placeholder={label.GC_INS_StreetAddress}
+          data-id="paStAddr"
+          value={paStAddr}
+          onchange={handleLabelChange}
+          required
+          class="addressInfo required-data"
+          disabled={disableShippingAddress}
+        ></lightning-input>
+      </div>
+      <div class="slds-col slds-size_2-of-4">
+        <lightning-input
+          label={label.GC_INS_City}
+          type="text"
+          name="paCity"
+          placeholder={label.GC_INS_City}
+          class="addressInfo required-data"
+          data-id="paCity"
+          onchange={handleLabelChange}
+          value={paCity}
+          required="true"
+          disabled={disableShippingAddress}
+        ></lightning-input>
+      </div>
+      <div class="slds-col slds-size_1-of-4">
+        <lightning-combobox
+          label={label.GC_INS_State}
+          name="paState"
+          value={paStateSelectedValue}
+          placeholder={label.GC_INS_State}
+          data-id="paState" 
+          onchange={handleLabelChange}
+          options={paStateOption}
+          required="true"
+          class="addressOptionInfo required-data"
+          disabled={disableShippingAddress}
+        ></lightning-combobox>
+      </div>
+      <div class="slds-col slds-size_1-of-4 ">
+        <lightning-input
+          label={label.GC_INS_Zipcode}
+          type="tel"
+          name="paZipcode"
+          placeholder={label.GC_INS_Zipcode}
+          class="addressInfo required-data"
+          data-id="paZipcode"
+          onchange={handleLabelChange}
+          value={paZipcode}
+          required="true"
+          disabled={disableShippingAddress}
+        ></lightning-input>
+      </div>
+    </div>
+    <div class="strong-text">
+      <p>{label.GC_INS_BillingAdresss}</p>
+    </div>
+    <br />
+    <lightning-input
+      type="checkbox"
+      name="billingCheckbox"
+      label={label.GC_INS_BillingasPhysicalAdresss}
+      onchange={handleCheckChange}
+      disabled={lockFields}
+      class="billing-checkbox"
+    ></lightning-input>
+    <div class="slds-grid slds-wrap slds-gutters biAddress">
+      <div class="slds-col slds-size_2-of-2">
+        <lightning-input
+          label={label.GC_INS_StreetAddress}
+          type="text"
+          placeholder={label.GC_INS_StreetAddress}
+          name="baStAddr"
+          data-id="baStAddr"
+          value={baStAddr}
+          onchange={handleLabelChange}
+          required="true"
+          class="bainputclass addressInfo required-data"
+          disabled={disableBillingAddress}
+        ></lightning-input>
+      </div>
+      <div class="slds-col slds-size_2-of-4">
+        <lightning-input
+          label={label.GC_INS_City}
+          type="text"
+          placeholder={label.GC_INS_City}
+          name="baCity"
+          data-id="baCity"
+          value={baCity}
+          onchange={handleLabelChange}
+          required="true"
+          class="bainputclass addressInfo required-data"
+          disabled={disableBillingAddress}
+        ></lightning-input>
+      </div>
+      <div class="slds-col slds-size_1-of-4">
+        <lightning-combobox
+          label={label.GC_INS_State}
+          placeholder={label.GC_INS_State}
+          name="baState"
+          value={baStateSelectedValue}
+          data-id="baState"
+          onchange={handleLabelChange}
+          options={baStateOption}
+          required="true"
+          class="addressOptionInfo bainputclass required-data"
+          disabled={disableBillingAddress}
+        ></lightning-combobox>
+      </div>
+      <div class="slds-col slds-size_1-of-4">
+        <lightning-input
+          label={label.GC_INS_Zipcode}
+          type="tel"
+          placeholder={label.GC_INS_Zipcode}
+          data-id="baZipcode"
+          name="baZipcode"
+          value={baZipcode}
+          onchange={handleLabelChange}
+          required="true"
+          class="bainputclass addressInfo required-data"
+          disabled={disableBillingAddress}
+        ></lightning-input>
+      </div>
+    </div>
+    
+  </div>
+</template>

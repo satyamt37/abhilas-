@@ -1,0 +1,196 @@
+<template>
+  <lightning-modal-header label="Price Details"></lightning-modal-header>
+  <lightning-modal-body>
+	<div>
+		<template if:true={showSpinner}>
+		  <lightning-spinner
+			alternative-text="Loading"
+			class="spinner"
+		  ></lightning-spinner>
+		</template>
+	  </div>
+	<div data-id="recordForm" class={recordFormClass}>
+      <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+          <lightning-input data-id="cvaPrice" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} label={label.gc_CVA_Staging_Price} value={cvaPrice} type="number" onchange={handleCVAPriceValidationChange}>
+          </lightning-input>
+        </div>
+      </div>
+      <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+          <lightning-input data-id="customerDeposit" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} label={label.gc_CVA_CustomerDeposit} value={customerDeposit} type="number" onchange={handleCustomerDeposit}>
+          </lightning-input>
+        </div>
+      </div>
+      <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+          <lightning-input
+            data-id="currentOraclePrice"
+            label={label.gc_CVA_CurrentOraclePrice}
+            value={currentOraclePrice}
+            type="number"
+            formatter="decimal" step="0.01"
+            disabled
+          >
+          </lightning-input>
+        </div>
+      </div>
+      <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <lightning-input data-id="customerPriceAdjustment" label={label.gc_CVA_CustomerPriceAdjustment} formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} value={customerPriceAdjustment} onchange={handleCustomerPriceAdjustment}  type="number">
+          </lightning-input>
+        </div>
+        <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <template if:true={priceAdjustmentReasons.data}>
+            <lightning-combobox data-id="customerPriceAdjustmentReason" label={label.gc_CVA_Customer_Price_Adjustment_Reason} value={stagingReasons.customerPriceAdjustmentReason}
+                  options={priceAdjustmentReasons.data.values} onchange={checkIfReasonIsNeeded}>
+              </lightning-combobox>
+          </template>
+        </div>
+        <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <lightning-input data-id="revenueAdjustment" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} label={label.gc_CVA_Revenue_Adjustment} value={revenueAdjustment}  type="number" onchange={handleCVAPriceValidationChange}>
+          </lightning-input>
+        </div>
+        <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <template if:true={revenueAdjustmentReasons.data}>
+            <lightning-combobox data-id="revenueAdjustmentReason" label={label.gc_CVA_RevenueAdjustmentReason} value={stagingReasons.revenueAdjustmentReason}
+                  options={revenueAdjustmentReasons.data.values} onchange={checkIfReasonIsNeeded}>
+              </lightning-combobox>
+          </template>
+        </div>
+        <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <lightning-input data-id="internalAdjustment" label={label.gc_CVA_InternalAdjustment} formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} value={internalAdjustment}  type="number" onchange={handleInternalAdjustment}>
+          </lightning-input>
+          
+        </div>
+        <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <template if:true={internalAdjustmentReasons.data}>
+            <lightning-combobox data-id="internalAdjustmentReason" label={label.gc_CVA_InternalAdjustmentReason} value={stagingReasons.internalAdjustmentReason}
+                  options={internalAdjustmentReasons.data.values} onchange={checkIfReasonIsNeeded}>
+              </lightning-combobox>
+          </template>
+          
+        </div>
+        <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <lightning-input data-id="salesTaxAdjustment" label={label.gc_CVA_SalesTaxAdjustment} formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} value={salesTaxAdjustment}  type="number" onchange={handleCVAPriceValidationChange}>
+          </lightning-input>
+        </div>
+       <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <template if:true={salesTaxAdjustmentReasons.data}>
+            <lightning-combobox data-id="salesTaxAdjustmentReason" label={label.gc_CVA_SalesTaxAdjustmentReason} value={stagingReasons.salesTaxAdjustmentReason}
+                  options={salesTaxAdjustmentReasons.data.values} onchange={checkIfReasonIsNeeded}>
+              </lightning-combobox>
+          </template>
+        </div>
+        </br>
+        </div>
+        <div class="slds-p-top_xx-large">
+          <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input data-id="cvaStateTax" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} label={label.gc_CVA_StagingStateTax} value={cvaStateTax}  type="number" onchange={handleTaxChange}>
+            </lightning-input>
+            <!-- <input class="slds-input" data-id="cvaStateTax" min="0.00" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} title={label.gc_CVA_StagingStateTax} value={cvaStateTax}  type="number" onchange={handleTaxChange}/> -->
+          </div>
+         <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input data-id="cvaCountyTax" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} label={label.gc_CVA_CVA_Country_Tax} value={cvaCountyTax} type="number" onchange={handleTaxChange}>
+            </lightning-input>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small" >
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small" >
+            <lightning-input data-id="cvaCityTax" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} label={label.gc_CVA_CityTax} value={cvaCityTax} type="number" onchange={handleTaxChange}>
+            </lightning-input>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small" >
+          </div>
+            <div class="slds-col slds-size_6-of-12 slds-var-p-around_small" >
+            <lightning-input data-id="cvaDisttTax" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} label={label.gc_CVA_DistrictTax} value={cvaDisttTax}  type="number" onchange={handleTaxChange}>
+            </lightning-input>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small" >
+          </div>
+           <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+            <lightning-input type="number" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} data-id="cvaTotalTaxes" label={label.gc_CVA_TotalTaxes} value={cvaTotalTaxes} onchange={handleCVAPriceValidationChange} disabled>
+            </lightning-input>
+          </div>
+          <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          </div>
+          <div class="slds-grid slds-wrap slds-p-top_xx-large">
+        <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <lightning-input data-id="fpdDiscount" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} label={label.gc_CVA_FPDDiscount} value={fpdDiscount}  type="number" onchange={handleBillingPartyTotalChange}>
+          </lightning-input>
+        </div>
+<div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <lightning-input data-id="CFSCProgramCode"  label={label.gc_CVA_CFSCProgramCode} value={programCodes.CFSCProgramCode}  type="text" onchange={handleProgramCodeChange}>
+          </lightning-input>
+        </div>
+<div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <lightning-input data-id="dealerDiscount" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} label={label.gc_CVA_DealerDiscount} value={dealerDiscount} type="number" onchange={handleBillingPartyTotalChange}>
+          </lightning-input>
+        </div>
+<div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <lightning-input data-id="DealerProgramCode"  label={label.gc_CVA_DealerProgramCode} value={programCodes.DealerProgramCode}  type="text" onchange={handleProgramCodeChange}>
+          </lightning-input>
+        </div>
+<div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <lightning-input data-id="nacdMerch" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} label={label.gc_CVA_NACDMerchandising}  type="number" value={nacdMerch} onchange={handleBillingPartyTotalChange}>
+          </lightning-input>
+        </div>
+<div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <lightning-input data-id="NACDProgramCode"  label={label.gc_CVA_NACDProgramCode} value={programCodes.NACDProgramCode}  type="text" onchange={handleProgramCodeChange}>
+          </lightning-input>
+        </div>
+<div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <lightning-input type="number" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} data-id="customerBillable" label={label.gc_CVA_CustomerBillable} value={customerBillable} onchange={handleBillingPartyTotalChange}>
+          </lightning-input>
+        </div>
+        <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+        </div>
+        <div class="slds-col slds-size_6-of-12 slds-var-p-around_small">
+          <lightning-input type="number" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} data-id="billingPartyTotal" label={label.gc_CVA_BillingPartyTotal} value={billingPartyTotal} disabled>
+          </lightning-input>
+        </div>
+      </div>
+
+          </div>
+        </div>
+        <div class="slds-grid slds-wrap slds-p-top_xx-large">
+          <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+            <lightning-input type="number" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} data-id="cvaPriceValidation" label={label.gc_CVA_PriceValidation} value={cvaPriceValidation} disabled> 
+            </lightning-input>
+          </div>
+        </div>
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+            <lightning-input type="number" formatter="decimal" step="0.01" onfocus={handleInputFocus} onblur={handleInputBlur} data-id="billingPartyValidation" label={label.gc_CVA_Billing_Party_Validation} value={billingPartyValidation} disabled>
+            </lightning-input>
+          </div>
+        </div>
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+            <lightning-input
+              type="number"
+              data-id="validationBalance"
+              label={label.gc_CVA_ValidationBalance}
+              value={validationBalance}
+              formatter="decimal" step="0.01"
+              disabled
+            >
+            </lightning-input>
+          </div>
+        </div>
+     </div>
+  </lightning-modal-body>
+  <lightning-modal-footer>
+	<c-gc_-c-v-a_-staging-buttons
+		show-previous={showPrevious}
+		show-next={showNext}
+		disable-save-exit={disableSaveExit}
+		onprevious={handlePrevButton}
+		onsaveexit={checkCustomValidations}
+	>
+	</c-gc_-c-v-a_-staging-buttons>
+  </lightning-modal-footer>
+</template>

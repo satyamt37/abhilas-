@@ -1,0 +1,33 @@
+<aura:component controller="GC_ExceptionController" implements="forceCommunity:availableForAllPageTypes" access="global" >
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+
+    <aura:attribute name="customMessage" type="string" />
+    <aura:attribute name="silenceEmail" type="boolean" default="false" />
+    <aura:attribute name="purpose" type="string" />
+    <aura:attribute name="csMessage" type="string" />
+    <aura:attribute name="contractId" type="string" />
+    <aura:attribute name="telephoneNumber" type="string" />
+    <aura:attribute name="isInternalUser" type="Boolean"/>
+    <aura:attribute name="pageReference" type="Object" access="private"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+    <lightning:navigation aura:id="navService"/>
+    
+    <aura:if isTrue="{!v.customMessage != null}">
+        <h3>{!v.customMessage}</h3>
+        <aura:set attribute="else">
+            <h3>{!$Label.c.GP_Unable_to_process}</h3>
+        </aura:set>
+    </aura:if>
+    <br/>
+    <h3>{!$Label.c.GP_Please_email}&nbsp;{!v.telephoneNumber}.</h3>
+    <br/>
+
+    <lightning:button aura:id="email"  variant ="neutral"
+                      label="{!$Label.c.GP_Email_Customer_Service}" title="{!$Label.c.GP_Email_Customer_Service}"
+                      onclick="{! c.navigateToContactUs }" class="emailButton"/>&nbsp;
+    <lightning:button aura:id="back" label="{!$Label.c.GP_Back}" variant="brand-outline"
+                      title="{!$Label.c.GP_Back}" 
+                      onclick="{! c.navigateToReferrer }" class="backButton"/>
+</aura:component>

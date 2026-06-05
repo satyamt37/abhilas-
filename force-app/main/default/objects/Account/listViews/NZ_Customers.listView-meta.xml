@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NZ_Customers</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CCAN__c</columns>
+    <columns>Desc_of_Business__c</columns>
+    <columns>Cust_Number_of_Contracts__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Total_Past_Due__c</columns>
+    <columns>ACCOUNT.RECORDTYPE</columns>
+    <columns>Total_Active_Assets__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>AU</value>
+    </filters>
+    <filters>
+        <field>Total_Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 1</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Customer_Account_Type</value>
+    </filters>
+    <filters>
+        <field>Account_AR_Country__c</field>
+        <operation>equals</operation>
+        <value>NEW ZEALAND</value>
+    </filters>
+    <label>NZ Customers</label>
+    <language>en_US</language>
+</ListView>

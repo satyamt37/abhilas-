@@ -1,0 +1,257 @@
+<template>
+    <div class="slds-grid slds-hide_small">
+        <div onclick={loadActive} class={activeTabClass}>
+            {label.activeContracts}<br/>
+            <img src={activeTab} width="24"/>  &nbsp; {actContractsCount}
+            
+        </div>
+        <div onclick={loadInActive} class={inactiveTabClass}>
+            {label.inActiveContracts}<br />
+            <img src={inActiveTab} width="24"/> &nbsp; {inactContractsCount}
+            
+        </div>
+    </div>
+    <div class="slds-grid slds-show_small">
+        <div onclick={loadActive} class={activeTabClass2}>
+            {label.activeContracts}<br/>
+            <img src={activeTab} width="24"/> &nbsp; {actContractsCount} 
+            <!--<p>{account}</p>-->
+            
+        </div>
+        <div onclick={loadInActive} class={inactiveTabClass2}>
+            {label.inActiveContracts}<br />
+            <img src={inActiveTab} width="24"/> &nbsp; {inactContractsCount}
+            
+        </div>
+    </div>
+    <!-- Active Contract Display-->
+    <div class="slds-col slds-size_1-of-1 slds-var-m-top_large">
+        <div class="contacts-data">
+            <template if:true={actContractsDisplay}>
+                <template for:each={currentPageData} for:item="actContract">
+                <div key={actContract.contractId} class="slds-box slds-var-m-bottom_small customoutside-slds-box">
+                    
+                        <div  class="slds-box slds-var-m-bottom_small custom-slds-box">
+                            <!--Mobile Active Contract-->
+                            <div class="borderBottom slds-p-bottom_x-small slds-hide_small">
+                               <div class="slds-p-around_x-small slds-col slds-size_1-of-1">
+                                  <div class="slds-input-has-icon slds-input-has-icon_right">
+                                      <!--<span class="textUnderline">{actContract.description}</span><br />-->
+                                      <span class="textUnderline">{label.CVALabel}</span><br />
+                                                    <lightning-formatted-text value={actContract.model} class="slds-text-title_bold"></lightning-formatted-text><br />
+                                    </div>
+                                    <lightning-formatted-text value={actContract.serialNumber} class="slds-text-title_bold"></lightning-formatted-text>
+                                </div>
+                                <div class="slds-p-around_x-small slds-col slds-size_1-of-1 slds-p-left_x-small ">
+                                
+                                                    <span class="textUnderline">{label.terms}</span><br />
+                                                    <lightning-formatted-text value={label.months} class="slds-text-title_bold"></lightning-formatted-text>  &nbsp; <lightning-formatted-text value={actContract.cvaYears} class="slds-text-title_bold"></lightning-formatted-text><br />
+                                                     <lightning-formatted-text value={label.hour} class="slds-text-title_bold"></lightning-formatted-text>   &nbsp; <lightning-formatted-number value={actContract.cvaHours} class="slds-text-title_bold"></lightning-formatted-number><br />
+                                </div>
+                                <div class="slds-p-around_x-small slds-col slds-size_1-of-1 slds-p-left_x-small ">
+                                    <span class="textUnderline"><lightning-formatted-text value={label.hours}></lightning-formatted-text></span><br />
+                                        <lightning-formatted-text value={label.current} class="slds-text-title_bold"></lightning-formatted-text> &nbsp; <lightning-formatted-number class="slds-text-title_bold" value={actContract.currentHours} maximum-fraction-digits="0" minimum-fraction-digits="0"></lightning-formatted-number><br />
+                                        <lightning-formatted-text value={label.nextFulfillment} class="slds-text-title_bold"></lightning-formatted-text> &nbsp; <lightning-formatted-text value={actContract.currentInterval} class="slds-text-title_bold"></lightning-formatted-text><br />
+                               
+                                </div>
+
+                            </div>
+
+                            <!--Desktop Active Contract-->
+                            <div class="slds-grid borderBottom slds-var-p-bottom_x-small slds-show_small">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <div class="slds-input-has-icon slds-input-has-icon_right">
+
+                                        <span class="textUnderline">{label.CVALabel}</span><br />
+                                                    <lightning-formatted-text value={actContract.model} class="slds-text-title_bold"></lightning-formatted-text><br />
+                                    </div>
+                                    <lightning-formatted-text value={actContract.serialNumber} class="slds-text-title_bold"></lightning-formatted-text>
+                                </div>
+                                <div class="slds-col slds-size_1-of-3 slds-var-p-left_x-small borderLeft" style="width:28.5%">
+                                
+                                                    <span class="textUnderline">{label.terms}</span><br />
+                                                    <lightning-formatted-text value={label.months} class="slds-text-title_bold"></lightning-formatted-text>  &nbsp; <lightning-formatted-text value={actContract.cvaYears} class="slds-text-title_bold"></lightning-formatted-text><br />
+                                                     <lightning-formatted-text value={label.hour} class="slds-text-title_bold"></lightning-formatted-text>   &nbsp; <lightning-formatted-number value={actContract.cvaHours} class="slds-text-title_bold"></lightning-formatted-number><br />
+
+                                </div>
+                                <div class="slds-col slds-size_1-of-3 slds-var-p-left_x-small borderLeft">
+                                    <span class="textUnderline"><lightning-formatted-text value={label.hours}></lightning-formatted-text></span><br />
+                                        <lightning-formatted-text value={label.current} class="slds-text-title_bold"></lightning-formatted-text> &nbsp; <lightning-formatted-number class="slds-text-title_bold" value={actContract.currentHours} maximum-fraction-digits="0" minimum-fraction-digits="0"></lightning-formatted-number><br />
+                                        <lightning-formatted-text value={label.nextFulfillment} class="slds-text-title_bold"></lightning-formatted-text> &nbsp; <lightning-formatted-text class="slds-text-title_bold" value={actContract.currentInterval}></lightning-formatted-text><br />
+                               
+                                </div>
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-text-align_right slds-m-top_x-small slds-show_small">
+                                <!--Code Starts Here for US:71005 & 71006-->
+                                <template if:true={enableCVAPaymentDueButton}>
+                                    <lightning-button variant="neutral" label={label.paymentDueButton} data-id={actContract.assetId} onclick={handlePaymentDueClick} class="slds-m-right_small"></lightning-button>
+                                </template>
+                                <template if:true={enableCVAPaymentHistoryButton}>
+                                    <lightning-button variant="neutral" label={label.paymentHistoryButton} data-id={actContract.assetId} onclick={handlePaymentHistoryClick} class="slds-m-right_small"></lightning-button>
+                                </template>
+                                <!--Code Ends Here-->
+                                <template if:true={enableCVAContactsButton}>
+                                    <lightning-button variant="neutral" label={label.contactsButton} data-id={actContract.assetId}  onclick={handleContactClick} class="slds-m-right_small"></lightning-button>
+                                </template>
+                                <template if:true={enableCVAMachineButton}>
+                                    <lightning-button variant="neutral" label={label.machineButton} data-id={actContract.assetId}  onclick={handleMachineClick} class="slds-m-right_small"></lightning-button>
+                                </template>
+                                <template if:true={enableCVAFulfillmentsButton}>
+                                    <lightning-button variant="neutral" label={label.fulfillmentsButton} data-id={actContract.assetId} onclick={handleFulfillmentClick} class="slds-m-right_small" style="display:inline-block; margin-top: 15px;"></lightning-button>
+                                </template>
+                                <template if:true={enableCVAViewButton}>
+                                    <lightning-button variant="Brand" label={label.viewButton} data-id={actContract.assetId} onclick={onView} style="display:inline-block; margin-top: 15px;"></lightning-button>
+                                </template>
+                                
+                            </div>
+
+                             <div class="slds-col slds-size_1-of-1 slds-text-align_right slds-m-top_x-small slds-hide_small">
+                                <!--Code Starts Here for US:71005 & 71006-->
+                                <template if:true={enableCVAPaymentDueButton}>
+                                    <lightning-button variant="neutral" label={label.paymentDueButton} data-id={actContract.assetId} onclick={handlePaymentDueClick} class="my-lightning-button" style="display:inline-block; margin-bottom:10px;width:100%;" ></lightning-button>
+                                </template>
+                                <template if:true={enableCVAPaymentHistoryButton}>
+                                    <lightning-button variant="neutral" label={label.paymentHistoryButton} data-id={actContract.assetId} onclick={handlePaymentHistoryClick} class="my-lightning-button" style="display:inline-block; margin-bottom:10px;width:100%;" ></lightning-button>
+                                </template>
+                                <!--Code Ends Here-->
+                                <template if:true={enableCVAContactsButton}>
+                                    <lightning-button variant="neutral" label={label.contactsButton} data-id={actContract.assetId}   onclick={handleContactClick} class="my-lightning-button" style="display:inline-block; margin-bottom:10px;width:100%;"></lightning-button>
+                                </template>
+                                <template if:true={enableCVAMachineButton}>
+                                    <lightning-button variant="neutral" label={label.machineButton} data-id={actContract.assetId}  onclick={handleMachineClick} class="my-lightning-button" style="display:inline-block; margin-bottom:10px;width:100%;"></lightning-button>
+                                </template>
+                                <template if:true={enableCVAFulfillmentsButton}>
+                                    <lightning-button variant="neutral" label={label.fulfillmentsButton} data-id={actContract.assetId} onclick={handleFulfillmentClick} class="my-lightning-button" style="display:inline-block; margin-bottom:10px;width:100%;"></lightning-button>
+                                </template>
+                                <template if:true={enableCVAViewButton}>
+                                    <lightning-button variant="Brand" label={label.viewButton} data-id={actContract.assetId} onclick={onView} class="my-lightning-button" style="display:inline-block; margin-bottom:10px;width:100%;" ></lightning-button>
+                                </template>
+                                
+                            </div>
+                            
+                        </div>   
+                </div>
+                 </template>
+            </template>
+        </div>
+        </div>
+    
+
+    <!-- Inactive Contract Display -->
+    <div class="slds-col slds-size_1-of-1 slds-var-m-top_large">
+        <div class="contacts-data">
+            <template if:true={inactContractsDisplay}>
+                <template for:each={currentPageData} for:item="inActContract">
+                <div key={inActContract.contractId} class="slds-box slds-var-m-bottom_small customoutside-slds-box">
+                    
+                        <div  class="slds-box slds-var-m-bottom_small custom-slds-box">
+                             <!--Mobile Inactive Contract-->
+                            <div class="borderBottom slds-p-bottom_x-small slds-hide_small">
+                               <div class="slds-p-around_x-small slds-col slds-size_1-of-1">
+                                  <div class="slds-input-has-icon slds-input-has-icon_right">
+                                      <!--<span class="textUnderline">{inActContract.description}</span><br />-->
+                                      <span class="textUnderline">{label.CVALabel}</span><br />
+                                                    <lightning-formatted-text value={inActContract.model} class="slds-text-title_bold"></lightning-formatted-text><br />
+                                    </div>
+                                    <lightning-formatted-text value={inActContract.serialNumber} class="slds-text-title_bold"></lightning-formatted-text>
+                                </div>
+                                <div class="slds-p-around_x-small slds-col slds-size_1-of-1 slds-p-left_x-small ">
+                                
+                                                    <span class="textUnderline">{label.terms}</span><br />
+                                                    <lightning-formatted-text value={label.months} class="slds-text-title_bold"></lightning-formatted-text>  &nbsp; <lightning-formatted-text value={inActContract.cvaYears} class="slds-text-title_bold"></lightning-formatted-text><br />
+                                                     <lightning-formatted-text value={label.hour} class="slds-text-title_bold"></lightning-formatted-text>   &nbsp; <lightning-formatted-number value={inActContract.cvaHours} class="slds-text-title_bold"></lightning-formatted-number><br />
+                                </div>
+                                <div class="slds-p-around_x-small slds-col slds-size_1-of-1 slds-p-left_x-small ">
+                                    <span class="textUnderline"><lightning-formatted-text value={label.hours}></lightning-formatted-text></span><br />
+                                        <lightning-formatted-text value={label.current} class="slds-text-title_bold"></lightning-formatted-text> &nbsp; <lightning-formatted-number class="slds-text-title_bold" value={inActContract.currentHours} maximum-fraction-digits="0" minimum-fraction-digits="0"></lightning-formatted-number><br />
+                                        <lightning-formatted-text value={inActContract.nextFulfillment} class="slds-text-title_bold"></lightning-formatted-text> &nbsp; <lightning-formatted-text value={inActContract.currentInterval} class="slds-text-title_bold"></lightning-formatted-text><br />
+                               
+                                </div>
+                                </div> 
+                            <!-- Desktop Inactive Contracts-->
+                            <div class="slds-grid borderBottom slds-var-p-bottom_x-small slds-show_small">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <div class="slds-input-has-icon slds-input-has-icon_right">
+
+                                        <!--<span class="textUnderline">{inActContract.description}</span><br />-->
+                                        <span class="textUnderline">{label.CVALabel}</span><br />
+                                                    <lightning-formatted-text value={inActContract.model} class="slds-text-title_bold"></lightning-formatted-text><br />
+                                    </div>
+                                    <lightning-formatted-text value={inActContract.serialNumber} class="slds-text-title_bold"></lightning-formatted-text>
+                                </div>
+                                <div class="slds-col slds-size_1-of-3 slds-var-p-left_x-small borderLeft" style="width:28.5%">
+                                
+                                                    <span class="textUnderline">{label.terms}</span><br />
+                                                    <lightning-formatted-text value={label.months} class="slds-text-title_bold"></lightning-formatted-text>  &nbsp; <lightning-formatted-text value={inActContract.cvaYears} class="slds-text-title_bold"></lightning-formatted-text><br />
+                                                     <lightning-formatted-text value={label.hour} class="slds-text-title_bold"></lightning-formatted-text>   &nbsp; <lightning-formatted-number value={inActContract.cvaHours} class="slds-text-title_bold"></lightning-formatted-number><br />
+
+                                </div>
+                                <div class="slds-col slds-size_1-of-3 slds-var-p-left_x-small borderLeft">
+                                    <span class="textUnderline"><lightning-formatted-text value={label.hours}></lightning-formatted-text></span><br />
+                                        <lightning-formatted-text value={label.current} class="slds-text-title_bold"></lightning-formatted-text> &nbsp; <lightning-formatted-number class="slds-text-title_bold" value={inActContract.currentHours} maximum-fraction-digits="0" minimum-fraction-digits="0"></lightning-formatted-number><br />
+                                        <lightning-formatted-text value={label.nextFulfillment} class="slds-text-title_bold"></lightning-formatted-text> &nbsp; <lightning-formatted-text value={inActContract.currentInterval} class="slds-text-title_bold"></lightning-formatted-text><br />
+                               
+                                </div>
+                            </div>
+                        </div>
+                       
+                </div>
+                 </template>
+            </template>
+        </div>
+        </div>
+ <template if:true ={isPaginationVisible}> 
+                    <div class="slds-col slds-size_1-of-1 slds-text-align_right data-table-footer ">
+                        <div class="data-table-pagination cGC_CC_DataTable_Pagination">
+                            <div class="slds-align_absolute-center slds-float--right">
+                                <template if:true={hasPrev}>
+    
+                                    <button class="slds-button slds-button_neutral" onclick={onPrev}>
+                                        <lightning-icon icon-name='utility:chevronleft' variant="neutral"
+                                            class="pagination-left" size='x-small'>
+                                        </lightning-icon>
+                                    </button>
+    
+                                </template>
+                                <template if:false={hasPrev}>
+    
+                                    <button disabled class="slds-button slds-button_neutral" onclick={onPrev}>
+                                        <lightning-icon icon-name='utility:chevronleft' variant="neutral"
+                                            class="pagination-left" size='x-small'>
+                                        </lightning-icon>
+                                    </button>
+    
+                                </template>
+                                <template for:each={totalpages} for:item="pageNumber">
+    
+                                    <button data-id={pageNumber} key={pageNumber} onclick={onPageClick}
+                                        class="slds-button slds-button_neutral">{pageNumber}</button>
+    
+                                </template>
+                                <template if:true={hasNext}>
+    
+                                    <button class="slds-button slds-button_neutral" onclick={onNext}>
+                                        <lightning-icon icon-name='utility:chevronright' variant="neutral"
+                                            class="pagination-right" size='x-small'>
+                                        </lightning-icon>
+    
+                                    </button>
+    
+                                </template>
+    
+                                <template if:false={hasNext}>
+    
+                                    <button disabled class="slds-button slds-button_neutral" onclick={onNext}>
+                                        <lightning-icon icon-name='utility:chevronright' variant="neutral"
+                                            class="pagination-right" size='x-small'>
+                                        </lightning-icon>
+                                    </button>
+    
+                                </template>
+    
+                            </div>
+                        </div>
+                    </div>
+                </template> 
+</template>

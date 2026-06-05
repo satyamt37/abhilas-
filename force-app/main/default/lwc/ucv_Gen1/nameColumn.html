@@ -1,0 +1,8 @@
+<template>
+    <template if:true={typeAttributes.hasAccess}>
+        <a href={typeAttributes.recordLink}>{typeAttributes.name}</a>
+    </template>
+    <template if:false={typeAttributes.hasAccess}>
+        <span class="grayed-out">{typeAttributes.name}</span>
+    </template>
+</template>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Alert_CFCA_Owner_that_a_case_has_been_assigned_to_them</name>
+        <label>Case.Alert_CFCA_Owner_that_a_case_has_been_assigned_to_them</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Case.Alert_CFCA_Owner_that_a_case_has_been_assigned_to_them</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Case.Alert_CFCA_Owner_that_a_case_has_been_assigned_to_them</nameSegment>
+    </actionCalls>
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the: Email CFCA Credit Case Owner workflow rule
+Workflow rule description: &quot;</description>
+    <label>Email CFCA Credit Case Owner</label>
+    <migratedFromWorkflowRuleName>Email CFCA Credit Case Owner</migratedFromWorkflowRuleName>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Alert_CFCA_Owner_that_a_case_has_been_assigned_to_them</targetReference>
+        </connector>
+        <filterFormula>AND({!$Record.Source_System__c} = &quot;ADM&quot;, 
+{!$Record.CreatedById} &lt;&gt; {!$Record.OwnerId} )</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

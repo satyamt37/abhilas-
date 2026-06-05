@@ -1,0 +1,12 @@
+<template>
+    <div if:true={isBannerVisible} class="head-cls">
+        <div class="apply-now-label banner-text-division slds-p-horizontal_medium banner-text">{bannerInfoHeadingText}</div>
+        <div class="slds-grid alignment-class buttons">
+            <div class="button-common"><Button onclick={handleMayBeLater} class="slds-button slds-button_neutral slds-button_neutrella slds-truncate" >{maybeLaterButtonText}</Button></div>
+            <div class="button-common"><Button onclick={handleApplyNow} class="slds-button slds-button_brand slds-truncate slds-m-left_small">{applyNowButtonText}</Button></div>
+            <div class="button-common close-cross">
+                <Button class="slds-button slds-m-left_small" onclick={handleClose} style="color:white;font-size:22px;">X</Button>
+            </div>
+        </div>
+    </div>
+</template>

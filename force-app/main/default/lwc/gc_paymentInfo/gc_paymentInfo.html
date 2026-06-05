@@ -1,0 +1,256 @@
+<!--
+ - @author  MCF Perficient
+ - @date    22/03/2033
+ - @group 
+ -
+ - @description
+ - This Component is used for Contract Summary page Views.  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 22 MAR 2022     MCF Perficient(Pratyu)                  Initial Creation 
+ - Redesign of Contract Summary Views
+ -->
+ 
+ <template>
+    <div style="display: flex; align-items: center;"
+            class="slds-p-left_medium slds-p-top_small slds-p-bottom_small slds-grid slds-wrap slds-border_top slds-border_right slds-border_bottom slds-border_left">
+        
+           
+            <template if:true={isDefaultView}>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+
+                    <b if:true={currentContract.Next_Invoice_Date__c}><lightning-formatted-date-time  value={currentContract.Next_Invoice_Date__c} class="font1" year="numeric"
+                        month="numeric" day="numeric" time-zone="GMT">
+
+                    </lightning-formatted-date-time></b>
+                    <b if:false={currentContract.Next_Invoice_Date__c}><span class="font1">NA</span></b>
+                    <!-- <lightning:formattedDateTime value="{currentContract.Next_Invoice_Date__c}" timeZone="GMT"
+                                class="font1" /> -->
+                    <br>
+                    <lightning-formatted-text class="slds-m-bottom_medium" value={label.nextPaymntDateLabel}>
+                    </lightning-formatted-text>
+
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 ">
+                    <template if:false={isTotalPaymentAmountDue}>
+                        <b if:true={currentContract.Next_Payment_Amount__c}>
+                            <lightning-formatted-number value={currentContract.Next_Payment_Amount__c} class="font1"
+                                format-style="currency" currency-code={currentContract.CurrencyIsoCode} currency-display-as="code">
+                            </lightning-formatted-number>
+                        </b>
+                        <b if:false={currentContract.Next_Payment_Amount__c}>
+                            <span class="font1">{currentContract.CurrencyIsoCode} 0.00</span>
+                        </b>
+                    </template>
+                    <template if:true={isTotalPaymentAmountDue}>
+                        <b if:true={currentContract.Total_OEBS_Contract_Due__c}>
+                            <lightning-formatted-number value={currentContract.Total_OEBS_Contract_Due__c} class="font1"
+                                format-style="currency" currency-code={currentContract.CurrencyIsoCode} currency-display-as="code">
+                            </lightning-formatted-number>
+                        </b>
+                        <b if:false={currentContract.Total_OEBS_Contract_Due__c}>
+                            <span class="font1">{currentContract.CurrencyIsoCode} 0.00</span>
+                        </b>
+                    </template>
+                    <br>
+                    <lightning-formatted-text if:false={isTotalPaymentAmountDue} class="slds-m-bottom_medium" value={label.nextPaymentAmountLabel}>
+                    </lightning-formatted-text>
+                    <lightning-formatted-text if:true={isTotalPaymentAmountDue} class="slds-m-bottom_medium" value={label.nextPayAmountLabel}>
+                    </lightning-formatted-text>
+                </div>
+                
+                
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                    <div class="statusIndicator" if:true={isAutoPayEnrolled}>
+                        <div style="display: flex;align-items: center;">
+                            <span><img src={autoPayEnrolledReference} alt="Auto Pay" class="image" width="25" height="25" /></span>
+                            <lightning-formatted-text class="font2 slds-p-left_x-small" value={label.autoPayEnrolledLabel} style="font-weight: 700;"></lightning-formatted-text>
+                        </div>
+                    </div>
+                    <div class="statusIndicator" if:true={isPastDue}>
+                        <div style="display: flex;align-items: center;">
+                            <span><img src={pastDueLogoReference} alt="Past Due" class="image" width="25" height="25" /></span>
+                            <lightning-formatted-text class="font1 slds-p-left_x-small" value={label.pastDueLabel} style="font-weight: 700;"></lightning-formatted-text>
+                </div>
+                <!--US 26125 - RequestModification URL to be displayed without considering past due status-->
+                </div>
+                        <a if:true={isRequestModificationURL} class="buttonreqestpaymentmodificationLink" style="display: block;" onclick={handleGotoPaymentModification} href="#">{label.requestPaymentModificationLabel}</a>
+                </div>
+            </template>
+             
+            <template if:true={isView10Enabled}>
+                <!-- NEXT PAYMENT DATE SECTION  -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <b if:true={currentContract.Next_Invoice_Date__c}>
+                        <lightning-formatted-date-time  value={currentContract.Next_Invoice_Date__c} class="font2" year="numeric" month="numeric" day="numeric" time-zone="GMT"></lightning-formatted-date-time>
+                    </b>
+                    <b if:false={currentContract.Next_Invoice_Date__c}>
+                        <span class="font2">NA</span>
+                    </b>
+                    <br>
+                    <lightning-formatted-text class="slds-m-bottom_medium" value={label.nextPaymntDateLabel}>
+                    </lightning-formatted-text>
+                </div>
+                <!-- Next Payment Amount Section  -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 ">
+                    <template if:false={isTotalPaymentAmountDue}>
+                        <b if:true={currentContract.Contract_Current_Payment_Due__c}>
+                            <lightning-formatted-number value={currentContract.Contract_Current_Payment_Due__c} class="font2"
+                                format-style="currency" currency-code={currentContract.CurrencyIsoCode} currency-display-as="code">
+                            </lightning-formatted-number>
+                        </b>
+                        <b if:false={currentContract.Contract_Current_Payment_Due__c}>
+                            <span class="font2">{currentContract.CurrencyIsoCode} 0.00</span>
+                        </b>
+                    </template>
+                    <template if:true={isTotalPaymentAmountDue}>
+                        <b if:true={currentContract.Total_OEBS_Contract_Due__c}>
+                            <lightning-formatted-number value={currentContract.Total_OEBS_Contract_Due__c} class="font2"
+                                format-style="currency" currency-code={currentContract.CurrencyIsoCode} currency-display-as="code">
+                            </lightning-formatted-number>
+                        </b>
+                        <b if:false={currentContract.Total_OEBS_Contract_Due__c}>
+                            <span class="font2">{currentContract.CurrencyIsoCode} 0.00</span>
+                        </b>
+                    </template>
+                    <br>
+                    <lightning-formatted-text if:false={isTotalPaymentAmountDue} class="slds-m-bottom_medium" value={label.nextPaymentAmountLabel}>
+                    </lightning-formatted-text>
+                    <lightning-formatted-text if:true={isTotalPaymentAmountDue} class="slds-m-bottom_medium" value={label.nextPayAmountLabel}>
+                    </lightning-formatted-text>
+                </div>
+                 <!-- Total Past DUE Section  -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 ">
+                    <b if:true={currentContract.Total_OEBS_Contract_Due__c}>
+                        <lightning-formatted-number value={currentContract.Total_OEBS_Contract_Due__c} class="font2"
+                            format-style="currency" currency-code={currentContract.CurrencyIsoCode} currency-display-as="code">
+                        </lightning-formatted-number>
+                    </b>
+                    <b if:false={currentContract.Total_OEBS_Contract_Due__c}>
+                        <span class="font2">{currentContract.CurrencyIsoCode} 0.00</span>
+                    </b>
+                  
+                    <br>
+                    <lightning-formatted-text if:false={isTotalPaymentAmountDue} class="slds-m-bottom_medium" value={label.totalPastDueLabel}>
+                    </lightning-formatted-text>
+                    <lightning-formatted-text if:true={isTotalPaymentAmountDue} class="slds-m-bottom_medium" value={label.totalPastDueLabel}>
+                    </lightning-formatted-text>
+                </div>
+                <!-- Request Payment Modification Section -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <div class="statusIndicator" if:true={isAutoPayEnrolled}>
+                        <div style="display: flex;align-items: center;">
+                            <span><img src={autoPayEnrolledReference} alt="Auto Pay" class="image" width="25" height="25" /></span>
+                            <lightning-formatted-text class="font2 slds-p-left_x-small" value={label.autoPayEnrolledLabel} style="font-weight: 700;"></lightning-formatted-text>
+                        </div>
+                    </div>
+                    <div class="statusIndicator" if:true={isPastDue}>
+                        <div style="display: flex;align-items: center;">
+                            <span><img src={pastDueLogoReference} alt="Past Due" class="image" width="25" height="25" /></span>
+                            <lightning-formatted-text class="font2 slds-p-left_x-small" value={label.pastDueLabel} style="font-weight: 700;"></lightning-formatted-text>
+                </div>
+                <!--US 26125 - RequestModification URL to be displayed without considering past due status-->
+                </div>
+                        <a if:true={isRequestModificationURL} class="buttonreqestpaymentmodificationLink" style="display: block;" onclick={handleGotoPaymentModification} href="#">{label.requestPaymentModificationLabel}</a>
+                </div>
+                
+            </template>
+            <template if:true={isView11OrIndonesia}>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 ">
+                    
+                    <b if:true={currentContract.Next_Invoice_Date__c}><lightning-formatted-date-time  value={currentContract.Next_Invoice_Date__c} class="font" year="numeric"
+                        month="numeric" day="numeric" time-zone="GMT">
+
+                    </lightning-formatted-date-time></b>
+                    <b if:false={currentContract.Next_Invoice_Date__c}><span class="font">NA</span></b>
+                    <!-- <lightning:formattedDateTime value="{currentContract.Next_Invoice_Date__c}" timeZone="GMT"
+                                class="font1" /> -->
+                    <br>
+                    <lightning-formatted-text class="slds-m-bottom_medium" value={label.nextPaymntDateLabel}>
+                    </lightning-formatted-text>
+
+                </div>
+                
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 " >
+                    <template if:true={isTotalPaymentAmountDueView11}>
+                        <b if:true={currentContract.Contract_Current_Payment_Due__c}>
+                            <lightning-formatted-number value={currentContract.Contract_Current_Payment_Due__c} class="font"
+                                format-style="currency" currency-code={currentContract.CurrencyIsoCode} currency-display-as="code">
+                            </lightning-formatted-number>
+                        </b>
+                        <b if:false={currentContract.Contract_Current_Payment_Due__c}>
+                                <span class="font">{currentContract.CurrencyIsoCode} 0.00</span>
+                        </b>
+                        <br>
+                    </template>
+                    <template if:false={isTotalPaymentAmountDueView11}>
+                        <b if:true={currentContract.Next_Payment_Amount__c}>
+                            <lightning-formatted-number value={currentContract.Next_Payment_Amount__c} class="font"
+                                format-style="currency" currency-code={currentContract.CurrencyIsoCode} currency-display-as="code">
+                            </lightning-formatted-number>
+                        </b>
+                        <b if:false={currentContract.Next_Payment_Amount__c}>
+                                <span class="font">{currentContract.CurrencyIsoCode} 0,00</span>
+                        </b>
+                        <br>
+                    </template>
+                    <lightning-formatted-text class="slds-m-bottom_medium" value={label.nextPaymentAmountLabel}>
+                    </lightning-formatted-text>
+
+                </div>
+                 
+                    
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 " if:true={isTotalPaymentAmountDueView11}>                    
+                        <b if:true={currentContract.Total_OEBS_Contract_Due__c}>
+                            <lightning-formatted-number value={currentContract.Total_OEBS_Contract_Due__c} class="font"
+                                format-style="currency" currency-code={currentContract.CurrencyIsoCode} currency-display-as="code">
+                            </lightning-formatted-number>
+                        </b>
+                        <b if:false={currentContract.Total_OEBS_Contract_Due__c}>
+                            <span class="font">{currentContract.CurrencyIsoCode} 0.00</span>
+                        </b>
+                        <br>
+                        <lightning-formatted-text class="slds-m-bottom_medium" value={label.totalPastDueLabel}>
+                        </lightning-formatted-text>
+                    </div>
+
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 leftMargin smallerWidth" if:true={showTotalPastDue}>
+                        <b>
+                            <lightning-formatted-number value={currentContract.Total_Late_Charges_Due__c} class="font"
+                                format-style="currency" currency-code={currentContract.CurrencyIsoCode} currency-display-as="code">
+                            </lightning-formatted-number>
+                        </b>
+                        <b if:false={currentContract.Total_Late_Charges_Due__c}>
+                            <span class="font">{currentContract.CurrencyIsoCode} 0,00</span>
+                        </b>
+                        <br>
+                        <lightning-formatted-text  class="slds-m-bottom_medium" value={label.totalLateChargesDueLabel}>
+                        </lightning-formatted-text>
+                            
+                    </div>
+                
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12"> 
+                    <div class="statusIndicator" if:true={isAutoPayEnrolled}>
+                        <div style="display: flex;align-items: right;">
+                            <span><img src={autoPayEnrolledReference} alt="Auto Pay" class="image" width="25" height="25" /></span>
+                            <lightning-formatted-text class="font2 slds-p-left_x-small" value={label.autoPayEnrolledLabel} style="font-weight: 700;"></lightning-formatted-text>
+                        </div>
+                    </div>
+                    <div class="statusIndicator" if:true={isPastDue}>
+                        <div style="display: flex;align-items: right;">
+                            <span style="margin-top: 0.25em;"><img src={pastDueLogoReference} alt="Past Due" class="image" width="25" height="25" /></span>
+                            <lightning-formatted-text class="font slds-p-left_x-small" value={label.pastDueLabel} style="font-weight: 700;"></lightning-formatted-text>
+                </div>
+                <!--US 26125 - RequestModification URL to be displayed without considering past due status-->
+                </div>
+                        <a if:true={isRequestModificationURL} class="buttonreqestpaymentmodificationLink" style="display: block;" onclick={handleGotoPaymentModification} href="#">{label.requestPaymentModificationLabel}</a>
+                </div>
+            </template>
+
+
+    </div>
+</template>

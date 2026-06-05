@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NEUR_Past_Due_Payment_Made_30</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6</booleanFilter>
+    <columns>CCAN__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Collection_Status__c</columns>
+    <columns>Total_Rental_Past_Due__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Last_Collection_Call_Date__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Cust_Number_of_Contracts__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Total_Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Past_Due_Total__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Collection_Status__c</field>
+        <operation>equals</operation>
+        <value>Payment Made</value>
+    </filters>
+    <filters>
+        <field>Collection_Payment_Date__c</field>
+        <operation>lessOrEqual</operation>
+        <value>TODAY</value>
+    </filters>
+    <filters>
+        <field>Total__c</field>
+        <operation>equals</operation>
+        <value>USD 0</value>
+    </filters>
+    <label>NEUR Past Due Payment Made 30+</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>NorthernEurope</group>
+        <roleAndSubordinates>NEBC_MD_Managing_Director</roleAndSubordinates>
+        <roleAndSubordinates>NEURCustomerServiceManager</roleAndSubordinates>
+    </sharedTo>
+</ListView>

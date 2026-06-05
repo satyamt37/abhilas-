@@ -1,0 +1,16 @@
+<template>
+	<template if:true={isReport}>
+		<a href={hrefdata} target="_self" onclick={exportData} onkeypress={exportData} tabindex="0">
+			<img src={ExcelDownload} style="width:40%;" />
+		</a>
+	</template>
+	<template if:false={isReport}>
+		<template if:true={hasData}>
+			<div class="slds-clearfix">
+				<div class="slds-float_right">
+					<a href={hrefdata} target="_self" onclick={exportData} onkeypress={exportData} tabindex="0">{exportToSpreadsheet}  <lightning-icon icon-name="doctype:gsheet" alternative-text={exportToSpreadsheet} title={exportToSpreadsheet} size="small" class="slds-m-left_x-small"></lightning-icon></a>
+			  </div>
+			</div>
+		</template>
+	</template>
+</template>

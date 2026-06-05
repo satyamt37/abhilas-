@@ -1,0 +1,63 @@
+<messaging:emailTemplate subject="New Claim Created" recipientType="User" relatedToType="Claim">
+   <messaging:htmlEmailBody >
+      <html>
+         <head>
+            <style>
+               body {
+               font-family: Arial, sans-serif;
+               background-color: #ffffff;
+               margin: 0;
+               padding: 0;
+               }
+               p {
+               font-size: 14px;
+               color: #333;
+               line-height: 1.5;
+               }
+               #tableStyle {
+               width: 100%;
+               border-collapse: collapse;
+               margin-top: 20px;
+               }
+               #tableStyle th {
+               background-color: #003366;
+               color: #FFFFFF;
+               font-size: 14px;
+               font-weight: bold;
+               text-align: center;
+               padding: 10px;
+               border: 1px solid #ddd;
+               }
+               #tableStyle td {
+               border: 1px solid #ddd;
+               padding: 8px;
+               font-size: 14px;
+               text-align: left;
+               background-color: #f9f9f9;
+               }
+               #tableStyle tr:nth-child(even) {
+               background-color: #f2f2f2;
+               }
+               #tableStyle tr:hover {
+               background-color: #ddd;
+               }
+            </style>
+         </head>
+         <body>
+            <p>Dear User,</p>
+            <p>We would like to inform you that claim record(s) have been updated by the dealer. Below are the details of the claim(s):</p>
+            <table id="tableStyle">
+               <tr>
+                  <th>Service Claim Number</th>
+                  <th>Dealer Claim Number</th>
+                  <th>Dealer Code</th>
+               </tr>
+               [TABLE_CONTENT]
+            </table>
+            <p>If you have any questions or need further assistance, please do not hesitate to contact us.</p>
+            <p>Best Regards,</p>
+            <p>Administrator</p>
+         </body>
+      </html>
+   </messaging:htmlEmailBody>
+</messaging:emailTemplate>

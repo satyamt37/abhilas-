@@ -1,0 +1,36 @@
+<messaging:emailTemplate subject="{!$Label.GC_OCA_Dealer_Email_Subject}" language="{!relatedTo.OCA_Locale__c}" recipientType="User" relatedToType="Online_Credit_Application__c">
+    <messaging:HtmlEmailBody >
+
+        <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180801-53400-21045 " style="width:100%;height:Auto"/>
+        <p>{!$Label.GC_OCA_Greeting} <b>{!relatedTo.Dealer__c}</b>,</p>
+
+        <p>
+            <b>{!relatedTo.Account_Name__c}</b> {!$Label.GC_OCA_Dealer_Email_P1}
+        </p>
+        
+        <p>
+            {!$Label.GC_OCA_Dealer_Email_P2}
+        </p>
+        <p>
+            <ul>
+                <li>{!$Label.GC_OCA_Dealer_Email_Business_Name}: <b>{!relatedTo.Account_Name__c}</b></li>
+                <li>{!$Label.GC_OCA_Dealer_Email_Primary_Contact}: <b>{!relatedTo.Primary_Contact_Name__c}</b></li>
+                <li>{!$Label.GC_OCA_Dealer_Email_Is_Primary} <b><apex:outputText value="{!IF(relatedTo.Are_you_oca_owner__c,$Label.GC_OCA_YES,$Label.GC_OCA_NO)}"/></b></li>
+                <li>{!$Label.GC_OCA_Dealer_Email_Equipment}: <b>{!relatedTo.Product_Family__c} {!relatedTo.Equipment_Model__c}</b></li>
+                <li>{!$Label.GC_OCA_Dealer_Email_Dealer_Contact} <b><apex:outputText value="{!IF(relatedTo.Dealer_Contact__c,$Label.GC_OCA_YES,$Label.GC_OCA_NO)}"/></b></li>
+                <li>{!$Label.GC_OCA_Dealer_Email_Dealer_Salesperson}: <b>{!relatedTo.Dealer_Salesperson__c}</b></li>
+                <li>{!$Label.GC_OCA_Dealer_Email_Submitted_Date}: <b><apex:outputtext value="{0, date, short}">
+                                                                        <apex:param value="{!TODAY()}"></apex:param>
+                                                                     </apex:outputtext></b></li>
+            </ul>
+        </p>
+        
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_Dealer_Email_P3}"  escape="false"/>
+        </p>
+        
+
+        <c:GC_MCF_Email_Footer />
+
+    </messaging:HtmlEmailBody>
+</messaging:emailTemplate>

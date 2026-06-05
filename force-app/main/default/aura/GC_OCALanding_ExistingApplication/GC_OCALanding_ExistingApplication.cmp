@@ -1,0 +1,479 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    7/30/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 7/30/18     dbacher          
+ -->
+ <aura:component description="GC_OCALanding_ExistingApplication"  
+                 implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId,force:hasSObjectName" 
+                 access="global" 
+                 controller="GC_OCALandingController">
+    
+    <aura:attribute name="user" type="User"/>
+    <aura:attribute name="onlineCreditApp" type="Online_Credit_Application__c"/>
+    <aura:attribute name="owners" type="List" />
+  
+    <aura:attribute name="isOwner" type="Boolean" access="private"/>
+    <aura:attribute name="columns" type="List" access="private"/>
+    <aura:attribute name="coOwners" type="List" access="private"/>
+    <aura:attribute name="tagline" type="String" access="private" default=""/>
+    <aura:attribute name="tagline1" type="String" access="private" default=""/>
+    <aura:attribute name="tagline2" type="String" access="private" default=""/>
+    <aura:attribute name="subtagline" type="String" access="private" default=""/>
+    
+    <aura:attribute name="icon" type="String" access="private"/>
+    <aura:attribute name="status" type="String" access="private"/>
+    <aura:attribute name="buttonLabel" type="String" access="private"/>
+    <aura:attribute name="buttonVariant" type="String" access="private"/>
+    <aura:attribute name="buttonURL" type="String" access="private"/>
+    <aura:attribute name="closeModal" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="closeResendModal" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="isSpinner" type="Boolean" default="false"/>
+    <aura:attribute name="disablePrint" type="Boolean" default="true"/>
+    <aura:attribute name="progressTitle" type="String"/>
+    <aura:attribute name="progressStepper" type="List" default="[]"/>
+    <aura:attribute name="progressPercentage" type="Integer" default="0"/>
+    <aura:attribute name="currentStep" type="String" />
+    <aura:attribute name="savingForm" type="Boolean" default="false"/>
+    <aura:attribute name="currentIndex" type="Integer" default="0"/>
+    <aura:attribute name="totalSteps" type="Integer" default="0"/>
+    <aura:attribute name="currentApplicationStepCount" type="Integer" />
+    <aura:attribute name="currentApplicationStep" type="String" />
+    <aura:attribute name="resendEmailOwner" type="Online_Credit_Application_Owner__c"/>
+    <aura:attribute name="hasCatCard" type="Boolean" default="false"/><!--for cat card-->
+    <aura:attribute name="hasOCADual" type="Boolean" default="false"/>
+    <aura:attribute name="dualEnabled" type="Boolean" default="false"/>
+     <aura:attribute name="dualDesignTrue" type="Boolean" default="false"/>
+
+
+    <aura:attribute name="dateLastModifiedFormat" type="String" access="private"/><!--for date format-->
+    <aura:attribute name="LastDateLabelForTable" type="String" access="private"/>
+   <aura:attribute name="showSearchComponent" type="String" access="private" default="false"/>
+   <aura:attribute name="cardDecisionDateparam" type="Datetime" access="private" default="false"/>
+   <aura:attribute name="isVisible" type="Boolean" access="private" default="false"/>
+   
+   <aura:attribute name="applicantNameParam" type="String" access="private" default=""/>
+   <aura:attribute name="showCardView30Days" type="String" access="private" default="No"/>
+   <aura:attribute name="postalCodeParam" type="String" access="private" default=""/>
+   <aura:attribute name="cardExpDateParam" type="String" access="private" default=""/>
+   <aura:attribute name="cardNameParam" type="String" access="private" default=""/> 
+   <aura:attribute name="statusParam" type="String" access="private" default=""/>
+   <aura:attribute name="ocaLocale" type="String" access="private" default=""/>
+   <aura:attribute name="DisplayPrintAppButton" type="String" access="private" default="false"/>
+     
+      
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.onlineCreditApp}" action="{!c.doInit}"/>
+    <!--<aura:handler name="change" value="{!v.owners}" action="{!c.checkCoOwners}"/>-->
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    <aura:handler name="rowsEdited" event="c:GC_CC_TableSaveEvent" action="{!c.handleRowAction}"/>
+    <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.openEmailModal}"/>
+    <aura:handler name="tableRowAction" event="c:GC_OCA_CoApp_Table_RowEvent" action="{!c.openEmailModal}"/>
+    <aura:attribute name="isMexico" type="Boolean" default="false" />
+    <aura:attribute name="isDecisioned" type="Boolean" default="false" />
+    <aura:attribute name="formattedText" type="String"/>
+       
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+ 
+    <aura:if isTrue = "{!and(v.dualEnabled == true,v.dualDesignTrue == true)}">
+        <aura:if isTrue="{!v.ocaLocale == 'en_US'}">
+       <lightning:button label="{!$Label.c.GC_OCA_Start_New_Application}"
+                  variant="brand" 
+                  onclick="{!c.changeStatusOldOcaDual}"
+                  class="slds-float_right " />
+        </aura:if>
+        <aura:if isTrue="{!or(v.hasOCADual == true, and(v.hasCatCard == false, v.hasOCADual == false))}"> 
+        <c:gc_oca_EquipmentFinancingLanding currentOCA="{!v.onlineCreditApp}" user="{!v.user}" coOwners="{!v.coOwners}"></c:gc_oca_EquipmentFinancingLanding> 
+        </aura:if>
+        <aura:if isTrue="{!or(v.hasOCADual == true, v.hasCatCard == true)}"> 
+            <c:gc_oca_CatCardLanding currentOCA="{!v.onlineCreditApp}" user="{!v.user}" coOwners="{!v.coOwners}"></c:gc_oca_CatCardLanding> 
+        </aura:if>
+      <aura:set attribute="else">
+       <div class="slds-align_absolute-left slds-p-bottom_medium">
+            <div class="slds-col slds-size_7-of-5 slds-grid">
+            <div class="slds-col slds-p-bottom_medium ">
+                <h1 class="slds-text-heading_medium slds-text-align_absolute-left" style="font-family: Arial, sans-serif !important">{!$Label.c.GC_CreditApplications}</h1>
+            </div>
+
+     <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-m-top_large slds-text-align_right">	
+        <aura:if isTrue="{!(v.isVisible)}"> 
+           <aura:if isTrue="{!and(v.hasCatCard , v.showCardView30Days =='Yes')}"> 
+                <aura:if isTrue="{!(v.cardNameParam != '')}"> 
+                    <aura:if isTrue="{!(v.statusParam == 'Approved with Conditions' || v.statusParam == 'Approved')}">
+                   		<lightning:button variant="brand"  label="{!$Label.c.GC_OCA_View_Card_Info_Button}"
+                         onclick="{! c.callCardPage }" class="size-button buttonCap " />  <br/>
+                          <c:cardModal aura:id="childLwc" cardName="{!v.cardNameParam}" cardExpDate="{!v.cardExpDateParam}" postalCode="{!v.postalCodeParam}"  applicantName ="{!v.applicantNameParam}"/>
+                    </aura:if>                                                                                                                                                                            </aura:if> 
+                 </aura:if> 
+           </aura:if>  
+     </div> 
+                
+        
+                                   
+      <!--     <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-text-align_right">	
+            			   <lightning:button variant="brand"  label="View Card Info"
+                                             onclick="{! c.callCardPage }" class="size-button buttonCap" />  
+                          <c:cardModal aura:id="childLwc" cardName='1234456712315423' cardExpDate="12/12" postalCode="234324"  applicantName ="John Doe Christ"/>             
+                        
+                </div>-->
+            
+            </div> 
+                  
+
+               <!-- <lightning:button label="{!$Label.c.GC_OCA_Contact_Us}" aura:id="contact"
+                                  onclick="{!c.goToContactUs}" variant="neutral"
+                                  class="slds-m-bottom_xx-small"/>  -->
+                
+
+                
+                
+            
+       <aura:if isTrue="{!v.hasCatCard}">
+            <div class="slds-col slds-size_7-of-5 slds-grid">
+           
+            <div class="slds-col slds-p-bottom_medium ">
+          <h2>
+                        <dl style="width:100%" class="{! $Browser.isPhone ? 'slds-wrap' : 'slds-list_horizontal slds-wrap'}">
+                            <dt class="slds-item_label" style="font-family: Arial, sans-serif !important;font-size:10pt;font-weight:bold;"
+                                title="{!$Label.c.GC_ReferenceNumLabel}">{!$Label.c.GC_CA_ReferenceNumLabel}</dt>
+                            <dd class="slds-item_detail" style="font-family: Arial, sans-serif !important;font-size:10pt;"
+                                title="{!v.onlineCreditApp.Name}">{!v.onlineCreditApp.Name}</dd>
+                            <br/>
+                            <dt class="slds-item_label" style="font-family: Arial, sans-serif !important;font-size:10pt;font-weight:bold;"
+                                title="{!$Label.c.GC_LastSavedLabel}">{!$Label.c.GC_CA_LastSavedLabel}</dt>
+                            <dd class="slds-item_detail" style="font-family: Arial, sans-serif !important;font-size:10pt;">
+                                {!v.dateLastModifiedFormat}
+                             </dd>
+                    </dl>
+              </h2>
+                </div>
+                <!--Added to display Print App Button based on OCA status-->
+                <aura:if isTrue="{!v.DisplayPrintAppButton}">
+               <div class="buttonSpace slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-text-align_right">	
+                    <lightning:button label="{!$Label.c.GC_OCA_Print_App_Button}" aura:id="contact"
+                                  onclick="{!c.printApp}" variant="brand-outline"
+                                  class="size-button buttonCap "/>
+                </div>
+                <aura:set attribute="else"><div class="buttonSpace slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-text-align_right"></div></aura:set>
+                </aura:if>
+         
+        </div>  
+            <aura:set attribute="else">
+            <div class="slds-col slds-size_7-of-5 slds-grid">
+           
+            <div class="slds-col slds-p-bottom_medium ">
+          <h2>
+                    <dl style="width:100%" class="{! $Browser.isPhone ? 'slds-wrap' : 'slds-list_horizontal slds-wrap'}">
+                        <dt class="slds-item_label" style="font-family: Arial, sans-serif !important;"
+                            title="{!$Label.c.GC_ReferenceNumLabel}">{!$Label.c.GC_ReferenceNumLabel}</dt>
+                        <dd class="slds-item_detail" style="font-family: Arial, sans-serif !important;"
+                            title="{!v.onlineCreditApp.Name}">{!v.onlineCreditApp.Name}</dd>
+                        <br/>
+                        <dt class="slds-item_label" style="font-family: Arial, sans-serif !important;font-size:10pt;"
+                            title="{!$Label.c.GC_LastSavedLabel}">{!$Label.c.GC_LastSavedLabel}</dt>
+                        <dd class="slds-item_detail" style="font-family: Arial, sans-serif !important;font-size:10pt;">
+                            <lightning:formattedDateTime value="{!v.onlineCreditApp.LastModifiedDate}"
+                                                         year="numeric" month="numeric" day="numeric"/>
+                        </dd>
+                    </dl>
+              </h2>
+                </div>
+                
+                <!--Added to display Print App Button based on OCA status-->
+                       <aura:if isTrue="{!v.DisplayPrintAppButton}">
+                      <div class="buttonSpace slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-text-align_right">	
+                    <lightning:button label="{!$Label.c.GC_OCA_Print_App_Button}" aura:id="contact"
+                                  onclick="{!c.printApp}" variant="brand-outline"
+                                  class="size-button buttonCap "/>
+                </div>
+                  <aura:set attribute="else"><div class="buttonSpace slds-col slds-size_1-of-2 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-text-align_right"></div></aura:set>
+                </aura:if>
+         
+        </div>  	
+        </aura:set>
+        </aura:if>
+    </div>
+    
+    <div class="slds-align_absolute-left slds-p-bottom_small ">
+        <article class="slds-card">
+            <!--<lightning:layout class=" slds-border_bottom slds-p-left_small" multipleRows="false">-->
+            <div class="slds-p-horizontal_large slds-p-vertical_large">    
+                <c:GC_CC_Progress_Stepper_Horizontal
+                                                     progressStatus="{!v.ocaRegistration.Status__c}"
+                                                     currentStep="{!v.currentStep}"
+                                                     progressStepper="{!v.progressStepper}"
+                                                     progressPercentage="{!v.progressPercentage}"/>
+            </div>
+            <aura:if isTrue="{!v.onlineCreditApp.Status__c == 'Primary Application'}"> 
+                <div class="slds-p-horizontal_large slds-p-bottom_large ">
+                    <table border="1" >
+                        <tr>
+                            <th class="slds-text-align_center slds-text-heading_x_small">{!$Label.c.GC_OCA_Landing_Current_Progress}</th>
+                            <th class="slds-text-align_center slds-text-heading_x_small">{!$Label.c.GC_OCA_Landing_Action}</th>
+                            <th class="slds-text-align_center slds-text-heading_x_small">{!v.LastDateLabelForTable}</th>      
+                          <!--  <th class="slds-text-align_center slds-text-heading_x_small">{!$Label.c.GC_LastSavedLabel}</th>  -->                        
+                        </tr>
+                        <tr>
+                            <td class="slds-text-align_center slds-text-body_x_small">{!v.currentApplicationStep}</td>
+                            <!--<td class="slds-text-align_center slds-text-body_x_small">{!$Label.c.GC_OCA_Landing_Step}&nbsp;{!v.currentApplicationStepCount}: {!v.currentApplicationStep}</td> -->
+                            
+                            
+                            <!--   <td class="slds-text-align_center slds-text-body_x_small"><a href="{!$Label.c.GC_OCA_Application_Link}">{!$Label.c.GC_OCA_Land_Continue}</a></td>-->
+                            <aura:if isTrue="{!v.hasCatCard}">                         
+                                <td class="slds-text-align_center slds-text-body_x_small"><a id ="continueBtn" aura:id="continueBtn" onclick="{!c.continueApplication}" >{!$Label.c.GC_OCA_Land_Continue}</a></td>
+                                 <td class="slds-text-align_center slds-text-body_x_small"> {!v.dateLastModifiedFormat}</td>
+                            <aura:set attribute="else">
+                                  <td class="slds-text-align_center slds-text-body_x_small"><a onclick="{!c.continueApplication}">{!$Label.c.GC_OCA_Land_Continue}</a></td>
+                            <td class="slds-text-align_center slds-text-body_x_small"><lightning:formattedDateTime value="{!v.onlineCreditApp.LastModifiedDate}" year="numeric" month="numeric" day="numeric"/></td>
+                        
+                     
+                            </aura:set>
+                            </aura:if>                                                                                 
+                        </tr>
+                    </table>
+                </div>
+            </aura:if>
+            
+            <!-- Re-pushing this uncommneted code to replace commneted code under Bug Bounty -->
+             <aura:if isTrue="{!v.onlineCreditApp.Status__c == 'Waiting on Co-Applicants'}">
+                <c:GC_OCA_CoApp_Table onlineCreditApp="{!v.onlineCreditApp}" coOwners="{!v.coOwners}"></c:GC_OCA_CoApp_Table>
+             </aura:if>
+            <!--<lightning:layoutItem padding="around-small">
+     <h3 class="slds-tile__title slds-text-heading_medium slds-text-title_caps">{!v.status}</h3>
+     <div class="slds-tile__detail">
+      <dl class="{! $Browser.isPhone ? 'slds-wrap' : 'slds-list_horizontal slds-wrap'}">
+       <dt class="slds-item_label"
+           title="{!$Label.c.GC_ReferenceNumLabel}">{!$Label.c.GC_ReferenceNumLabel}</dt>
+       <dd class="slds-item_detail"
+           title="{!v.onlineCreditApp.Name}">{!v.onlineCreditApp.Name}</dd>
+
+       <aura:if
+         isTrue="{!v.onlineCreditApp.Status__c == 'In Progress' || v.onlineCreditApp.Status__c == 'Pending Validation'}">
+        <dt class="slds-item_label"
+            title="{!$Label.c.GC_LastSavedLabel}">{!$Label.c.GC_LastSavedLabel}</dt>
+        <dd class="slds-item_detail">
+         <lightning:formattedDateTime value="{!v.onlineCreditApp.LastModifiedDate}"
+                                      year="numeric" month="numeric" day="numeric"/>
+        </dd>
+
+        <aura:set attribute="else">
+         <dt class="slds-item_label"
+             title="{!$Label.c.GC_AmountLabel}">{!$Label.c.GC_AmountLabel}</dt>
+         <dd class="slds-item_detail" title="{!v.onlineCreditApp.Credit_Amount__c}">
+          <lightning:formattedNumber value="{!v.onlineCreditApp.Credit_Amount__c}"
+                                     style="currency"/>
+         </dd>
+        </aura:set>
+       </aura:if>
+      </dl>
+     </div>
+    </lightning:layoutItem>
+    
+    <lightning:layoutItem padding="around-small" class="slds-align_absolute-center">
+     <lightning:button class="large"
+                       variant="{! if(v.onlineCreditApp.Status__c == 'Expired' || v.onlineCreditApp.Status__c == 'Declined', 'neutral', 'brand' )}"
+                       aura:id="navButton"
+                       title="{!v.buttonLabel}"
+                       label="{!v.buttonLabel}"
+                       value="{!v.buttonURL}"
+                       onclick="{!c.navigate}"
+     />
+    </lightning:layoutItem>-->
+            <!--</lightning:layout>-->
+             <!--   <aura:if isTrue="{!v.ocaLocale == 'en_US'}"> -->
+            <lightning:layout class=" slds-border_top slds-p-left_small" multipleRows="true">
+                
+                <div class="slds-p-horizontal_large slds-p-vertical_large">
+                    <div class="slds-text-heading_small">
+                     {!v.status}
+                    </div>
+                    <br></br>
+                    <div class="slds-text-body_small">
+                         <!--Separated the label for mexico due to additional requirment of the text + text with link and onclick functionality US:48868 -->
+                        <aura:if isTrue="{!and(v.isMexico == true,v.isDecisioned == true)}"> 
+                            <lightning:formattedRichText value="{!v.tagline}"/><a href="javascript:void(0);" onclick="{!c.callCardPage}">&nbsp;{!v.tagline1}</a>&nbsp;<lightning:formattedRichText value="{!v.tagline2}"/>
+                            <aura:set attribute="else"> 
+                        <lightning:formattedRichText value="{!v.tagline}"/>
+                        </aura:set>
+                        </aura:if>
+                    </div>
+                    <br></br>
+                    <div class="slds-text-body_small"> 
+                       <lightning:formattedRichText value="{!v.subtagline}"/>
+                    </div>
+                
+                </div>
+            </lightning:layout>
+       <!-- </aura:if> -->  
+
+        <!--  <aura:if isTrue="{!v.ocaLocale == 'en_CA'}"> 
+            <lightning:layout class=" slds-border_top slds-p-left_small" multipleRows="true">
+                
+                <div class="slds-p-horizontal_large slds-p-vertical_large">
+                    <div class="slds-text-heading_small">
+                     {!v.status}
+                    </div>
+                    <br></br>
+                    <div class="slds-text-body_small"> 
+                        <lightning:formattedRichText value="{!v.tagline}"/> &nbsp; <a><lightning:formattedRichText onclick="{!c.callCardPage}" value="{!v.tagline1}" /></a> &nbsp;  <lightning:formattedRichText value="{!v.tagline2}"/>
+                        <c:cardModal aura:id="childLwc" cardName="{!v.cardNameParam}" cardExpDate="{!v.cardExpDateParam}" postalCode="{!v.postalCodeParam}"  applicantName ="{!v.applicantNameParam}"/>
+                    </div>
+                    <br></br>
+                    <div class="slds-text-body_small"> 
+                       <lightning:formattedRichText value="{!v.subtagline}"/>
+                    </div>
+                </div>
+            </lightning:layout>
+           </aura:if> -->
+        </article>
+        
+    </div>
+    <!--
+ <aura:if isTrue="{! v.isOwner &amp;&amp; !empty(v.coOwners) &amp;&amp; (v.onlineCreditApp.Status__c == 'Submitted' || v.onlineCreditApp.Status__c == 'Pending Validation')}">
+  <div class="slds-align_absolute-center slds-p-bottom_medium slds-p-horizontal_xx-large">
+   <c:GC_CC_DataTable
+    ShowSearch="false"
+    ShowPagination="false"
+    ShowTitle="false"
+    Title=""
+    Page="0"
+    Pages="1"
+    PerPageUpdate=""
+    PaginationList=""
+    Total="{!v.coOwners.size}"
+    IsLoading="false"
+    Columns="{!v.columns}"
+    Data="{!v.coOwners}"/>
+  </div>
+ </aura:if>-->
+    
+    <!--<aura:if isTrue="{! v.isOwner &amp;&amp; v.onlineCreditApp.Status__c == 'In Progress'}">
+  <div class="slds-align_absolute-center slds-p-bottom_small">
+   <span>
+    <div class="slds-text-align_center"><strong>{!$Label.c.GC_OCALand_ApplicationCancelationNotification}</strong></div>
+    <div class="slds-text-align_center">
+     {!$Label.c.GC_OCALand_CancelApplication1}
+     &nbsp;<a id="cancelBtn" aura:id="cancelBtn" onclick="{!c.openModal}">{!$Label.c.GC_ClickHere}</a>&nbsp;
+     {!$Label.c.GC_OCALand_CancelApplication2}
+    </div>
+   </span>
+  </div>
+ </aura:if>-->
+    <!--<aura:if isTrue="{! !v.isOwner &amp;&amp; v.onlineCreditApp.Status__c == 'In Progress'}">
+  <div class="slds-align_absolute-center slds-p-bottom_small">
+   <span>
+    <div class="slds-text-align_center"><strong>{!$Label.c.GC_OCALand_ApplicationCancelationNotification}</strong></div>
+   </span>
+  </div>
+ </aura:if>-->
+    
+ <!--   <aura:if isTrue="{! v.isOwner &amp;&amp; (v.onlineCreditApp.Status__c == 'Submitted' || v.onlineCreditApp.Status__c == 'Approved' || v.onlineCreditApp.Status__c == 'Expired' || v.onlineCreditApp.Status__c == 'Declined')}">
+  <div class="slds-align_absolute-center slds-p-bottom_small">
+   <span>
+                <h3 class="slds-text-align_center slds-text-title_caps slds-text-heading_small">{!$Label.c.GC_OCALand_InterestedInFinancing}</h3>
+    <div class="slds-text-align_center">{!$Label.c.GC_OCALand_NewApplicationCopy}</div>
+   </span>
+  </div>
+  <div class="slds-align_absolute-center">
+   <lightning:button class="large" variant="brand"
+                     aura:id="newApplicationButton"
+                     title="{!$Label.c.GC_OCALand_NewApplicationBtn}"
+                     label="{!$Label.c.GC_OCALand_NewApplicationBtn}"
+                     value="/gc-online-credit-application"
+                     onclick="{!c.navigate}"
+   />
+  </div>
+ </aura:if>-->
+
+ <!--///////////////////////////////
+ <div class="slds-align_absolute-center slds-p-bottom_small">
+    <span>
+                 <h3 class="slds-text-align_center slds-text-title_caps slds-text-heading_small">{!$Label.c.GC_OCALand_InterestedInFinancing}</h3>
+     <div class="slds-text-align_center">{!$Label.c.GC_OCALand_NewApplicationCopy}</div>
+    </span>
+   </div>
+   <div class="slds-align_absolute-center">
+    <lightning:button class="large" variant="brand"
+                      aura:id="newApplicationButton"
+                      title="{!$Label.c.GC_OCALand_NewApplicationBtn}"
+                      label="{!$Label.c.GC_OCALand_NewApplicationBtn}"
+                      value="/gc-online-credit-application"
+                      onclick="{!c.navigate}"
+    />
+   </div>
+    -->
+    <aura:if isTrue="{!v.onlineCreditApp.Status__c != 'Expired' &amp;&amp; v.onlineCreditApp.Status__c != 'Declined'}">
+        <div class="slds-align_absolute-center slds-p-bottom_small">
+            <span>
+                <!--added  f0r 42899 -->
+                <aura:if isTrue = "{!v.dualEnabled}">
+                  
+                    <div class="slds-text-align_center textPadding">{!$Label.c.GC_OCA_Please}
+                    &nbsp;<a id="cancelBtn" aura:id="cancelBtn" onclick="{!c.changeStatusOldOcaDual}">{!$Label.c.GC_ClickHere}</a>&nbsp;
+                    {!$Label.c.GC_OCA_Start_New_OCA}</div>
+                 
+                    </aura:if>
+                <div class="slds-text-align_center"><strong>{!$Label.c.GC_OCALand_ApplicationCancelationNotification}</strong></div>
+                <div class="slds-text-align_center">
+                    {!$Label.c.GC_OCALand_CancelApplication1}
+                    &nbsp;<a id="cancelBtn" aura:id="cancelBtn" onclick="{!c.openModal}">{!$Label.c.GC_ClickHere}</a>&nbsp;
+                    {!$Label.c.GC_OCALand_CancelApplication2}
+                </div>
+            </span>
+        </div>
+    </aura:if>
+    
+    <!-- MODAL definition -->
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="{! 'slds-modal ' + if(v.closeModal, 'slds-fade-in-open','')}">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{!$Label.c.GC_OCALand_Delete_Application_Title}</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                {!$Label.c.GC_OCALand_Delete_Application}
+                
+            </div>
+            <footer class="slds-modal__footer">
+                <lightning:button label="{!$Label.c.GC_OCALand_Take_Me_Back}" class="slds-button buttonCap" onclick="{!c.closeModal}"/>
+                <lightning:button label="{!$Label.c.GC_OCALand_Delete_Confirmation}" variant="brand" 	class="slds-button slds-button_brand" onclick="{!c.deleteOnlineCreditApp}"/>
+            </footer>
+        </div>
+    </section>
+    <div class="{! 'slds-backdrop ' + if(v.closeModal, 'slds-backdrop_open','')}"></div>
+    
+    <aura:if isTrue="{!v.onlineCreditApp.Status__c == 'Waiting on Co-Applicants'}">
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true" aria-describedby="modal-content-id-2" class="{! 'slds-modal ' + if(v.closeResendModal, 'slds-fade-in-open','')}">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">{!$Label.c.GC_OCALand_ResendEmail}?</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1" varaint="brand-outline">
+                    <p>
+                        {!$Label.c.GC_OCALand_ConfirmResendEmail}
+                    </p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button buttonCap slds-button_outline-brand" onclick="{!c.closeResendModalFunc}">
+                        {!$Label.c.GP_No}
+                    </button>
+                    <button class="slds-button buttonCap slds-button_brand" onclick="{!c.resendEmail}">
+                        {!$Label.c.GP_Yes}
+                    </button>
+                </footer>				
+            </div>
+        </section>
+        <div class="{! 'slds-backdrop ' + if(v.closeResendModal, 'slds-backdrop_open','')}"></div>
+     
+    </aura:if>
+        </aura:set>
+     </aura:if>
+     
+</aura:component>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Days_Pending__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( NOT(OR(ISPICKVAL(Deal_Status__c, &quot;Funded&quot;),ISPICKVAL(Deal_Status__c, &quot;Dead&quot;))), NOW()- Deal_Received_Date__c, Funding_Date__c - Deal_Received_Date__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Days Pending</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

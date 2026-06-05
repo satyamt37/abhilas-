@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Competitor_country_is_required</fullName>
+    <active>true</active>
+    <errorConditionFormula>And( RecordType.Name = &quot;Competitor Account Type&quot; ,NOT(ISPICKVAL(Competitor_Region__c, &quot;Global&quot;)), 
+ISPICKVAL(Competitor_Industry__c, &quot;Machine&quot;), 
+ISPICKVAL(Competitor_Country__c,&quot;&quot;) 
+)</errorConditionFormula>
+    <errorDisplayField>Competitor_Country__c</errorDisplayField>
+    <errorMessage>Please enter a Competitor Country.</errorMessage>
+</ValidationRule>

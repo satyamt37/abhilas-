@@ -1,0 +1,123 @@
+<div class="modal-dialog" id="editAccPopup">
+	<div class="modal-content cat-finQuote width550">
+		<div class="modal-header">
+			<button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+				&times;
+			</button>
+			<div class="modal-title" id="myModalLabel">
+				<%-bundle.lbleditAccDetails%>
+			</div>
+		</div>
+		<div class="modal-body editaccpopup">
+			<div class="well-sm">
+				<%-bundle.lblcnfirmtxt%>
+			</div>
+			<div class="panel panel-default">
+				<div class="panel-body" > 
+					<div class="list-group cat-list-group resetMargin">
+
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+								<div class="input-group">
+									<label class="control-label input-group-addon modal_label"><%-commonbundle.lblcustomername%>*</label>
+									<input type="text" class="form-control modl_frmcntrl " name="cname" id="cname" value="<%-model.Company%>">
+									<p id="customerNameError" class="error hide"></p>
+								</div>
+							</div>
+						</div>
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+								<div class="input-group">
+									<label class="control-label input-group-addon modal_label"><%-commonbundle.lblfirstname%>*</label>
+									<input type="text" class="form-control modl_frmcntrl capitalize" name="fname" id="fname" value="<%-model.firstName%>">
+									 <p id="firstNameError" class="error hide"></p>
+								</div>
+							</div>
+						</div>
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+								<div class="input-group">
+									<label class="control-label input-group-addon modal_label"><%-commonbundle.lbllastname%>*</label>
+									<input type="text" class="form-control modl_frmcntrl capitalize" name="lname" id="lname" value="<%-model.lastName%>">
+									<p id="lastNameError" class="error hide"></p>
+									
+								</div>
+							</div>
+						</div>			
+						<div class="form-group mdl_formgrp bgWhite" >
+							<div class="controls">
+								<div class="input-group">
+									<label class="control-label input-group-addon modal_label"><%-commonbundle.lblcountry%></label>									
+									<select class="selectpicker show-tick bgWhite" data-live-search="false" name="countryList" id="country"></select>									
+								</div>
+							</div>
+						</div>
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+								<div class="input-group">
+									<label class="control-label input-group-addon modal_label"><%-commonbundle.lblAddress%></label>
+									<input type="text" class="form-control modl_frmcntrl capitalize" name="address" id="address" value="<%-model.BillingAddress%>">
+								</div>
+							</div>
+						</div>
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+								<div class="input-group">
+									<label class="control-label input-group-addon modal_label"><%-commonbundle.lblcity%></label>
+									<input type="text" class="form-control modl_frmcntrl capitalize" name="city" id="city" data-field-type="city" data-error-field="cityError" value="<%-model.billingCity%>">							
+	                   				 <p id="cityError" class="error hide"></p>
+								</div>
+							</div>
+						</div>
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+								<div class="input-group">
+									<label class="control-label input-group-addon modal_label"><%-commonbundle.lblstate%></label>
+									<input type="text" class="form-control modl_frmcntrl capitalize" name="state" id="state" value="<%-model.billingState%>"data-field-type="state" data-error-field="stateError">
+									<p id="stateError" class="error hide"></p>
+								</div>
+							</div>
+						</div>			
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+								<div class="input-group">
+									<label class="control-label input-group-addon modal_label"><%-commonbundle.lblphoneoff%></label>
+									<input type="text" class="form-control modl_frmcntrl" name="phoneOffice" id="phoneOffice" data-field-type="" value="<%-model.phone%>">
+									<p id="phoneNumberError" class="error hide"></p>
+								</div>
+							</div>
+						</div>
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+								<div class="input-group">
+									<label class="control-label input-group-addon modal_label"><%-commonbundle.lblphonemob%></label>
+									<input type="text" class="form-control modl_frmcntrl" name="phoneMob" id="phoneMob" value="<%-model.mobilePhone%>"data-field-type="">
+									<p id="mobileNumberError" class="error hide"></p>
+								</div>
+							</div>
+						</div>
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+								<div class="input-group">
+									<label class="control-label input-group-addon modal_label"><%-commonbundle.lblemailaddress%></label>
+									<input type="email" class="form-control modl_frmcntrl" name="email" id="email" value="<%-model.email%>"data-field-type="email" data-error-field="emailAddressError">
+									<p id="emailAddressError" class="error hide"></p>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>	
+			<div class="modal-footer">
+				<button type="button" class="btn new" data-dismiss="modal">
+					<%-commonbundle.btncancel%>
+				</button>
+				<button type="button" class="btn closepopup" id="saveEditedAcc">
+					<%-commonbundle.btnsave%>
+				</button>
+			</div>
+		
+	</div>
+</div>

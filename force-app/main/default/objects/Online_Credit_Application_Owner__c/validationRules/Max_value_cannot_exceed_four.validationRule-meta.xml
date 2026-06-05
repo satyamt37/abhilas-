@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Max_value_cannot_exceed_four</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+     Track_Maximum_Number_of_Attempts__c  &gt; 4,
+    AND(
+        NOT(ISBLANK(PRIORVALUE(Track_Maximum_Number_of_Attempts__c  ))),
+        Track_Maximum_Number_of_Attempts__c  &lt; PRIORVALUE(Track_Maximum_Number_of_Attempts__c  )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Track_Maximum_Number_of_Attempts__c</errorDisplayField>
+    <errorMessage>Max value can be 4 and cannot decrease from current value.</errorMessage>
+</ValidationRule>

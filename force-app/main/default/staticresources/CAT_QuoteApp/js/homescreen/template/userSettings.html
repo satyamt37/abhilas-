@@ -1,0 +1,76 @@
+<div class="height35"></div>
+<div class="cat-finQuote cat-userSettings cat-US">
+    <section class="cat-USMain">
+		<div class="cat-USHolder">
+			
+			<div class="well cat-UsrStngsHeader">
+				
+				<div class ="userMessage cat-marginBtm10"></div>
+				<div class="usersetting-navbackbutton"></div>
+			<span class="cat-dealerLogo"><img src="data:image/jpeg;base64,<%- model.dealerLogo%>" alt="Dealer Logo" onerror="$('.cat-dealerLogo').hide();"></span>
+				<div class="h1 cat-dealerName1"><%-model.firstName%> <%-model.lastName%></div>
+				<div class="cat-dealer_email"><%-model.dealerEmail%></div>
+			</div>
+			<div class="form-group usrStngs-form-group">
+                <div class="controls">
+                  <div class="input-group usrStngs-input-group">
+					<% if(model.role=="CATInternalUser"){%>
+                    <label class="control-label input-group-addon"><%-bundle.lblCatBusinessUnit%></label>
+					<% } else if(model.role=="DealerAdmin" || model.role=="DealerUser" ){ %>
+					<label class="control-label input-group-addon"><%-bundle.lblDealerName%></label>
+					<% } %>
+                    <label class="dealerName-label"><%-model.businessDivision%></label>
+                  </div>
+                </div>
+              </div>
+			  <div class="form-group usrStngs-form-group">
+                <div class="controls">
+                  <div class="input-group usrStngs-input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblphoneoff%></label>
+					                    <input type="tel" class="form-control usrStngs-form-control" placeholder="<%- bundle.presstoedit%>" name="phone-office" id="phoneOffice" value="<%-model.phone%>" data-field-type="phone-office">
+					<p id="phoneError" class="error hide"></p>
+					                 </div>
+                </div>
+              </div>
+			  <div class="form-group usrStngs-form-group">
+                <div class="controls">
+                  <div class="input-group usrStngs-input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblphonemob%></label>
+                    <input type="tel" class="form-control usrStngs-form-control" name="phone-mobile" placeholder="<%- bundle.presstoedit%>" id="phoneMobile" value="<%-model.mobilePhone%>" data-field-type="phone-mobile">
+					<p id="mobileError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+			
+			  <div class="form-group usrStngs-form-group">
+                <div class="controls">
+                  <div class="input-group usrStngs-input-group">
+                    <label class="control-label input-group-addon"><%-bundle.lblLanguage%></label>
+                    <select class="selectpicker show-tick" data-live-search="false" name="language" id="languagePicker">
+                      
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group usrStngs-form-group">
+                <div class="controls">
+                  <div class="input-group usrStngs-input-group language-margin">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblcountry%></label>
+                    <% if(model.role=="CATInternalUser"){%>
+                    <select class="selectpicker show-tick" data-live-search="false" name="country" id="countryPicker">
+                    </select>
+                    <% }else{ %>
+                    <label class="dealerName-label"><%-bundle[model.country]%></label>
+                    <% } %>
+                  </div>
+                </div>
+              </div>
+			  <div class="panel-footer navbar-fixed-bottom">
+              <div class="btn-toolbar" role="toolbar">
+                <button type="button" class="btn cat-btn-cancel" id="userSettings-cancel" ><%-commonbundle.btncancel%></button>
+                <button id="saveSettings" type="button" class="btn cat-btn-success pull-right"><%-commonbundle.btnsave%></button>
+              </div>
+            </div>	
+		</div>
+	</section>
+</div>

@@ -1,0 +1,1 @@
+define({createtemplateheader:"生成新模板",createtemplatetext:"仅有经销商管理员可生成新模板。",createtemplatebutton:"生成新模板",quotetemplate:"报价模板",quotetemplatetext:"经销商可以使用现有报价模板",equipstatus:"设备 -",btnedittemp:"编辑模板",btndeletetemp:"删除模板",lblconfirm:"确认删除本模板？",lblconfirmremove:"确认移除",lblremove:"移除项目",lblcancel:"取消"});

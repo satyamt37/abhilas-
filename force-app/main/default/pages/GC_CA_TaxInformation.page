@@ -1,0 +1,69 @@
+<!--
+ Vfpage is redirected from the GC_CA_TaxInformation lwc component to show tax letters
+-->
+
+<apex:page controller="GC_CA_TaxInformationController" action="{!generatePdf}" showheader="false" standardStylesheets="false">
+
+<div style="width:1000px;">
+    <!-- 46044 - Fix for showing Tax Information in Mobile -->
+    <apex:outputPanel rendered="{!isMobile}" id="mobile">
+        <script src="//mozilla.github.io/pdf.js/build/pdf.mjs" type="module"></script>
+        
+        <script type="module">
+          // atob() is used to convert base64 encoded PDF to binary-like data.
+          // (See also https://developer.mozilla.org/en-US/docs/Web/API/WindowBase64/
+          // Base64_encoding_and_decoding.)
+          var pdfData = atob("{!pdfBase64}");
+        
+          // Loaded via <script> tag, create shortcut to access PDF.js exports.
+          var { pdfjsLib } = globalThis;
+        
+          // The workerSrc property shall be specified.
+          pdfjsLib.GlobalWorkerOptions.workerSrc = '//mozilla.github.io/pdf.js/build/pdf.worker.mjs';
+        
+          // Using DocumentInitParameters object to load binary data.
+          var loadingTask = pdfjsLib.getDocument({data: pdfData});
+          loadingTask.promise.then(function(pdf) {
+            console.log('PDF loaded');
+        
+            // Fetch the first page
+            var pageNumber = 1;
+            pdf.getPage(pageNumber).then(function(page) {
+              console.log('Page loaded');
+        
+              var scale = 1.5;
+              var viewport = page.getViewport({scale: scale});
+        
+              // Prepare canvas using PDF page dimensions
+              var canvas = document.getElementById('the-canvas');
+              var context = canvas.getContext('2d');
+              canvas.height = viewport.height;
+              canvas.width = viewport.width;
+        
+              // Render PDF page into canvas context
+              var renderContext = {
+                canvasContext: context,
+                viewport: viewport
+              };
+              var renderTask = page.render(renderContext);
+              renderTask.promise.then(function () {
+                console.log('Page rendered');
+              });
+            });
+          }, function (reason) {
+            // PDF loading error
+            console.error(reason);
+          });
+        </script>
+        
+        
+        
+        <canvas id="the-canvas"></canvas>
+    </apex:outputPanel>    
+    <!-- 46044 - Fix for showing Tax Information in Mobile -->
+    <apex:outputPanel rendered="{!!isMobile}" id="desktop">
+    	<object data="{!'data:application/pdf;base64,'+pdfBase64}" type="application/pdf" width="1200px" height="1200px"></object>
+    </apex:outputPanel>
+
+  </div>
+</apex:page>

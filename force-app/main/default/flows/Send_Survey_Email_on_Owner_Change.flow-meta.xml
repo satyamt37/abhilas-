@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Email_to_Survey_Owner_on_Assignment</name>
+        <label>VOC__c.Send_Email_to_Survey_Owner_on_Assignment</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>VOC__c.Send_Email_to_Survey_Owner_on_Assignment</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>VOC__c.Send_Email_to_Survey_Owner_on_Assignment</nameSegment>
+    </actionCalls>
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the: Send Survey Email on Owner Change workflow rule
+Workflow rule description: &quot;</description>
+    <label>Send Survey Email on Owner Change</label>
+    <migratedFromWorkflowRuleName>Send Survey Email on Owner Change</migratedFromWorkflowRuleName>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Send_Email_to_Survey_Owner_on_Assignment</targetReference>
+        </connector>
+        <filterFormula>AND(ISCHANGED({!$Record.OwnerId}),PRIORVALUE({!$Record.OwnerId})&lt;&gt; {!$Record.OwnerId})</filterFormula>
+        <object>VOC__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

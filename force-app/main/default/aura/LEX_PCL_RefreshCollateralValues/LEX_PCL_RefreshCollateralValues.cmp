@@ -1,0 +1,172 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    8/29/18
+ - @group 
+ -
+ - @description Lightning version of PCL_List_Assets_Popup2, PCL_Getting_Collaterals vf pages
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 8/29/18     dbacher          US518
+ -->
+<aura:component description="LEX_PCL_RefreshCollateralValues" controller="LEX_PCL_RefreshCollateralController"
+                implements="force:hasRecordId">
+
+	<aura:attribute name="isSpinner" type="Boolean" default="false"/>
+	<aura:attribute name="recordId" type="String"/>
+	<aura:attribute name="contract" type="Object"/>
+	<aura:attribute name="contractSimpleRecord" type="Object"/>
+	<aura:attribute name="recordError" type="String"/>
+
+	<aura:attribute name="contractColumns" type="List" default="[]"/>
+	<aura:attribute name="activeAssets" type="List" default="[]"/>
+	<aura:attribute name="inactiveAssets" type="List" default="[]"/>
+	<aura:attribute name="manualAssets" type="List" default="[]"/>
+	<aura:attribute name="selectedAssets" type="List" default="[]"/>
+
+	<aura:attribute name="autoResultColumns" type="List" default="[]"/>
+	<aura:attribute name="manualResultColumns" type="List" default="[]"/>
+	<aura:attribute name="collateralRetrieved" type="Boolean" default="false"/>
+	<aura:attribute name="autoResultAssets" type="List" default="[]"/>
+	<aura:attribute name="manualResultAssets" type="List" default="[]"/>
+
+	<aura:handler name="change" value="{!v.contractSimpleRecord}" action="{!c.init}"/>
+
+	<aura:attribute name="showMessage" type="Boolean" default="false"/>
+	<aura:attribute name="errorMessage" type="String"/>
+	<aura:attribute name="themeCssClass" type="String" />
+	<aura:attribute name="utilityIcon" type="String"/>
+
+	<force:recordData aura:id="contractRecordLoader"
+	                  recordId="{!v.recordId}"
+	                  targetRecord="{!v.contract}"
+	                  targetFields="{!v.contractSimpleRecord}"
+	                  targetError="{!v.recordError}"
+	                  layoutType="FULL"
+	                  mode="VIEW"/>
+
+	<aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+	<aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+
+	<aura:if isTrue="{!v.isSpinner}">
+		<lightning:spinner variant="brand" size="large" alternativeText="Please Wait. Processing..."/>
+	</aura:if>
+
+	<div class="slds-card slds-p-around_small">
+
+		<aura:if isTrue="{! !v.collateralRetrieved}">
+            <!--SP ALM3026-->
+        	<lightning:button class="slds-float_right " variant="brand" label="Export CSV" title="Brand action" onclick="{! c.downloadCSV }" />
+			<h1 class="slds-text-heading_medium">
+				List of Assets of this Contract:
+			</h1> 
+            
+            
+			<div class="slds-text-title_caps">
+				Select Assets to Update the Collateral Value
+			</div>
+
+			<aura:if isTrue="{!v.showMessage}">
+				<div class="slds-region_narrow slds-is-relative">
+					<div class="{! v.themeCssClass + ' slds-notify slds-notify_toast'}" role="alert">
+						<lightning:icon iconName="{! v.utilityIcon }" size="x-small" variant="inverse" />
+						&nbsp;
+						<div class="slds-notify__content">
+							<lightning:formattedRichText value="{!v.errorMessage}"/>
+						</div>
+					</div>
+				</div>
+			</aura:if>
+
+			<c:GC_CC_ExpandableSection title="Active Assets" isExpanded="true" displayBackTopLink="false">
+				<div class="slds-p-bottom_medium">
+					<lightning:datatable
+							aura:id="activeAssetTable"
+							class="slds-max-medium-table_stacked-horizontal"
+							data="{! v.activeAssets }"
+							columns="{! v.contractColumns }"
+							keyField="Id"
+							hideCheckboxColumn="false"
+							onrowselection="{! c.handleRowSelection }"
+					/>
+				</div>
+			</c:GC_CC_ExpandableSection>
+
+			<c:GC_CC_ExpandableSection title="Inactive Assets" isExpanded="true" displayBackTopLink="false">
+				<div class="slds-p-bottom_medium">
+					<lightning:datatable
+							aura:id="inactiveAssetTable"
+							class="slds-max-medium-table_stacked-horizontal"
+							data="{! v.inactiveAssets }"
+							columns="{! v.contractColumns }"
+							keyField="Id"
+							hideCheckboxColumn="false"
+							onrowselection="{! c.handleRowSelection }"
+					/>
+				</div>
+			</c:GC_CC_ExpandableSection>
+
+			<c:GC_CC_ExpandableSection title="Selected Assets" isExpanded="true" displayBackTopLink="false">
+				<div class="slds-p-bottom_medium">
+					<lightning:datatable
+							class="slds-max-medium-table_stacked-horizontal"
+							data="{! v.selectedAssets }"
+							columns="{! v.contractColumns }"
+							keyField="Id"
+							hideCheckboxColumn="true"
+					/>
+				</div>
+			</c:GC_CC_ExpandableSection>
+
+			<c:GC_CC_ExpandableSection title="Assets Pending Collateral Values" isExpanded="true" displayBackTopLink="false">
+				<div class="slds-p-bottom_medium">
+					<lightning:datatable
+							class="slds-max-medium-table_stacked-horizontal"
+							data="{! v.manualAssets }"
+							columns="{! v.contractColumns }"
+							keyField="Id"
+							hideCheckboxColumn="true"
+					/>
+				</div>
+			</c:GC_CC_ExpandableSection>
+
+			<lightning:button variant="brand" class="slds-align_absolute-center" label="Retrieve Collateral Values" onclick="{!c.retrieveCollateral}"/>
+		</aura:if>
+
+		<aura:if isTrue="{! v.collateralRetrieved}">
+			<h1 class="slds-text-heading_medium">
+				List of Assets Confirmation
+			</h1>
+
+			<c:GC_CC_ExpandableSection title="Successful Automatic Response Collaterals" isExpanded="true" displayBackTopLink="false">
+				<div class="slds-p-bottom_medium">
+					<lightning:datatable
+							class="slds-max-medium-table_stacked-horizontal"
+							data="{! v.autoResultAssets }"
+							columns="{! v.autoResultColumns }"
+							keyField="Id"
+							hideCheckboxColumn="true"
+					/>
+				</div>
+			</c:GC_CC_ExpandableSection>
+
+			<c:GC_CC_ExpandableSection title="Successful Manual Response Collaterals" isExpanded="true" displayBackTopLink="false">
+				<div class="slds-p-bottom_medium">
+					<lightning:datatable
+							class="slds-max-medium-table_stacked-horizontal"
+							data="{! v.manualResultAssets }"
+							columns="{! v.manualResultColumns }"
+							keyField="Id"
+							hideCheckboxColumn="true"
+					/>
+				</div>
+			</c:GC_CC_ExpandableSection>
+
+			<lightning:button variant="neutral" class="slds-align_absolute-center" label="Close" onclick="{!c.closeQuickAction}"/>
+		</aura:if>
+
+	</div>
+
+</aura:component>

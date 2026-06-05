@@ -1,0 +1,75 @@
+<template>
+  <template if:true={trackSpinner}>
+    <lightning-spinner size="medium"></lightning-spinner>
+  </template>
+  <article class="slds-card">
+    <div class="filepage">
+      <!-- Header -->
+      <div class="slds-card__header slds-grid">
+        <header style="display: flex; justify-content: space-between;">
+          <div>
+            <span> {labels.GC_CPC_FileUploadTitle} </span>
+          </div>
+          <div class="hyperVinvuleSection">
+            <template if:false={isSplitProgram}>
+              <!-- <a href={downloadURL}> {labels.GC_CPC_FileUploadCertificateText} -->
+              <a href={downloadURL}> {downloadTemplateLink}
+                <lightning-icon icon-name="doctype:gsheet" size="small" onclick={downloadURL}></lightning-icon> 
+               </a>
+            </template>
+            <template if:true={isSplitProgram}>
+              <a href={splitDownloadURL}> {labels.GC_CPC_FileUploadCertificateText}
+                <lightning-icon icon-name="doctype:gsheet" size="small" onclick={splitDownloadURL}></lightning-icon> 
+               </a>
+            </template>
+          </div>
+        </header>
+      </div>
+      <!-- Card's Body -->
+      <div class="slds-card__body slds-card__body_inner" style="padding-right: 20px; padding-top: 10px;">
+        <div class="slds-form-element">
+          <div class="slds-form-element__control">
+            <input type="text" placeholder={labels.GC_CPC_FileUploadInputHelpText} class="slds-input" />
+          </div>
+        </div>
+      </div>
+      <!-- Button Section -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 20px;">
+        <div class="upload-btn-wrapper">
+            <label class="choseFileButton slds-button slds-button_outline-brand"> 
+              <span>
+                <!-- Fortify Scan - False Positive, recommends removing file upload feature or limiting file type which is already done-->
+                <input type="file" id="myfile" name="myfile" multiple accept=".xls,.xlsx" oninput={docSelected} onclick={clearPrevFiles} style="display:none">
+              </span>{labels.GC_CPC_FileUploadChooseFileButton} 
+            </label>
+          <template if:true={thereIsFile}>
+          <div class="slds-pill_container" style="border: none;">
+            <span class="slds-pill" style="border: none;">
+                <span class="slds-pill__label fileNameSpan">
+                  {fileName} 
+                </span>
+                <span class="slds-pill__label">
+                  <lightning-icon icon-name="doctype:gsheet" size="x-small" class="basic-icon"></lightning-icon> 
+                </span>
+            </span>
+            <button class="slds-button slds-button_icon slds-button_icon slds-pill__remove" style="align-items: center;" title="Remove" onclick={handleCancel}>
+              <lightning-icon icon-name="utility:close" size="x-small" class="clear-file"></lightning-icon> 
+            </button>
+          </div>
+          </template>
+        </div>
+        <!--<label class="upload-btn-wrapper"><input type="file" style="display:none">{labels.GC_CPC_FileUploadChooseFileButton}</label>-->
+        <div style="display: flex; margin-right: 56px;">
+          <button class="cancelButton slds-button slds-button_outline-brand" onclick={cancelRedirect}> {labels.GC_CPC_FileUploadBackButton} </button>
+          <button class="saveButton slds-button slds-button_brand" onclick={handleFileValidation}> {labels.GC_CPC_FileUploadSaveButton} </button>
+        </div>
+      </div>
+    </div>
+    <template if:true={showErrorDownload}>
+      <div class="export-button">
+        <lightning-button variant="base" onclick={download} label={labels.GC_CPC_FileUploadDownload} style="text-transform:capitalize" class="export-button"></lightning-button>
+        <lightning-icon icon-name="doctype:gsheet" size="small"></lightning-icon>
+      </div>
+    </template>
+  </article>
+</template>

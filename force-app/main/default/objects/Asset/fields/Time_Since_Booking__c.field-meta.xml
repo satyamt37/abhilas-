@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Time_Since_Booking__c</fullName>
+    <description>Calculates number of days since booking date. Used by VisionLink machine_shutdown_eligible field to determine if machine should be shutdown.</description>
+    <externalId>false</externalId>
+    <formula>IF (ISNULL(Contract_Number__r.Booking_Date__c), 100, 
+TODAY() - Contract_Number__r.Booking_Date__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Time Since Booking</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>3</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

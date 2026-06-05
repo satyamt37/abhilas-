@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CEA_PCL_Collateral_Value_Pending_Respons</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Potential_Credit_Loss_Amount__c</columns>
+    <columns>PCL_CV__c</columns>
+    <columns>Loss_Expectation__c</columns>
+    <columns>PCL_NI__c</columns>
+    <columns>Total_PCL_Collateral__c</columns>
+    <columns>PCL_Last_Reviewed_By__c</columns>
+    <columns>PCL_Last_Reviewed_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Contract_c__c.Unison_Contract_Record_Type</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>startsWith</operation>
+        <value>DE_C</value>
+    </filters>
+    <filters>
+        <field>Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>EUR 0</value>
+    </filters>
+    <filters>
+        <field>Assets_Pending_Valuation__c</field>
+        <operation>notEqual</operation>
+        <value>0</value>
+    </filters>
+    <label>CEA-PCL Collateral Value Pending Respons</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tax_Lease_Term_US_Dealers</fullName>
+    <columns>Contract_Number__c</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Next_Step__c</columns>
+    <columns>Syndicated__c</columns>
+    <columns>Termination_Date__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.LAST_NAME</columns>
+    <columns>LEAD.UNREAD</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Lead.Lease_Termination_Type</value>
+    </filters>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Unqualified</value>
+    </filters>
+    <filters>
+        <field>Branch_Code__c</field>
+        <operation>startsWith</operation>
+        <value>11,21,15</value>
+    </filters>
+    <filters>
+        <field>Contract_Status__c</field>
+        <operation>contains</operation>
+        <value>00,39,32,33</value>
+    </filters>
+    <filters>
+        <field>Purchase_Option_Type__c</field>
+        <operation>contains</operation>
+        <value>03</value>
+    </filters>
+    <label>Tax Lease Term - US  Dealers</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <group>SystemAdmins</group>
+        <roleAndSubordinatesInternal>NABCSalesMgr</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

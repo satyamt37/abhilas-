@@ -1,0 +1,16 @@
+<apex:page standardController="Attachment__c" >
+    <apex:form >
+	<apex:pageBlock Title="Attachment Edit">
+		<apex:pageMessages />
+		<apex:pageBlockButtons location="top" >
+			<apex:commandButton value="Save" action="{!Save}" title="Save"/>
+			<apex:commandButton value="Cancel" action="{!Cancel}" title="Cancel"/>
+		</apex:pageBlockButtons>
+		<apex:pageBlockSection columns="1">
+			<apex:outputField value="{!Attachment__c.Document_UploadedBy__c}" />
+			<apex:outputField value="{!Attachment__c.Name}" />
+			<apex:inputField value="{!Attachment__c.Description__c}" />
+		</apex:pageBlockSection>
+	</apex:pageBlock>
+    </apex:form>
+</apex:page>

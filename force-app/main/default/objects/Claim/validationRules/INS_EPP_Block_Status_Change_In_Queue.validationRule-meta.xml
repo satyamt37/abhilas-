@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INS_EPP_Block_Status_Change_In_Queue</fullName>
+    <active>true</active>
+    <description>This rule prevents users from changing the status of an EPP claim while it is still assigned to a queue. Users must first take ownership of a claim before making status updates.</description>
+    <errorConditionFormula>AND(
+   !$Setup.INS_Application_Settings__c.INS_Disable_Block_Status_Change_VR__c,
+   RecordType.DeveloperName = 
+   TRIM($CustomMetadata.INS_Application_Defaults__mdt.INS_EPP_CLM_Rec_Type_Dev_Name.INS_Short_Text_Value__c),
+   ISCHANGED(Status),
+   NOT(ISBLANK(Owner:Queue.Id))
+)</errorConditionFormula>
+    <errorMessage>You cannot change the status while the claim is assigned to a queue. Please take ownership before updating the status.</errorMessage>
+</ValidationRule>

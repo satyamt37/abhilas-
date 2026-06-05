@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stop_Date_when_Satge_is_Pending</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISBLANK(Stop_Date__c ) ,(ISPICKVAL(Interaction_Stage__c, &quot;Pending - Third Party Hold&quot;)))</errorConditionFormula>
+    <errorDisplayField>Stop_Date__c</errorDisplayField>
+    <errorMessage>Please Specify a Stop Date for the Pending Stage</errorMessage>
+</ValidationRule>

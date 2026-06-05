@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credit_Limit_Approved</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL(Status__c, &apos;Approved&apos;) &amp;&amp; 
+	Credit_Limit__c  &lt;&gt; PRIORVALUE(Credit_Limit__c ) &amp;&amp;   $Profile.Name &lt;&gt; &apos;System Administrator&apos; &amp;&amp; $Profile.Name &lt;&gt; &apos;Delegated Admin (BT)&apos;</errorConditionFormula>
+    <errorMessage>Cannot Edit Credit Limit Once Approved</errorMessage>
+</ValidationRule>

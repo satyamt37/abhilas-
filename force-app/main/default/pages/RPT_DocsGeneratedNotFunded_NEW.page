@@ -1,0 +1,51 @@
+<apex:page controller="RPT_DocsGeneratedNotFunded_NEW" showHeader="false" showChat="false" contentType="{!IF($CurrentPage.Parameters.RenderType=='xls','application/x-excel#DocsGeneratedNotFunded.xls','')}"  renderAs="{!IF($CurrentPage.Parameters.RenderType=='pdf','pdf','')}" readOnly="true">
+<apex:stylesheet value="{!URLFOR($Resource.ReportStyles)}"/>
+<apex:outputPanel rendered="{!IF($CurrentPage.Parameters.RenderType=='xls',false,true)}">
+<c:ReportsHeaderFooter TYPE="header">
+    <br/>
+    <div style="margin-bottom:110px;"> 
+        <apex:outputText value="Docs Generated Not Funded" style="font-size:20px; font-family: Arial, Helvetica, sans-serif;"></apex:outputText><br/>
+            <apex:outputText value="{!currentDate}" style="font-size:10px;font-family: Arial, Helvetica, sans-serif"></apex:outputText>
+        <hr style="height: 5px; border: 0px solid #FFCC00; border-top-width: 5px;" ></hr>
+        
+    </div>
+</c:ReportsHeaderFooter>
+<br/>
+
+<c:ReportsHeaderFooter type="footer">
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:left;">{!currentDate}</div>
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:center;">Page <span class="pagenumber"> </span>of <span class="pagecount"></span></div>
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:right;">{!currentTime}</div>
+</c:ReportsHeaderFooter>
+</apex:outputPanel>
+ <body>
+ <apex:outputPanel id="pagemessages" >
+        <apex:pageMessages ></apex:pageMessages>
+    </apex:outputPanel>
+    
+    <div class="NoBreak">
+    <apex:outputPanel rendered="{!IF($CurrentPage.Parameters.RenderType=='xls',false,true)}">
+    <apex:outputText value="Docs Generated Not Funded Details" style="font-size:10px; font-family: Arial, Helvetica, sans-serif"></apex:outputText>
+    <hr style="height: 5px; border: 0px solid ; border-top-width: 1px;"/>
+    </apex:outputPanel>
+    <apex:pageBlock >
+	    <apex:pageBlockTable value="{!listRW}" var="r" style="{!IF($CurrentPage.Parameters.RenderType=='pdf', 'font-size:10px; page-break-inside: avoid;', '')}" columnsWidth="16%,16%,16%,16%,16%">   
+	              <apex:column headerValue="Credit App Number" value="{!r.capp.Credit_App_Number__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle10" style="text-align: center; " />
+            
+            	  <apex:column headerValue="Dealer Code" value="{!r.capp.Dealer_Code__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle10" style="text-align: center; " />
+	              
+	              <apex:column headerValue="Customer Name" value="{!r.capp.Report_Customer_Name__c}" headerClass="reportHeaderStyle"  styleclass="reportcolumnStyle10"/>
+	              
+	              <apex:column headerValue="Credit Decision Amount" value="{!r.curramt}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle10 reportcurrencycolumnStyle" />
+	              
+	              <apex:column headerValue="Doc Generated Date" value="{!r.capp.Doc_Generated_Date__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle10" style="text-align: center; " />
+	              
+	              <!--apex:column headerValue="CO Number" value="{!r.CO_Number__c}" headerClass="reportHeaderStyle" style="border:solid 1px #000000;border-color: #A4A4A4;font-size:10px; font-family: Arial, Helvetica, sans-serif; padding : 2px;" /-->
+	              
+	              <apex:column headerValue="Days Pending" value="{!r.capp.Report_Days_Pending__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle10" style="text-align: center; "/>
+	              
+	    </apex:pageBlockTable>  
+	</apex:pageBlock>
+</div>
+</body>
+</apex:page>

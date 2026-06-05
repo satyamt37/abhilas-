@@ -1,0 +1,195 @@
+<!--
+ - @author  unknown
+ - @date    unknown
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - Date        	Developer        Description
+ - 12/10/2020 	khamed    		User story:#5825, Changes:Commented out two input fields
+ - 12/14/2020   khamed			User story:#5826, Changes:Changed the value of 'MQA_Expiration_Date' custom label  
+ - 12/16/2020	khamed			User story:#5814, Changes:Changed alignment of footer buttons to right align     
+ -->
+
+<aura:component description="MQA_QApp_QuoteDetails" access="global">
+    <aura:attribute
+                    name="quoteWrapper"
+                    type="Object"
+                    description="Wrapper object for Opp or Quote Template"
+                    />
+    <aura:attribute
+                    name="userType"
+                    type="String"
+                    description="User type of the current running user"
+                    />
+    <aura:attribute name="quoteInputSettings" type="Object" />
+    <aura:attribute name="dealerAccounts" type="List" default="[]" />
+    <aura:attribute name="currencyOptions" type="List" default="[]" />
+    <aura:attribute name="customerIntentOptions" type="List" default="[]" /> <!--US11254 SP-->
+    <aura:attribute name="selectedAccountForm" type="String" default="existing" />
+    <aura:attribute name="userCountryCode" type="string" />	
+    <!-- === US13879 by SP === -->
+    <aura:attribute name="regulatedValue" type="String" />
+    <aura:attribute name="value" type="String" default="option1"/>
+    
+    <aura:attribute name="options" type="List" default="[
+                                                        {'label': 'Sales', 'value': 'option1'},
+                                                        {'label': 'Force', 'value': 'option2'}
+                                                        ]"/>
+    
+    <aura:attribute name="canUserSeeCurrencyField" type="Boolean" />
+    <aura:attribute name="canUserSelectCurrency" type="Boolean" />
+    <aura:attribute name="canUserSeeCustomerIntentField" type="Boolean" />
+    <aura:attribute name="templatePage" type="Boolean" />
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    
+    <aura:registerEvent
+                        name="cancelSection"
+                        type="c:GC_CC_Progress_Stepper_Events"
+                        />
+    <aura:registerEvent
+                        name="nextSection"
+                        type="c:GC_CC_Progress_Stepper_Events"
+                        />
+    <aura:attribute name="accountFormOptions" type="List" default="[]" />
+    
+    <lightning:notificationsLibrary aura:id="notifLib" />
+    <c:MQA_QApp_Common_Functions aura:id="commonFunctions" />
+    
+    <!--<h2 class="slds-text-heading_medium">{!$Label.c.MQA_Quote_Detail_Title}</h2>
+    <br />-->
+    <!--<h3 class="sub-section"> {!$Label.c.MQA_Quote_Details} </h3>-->
+    <div>
+        <div class="sub-body2">
+            <b>{!$Label.c.MQA_ExpirationDate}</b>:
+            <!-- date as per locale" -->
+             <lightning:formattedText value="{!v.quoteWrapper.expirationDateFormat}"  />
+            
+            <!-- SP - ALM3288 -->  <!-- SP - ALM3361 MQA_QuoteID -->
+            <aura:if isTrue="{!v.quoteWrapper.quoteNumber}">
+                <b>{!$Label.c.MQA_QuoteID}: {!v.quoteWrapper.quoteNumber}</b> 
+            </aura:if>
+            <br /> <br />
+            <aura:if isTrue="{!!v.templatePage}">
+                <lightning:input
+                                 aura:id="fieldId"
+                                 type="text"
+                                 name="quotename"
+                                 required="true"
+                                 value="{!v.quoteWrapper.quoteName}"
+                                 placeholder="{! '* ' + $Label.c.MQA_Quote_Name}"
+                                 variant="label-hidden"
+                                 label="{!$Label.c.MQA_Quote_Name}"
+                                 ariaLabel="{!$Label.c.MQA_Quote_Name}"
+                                 onchange="{!c.itemChange}"
+                                 />
+            </aura:if>
+            <aura:if isTrue="{!v.templatePage}">
+                <lightning:input
+                                 aura:id="fieldId"
+                                 type="text"
+                                 name="quotename"
+                                 required="true"
+                                 value="{!v.quoteWrapper.quoteName}"
+                                 placeholder="{! '* ' + $Label.c.MQA_TemplateName}"
+                                 variant="label-hidden"
+                                 label="{!$Label.c.MQA_TemplateName}"
+                                 ariaLabel="{!$Label.c.MQA_TemplateName}"
+                                 onchange="{!c.itemChange}"
+                                 />
+            </aura:if>
+            <!-- Customer Indent  =-->
+            
+            <!--US11254 SP-->  
+            <aura:if isTrue="{!v.canUserSeeCustomerIntentField}">
+                <lightning:radioGroup name="Customer Intent"
+                                      aura:id="fieldId"
+                                      label="{!$Label.c.MQA_CustomerIntent}"
+                                      required="true"
+                                      options="{!v.customerIntentOptions }"
+                                      value="{!v.quoteWrapper.customerIntent }"
+                                      type="radio"/>
+            </aura:if>
+            <!--US11254 SP Changes end-->
+            <!-- Show the Currency select box if the user is internal or (user is dealer and overrideValue is true) -->
+            <aura:if isTrue="{!v.canUserSeeCurrencyField}">
+                <aura:if isTrue="{!v.canUserSelectCurrency}">
+                    <lightning:combobox
+                                        aura:id="fieldId"
+                                        variant="{!empty(v.quoteWrapper.quoteCurrency)?'label-hidden':''}"
+                                        value="{!v.quoteWrapper.quoteCurrency}"
+                                        name="currency"
+                                        label="{!$Label.c.MQA_Currency}"
+                                        required="true"
+                                        options="{!v.currencyOptions}"
+                                        placeholder="{! '* ' + $Label.c.MQA_Currency}"
+                                        />
+                    <aura:set attribute="else">
+                        <lightning:input
+                                         disabled="true"
+                                         name="currency"
+                                         value="{!v.quoteWrapper.quoteCurrency}"
+                                         label="{!$Label.c.MQA_Currency}"
+                                         />
+                    </aura:set>
+                </aura:if>
+                <!--
+        <aura:set attribute="else">
+          <span>user cannot see field</span>
+        </aura:set> -->
+            </aura:if>
+            <!-- Changed value from userType to dealerId; this saved the dealer record properly to the opportunity -->
+            <aura:if isTrue="{!v.userType == 'Internal'}">
+                <lightning:combobox
+                                    aura:id="fieldId"
+                                    variant="{!empty(v.quoteWrapper.dealerId)?'label-hidden':''}"
+                                    value="{!v.quoteWrapper.dealerId}"
+                                    name="dealerAccount"
+                                    label="{!$Label.c.MQA_Dealer}"
+                                    required="true"
+                                    options="{!v.dealerAccounts}"
+                                    placeholder="{! '* ' + $Label.c.MQA_Dealer}"
+                                    onchange="{!c.itemChange}"
+                                    >
+                </lightning:combobox>
+            </aura:if>
+        </div>
+        <br />
+    </div>
+    
+    <aura:if isTrue="{!!v.templatePage}">
+        <c:MQA_QApp_Customer
+                             aura:id="customer"
+                             quoteWrapper="{!v.quoteWrapper}"
+                             userType="{!v.userType}"
+                             quoteInputSettings="{!v.quoteInputSettings}"
+                             regulatedValue = "{!v.regulatedValue}"
+                             userCountryCode ="{!v.userCountryCode}"
+                             />
+    </aura:if>
+    <aura:if isTrue="{!v.templatePage}">
+        <div id="customer" ></div>
+    </aura:if>
+    <br />
+    <br />
+    <lightning:layout horizontalAlign="end">
+        <lightning:layoutItem>
+            <div style="margin-top: 10px">
+                <!-- === Changes done by Dinesh Khamele against user story #5814 on 12/16/2020 ===  -->
+                <!-- === Changes done by Udhay against user story # on 12/24/2020 ===  -->
+                <lightning:button
+                                  label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+                                  onclick="{!c.cancelSection}"
+                                  variant="Brand-outline"
+                                  />
+                
+                <lightning:button
+                                  label="{!$Label.c.GC_OCA_Button_Label_Next}"
+                                  onclick="{!c.nextSection}"
+                                  variant="Brand"
+                                  />
+            </div>
+        </lightning:layoutItem>
+    </lightning:layout>
+</aura:component>

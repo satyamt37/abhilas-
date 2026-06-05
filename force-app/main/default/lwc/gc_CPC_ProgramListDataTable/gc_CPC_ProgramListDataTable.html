@@ -1,0 +1,91 @@
+<template>
+  <div>
+    <template if:true={isBigHeaderRequired}>
+      <c-gc_-c-a_-page-header title={label.gc_CPC_ViewPrograms} show-button="false"></c-gc_-c-a_-page-header>
+      <div>
+        <br />
+      </div>
+      <div class="slds-grid slds-wrap slds-tabs_card data-table-custom cGC_CC_DataTable rewards-active-hide">
+        <div class="slds-col slds-size_1-of-1 slds-order_3">
+            <div class="slds-grid slds-wrap slds-gutters slds-grid_vertical-align-center data-table-header">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-5 slds-m-bottom_small">
+                <span>
+                    <lightning-input placeholder={search} id="enter-search" name="inline-search-input" label="" type="search" value="" variant="label-hidden" onchange={searchData} class="searchInputClass" style="width: 350px;"></lightning-input>
+                </span>
+            </div>
+            </div>
+        </div>
+        </div>
+      <div class="slds-grid slds-wrap slds-tabs_card data-table-custom cGC_CC_DataTable data-generic-table-trans">
+        <div class="slds-col slds-size_1-of-1 data-table-body">
+          <!-- North America -->
+          <template if:false={loadINTPage}>
+            <lightning-datatable key-field="Id" data={currentPageData} columns={columnListNA} class="slds-max-medium-table_stacked-horizontal" data-id="datarow" hide-checkbox-column="true"></lightning-datatable>
+          </template>
+          <!-- International -->
+          <template if:true={loadINTPage}>
+            <lightning-datatable key-field="Id" data={currentPageData} columns={columnListINTL} class="slds-max-medium-table_stacked-horizontal" data-id="datarow" hide-checkbox-column="true"></lightning-datatable>
+          </template>
+          <template if:true={emptymessage}>
+            <h3 class="slds-text-align_center no-available-data"> {label.noDataAvailable} </h3>
+          </template>
+          <div style="display: flex; justify-content: space-between;">
+            <template if:true={isPeginationVisible}>
+              <div class="slds-grid data-table-footer slds-gutters" style="position: relative !important; left: 28rem !important;">
+                <div>
+                  <div class="data-table-pagination cGC_CC_DataTable_Pagination">
+                    <div class="slds-align_right slds-float--right">
+                      <!-- <ul class="slds-button-group-row"> -->
+                      <template if:true={hasPrev}>
+                        <button class="slds-button slds-button_neutral" onclick={onPrev}>
+                          <lightning-icon icon-name='utility:chevronleft' variant="neutral" class="pagination-left" size='x-small'></lightning-icon>
+                        </button>
+                      </template>
+                      <template if:false={hasPrev}>
+                        <button disabled class="slds-button slds-button_neutral" onclick={onPrev}>
+                          <lightning-icon icon-name='utility:chevronleft' variant="neutral" class="pagination-left" size='x-small'></lightning-icon>
+                        </button>
+                      </template>
+                      <template for:each={totalpages} for:item="pageNumber">
+                        <button data-id={pageNumber} key={pageNumber} onclick={onPageClick} class="slds-button slds-button_neutral">{pageNumber}</button>
+                        <!-- <button data-id={pageNumber}
+                                                        class="paginationbtnbackg"
+                                                        onclick={onPageClick}>{pageNumber}</button><span onclick={onPageClick}>{pageNumber}</span>-->
+                      </template>
+                      <template if:true={hasNext}>
+                        <button class="slds-button slds-button_neutral" onclick={onNext}>
+                          <lightning-icon icon-name='utility:chevronright' variant="neutral" class="pagination-right" size='x-small'></lightning-icon>
+                        </button>
+                      </template>
+                      <template if:false={hasNext}>
+                        <button disabled class="slds-button slds-button_neutral" onclick={onNext}>
+                          <lightning-icon icon-name='utility:chevronright' variant="neutral" class="pagination-right" size='x-small'></lightning-icon>
+                        </button>
+                      </template>
+                      <!-- </ul> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="slds-grid slds-wrap slds-gutters slds-grid_vertical-align-center" style="padding-right: 10px;"> {label.perPageLbl} <div class="slds-form-element data-table-search per-page">
+                    <div class="slds-form-element__control slds-grow">
+                      <div class="slds-select_container slds-align_right slds-float_right">
+                        <select class="slds-select" onchange={updatePageSize}>
+                          <option key={defaultPage} value={defaultPage} selected="selected">{label.gc_CPC_DefaultPageSize}</option>
+                          <template for:each={options} for:item="item">
+                            <option key={item.value} value={item.value}>{item.label}</option>
+                          </template>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+</template>

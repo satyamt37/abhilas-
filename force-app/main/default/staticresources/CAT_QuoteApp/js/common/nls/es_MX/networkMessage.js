@@ -1,0 +1,1 @@
+define({checkInternetMsg:"Verifique su conexión a Internet",accessTknInvalidMsg:"La ficha de acceso no es válida",msgNetworkConnectivity:"Verifique su configuración de conexión a Internet.",loginUrlMsg:"No se pudo acceder a la dirección URL de inicio de sesión"});

@@ -1,0 +1,110 @@
+<div class="modal-dialog">
+    <div class="modal-content cat-finQuote width550">
+		<div class="modal-header">
+			<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+			<div class="modal-title" id="myModalLabel"><%-bundle.lbleditequip%></div>
+		</div>
+		<div class="modal-body editequip">
+			<div class="panel panel-default">
+				<div class="panel-body">            	 
+					<div class="panel panel-primary">	
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+							  <div class="input-group">
+								<label class="control-label input-group-addon modal_label"><%-bundle.lblstatus%></label>
+								<select class="selectpicker show-tick" data-live-search="false" name="edited_eStatus" id="estatus">
+								  <option value="New"><%-bundle.lblNew%></option>
+                      			  <option value="Used"><%-bundle.lblUsed%></option>
+                     			 <!-- <option value="Rental Conversion"><%-bundle.lblRentalConversion%></option> -->
+								</select>
+							  </div>
+							</div>
+						</div>
+			            <%if(model.family != "NCE"){%>
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+							  <div class="input-group">
+								<label class="control-label input-group-addon modal_label"><%-bundle.lblsearch%></label>
+								
+									<div class="input-group disc pull-right">
+										<span class="glyphicon glyphicon-remove form-control-feedback" aria-hidden="true"></span>
+										<input type="text" class="form-control search" placeholder="Search" name="edited_listfamily" id="edited_listfamily" data-field-type="edited_listfamily" value="">
+										<div class="input-group-btn modelsearch" data-target=".data-modellist">
+											<button type="button" class="btn btn-default" >
+												<span class="glyphicon glyphicon-search "></span>
+											</button>
+									</div>
+							  </div>
+							    <p id="editFamilyError" class="error hide"></p>
+							</div>
+						</div>
+						<%}%>
+						<div class="form-group mdl_formgrp" id="popupmodelSelectField">
+							<div class="controls">
+							  <div class="input-group">
+								<label class="control-label input-group-addon modal_label"><%-bundle.lblmodel%></label>
+								<input type="text" class="form-control validateInput text-right" name="edited_listmodel" id="edited_listmodel" data-field-type="edited_listmodel" value="<%-model.model%>">  
+							  	
+							  </div>
+							   <p id="editModelError" class="error hide"></p>
+							</div>
+						</div>	
+					<div class="form-group cat-formControl hide" id="popupmodelInputField" >
+	                <div class="controls">
+	                  <div class="input-group input-group-borderRemove">
+	                    <label class="control-label input-group-addon"><%-bundle.lblmodel%></label>
+						<input type="text" class="form-control" name="modelNonCat" id="popupmodelNonCat" data-field-type="modelNonCat" data-error-field="editmodelNonCatError">						
+	                  </div>
+					  <p id="editmodelNonCatError" class="error hide"></p>
+	                </div>
+              		</div>				  
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+							  <div class="input-group">
+								<label class="control-label input-group-addon modal_label"><%-bundle.lblyear%></label>
+								<select class="selectpicker show-tick" data-live-search="false" name="edited_year" id="editYear">
+								 
+								</select>
+								
+								 <p id="editYearError" class="error hide"></p>
+							  </div>
+							</div>
+						</div>
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+							  <div class="input-group">
+								<label class="control-label input-group-addon modal_label"><%-bundle.lblquant%></label>
+								<select class="selectpicker show-tick" data-live-search="false" name="edited_quantity" id="editQuantity">
+								 
+								</select>
+									<p id="editQuantityError" class="error hide"></p>
+							  </div>
+							</div>
+						</div>
+						<div class="form-group mdl_formgrp">
+							<div class="controls">
+								<div class="input-group">
+									<% if(userCountry == "AU"){%>
+									<label class="control-label input-group-addon"><%-bundle.lblpriceAus%></label>
+									<%}else{%>
+									<label class="control-label input-group-addon"><%-bundle.lblprice%></label>
+									<%}
+									%>
+									<!--<label class="control-label input-group-addon modal_label"><%-bundle.lblprice%></label>-->
+									<input type="text" class="form-control validateInput modl_frmcntrl number-textfield" name="edited_ppEquip" value="<%-numeral(model.salePrice)%>" id="editPrice" data-field-type="priceperEquip">
+									<p id="editPriceError" class="error hide"></p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>	
+		<input type="hidden"  name="edited_listmodelvalue"  id="edited_listmodelvalue" value="<%-model.family%>#<%-model.model%>"> 
+		<div class="modal-footer">
+			<button type="button" class="btn new edit_cancel" data-dismiss="modal" id="cancel-<%-index%>"><%-commonbundle.btncancel%></button>
+			<button type="button" class="btn edit_save"  id="save-<%-index%>"><%-commonbundle.btnsave%></button>
+		</div>
+    </div>
+</div>

@@ -1,0 +1,1 @@
+define({homeMenu:"الصفحة الرئيسية ",createQuoteMenu:"إنشاء عرض اسعار",existingAccountsMenu:"الحسابات الحالية",createTemplateMenu:"النماذج",userSettingsMenu:"إعدادات المستخدم ",faqMenu:"الأسئلة الشائعة ",logoutMenu:"تسجيل الخروج",welcomeMenu:"مرحبًا",btnDone:"Done"});

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Shared_Event</fullName>
+        <field>Shared_from_Partner__c</field>
+        <literalValue>1</literalValue>
+        <name>Shared Event</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_EventMaster_Customer_from_Account</fullName>
+        <field>SF2SF_MST_ID__c</field>
+        <formula>Account.SF2SF_MST_ID__c</formula>
+        <name>Update EventMaster Customer from Account</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Event_sharing_flag_from_Account</fullName>
+        <field>SHARING_FLAG__c</field>
+        <literalValue>1</literalValue>
+        <name>Update Event sharing flag from Account</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Event Update Sharing Flag from Account</fullName>
+        <actions>
+            <name>Update_EventMaster_Customer_from_Account</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Event_sharing_flag_from_Account</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>Account.SHARING_FLAG__c</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>SF2SF Shared Event</fullName>
+        <actions>
+            <name>Shared_Event</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Event.OwnerId</field>
+            <operation>equals</operation>
+            <value>EIS ACCOUNT</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+</Workflow>

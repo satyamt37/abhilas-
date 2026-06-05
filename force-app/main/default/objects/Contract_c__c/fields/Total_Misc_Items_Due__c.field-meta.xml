@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Misc_Items_Due__c</fullName>
+    <formula>IF( Total_Insurance_Due__c &gt; 0 , ( Total_Misc_Due__c + Past_Due_Misc_Items__c ) - Total_Insurance_Due__c , Total_Misc_Due__c + Past_Due_Misc_Items__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>We subtract the total insurance due when greater than 0 to remove the duplication as Total Misc Due and Past Due Misc Items have insurance included where applicable.</inlineHelpText>
+    <label>Total Misc Items Due</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

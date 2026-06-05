@@ -1,0 +1,82 @@
+<template>
+  <template if:true={showToastBar}>
+    <div class="slds-notify_container">
+       <!-- Base Toast -->
+      <template if:true={baseType}>
+        <div class="slds-notify slds-notify_toast slds-theme_info" role="status">
+          <span class="slds-assistive-text">info</span>
+          <span class="slds-icon_container slds-icon-utility-info slds-m-right_small slds-no-flex slds-align-top" title="Description of icon when needed">
+            <lightning-icon icon-name="utility:info" size="small" variant="inverse"></lightning-icon>
+          </span>
+          <div class="slds-notify__content">
+            <h2 class="slds-text-heading_small"> {message} </h2>
+          </div>
+          <div class="slds-notify__close">
+            <button class="slds-button slds-button_icon slds-button_icon-inverse" title="Close" onclick={closeModel}>
+              <lightning-icon icon-name="utility:close" size="small" variant="inverse"></lightning-icon>
+              <span class="slds-assistive-text">Close</span>
+            </button>
+          </div>
+        </div>
+      </template>
+      
+  
+      <!-- Error Toast -->
+      <template if:true={errorType}>
+        <div class="slds-notify slds-notify_toast slds-theme_error" role="status">
+          <span class="slds-assistive-text">error</span>
+          <span class="slds-icon_container slds-icon-utility-info slds-m-right_small slds-no-flex slds-align-top" title="Description of icon when needed">
+            <lightning-icon icon-name="utility:error" size="small" variant="inverse"></lightning-icon>
+          </span>
+          <div class="slds-notify__content">
+            <h2 class="slds-text-heading_small"> {message} </h2>
+          </div>
+          <div class="slds-notify__close">
+            <button class="slds-button slds-button_icon slds-button_icon-inverse" title="Close" onclick={closeModel}>
+              <lightning-icon icon-name="utility:close" size="small" variant="inverse"></lightning-icon>
+              <span class="slds-assistive-text">Close</span>
+            </button>
+          </div>
+        </div>
+      </template>
+  
+      <!-- Success Toast -->
+      <template if:true={successType}>
+        <div class="slds-notify slds-notify_toast slds-theme_success" role="status">
+          <span class="slds-assistive-text">success</span>
+          <span class="slds-icon_container slds-icon-utility-info slds-m-right_small slds-no-flex slds-align-top" title="Description of icon when needed">
+            <lightning-icon icon-name="utility:success" size="small" variant="inverse"></lightning-icon>
+          </span>
+          <div class="slds-notify__content">
+            <h2 class="slds-text-heading_small"> {message} </h2>
+          </div>
+          <div class="slds-notify__close">
+            <button class="slds-button slds-button_icon slds-button_icon-inverse" title="Close" onclick={closeModel}>
+              <lightning-icon icon-name="utility:close" size="small" variant="inverse"></lightning-icon>
+              <span class="slds-assistive-text">Close</span>
+            </button>
+          </div>
+        </div>
+      </template>
+  
+      <!-- Warning Toast -->
+      <template if:true={warningType}>
+        <div class="slds-notify slds-notify_toast slds-theme_warning" role="status">
+          <span class="slds-assistive-text">warning</span>
+          <span class="slds-icon_container slds-icon-utility-info slds-m-right_small slds-no-flex slds-align-top" title="Description of icon when needed">
+            <lightning-icon icon-name="utility:warning" size="small" variant="inverse"></lightning-icon>
+          </span>
+          <div class="slds-notify__content">
+            <h2 class="slds-text-heading_small"> {message} </h2>
+          </div>
+          <div class="slds-notify__close">
+            <button class="slds-button slds-button_icon slds-button_icon-inverse" title="Close" onclick={closeModel}>
+              <lightning-icon icon-name="utility:close" size="small" variant="inverse"></lightning-icon>
+              <span class="slds-assistive-text">Close</span>
+            </button>
+          </div>
+        </div>
+      </template>
+    </div>
+  </template>
+</template>

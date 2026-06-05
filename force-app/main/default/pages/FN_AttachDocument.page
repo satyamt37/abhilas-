@@ -1,0 +1,32 @@
+<apex:page standardController="Attachment__c" extensions="FN_AttachDocumentController" recordSetVar="Docs">
+    <apex:form id="UserSelection">
+        <apex:pageMessages />
+        <apex:pageBlock title="{!$Label.FN_Attach_Document}">
+            <font color="red">
+            <apex:outputText style="font-weight:1000" value="{!$Label.FN_PII_Authorization}"/>
+            </font>
+            <apex:actionRegion >
+                <apex:selectRadio value="{!selectedOption}" onclick="VerifyUserInput();">
+                    <apex:selectOption itemValue="Yes" itemLabel="Yes" />
+                    <apex:selectOption itemValue="No" itemLabel="No" />
+                </apex:selectRadio>
+     
+                <apex:actionFunction action="{!verifyUserSelection}" name="VerifyUserInput" reRender="DocAttachmentPanel"/>
+                
+			</apex:actionRegion>            
+            <apex:outputPanel id="DocAttachmentPanel">
+                <apex:outputLabel >{!$Label.FN_Select_File_Message}</apex:outputLabel><br/><br/>
+                <apex:outputLabel >{!$Label.FN_Browse}</apex:outputLabel><br/><br/>
+                
+				<apex:actionRegion >
+                    
+                    <apex:inputFile fileName="{!fileName}" value="{!ufile}"  disabled="{!if(grayout == true, true, false)}" /><br/><br/>
+                    <apex:commandButton action="{!uploadfile}" value="Upload" disabled="{!if(grayout == true, true, false)}" rendered="{!isIPaddressValid}"/><br/><br/>
+                    
+                </apex:actionRegion>
+               <!-- <apex:outputLabel>You will be redirected once upload is complete</apex:outputLabel><br/><br/> -->
+                <apex:outputText style="font-weight:400" value="{!$Label.FN_Redirect_Message}"/>
+            </apex:outputPanel>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

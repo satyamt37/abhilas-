@@ -1,0 +1,1 @@
+define({lblDealerName:"Nombre del distribuidor",lblTerritory:"Territorio",lblLanguage:"Idioma",lblEnglish:"Inglés",lblSpanish:"Español",lblJapanese:"Japonés",lblRussian:"Ruso",lblFrench:"Francés",lblPortuguese:"Portugués",lblCatBusinessUnit:"Unidad de Negocio de Cat",presstoedit:"Pulse para editar",lblusercountry:"User Country",lblavailablecountry:"Available Countries"});

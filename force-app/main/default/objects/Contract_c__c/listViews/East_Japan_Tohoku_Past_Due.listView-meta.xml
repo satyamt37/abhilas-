@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>East_Japan_Tohoku_Past_Due</fullName>
+    <columns>Account__c</columns>
+    <columns>CCAN__c</columns>
+    <columns>NAME</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Past_Due_1_30__c</columns>
+    <columns>Past_Due_31_60__c</columns>
+    <columns>Past_Due_61_90__c</columns>
+    <columns>Past_Due_120__c</columns>
+    <columns>Term__c</columns>
+    <columns>Legal_Status_Code__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Branch_Code__c</field>
+        <operation>contains</operation>
+        <value>22,23,27,09</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>contains</operation>
+        <value>JP</value>
+    </filters>
+    <filters>
+        <field>Past_Due_Total__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <label>JAPAN East/Tohoku Past Due</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>Japan</group>
+    </sharedTo>
+</ListView>

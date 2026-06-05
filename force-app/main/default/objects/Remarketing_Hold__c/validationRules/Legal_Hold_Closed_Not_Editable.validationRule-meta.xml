@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Legal_Hold_Closed_Not_Editable</fullName>
+    <active>true</active>
+    <description>Prevent editing closed Legal Holds.</description>
+    <errorConditionFormula>RecordTypeId  = &apos;Legal_Hold&apos; &amp;&amp;
+!ISNULL( PRIORVALUE(End_Date__c) ) &amp;&amp; 
+!(ISNEW())</errorConditionFormula>
+    <errorDisplayField>Asset__c</errorDisplayField>
+    <errorMessage>Changes are not allowed on completed Legal Holds.</errorMessage>
+</ValidationRule>

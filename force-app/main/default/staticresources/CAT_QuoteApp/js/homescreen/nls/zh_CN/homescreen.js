@@ -1,0 +1,1 @@
+define({welcomeText:"欢迎，请选择以下任一选项，为新客户或现有客户生成参考报价。",createQuote:"生成报价",createQuoteText:"为现有客户或新客户生成新报价。",existingAccount:"现有账户",existingAccountText:"浏览或编辑现有客户详情，现有报价或生成一个新报价",search:"搜索账户",enterKey:"请输入关键词。"});

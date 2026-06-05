@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dodd_Frank_Required_Ethnicity</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Ethnicity__c) &amp;&amp;  ISBLANK(Sub_Ethnicity__c)  &amp;&amp; 
+			 ISBLANK(Other_Hispanic_or_Latino_Ethnicity__c ) &amp;&amp; NOT(ISBLANk(Principal_Owner__c)) &amp;&amp;
+				RecordType.DeveloperName = &apos;US_Dodd_Frank&apos;</errorConditionFormula>
+    <errorMessage>Ethnicity is required</errorMessage>
+</ValidationRule>

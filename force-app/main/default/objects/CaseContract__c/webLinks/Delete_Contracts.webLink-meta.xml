@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Delete_Contracts</fullName>
+    <availability>online</availability>
+    <description>Deletion button for Case Contracts with related Case Assets deletion as well</description>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Delete Contracts</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/19.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/19.0/apex.js&quot;)}
+var url = parent.location.href; 
+var records = {!GETRECORDIDS($ObjectType.CaseContract__c)}; 
+
+if (records[0] == null) { 
+alert(&quot;Please select at least one record to delete&quot;); 
+} 
+else { 
+var rslt= confirm(&quot;All the associated Case Assets will also be deleted&quot;);
+if(rslt==true){
+window.status=&quot;Deleting Records...&quot;;
+var id = sforce.apex.execute(&quot;ctrlCaseAssetDeletionHandler&quot;,&quot;deleteCaseAssets&quot;,
+                             {CaseContracts:records});
+
+}
+parent.location.href = url; 
+}</url>
+</WebLink>

@@ -1,0 +1,45 @@
+<aura:component  implements="lightning:availableForFlowScreens,lightning:availableForFlowActions,force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId,force:hasSObjectName" 
+ access="global" controller = "GC_OnlineCreditAppController">
+
+    
+  <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+  <aura:attribute name="application" type="String" default=""/>
+  <aura:attribute name="oca" type="String" default=""/>
+  <aura:attribute name="ocaId" type="String" access="global"/>
+  <aura:attribute name="isLoading" type="Boolean" default="false" />
+  <aura:attribute name="ocaNumber" type="String" default="" />
+
+  <aura:if isTrue="{!equals(v.isLoading,false)}">
+    <!-- <lightning:spinner  alternativeText="Loading" size="x-large"/> -->
+    {!$Label.c.GC_OCA_PaperApp_Loading} 
+    <div class="container">
+       <div class="container2">
+    </div>
+       <div class="Loading">
+       </div>
+    </div>
+  </aura:if> 
+
+  
+  <aura:if isTrue="{!equals(v.isLoading,true)}">
+   <div  class="slds-col slds-size_12-of-12" style="font-weight: bold;font-size:32px; font-family:Arial">
+   <p>{!$Label.c.GC_OCA_PaperApp_ApplicationSubmitted}</p>
+   </div>
+  &nbsp; 
+  &nbsp;
+   <div  class="slds-col slds-size_12-of-12" style="font-size:20px;font-weight: bold; font-family:Arial">
+   <p>{!$Label.c.GC_OCA_PaperApp_ocaNumber}&nbsp;<lightning:formattedRichText  value= "{!v.ocaNumber}" style="font-size:14px"/></p>
+  </div>
+  
+  &nbsp;
+   <div  class="slds-col slds-size_12-of-12" style="font-size:20px;font-weight: bold; font-family:Arial">
+   <p>{!$Label.c.GC_OCA_PaperApp_AutoDecision}&nbsp;<lightning:formattedRichText  value= "{!v.application}" style="font-size:14px"/></p>
+  </div>
+  
+  &nbsp;
+   <div  class="slds-col slds-size_12-of-12" style="font-size:20px;font-weight: bold; font-family:Arial">
+   <p>{!$Label.c.GC_OCA_PaperApp_Next_Step}&nbsp;<lightning:formattedRichText value="{!$Label.c.GC_OCA_PaperApp_Next_StepText}"  style="font-size:14px"/></p>
+  </div> 
+
+</aura:if> 
+ </aura:component>

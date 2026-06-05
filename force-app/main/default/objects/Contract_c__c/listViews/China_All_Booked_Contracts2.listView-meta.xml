@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>China_All_Booked_Contracts2</fullName>
+    <columns>Booking_Date__c</columns>
+    <columns>Branch__c</columns>
+    <columns>Account__c</columns>
+    <columns>NAME</columns>
+    <columns>Commencement_Date__c</columns>
+    <columns>Termination_Date__c</columns>
+    <columns>Term__c</columns>
+    <columns>Program_Code__c</columns>
+    <columns>Bank_Name__c</columns>
+    <columns>Bank_Account_Number__c</columns>
+    <columns>CCAN__c</columns>
+    <columns>Net_Investment__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Active_Assets__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Booking_Date__c</field>
+        <operation>equals</operation>
+        <value>THIS_MONTH</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>CN_CCFL_OU</value>
+    </filters>
+    <filters>
+        <field>UnisonDealer__c</field>
+        <operation>equals</operation>
+        <value>WTC</value>
+    </filters>
+    <label>China All Booked Contracts (WTC)</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>ChinaCollectionManager1</role>
+        <role>ChinaCollectionManager2</role>
+        <role>ChinaFieldCollectorManagerWTC</role>
+        <role>ChinaFieldCollectorWTC</role>
+        <role>ChinaPhonecollectorWTC</role>
+    </sharedTo>
+</ListView>

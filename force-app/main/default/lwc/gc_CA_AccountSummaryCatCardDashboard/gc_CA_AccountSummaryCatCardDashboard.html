@@ -1,0 +1,572 @@
+<template>
+    <div class="">
+        <div if:false={isNewView}>
+            <div class="slds-grid slds-wrap">
+                <template if:false={isSpinner} for:each={allAccounts} for:item="accountRecord">
+                    <!-- SM removed slds-align-bottom from below to fix the positioning issue Feb 19 2021-->
+                    <div class="slds-col slds-grow-none slds-medium-size_1-of-1 slds-size_1-of-1 slds-large-size_6-of-12 slds-p-around_xxx-small margin_set-div"
+                        key={accountRecord.accountNumber} if:true={accountRecord.IsEvenOrOdd}>
+                        <lightning-layout-item class="cardTileContent" padding="around-small" flexibility="auto"
+                            size="12" small-device-size="12" medium-device-size="3" large-device-size="3">
+                            <div class="container">
+                                <img src={catcardBackground} class="" />
+                                <div class="bottom-left view-accounts-button">
+                                    <lightning-button variant="brand-outline" label={catCardLables.view_accounts}
+                                        title={catCardLables.view_accounts}
+                                        data-account-num={accountRecord.AccountPopup} data-popup-open="openPopup"
+                                        onclick={showAccountHierarchy}></lightning-button>
+                                </div>
+                                <!-- <div class="top-left">Top Left</div>-->
+                                <div class="middleleft">
+                                    <div class="slds-grid slds-grid_vertical">
+                                        <div class="slds-col amount-field-col">
+                                            <span class="amount-field"
+                                                style="position: fixed;"><lightning-formatted-number
+                                                    value={accountRecord.Outstanding_Balance__c} format-style="currency"
+                                                    currency-code={accountRecord.CurrencyIsoCode}
+                                                    currency-display-as="code"></lightning-formatted-number></span>
+                                        </div>
+                                        <div class="slds-col">
+                                            <span
+                                                class="other-lables slds-p-left_xx-small current-amount">{current_bal_label}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <div class="nick-name slds-p-top_small nick-name-custom">
+                    <div class="slds-input-has-icon slds-input-has-icon_right">
+                    <lightning-icon size="xx-small" class="slds-icon slds-input__icon slds-input__icon_right slds-icon-text-default slds-m-right_x-small nick-pencil-icon" icon-name="utility:edit"></lightning-icon>
+                    <input type="text"  placeholder="Nickname" value={accountRecord.GC_CA_MCF_Custom_Title__c} class="slds-input nick-input-text" maxlength="25" onfocusout={saveNickName} onfocus={nickNameOnFocus} name={accountRecord.Id} style="color:black; border-radius: unset;"/>
+                     </div>
+                </div>  -->
+
+
+                                <!-- <div data-id={accountRecord.Id} data-accum={accountRecord.LastFourDigitAccNum} class="account-name slds-p-top_small"> -->
+                                <div class="account-name slds-p-top_small">
+                                    <a href="" onclick={redirectToCardSummaryPage} data-id={accountRecord.Id}
+                                        data-accum={accountRecord.LastFourDigitAccNum} style="color: white;"><span
+                                            class="other-lables"
+                                            style="font-size: 0.77rem;">{accountRecord.ModifiedAccountName}</span>
+                                    </a></br>
+                                    <!-- Start: Removed Reward Balance and Redeem from Cat Card Summary - 16641 -->
+                                    <!-- <span class="other-lables" style="font-size: 0.77rem;"> {catCardLables.rewards}: <lightning-formatted-number value={accountRecord.Rewards_Balance__c} format-style="currency" currency-code={accountRecord.CurrencyIsoCode} currency-display-as="code"></lightning-formatted-number>&nbsp;<a href="" onclick={redirectToRewardsPage} data-id={accountRecord.Id} data-accum={accountRecord.LastFourDigitAccNum} style="font-weight: bold; text-decoration: underline;">{catCardLables.redeem}</a></span> -->
+                                    <!-- End: Removed Reward Balance and Redeem from Cat Card Summary - 16641 -->
+                                </div>
+
+                                <div class="top-right statment-invoice" if:false={accountRecord.IsInvoice}>
+                                    {catCardLables.statement}</div>
+                                <div class="top-right statment-invoice" if:true={accountRecord.IsInvoice}>
+                                    {catCardLables.invoice}</div>
+                                <div class="bottom-right make-payment-button">
+                                    <lightning-button variant="brand" label={catCardLables.make_payment}
+                                        title={catCardLables.make_payment} onclick={redirectToMakePaymentPage}
+                                        data-acc-num={accountRecord.LastFourDigitAccNum}
+                                        data-acc-id={accountRecord.Id}></lightning-button>
+                                </div>
+                                <div class="yellow-line">
+                                    <hr class="yellow-border">
+                                </div>
+
+                                <div class="centered slds-border_left borderdiv">
+                                    <div class="slds-m-top_medium">
+                                        <div class="slds-grid slds-grid_vertical">
+                                            <div class="slds-col">
+                                                <span
+                                                    class="amount-field slds-m-left_x-small slds-float_left slds-p-top_xx-small"><lightning-formatted-number
+                                                        value={accountRecord.Minimum_Payment_Due__c}
+                                                        format-style="currency"
+                                                        currency-code={accountRecord.CurrencyIsoCode}
+                                                        currency-display-as="code"></lightning-formatted-number></span>
+                                            </div>
+                                            <div class="slds-col">
+                                                <span
+                                                    class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small">{paymnet_due_label}</span>
+                                            </div>
+                                            <div class="slds-col">
+                                                <span><span
+                                                        class="date-value slds-m-left_x-small slds-float_left slds-p-top_xx-small">
+                                                        <lightning-formatted-date-time
+                                                            value={accountRecord.Minimum_Payment_Date__c}></lightning-formatted-date-time>
+                                                    </span></span>
+                                            </div>
+                                            <!-- Start added code for Minimum Payment Date/Past due indicator -7377 -->
+                                            <!--//Kevin to fix for 48608-->
+
+                                            <div if:false={disableAutoPayView}>
+                                                <div if:true={autoIndicatorView}>
+                                                    <div class="slds-col" if:true={accountRecord.redColorIcon}>
+                                                        <span> <span
+                                                                class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small "><img
+                                                                    src={passDueicon}
+                                                                    class="img-icon-red slds-p-right_x-small"
+                                                                    style="width: 2.2em; margin-left: -2%; margin-top: 1%;float: left;" />
+                                                                <div
+                                                                    style="display: inline-block; width: 139px;text-align: left;">
+                                                                    {accountRecord.DateIconIndicatorName}</div>
+                                                            </span></span>
+                                                    </div>
+                                                    <div class="slds-col" if:true={accountRecord.greenColorIcon}>
+                                                        <span> <span
+                                                                class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><img
+                                                                    src={autoPayicon}
+                                                                    class="img-icon-green slds-p-right_x-small"
+                                                                    style="width: 2.2em; margin-left: -2%; margin-top: 1%;float: left;" />
+                                                                <div
+                                                                    style="display: inline-block; width: 139px;text-align: left;">
+                                                                    <a onclick={redirectToManageAutoPayPage}><span
+                                                                            class="other-lables"></span>{accountRecord.DateIconIndicatorName}
+                                                            </span></a>
+                                                    </div></span></span>
+                                                </div>
+
+                                                <!-- Start added code for Auto Pay Enrolled Flag indicator - 16042 -->
+                                                <div class="slds-col" if:true={accountRecord.greyColorIcon}>
+                                                    <span> <span
+                                                            class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><img
+                                                                src={manageAutoPayIcon}
+                                                                class="img-icon-green slds-p-right_x-small"
+                                                                style="width: 2.2em; margin-left: -2%; margin-top: 1%;float: left;" />
+                                                            <div
+                                                                style="display: inline-block; width: 139px;text-align: left;">
+                                                                <a onclick={redirectToManageAutoPayPage}><span
+                                                                        class="other-lables">{accountRecord.DateIconIndicatorName}</span></a>
+                                                            </div>
+                                                        </span></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div if:false={autoIndicatorView}></div>
+
+
+                                        <!-- End added code for Auto Pay Enrolled Flag indicator - 16042 -->
+
+                                        <!-- End added code for Minimum Payment Date/Past due indicator -7377 -->
+
+                                    </div>
+
+                                </div>
+                            </div>
+                    </div>
+                    <div class={accountRecord.classList}>
+                        <div class="view-account-shadow">
+                            <div class="slds-clearfix view-accounts-popup slds-box">
+                                <div class="slds-float_left">
+                                    <p class="make-uppercase slds-m-left_x-small" style="color:#424242">
+                                        <b>{catCardLables.account_label}</b></p>
+                                </div>
+                                <div class="slds-float_right clear-icon">
+                                    <p class="make-uppercase slds-m-right_small" style="color:#278CFF">
+                                        <b>
+                                            <lightning-button class="popup-close-button" variant="base"
+                                                label={catCardLables.close_label} title={catCardLables.close_label}
+                                                data-account-num={accountRecord.AccountPopup}
+                                                data-popup-close="closePopup" onclick={closeAccountHierarchy}
+                                                icon-name="utility:close" icon-position="right"></lightning-button>
+                                            <!--<lightning-icon icon-name="utility:clear" size="xx-small" class="icon slds-p-right_x-small" alternative-text="" title=""  data-popup-close="closePopup" data-account-num={accountRecord.AccountPopup}  
+                       onclick={closeAccountHierarchy}></lightning-icon>-->
+
+                                        </b>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-wrap slds-box">
+                                <div class="slds-size--1-of-1">
+                                    <c-gc_-c-a_-account-hierarchy
+                                        account-id={accountRecord.Id}></c-gc_-c-a_-account-hierarchy>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </lightning-layout-item>
+            </div>
+            <!-- SM removed slds-align-bottom from below to fix the positioning issue Feb 19 2021-->
+            <div class="slds-col slds-grow-none slds-medium-size_1-of-1 slds-size_1-of-1 slds-large-size_6-of-12 slds-p-around_xxx-small margin_set-div"
+                key={accountRecord.accountNumber} if:false={accountRecord.IsEvenOrOdd}>
+                <lightning-layout-item class="cardTileContent" padding="around-small" flexibility="auto" size="12"
+                    small-device-size="12" medium-device-size="3" large-device-size="3">
+                    <div class="container">
+                        <img src={catcardBackground} class="" />
+                        <div class="bottom-left view-accounts-button">
+                            <lightning-button variant="brand-outline" label={catCardLables.view_accounts}
+                                title={catCardLables.view_accounts} data-account-num={accountRecord.AccountPopup}
+                                data-popup-open="openPopup" onclick={showAccountHierarchy}></lightning-button>
+                        </div>
+                        <!-- <div class="top-left">Top Left</div>-->
+                        <div class="middleleft">
+                            <div class="slds-grid slds-grid_vertical">
+                                <div class="slds-col amount-field-col">
+                                    <span class="amount-field" style="position: fixed;"><lightning-formatted-number
+                                            value={accountRecord.Outstanding_Balance__c} format-style="currency"
+                                            currency-code={accountRecord.CurrencyIsoCode}
+                                            currency-display-as="code"></lightning-formatted-number></span>
+                                </div>
+                                <div class="slds-col">
+                                    <span
+                                        class="other-lables slds-p-left_xx-small current-amount">{current_bal_label}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="nick-name slds-p-top_small nick-name-custom">
+                <div class="slds-input-has-icon slds-input-has-icon_right">
+                <lightning-icon size="xx-small" class="slds-icon slds-input__icon slds-input__icon_right slds-icon-text-default slds-m-right_x-small nick-pencil-icon" icon-name="utility:edit"></lightning-icon>
+                <input type="text"  placeholder={catCardLables.nickname} value={accountRecord.GC_CA_MCF_Custom_Title__c} class="slds-input nick-input-text" maxlength="25" onfocusout={saveNickName} onfocus={nickNameOnFocus} name={accountRecord.Id} style="color:black; border-radius: unset;"/>
+                 </div>
+            </div>  -->
+
+                        <!-- <div data-id={accountRecord.Id} data-accum={accountRecord.LastFourDigitAccNum} key={accountRecord.Id} class="account-name slds-p-top_small"> -->
+                        <div key={accountRecord.Id} class="account-name slds-p-top_small">
+                            <a href="" onclick={redirectToCardSummaryPage} data-id={accountRecord.Id}
+                                data-accum={accountRecord.LastFourDigitAccNum} style="color: white;"><span
+                                    class="other-lables"
+                                    style="font-size: 0.77rem;">{accountRecord.ModifiedAccountName}</span></a></br>
+                            <!-- Start: Removed Reward Balance and Redeem from Cat Card Summary - 16641 -->
+                            <!-- <span class="other-lables" style="font-size: 0.77rem;"> {catCardLables.rewards}: <lightning-formatted-number value={accountRecord.Rewards_Balance__c} format-style="currency" currency-code={accountRecord.CurrencyIsoCode} currency-display-as="code"></lightning-formatted-number>&nbsp;<a href="" onclick={redirectToRewardsPage} data-id={accountRecord.Id} data-accum={accountRecord.LastFourDigitAccNum} style="font-weight: bold; text-decoration: underline;">{catCardLables.redeem}</a></span> -->
+                            <!-- Start: Removed Reward Balance and Redeem from Cat Card Summary - 16641 -->
+                        </div>
+
+                        <div class="top-right statment-invoice" if:false={accountRecord.IsInvoice}>
+                            {catCardLables.statement}</div>
+                        <div class="top-right statment-invoice" if:true={accountRecord.IsInvoice}>
+                            {catCardLables.invoice}</div>
+                        <div class="bottom-right make-payment-button">
+                            <lightning-button variant="brand" label={catCardLables.make_payment}
+                                title={catCardLables.make_payment} onclick={redirectToMakePaymentPage}
+                                data-acc-num={accountRecord.LastFourDigitAccNum}
+                                data-acc-id={accountRecord.Id}></lightning-button>
+                        </div>
+                        <div class="yellow-line">
+                            <hr class="yellow-border">
+                        </div>
+
+                        <div class="centered slds-border_left borderdiv">
+                            <div class="slds-m-top_medium">
+                                <div class="slds-grid slds-grid_vertical">
+                                    <div class="slds-col">
+                                        <span
+                                            class="amount-field slds-m-left_x-small slds-float_left slds-p-top_xx-small"><lightning-formatted-number
+                                                value={accountRecord.Minimum_Payment_Due__c} format-style="currency"
+                                                currency-code={accountRecord.CurrencyIsoCode}
+                                                currency-display-as="code"></lightning-formatted-number></span>
+                                    </div>
+                                    <div class="slds-col">
+                                        <span
+                                            class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small">{paymnet_due_label}</span>
+                                    </div>
+                                    <div class="slds-col">
+                                        <span><span
+                                                class="date-value slds-m-left_x-small slds-float_left slds-p-top_xx-small">
+                                                <lightning-formatted-date-time
+                                                    value={accountRecord.Minimum_Payment_Date__c}></lightning-formatted-date-time>
+                                            </span></span>
+                                    </div>
+                                    <!-- Start added code for Minimum Payment Date/Past due indicator -7377 -->
+
+                                    <!-- <div class="slds-col info-icon-red" if:true={accountRecord.redColorIcon}>
+                          <span> <span class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><lightning-icon icon-name="utility:info" size="xx-small" class="icon slds-p-right_x-small" alternative-text="" title=""></lightning-icon>{accountRecord.DateIconIndicatorName}</span></span>
+                        </div>
+                        <div class="slds-col info-icon-grenn" if:true={accountRecord.greenColorIcon}>
+                          <span> <span class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><lightning-icon icon-name="utility:info" size="xx-small" class="icon slds-p-right_x-small" alternative-text="" title=""></lightning-icon>{accountRecord.DateIconIndicatorName}</span></span>
+                        </div> -->
+
+                                    <div class="slds-col" if:true={accountRecord.redColorIcon}>
+                                        <span> <span
+                                                class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><img
+                                                    src={passDueicon} class="img-icon-red slds-p-right_x-small "
+                                                    style="width: 2.2em; margin-left: -2%; margin-top: 1%;float: left;" />
+                                                <div style="display: inline-block; width: 139px;text-align: left;">
+                                                    {accountRecord.DateIconIndicatorName}</div>
+                                            </span></span>
+                                    </div>
+                                    <div class="slds-col" if:true={accountRecord.greenColorIcon}>
+                                        <span> <span
+                                                class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><img
+                                                    src={autoPayicon} class="img-icon-green slds-p-right_x-small"
+                                                    style="width: 2.2em; margin-left: -2%; margin-top: 1%;float: left;" />
+                                                <div style="display: inline-block; width: 139px;text-align: left;">
+                                                    {accountRecord.DateIconIndicatorName}</div>
+                                            </span></span>
+                                    </div>
+                                    <!-- Start added code for Auto Pay Enrolled Flag indicator - 16042 -->
+                                    <div class="slds-col" if:true={accountRecord.greyColorIcon}>
+                                        <span> <span
+                                                class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><img
+                                                    src={manageAutoPayIcon} class="img-icon-green slds-p-right_x-small"
+                                                    style="width: 2.2em; margin-left: -2%; margin-top: 1%;float: left;" />
+                                                <div style="display: inline-block; width: 139px;text-align: left;"><a
+                                                        onclick={redirectToManageAutoPayPage}
+                                                        style="color: white;"><span
+                                                            class="other-lables">{accountRecord.DateIconIndicatorName}</span></a>
+                                                </div>
+                                            </span></span>
+                                    </div>
+                                    <!-- End added code for Auto Pay Enrolled Flag indicator - 16042 -->
+                                    <!-- End added code for Minimum Payment Date/Past due indicator -7377 -->
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class={accountRecord.classList}>
+                        <div class="view-account-shadow">
+                            <div class="slds-clearfix view-accounts-popup slds-box">
+                                <div class="slds-float_left">
+                                    <p class="make-uppercase slds-m-left_x-small" style="color:#424242">
+                                        <b>{catCardLables.account_label}</b></p>
+                                </div>
+                                <div class="slds-float_right clear-icon" data-account-num={accountRecord.AccountPopup}
+                                    onclick={showAccountHierarchy}>
+                                    <p class="make-uppercase slds-m-right_small" style="color:#278CFF">
+                                        <b>
+                                            <lightning-button class="popup-close-button" variant="base"
+                                                label={catCardLables.close_label} title={catCardLables.close_label}
+                                                data-account-num={accountRecord.AccountPopup}
+                                                data-popup-close="closePopup" onclick={closeAccountHierarchy}
+                                                icon-name="utility:close" icon-position="right"></lightning-button>
+                                            <!--<lightning-icon icon-name="utility:clear" size="xx-small" class="icon slds-p-right_x-small" alternative-text="" title=""   data-popup-close="closePopup" data-account-num={accountRecord.AccountPopup}  onclick={closeAccountHierarchy}></lightning-icon>-->
+                                        </b>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="slds-grid slds-wrap slds-box">
+                                <div class="slds-size--1-of-1">
+                                    <c-gc_-c-a_-account-hierarchy
+                                        account-id={accountRecord.Id}></c-gc_-c-a_-account-hierarchy>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </lightning-layout-item>
+            </div>
+
+
+</template>
+</div>
+</div>
+<div if:true={isNewView}>
+    <div class="slds-grid slds-wrap">
+        <template if:false={isSpinner} for:each={allAccounts} for:item="accountRecord">
+            <div key={accountRecord.Id} class="slds-col slds-size_1-of-1 slds-card slds-m-bottom_small outer-box">
+                <div class="slds-card__header slds-grid past-due-banner" if:true={accountRecord.redColorIcon}>
+                    <div class="slds-media__body">
+                        <h2 class="slds-card__header-title slds-p-bottom_small">
+                            <div class="slds-text-heading_medium card-title_large">
+                                {past_due_title}
+                            </div>
+                        </h2>
+                    </div>
+                </div>
+                <div class="slds-card__body slds-card__body_inner" style="padding-left: 22px; padding-top: 12px;">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1">
+                            <div class="slds-text-heading_medium card-title_small" if:false={accountRecord.IsInvoice}>
+                                {statementbill}</div>
+                            <div class="slds-text-heading_medium card-title_small" if:true={accountRecord.IsInvoice}>
+                                {invoicebill}</div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <div class="slds-text-heading_medium card-title_large">{accountRecord.ModifiedAccountName}
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <div class="slds-text-heading_small">&nbsp;</div>
+                        </div>
+                        <!-- START: Felx Layout -->
+                        <div class="flex-container">
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-large-size_1-of-3">
+                                    <span>
+                                        <div class="slds-input-has-icon slds-input-has-icon_right">
+                                            <!-- <div class="slds-grid slds-wrap"> -->
+                                            <div class="slds-col slds-size_1-of-1">
+                                                <div class="slds-text-heading_medium past-due-date slds-box"
+                                                    if:true={accountRecord.redColorIcon}>
+                                                    <lightning-formatted-date-time
+                                                        value={accountRecord.Minimum_Payment_Date__c}></lightning-formatted-date-time>
+                                                </div>
+                                                <div class="slds-text-heading_medium on-time-date slds-box"
+                                                    if:false={accountRecord.redColorIcon}>
+                                                    <lightning-formatted-date-time
+                                                        value={accountRecord.Minimum_Payment_Date__c}></lightning-formatted-date-time>
+                                                </div>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-1">
+                                                <div class=" card-subtitle-grey card-subtitle-grey-size">
+                                                    {catCardLables.payment_due_date}</div>
+                                            </div>
+                                            <!-- </div> -->
+                                        </div>
+                                        <!--Kevin 36849-->
+                                        <div if:true={autoIndicatorView}>
+                                            <div class="slds-col" if:true={accountRecord.redColorIcon}>
+                                                <span>
+                                                    <span
+                                                        class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small slds-m-bottom_xx-large">
+                                                        <!-- <img src={passDueicon} class="img-icon-red slds-p-right_small " style="width: 3em; margin-left: -5%; margin-top: 3%;float: left;"/> -->
+                                                        <img src={passDueicon} class="img-icon-red slds-p-right_small "
+                                                            style="width: 2.5em; margin-left: -5%; margin-top: -3%;" />
+                                                        <div class="slds-text-heading_medium auto-pay-text"
+                                                            style="display: inline-block; width: 175px;text-align: left; height: 36px; vertical-align: middle;">
+                                                            {accountRecord.DateIconIndicatorName}</div>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                            <div class="slds-col" if:true={accountRecord.greenColorIcon}>
+                                                <span>
+                                                    <span
+                                                        class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small slds-m-bottom_xx-large">
+                                                        <!-- <img src={autoPayicon} class="img-icon-green slds-p-right_small" style="width: 3em; margin-left: -5%; margin-top: 3%;float: left;"/> -->
+                                                        <img src={autoPayicon} class="img-icon-green slds-p-right_small"
+                                                            style="width: 2.5em; margin-left: -5%; margin-top: 0%;" />
+                                                        <div class="slds-text-heading_medium auto-pay-text"
+                                                            style="display: inline-block; width: 175px;text-align: left; height: 36px; vertical-align: middle;">
+                                                            <a onclick={redirectToManageAutoPayPage}>
+                                                                <span
+                                                                    class="other-lables">{accountRecord.DateIconIndicatorName}</span>
+                                                            </a>
+                                                        </div>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                            <!-- Start added code for Auto Pay Enrolled Flag indicator - 16042 -->
+                                            <div class="slds-col" if:true={accountRecord.greyColorIcon}>
+                                                <span>
+                                                    <span
+                                                        class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small slds-m-bottom_xx-large">
+                                                        <!-- <img src={manageAutoPayIcon} class="img-icon-green slds-p-right_small" style="width: 3em; margin-left: -5%; margin-top: 3%;float: left;"/> -->
+                                                        <img src={manageAutoPayIcon}
+                                                            class="img-icon-green slds-p-right_small"
+                                                            style="width: 2.5em; margin-left: -5%; margin-top: 0%;" />
+                                                        <div class="slds-text-heading_medium auto-pay-text"
+                                                            style="display: inline-block; width: 175px;text-align: left; height: 36px; vertical-align: middle;">
+                                                            <a onclick={redirectToManageAutoPayPage}>
+                                                                <span
+                                                                    class="other-lables">{accountRecord.DateIconIndicatorName}</span>
+                                                            </a>
+                                                        </div>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div if:false={autoIndicatorView}></div>
+                                    </span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-large-size_1-of-3">
+                                    <span>
+                                        <div class="slds-input-has-icon slds-input-has-icon_right">
+                                            <div class="slds-col slds-size_1-of-1">
+                                                <div class="slds-text-heading_medium slds-box"
+                                                    style="font-weight: bold;font-size: 24px;">
+                                                    <!-- <lightning-formatted-number value={accountRecord.Outstanding_Balance__c} format-style="currency" currency-code={accountRecord.CurrencyIsoCode} currency-display-as="code"></lightning-formatted-number> -->
+                                                    <!-- DR -->
+                                                    <template if:false={accountRecord.isFISVview}>
+                                                        <lightning-formatted-number
+                                                            value={accountRecord.Outstanding_Balance__c}
+                                                            format-style="currency"
+                                                            currency-code={accountRecord.CurrencyIsoCode}
+                                                            currency-display-as="code"></lightning-formatted-number>
+                                                    </template>
+                                                    <template if:true={accountRecord.isFISVview}>
+                                                        <lightning-formatted-number
+                                                            value={accountRecord.Outstanding_Balance_CAFI_TSYS__c}
+                                                            format-style="currency"
+                                                            currency-code={accountRecord.CurrencyIsoCode}
+                                                            currency-display-as="code"></lightning-formatted-number>
+                                                    </template>
+                                                    <!-- DR -->
+                                                </div>
+                                            </div>
+                                            <div class="slds-col slds-size_1-of-1 label-container">
+                                                <!--us-63071 starts-->
+                                                <span
+                                                    class="card-subtitle-grey card-subtitle-grey-size label-text">{catCardLables.current_balance}</span>
+                                                <template if:true={catcardTooltip}>
+                                                    <div class="icon-container">
+                                                        <lightning-icon icon-name="utility:info" alternative-text="Info"
+                                                            size="x-small" class="infoIcon1 infoIconPositioning"
+                                                            data-accountid={accountRecord.Id}
+                                                            onmouseover={handleMouseOver} onmouseout={handleMouseOut}
+                                                            onclick={mouseActionOnIcon}>
+                                                        </lightning-icon>
+                                                        <div class="slds-popover slds-popover_tooltip slds-nubbin_bottom-left custom-tooltip1"
+                                                            role="tooltip" id="help" data-accountid={accountRecord.Id}
+                                                            lwc:if={accountRecord.showTooltip}>
+                                                            <div class="slds-popover__body">
+                                                                {catCardLables.CurrentbalanceTooltipContent}</div>
+                                                        </div>
+
+                                                        <!-- <span><lightning-helptext content={catCardLables.CurrentbalanceTooltipContent} style="color: red;"></lightning-helptext>
+                          </span> -->
+                                                    </div>
+                                                </template>
+                                                <div>
+                                                    <!--us-63071 ends-->
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- DR start-->
+                                        <div class="slds-col slds-size_1-of-1 action-button">
+                                            <lightning-button variant="brand-outline" data-id={accountRecord.Id}
+                                                label={catCardLables.view_acct_details}
+                                                title={catCardLables.view_acct_details}
+                                                data-accum={accountRecord.LastFourDigitAccNum}
+                                                onclick={redirectToCardSummaryPage}></lightning-button>
+                                        </div>
+                                        <div class="slds-m-bottom_xx-large"></div>
+                                        <!-- DR end-->
+                                    </span>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-large-size_1-of-3">
+                                    <span>
+                                        <div class="slds-col slds-size_1-of-1">
+                                            <div class="slds-text-heading_medium slds-box"
+                                                style="font-weight: bold;font-size: 24px;">
+                                                <lightning-formatted-number value={accountRecord.Minimum_Payment_Due__c}
+                                                    format-style="currency"
+                                                    currency-code={accountRecord.CurrencyIsoCode}
+                                                    currency-display-as="code"></lightning-formatted-number>
+                                            </div>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-1">
+                                            <div class="card-subtitle-grey card-subtitle-grey-size">
+                                                {catCardLables.minimum_payment}</div>
+                                        </div>
+                                        <!-- DR start-->
+                                        <div if:true={enableMakeAPayment}
+                                            class="slds-col slds-size_1-of-1 action-button">
+                                            <lightning-button class="action-button" variant="brand"
+                                                label={catCardLables.make_payment} title={catCardLables.make_payment}
+                                                onclick={redirectToMakePaymentPage}
+                                                data-acc-num={accountRecord.LastFourDigitAccNum}
+                                                data-acc-id={accountRecord.Id}></lightning-button>
+                                        </div>
+                                        <div if:true={enablePaymentOptions}
+                                            class="slds-col slds-size_1-of-1 action-button">
+                                            <lightning-button class="action-button" variant="brand"
+                                                label={catCardLables.GC_CA_PaymentOptions}
+                                                title={catCardLables.GC_CA_PaymentOptions}
+                                                data-accum={accountRecord.LastFourDigitAccNum}
+                                                data-id={accountRecord.Id}
+                                                onclick={redirectToPaymentOptionPage}></lightning-button>
+                                        </div>
+                                        <!-- DR end-->
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- END: Felx Layout -->
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+    <div class="carousel carousel_accountSummaryDashboard">
+        <c-gc-_carousel location="gc-ca-catcardsummary"></c-gc-_carousel>
+    </div>
+</div>
+<template if:true={isSpinner} class="slds-is-relative">
+    <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+</template>
+
+</div>
+
+</template>

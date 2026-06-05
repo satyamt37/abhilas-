@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TA_VR_ChoicesMandatory</fullName>
+    <active>true</active>
+    <description>Choices field is mandatory if the Field type selected is Choices. Choices can be separated by commas eg: (23,45)</description>
+    <errorConditionFormula>OR(ISPICKVAL(BOR_Field_Type__c,&apos;Choice&apos;) &amp;&amp; ISBLANK( Choices__c ),
+
+ISPICKVAL(Field_Type__c,&apos;Choice&apos;) &amp;&amp; ISBLANK( Choices__c ))</errorConditionFormula>
+    <errorDisplayField>Choices__c</errorDisplayField>
+    <errorMessage>Choices Field is Mandatory when Field Type selected is Choice. 
+Enter your choices separated with commas.</errorMessage>
+</ValidationRule>

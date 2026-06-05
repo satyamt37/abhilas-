@@ -1,0 +1,1 @@
+define({lblDealerName:"Nama Dealer",lblTerritory:"Teritori",lblLanguage:"Bahasa",lblEnglish:"English",lblSpanish:"Spanyol",lblJapanese:"Jepang",lblRussian:"Rusia",lblFrench:"Prancis",lblPortuguese:"Portugis (Brasil)",lblCatBusinessUnit:"Unit Bisnis Cat",presstoedit:"Tekan untuk Mengedit",lblusercountry:"negara pengguna",lblavailablecountry:"Negara yang tersedia"});

@@ -1,0 +1,33 @@
+<aura:component implements="force:hasRecordId,force:lightningQuickActionWithoutHeader" access="global" controller="LEX_KCP_CloneController">
+
+	<aura:attribute name="caseTypes" type = "List" default="[]"/>
+	<aura:attribute name="newKCPName" type = "string"/>
+
+	<aura:attribute name="recordId" type="String"/>
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+	<div class="slds-card">
+		<h3 class="slds-section-title--divider">Clone KCP with Activities</h3>
+
+		<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+			<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+			  	<lightning:select aura:id="caseType" label="Select a new Case Type to Clone to: " value="{!v.newKCPName}" required="true" messageWhenValueMissing="Please Select a Case Type">
+		        		<option value="">--{!$Label.c.None}--</option>
+		    			<aura:iteration items="{!v.caseTypes}" var="caseType" indexVar="index">
+		        			<option value="{!caseType.value}">{!caseType.label}</option>
+		    			</aura:iteration>
+		    	</lightning:select>
+	    	</div>
+
+	    	<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-top_large">
+		    	<lightning:button  variant="brand"
+					                  label="Clone" title="Clone"
+					                  onclick="{!c.clone}" class="slds-m-right_large"/> 
+				<lightning:button  variant="neutral"
+					                  label="Back" title="Back"
+					                  onclick="{!c.navigateToKCPActivityPlan}" class="slds-m-left_large"/>
+			</div> 
+	    </div>
+
+	</div>
+</aura:component>

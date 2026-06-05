@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Available_Credit_Comm_Acct__c</fullName>
+    <description>Used for Commercial Account. This field is not provided explicitly by the files, and credit limit and outstanding balance are found in different files; the logic doesn&apos;t reliably fit to try to do this on the SQL staging side</description>
+    <formula>Credit_Limit__c  -  Outstanding_Balance__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Available Credit Comm Acct</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

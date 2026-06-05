@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>LO_Percent_to_0</fullName>
+        <field>Syndicate_Partner_Liquidity_Opinion__c</field>
+        <literalValue>0%</literalValue>
+        <name>LO Percent to 0</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>LO Percent update to 0 with Declined Stage</fullName>
+        <actions>
+            <name>LO_Percent_to_0</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Syndicate_Partner_Interaction__c.Interaction_Stage__c</field>
+            <operation>equals</operation>
+            <value>Declined</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

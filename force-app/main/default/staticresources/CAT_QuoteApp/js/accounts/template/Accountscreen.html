@@ -1,0 +1,231 @@
+<div class="height35"></div>
+<div class="cat-finQuote cat-existingAct">
+	<section>
+		<div class="cat-existingActMain">
+
+			<div class="cat-existingActHolder">
+				<div class="navbackbutton"></div>
+				<div class="h1">
+					<%-bundle.lblExitingAccounts%>
+				</div>
+				<%if(flowFrom!="allAccounts"){
+					if(model.length>=1){%>
+					<div class="fontSize13">
+						<%-accountCount%>
+					</div>
+					<%}else{%>
+					<div class="h6">
+						<%-commonbundle.noresultfound%>
+					</div><br>
+				<%}}%>
+				<ul class="nav nav-tabs nav-justified" id="existingActTab">
+					<li class="active">
+						<a data-toggle="tab" href="#myAccount" id="myAccountTab" class="nav-link tabHightChange"><%-bundle.lblmyAccounts%></a>
+					</li>
+					<li>
+						<a data-toggle="tab" href="#prospects" id="prospectTab" class="nav-link tabHightChange"><%-bundle.lblprospects%></a>
+					</li>
+					<li>
+						<a data-toggle="tab" href="#customers" id="customerTab" class="nav-link tabHightChange"><%-bundle.lblcustomers%></a>
+					</li>
+				</ul>
+				<div class="cat-search">
+					<form class="navbar-form" role="search" method="get" id="search-form" name="search-form">
+						<div class="input-group " >
+							<select  class="form-control  selectpicker cat-acc-chngHeight" id="sortBy">
+								<option class="sortByComp text-left" value="<%-bundle.lblsortbycompany%>"><%-bundle.lblsortbycompany%></option>
+								<option class="sortByName text-left" value="<%-bundle.lblsortbyname%>"><%-bundle.lblsortbyname%></option>
+								<option class="sortByLA text-left" value="<%-bundle.lblsortbylastact%>"><%-bundle.lblsortbylastact%></option>
+							</select>
+							<div class="input-group-btn ">
+								<button type="button" class="btn cat-sortBtn filterbtnposition btnposition" id="sort_btn">
+									<span class="glyphicon cat-sortIcon"></span>
+								</button>
+							</div>
+
+							<div class="input-group disc serch-border" >
+								<div class="input-group-btn">
+									<button type="submit" class="btn btn-default searchForm filterbtnposition filterSearchIcon showsearchFilter">
+										<span class="glyphicon glyphicon-search showsearchFilter"></span>
+									</button>
+								</div>
+
+
+							<div class="input-group-btn">
+
+							</div>
+						</div>
+						</div>
+					</form>
+				</div>
+				<div class="tab-content cat-allActSection clearFloat cat-marginTop20">
+
+					<div id="myAccount" class="tab-pane fade in active">
+						<div class="list-group">
+							<%_.each(model,function(item,key) { %>
+							<%
+							if(item.isMyAccount==true){%>
+							<a href="#" class="list-group-item" id="custDetails" param="<%-item.id%>"> <span class="list-group-item-heading"><strong class="list-group-item-heading-name"><%-item.companyName%></strong><span class="list-group-item-details"><%-item.firstName%> <%-item.lastName%>
+								<br>
+								</span><span class="list-group-lastactivity"><%-bundle.lbllastactivity%>: <%-moment(item.lastActivityDate).format(dateformat)%></span> <i class="fa fa-angle-right fa-3x disclosurebtn"></i></a>
+							<%} %>
+
+							<% }); %>
+						</div>
+					</div>
+					<div id="prospects" class="tab-pane fade ">
+						<div class="list-group">
+							<%_.each(model,function(item,key) { %>
+							<%
+							if(item.accountType=="Prospect Account Type" || item.accountType=="Lead"){%>
+							<a href="#" class="list-group-item" id="custDetails" param="<%-item.id%>"> <span class="list-group-item-heading"><strong class="list-group-item-heading-name"><%-item.companyName%></strong><span class="list-group-item-details"><%-item.firstName%> <%-item.lastName%>
+								<br>
+								</span><span class="list-group-lastactivity"><%-bundle.lbllastactivity%>: <%-moment(item.lastActivityDate).format(dateformat)%></span><i class="fa fa-angle-right fa-3x disclosurebtn"></i> </a>
+							<%} %>
+
+							<% }); %>
+						</div>
+					</div>
+					<div id="customers" class="tab-pane fade ">
+						<div class="list-group">
+							<%_.each(model,function(item,key) { %>
+							<%
+							if(item.accountType=="Customer Account Type" || item.accountType=="Unison Customer Account Type"){%>
+							<a href="#" class="list-group-item" id="custDetails" param="<%-item.id%>">
+								<span class="list-group-item-heading">
+									<strong class="list-group-item-heading-name"><%-item.companyName%></strong>
+									<span class="list-group-item-details"><%-item.firstName%> <%-item.lastName%>
+								<br>
+								</span><span class="list-group-lastactivity"><%-bundle.lbllastactivity%>: <%-moment(item.lastActivityDate).format(dateformat)%></span><i class="fa fa-angle-right fa-3x disclosurebtn"></i> </a>
+							<%} %>
+
+							<% }); %>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="cat-searchFilter">
+			<a class="cat-searchFilterCls" id="cat-searchFilterCls"><%-bundle.btnClose%></a>
+			<div class="h1">
+				<%-bundle.lblSearchfilter%>
+			</div>
+			<form class="navbar-form" role="search"  id="search-form" name="search-form">
+				<div class="input-group disc" >
+					<input type="text" class="form-control search" placeholder="<%- bundle.search%>"  id="query" name="query" value="">
+					<div class="input-group-btn">
+						<button type="submit" class="btn btn-default searchForm" id="searchQuery">
+							<span class="glyphicon glyphicon-search"></span>
+						</button>
+					</div>
+
+
+				</div>
+
+				<div class="input-group">
+					<div class="input-group-btn">
+									<button  class="btn cat-searchFilerBtn cat-marginleft10 searchForm show">
+										<%-bundle.lblsearch%>
+									</button>
+					</div>
+					<div class="input-group-btn">
+									<button type="reset" class="btn cat-searchFilerBtn cat-btn-cancel  cat-btn-cancel-background pull-right resetfilter show">
+										<%-bundle.lblreset%>
+									</button>
+					</div>
+
+				</div>
+
+				<% if(salesRepArray != null){%>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group salesRep">
+							<label class="control-label input-group-addon  "><%-commonbundle.lblSalesRep%></label>
+						<select class="selectpicker show-tick" data-live-search="false" name="salesRep" id="salesRep">
+							<option value="">-Select-</option>
+							<%_.each(salesRepArray,function(item) {%>
+										 <% var salesRepVals = item.split("-"); %>
+				 					 		<option value="<%-salesRepVals[0]%>"><%-salesRepVals[1] %></option>
+									 <%});%>
+							</select>
+						</div>
+					</div>
+				</div>
+				<%}%>
+
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon  "><%-commonbundle.lblcustomername%></label>
+							<input type="text" class="form-control" name="custName" id="custName">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon  "><%-bundle.lblcontactname%></label>
+							<input type="text" class="form-control" name="firstName" id="firstName">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon "><%-commonbundle.lblemailaddress%></label>
+							<input type="email" class="form-control" name="emailA" id="emailA">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon "><%-bundle.lblphonenumber%></label>
+							<input type="tel" class="form-control" name="phoneNo" id="phoneNo">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon "><%-bundle.lblcontractnumber%></label>
+							<input type="text" class="form-control" name="contractNo" id="contractNo">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon "><%-bundle.lblserialnumber%></label>
+							<input type="text" class="form-control" name="serialNo" id="serialNo">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group date" id="lastActivitycalendar">
+							<label class="control-label input-group-addon "><%-bundle.lbllastactivity%></label>
+							<input type="text" class="form-control" name="lastActivity" id="lastActivity" data-date-format="dd-mm-yyyy" data-field-type="lastActDate" data-error-field="lastActDateError" readonly>
+							<span class="input-group-addon"><span class="glyphicon glyphicon-calendar fontSize18"></span></span>
+							<p id="lastActDateError" class="error hide"></p>
+						</div>
+					</div>
+				</div><br>
+				<div class="input-group">
+					<div class="input-group-btn">
+									<button  class="btn cat-searchFilerBtn cat-marginleft10 searchForm show" >
+										<%-bundle.lblsearch%>
+									</button>
+					</div>
+					<div class="input-group-btn">
+									<button type="reset"  class="btn cat-searchFilerBtn cat-btn-cancel  cat-btn-cancel-background pull-right resetfilter show">
+										<%-bundle.lblreset%>
+									</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</section>
+</div>

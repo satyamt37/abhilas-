@@ -1,0 +1,83 @@
+<template>
+    <!-- Modal/Popup Box LWC starts here -->
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_small">
+        <div class="slds-modal__container">
+            <!-- Modal/Popup Box LWC header here -->
+            <header class="slds-modal__header trans-info-model-header">
+                <b>
+                    <h2 id="modal-heading-01" class="slds-text-heading_small slds-hyphenate close-trans-info-model-heading">{modalLabels.ORDER_RETURN}</h2>
+                </b>
+            </header>
+
+            <!-- Modal/Popup Box LWC body starts here -->
+            <div class="slds-modal__content" id="modal-content-id-1">
+                <div class="slds-align_absolute-center slds-p-left_medium slds-p-right_medium slds-p-top_small order-detail-main-div">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12">
+                        <div class="slds-grid slds-wrap slds-align_absolute-center">
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 record-text-view margin-label-model slds-align_absolute-center slds-p-bottom_small">
+                                {modalLabels.RETURN_CONFIRM_MSG}
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold slds-p-bottom_x-small">
+                                {modalLabels.ORDER_NUMBER}:
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model slds-p-bottom_x-small">
+                                {orderNumber}
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold slds-p-bottom_x-small">
+                                {modalLabels.TRANSACTING_ACCT_NAME}:
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model slds-p-bottom_x-small">
+                                {accountName}
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold slds-p-bottom_x-small">
+                                {modalLabels.ORDER_TOTAL}:
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 margin-label-model record-text-view slds-p-bottom_x-small">
+                                {orderTotal}
+                            </div>
+
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                {modalLabels.RETURN_TOTAL}:
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 margin-label-model record-text-view">
+                                {returnTotal}
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="slds-modal__footer">
+                <lightning-button variant="brand-outline"
+                    name={modalLabels.CANCEL}
+                    label={modalLabels.CANCEL}
+                    title={modalLabels.CANCEL}
+                    onclick={cancelReturn}
+                    class="slds-m-left_medium">
+                </lightning-button>
+                <lightning-button variant="brand"
+                    name={modalLabels.RETURN}
+                    label={modalLabels.RETURN}
+                    title={modalLabels.RETURN}
+                    onclick={returnOrder}
+                    class="slds-m-left_medium">
+                </lightning-button>
+            </footer>
+
+        </div>
+         <template if:true={isspinner} class="slds-is-relative">
+            <lightning-spinner
+          alternative-text="Loading"
+          size="medium"
+          style="z-index:1;"
+        ></lightning-spinner>
+    </template> 
+    </section>
+
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

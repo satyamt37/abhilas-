@@ -1,0 +1,651 @@
+<apex:page standardController="SB_Account_Letter__c" extensions="SB_AccountLetterController" lightningStylesheets="true">
+    <apex:outputPanel id="disclaimerBlock" >
+        <apex:pageMessages />
+    </apex:outputPanel>
+    <apex:form > 
+        <apex:pageBlock title="{!$Label.Account_Letters}">
+            <apex:commandlink value="{!$Label.Back_to_Account}" action="{!GoToAcct}" />
+            <apex:pageBlockSection title="" columns="1" showHeader="False">
+                <apex:pageBlockSectionItem >
+                    <apex:outputPanel >
+                        <apex:selectList value="{!selectedLetterType}" size="1" style="width:300px">
+                            <apex:actionSupport event="onchange" action="{!selectLetter}" rerender="detailPanel,disclaimerBlock,showgetasset" />
+                            <apex:selectOptions value="{!LetterType}" />
+                        </apex:selectList> &nbsp;
+                        <apex:commandButton value="{!$Label.generate_letter}" title="" action="{!generateLetter}"></apex:commandButton>
+                        
+                        
+                        <apex:outputpanel id="showgetasset">
+                        <apex:outputpanel rendered="{!refClass.Class__c == '8'}">
+                        
+                           <apex:commandButton value="Get Assets" title="" action="{!searchAsset}"  >
+                           </apex:commandButton>
+                     
+                        </apex:outputpanel>
+                             </apex:outputpanel>
+                        
+                        <apex:pageBlockSection title="" columns="1" showHeader="false">
+                            <apex:outputPanel >&nbsp;</apex:outputPanel>
+                        </apex:pageBlockSection>
+                        
+                        <apex:outputPanel id="detailPanel">
+                        <!--ALM2432_2433-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'SLP'}">
+                                <apex:inputField value="{!SB_Account_Letter__c.Select_Letter_Province__c}" />
+                            </apex:pageBlockSection>
+                         <!--ALM2432_2433-->
+                        
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Class__c == '5'}">
+                                <apex:inputField value="{!SB_Account_Letter__c.Audit_Date__c}" />
+                            </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Class__c == '1'}">
+                                <apex:inputField value="{!SB_Account_Letter__c.Audit_Date__c}" />
+                            </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Class__c == '3'}">
+                                <apex:inputField value="{!SB_Account_Letter__c.Audit_Date__c}" />
+                            </apex:pageBlockSection>
+                            <!--ALM 3534 Begin -->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'AuditOEBS'}">
+                                <apex:inputField value="{!SB_Account_Letter__c.Audit_Date__c}" />
+                            </apex:pageBlockSection>
+                            <!--ALM 3534 End-->
+
+                            <!---ALM-1454 begin-->
+                           <!-- <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'USRL'}"> -->
+                           <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'USACCREPOSLTROLM'}"> <!--ALM_2272 change-->  
+                                <apex:inputField value="{!SB_Account_Letter__c.Agency_Name__c}" required="true"/>
+                                <apex:inputField value="{!SB_Account_Letter__c.Repossession_Type__c}" required="true"/>
+                                <apex:inputField value="{!SB_Account_Letter__c.Action_Taken__c}" required="true" />
+                                <apex:inputField value="{!SB_Account_Letter__c.Repossession_Coordinator__c}" required="true"/>
+                                <apex:inputField value="{!SB_Account_Letter__c.Additional_Comments__c}" required="true" />
+                            </apex:pageBlockSection>     
+                            <!---ALM-1454 end-->
+                            <!---1673 Start-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'Cname'}">
+                                <apex:inputField value="{!SB_Account_Letter__c.Contact_Name__c}" required="true" />
+                            </apex:pageBlockSection>  
+                            <!---1673 end-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'CFCA'|| refClass.Manual_Fields__c == 'CFSL Cat Card - Credit Reference Letter'|| refClass.Manual_Fields__c == 'MXCATCREDIT'), true,false)}">
+                                <apex:inputField value="{!SB_Account_Letter__c.Company_Name__c}" required="false"/><!--1551-->
+                                <apex:inputField value="{!SB_Account_Letter__c.Address1__c}" required="false"/>
+                                <apex:inputField value="{!SB_Account_Letter__c.Address2__c}" required="false"/>
+                            </apex:pageBlockSection>
+                            <!---3094 starts-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'Demand'}">
+                                <apex:inputField label="Guarantor Name" value="{!SB_Account_Letter__c.Contact_Name__c}" required="false"/>
+                            </apex:pageBlockSection>
+                            <!---3094 Ends-->
+                            <!---3107 starts-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'AENotice'}">
+                                <apex:inputField label="Demand Letter Date" value="{!SB_Account_Letter__c.Date__c}" required="false"/>
+                                <apex:inputField label="Guarantor Name" value="{!SB_Account_Letter__c.Contact_Name__c}" required="false"/>
+                            </apex:pageBlockSection>
+                            <!---3107 Ends-->
+                            <!--2942 starts-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c  == 'USMLYLSEEXTOLM'}">  
+                              <apex:inputField value="{!SB_Account_Letter__c.Rent__c}" required="true" />
+                              </apex:pageBlockSection>
+                              <!--2942 ends-->
+                               <!--3109 starts-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c  == 'USTAXLSEPURAGR'}">  
+                              <apex:inputField value="{!SB_Account_Letter__c.Dealer_ThirdParty__c}" required="true" />
+                              <apex:inputField value="{!SB_Account_Letter__c.Lease_Extension_Return_to_Lessor__c}" required="true" />
+                              </apex:pageBlockSection>
+                              <!--3109 ends-->
+                              <!--3015 Starts-->
+                              <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'USENDLSEPUROPT'}"> 
+                              <apex:inputField value="{!SB_Account_Letter__c.Contact_Name__c}" required="true" />
+                              <apex:inputField value="{!SB_Account_Letter__c.Address1__c}" required="true"/>
+                              <apex:inputField value="{!SB_Account_Letter__c.Address2__c}" required="true"/>
+                              <apex:inputField value="{!SB_Account_Letter__c.Date__c}" required="true" />
+                              </apex:pageBlockSection>
+                              <!--3015 Ends-->
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c  == 'ESAUDITLTR' || refClass.Letter_Code__c  == 'ITAUDITLTR'|| refClass.Letter_Code__c == 'PTAUDITLTR'}">  <!-- Med Audit Letter Changes - 60063 - SM -->
+                              <apex:inputField value="{!SB_Account_Letter__c.Auditor__c}" required="true" />
+                                <apex:inputField value="{!SB_Account_Letter__c.As_of_Date__c}" required="true" /><!-- MED SV2 Changes -->
+                              </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c  == 'ITFRSTUNPAIDLTR' || refClass.Letter_Code__c  == 'ITCOLLNOTELTR'|| refClass.Letter_Code__c == 'ITRESOLUTIONLTR' || refClass.Letter_Code__c == 'ESRESNOTICELTR' || refClass.Letter_Code__c == 'ITLNTERMLTR' || refClass.Letter_Code__c == 'PTGUARTERMLTR' || refClass.Letter_Code__c == 'ITFRSTUNPAIDLTR' || refClass.Letter_Code__c == 'ESPENDBALCOMLTR' || refClass.Letter_Code__c == 'ESASNEFNOTICELTR' || refClass.Letter_Code__c == 'ITRESTHEFTLTR' || refClass.Letter_Code__c == 'ESOLBUROFAXLTR' || refClass.Letter_Code__c == 'ESLNBUROFAXLTR' || refClass.Letter_Code__c == 'ESFLBUROFAXLTR' || refClass.Letter_Code__c == 'PTAIGUARANTOR2LTR' || refClass.Letter_Code__c == 'PTGUARANTOR1LTR' || refClass.Letter_Code__c == 'ITCOLLRESLTR' || refClass.Letter_Code__c == 'ITCOLLREMNOTERMLTR'}">   
+                              <apex:inputField value="{!SB_Account_Letter__c.Estimated_Payment_Date__c}" required="true" />
+                              </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c  == 'ITCOLLNOTELTR' || refClass.Letter_Code__c == 'ESRESNOTICELTR' || refClass.Letter_Code__c == 'PTGUARANTOR1LTR'|| refClass.Letter_Code__c == 'PTAIGUARANTOR2LTR'}">  
+                                <apex:inputField value="{!SB_Account_Letter__c.Late_Charge_Amount__c}" required="true" />
+                            </apex:pageBlockSection> 
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'ITLNTERMLTR' || refClass.Letter_Code__c == 'ITFRSTUNPAIDLTR' || refClass.Letter_Code__c == 'ITRESOLUTIONLTR' || refClass.Letter_Code__c == 'ITRESTHEFTLTR'|| refClass.Letter_Code__c == 'ITCOLLRESLTR' || refClass.Letter_Code__c == 'ITCOLLREMNOTERMLTR'}">
+                                <apex:inputField value="{!SB_Account_Letter__c.Spese__c}" required="true" />
+                            </apex:pageBlockSection> 
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'ESOLBUROFAXLTR' || refClass.Letter_Code__c == 'ESLNBUROFAXLTR' || refClass.Letter_Code__c == 'ESFLBUROFAXLTR'}"> 
+                                <apex:inputField value="{!SB_Account_Letter__c.Com_Recl_Rec_Impag__c}"/>
+                                <apex:inputField value="{!SB_Account_Letter__c.Signature_Date__c}"/> <!-- 63918 SM changes -->
+                                <apex:inputField value="{!SB_Account_Letter__c.Due_Date__c}"/> <!-- 63918 SM changes -->
+                                <apex:inputField value="{!SB_Account_Letter__c.Late_Charge_Amount__c}"/> <!-- 63918 SM changes -->
+                            </apex:pageBlockSection>
+                            
+                           
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'ITRESTHEFTLTR'}"> <!-- MED SV2 Changes -->
+                                <apex:inputField value="{!SB_Account_Letter__c.Capitale_residuo_alla_data_de__c}" required="true"/>
+                                <apex:inputField value="{!SB_Account_Letter__c.Gestione_sinistri__c}" required="true"/>
+                                <apex:inputField value="{!SB_Account_Letter__c.Int_di_mora__c}" required="true"/>
+                                <apex:inputField value="{!SB_Account_Letter__c.Premio_assicurativo_per_annualit_in_cor__c}" required="true"/>
+                                <apex:inputField value="{!SB_Account_Letter__c.Spese_Legali__c}" required="true"/>
+                                <apex:inputField value="{!SB_Account_Letter__c.Vostri_versamenti_in_acconto__c}" required="true"/>
+                                <apex:inputField value="{!SB_Account_Letter__c.Pagamento_Compagnia_assicurazioni__c}" required="true"/>
+                            </apex:pageBlockSection>
+                           
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'PTGUARTERMLTR'}"> 
+                                <apex:inputField value="{!SB_Account_Letter__c.C_lculo_de_Juros__c}" required="true"/> <!-- MED SV2 Changes -->
+                              
+                            </apex:pageBlockSection>
+                                                        
+                             <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'ESPENDBALCOMLTR' || refClass.Letter_Code__c == 'ESASNEFNOTICELTR'}">  
+                                 <apex:inputField value="{!SB_Account_Letter__c.Comisi_n_de_devoluci_n__c}" required="true" /> <!-- MED SV2 Changes -->
+                              </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'ITLNTERMLTR'}">
+                                <apex:inputField value="{!SB_Account_Letter__c.Capitale_residuo_alla_data_de__c}" required="true" /> <!-- MED SV2 Changes -->
+                                <apex:inputField value="{!SB_Account_Letter__c.Quota_interessi_finanziari_maturati_dal__c}" required="true" />
+                            </apex:pageBlockSection>
+                            
+                             <!---US52270-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'BRCATCRPROGFEELTR' || refClass.Letter_Code__c == 'BRCATCRPROGINVLTR' || refClass.Letter_Code__c == 'BRCATCRSERFEEFINLTR'}"> 
+
+                                <apex:inputField value="{!SB_Account_Letter__c.Invoice_Number__c}"  />
+
+                                <apex:inputField value="{!SB_Account_Letter__c.Contact_Name__c}"  />
+
+                                <apex:inputField value="{!SB_Account_Letter__c.Contact_Email__c}"  />
+                                <apex:inputField value="{!SB_Account_Letter__c.Details__c}" />
+                                <apex:inputField value="{!SB_Account_Letter__c.Amount__c}"  />
+                                <apex:inputField value="{!SB_Account_Letter__c.Total_Amount__c}"  />
+                                <apex:inputField value="{!SB_Account_Letter__c.Payment_Date__c}"  />
+                            </apex:pageBlockSection>
+                            <!---US52270-->
+                            
+                        
+                            <!--Add Guarantors-->
+                            <apex:pageBlockSection id="Guarantorslst" title="Related Guarantors" collapsible="true" columns="1" rendered="{!refClass.Letter_Code__c == 'PTGUARTERMLTR' || refClass.Letter_Code__c == 'PTAIGUARANTOR2LTR' || refClass.Letter_Code__c == 'PTGUARANTOR1LTR'}">
+                             <apex:pageBlockSectionItem >
+                                    <apex:outputpanel id="gList">
+                                        <apex:outputText value=""/>
+                                        <apex:pageBlockTable value="{!GuarantorsList}" var="g"  id="dataTable2" >
+                                            <apex:column id="chkbox">
+                                                <apex:facet name="header"> <apex:inputCheckbox id="chkAll" value="{!selectAllGuarantors}" onclick="checkAll(this)"/></apex:facet>
+                                                <apex:inputCheckbox value="{!g.selected}" id="checkActive"/>
+                                        </apex:column>                          
+                                            
+                                        <apex:column value="{!g.guarantorlist.Guarantor_Name__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Guarantor Name {!IF(sortExp=='GuarantorName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortGuarantorByField}" reRender="dataTable2, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="GuarantorName" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='GuarantorName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            
+                                            <apex:column value="{!g.guarantorlist.Guarantor_Bill_To_Address_1__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Guarantor Bill To Address {!IF(sortExp=='Guarantor Bill To Address', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortGuarantorByField}" reRender="dataTable2, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="Guarantor Bill To Address" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='Guarantor Bill To Address',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+											
+											<apex:column value="{!g.guarantorlist.Guarantor_City__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Guarantor City {!IF(sortExp=='Guarantor City', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortGuarantorByField}" reRender="dataTable2, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="Guarantor City" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='Guarantor City',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+											
+											<apex:column value="{!g.guarantorlist.Guarantor_Postal_Code__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Guarantor Postal Code {!IF(sortExp=='Guarantor Postal Code', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortGuarantorByField}" reRender="dataTable2, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="Guarantor Postal Code" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='Guarantor Postal Code',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+											
+											<apex:column value="{!g.guarantorlist.Contract_Number__r.name}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Contract Number {!IF(sortExp=='Contract Number', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortGuarantorByField}" reRender="dataTable2, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="Contract Number" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='Contract Number',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            
+                                            <apex:facet name="footer">
+                                                <apex:panelGrid columns="5" rendered="{!(TotalPagesGuarantor > 0)}">Showing Page # {!PageNumberGuarantor} of {!TotalPagesGuarantor}
+                                                    <apex:commandButton action="{!BeginningGuarantor}" title="Beginning" value="<<" disabled="{!disablePreviousGuarantor}" reRender="dataTable2" status="loadstatus3"/> 
+                                                    <apex:commandButton action="{!PreviousGuarantor}" title="Previous" value="<" disabled="{!disablePreviousGuarantor}" reRender="dataTable2" status="loadstatus3"/>                
+                                                    <apex:commandButton action="{!NextGuarantor}" title="Next" value=">" disabled="{!disableNextGuarantor}" reRender="dataTable2" status="loadstatus3"/>        
+                                                    <apex:commandButton action="{!EndGuarantor}" title="End" value=">>" disabled="{!disableNextGuarantor}" reRender="dataTable2" status="loadstatus3"/>
+                                                </apex:panelGrid>
+                                            </apex:facet> 
+                                        </apex:pageBlockTable>
+                                        <apex:actionStatus id="loadstatus3" startText="Loading list, Please Wait..." /> 
+                            </apex:outputpanel>
+                            </apex:pageBlockSectionItem>
+                        </apex:pageBlockSection>
+                            <!---->
+                            <apex:pageBlockSection id="assetlst" title="Related Assets" rendered="{!ContainsAsset}"> 
+                                <apex:pageBlockSectionItem >
+                                    <apex:outputpanel id="aList">
+                                        <apex:pageBlockTable value="{!AssetList}" var="a" rendered="true" id="assetTable">
+                                            <apex:column id="chkbox">
+                                                <apex:facet name="header"> <apex:inputCheckbox id="chkAll" value="{!selectAllAsset}" onclick="checkAllAsset(this)"/></apex:facet>
+                                                <apex:inputCheckbox id="checkasset" value="{!a.selected}" />
+                                            </apex:column>
+                                            
+                                            <apex:column >
+                                                <apex:outputLink value="/{!a.asset.Id}" target="_Blank">{!a.asset.Name}</apex:outputLink>
+                                                <apex:facet name="header">  
+                                                    <apex:commandLink value="Asset Number {!IF(sortExp=='AssetName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="AssetName" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='AssetName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            
+                                            <apex:column headerValue="Contract Number" >
+                                                <apex:outputLink value="/{!a.asset.Contract_Number__r.Id}" target="_Blank">{!a.asset.Contract_Number__r.Name}</apex:outputLink>
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Contract Number {!IF(sortExp=='ContractNo', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="ContractNo" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='ContractNo',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            
+                                            <apex:column headerValue="Asset Type" value="{!a.asset.Equipment_Type__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Asset Type {!IF(sortExp=='AssetType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="AssetType" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='AssetType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            
+                                             <apex:column headerValue="Manufacturer" value="{!a.asset.Manufacturer__c}" rendered="{!refClass.Letter_Code__c =='USMLYLSEEXTOLM'}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Manufacturer {!IF(sortExp=='Manufacturer', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="Manufacturer" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='Manufacturer',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            
+                                            <apex:column headerValue="Add Asset Desc" value="{!a.asset.ASSETDETAILDESCR__c}" rendered="{!refClass.Letter_Code__c =='USMLYLSEEXTOLM'}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Add Asset Desc {!IF(sortExp=='Add Asset Desc', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="Add Asset Desc" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='Add Asset Desc',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            
+                                            
+                                            <apex:column headerValue="Serial Number" value="{!a.asset.SerialNumber__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Serial Number {!IF(sortExp=='SerialNumber', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="SerialNumber" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='SerialNumber',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            
+                                            <apex:column value="{!a.asset.Model__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Asset Model {!IF(sortExp=='AssetModel', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="AssetModel" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='AssetModel',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            
+                                            <apex:facet name="footer">
+                                                <apex:panelGrid columns="5" rendered="{!(TotalPagesAsset > 0)}">Showing Page # {!PageNumberAsset} of {!TotalPagesAsset}
+                                                    <apex:commandButton action="{!BeginningAsset}" title="Beginning" value="<<" disabled="{!disablePreviousAsset}" reRender="assetTable" status="loadstatus1"/> 
+                                                    <apex:commandButton action="{!PreviousAsset}" title="Previous" value="<" disabled="{!disablePreviousAsset}" reRender="assetTable" status="loadstatus1"/>                
+                                                    <apex:commandButton action="{!NextAsset}" title="Next" value=">" disabled="{!disableNextAsset}" reRender="assetTable" status="loadstatus1"/>        
+                                                    <apex:commandButton action="{!EndAsset}" title="End" value=">>" disabled="{!disableNextAsset}" reRender="assetTable" status="loadstatus1"/>
+                                                </apex:panelGrid>
+                                            </apex:facet>
+                                        </apex:pageBlockTable>
+                                        <apex:actionStatus id="loadstatus1" startText="Loading list, Please Wait..." />            
+                                    </apex:outputpanel>
+                                </apex:pageBlockSectionItem>    
+                            </apex:pageBlockSection>
+                            <apex:pageBlockSection title="" columns="1" showHeader="false">
+                                <apex:outputPanel >&nbsp;</apex:outputPanel>
+                            </apex:pageBlockSection>
+                           
+                            <!--selected contract-->
+                            <apex:pageBlockSection id="contract1st" title="Related Contracts - Active" collapsible="true" columns="1" rendered="{!refClass.Manual_Fields__c == 'USRL' || refClass.Manual_Fields__c == 'MED'}">
+                                <apex:pageBlockSectionItem >
+                                    <apex:outputpanel id="cList">
+                                        <apex:outputText value=""/>
+                                        
+                                        <apex:pageBlockTable value="{!ContractList}" var="c"  id="dataTable">
+                                            <apex:column id="chkbox">
+                                                <apex:facet name="header"> <apex:inputCheckbox id="chkAll" value="{!selectAllContract}" onclick="checkAll(this)"/></apex:facet>
+                                                <apex:inputCheckbox value="{!c.selected}" id="checkActive"/>
+                                            </apex:column> 
+                                            <apex:column value="{!c.contract.Name}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Contract Name {!IF(sortExp=='ContractName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="ContractName" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='ContractName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.RecordTypeId}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Record Type {!IF(sortExp=='RecordType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="RecordType" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='RecordType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>                
+                                            <apex:column value="{!c.contract.Contract_Type__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Contract Type {!IF(sortExp=='ContractType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="ContractType" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='ContractType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.Termination_Date__c}" rendered="{!refClass.Letter_Code__c =='USMLYLSEEXTOLM'}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Termination Date {!IF(sortExp=='Termination Date', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="Termination Date" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='Termination Date',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.Next_Payment_Amount__c}" rendered="{!refClass.Letter_Code__c =='USMLYLSEEXTOLM'}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Next Payment Amount {!IF(sortExp=='Next Payment Amount', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="Next Payment Amount" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='Next Payment Amount',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.Default_Flag__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Default Flag {!IF(sortExp=='DefaultFlag', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="DefaultFlag" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='DefaultFlag',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.Next_Due_Date__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Next Due Date {!IF(sortExp=='NextDueDate', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="NextDueDate" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='NextDueDate',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.Balance_Remaining__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Balance Remaining {!IF(sortExp=='BalanceRemaining', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="BalanceRemaining" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='BalanceRemaining',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column headerValue="Active Assets" value="{!c.contract.Active_Assets__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Active Assets {!IF(sortExp=='ActiveAssets', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true" >
+                                                        <apex:param value="ActiveAssets" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='ActiveAssets',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column headerValue="Repo Flag" value="{!c.contract.Repo_Flag__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Repo Flag {!IF(sortExp=='RepoFlag', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="RepoFlag" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='RepoFlag', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            <apex:column headerValue="Total Past Due" value="{!c.contract.Past_Due_Total__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Total Past Due {!IF(sortExp=='TotalPastDue', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="TotalPastDue" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='TotalPastDue', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.Mod_Flag__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Modification Flag {!IF(sortExp=='ModificationFlag', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="ModificationFlag" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='ModificationFlag', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.Contract_Status__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Contract Status {!IF(sortExp=='ContractStatus', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortContractByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="ContractStatus" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='ContractStatus', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                                      
+                                                  
+                                            <apex:facet name="footer">
+                                             
+                                               <apex:panelGrid columns="5" rendered="{!(totalPagesContract > 0)}">Showing Page # {!PageNumberContract} of {!TotalPagesContract}
+                                                    <apex:commandButton action="{!BeginningContract}" title="BeginningContract" value="<<" disabled="{!disablePreviousContract}" reRender="dataTable" immediate="true" /> 
+                                                    <apex:commandButton action="{!PreviousContract}" title="PreviousContract" value="<" disabled="{!disablePreviousContract}" reRender="dataTable" status="loadstatus" immediate="true"/>                
+                                                    <apex:commandButton action="{!NextContract}" title="Next" value=">" disabled="{!disableNextContract}" reRender="dataTable" immediate="true"/>        
+                                                    <apex:commandButton action="{!EndContract}" title="End" value=">>" disabled="{!disableNextContract}" reRender="dataTable" status ="loadstatus" immediate="true"/>
+                                                </apex:panelGrid>
+                                            </apex:facet>
+                                        </apex:pageBlockTable>
+                                        <apex:actionStatus id="loadstatus" startText="Loading list, Please Wait..." />
+                                    </apex:outputpanel>
+                                    
+                                </apex:pageBlockSectionItem>
+                                
+                            </apex:pageBlockSection>
+                            <apex:pageBlockSection id="contract2st" title="Related Contracts - InActive" collapsible="true" columns="1" rendered="{!refClass.Manual_Fields__c == 'USRL'}">
+                                <apex:pageBlockSectionItem >
+                                    <apex:outputpanel id="inactiveList">
+                                        <apex:outputText value=""/>
+                                        <apex:pageBlockTable value="{!InactiveContractList}" var="c"  id="dataTable1">
+                                            <apex:column >
+                                                <apex:facet name="header"> <apex:inputCheckbox id="chkAlla" value="{!selectAllInactive}" onclick="checkAllInactive(this)"/></apex:facet>
+                                                <apex:inputCheckbox value="{!c.selected}" id="checkInactive"/>
+                                            </apex:column> 
+                                            <apex:column value="{!c.contract.Name}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Contract Name {!IF(sortExp=='ContractName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}"  reRender="dataTable1, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="ContractName" name="srtColumn"  />
+                                                        <apex:param value="{!IF(sortExp=='ContractName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.RecordTypeId}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Record Type {!IF(sortExp=='RecordType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable1, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="RecordType" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='RecordType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>                
+                                            <apex:column value="{!c.contract.Contract_Type__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Contract Type {!IF(sortExp=='ContractType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable1, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="ContractType" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='ContractType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            
+                                            <apex:column value="{!c.contract.Termination_Date__c}" rendered="{!refClass.Letter_Code__c =='USMLYLSEEXTOLM'}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Termination Date {!IF(sortExp=='Termination Date', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="Termination Date" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='Termination Date',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.Next_Payment_Amount__c}" rendered="{!refClass.Letter_Code__c =='USMLYLSEEXTOLM'}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Next Payment Amount {!IF(sortExp=='Next Payment Amount', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="Next Payment Amount" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='Next Payment Amount',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            
+                                            <apex:column value="{!c.contract.Default_Flag__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Default Flag {!IF(sortExp=='DefaultFlag', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable1, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="DefaultFlag" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='DefaultFlag',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.Next_Due_Date__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Next Due Date {!IF(sortExp=='NextDueDate', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable1, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="NextDueDate" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='NextDueDate',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.Balance_Remaining__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Balance Remaining {!IF(sortExp=='BalanceRemaining', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable1, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="BalanceRemaining" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='BalanceRemaining',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column headerValue="Active Assets" value="{!c.contract.Active_Assets__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Active Assets {!IF(sortExp=='ActiveAssets', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable1, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="ActiveAssets" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='ActiveAssets',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column headerValue="Repo Flag" value="{!c.contract.Repo_Flag__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Repo Flag {!IF(sortExp=='RepoFlag', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable1, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="RepoFlag" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='RepoFlag', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            <apex:column headerValue="Total Past Due" value="{!c.contract.Past_Due_Total__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Total Past Due {!IF(sortExp=='TotalPastDue', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable1, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="TotalPastDue" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='TotalPastDue', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.Mod_Flag__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Modification Flag {!IF(sortExp=='ModificationFlag', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable1, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="ModificationFlag" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='ModificationFlag', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column value="{!c.contract.Contract_Status__c}" >
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Contract Status {!IF(sortExp=='ContractStatus', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="dataTable1, pagemessages" status="statusNavigate1" immediate="true">
+                                                        <apex:param value="ContractStatus" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='ContractStatus', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>                
+                                            </apex:column>
+                                            
+                                            <apex:facet name="footer">
+                                                <apex:panelGrid columns="5" rendered="{!(totalPagesIn > 0)}">Showing Page # {!PageNumberIn} of {!TotalPagesIn}
+                                                    <apex:commandButton action="{!BeginningIn}" title="BeginningContract" value="<<" disabled="{!disablePreviousIn}" reRender="dataTable1" status="loadstatus2" immediate="true"/> 
+                                                    <apex:commandButton action="{!PreviousIn}" title="PreviousContract" value="<" disabled="{!disablePreviousIn}" reRender="dataTable1" status="loadstatus2" immediate="true"/>                
+                                                    <apex:commandButton action="{!NextIn}" title="Next" value=">" disabled="{!disableNextIn}" reRender="dataTable1" status ="loadstatus2" immediate="true"/>        
+                                                    <apex:commandButton action="{!EndIn}" title="End" value=">>" disabled="{!disableNextIn}" reRender="dataTable1" status ="loadstatus2" immediate="true"/>
+                                                </apex:panelGrid>
+                                            </apex:facet>
+                                        </apex:pageBlockTable>
+                                        <apex:actionStatus id="loadstatus2" startText="Loading list, Please Wait..." />
+                                    </apex:outputpanel>
+                                    
+                                </apex:pageBlockSectionItem>
+                                
+                            </apex:pageBlockSection>
+                            
+                              
+                            
+                            </apex:outputPanel>
+                        
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!ContainsLetterList}">
+                                <apex:pageBlockTable value="{!LetterList}" var="ll">
+                                    <apex:column headerValue="{!$Label.letter_type}">
+                                        <apex:outputLink value="javascript:void(0);"
+                                                         onClick="JavaScript:window.open('{!JSENCODE(ll.link)}','Letter','width=800,height=750,left=150,top=200,toolbar=0,status=1,');">{!ll.letter.Letter_Type__c}
+                                        </apex:outputLink>
+                                    </apex:column>
+                                    
+                                    <apex:column headerValue="{!$Label.letter_date}">
+                                        
+                                        <apex:outputField value="{!ll.letter.createddate}"></apex:outputField>
+                                        
+                                    </apex:column>
+                                </apex:pageBlockTable>
+                            </apex:pageBlockSection>
+                       </apex:outputPanel>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+        </apex:pageBlock>
+        <script>
+        function checkAllAsset(flag)
+        {
+            var inputElem = document.getElementsByTagName("input");
+            for(var i=0; i<inputElem.length; i++)
+            {
+                if(inputElem[i].id.indexOf("checkasset")!=-1)
+                    inputElem[i].checked = flag.checked;
+            }
+        }
+        function checkAll(flagg){
+            var inputElem = document.getElementsByTagName("input");
+            for(var i=0; i<inputElem.length; i++){
+                if(inputElem[i].id.indexOf("checkActive")!=-1)
+                    inputElem[i].checked = flagg.checked;
+            }
+        }
+        function checkAllInactive(flag1){
+            var inputElem = document.getElementsByTagName("input");
+            for(var i=0; i<inputElem.length; i++){
+                if(inputElem[i].id.indexOf("checkInactive")!=-1)
+                    inputElem[i].checked = flag1.checked;
+            }
+        }
+        
+        </script>
+    </apex:form>
+</apex:page>

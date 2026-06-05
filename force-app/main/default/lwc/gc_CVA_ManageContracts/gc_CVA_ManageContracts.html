@@ -1,0 +1,266 @@
+<template>
+	<c-gc_-c-a_-page-header title={labels.GC_CVA_Manage_Contracts} show-button={showHeaderButton}></c-gc_-c-a_-page-header>
+	<template if:true={isDealer}>
+		<div class="slds-grid title">
+			<div class="slds-col slds-align-bottom">
+				<h1 class="titleClass">{accountName}</h1>
+			</div>
+		</div>
+	</template>
+    <div class="slds-p-vertical_xx-large">
+		<lightning-accordion allow-multiple-sections-open active-section-name="filters" onsectiontoggle={handleSectionToggle} class="cva-offer-accordion">
+			<lightning-accordion-section name="filters" label={labels.GC_CVA_Filters} class="slds-box" lwc:if={showFilters}>
+				<!-- displays on screens wider than 768px -->
+				<div class="slds-grid slds-wrap big-screen">
+					<div class="slds-col slds-grid_vertical slds-size_1-of-2">
+						<div class="slds-col" if:true={prelimFiltersSet}>
+							<c-gc-_-c-v-a-_-generic-suggestion-field
+								data-context="customer"
+								onsearch={handleCustomerSearch}
+								onsuggestionclick={handleCustomerSuggestion}
+								onclear={handleCustomerClear}
+								label={labels.customer_name}
+								suggestions={customerSearchData}
+								variant="label-hidden"
+								input-class="slds-p-right_small slds-p-bottom_x-small filter-input"
+								onrendered={handleCustomerRendered}
+								placeholder={labels.customer_name}
+							></c-gc-_-c-v-a-_-generic-suggestion-field>
+						</div>
+						<div class="slds-col"> 
+							<lightning-combobox class="slds-p-right_small slds-p-bottom_x-small filter-input" name="preventMaint" label={labels.GC_CVA_Preventative_Maint} variant="label-hidden" placeholder={labels.GC_CVA_All_PMs} options={maintOptions} value={defaults.preventMaint} onchange={updateValue}></lightning-combobox>
+						</div>
+						<template if:true={isInternal}>
+							<template if:true={StateOptionsLoaded}>
+								<div class="slds-col"> 
+									<lightning-combobox class="slds-p-right_small slds-p-bottom_x-small filter-input" name="state" label={labels.GC_CVA_Ship_to_State} variant="label-hidden" placeholder={labels.GC_CVA_All_States} options={stateOptions} value={defaults.state} onchange={updateValue}></lightning-combobox>
+								</div>
+							</template>
+						</template>
+						<template if:false={isCustomBooking}>
+							<div class="slds-col"> 
+								<lightning-combobox class="slds-p-right_small slds-p-bottom_x-small filter-input" name="bookingRange" label={labels.GC_CVA_Booking_Date_Range} variant="label-hidden" placeholder={labels.GC_CVA_Booking_Date_Range} options={bookingOptions} value={defaults.bookingRange} onchange={updateBookingDates}></lightning-combobox>
+							</div>
+							<div class="slds-col filter-checkbox">
+								<lightning-input type="checkbox" label={labels.GC_CVA_Custom_Booking_Range} name="bookingCheck" onchange={toggleCustomBooking} class="slds-p-bottom_x-small"></lightning-input>
+							</div>
+						</template>
+						<template if:true={isCustomBooking}>
+							<div class="slds-col filter-checkbox">
+								<lightning-input type="checkbox" label={labels.GC_CVA_Custom_Booking_Range} name="bookingCheck" onchange={toggleCustomBooking} class="slds-p-bottom_x-small" checked></lightning-input>
+							</div>
+							<div class="slds-col"> 
+								<lightning-input class="slds-p-right_small slds-p-bottom_x-small filter-input" name="startDate" label={labels.GC_CVA_Start_Date} type="date" value={startDate} onchange={updateValue}></lightning-input>
+							</div>
+						</template>
+					</div>
+					<div class="slds-col slds-grid_vertical slds-size_1-of-2">
+						<template if:true={isInternal}>
+							<div class="slds-col" if:true={prelimFiltersSet}>  
+								<c-gc-_-c-v-a-_-generic-suggestion-field
+									data-context="dealer"
+									onsearch={handleDealerSearch}
+									onsuggestionclick={handleDealerSuggestion}
+									onclear={handleDealerClear}
+									label={labels.GC_CVA_Dealer_Name}
+									suggestions={dealerSearchData}
+									variant="label-hidden"
+									input-class="slds-p-left_small slds-p-bottom_x-small filter-input"
+									onrendered={handleDealerRendered}
+									placeholder={labels.GC_CVA_Dealer_Name}
+								></c-gc-_-c-v-a-_-generic-suggestion-field>
+							</div>
+						</template>
+						<div class="slds-col">  
+							<lightning-input 
+								name="serialNumber"
+								value={searchParams.serialNumber}
+								type="search" 
+								label={labels.serial_num} 
+								variant="label-hidden" 
+								placeholder={labels.serial_num} 
+								class="slds-p-left_small slds-p-bottom_x-small filter-input serial-input" 
+								onchange={handleSerialNumberSearch} 
+								onclear={handleSerialNumberClear}
+								pattern={serialPattern}
+								message-when-pattern-mismatch={labels.GC_CVA_SerialMismatch_Message}
+							></lightning-input>
+						</div>
+						<div class="slds-col"> 
+							<lightning-combobox class="slds-p-left_small slds-p-bottom_x-small filter-input" name="term" label={labels.GC_CVA_Term} variant="label-hidden" placeholder={labels.GC_CVA_All_Terms} options={termOptions} value={defaults.term} onchange={updateValue}></lightning-combobox>
+						</div>
+						<template if:true={isDealer}>
+							<template if:true={StateOptionsLoaded}>
+								<div class="slds-col"> 
+									<lightning-combobox class="slds-p-left_small slds-p-bottom_x-small filter-input" name="state" label={labels.GC_CVA_Ship_to_State} variant="label-hidden" placeholder={labels.GC_CVA_All_States} options={stateOptions} value={defaults.state} onchange={updateValue}></lightning-combobox>
+								</div>
+							</template>
+						</template>
+						<!-- <div class="slds-col">  
+							<lightning-combobox class="slds-p-left_small slds-p-bottom_x-small filter-input" name="shipto" label="SHIPTO" variant={variantShiptoOption} placeholder="SHIPTO" options={shipToOptions} value={defaults.term} onchange={updateValue}></lightning-combobox>
+						</div> -->
+						<template if:true={isInternal}>
+							<div class="slds-col spacer"> 
+								<span class="slds-p-left_small slds-p-bottom_x-small">&nbsp;</span>
+							</div>
+						</template>
+						<template if:true={isCustomBooking}>
+							<div class="slds-col">  
+								<lightning-input class="slds-p-left_small slds-p-bottom_x-small filter-input" name="endDate" label={labels.GC_CVA_End_Date} type="date" value={endDate} onchange={updateValue}></lightning-input>
+							</div>
+						</template>
+					</div>
+				</div>
+				<!-- displays on screens smaller than 768px wide -->
+				<div class="slds-grid slds-wrap small-screen">
+					<div class="slds-col slds-size_1-of-1">
+						<c-gc-_-c-v-a-_-generic-suggestion-field
+							data-context="customer"
+							onsearch={handleCustomerSearch}
+							onsuggestionclick={handleCustomerSuggestion}
+							onclear={handleCustomerClear}
+							label={labels.customer_name}
+							suggestions={customerSearchData}
+							variant="label-hidden"
+							input-class="filter-input"
+							placeholder={labels.customer_name}
+						></c-gc-_-c-v-a-_-generic-suggestion-field>
+					</div>
+					<template if:true={isInternal}>
+						<div class="slds-col slds-size_1-of-1">
+							<c-gc-_-c-v-a-_-generic-suggestion-field
+								data-context="dealer"
+								onsearch={handleDealerSearch}
+								onsuggestionclick={handleDealerSuggestion}
+								onclear={handleDealerClear}
+								label={labels.GC_CVA_Dealer_Name}
+								suggestions={dealerSearchData}
+								variant="label-hidden"
+								input-class="filter-input"
+								placeholder={labels.GC_CVA_Dealer_Name}
+							></c-gc-_-c-v-a-_-generic-suggestion-field>
+						</div>
+					</template>
+					<div class="slds-col slds-size_1-of-1">  
+						<lightning-input 
+							name="serialNumber"
+							value={searchParams.serialNumber}
+							type="search" 
+							label={labels.serial_num} 
+							variant="label-hidden" 
+							placeholder={labels.serial_num} 
+							class="filter-input serial-input" 
+							onchange={handleSerialNumberSearch} 
+							onclear={handleSerialNumberClear}
+							pattern={serialPattern}
+							message-when-pattern-mismatch={labels.GC_CVA_SerialMismatch_Message}
+						></lightning-input>
+					</div>
+					<div class="slds-col slds-size_1-of-1"> 
+						<div class="slds-form-element manage-contracts-select">
+							<div class="slds-form-element__control">
+								<div class="slds-select_container">
+									<select class="slds-select" onchange={updateValue} name="preventMaint" value={defaults.preventMaint}>
+										<template for:each={maintOptions} for:item="option">
+											<option key={option.label} value={option.value}>{option.label}</option>
+										</template>
+									</select>
+								</div>
+							</div>
+						</div>					
+					</div>
+					<div class="slds-col slds-size_1-of-1"> 
+						<div class="slds-form-element manage-contracts-select">
+							<div class="slds-form-element__control">
+								<div class="slds-select_container">
+									<select class="slds-select" onchange={updateValue} name="term" value={defaults.term}>
+										<template for:each={termOptions} for:item="option">
+											<option key={option.label} value={option.value}>{option.label}</option>
+										</template>
+									</select>
+								</div>
+							</div>
+						</div>					
+					</div>
+					<div class="slds-col slds-size_1-of-1"> 
+						<div class="slds-form-element manage-contracts-select">
+							<div class="slds-form-element__control">
+								<div class="slds-select_container">
+									<template if:true={StateOptionsLoaded}>
+										<select class="slds-select" onchange={updateValue} name="state" value={defaults.state}>
+											<template for:each={stateOptions} for:item="option">
+												<option key={option.label} value={option.value}>{option.label}</option>
+											</template>
+										</select>
+									</template>
+								</div>
+							</div>
+						</div>					
+					</div>
+					<template if:false={isCustomBooking}>
+						<div class="slds-col slds-size_1-of-1"> 
+							<div class="slds-form-element manage-contracts-select">
+								<div class="slds-form-element__control">
+									<div class="slds-select_container">
+										<select class="slds-select" onchange={updateBookingDates} name="bookingRange" value={defaults.bookingRange}>
+											<template for:each={bookingOptions} for:item="option">
+												<option key={option.label} value={option.value}>{option.label}</option>
+											</template>
+										</select>
+									</div>
+								</div>
+							</div>					
+						</div>
+					</template>
+					<template if:true={isCustomBooking}>
+						<div class="slds-col slds-size_1-of-1"> 
+							<lightning-input class="filter-input" name="startDate" label={labels.GC_CVA_Start_Date} type="date" value={startDate} onchange={updateValue}></lightning-input>
+						</div>
+					</template>
+					<template if:true={isCustomBooking}>
+						<div class="slds-col slds-size_1-of-1">  
+							<lightning-input class="filter-input" name="endDate" label={labels.GC_CVA_End_Date} type="date" value={endDate} onchange={updateValue}></lightning-input>
+						</div>
+					</template>
+					<div class="slds-col slds-size_1-of-1 filter-checkbox">
+						<lightning-input type="checkbox" label={labels.GC_CVA_Custom_Booking_Range} name="bookingCheck" onchange={toggleCustomBooking}></lightning-input>
+					</div>
+				</div>
+				<div class="slds-clearfix big-screen">
+					<div class="slds-float_right">
+						<lightning-button class="reset-button" variant="brand-outline" label={labels.reset_label} onclick={resetSearch}></lightning-button>
+							<div class="space"></div>
+						<lightning-button class="return-result-button" variant="brand" label={labels.GC_CVA_Apply} onclick={getResults}></lightning-button>
+					</div>
+				</div>
+				<div class="small-screen">
+					<lightning-button class="return-result-button mobile-button-wide" variant="brand" label={labels.GC_CVA_Apply} onclick={getResults}></lightning-button>
+					<lightning-button class="reset-button mobile-button-wide" variant="brand-outline" label={labels.reset_label} onclick={resetSearch}></lightning-button>
+				</div>
+			</lightning-accordion-section>
+		</lightning-accordion>
+		<br><br>
+    
+		<c-gc-_-c-v-a-_-export columns={csvColumns} table-data={data} filename={exportFilename}></c-gc-_-c-v-a-_-export>
+		<template if:true={isLoaded} class="slds-is-relative ">
+			<c-gc-_-c-v-a-_-data-table 
+				column-list={columns} 
+				is-search={isSearch} 
+				search={searchPlaceholderLabel} 
+				accdata={data} 
+				emptymessage={isBlankDataFound} 
+				is-big-header-required={setFlag} 
+				load-spinners={loadSpinners}
+				onrowclick={handleRowClick}
+				onrowselection={handleRowSelection}
+			></c-gc-_-c-v-a-_-data-table>
+		</template>
+		<template if:false={isLoaded} class="slds-is-relative">
+			<lightning-spinner
+				alternative-text="Loading"
+				size="medium"
+				style="z-index: 1"
+			></lightning-spinner>
+		</template>
+    </div> 
+</template>

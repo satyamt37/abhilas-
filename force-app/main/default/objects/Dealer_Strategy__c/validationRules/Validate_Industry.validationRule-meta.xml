@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Industry</fullName>
+    <active>false</active>
+    <description>Once the Industry selected is Mining, Power or Insurance it shouldn&apos;t be allowed to change.</description>
+    <errorConditionFormula>OR(ISPICKVAL(PRIORVALUE( TP_Industry__c ),&quot;Mining&quot;) &amp;&amp; NOT ISPICKVAL(TP_Industry__c, &quot;Mining&quot;) , 
+ISPICKVAL(PRIORVALUE( TP_Industry__c ), &quot;Power&quot;) &amp;&amp; NOT ISPICKVAL(TP_Industry__c, &quot;Power&quot;), 
+ISPICKVAL(PRIORVALUE( TP_Industry__c ), &quot;Insurance&quot;) &amp;&amp; NOT ISPICKVAL(TP_Industry__c, &quot;Insurance&quot;))</errorConditionFormula>
+    <errorMessage>You cannot change the value of Industry if the current value of the Industry is Mining, Power or Insurance</errorMessage>
+</ValidationRule>

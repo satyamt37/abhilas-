@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Handle_Related_Record_Share</name>
+        <label>Handle Related Record Share</label>
+        <locationX>50</locationX>
+        <locationY>455</locationY>
+        <actionName>GC_CVA_RelatedRecordShareHandler</actionName>
+        <actionType>apex</actionType>
+        <dataTypeMappings>
+            <typeName>T__RecordPrior</typeName>
+            <typeValue>Asset__c</typeValue>
+        </dataTypeMappings>
+        <dataTypeMappings>
+            <typeName>T__Record</typeName>
+            <typeValue>Asset__c</typeValue>
+        </dataTypeMappings>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>RecordPrior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ShareType</name>
+            <value>
+                <stringValue>RelatedRecord</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>GC_CVA_RelatedRecordShareHandler</nameSegment>
+    </actionCalls>
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_additional_conditions</name>
+        <label>Check additional conditions</label>
+        <locationX>182</locationX>
+        <locationY>335</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Conditions_Met</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Contract_Number__r.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Aftermarket_Contract_Record_Type</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Handle_Related_Record_Share</targetReference>
+            </connector>
+            <label>Conditions Met</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>GC_CVA_RelatedRecordShare_Asset_Created {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>GC_CVA_RelatedRecordShare_Asset_Created_Or_Updated</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_additional_conditions</targetReference>
+        </connector>
+        <filterFormula>(ISNEW() &amp;&amp; {!$Record.Contract_Number__c}!=&apos;&apos; &amp;&amp; !ISNULL({!$Record.Contract_Number__c})) || ISCHANGED({!$Record.Contract_Number__c})</filterFormula>
+        <object>Asset__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,103 @@
+<apex:page showHeader="false" standardController="Online_Credit_Application__c"  renderAs="pdf">
+    
+    <div class="slds"> 
+        <div style="margin-left : 30px ; margin-top :30px; margin-right :30px;"> 
+            <div class="slds-grid slds-wrap">  
+                <div class="slds-col slds-size_1-of-2"> 
+                    <!-- Modal Header -->
+                    <h1 style="text-align:center">{!$Label.GC_OCA_DealerModal_Header}</h1>
+                    <hr style="border: 1px solid grey;" />
+                    
+                    <!-- Subheader -->
+                    <p><b>{!$Label.GC_OCA_DealerModal_SubHeader}</b></p>
+                    
+                    <!-- Informational Text -->
+                    <p>
+                        {!$Label.GC_OCA_DealerModal_ApplicationInfo} {!$CurrentPage.parameters.dealerName} {!$Label.GC_OCA_DealerModal_ApplicationInfo2} 
+                        
+                    </p>
+                </div>
+                
+                <div class="slds-col slds-size_1-of-2">
+                    <!-- Bullet Points Sections -->
+                    <div style="display: flex; justify-content: space-between;" class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-2"> 
+                            <div>
+                                <p><b>{!$Label.GC_OCA_DealerModal_FirstSection}</b></p>
+                                <ul>
+                                    <li>{!$Label.GC_OCA_DealerModal_FirstSection_Sub}</li>
+                                    <li>{!$Label.GC_OCA_DealerModal_FirstSection_Sub2}</li>
+                                    <li>{!$Label.GC_OCA_DealerModal_FirstSection_Sub3}</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-grid slds-grid_vertical"> 
+
+                <div class ="slds-col">
+                    <span>
+                                                
+                        <!-- Authorize Application Sharing Section -->
+                        <h3>Authorize Application Sharing with {!$CurrentPage.parameters.dealerName}:</h3>
+                        <p>
+                            <span style="color: red;">*</span>{!$Label.GC_OCA_DealerModal_AuthorizeInfo_selectone}
+                        </p>
+                        <p>
+                            <span style="color: red;">*</span>{!$Label.GC_OCA_DealerModal_AuthorizeInfo_Part1} {!$CurrentPage.parameters.dealerName} {!$Label.GC_OCA_DealerModal_AuthorizeInfo_Part2}
+                        </p>
+                    </span>
+                </div>
+                <div class="slds-col">
+                    <span>
+                        
+                        <div class="slds-form-element__control"> 
+                            <apex:outputField value="{!Online_Credit_Application__c.Authorize_Application_Sharing__c}"/>
+                        </div>
+                        
+                    </span>
+                </div>
+                <div class="slds-col">
+                    <span>
+                        <apex:outputPanel id="disclaimerNoSection">
+                            <apex:outputPanel rendered="{!Online_Credit_Application__c.Authorize_Application_Sharing__c == 'No'}">
+                                <p><i>{!$Label.GC_OCA_DealerModal_DisclaimerForNoAuthorize}</i></p>
+                            </apex:outputPanel>
+                        </apex:outputPanel>
+                    </span>
+                </div>
+                <apex:outputPanel rendered="{!Online_Credit_Application__c.Authorize_Application_Sharing__c  == 'Yes'}">  
+                    <div class="slds-col">
+                        <span>
+                            <p><span style="color: red;">*</span>{!$Label.GC_OCA_DealerModal_AcknowledgeNote}</p>
+                            <div class="slds-form-element__control"> 
+                                <apex:outputField value="{!Online_Credit_Application__c.Dealer_T_Cs_Agreement__c}"/>
+                            </div>
+                        </span>
+                    </div>
+                    <div class="slds-col">
+                        <span>
+                            <span style="color: red;">*</span><apex:outputLabel for="Signature" value="Signature" />
+                            <div class="slds-form-element__control"> 
+                                <apex:outputField value="{!Online_Credit_Application__c.Dealer_T_Cs_Signature__c}"/>
+                            </div>
+                        </span>
+                    </div>
+                    <!--Aishwarya added below code as part of #64154 story to add the signature date on PDF-->
+                    <div class="slds-col">
+                        <span>
+                            <span style="color: red;">*</span><apex:outputLabel for="Signature Date" value="Signature Date" />
+                            <div class="slds-form-element__control"> 
+                                <apex:outputField value="{!Online_Credit_Application__c.Dealer_Sharing_Form_Submitted__c}"/>
+                            </div>
+                        </span>
+                    </div>
+                    <!-- END-->
+                </apex:outputpanel>
+                
+            </div>
+        </div>
+    </div>
+    
+</apex:page>

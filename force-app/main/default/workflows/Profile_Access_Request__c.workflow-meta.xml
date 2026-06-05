@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>PAR_Email_Owner_on_Assignment</fullName>
+        <description>PAR Email Owner on Assignment</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>fpdnoreply@cat.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Support_Templates/PAR_Assignment</template>
+    </alerts>
+    <alerts>
+        <fullName>PAR_Email_Requestor_on_Approve</fullName>
+        <description>PAR Email Requestor on Approve</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Requested_By__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderAddress>fpdnoreply@cat.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Support_Templates/PAR_Approve</template>
+    </alerts>
+    <alerts>
+        <fullName>PAR_Email_Requestor_on_Deny</fullName>
+        <description>PAR Email Requestor on Deny</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Requested_By__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderAddress>fpdnoreply@cat.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Support_Templates/PAR_Deny</template>
+    </alerts>
+    <alerts>
+        <fullName>PAR_GIS_Break_Glass</fullName>
+        <description>PAR GIS Break Glass</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>fpdnoreply@cat.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Support_Templates/GIS_Break_Glass_Email_Alert</template>
+    </alerts>
+    <rules>
+        <fullName>Email GIS Break Glass Alert</fullName>
+        <actions>
+            <name>PAR_GIS_Break_Glass</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Profile_Access_Request__c.OwnerId</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Profile_Access_Request__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>GIS Break Glass PAR</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Email PAR Owner</fullName>
+        <actions>
+            <name>PAR_Email_Owner_on_Assignment</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Profile_Access_Request__c.OwnerId</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Profile_Access_Request__c.RecordTypeId</field>
+            <operation>notEqual</operation>
+            <value>GIS Break Glass PAR</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Email PAR Requestor Approve</fullName>
+        <actions>
+            <name>PAR_Email_Requestor_on_Approve</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Profile_Access_Request__c.Status__c</field>
+            <operation>equals</operation>
+            <value>Approved</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Email PAR Requestor Deny</fullName>
+        <actions>
+            <name>PAR_Email_Requestor_on_Deny</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Profile_Access_Request__c.Status__c</field>
+            <operation>equals</operation>
+            <value>Denied</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

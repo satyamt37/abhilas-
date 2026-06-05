@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Risk_Management_Credit_EAME_Case</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Risk_Management_Analyst__c</columns>
+    <columns>Risk_Management_Team__c</columns>
+    <columns>Submitting__c</columns>
+    <columns>Approval_Level_Required__c</columns>
+    <columns>Risk_Management_Status__c</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Cancelled</value>
+    </filters>
+    <label>Risk Management-Credit-EAME</label>
+    <queue>Risk_Management_Credit_EAME</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

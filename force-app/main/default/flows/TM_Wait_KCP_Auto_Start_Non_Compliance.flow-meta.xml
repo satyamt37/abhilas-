@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_Case</name>
+        <label>Check Case</label>
+        <locationX>663</locationX>
+        <locationY>173</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>On_Case_Create</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>NewCaseRecord</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Case__r.Type</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Non-Compliance Collection</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.KCP_Activity_Name__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>TM Wait</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Case__r.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Portfolio Management</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Actual_Start</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>OnCaseCreate</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>ActualStart</name>
+        <dataType>DateTime</dataType>
+        <expression>{!$Record.CreatedDate}</expression>
+    </formulas>
+    <formulas>
+        <name>NewCaseRecord</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>TM Wait KCP Auto Start Non-Compliance {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>TM Wait KCP Auto Start Non-Compliance</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Actual_Start</name>
+        <label>Update Actual Start</label>
+        <locationX>673</locationX>
+        <locationY>382</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>KCP_Activity_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>TM Wait</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Actual_Start__c</field>
+            <value>
+                <elementReference>ActualStart</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>227</locationX>
+        <locationY>68</locationY>
+        <connector>
+            <targetReference>Check_Case</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>KCP_Activity_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>TM Wait</stringValue>
+            </value>
+        </filters>
+        <object>KCP_Activities__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

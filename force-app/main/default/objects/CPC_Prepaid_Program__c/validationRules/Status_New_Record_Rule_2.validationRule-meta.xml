@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_New_Record_Rule_2</fullName>
+    <active>true</active>
+    <description>When an EXISTING record is being modified then the value of Status__c field should be Blank OR &quot;Under Review&quot;. (Except Admin)</description>
+    <errorConditionFormula>AND(AND(OR(ISPICKVAL( Status__c , &quot;Active&quot;),ISPICKVAL( Status__c , &quot;Inactive&quot;),ISPICKVAL( Status__c , &quot;Under Review&quot;)), NOT(ISNEW()), NOT( $Profile.Name = &quot;FPD-Integration User&quot;) ),NOT($Profile.Name = &quot;System Administrator&quot;))</errorConditionFormula>
+    <errorMessage>Status should be set to blank/empty when an Existing Program record is being modified. Make sure you submit the record for Approval.</errorMessage>
+</ValidationRule>

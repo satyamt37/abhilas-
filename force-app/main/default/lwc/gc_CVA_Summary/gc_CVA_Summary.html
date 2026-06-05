@@ -1,0 +1,86 @@
+<template>
+  <div class="title">
+     <template for:each={assestData} for:item="assest">
+        <div key={assest.Id}>
+      <div class="slds-col slds-align-bottom border_cls">
+         <lightning-formatted-rich-text class="titleClass" value={headerlables.SummaryHeadding}></lightning-formatted-rich-text>
+      </div>
+      <div class="slds-col slds-align-bottom slds-p-vertical_x-small">
+         <lightning-formatted-text class="acctName" value={assest.accountName}></lightning-formatted-text>
+      </div>
+
+      <div class="summaryTitle">
+         <div class = "slds-grid">
+               <div class="slds-col slds-size_3-of-5 summaryDesc">
+                  {headerlables.CVA_Label}
+               </div>
+               <div class="slds-col slds-size_2-of-5 summaryDesc">
+                  {assest.preventativeMaintenance}
+               </div>
+         </div>
+         <div class = "slds-grid ">
+               <div class="slds-col slds-size_3-of-5 summaryModel">
+                  <b>{labels.cva_Model}: </b>{assest.model}
+               </div>
+               <div class="slds-col slds-size_2-of-5 summaryModel">
+                  {headerlables.GC_PreventativeMaint}
+               </div>
+         </div>
+         <div class = "slds-grid ">
+               <div class="slds-col slds-size_3-of-5 summarySerial">
+                  <b>{labels.cva_SerialNumber}: </b>{assest.serial}
+               </div>
+         </div>
+         
+         <template lwc:if={isActive}>
+               <div class = "slds-grid ">
+                  <div class="slds-col slds-size_3-of-5 summaryModel">
+                     <b>{labels.cva_Status}: </b>{assest.status}<div class="green-dot"></div>
+                  </div>
+               </div>
+         </template>
+      </div>
+
+      <c-gc-_-c-v-a-_-time-line></c-gc-_-c-v-a-_-time-line>
+      
+      <div class="slds-p-top_small slds-p-bottom_small slds-grid slds-wrap">
+         <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+            <lightning-formatted-date-time class="contractDetails" if:true={assest.lastProductLinkConnection} value={assest.lastProductLinkConnection} year="numeric" month="numeric" day="numeric" hour="2-digit"
+                                        minute="2-digit" time-zone={timeZone} hour12={ampm}></lightning-formatted-date-time>
+            <br>
+            <lightning-formatted-text value="Last Product Link Connection"></lightning-formatted-text>
+            <br>
+            <br>
+            <lightning-formatted-date-time class="contractDetails" if:true={assest.effectiveDate} value={assest.effectiveDate} year="numeric" time-zone="UTC" month="numeric" day="numeric"></lightning-formatted-date-time>
+            <br>
+            <lightning-formatted-text value="Effective Date"></lightning-formatted-text>
+            <br>
+            <br>
+         </div>
+         <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+            <lightning-formatted-number class="contractDetails" if:true={assest.currentHours} value={assest.currentHours} maximum-fraction-digits="0"></lightning-formatted-number>
+            <br>
+            <lightning-formatted-text value="Current Hours"></lightning-formatted-text>
+            <br>
+            <br>
+            <lightning-formatted-text class="contractDetails" if:true={assest.digitalServices} value={assest.digitalServices}></lightning-formatted-text>
+            </br>
+            <lightning-formatted-text value="Digital Services"> </lightning-formatted-text>
+            </br>
+         </div>
+         <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+            <lightning-formatted-text class="contractDetails" if:true={assest.nextInterval} value={assest.nextInterval}></lightning-formatted-text>
+            <br/>
+            <lightning-formatted-text value="Next Fulfilment"> </lightning-formatted-text>
+            <br>
+            <br>
+            <lightning-formatted-text class="contractDetails" if:true={assest.term} value={assest.term}></lightning-formatted-text>
+            </br>
+            <lightning-formatted-text value="Term"> </lightning-formatted-text>
+            </br>
+         </div>
+      </div>
+        </div>
+     </template>
+   </div>
+</template>

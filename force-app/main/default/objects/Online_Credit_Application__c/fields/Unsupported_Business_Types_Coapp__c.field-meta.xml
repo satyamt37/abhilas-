@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unsupported_Business_Types_Coapp__c</fullName>
+    <description>Used in OCA Dual Application. Updated formula for AU</description>
+    <formula>AND(
+   OR(
+        OCA_Locale__c = &quot;en_US&quot;,
+        OCA_Locale__c = &quot;en_AU&quot;
+    ),
+   OR(
+      ISPICKVAL(Business_Type__c, &quot;Municipality (Government-Local)&quot;),
+      ISPICKVAL(Business_Type__c, &quot;Tribal Government or Instrumentality&quot;),
+      ISPICKVAL(Business_Type__c, &quot;Publicly Traded Company&quot;),
+      ISPICKVAL(Business_Type__c, &quot;Non-Profit Organization&quot;),
+      ISPICKVAL(Business_Type__c, &quot;Cooperative Organization (Co-op)&quot;)
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Unsupported Business Types Coapp</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

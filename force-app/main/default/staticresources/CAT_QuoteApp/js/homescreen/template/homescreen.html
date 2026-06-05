@@ -1,0 +1,34 @@
+
+<div class="cat-home cat-finQuote">
+  <div class="cat-homeContent">
+    <div class="panel panel-default">
+      <div class="cat-homeHd"> <span class="cat-catLogo pull-left"></span>
+      	<% if(model.role !="CATInternalUser"){%>
+	  <span class="cat-dealerLogo pull-right"><img src="data:image/jpeg;base64,<%- model.dealerLogo%>" alt="Dealer Logo" onerror="$('.cat-dealerLogo').hide();"></span>
+	  <%}%>
+      <span class="cat-dealerLogo-alttext pull-right">Cat Financial Quote</span>
+      <p class="clearFloat welcomeText welcomeTextPadding"> <%- bundle.welcomeText%></p>
+      <div class="btn-block">
+        <button class="btn" id="createquote"> <span class="icon-catCQIcon"></span> <span class="cat-btnTitle"><a href="#"><%- bundle.createQuote %></a></span> </button>
+        <button class="btn" id="existingaccount"> <span class="icon-cat-EAIcon"></span> <span class="cat-btnTitle"><a href="#"><%- bundle.existingAccount %></a></span> </button>
+      <% if(model.role=="DealerAdmin" || model.role=="DealerUser" || model.role =="CATInternalUser"){%>
+        <button class="btn" id="existingquote"> <span class="icon-cat-EAIcon"></span> <span class="cat-btnTitle"><a href="#"><%- bundle.existingQuote %></a></span> </button>
+        <%}%>
+      </div>
+      <div class="cat-search">
+        <div class="navbar-form">
+        <form>
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="<%- bundle.search%>" id="query" name="query" value="">
+            <div class="input-group-btn">
+              <button type="submit" class="btn btn-default" id="quickSearch"><span class="glyphicon glyphicon-search"></span></button>
+            </div>
+          </div>
+         </form>
+        </div>
+        <div id="searchQueryError" class="error hide pull-left cat-marginBtm10 cat-marginleft10"></div>
+      </div>
+    <div class="cat-gaf"></div>
+    </div>
+  </div>
+</div>

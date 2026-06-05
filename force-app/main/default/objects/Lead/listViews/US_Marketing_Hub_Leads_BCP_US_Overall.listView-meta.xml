@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>US_Marketing_Hub_Leads_BCP_US_Overall</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6</booleanFilter>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.TITLE</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.COUNTRY</columns>
+    <columns>Eloqua_Dealer_Name__c</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>Next_Step__c</columns>
+    <columns>LEAD.CITY</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>Division__c</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Eloqua_Lead_Status__c</columns>
+    <columns>Dealer_Accept_Reject_Status__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.LAST_NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.LEAD_SOURCE</field>
+        <operation>equals</operation>
+        <value>Marketing Hub</value>
+    </filters>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>6/13/2014 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>LEAD.COUNTRY</field>
+        <operation>equals</operation>
+        <value>United States</value>
+    </filters>
+    <filters>
+        <field>Division__c</field>
+        <operation>equals</operation>
+        <value>BCP</value>
+    </filters>
+    <filters>
+        <field>Eloqua_Lead_Stage__c</field>
+        <operation>contains</operation>
+        <value>Prioritized</value>
+    </filters>
+    <filters>
+        <field>Dealer_Accept_Reject_Status__c</field>
+        <operation>equals</operation>
+        <value>Accepted</value>
+    </filters>
+    <label>US Marketing Hub Leads BCP US Overall</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>USFCC</group>
+    </sharedTo>
+</ListView>

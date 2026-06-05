@@ -1,0 +1,140 @@
+<aura:component controller="GC_AmortizationController"
+                implements="forceCommunity:availableForAllPageTypes,force:hasRecordId,force:hasSObjectName,force:lightningQuickAction" access="global">
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.afterScriptsLoaded}" />
+    <ltng:require scripts="{!$Resource.downloadjs}"/>
+    
+    <aura:attribute name="contract" type="Object" />
+    <aura:attribute name="pdfUrl" type="String" />
+    <aura:attribute name="pathPrefix" type="String" />
+    <aura:attribute name="contractId" type="String"/>
+    
+    <lightning:notificationsLibrary aura:id="notifLib" />
+    
+    <!-- SP 10_01 Begins  url -->
+    <aura:attribute name="attachments" type="list" />
+    <aura:attribute name="AmortizationPDF" type="String" />
+    
+    <aura:attribute name="countrySettings" type="Object" />
+    <aura:attribute name="amortizationErrorPage" type="Boolean" default="false" />
+    
+    <aura:attribute name="loaded" type="Boolean" default="false" />
+    <!-- store the target value for the pdf link. For mobile devices, the pdf link will open in the same window US 50890-->
+    <aura:attribute name="target" type="String"/>
+    <aura:attribute name="isMobile" type="Boolean" default="false"/>
+    <!-- store the generated link for the amortization schedule -->
+    <aura:attribute name="generatedAmortizationLink" type="String"/>
+    <aura:attribute name="NLpdf" type="Boolean" default="false"/>
+    <aura:attribute name= "userCountry" type="String"/>
+    
+    <!-- Showing spinner when server action is in progress or when NL pdf is being generated since it takes longer time -->
+    <aura:if isTrue="{!or(v.serverAction, and(v.NLpdf, v.AmortizationPDF == null))}">
+        <lightning:spinner alternativeText="{!$Label.c.Loading}" size="x-large" variant="brand"/>
+    </aura:if>
+     
+    
+    <div class="spinnercls">
+        <aura:if isTrue="{! v.loaded }">
+            <div>
+                <c:GC_PageHeader title="{!$Label.c.GP_Amortization }" buttonTitle="{! $Label.c.GP_View_All}"
+                                 buttonLink="/gc-contracts" />
+                <br />
+                <h3 class="title" style="font-size: 28px">
+                    <ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> -
+                    <ui:outputText class="strong" value="{!v.contract.Name}" />
+                </h3>
+                <h4 class="company" style="font-size: 18px;text-transform:capitalize">
+                    <ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> -
+                    <ui:outputText value="{!v.contract.Account_Name__c}" />
+                </h4>
+                <!-- SP 10_01 Begins url -->
+                
+                <aura:iteration items="{!v.attachments}" var="attachment">
+                    <div class="slds-box slds-box_x-small">
+                        <p>
+                            <ui:outputText value="{!$Label.c.GC_Amortization_Schedule_Guide}" />
+                            
+                            <aura:if isTrue="{!v.isMobile}">
+                                <lightning:button variant="brand" class="slds-m-left_medium" label="{!$Label.c.GC_Amortization_Schedule_Guide}" onclick="{!c.openAttachment}" value="{!attachment.ContentDocumentId}" />    
+                                <aura:set attribute="else">
+                                    <a href='' class="slds-m-left_medium" target="_blank" data-value="{!attachment.ContentDocumentId}"
+                                    onclick="{!c.openAttachment}">
+                                        <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />
+                                        &nbsp;&nbsp;{!$Label.c.GC_Amortization_Schedule_Guide}
+                                    </a>
+                                </aura:set>
+                            </aura:if>
+                                <aura:if isTrue="{!$Browser.isAndroid}">
+                                    <div style="display:block;margin-top: 10px;">    
+                                        {!$Label.c.GC_Androidpdfmessage}
+                                    </div>
+                                </aura:if>
+                        </p>
+                    </div>
+                </aura:iteration>
+                
+                <!-- SP 10_01 ends -->
+                <br />
+                <b>{!$Label.c.GP_Amortization }</b>
+                <div class="bordered disclaimer">
+                    <p class="important">{!$Label.c.GP_Important}</p>
+                    <br /> 
+                    <!--Indonesia needs its own label for English country specific wording-->
+					<aura:if isTrue="{!v.userCountry == 'ID'}">
+    					<p>{!$Label.c.GP_Amortization_Disclaimer_Indonesia}</p>
+    					<aura:set attribute="else"> 
+							<p>{!$Label.c.GP_Amortization_Disclaimer}</p>
+    					</aura:set>
+					</aura:if>
+                </div>
+                <br />
+                <div class="bordered schedule">
+                    <b>{!$Label.c.GP_Amortization_schedule_header}</b><br />
+                    <br />
+                    <!-- <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />-->
+                    <!-- Th is is false positive on checkmarx, The content id is saved on Salesforce and it can compromised when SF is compromised. If we add the extra '/' as requested from Checkmarx the functionality will break-->
+                    
+                    <!-- <a href="{!v.pdfUrl}" target="_blank" class="slds-m-top_medium">
+                        <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />&nbsp;&nbsp;{!$Label.c.GP_Amortization_schedule_header}
+                    </a>-->
+                    
+
+                     <!-- in case of error we show this link that triggers a error toast -->
+                    <aura:if isTrue="{!v.generatedAmortizationLink == null}">
+                        <aura:if isTrue="{!v.isMobile}">
+                            <lightning:button variant="brand" class="slds-m-top_medium" label="{!$Label.c.GP_Amortization_schedule_header}" onclick="{!c.amortizationScheduleNLLink}" />
+                            <aura:set attribute="else">
+                                <a href="{!v.AmortizationPDF}" class="slds-m-top_medium" target="{!v.target}" onclick="{!c.amortizationScheduleNLLink}">
+                                    <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />
+                                    &nbsp;&nbsp;{!$Label.c.GP_Amortization_schedule_header}
+                                </a>
+                            </aura:set>
+                        </aura:if>
+                           
+                        <aura:set attribute="else">
+                            <aura:if isTrue="{!v.isMobile}">
+                          
+                            <!-- The button will open the pdf in the same window for mobile devices -->    
+                            <lightning:button variant="brand" class="slds-m-top_medium" label="{!$Label.c.GP_Amortization_schedule_header}" onclick="{!c.amortizationScheduleLink}" value="{!v.pdfUrl}" />
+                                <aura:set attribute="else">
+                                    <a href='' class="slds-m-top_medium" target="{!v.target}" data-value="{!v.pdfUrl}"
+                                    onclick="{!c.amortizationScheduleLink}">
+                                        <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />
+                                        &nbsp;&nbsp;{!$Label.c.GP_Amortization_schedule_header}
+                                    </a>
+                                </aura:set>
+                            </aura:if>
+
+                        </aura:set>
+                    </aura:if>
+                  
+                    <br />
+                    {!$Label.c.GP_Amortization_schedule_content}
+                    <br />
+                </div>
+            </div>
+            <aura:set attribute="else">
+                <lightning:spinner alternativeText="Loading" />
+            </aura:set>
+        </aura:if>
+    </div>
+</aura:component>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Test_Early_Loss_Indicator__c</fullName>
+    <formula>AND(
+ NOT(ISBLANK(LossDate)),
+ NOT (ISBLANK( PolicyNumber.EffectiveDate)),
+       LossDate &gt;= PolicyNumber.EffectiveDate,
+       LossDate &lt;= PolicyNumber.EffectiveDate + 30
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Test Early Loss Indicator</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

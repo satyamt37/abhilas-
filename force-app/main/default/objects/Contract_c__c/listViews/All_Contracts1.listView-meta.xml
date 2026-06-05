@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Contracts1</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Contract_Status_Code__c</columns>
+    <columns>Contract_Type__c</columns>
+    <columns>Next_Deficiency_Due_Date__c</columns>
+    <columns>Def_Net_Sale_Proceeds__c</columns>
+    <columns>Def_Total_Costs__c</columns>
+    <columns>Deficiency_Balance__c</columns>
+    <columns>Deficiency_Due_Date__c</columns>
+    <columns>Deficiency_SA_UserLastName__c</columns>
+    <columns>Deficiency_Buyout__c</columns>
+    <columns>Deficiency_Total_Expenses__c</columns>
+    <columns>X1099C_Amount__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>US</value>
+    </filters>
+    <filters>
+        <field>Deficiency_Balance__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Contract_Status_Code__c</field>
+        <operation>equals</operation>
+        <value>59</value>
+    </filters>
+    <label>Non-Converted Deficiency Contracts</label>
+</ListView>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Update_Related_Record_Shares</name>
+        <label>Update Related Record Shares</label>
+        <locationX>176</locationX>
+        <locationY>335</locationY>
+        <actionName>GC_CVA_RelatedRecordShareHandler</actionName>
+        <actionType>apex</actionType>
+        <dataTypeMappings>
+            <typeName>T__Record</typeName>
+            <typeValue>Case</typeValue>
+        </dataTypeMappings>
+        <dataTypeMappings>
+            <typeName>T__RecordPrior</typeName>
+            <typeValue>Case</typeValue>
+        </dataTypeMappings>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>RecordPrior</name>
+            <value>
+                <elementReference>$Record__Prior</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ShareType</name>
+            <value>
+                <stringValue>RelatedRecord</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Record</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>GC_CVA_RelatedRecordShareHandler</nameSegment>
+    </actionCalls>
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Ensure sharing rules are written for the case&apos;s assets when a service interval is re-opened and removed when the case is closed</description>
+    <environments>Default</environments>
+    <interviewLabel>GC_CVA_RelatedRecordShare_Case_ReOpened {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>GC_CVA_RelatedRecordShare_Case_ReOpened</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Related_Record_Shares</targetReference>
+        </connector>
+        <filterFormula>{!$Record.RecordType.DeveloperName}==&apos;Customer_Services&apos; &amp;&amp;ISPICKVAL({!$Record.Type},&apos;Service Interval&apos;) &amp;&amp; {!$Record.IsClosed}!={!$Record__Prior.IsClosed}</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

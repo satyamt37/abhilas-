@@ -1,0 +1,412 @@
+<aura:component implements="force:hasRecordId" access="global" controller="LEX_DM_CollectionLetterController">
+    <aura:attribute name="letterTypes" type="List" default="[]" />
+    <aura:attribute name="selectedLetterType" type="String" default="" />
+    <aura:attribute name="letterTypeData" type="GC_Utility.PicklistOption" default="{}"/>
+    <aura:attribute name="contractLetter" type="Contract_Letter__c" default="{'sobjectType': 'Contract_Letter__c'}"/>
+    <aura:attribute name="fieldLabels" type="Object"/>
+    <aura:attribute name="savingForm" type="boolean" default="false"/>
+    <aura:attribute name="dealerList" type="List" default="[]"/>
+    <aura:attribute name="agreementInstructionList" type="List" default="[]"/>
+    <aura:attribute name="contractTypeList" type="List" default="[]"/>
+    <aura:attribute name="dealerAddressList" type="List" default="[]"/>
+
+    <aura:attribute name="letterList" type="List" default="[]" />
+    <aura:attribute name="letterListColumns" type="List" access="private" default="[]" />
+
+    <aura:attribute name="assets" type="List" default="[]" />
+    <aura:attribute name="assetColumns" type="List" access="private" default="[]" />
+    <aura:attribute name="selectedAssets" type="List" access="private" default="[]" />
+
+    <aura:attribute name="insurances" type="List" default="[]" />
+    <aura:attribute name="insuranceColumns" type="List" access="private" default="[]" />
+    <aura:attribute name="selectedInsurances" type="List" access="private" default="[]" />
+
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.doInit}"/>
+
+    <aura:attribute name="testAgreementInstruction" type="Boolean" default="false" />
+
+    <aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.rowSelected}"/>
+
+    <div class="slds-card" aura:id="recordForm">
+        <h3 class="slds-section-title--divider">{!$Label.c.contract_letters}</h3>
+
+        <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+                <lightning:select aura:id="letterTypeData" label="{!v.fieldLabels.letterType}" value="{!v.selectedLetterType}" onchange="{!c.resetAssetLetter}">
+                    <aura:iteration items="{!v.letterTypes}" var="letterType" indexVar="index">
+                        <option value="{!letterType.value}">{!letterType.label}</option>
+                    </aura:iteration>
+                </lightning:select>
+            </div>
+
+        </div>
+
+        <aura:if isTrue="{! !empty(v.letterTypeData.Manual_Fields__c)}" >
+            <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+                <div class="slds-col slds-size--1-of-1">
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'CN Internal Demand'}" >
+                        <lightning:input value="{!v.contractLetter.Aging_Date__c}" label="{!v.fieldLabels.agingDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Amount_field__c}" label="{!v.fieldLabels.amountfield}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Full_Payment_Before_Date__c}" label="{!v.fieldLabels.fullPaymentBeforeDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Caterpillar_Name__c}" label="{!v.fieldLabels.caterpillarName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Caterpillar_Phone_Number__c}" label="{!v.fieldLabels.caterpillarPhoneNumber}" required="true" type="tel" />
+                    </aura:if>
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'CN External Demand'}">
+                        <lightning:input value="{!v.contractLetter.Aging_Date__c}" label="{!v.fieldLabels.agingDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Law_Firm__c}" label="{!v.fieldLabels.lawFirm}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Amount_field__c}" label="{!v.fieldLabels.amountfield}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Attorney_At_Law__c}" label="{!v.fieldLabels.attorneyAtLaw}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Telephone_number_of_the_Law_Firm__c}" label="{!v.fieldLabels.telephonenumberoftheLawFirm}" required="true" type="tel" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'CN Repo'}">
+                        <lightning:input value="{!v.contractLetter.Aging_Date__c}" label="{!v.fieldLabels.agingDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Repo_Agent__c}" label="{!v.fieldLabels.repoAgent}" maxlength="255" required="true" type="text" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'Cat Name'}">
+                        <lightning:input value="{!v.contractLetter.Caterpillar_Name__c}" label="{!v.fieldLabels.caterpillarName}" maxlength="255" required="true" type="text" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'Dubai Default'}">
+                        <lightning:input value="{!v.contractLetter.Customer_Name__c}" label="{!v.fieldLabels.customerName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Caterpillar_Name__c}" label="{!v.fieldLabels.caterpillarName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Agreed_Due_Date__c}" label="{!v.fieldLabels.agreedDueDate}" required="true" type="date" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'UK Default'}">
+                        <lightning:input value="{!v.contractLetter.Outstanding_Amount__c}" label="{!v.fieldLabels.outstandingAmount}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Agreed_Due_Date__c}" label="{!v.fieldLabels.agreedDueDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Amount_Payable_on_Agreement__c}" label="{!v.fieldLabels.amountPayableonAgreement}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Amount_Paid_to_Date__c}" label="{!v.fieldLabels.amountPaidtoDate}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Rebate_Amount_calculated_on_Settlement__c}" label="{!v.fieldLabels.rebateAmountcalculatedonSettlement}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Amount_from_Termination_Under_Rights__c}" label="{!v.fieldLabels.amountfromTerminationUnderRights}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Caterpillar_Name__c}" label="{!v.fieldLabels.caterpillarName}" maxlength="255" required="true" type="text" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'NL Default'}">
+                        <lightning:input value="{!v.contractLetter.Outstanding_Amount__c}" label="{!v.fieldLabels.outstandingAmount}" required="true" type="number" formatter="currency" step="any" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'UK Termination'}">
+                        <lightning:input value="{!v.contractLetter.Date_on_Term_of_Rights_Regulated__c}" label="{!v.fieldLabels.dateonTermofRightsRegulated}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Total_Arrears_on_Term_of_Right_Regulated__c}" label="{!v.fieldLabels.totalArrearsonTermofRightRegulated}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Total_Balance_on_Term_of_Right_Regulated__c}" label="{!v.fieldLabels.totalBalanceonTermofRightRegulated}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Caterpillar_Name__c}" label="{!v.fieldLabels.caterpillarName}" maxlength="255" required="true" type="text" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'JP 31'}">
+                        <lightning:input value="{!v.contractLetter.Branch_Name_Of_Dealer__c}" label="{!v.fieldLabels.caterpillarName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Amount_field__c}" label="{!v.fieldLabels.amountfield}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Past_Due_Charge_Amount__c}" label="{!v.fieldLabels.pastDueChargeAmount}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Contact_Phone__c}" label="{!v.fieldLabels.contactPhone}" required="true" type="tel" />
+                        <lightning:input value="{!v.contractLetter.Contact_Name__c}" label="{!v.fieldLabels.contactName}" maxlength="255" required="true" type="text" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'JP 61'}">
+                        <lightning:input value="{!v.contractLetter.Branch_Name_Of_Dealer__c}" label="{!v.fieldLabels.contactName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Number_Of_Months_Past_Due__c}" label="{!v.fieldLabels.numberOfMonthsPastDue}" required="true" type="number" step="1" />
+                        <lightning:input value="{!v.contractLetter.Oldest_Month_of_Past_Due__c}" label="{!v.fieldLabels.oldestMonthofPastDue}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Latest_Month_of_Past_Due__c}" label="{!v.fieldLabels.latestMonthofPastDue}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Amount_field__c}" label="{!v.fieldLabels.amountfield}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Past_Due_Charge_Amount__c}" label="{!v.fieldLabels.pastDueChargeAmount}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Contact_Phone__c}" label="{!v.fieldLabels.contactPhone}" required="true" type="tel" />
+                        <lightning:input value="{!v.contractLetter.Contact_Name__c}" label="{!v.fieldLabels.contactName}" maxlength="255" required="true" type="text" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'Oman'}">
+                        <lightning:input value="{!v.contractLetter.Caterpillar_Name__c}" label="{!v.fieldLabels.caterpillarName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Oman_Past_Due__c}" label="{!v.fieldLabels.omanPastDue}" required="true" type="number" formatter="currency" step="any" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'Mexico'}">
+                        <lightning:input value="{!v.contractLetter.Mx_TollFree__c}" label="{!v.fieldLabels.mxtollFree}" type="tel" />
+                        <lightning:input value="{!v.contractLetter.Mx_Email__c}" label="{!v.fieldLabels.mxEmail}" type="email" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'MY Demand'}">
+                        <lightning:input value="{!v.contractLetter.Attn_To__c}" label="{!v.fieldLabels.attnTo}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Hire_Purchase_Agreement_Date__c}" label="{!v.fieldLabels.hirePurchaseAgreementDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Contract_Date__c}" label="{!v.fieldLabels.contractDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Settle_By_Date__c}" label="{!v.fieldLabels.settleByDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Amount_Due__c}" label="{!v.fieldLabels.amountDue}" required="true" type="number" formatter="currency" step="any" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'PH Demand'}">
+                        <lightning:input value="{!v.contractLetter.Attn_To__c}" label="{!v.fieldLabels.attnTo}" maxlength="255" required="true" type="text" />
+                        <lightning:select value="{!v.contractLetter.Contract_Type__c}" label="{!v.fieldLabels.contractType}" required="true" >
+                            <aura:iteration items="{!v.contractTypeList}" var="type" indexVar="index">
+                                <option value="{!type.value}">{!type.label}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                        <lightning:input value="{!v.contractLetter.Agreement_Date__c}" label="{!v.fieldLabels.agreementDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Settlement_Date__c}" label="{!v.fieldLabels.settlementDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Amount_Due__c}" label="{!v.fieldLabels.amountDue}" required="true" type="date" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'SG Demand'}">
+                        <lightning:input value="{!v.contractLetter.Attn_To__c}" label="{!v.fieldLabels.Attn_To__c}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Hire_Purchase_Agreement_Date__c}" label="{!v.fieldLabels.hirePurchaseAgreementDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Settle_By_Date__c}" label="{!v.fieldLabels.settleByDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Amount_Due__c}" label="{!v.fieldLabels.amountDue}" required="true" type="number" formatter="currency" step="any" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'TH Release'}">
+                        <lightning:input value="{!v.contractLetter.Document_No__c}" label="{!v.fieldLabels.documentNo}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Engine_No__c}" label="{!v.fieldLabels.engineNo}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Legal_Address__c}" label="{!v.fieldLabels.legalAddress}" maxlength="255" required="true" type="text" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'FR1'}">
+                        <lightning:input value="{!v.contractLetter.Customer_Service_Rep_Name__c}" label="{!v.fieldLabels.customerServiceRepName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Customer_Service_Rep_Email__c}" label="{!v.fieldLabels.customerServiceRepEmail}" required="true" type="email" />
+                        <lightning:input value="{!v.contractLetter.Customer_Service_Rep_Phone__c}" label="{!v.fieldLabels.customerServiceRepPhone}" required="true" type="tel" />
+                    </aura:if>
+                    <!--1798-->
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'FRD'}">
+                        <lightning:select value="{!v.contractLetter.Dealer_Address__c}" label="{!v.fieldLabels.dealerAddress}" required="true" >
+                            <aura:iteration items="{!v.dealerAddressList}" var="address" indexVar="index">
+                                <option value="{!address.value}">{!address.label}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                    </aura:if>
+                    <!--1798-->
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'FR2'}">
+                        <lightning:input value="{!v.contractLetter.Customer_Service_Rep_Name__c}" label="{!v.fieldLabels.customerServiceRepName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Customer_Service_Rep_Email__c}" label="{!v.fieldLabels.customerServiceRepEmail}" required="true" type="email" />
+                        <lightning:input value="{!v.contractLetter.Customer_Service_Rep_Phone__c}" label="{!v.fieldLabels.customerServiceRepPhone}" required="true" type="tel" />
+                        <lightning:input value="{!v.contractLetter.Termination_Amount__c}" label="{!v.fieldLabels.terminationAmount}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Termination_Tax__c}" label="{!v.fieldLabels.terminationTax}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Termination_Total__c}" label="{!v.fieldLabels.terminationTotal}" required="true" type="number" formatter="currency" step="any" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'TH Term'}">
+                        <lightning:input value="{!v.contractLetter.Settlement_Date__c}" label="{!v.fieldLabels.settlementDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Termination_Date__c}" label="{!v.fieldLabels.terminationDate}" required="true" type="date" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'TH Demand'}">
+                        <lightning:input value="{!v.contractLetter.Settle_By_Date__c}" label="{!v.fieldLabels.settleByDate}" required="true" type="date" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'Repo'}">
+                        <lightning:input value="{!v.contractLetter.Customer_Name__c}" label="{!v.fieldLabels.customerName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Contact_Name__c}" label="{!v.fieldLabels.contactName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Date_of_Default__c}" label="{!v.fieldLabels.dateofDefault}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Terms_of_Contract__c}" label="{!v.fieldLabels.termsofContract}" maxlength="50" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Date_of_Repossession__c}" label="{!v.fieldLabels.dateofRepossession}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Date_of_Issuance__c}" label="{!v.fieldLabels.dateofIssuance}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Detail_of_Event__c}" label="{!v.fieldLabels.detailofEvent}" maxlength="50" required="true" type="text" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'BR Due Date'}">
+                        <lightning:input value="{!v.contractLetter.Date__c}" label="{!$Label.c.Due_Date}" required="true" type="date" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'BR Close Date'}">
+                        <lightning:input value="{!v.contractLetter.Date__c}" label="{!$Label.c.Close_Date}" required="true" type="date" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'BR Buyout'}">
+                        <lightning:input value="{!v.contractLetter.Customer_Contact__c}" label="{!v.fieldLabels.customerContact}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Created_By__c}" label="{!v.fieldLabels.createdBy}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Mx_Email__c}" label="{!v.fieldLabels.mxEmail}" type="email" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'BR Lien'}">
+                        <lightning:input value="{!v.contractLetter.Customer_Contact__c}" label="{!v.fieldLabels.customerContact}" maxlength="255" required="true" type="text" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'BR Cash Fin'}">
+                        <lightning:input value="{!v.contractLetter.Amount_field__c}" label="{!$Label.c.Total_Amount}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Total_Amount_Words__c}" label="{!v.fieldLabels.totalAmountWords}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Number_of_Assets__c}" label="{!v.fieldLabels.numberofAssets}" required="true" type="number" step="1" />
+                    </aura:if>
+                    <!--1845 1846--><!--1956 1957-->
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'DueAmount'}">
+                        <lightning:input value="{!v.contractLetter.Amount_Due_Words__c}" label="{!$Label.c.Past_Due_Amount}" maxlength="255" required="true" type="text" />
+                    </aura:if>
+                    <!--1845 1846--><!--1956 1957-->
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'BR Mod'}">
+                        <lightning:input value="{!v.contractLetter.Customer_Contact__c}" label="{!v.fieldLabels.customerContact}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Date__c}" label="{!$Label.c.Due_Date}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Created_By__c}" label="{!v.fieldLabels.createdBy}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Phone__c}" label="{!v.fieldLabels.phone}" required="true" type="tel" />
+                        <lightning:input value="{!v.contractLetter.Mx_Email__c}" label="{!v.fieldLabels.mxEmail}" type="email" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'BR Add'}">
+                        <lightning:input value="{!v.contractLetter.Doc_Name__c}" label="{!v.fieldLabels.docName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Mail_Reason__c}" label="{!v.fieldLabels.mailReason}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Created_By__c}" label="{!v.fieldLabels.createdBy}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Mx_Email__c}" label="{!v.fieldLabels.mxEmail}" type="email" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'BR Dealer'}">
+                        <lightning:select value="{!v.contractLetter.Dealer_List__c}" label="{!v.fieldLabels.dealerList}" required="true" >
+                            <aura:iteration items="{!v.dealerList}" var="dealer" indexVar="index">
+                                <option value="{!dealer.value}">{!dealer.label}</option>
+                            </aura:iteration>
+                        </lightning:select>
+                        <lightning:input value="{!v.contractLetter.Amount_Due__c}" label="{!v.fieldLabels.amountDue}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Amount_Due_Words__c}" label="{!v.fieldLabels.amountDueWords}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Date__c}" label="{!$Label.c.Invoice_Date}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Full_Payment_Before_Date__c}" label="{!$Label.c.payment_date}" required="true" type="date" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'BR Refi'}">
+                        <lightning:input value="{!v.contractLetter.Customer_Contact__c}" label="{!v.fieldLabels.customerContact}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Commencement_Date__c}" label="{!v.fieldLabels.commencementDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Amount__c}" label="{!v.fieldLabels.amount}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Installments_Refinance__c}" label="{!v.fieldLabels.installmentsRefinance}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Term__c}" label="{!v.fieldLabels.term}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Monthly_Payment_Amount__c}" label="{!v.fieldLabels.monthlyPaymentAmount}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.First_Payment_Date__c}" label="{!v.fieldLabels.First_paymentDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Monthly_Interest_Rate__c}" label="{!v.fieldLabels.monthlyInterestRate}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Collateral__c}" label="{!v.fieldLabels.collateral}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Current_Monthly_Payment_Value__c}" label="{!v.fieldLabels.currentMonthlyPaymentValue}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Month_to_start_payments__c}" label="{!v.fieldLabels.monthtostartpayments}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Year_to_start_payments__c}" label="{!v.fieldLabels.yeartostartpayments}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Document_Due_Date__c}" label="{!v.fieldLabels.documentDueDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Created_By__c}" label="{!v.fieldLabels.createdBy}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Phone__c}" label="{!v.fieldLabels.phone}" required="true" type="tel" />
+                        <lightning:input value="{!v.contractLetter.Mx_Email__c}" label="{!v.fieldLabels.mxEmail}" type="email" />
+                    </aura:if>
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'BR Ins'}">
+                        <lightning:input value="{!v.contractLetter.Insurance_Company_Name__c}" label="{!v.fieldLabels.insuranceCompanyName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Customer_Email_Date__c}" label="{!v.fieldLabels.customerEmailDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Contract_Date__c}" label="{!v.fieldLabels.contractDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Ins_Doc_No__c}" label="{!v.fieldLabels.insDocNo}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Insurance_Date__c}" label="{!v.fieldLabels.insuranceDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Full_Payment_Date__c}" label="{!v.fieldLabels.fullPaymentDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Outstanding_Amount__c}" label="{!v.fieldLabels.outstandingAmount}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Amount_Due_Words__c}" label="{!$Label.c.Outstanding_Amount_Words}" maxlength="255" required="true" type="text" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'BR Title'}">
+                        <lightning:input value="{!v.contractLetter.Date__c}" label="{!v.fieldLabels.datec}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Customer_Name__c}" label="{!$Label.c.New_Customer_Name}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Customer_Contact__c}" label="{!v.fieldLabels.customerContact}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Created_By__c}" label="{!v.fieldLabels.createdBy}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Phone__c}" label="{!v.fieldLabels.phone}" required="true" type="tel" />
+                        <lightning:input value="{!v.contractLetter.Mx_Email__c}" label="{!v.fieldLabels.mxEmail}" type="email" />
+                    </aura:if>
+
+                    <!-- 1446start -->
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'BR Ins &amp; Pay'}">
+                        <lightning:input value="{!v.contractLetter.Insurance_Company_Name__c}" label="{!v.fieldLabels.insuranceCompanyName}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Insurance_Date__c}" label="{!v.fieldLabels.insuranceDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Contract_Date__c}" label="{!v.fieldLabels.contractDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Buyout_Date__c}" label="{!v.fieldLabels.buyoutDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Insurance_Amount__c}" label="{!v.fieldLabels.insuranceAmount}" required="true" type="number" formatter="currency" step="any" />
+                        <lightning:input value="{!v.contractLetter.Insurance_Amount_Words__c}" label="{!v.fieldLabels.insuranceAmountWords}" maxlength="255" required="true" type="text" />
+                    </aura:if>
+                    <!-- 1446end -->
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'CPF1'}">
+                        <lightning:input value="{!v.contractLetter.Fax__c}" label="{!v.fieldLabels.fax}" required="true" type="tel" />
+                        <lightning:input value="{!v.contractLetter.Phone__c}" label="{!v.fieldLabels.phone}" required="true" type="tel" />
+                        <lightning:input value="{!v.contractLetter.Mx_Email__c}" label="{!v.fieldLabels.mxEmail}" required="true" type="email" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'CPF2'}">
+                        <lightning:input value="{!v.contractLetter.Expiration_Date__c}" label="{!v.fieldLabels.expirationDate}" required="true" type="date" />
+                        <lightning:input value="{!v.contractLetter.Created_By__c}" label="{!v.fieldLabels.createdBy}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Title__c}" label="{!v.fieldLabels.title}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Legal_Entity__c}" label="{!v.fieldLabels.legalEntity}" maxlength="255" required="true" type="text" />
+                        <lightning:input value="{!v.contractLetter.Phone__c}" label="{!v.fieldLabels.phone}" required="true" type="tel" />
+                        <lightning:input value="{!v.contractLetter.Fax__c}" label="{!v.fieldLabels.fax}" required="true" type="tel" />
+                        <lightning:input value="{!v.contractLetter.Mx_Email__c}" label="{!v.fieldLabels.mxEmail}" required="true" type="email" />
+                    </aura:if>
+
+                    <!---Anzi-->
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'anzi'}">
+                        <lightning:input value="{!v.contractLetter.Contact_Name__c}" label="{!v.fieldLabels.contactName}" maxlength="255" required="true" type="text" />
+
+                        <lightning:select aura:id="Agreement_Instruction__c" value="{!v.contractLetter.Agreement_Instruction__c}" label="{!v.fieldLabels.agreementInstruction}" required="true" onchange="{!c.testAgreementInstruction}" >
+                            <aura:iteration items="{!v.agreementInstructionList}" var="instruction" indexVar="index">
+                                <option value="{!instruction.value}">{!instruction.label}</option>
+                            </aura:iteration>
+                        </lightning:select>
+
+                        <aura:if isTrue="{!v.testAgreementInstruction}">
+                            <lightning:input aura:id="Fair_Market_Value__c" value="{!v.contractLetter.Fair_Market_Value__c}" label="{!v.fieldLabels.fairMarketValue}" required="true" type="number" formatter="currency" step="any" />
+                        </aura:if>
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'AUNZCName'}">
+                        <lightning:input value="{!v.contractLetter.Customer_Contact__c}" label="{!v.fieldLabels.customerContact}" maxlength="255" required="true" />
+                    </aura:if>
+                    <!---Anzi-->
+                    <aura:if isTrue="{!v.letterTypeData.Manual_Fields__c == 'PRL'}" >
+                        <lightning:input value="{!v.contractLetter.Principal_Payment_Amount__c}" label="{!v.fieldLabels.principalPaymentAmount}" required="true" type="number" step=".01"/>
+                        <lightning:input value="{!v.contractLetter.New_Payment_Amount__c}" label="{!v.fieldLabels.newPaymentAmount}" type="number" step=".01" />
+                        <lightning:input value="{!v.contractLetter.New_Termination_Date__c}" label="{!v.fieldLabels.newTerminationDate}" type="date" />
+                    </aura:if>
+                </div>
+            </div>
+        </aura:if>
+
+        <aura:if isTrue="{! !empty(v.insurances)}">
+            <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+                <c:GC_CC_DataTableClientSide
+                        ShowSearch="false"
+                        ShowPagination="true"
+                        ShowTitle="true"
+                        HideCheckboxColumn="false"
+                        Title="{!$Label.c.GP_Insurance}"
+                        pagesize="10"
+                        Columns="{!v.insuranceColumns}"
+                        Data="{#v.insurances}"
+                        tableIdentifier="insurances"
+                />
+            </div>
+        </aura:if>
+
+        <aura:if isTrue="{! !empty(v.assets)}">
+            <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+                <c:GC_CC_DataTableClientSide
+                        ShowSearch="false"
+                        ShowPagination="true"
+                        ShowTitle="true"
+                        HideCheckboxColumn="false"
+                        Title="{!$Label.c.Assets}"
+                        pagesize="10"
+                        Columns="{!v.assetColumns}"
+                        Data="{#v.assets}"
+                        tableIdentifier="assets"
+                />
+            </div>
+        </aura:if>
+
+        <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+            <lightning:button  variant="brand"
+                               label="{!$Label.c.generate_letter}" title="{!$Label.c.generate_letter}"
+                               onclick="{!c.handleSubmit}" class="slds-m-right_large"/>
+            <lightning:button  variant="neutral"
+                               label="{!$Label.c.goback_to_contract}" title="{!$Label.c.goback_to_contract}"
+                               onclick="{!c.navigateToContract}" class="slds-m-left_large"/>
+        </div>
+
+        <aura:if isTrue="{! !empty(v.letterList)}">
+            <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+                <c:GC_CC_DataTableClientSide
+                        ShowSearch="false"
+                        ShowPagination="true"
+                        ShowTitle="true"
+                        Title="{!$Label.c.contract_letters}"
+                        pagesize="10"
+                        Columns="{!v.letterListColumns}"
+                        Data="{!v.letterList}"
+                        tableIdentifier="letterList"
+                />
+            </div>
+        </aura:if>
+    </div>
+
+    <aura:if isTrue="{!v.savingForm}">
+        <lightning:spinner alternativeText="Loading" size="x-large" />
+    </aura:if>
+
+</aura:component>

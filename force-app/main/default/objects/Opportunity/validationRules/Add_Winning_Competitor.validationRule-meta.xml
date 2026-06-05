@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Add_Winning_Competitor</fullName>
+    <active>false</active>
+    <description>User will be forced to enter winning competitor for opportunity when stage = Closed Lost</description>
+    <errorConditionFormula>AND (
+    ISPICKVAL(StageName, &quot;Closed Lost&quot;))</errorConditionFormula>
+    <errorMessage>Please check Winning Competitor checkbox for selected opportunity under FPD Competitor related list.</errorMessage>
+</ValidationRule>

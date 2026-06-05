@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Schedule_Payment</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Schedule Payment</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>var records = {!GETRECORDIDS($ObjectType.CaseContract__c)};
+var caseStatus = {!Case.IsClosed};
+if( caseStatus == 1){
+alert(&quot;Cannot Record Payments from a Closed Case&quot;); 
+}
+else{
+if (typeof(srcUp) == &apos;function&apos;) { 
+srcSelf(&apos;/apex/SchedulePayment?AccId={!Case.AccountId}&amp;Display=console&amp;CaseId={!Case.Id}&amp;caseCon=&apos;+records);
+} else { 
+parent.location.href = &apos;/apex/SchedulePayment?AccId={!Case.AccountId}&amp;CaseId={!Case.Id}&amp;caseCon=&apos;+records;
+}
+}</url>
+</WebLink>

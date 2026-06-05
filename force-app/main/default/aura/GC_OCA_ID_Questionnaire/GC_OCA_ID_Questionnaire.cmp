@@ -1,0 +1,55 @@
+<aura:component controller="GC_OnlineCreditAppController">
+	<aura:attribute name="QuestionnaireResponse" type="GC_OCA_CA_EIDFirstCallout_RespWrap" />
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:attribute name="QuestionnaireResponseStr" type="String" />
+	<aura:attribute name="showEquiFaxModal" type="Boolean" default="false"/>
+	<aura:attribute name="value" type="List"/>
+	<aura:attribute name="questionAnswerData" type="String" />
+	<aura:attribute name="ocaRegistration" type="Online_Credit_Application__c" default="{}"/>
+	<aura:attribute name="primeOCAOwner" type="Online_Credit_Application_Owner__c"/>
+	<aura:attribute name="showFailMsg" type="Boolean" />
+    <aura:attribute name="showSuccessMsg" type="Boolean" />
+	<aura:attribute name="parent" type="Aura.Component"/>
+	<!-- <aura:registerEvent name="componentEvent" type="c:GC_OCA_CA_IDQuestionareEvent"/> -->
+	<br/>
+<!-- added the question number -->
+	<aura:iteration items="{!v.QuestionnaireResponse.questions}" var="question">
+		<fieldset class="slds-form-element">
+		
+			<!-- <legend class="slds-form-element__legend slds-form-element__label"> <b><span style="color:rgb(194, 57, 52)">*</span>&nbsp;{!question.questionId}.{!question.questionText}</b></legend> -->
+			<legend class="slds-form-element__legend slds-form-element__label"> <b><span style="color:rgb(194, 57, 52)">*</span>&nbsp;{!question.questionId}. {!question.questionText}</b></legend>
+
+		<div class="slds-form-element__control">
+		<aura:iteration items="{!question.answerChoice}" var="answers" >
+			<span class="slds-radio">
+			 <!-- <input type="radio" id="{!question.questionId +'-'+answers.answerId}" class="inp" name="options" value="{!question.questionText}"  checked="" onclick="{!c.myAction}" />
+			 <lightning:input aura:id="emailOption" type="radio" name="options" value="{!'radio' + index}"/>-->
+			 <lightning:input required="true" type="radio" aura:id="{!question.questionId +'-'+answers.answerId}" 
+				id="{!question.questionId +'-'+answers.answerId}"  
+				value="{!question.questionId +'-'+answers.answerId}"  class="inp" name="{!question.questionText}"    
+				onchange="{!c.myAction}"
+				label="{!answers.answerText}" data-questionId ="{!question.questionId}" data-answerId="{!answers.answerId}" checked="{!answers.selectedOption}" />
+			 <!-- <label class="slds-radio__label" for="{!question.questionId +'-'+answers.answerId}" name="{!question.questionText}" >
+				<span class="slds-radio_faux"></span>
+				<span class="slds-form-element__label" >{!answers.answerText}</span>
+			  </label>-->
+			</span>
+		 
+   		</aura:iteration>
+	</div>
+	</fieldset>
+	
+    </aura:iteration>
+	<p><ui:outputText class="result" aura:id="radioGroupResult" value="" /></p>
+	<footer class="slds-modal__footer">
+		   <!--<button id="submit"  variant="brand"  
+		   class="slds-m-top_medium">{!$Label.c.GC_OCA_Label_Submit}</button>-->
+		<lightning:button  aura:id="submit" label="{!$Label.c.GC_OCA_Label_Submit}"
+	          variant="brand"  onclick="{!c.submitAction}"
+		class="slds-m-top_medium"/> 
+		<lightning:button label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+		onclick="{!c.hideEquiFaxPopup}"
+		class="slds-m-top_medium"/>                
+	</footer> 
+	
+</aura:component>

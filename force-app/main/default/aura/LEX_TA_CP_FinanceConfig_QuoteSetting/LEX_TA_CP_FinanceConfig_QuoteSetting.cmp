@@ -1,0 +1,116 @@
+<aura:component access="global" implements="flexipage:availableForRecordHome,force:hasRecordId" controller="LEX_TA_CP_FinanceConfigQuoteSettingCont">
+	<aura:attribute name="recordId" type="String"/>
+	<aura:attribute name="processing" type="boolean" default="false"/>
+	<aura:attribute name="dbField" type="string" />
+	<aura:attribute name="calcCost" type="string" />
+	<aura:attribute name="machinePrice" type="string" />
+	<aura:attribute name="term" type="string" />
+	<aura:attribute name="ratesList" type="TA_Quote_FinanceSetting__c[]" default="[]"/>
+	<aura:attribute name="openDialog" type="boolean" default="false"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	
+	
+	<aura:if isTrue="{!equals(v.dbField, 'TermSpecificCharges')}">
+		<div class="slds-card">
+			<div class="slds-align_absolute-center slds-m-vertical_small">
+				<a onclick="{!c.openModalDialog}">CONFIGURE TERM SPECIFIC CHARGES</a>
+			</div>
+
+			<aura:if isTrue="{!equals(v.openDialog, true)}">
+				<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+	                <div class="slds-modal__container">
+	                    
+	                    <header class="slds-modal__header">            
+	                        <h2 id="modal-heading-01" class="slds-text-heading_medium">Configure Financed Charges</h2>
+	                    </header>
+	                    
+	                    <div class="slds-modal__content slds-p-around_medium">
+							<lightning:button  variant="neutral"
+						                  label="Setup Config" title="Setup Config"
+						                  onclick="{!c.setupConfig}" class="slds-m-bottom_small slds-align_absolute-center"/>
+						    <h3 class="slds-section-title--divider">Financed Charge Rates By Term</h3>
+							<table class="slds-table slds-table_bordered slds-table_cell-buffer">			
+								<thead>
+									<tr class="slds-text-title_caps">
+										<th scope="col">
+											<div class="slds-truncate" title="Action">Staring Term(Months)</div>
+										</th>
+										<th scope="col">
+											<div class="slds-truncate" title="Rate">Ending Term(Months)</div>
+										</th>
+										<th scope="col">
+											<div class="slds-truncate" title="Down Payment">Rate in %</div>
+										</th>
+									</tr>
+								</thead>
+								<tbody>
+									<aura:iteration items="{!v.ratesList}" var="r" indexVar="index">	
+										<tr scope="row">
+											<td data-label="Staring Term(Months)">
+												<div class="slds-truncate">
+													<lightning:input  aura:id="quoteConfigData" label="" value="{!r.Start_Term__c}" type="number" variant="label-hidden"/>			
+												</div>
+											</td>
+											<td data-label="Ending Term(Months)">
+												<div class="slds-truncate">
+													<lightning:input  aura:id="quoteConfigData" label="" value="{!r.End_Term__c}" type="number" variant="label-hidden"/>			
+												</div>
+											</td>
+											<td data-label="Rate in %">
+												<div class="slds-truncate">
+													<lightning:input  aura:id="quoteConfigData" label="" value="{!r.Rate__c}" type="number" variant="label-hidden" step=".000001"/>			
+												</div>
+											</td>
+											
+										</tr>
+									</aura:iteration>
+								</tbody>
+							</table>
+
+							<h3 class="slds-section-title--divider slds-m-top_small">Calculate Financed Charges</h3>
+							<div class="slds-grid slds-wrap slds-gutters">
+								<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+									<lightning:input  aura:id="quoteConfigData" label="Enter Machine Price" value="{!v.machinePrice}" type="number" step="any"/>
+								</div>
+								<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+									<lightning:input  aura:id="quoteConfigData" label="Enter Term in Months" value="{!v.term}" type="number" /> 
+								</div>
+							</div>
+
+
+							<div class="slds-align_absolute-center">
+								<lightning:button  variant="brand"
+										                  label="Calculate" title="Calculate"
+										                  onclick="{!c.calculate}" class="slds-m-top_small slds-m-bottom_small"/>
+								<lightning:button  variant="brand"
+										                  label="SAVE CONFIGURATION" title="SAVE CONFIGURATION"
+										                  onclick="{!c.saveConfiguration}" class="slds-m-top_small slds-m-bottom_small"/>
+								<lightning:button  variant="neutral"
+										                  label="Exit" title="Exit"
+										                  onclick="{!c.closeModalDialog}" class="slds-m-top_small slds-m-bottom_small"/>
+							</div> 
+
+							<aura:if isTrue="{!notequals(v.calcCost, null)}">
+								<div class="slds-align_absolute-center">
+								The calculated cost is &nbsp;&nbsp;&nbsp; {!v.calcCost}
+								</div>
+							</aura:if>	
+							<aura:if isTrue="{!v.processing}">
+						        <lightning:spinner alternativeText="Loading" size="x-large" />
+						    </aura:if>	
+
+	                    </div>
+	                    
+	                    <footer class="slds-modal__footer">
+	                        
+	                    </footer>
+	                </div>
+	            </section>
+	            <div class="slds-backdrop slds-backdrop_open"></div>            
+						
+			</aura:if>					
+		</div>
+	</aura:if>
+	
+</aura:component>

@@ -1,0 +1,57 @@
+<!-- Author: S.P
+	 Description: This component is called when "New" button is hit from the 'LDS_CallCenter_ContactInformation' Component.
+      This component displays editable Contact fields in order to let the user edit/create a Contact.
+	 User Story: 3396, 3371, 3372.	 		  
+-->
+<aura:component controller="LDS_CallCenterConsole_AppController" implements="flexipage:availableForRecordHome,force:hasRecordId">
+    <aura:attribute name="contactRecord" type="Contact" default="{!$Label.c.FPD_CallCenterCon_Contact}"/>
+    <aura:attribute name="accountId" type="String" />
+	<aura:attribute name="actionName" type="String" />
+	<aura:attribute name="roleMap" type="Map"/>
+    <aura:attribute name="saveAction" type="String" />
+    
+    
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>  
+    
+    <div class="slds-m-around_small">
+        <lightning:recordEditForm aura:id="contactForm"
+                                  objectApiName="Contact"
+                                  recordId="{!v.contactRecord.Id}"
+                                  onsubmit="{!c.handleSubmit}"
+                                  onsuccess="{!c.handleSuccess}"
+                                  onerror="{!c.handleErrors}"
+                                  >
+            <lightning:messages />
+            
+            <lightning:inputField fieldName="AccountId" class="slds-hide"/>
+            <lightning:inputField aura:id="conFirstName" fieldName="FirstName" />
+            <lightning:inputField aura:id="conLastName" fieldName="LastName" />
+            <lightning:inputField aura:id="conEmail" fieldName="Email" />
+            <lightning:inputField aura:id="conMobilePhone" fieldName="MobilePhone" />
+            <lightning:select aura:id="rolePicklist" 
+                              value="{!v.contactRecord.Role__c}" 
+                              name="rolePicklist" label="Role" 
+                              class="slds-m-left_xx-small">
+                <option value="">--None--</option>
+                <aura:iteration items="{!v.roleMap}" var="role" indexVar="key">
+                    <option text="{!role.value}" 
+                            value="{!role.key}" 
+                            selected="{!role.key==v.contactRecord.Role__c}" />
+                </aura:iteration>
+            </lightning:select>
+            
+            
+            <div class="slds-m-around_small slds-align_absolute-center">
+                <lightning:button label="{!$Label.c.FPD_CallCenterCon_SaveButton}" variant="neutral" type="submit" name="Save" onclick="{!c.handleSave}"/>
+                <aura:if isTrue="{!equals(v.actionName, 'New')}">
+                    <lightning:button label="{!$Label.c.FPD_CallCenterCon_SaveNew_Button}" variant="neutral" type="submit" name="SaveAndNew" onclick="{!c.handleSaveAndNew}"/>
+                </aura:if>
+                <lightning:button label="{!$Label.c.FPD_CallCenterCon_Cancel_Button}" variant="neutral" onclick="{!c.handleCancel}"/>
+            </div>
+            
+            
+        </lightning:recordEditForm>
+                    
+    </div>
+</aura:component>

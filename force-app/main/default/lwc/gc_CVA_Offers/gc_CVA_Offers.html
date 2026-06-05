@@ -1,0 +1,320 @@
+<template>
+    <c-gc_-c-a_-page-header title={labels.GC_CVA_CVA_Offers} show-button={showHeaderButton}></c-gc_-c-a_-page-header>
+    <div class="slds-p-vertical_x-large p-b-0">
+       <template lwc:if={isInternal}>
+ 
+          <c-gc-_-c-v-a-_-generic-suggestion-field
+          data-context="dealer"
+          onsearch={handleDealerSearch}
+          onsuggestionclick={handleDealerSuggestion}
+          onclear={handleDealerClear}
+          label={labels.GC_CA_DealerNameTransModel}
+          label-variant="standard"
+          suggestions={dealerSearchData}
+          class="suggestion-field dealersearch"
+          input-class={dealerInputClass}
+          placeholder={labels.GC_CA_DealerNameTransModel}
+          onrendered={handleDealerRendered}
+          is-required="true"
+          ></c-gc-_-c-v-a-_-generic-suggestion-field>
+           
+          &nbsp; 
+          <lightning-input 
+             type="checkbox"
+             name="CVAparticipantoverride" 
+             checked={participantOverride}
+             onchange={updateCVAparticipantoverride}
+             class="checkbox"
+             label={labels.gc_CVA_ParticipantOverride}>
+          </lightning-input>
+          <br/>
+       </template>
+       <div class="slds-col slds-align-bottom">
+          <h2>{labels.GC_CVA_Add_Equipment}</h2>
+       </div>
+       &nbsp;
+       <lightning-radio-group
+          label={labels.GC_CVA_MachineSerialNumber}
+          options={machineSerialNoOptions}
+          value={serialNoValue}
+          onchange={handleMachineSerialNumberRadio}
+          class="machine-serial-no-radio">
+       </lightning-radio-group>
+       <br><br>
+       <template lwc:if={showAddEquipmentBox}>
+          <div class="margin-bottom m-b-40" lwc:if={knowMachineSerialNumber}>
+             <div class="slds-p-around_large sub-body2">
+                <div class="serial-search slds-grid">
+                   <lightning-input label={labels.gc_CVA_EnterSerialNoToFindModel}
+                      name="enterSerialNoToFindModel" class="input-text-style serial-no input-border-bottom input-margin slds-medium-size_5-of-6 slds-size_2-of-3 quoteInfo required-data" 
+                      type="text" max-length="8" placeholder={labels.gc_CVA_EnterSerialNoToFindModel} value={serialNo} onchange={handleSerialNoChange}
+                      minlength="5" message-when-too-short={labels.gc_CVA_SerialNumberValidation}  required="true">
+                   </lightning-input>
+                   <lightning-button name="searchBtn" onclick={handleSerialNoSearch} label="Search" title="Search" 
+                      class="specific-styling slds-m-around_xx-small slds-medium-size_1-of-4 slds-size_1-of-3 search-btn"></lightning-button>
+                </div>
+                <template lwc:if={showSerialNoSearchResults}>
+                   <div class="slds-grid slds-wrap slds-gutters" >
+                      <div class="slds-col slds-size_1-of-2" style="padding-top:20px;">
+                        
+                         <lightning-combobox 
+                            label={labels.GC_CVA_Equipment_Status}
+                            placeholder={labels.GC_CVA_Equipment_Status} 
+                            required="true"
+                            name="status"
+                            onchange={handleEquipmentStatus}
+                            options={options}
+                            class="input-text-style input-border-bottom input-margin equip-status quoteOptionInfo required-data"
+                            value={equipStatus}>
+                         </lightning-combobox>
+                      </div>
+                      <div class="slds-col slds-size_1-of-2" style="padding-top:20px">
+                        <lightning-input type="text" 
+                        name="model"
+                        label={labels.GC_CVA_Model}
+                        placeholder={labels.GC_CVA_Model}
+                        class="input-text-style input-border-bottom quoteInfo required-data"
+                        disabled
+                        value={modelNumber} required="true">
+                     </lightning-input>
+                      </div>
+                      <template lwc:if={isInternal}>
+                         <div class="slds-col slds-size_1-of-2" style="padding-top:20px;">
+                           <lightning-combobox 
+                           placeholder={labels.GC_CVA_FilterDiscountCode} 
+                           label={labels.GC_CVA_FilterDiscountCode}
+                           required="true"
+                           name="discountcodename"
+                           value={discountcode}
+                           onchange={handleDiscountCode}
+                           options={picklistValues}
+                           class=" input-text-style input-border-bottom input-margin quoteOptionInfo required-data"
+                           disabled={disableEquipFields}>
+                        </lightning-combobox>
+                         </div>
+                         <div class="slds-col slds-size_1-of-2" style="padding-top:20px">
+                            <lightning-input type="text" 
+                               label={labels.GC_CVA_Labor_Rate_Code}
+                               value={laborrate}
+                               placeholder={labels.GC_CVA_Labor_Rate_Code}
+                               max-length ="4"
+                               required="true"
+                               onchange={handleLaborInputChange}
+                               pattern="^[a-zA-Z0-9]{4}$"
+                               message-when-pattern-mismatch={labels.GC_CVA_Labor_Rate_Code_ErrorMsg}
+                               class="input-text-style input-border-bottom input-margin quoteInfo required-data"
+                               disabled={disableEquipFields}>
+                            </lightning-input>
+                         </div>
+                      </template>
+                   </div>
+                   <div class="slds-grid slds-wrap">
+                      <div class="slds-size_1-of-4">
+                         <lightning-input 
+                            type="checkbox"
+                            class="afterMarket-checkbox checkbox"
+                            name="afterMarket" 
+                            value={afterMarket}
+                            onchange={handleAftermarket}
+                            label={labels.GC_CVA_AfterMarket}>
+                         </lightning-input>
+                      </div>
+                      <div class="slds-size_1-of-4">
+                         <template lwc:if={isInternal}>
+                            <lightning-input
+                               type="checkbox"
+                               class="afterMarketInternal-checkbox checkbox"
+                               name="afterMarketInternal"            
+                               value={afterMarketInternal}
+                               onchange={handleAftermarket} 
+                               label={labels.GC_CVA_AfterMarketInternal}>
+                            </lightning-input>
+                         </template>
+                      </div>
+                      <div class="slds-size_2-of-4">
+                      </div>
+                   </div>
+                   <br>
+                </template>
+                <template lwc:elseif={showSerialNoLoading}>
+                   <div class="loader-container">
+                      <c-gc_-m-c-f-_-loader></c-gc_-m-c-f-_-loader>
+                   </div>
+                </template>
+             </div>
+             <template lwc:if={showSerialNoSearchResults}>
+                <lightning-button class="add-eqiupment-button slds-m-around_xx-small slds-float_right"
+                   label={labels.GC_CVA_AddEquipment} variant="brand" id="addEquipBtn1" disabled={disableBtn} onclick={addProduct}>
+                </lightning-button>
+             </template>
+          </div>
+          <div class="margin-bottom m-b-40" lwc:else>
+             <div class="slds-p-around_large sub-body2">
+                <c-gc-_-c-v-a-_-generic-suggestion-field
+                   data-context="model"
+                   onsearch={handleSearch}
+                   onsuggestionclick={handleSuggestion}
+                   onclear={handleClear}
+                   label={labels.GC_CVA_Model_Search}
+                   label-variant="standard"
+                   suggestions={suggestionData}
+                   placeholder={labels.GC_CVA_Model_Search}
+                   is-required="true"
+                   onchange={handleModelNumber} 
+                   input-class={modelInputClass}
+                   class="suggestion-field modelsearch"
+                   >
+                </c-gc-_-c-v-a-_-generic-suggestion-field>
+                <div class="slds-grid slds-wrap slds-gutters">
+                   <div class="slds-col slds-size_1-of-2"  style="padding-top:20px">
+                      <lightning-combobox 
+                         placeholder={labels.GC_CVA_Equipment_Status} 
+                         name="status"
+                         label={labels.GC_CVA_Equipment_Status}
+                         onchange={handleEquipmentStatus}
+                         options={options}
+                         class="input-text-style input-border-bottom input-margin quoteOptionInfo required-data"
+                         disabled={disableEquipFields}
+                         required>
+                      </lightning-combobox>
+                   </div>
+                   <div class="slds-col slds-size_1-of-2">
+                      <br/>
+                      <lightning-input type="text" 
+                         label={labels.GC_CVA_SerialNumber}
+                         name="serialNumber"
+                         placeholder={labels.GC_CVA_SerialNumber}
+                         pattern="^[a-zA-Z0-9]{8}$|^[a-zA-Z0-9]{17}$"
+                         message-when-pattern-mismatch={labels.GC_CVA_SerialMismatch_Message}
+                         class="input-text-style input-border-bottom input-margin quoteInfo not-required-data serial-no-input"
+                         onchange={handleLabelChange}
+                         disabled={disableEquipFields}>
+                      </lightning-input>
+                   </div>
+                   <template lwc:if={isInternal}>
+                      <div class="slds-col slds-size_1-of-2" style="padding-top: 20px;">
+                        <lightning-combobox 
+                        placeholder={labels.GC_CVA_FilterDiscountCode} 
+                        label={labels.GC_CVA_FilterDiscountCode}
+                        name="discountcodename"
+                        value={discountcode}
+                        onchange={handleDiscountCode}
+                        options={picklistValues}
+                        class=" input-text-style input-border-bottom input-margin quoteOptionInfo required-data"
+                        disabled={disableEquipFields} required>
+                     </lightning-combobox >
+                      </div>
+                      <div class="slds-col slds-size_1-of-2" style="padding-top:20px">
+                        <lightning-input type="text" 
+                            label={labels.GC_CVA_Labor_Rate_Code}
+                            value={laborrate}
+                            required="true"
+                            placeholder={labels.GC_CVA_Labor_Rate_Code}
+                            onchange={handleLaborInputChange}
+                            max-length ="4"
+                            pattern="^[a-zA-Z0-9]{4}$"
+                            message-when-pattern-mismatch={labels.GC_CVA_Labor_Rate_Code_ErrorMsg}
+                            class="input-text-style input-border-bottom input-margin quoteInfo required-data"
+                            disabled={disableEquipFields}>
+                         </lightning-input>
+                      </div>
+                   </template>
+                </div>
+                <div class="slds-grid slds-wrap">
+                   <div class="slds-size_1-of-4">
+                      <lightning-input 
+                         type="checkbox"
+                         name="afterMarket" 
+                         class="afterMarket-checkbox checkbox"
+                         value={afterMarket}
+                         onchange={handleAftermarket}
+                         label={labels.GC_CVA_AfterMarket}>
+                      </lightning-input>
+                   </div>
+                   <div class="slds-size_1-of-4">
+                      <template lwc:if={isInternal}>
+                         <lightning-input
+                            type="checkbox"
+                            class="afterMarketInternal-checkbox checkbox"
+                            name="afterMarketInternal"            
+                            value={afterMarketInternal}
+                            onchange={handleAftermarket}
+                            label={labels.GC_CVA_AfterMarketInternal}>
+                         </lightning-input>
+                      </template>
+                   </div>
+                   <div class="slds-size_2-of-4">
+                   </div>
+                </div>
+                <br>
+             </div>
+             <lightning-button class="add-eqiupment-button slds-m-around_xx-small slds-float_right"
+                label={labels.GC_CVA_AddEquipment} variant="brand" id="addEquipBtn" disabled={disableBtn} onclick={addProduct}>
+             </lightning-button>
+          </div>
+       </template>
+    </div>
+    <template lwc:if={hasProducts}>
+       <div class="slds-col slds-align-bottom">
+          <h2>{labels.GC_CVA_Equipment_Summary}</h2>
+       </div>
+       &nbsp;
+       <template for:each={products} for:item="product">
+          <c-gc_-c-v-a-_-product-card
+             product={product}
+             key={product.key}
+             dealerid={dealerId}
+             dealer-code ={selectedDealerCode}
+             opp-id={oppId}
+             filter-discount-picklist={picklistValues}
+             participant-override={participantOverride}
+             is-api-active={isApiActive}
+             default-filter-setting-name={defaultFilterSettingName}
+             oncloneproduct={handleProductClone}
+             ondeleteproduct={handleProductDelete}
+             onupdateproduct={handleProductUpdate}
+             onvalidatedealer={validateDealer}
+             ></c-gc_-c-v-a-_-product-card>
+       </template>
+    </template>
+    <br><br><br><br><br>
+    <template lwc:if={showUpdate}>
+       <div class="slds-clearfix slds-float_right">
+          <lightning-button class="update-button" name="Update" label={labels.GC_CVA_Update} variant="brand" onclick={handleUpdate}></lightning-button>
+       </div>
+    </template>
+    <template lwc:else>
+       <div class="slds-clearfix slds-float_right">
+          <lightning-button label={labels.GC_CVA_Next} variant="brand" onclick={handleNextClick} 
+             class="specific-styling-parent slds-m-around_xx-small slds-float_right" disabled={disableNextButton}>
+          </lightning-button>
+          <lightning-button label={labels.GC_CVA_Cancel} variant="brand-outline" onclick={showModal} 
+             class="specific-styling slds-m-around_xx-small slds-float_right">
+          </lightning-button>
+       </div>
+    </template>
+    <br><br>
+    <template lwc:if={openModal}>
+       <div class="slds-modal slds-fade-in-open slds-backdrop">
+          <div class="slds-modal__container cancel-modal">
+             <!---HEADER Section-->  
+             <div class="slds-modal__header" style="border: 3px solid black; width:80% ; height: 70%;">
+                <h6>{labels.GC_CVA_Quote_Details_Cancel_Modal_Header}</h6>
+                <br>
+                <h1>{labels.GC_CVA_Quote_Details_Cancel_Modal_Text}</h1>
+                <br>
+                <p>
+                   <lightning-button 
+                      label={labels.GC_CVA_Cancel} variant="brand-outline" onclick={closeModal} 
+                      class=" slds-m-around_xx-small ">
+                   </lightning-button>
+                   <lightning-button 
+                      label={labels.GC_CVA_DoNotSave} variant="brand" onclick={cancelConfirm} 
+                      class=" slds-m-around_xx-small slds-var-m-left_x-small ">
+                   </lightning-button>
+                </p>
+             </div>
+          </div>
+       </div>
+    </template>
+ </template>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Amount_not_Voided</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( Invoice_Amount__c &lt;&gt; 0 , ISCHANGED(Voided__c) )</errorConditionFormula>
+    <errorMessage>Cannot be voided if the Invoice Amount is Greater than 0</errorMessage>
+</ValidationRule>

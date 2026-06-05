@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>INS_Send_PD_Claim_Item_Approval_Recall_Notification</fullName>
+        <description>Send PD Claim Item Approval Recall Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>CFIS_Senior_Claims_Account_Manager_Group</recipient>
+            <type>group</type>
+        </recipients>
+        <senderAddress>no-reply@catfinancial.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>INS_CE_Claim_Email_Templates/INS_PD_Claim_Item_Recall_Notification</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Set_Status_to_Closed</fullName>
+        <description>Sets the Status field to &quot;Closed&quot;.</description>
+        <field>INS_Status__c</field>
+        <literalValue>Closed</literalValue>
+        <name>Set Status to Closed</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Sub_Status_to_Approval_Recalled</fullName>
+        <description>Sets the Sub Status field to &quot;Approval Recalled&quot;.</description>
+        <field>INS_Sub_Status__c</field>
+        <literalValue>Approval Recalled</literalValue>
+        <name>Set Sub Status to Approval Recalled</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Sub_Status_to_Approval_Rejected</fullName>
+        <description>Sets the Sub Status field to &quot;Approval Rejected&quot;.</description>
+        <field>INS_Sub_Status__c</field>
+        <literalValue>Approval Rejected</literalValue>
+        <name>Set Sub Status to Approval Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Sub_Status_to_Denied</fullName>
+        <description>Sets the Sub Status field to &quot;Denied&quot;.</description>
+        <field>INS_Sub_Status__c</field>
+        <literalValue>Denied</literalValue>
+        <name>Set Sub Status to Denied</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Sub_Status_to_Investigation</fullName>
+        <description>Sets the Sub Status field to &quot;Investigation&quot;.</description>
+        <field>INS_Sub_Status__c</field>
+        <literalValue>Investigation</literalValue>
+        <name>Set Sub Status to Investigation</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Sub_Status_to_Settlement_Approval</fullName>
+        <description>Sets the Sub Status field to &quot;Settlement Approval&quot;.</description>
+        <field>INS_Sub_Status__c</field>
+        <literalValue>Settlement Approval</literalValue>
+        <name>Set Sub Status to Settlement Approval</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Sub_Status_to_Supporting_Documents</fullName>
+        <description>Sets the Sub Status field to &quot;Supporting Documents&quot;.</description>
+        <field>INS_Sub_Status__c</field>
+        <literalValue>Supporting Documents</literalValue>
+        <name>Set Sub Status to Supporting Documents</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

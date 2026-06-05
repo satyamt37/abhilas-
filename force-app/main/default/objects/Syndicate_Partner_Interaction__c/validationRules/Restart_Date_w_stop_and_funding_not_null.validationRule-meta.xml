@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restart_Date_w_stop_and_funding_not_null</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISPICKVAL( Interaction_Stage__c, &quot;Pending - Third Party Hold&quot;)),NOT(ISBLANK( Stop_Date__c)),ISBLANK( Restart_Date__c ))</errorConditionFormula>
+    <errorDisplayField>Restart_Date__c</errorDisplayField>
+    <errorMessage>Please specify the Restart Date</errorMessage>
+</ValidationRule>

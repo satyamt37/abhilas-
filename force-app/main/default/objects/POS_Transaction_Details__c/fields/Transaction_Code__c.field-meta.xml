@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Transaction_Code__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    Source_Database__c = &quot;FISV_AU&quot;,
+    IF(
+        OR(
+            ISPICKVAL(Transaction_Type__c, &quot;Sale&quot;),
+            ISPICKVAL(Transaction_Type__c, &quot;Financing Offer&quot;)
+        ),
+        CASE(
+            TEXT(Dealer_Invoice_Type__c),
+            &quot;Parts&quot;, &quot;0001&quot;,
+            &quot;Service&quot;, &quot;0101&quot;,
+            &quot;Sales&quot;, &quot;0135&quot;,
+            &quot;Balance Transfer&quot;, &quot;2107&quot;,
+            &quot;Rebuild&quot;, &quot;4101&quot;,
+            &quot;Rental&quot;, &quot;4109&quot;,
+            &quot;&quot;
+        ),
+        IF(
+            ISPICKVAL(Transaction_Type__c, &quot;Return&quot;),
+            CASE(
+                TEXT(Dealer_Invoice_Type__c),
+                &quot;Parts&quot;, &quot;0002&quot;,
+                &quot;Service&quot;, &quot;0102&quot;,
+                &quot;Sales&quot;, &quot;0136&quot;,
+                &quot;Balance Transfer&quot;, &quot;0198&quot;,
+                &quot;Rebuild&quot;, &quot;4102&quot;,
+                &quot;Rental&quot;, &quot;4110&quot;,
+                &quot;0002&quot;
+            ),
+            &quot;&quot;
+        )
+    ),
+    IF(
+        OR(
+            ISPICKVAL(Transaction_Type__c, &quot;Sale&quot;),
+            ISPICKVAL(Transaction_Type__c, &quot;Financing Offer&quot;)
+        ),
+        CASE(
+            TEXT(Dealer_Invoice_Type__c),
+            &quot;Sales&quot;, &quot;0101&quot;,
+            &quot;Service&quot;, &quot;0101&quot;,
+            &quot;Parts&quot;, &quot;0101&quot;,
+            &quot;Rental&quot;, &quot;7242&quot;,
+            &quot;Balance Transfer&quot;, &quot;7273&quot;,
+            &quot;Rebuild&quot;, &quot;0306&quot;,
+            &quot;REB&quot;, &quot;5063&quot;,
+            &quot;&quot;
+        ),
+        IF(
+            ISPICKVAL(Transaction_Type__c, &quot;Return&quot;),
+            CASE(
+                TEXT(Dealer_Invoice_Type__c),
+                &quot;Sales&quot;, &quot;0106&quot;,
+                &quot;Service&quot;, &quot;0106&quot;,
+                &quot;Parts&quot;, &quot;0106&quot;,
+                &quot;Balance Transfer&quot;, &quot;0106&quot;,
+                &quot;Rental&quot;, &quot;7263&quot;,
+                &quot;Rebuild&quot;, &quot;0307&quot;,
+                &quot;REB&quot;, &quot;5064&quot;,
+                &quot;0106&quot;
+            ),
+            IF(
+                AND(
+                    ISPICKVAL(Transaction_Type__c, &quot;Payment&quot;),
+                    ISBLANK(TEXT(Dealer_Invoice_Type__c))
+                ),
+                &quot;0108&quot;,
+                &quot; &quot;
+            )
+        )
+    )
+)</formula>
+    <label>Transaction Code</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bundled_Certificates__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>CAT Prepaid Credit Order project - 09/22 - Certificate Bundling</description>
+    <label>Bundle Parent</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>cpc_Order_Temp__c.has_Parent__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </filterItems>
+        <filterItems>
+            <field>cpc_Order_Temp__c.Bundled__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>cpc_Order_Temp__c</referenceTo>
+    <relationshipLabel>Bundled Certificates</relationshipLabel>
+    <relationshipName>Cat_Prepaid_Credit_Order_items</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

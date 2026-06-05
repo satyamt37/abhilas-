@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Type_Inspection__c</fullName>
+    <description>Sum of the payable invoice amount by type inspection</description>
+    <label>Invoice Type: Inspection</label>
+    <summarizedField>Payables__c.Invoice_Amount__c</summarizedField>
+    <summaryFilterItems>
+        <field>Payables__c.Invoice_Type__c</field>
+        <operation>equals</operation>
+        <value>Inspection</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Payables__c.Asset__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

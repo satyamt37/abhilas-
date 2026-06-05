@@ -1,0 +1,183 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    19 SEP 2022
+ - @group 
+ -
+ - @description
+ - This Component is used in Make a Payment page  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 19 SEP 2022     CAT FI Perficient(Niraj Baghele)          Initial Creation 
+ -->
+<template>
+    <template if:false={showheadertransactionreport}>
+      <div class="slds-col slds-align-bottom">
+        <h1 style="font-size: 24px;font-weight: 700;text-transform: uppercase;font-family: arial;border-bottom:solid 2px #FFCC00;margin-bottom: 10px;">{transactionsLabels.CAT_CREDIT_TRANSACTION}</h1>
+      </div>
+    
+  
+        <div class="slds-float_right">{transactionsLabels.NEED_HELP} {supportPhoneNumber}</div>
+        <br/><br/>
+    </template>
+
+    <div class="slds-box slds-m-bottom_medium" >
+      <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-horizontal_small slds-p-vertical_none">
+            <lightning-input
+            class=""
+            type="text"
+            name={transactionsLabels.ORDER_NUMBER}
+            label={transactionsLabels.ORDER_NUMBER}
+            value={inputOrderNumber}
+            onchange={handleOrderNumber}
+            ></lightning-input>
+        </div>
+
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-horizontal_small slds-p-vertical_none">
+            <lightning-input
+            class=""
+            type="search"
+            name={transactionsLabels.TRANSACTING_ACCOUNT_NUMBER}
+            label={transactionsLabels.TRANSACTING_ACCOUNT_NUMBER}
+            value={inputTransactingAccountNumber}
+            onchange={handleTransactingAccountNumber}
+            ></lightning-input>
+        </div>
+
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-horizontal_small slds-p-vertical_none">
+            <lightning-input
+            class=""
+            type="search"
+            name={transactionsLabels.DEALER_CUSTOMER_NUMBER}
+            label={transactionsLabels.DEALER_CUSTOMER_NUMBER}
+            value={inputDealerCustomerNumber}
+            onchange={handleDealerCustomerNumber}
+            ></lightning-input>
+        </div>
+
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-horizontal_small slds-p-vertical_none">
+            <lightning-input
+            class=""
+            type="search"
+            name={transactionsLabels.DEALER_INVOICE_NUMBER}
+            label={transactionsLabels.DEALER_INVOICE_NUMBER}
+            value={inputDealerInvoiceNumber}
+            onchange={handleDealerInvoiceNumber}
+            ></lightning-input>
+        </div>
+
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-horizontal_small slds-p-vertical_none">
+            <lightning-combobox
+            class=""
+            name="location"
+            label={transactionsLabels.LOCATION}
+            value={value}
+            placeholder={transactionsLabels.LOCATION}
+            options={options}
+            onchange={handleLocation} ></lightning-combobox>
+        </div>
+      </div>
+
+      <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-horizontal_small slds-p-vertical_none">
+          <lightning-input
+            class=""
+            type="date"
+            name={transactionsLabels.START_DATE}
+            label={transactionsLabels.START_DATE}
+            value={inputStartDate}
+            onchange={handleStartDate}>
+          </lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-horizontal_small slds-p-vertical_none">
+           
+            <lightning-input
+            class=""
+              type="date"
+              name={transactionsLabels.END_DATE}
+              label={transactionsLabels.END_DATE}
+              value={inputEndDate}
+              onchange={handleEndDate}
+            ></lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12  record-text-view">
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 margin-label-value">
+          <div class="slds-clearfix">
+            <div class="slds-float_right">
+            
+              <lightning-button variant="brand-outline" 
+              name={transactionsLabels.RESET}
+              label={transactionsLabels.RESET}
+              title={transactionsLabels.RESET}
+              onclick={resetFilter}
+              ></lightning-button>
+              <lightning-button variant="brand"
+              name={transactionsLabels.APPLY_FILTER}
+              label={transactionsLabels.APPLY_FILTER}
+              title={transactionsLabels.APPLY_FILTER}
+              class="slds-m-left_medium"
+              onclick={applyFilter}
+              ></lightning-button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!--Export to Spreadsheet codes-->
+    <div class="slds-clearfix slds-m-top_x-large">
+      <div class="slds-float_right">
+        <a href={hrefdata}
+          target="_self"
+          download={exportFileName}
+          onclick={exportToExcel}
+          onkeypress={exportToExcel}
+          tabindex="0">
+            {transactionsLabels.EXPORT_TO_SPREADSHEET}
+            <lightning-icon icon-name="doctype:gsheet"
+              alternative-text="Speardsheet"
+              title="Speardsheet"
+              size="small"
+              class="slds-m-left_x-small">
+            </lightning-icon>
+        </a>
+      </div>
+    </div> 
+    <!--Export to Spreadsheet codes-->
+
+    <!--Transactions Data Table codes-->
+    <c-gc-_-c-a-_-data-table-generic
+      search={searchPlaceholderLabel}
+      column-list={columnList}
+      is-search={isSearch}
+      emptymessage={isBlankDataFound}
+      use-custom-data-types={useCustomDataTypes}
+      oncellclick={openModalPopUp}>
+    </c-gc-_-c-a-_-data-table-generic>
+    <!--Transactions Data Table codes-->
+
+    <!--Modal popup codes-->
+    <template if:true={isModalPopUpOpen}>
+      <c-gc-_-c-p-c-_-transactions-modal
+        onclosemodalpopup={closeModalPopUp}
+        onreturnmodalpopup={confirmReturn}
+        transactions-data={modalPopUpData}
+        user-portal-country={userPortalCountry}
+        user-portal-locale={userPortalLocale}>
+      </c-gc-_-c-p-c-_-transactions-modal>
+    </template>
+
+    <template if:true={isConfirmModalPopUpOpen}>
+      <c-gc-_-c-p-c-_-transactions-return-modal
+        oncancelreturn={cancelReturn}
+        onreloadtransactions={reloadTransactions}
+        transactions-data={modalPopUpData}>
+      </c-gc-_-c-p-c-_-transactions-return-modal>
+    </template>
+    <!--Modal popup codes-->
+
+</template>

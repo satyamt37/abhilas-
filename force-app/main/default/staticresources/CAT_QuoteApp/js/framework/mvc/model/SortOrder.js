@@ -1,0 +1,1 @@
+define(function(){return{ASC:"asc",DESC:"desc"}});

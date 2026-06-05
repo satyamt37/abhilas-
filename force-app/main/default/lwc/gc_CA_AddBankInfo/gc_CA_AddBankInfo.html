@@ -1,0 +1,227 @@
+<!--
+ - @author  Amol (Perficient)
+ - @description
+ - This componets for add new bank account.
+ - @log
+ - Amol -created new component
+ -->
+<template>
+    <template if:true ={isloading} class="slds-is-relative"> 
+        <lightning-spinner
+        alternative-text="Loading"
+        size="medium"
+        style="z-index:1;"
+      ></lightning-spinner>
+    </template>
+    <div class="slds-grid title">
+
+        <div class="slds-col slds-align-bottom">
+            <template if:true={isAddBankInfoPage}>
+               <h1 class="titleClass" >{label.add_New_Bank_Account}</h1>
+           </template>
+
+           <template if:false={isAddBankInfoPage}>
+            <h1 class="titleClass" >{label.edit_Bank_Account}</h1>
+        </template>
+        </div>
+       
+    </div>
+    <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+        <div class="slds-col slds-grid slds-wrap slds-size_1-of-1 slds-gutters">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" >
+                <lightning-input 
+                                    data-entry
+                                    type="text"
+                                    required="true"
+                                    placeholder={transitRoutingNumber_placeholder}   
+                                    variant={transitRoutingNumberVariant}
+                                    label={label.transit_Routing_Number}
+                                    name={label.transit_Routing_Number} 
+                                    class="form-field addBankInfo"
+                                    value={transitRoutingNumberValueMasked}
+                                    onchange={itemsValueChange}
+                                    message-when-value-missing={label.transit_Routing_Required}
+                                    maxlength=9
+                                    minlength=8
+                                    disabled={isEdit}
+                                    onfocus={handleOnfocus}
+                                    onfocusout={handleOnFcusOut}>
+                                     </lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" >
+                <lightning-input    
+                                    data-accentry
+                                    type="text"
+                                    required="true"
+                                    placeholder={accountNumber_placeholder}   
+                                    variant={accountNumberVariant}
+                                    label={label.account_Number}
+                                    name={label.account_Number}
+                                    class="form-field addBankInfo"
+                                    value={accountNumberValueMasked}
+                                    onchange={itemsValueChange}
+                                    message-when-value-missing={label.account_Number_Required}
+                                    maxlength=17
+                                    disabled={isEdit}
+                                    onfocus={handleOnfocus}
+                                    onfocusout={handleOnFcusOut}>
+                                     </lightning-input>
+            </div>
+            <template if:true={isAddBankInfoPage}>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" >
+                    <lightning-input    
+                                        data-confirmaccentry
+                                        type="text"
+                                        required="true"
+                                        placeholder={confirmAccountNumber_placeholder}  
+                                        variant={confirmAccountNumberVariant}
+                                        label={label.confirmAccountNumber}
+                                        name={label.confirmAccountNumber}
+                                        class="form-field addBankInfo checkingAccNumber"
+                                        value={confirmAccountNumberValueMasked}
+                                        onchange={itemsValueChange}
+                                        message-when-value-missing={label.account_Number_Required}
+                                        maxlength=17
+                                        onfocus={handleOnfocus}
+                                        onfocusout={handleOnFcusOut}
+                                        >
+                                         </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 manageCustomMessageCls" >
+                    <span class="dynamic-color-cls">{accNumConfirmMessage}</span>                     
+                </div>
+            </template>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" >
+                <lightning-input 
+                                    type="text"
+                                    required="true"
+                                    placeholder={nameOnAccount_placeholder}   
+                                    variant={accountNameVariant}
+                                    label={label.name_On_Account}
+                                    name={label.name_On_Account} 
+                                    class="form-field addBankInfo"
+                                    value={accountNameValue}
+                                    message-when-value-missing={label.name_Required}
+                                    onchange={itemsValueChange}>
+                                     </lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" >
+                                     <lightning-combobox
+                                     required="true"
+                                     placeholder={savingOrChecking_placeholder}   
+                                     variant={savingOrCheckingVariant}
+                                     label={label.saving_Or_Checking}
+                                     name={label.saving_Or_Checking}
+                                     class="form-field addBankInfo"
+                                     value={savingOrCheckingValue}
+                                     onchange={itemsValueChange}
+                                     options={checkingOrSavingsOptions} >
+            </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" >
+                                     <lightning-combobox
+                                     required="true"
+                                     placeholder={accountType_placeholder}   
+                                     variant={accountTypeVariant}
+                                     label={label.account_Type}
+                                     name={label.account_Type}
+                                     class="form-field addBankInfo"
+                                     value={accountTypeValue}
+                                     onchange={itemsValueChange}
+                                     options={accountTypeOptions} >
+            </lightning-combobox>
+            
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" >
+                <lightning-input 
+                                    type="text"
+                                    required="true"
+                                    placeholder={address_placeholder}  
+                                    variant={addressVariant}
+                                    label={label.address}
+                                    name={label.address}
+                                    class="form-field addBankInfo"
+                                    value={addressValue}
+                                    onchange={itemsValueChange}
+                                    message-when-value-missing={label.address_is_required}>
+                                     </lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" >
+                <lightning-input 
+                                    type="text"
+                                    required="true"
+                                    placeholder={city_placeholder}
+                                    variant={cityVariant}
+                                    label={label.city}
+                                    name={label.city} 
+                                    class="form-field addBankInfo"
+                                    value={cityValue}
+                                    onchange={itemsValueChange}
+                                    message-when-value-missing={label.city_Required}>
+                                     </lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" >
+                <lightning-input 
+                                    type="text"
+                                    required="true"
+                                    placeholder={stateProvince_placeholder}   
+                                    variant={stateProvinceVariant}
+                                    label={label.state_Province}
+                                    name={label.state_Province} 
+                                    class="form-field addBankInfo"
+                                    value={stateProvinceValue}
+                                    onchange={itemsValueChange}
+                                    message-when-value-missing={label.state_is_required}>
+                                     </lightning-input>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" >
+                <lightning-input 
+                                    type="text"
+                                    required="true"
+                                    placeholder={zip_Postal_Code_placeholder}   
+                                    variant={zipPostalCodeVariant}
+                                    label={label.zip_Postal_Code}
+                                    name={label.zip_Postal_Code} 
+                                    class="form-field addBankInfo"
+                                    value={zipPostalCodeValue}
+                                    onchange={itemsValueChange}
+                                    message-when-value-missing={label.zip_Code_Required}>
+                                     </lightning-input>
+            </div>  
+        </div>
+        <div class="slds-p-right_x-large slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-text-align_right addBankInfo-btn">
+        <template if:true={isAddBankInfoPage}>
+            <lightning-button id="addBankAccResetRequest" variant="brand-outline" 
+                              label={label.resetButtonLabel}
+                              title={label.resetButtonLabel}
+                              type="reset"
+                              onclick={addBankAccResetRequestHandle}>
+                              </lightning-button>
+        </template>
+
+        <template if:false={isAddBankInfoPage}>
+            <lightning-button id="editBankAccResetRequest" variant="brand-outline" 
+                              label={label.resetButtonLabel}
+                              title={label.resetButtonLabel}
+                              type="reset"
+                              onclick={editBankAccResetRequestHandle}>
+                              </lightning-button>
+        </template>                        
+            <lightning-button id="backRequest"  
+                              label={label.backButtonLabel}
+                              title={label.backButtonLabel}
+                              class="slds-m-around_x-small"
+                              onclick={backRequestHandle}>
+                              </lightning-button>
+                           
+
+            <lightning-button id="submitRequest" variant="brand" 
+                              label={label.submitButtonLabel} 
+                              title={label.submitButtonLabel}
+                              type="submit"
+                              onclick={submitRequestHandle}>
+                              </lightning-button>
+        </div>
+    </div>
+    
+</template>

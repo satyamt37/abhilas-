@@ -1,0 +1,84 @@
+<!--
+ - @author  MCF Perficient
+ - @date    23/07/2024
+ - @group 
+ -
+ - @description
+ - This Component is used for Payment Options page only for Cat Card  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 23 July 2024     MCF Perficient -Dipeeka         Initial Creation 
+ -->
+ <template>
+    <template if:false={isSpinner} class="slds-is-relative">
+        <lightning-spinner
+           alternative-text="Loading"
+           size="medium"
+           style="z-index: 1"
+           ></lightning-spinner>
+     </template>
+        <c-gc_-c-a_-page-header title={label.GC_CA_PaymentOptions}  button-title={label.btnLabel}  cat-card-url={catCardListUrl}></c-gc_-c-a_-page-header>
+        
+         <div class="slds-m-top_medium">
+            <h4>
+                <lightning-formatted-text class="accName" value={accName}></lightning-formatted-text> - &nbsp;
+                <lightning-formatted-text class="accName" value={accNumber}></lightning-formatted-text>
+            </h4>
+        </div>
+      
+        <div class="slds-box slds-p-around_medium divShadow slds-m-top_small">
+            <template if:true={manageEnrollIndicator}>
+                <b>{label.GC_CA_PaymentOptions} </b><br><br>
+            </template>
+            <template if:false={manageEnrollIndicator}>
+                <b>{label.GC_CA_PaymentInstructions}</b><br><br>
+            </template>
+            <lightning-formatted-rich-text value={catCardWireInstructions}></lightning-formatted-rich-text>
+        </div>
+        <template if:true={manageEnrollIndicator}>
+        <template if:false={directDebit}>
+            <div class="slds-box slds-p-around_medium divShadow slds-m-top_small">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-12">
+                        <img style="width:55%;" src={Money_Send_Image_Url}/>
+                    </div>
+                    <div class="slds-col slds-size_11-of-12"
+                    style="margin-top: 7px; margin-left: -14px;">
+                        <span>{label.EnhancePayment} <a href={redirectUrl}
+                            style="font-family: arial;
+                            font-size: .875rem;
+                            font-weight: bold;
+                            padding-left: 0px;
+                            color:#006788;"
+                            >{label.GC_RR_Reward_Contact_Chart_here}</a> {label.EnhancePayment2}</span>
+                    </div>
+                    <!--
+                    <div class="slds-col slds-size_11-of-12">
+                        <span>{label.GC_CA_PaymentOptionsText1} <a href={redirectUrl}>{label.GC_RR_Reward_Contact_Chart_here}</a> {label.GC_CA_PaymentOptionsText2}</span>
+                    </div>-->
+                </div>
+            </div>
+        </template>
+            <template if:true={directDebit}>
+                <div class="slds-box slds-p-around_medium divShadow slds-m-top_small">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-12">
+                            <img style="width:40%;" src={success_check_green_URL}/>
+                        </div>
+                        <div class="slds-col slds-size_11-of-12"
+                            style="margin-left: -25px; margin-top: 4px;">
+                            <span>{label.YoureEnrolled} <a href={redirectUrl}
+                                style="font-family: arial;
+                                font-size: .875rem;
+                                font-weight: bold;
+                                padding-left: 0px;
+                                color:#006788;"
+                                >{label.gc_ca_manage}</a> {label.YoureEnrolled2}</span>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </template>
+</template>

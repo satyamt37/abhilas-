@@ -1,0 +1,43 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    7/13/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 7/13/18     dbacher          
+ -->
+<design:component label="CC: Image Banner">
+	<design:attribute name="bannerImageUrl" label="Banner Image(URL)"
+	                  description="Add an image URL. Must start with http:// or https:// for external pages."/>
+	<design:attribute name="bannerBackgroundColor" label="Banner Background Color"
+	                  description="Background color for accessibility." default="#000"/>
+	<design:attribute name="aspectRatioOptions" label="Slide Aspect Ratio Options"
+	                  description="Choose a custom or common aspect ratio."
+	                  datasource="square, medium-rectangle, large-rectangle, wide-rectangle, vertical-rectangle, custom"/>
+	<design:attribute name="customAspectRatio" label="Custom Slide Aspect Ratio"
+	                  description="If a custom aspect ratio is chosen such as: 1:1, 4:3, 16:9, etc."/>
+	<design:attribute name="title" label="Title" description="Craft a short attention-grabbing banner title."/>
+	<design:attribute name="titleColor" label="Title Text Color"
+	                  description="Banner title text supports Hex color codes." default="#fff"/>
+	<design:attribute name="titleShadowColor" label="Title Shadow Color"
+	                  description="Banner title text shadow supports Hex color codes." default="rgba(0,0,0,0.6)"/>
+	<design:attribute name="titleSize" label="Title Text Size" description="Choose an appropriate banner title size."
+	                  default="large" datasource="large,medium,small"/>
+	<design:attribute name="description" label="Description" description="Add an enticing summary of your content."/>
+	<design:attribute name="descriptionColor" label="Description Text Color"
+	                  description="Description text supports Hex color codes." default="#fff"/>
+	<design:attribute name="descriptionShadowColor" label="Description Shadow Color"
+	                  description="Banner description text shadow supports Hex color codes." default="rgba(0,0,0,0.6)"/>
+	<design:attribute name="textPosition" label="Text Position"
+	                  description="Card (bottom of image) or Overlay (full image)" datasource="overlay,card"/>
+	<design:attribute name="textOverlayBackground" label="Text Overlay Background"
+	                  description="Opacity of overlay background controlled by RGBA color values."
+	                  default="rgba(0,0,0,0.4)"/>
+	<design:attribute name="textAlign" label="Text Align" description="Choose alignment of text: left, center, right"
+	                  datasource="left,center,right"/>
+</design:component>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pending_Reason_Non_Editable</fullName>
+    <active>false</active>
+    <description>Pending Reason shouldn&apos;t be editable if it&apos;s prefunding and created by CS</description>
+    <errorConditionFormula>CS_Ext_ID__c != &apos;&apos; &amp;&amp; CS_Ext_ID__c != null &amp;&amp; ISPICKVAL(Pending_Reason_Type__c, &apos;Pre_Funding&apos;)&amp;&amp; $User.LastName != &apos;EIS ACCOUNT&apos;</errorConditionFormula>
+    <errorMessage>Please modify pre-funding pending items in Capitalstream.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,150 @@
+<aura:component controller="LDS_CallCenterConsole_AppController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <aura:attribute name="searchName"  type="String" />
+    <aura:attribute name="acntsList" type="Account[]" />
+    <aura:attribute name="contsList" type="Contact[]" />
+    <aura:attribute name="OpportunityList" type="Opportunity[]" />
+    <aura:attribute name="wrapperList" type="object"/>
+    <aura:attribute name="simpleRecord" type="Object"/>
+    <aura:attribute name="recordError" type="String"/>
+    <aura:attribute name="pageReference" type="Object"/>
+    <lightning:navigation aura:id="navService"/>
+    <force:recordData aura:id="recordLoader"
+                      recordId="{!v.recordId}"
+                      layoutType="COMPACT"
+                      targetRecord="{!v.record}"
+                      targetFields="{!v.simpleRecord}"
+                      targetError="{!v.recordError}"  />
+    <lightning:card iconName="utility:search" title="{!$Label.c.FPD_CallCenterCon_CustomerSearch}">
+        <div class="slds-theme_default slds-scrollable_x slds-scrollable_y" >
+            <div class="slds-card slds-p-around--large">
+                <lightning:input type="search" label="{!$Label.c.FPD_CallCenterCon_SearchText}" name="search"  value="{!v.searchName}" required="false" placeholder="Search..."/>
+                <br/><!-- onkeyup="{!c.searchResult}" --> 
+            <lightning:button iconName="utility:search" variant="brand" onclick="{! c.searchResult }"  label = "Search" class="slds-input__icon" /> 
+            </div>
+            <aura:if  isTrue="{!and(v.wrapperList.actsSize == 0, v.wrapperList.cntsSize == 0)}" >
+                {!$Label.c.FPD_CallCenterCon_NoRecordsFound}
+            </aura:if>
+            <lightning:accordion allowMultipleSectionsOpen="true">
+                <aura:if isTrue="{!v.wrapperList.actsSize > 0}">
+                    <lightning:accordionSection name="Accounts" label="{!$Label.c.FPD_CallCenterCon_Accounts}">
+                        <aura:set attribute="body">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered slds-table slds-border_left slds-border_right">
+                                <thead>
+                                    <tr class="slds-text-title--caps">
+                                        <!-- <th scope="col">
+                                                <div class="slds-truncate" title="Id">Id</div>
+                                            </th> -->
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Name">{!$Label.c.FPD_CallCenterCon_AccountName}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Type">{!$Label.c.FPD_CallCenterCon_AccountCCAN}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Type">{!$Label.c.FPD_CallCenterCon_AccountCity}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Type">{!$Label.c.FPD_CallCenterCon_AccountState}</div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <aura:iteration items="{!v.wrapperList.acntsLst}" var="con">
+                                        <tr>
+                                            <!-- <th scope="row">
+                                                    <div class="slds-truncate" title="{#con.Id}">{#con.Id}</div>
+                                                </th> -->
+                                            <th scope="row" data-label="Account Name">
+                                                <div class="slds-truncate" title="Account Name">
+                                                    <a href="{!'/one/one.app?#/sObject/'+ con.Id + '/view'}" target="_self">{#con.Name }</a>
+                                                    
+                                                </div>
+                                            </th>
+                                            <th scope="row">
+                                                <div class="slds-truncate" title="{#con.Type}">{#con.CCAN__c}</div>
+                                            </th>
+                                            <th scope="row">
+                                                <div class="slds-truncate" title="{#con.Type}">{#con.Account_AR_City__c}</div>
+                                            </th>
+                                            <th scope="row">
+                                                <div class="slds-truncate" title="{#con.Type}">{#con.Account_AR_State__c}</div>
+                                            </th>
+                                        </tr>
+                                    </aura:iteration>
+                                </tbody>
+                            </table>
+                        </aura:set>
+                    </lightning:accordionSection>
+                </aura:if>
+                <!-- second section -->
+                <aura:if isTrue="{!v.wrapperList.cntsSize > 0}" >
+                    <lightning:accordionSection name="Contacts" label="{!$Label.c.FPD_CallCenterCon_Contacts}">
+                        <aura:set attribute="body">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_col-bordered slds-table slds-border_left slds-border_right">
+                                <thead>
+                                    <tr class="slds-text-title--caps">
+                                        <!-- <th scope="col">
+                                                <div class="slds-truncate" title="Id">Id</div>
+                                            </th> -->
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Name">{!$Label.c.FPD_CallCenterCon_ContactName}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="AccountName">{!$Label.c.FPD_CallCenterCon_Contact_AccountName}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Type">{!$Label.c.FPD_CallCenterCon_ContactEmail}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Type">{!$Label.c.FPD_CallCenterCon_ContactMobile}</div>
+                                        </th>
+                                        <th scope="col">
+                                            <div class="slds-truncate" title="Type">{!$Label.c.FPD_CallCenterCon_ContactPhone}</div>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <aura:iteration items="{!v.wrapperList.cntsLst}" var="con">
+                                            <tr>
+                                                <!--   <th scope="row">
+                                                    <div class="slds-truncate" title="{#con.Id}">{#con.Id}</div>
+                                                </th> -->
+                                                <th scope="row" >
+                                                    <div class="slds-truncate" >
+                                                        <a href="{!'/one/one.app?#/sObject/'+ con.Id + '/view'}" target="_self">{#con.Name }</a>
+                                                        
+                                                    </div>
+                                                </th>
+                                                <th scope="row" >
+                                                    <div class="slds-truncate" >
+                                                        <a href="{!'/one/one.app?#/sObject/'+ con.Account.Id + '/view'}" target="_self">{#con.Account.Name }</a>
+                                                        
+                                                    </div>
+                                                </th>
+                                                <th scope="row">
+                                                    <div class="slds-truncate" title="{#con.Type}">{#con.Email}</div>
+                                                </th>
+                                                <th scope="row"> 
+                                                    <div class="slds-truncate" >
+                                                        <div class="slds-truncate" title="{#con.Type}">{#con.MobilePhone}</div>
+                                                        
+                                                    </div>                                                    
+                                                </th>
+                                                <th scope="row"> 
+                                                    <div class="slds-truncate" >
+                                                        <div class="slds-truncate" title="{#con.Type}">{#con.Phone}</div>
+                                                        
+                                                    </div>                                                    
+                                                </th>
+                                            </tr>
+                                        </aura:iteration>
+                                </tbody>
+                            </table>
+                        </aura:set>
+                    </lightning:accordionSection>
+                </aura:if> 
+                
+            </lightning:accordion>
+        </div>
+    </lightning:card>
+</aura:component>

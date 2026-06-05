@@ -1,0 +1,439 @@
+<apex:page standardController="Asset__c" cache="false" extensions="VL_DetailController" showHeader="false" applyHtmlTag="false">
+    
+    <head>
+        
+        <style>
+            #map {
+            position: relative;
+            font-family: Arial;
+            font-size: 12px;
+            line-height: normal !important;
+            height: 400px;
+            width: 100%;
+            background: transparent;
+            }
+            
+            /* Z-index of #mask must lower than #boxes .window */
+            #mask {
+            position: absolute;
+            z-index: 9000;
+            background-color: #000;
+            display: none;
+            }
+            
+            #boxes .window {
+            position: absolute;
+            display: none;
+            z-index: 9900;
+            padding: 20px;
+            }
+            
+            /* Customize your modal window here, you can add background image too */
+            #startModeWindow{
+            width: 650px;
+            height: 215px;
+            background-color: white;
+            }
+            
+            #tamperWindow {
+            width: 450px;
+            height: 203px;
+            background-color: white;
+            }
+            
+            .datePicker {
+            z-index: 9999;
+            }
+        </style>
+        
+        
+        <apex:includeScript value="{!$Resource.jquery_min}" />
+        <apex:includeScript value="{!IF(Asset__c.Module_Type__c != null,
+                                   IF(Asset__c.Contract_Number__r.Country_Code__c == 'CN', 'http://maps.google.cn/maps/api/js?sensor=false&language=zh-CN', 'http://maps.google.com/maps/api/js?sensor=false'),'')}" />
+        <script type="text/javascript">
+        
+        //Jquery document on ready - Draws the initial map
+        $(document).ready(function() {
+            
+            //Only proceed if this is a VisionLink record
+            var vlRecord = {!IF(Asset__c.Module_Type__c != null,true,false)};
+            if (vlRecord == true)
+            {
+                infowindow = new google.maps.InfoWindow();
+                //Initiate and render Google map
+                getLatLong(false);
+                
+                //**Close button//     
+                //if close button is clicked
+                $('.window .close').click(function (e) {
+                    //Cancel the link behavior
+                    e.preventDefault();
+                    $('#mask, .window').hide();
+                });    
+                
+                //if mask is clicked
+                $('#mask').click(function () {
+                    $(this).hide();
+                    $('.window').hide();
+                });          
+            }
+        });
+        
+        
+        //Declare Google Map variables
+        //var lat;
+        //var lng;
+        var geocoder;
+        var map;
+        var pinInfobox;
+        var infowindow;
+        var marker;
+        var asst;
+        
+        
+        //Function to get the Lat/Long values and pass on to the renderMap function
+        //If this is being called after a status update, isPageRefresh will be set to true
+        //We need to do some javascript remoting to grab the new lat/long values after a refresh because the update only triggers a rerender, not a full page refresh
+        function getLatLong(isPageRefresh){    
+            
+            if (!isPageRefresh){
+                address = "{!IF(Asset__c.Module_Type__c != null,
+                IF(Asset__c.Location__c == null, '', Asset__c.Location__c),
+                    '')}";
+                    
+                    //lat = {!IF(Asset__c.Module_Type__c = 'PL241' || Asset__c.Module_Type__c = 'PL522'||Asset__c.Module_Type__c = 'PL641'||Asset__c.Module_Type__c = 'PLE641'||Asset__c.Module_Type__c = 'PLE742', 
+                    IF(Asset__c.Latitude__c == null, '0', Asset__c.Latitude__c),
+                        '0')};
+        //lng = {!IF(Asset__c.Module_Type__c = 'PL241' || Asset__c.Module_Type__c = 'PL522'||Asset__c.Module_Type__c = 'PL641'||Asset__c.Module_Type__c = 'PLE641'||Asset__c.Module_Type__c = 'PLE742', 
+        IF(Asset__c.Longitude__c== null, '0', Asset__c.Longitude__c),
+            '0')};                
+        
+        if (address != null && address != '')
+            renderMap();
+        
+        
+        
+        
+        //if (lat != null && lat != 0 && lng != null && lng != 0)
+        //renderMap();
+        }
+        else{
+            VL_DetailController.getLocation('{!Asset__c.Id}',handleLocation);            
+        }
+        
+        //}
+        }
+        
+        //function handleLatLng(result, event) {
+        //    if(event.type == 'exception') {
+        //        alert(event.message);
+        //    }
+        //    else {
+        //        asst = result;
+        //        console.debug('Asset__c is: ' + asst.Latitude__c);
+        //        lat = asst.Latitude__c;
+        //        lng = asst.Longitude__c;
+        //        if (lat != null && lng != null)
+        //            renderMap();       
+        //    }
+        //}
+        
+        
+        function handleLocation(result, event) {
+            if(event.type == 'exception') {
+                alert(event.message);
+            }
+            else{
+                asst = result;
+                console.debug('Asset__c is: ' + asst.Location__c);
+                
+                address = asst.Location__c;
+                if (address != null)
+                    renderMap();       
+            }
+        }
+        
+        
+        
+        //Creates the Google Map and places it in the "map" Div on the page
+        function renderMap()
+        {
+            //**Google Map**//  
+            geocoder = new google.maps.Geocoder();
+            //var myLatlng = new google.maps.LatLng(lat, lng);     
+            
+            
+            var myOptions2 = {
+                zoom: 15,
+                mapTypeId: google.maps.MapTypeId.ROADMAP,    
+            }
+            map = new google.maps.Map(document.getElementById("map"), myOptions2);  
+            //codeLatLng();
+            codeAddress();
+        }
+        
+        
+        //Function to get the nearest address to the Lat/Long and draw the marker
+        function codeAddress() {
+            
+            
+            
+            
+            geocoder.geocode( { 'address': address}, function(results, status) {
+                if (status == google.maps.GeocoderStatus.OK) {
+                    map.setCenter(results[0].geometry.location);
+                    var marker = new google.maps.Marker({
+                        map: map,
+                        position: results[0].geometry.location
+                    });
+                    var contentString = address;
+                    infowindow.setContent(contentString );
+                    infowindow.open(map, marker);
+                    
+                } else {
+                    alert('Geocode was not successful for the following reason: ' + status);
+                }
+            });
+        }
+        
+        
+        //Opens the jquery pop-up window for Startmode and Tamper level setting
+        function openWindow(id)
+        {
+            //Cancel the link behavior
+            //e.preventDefault();
+            //Get the A tag
+            var id = id;
+            //var id = $(this).attr('href');
+            
+            //Get the screen height and width
+            var maskHeight = $(document).height();
+            var maskWidth = $(window).width();
+            
+            //Set height and width to mask to fill up the whole screen
+            $('#mask').css({'width':maskWidth,'height':maskHeight});
+            
+            //transition effect    
+            $('#mask').fadeIn(250);   
+            $('#mask').fadeTo("slow",0.8); 
+            
+            //Get the window height and width
+            var winH = $(window).height();
+            var winW = $(window).width();
+            
+            //Set the popup window to center
+            $(id).css('top',  winH/2-$(id).height()/2);
+            $(id).css('left', winW/2-$(id).width()/2);
+            
+            //transition effect
+            $(id).fadeIn(500);
+        }
+        
+        //Closes the jquery pop-up window
+        function closeWindow()
+        {
+            $('#mask, .window').hide();
+        }     
+        
+        
+        //Handles enabling/disabling of the "update" button in the pop-up window
+        function enableSMUpdate(currMode, updateFieldId, updateButtonId, scheduleId, scheduleButtonId)
+        {
+            var updateField = document.getElementById(updateFieldId);
+            var updateButton = document.getElementById(updateButtonId);
+            var scheduleDate = document.getElementById(scheduleId);
+            var scheduleButton = document.getElementById(scheduleButtonId);
+            
+            //If user has selected a value different than the currently saved status, enable the update button
+            if (updateField.value != currMode){
+                
+                //Enable either the Update button or Schedule button depending on whether or not user entered a date
+                if (scheduleDate.value == ""){        
+                    updateButton.style.cssText = "";
+                    scheduleButton.style.cssText = "display: none;";
+                }
+                else{
+                    scheduleButton .style.cssText = "";
+                    updateButton.style.cssText = "display: none;";
+                }        
+            }
+            else{    
+                updateButton.style.cssText = "display: none;";
+                scheduleButton .style.cssText = "display: none;";
+            }
+            
+            return 0;
+        }
+        
+        
+        
+        //Handles enabling/disabling of the "update" button in the Tamper Level pop-up window
+        function enableTamperUpdate(currMode, updateFieldId, updateButtonId)
+        {
+            var updateField = document.getElementById(updateFieldId);
+            var updateButton = document.getElementById(updateButtonId);
+            //If user has selected a value different than the currently saved status, enable the update button
+            if(updateField.value != currMode){
+                updateButton.style.cssText = "";
+            }
+            else{    
+                updateButton.style.cssText = "display: none;";
+            }    
+            return 0;
+        }
+        
+        </script>
+        
+    </head>
+    
+    
+    <apex:form >
+        <apex:outputPanel id="VisionLink"
+                          rendered="{!IF(Asset__c.Module_Type__c != null, 'true', 'false')}">
+            <div id="boxes">
+                
+                
+                <!-- Start Mode Window Pop-up -->
+                <div id="startModeWindow" class="window"><b>{!$Label.vl_setStartMode}</b>
+                    | <a href="#" class="close" onclick="closeWindow();return false;">{!$Label.close}</a> 
+                    <apex:pageBlock >
+                        
+                        <apex:pageblockSection id="smPageBlock">
+                            <apex:outputField value="{!Asset__c.Current_Start_Mode__c}" />
+                            <!-- Start Mode Picker -->
+                            <apex:outputField id="startModeRO" value="{!Asset__c.Start_Mode__c}"
+                                              rendered="{!NOT(ISNULL(Asset__c.Schedule_Command__c))}" />
+                            <apex:inputField id="startMode" value="{!Asset__c.Start_Mode__c}"
+                                             rendered="{!ISNULL(Asset__c.Schedule_Command__c)}"
+                                             onchange="enableSMUpdate('{!Asset__c.Start_Mode__c}', '{!$Component.startMode}', '{!$Component.btnSMUpdate}', '{!$Component.dtSchedule}', '{!$Component.btnSchedule}') ;" />
+                            
+                            <apex:outputField value="{!Asset__c.Pending_Start_Mode_Status__c}" />
+                            
+                            <!-- Schedule Picker -->
+                            <apex:outputField value="{!Asset__c.Schedule_Command__c}"
+                                              rendered="{!NOT(ISNULL((Asset__c.Schedule_Command__c)))}" />
+                            <apex:inputField id="dtSchedule"
+                                             value="{!Asset__c.Schedule_Command__c}"
+                                             rendered="{!ISNULL(Asset__c.Schedule_Command__c)}"
+                                             onchange="enableSMUpdate('{!Asset__c.Start_Mode__c}', '{!$Component.startMode}', '{!$Component.btnSMUpdate}', '{!$Component.dtSchedule}', '{!$Component.btnSchedule}') ;" />
+                            
+                            <!-- Status animation -->
+                            <apex:actionStatus id="smStatus">
+                                <apex:facet name="start">
+                                    <img id="img_start_mode_select" src="{!$Resource.AjaxLoader}" />
+                                </apex:facet>
+                            </apex:actionStatus>
+                            
+                            <!-- Buttons -->
+                            
+                            <apex:commandButton id="btnSMUpdate" style="display:none"
+                                                value="Update" action="{!setStartMode}" status="smStatus"
+                                                rerender="startModeWindow, smPageBlock,histTable,mainBlock">
+                                <apex:param name="serial" value="{!Asset__c.SerialNumber__c}"
+                                            assignTo="{!SerialValue}" />
+                            </apex:commandButton>
+                            
+                            <apex:commandButton id="btnSchedule" style="display:none"
+                                                value="Schedule" action="{!setSchedule}" status="smStatus"
+                                                rerender="startModeWindow, smPageBlock,histTable,mainBlock" />
+                            
+                        </apex:pageblockSection>
+                    </apex:pageBlock>
+                </div>
+                
+                <!-- Tamper Level Window Pop-up -->
+                <div id="tamperWindow" class="window"><b>{!$Label.vl_setTamperLevel}</b>
+                    | <a href="#" class="close" onclick="closeWindow();return false;">{!$Label.close}</a>
+                    <apex:pageBlock id="tmpPageBlock">
+                        <apex:pageblockSection >
+                            <apex:outputField value="{!Asset__c.Current_Tamper_Level__c}" />
+                            <apex:inputField id="tamperLevel" value="{!Asset__c.Tamper_Level__c}"
+                                             onchange="enableTamperUpdate('{!Asset__c.Tamper_Level__c}', '{!$Component.tamperLevel}', '{!$Component.btnTmpUpdate}');" />
+                            <apex:outputField value="{!Asset__c.Pending_Tamper_Level_Status__c}" />
+                            <apex:commandButton id="btnTmpUpdate" style="display:none"
+                                                value="Update" action="{!setTamperLevel}" status="tmpStatus"
+                                                rerender="tamperWindow,tmpPageBlock,histTable,mainBlock">
+                                <apex:param name="serial" value="{!Asset__c.SerialNumber__c}"
+                                            assignTo="{!SerialValue}" />
+                            </apex:commandButton>
+                            <apex:actionStatus id="tmpStatus">
+                                <apex:facet name="start">
+                                    <img id="img_start_mode_select" src="{!$Resource.AjaxLoader}" />
+                                </apex:facet>
+                            </apex:actionStatus>
+                        </apex:pageblockSection>
+                    </apex:pageBlock>
+                </div>
+                
+                
+                <!-- Do not remove div#mask, because you'll need it to fill the whole screen -->
+                <div id="mask"></div>
+                
+                <!-- ActionStatus for showing animation while updating machine status -->
+                <apex:actionStatus id="myStatus2" onstop="getLatLong(true); ">
+                    <apex:facet name="start">
+                        <img id="img_start_mode_select" src="{!$Resource.AjaxLoader}" />
+                    </apex:facet>
+                </apex:actionStatus> <!-- Main Status Section -->
+                <table style="width: 100%">
+                    <tr>
+                        <td style="width: 75%; vertical-align: top;">
+                            
+                            <div id="mainDiv">
+                                <apex:pageBlock id="mainBlock">
+                                    <apex:pageMessages />
+                                    <apex:pageBlockSection columns="4" title="{!$Label.Status}">
+                                        <apex:outputField id="currStatus"
+                                                          value="{!Asset__c.VisionLink_Status__c}" />
+                                        <apex:outputField id="hours" value="{!Asset__c.Current_Hours__c}" />
+                                        <apex:outputField value="{!Asset__c.VisionLink_Timestamp__c}" />
+                                        <apex:commandButton id="btnUpdateStatus"
+                                                            value="{!$Label.vl_updateStatus}" action="{!updateStatus}"
+                                                            status="myStatus2" rerender="mainBlock,smPageBlock,tmpPageBlock" />
+                                        <apex:outputField value="{!Asset__c.Current_Start_Mode__c}" />
+                                        <apex:outputField value="{!Asset__c.Start_Mode__c}" />
+                                        <apex:outputField value="{!Asset__c.Start_Mode_TimeStamp__c}" />
+                                        <!-- Start Mode button disabled if user is not VL Access Level 1, 2, 4, or 5 -->
+                                        <apex:commandButton id="btnUpdateStartMode"
+                                                            value="{!$Label.vl_setStartMode}"
+                                                            disabled="{!NOT(ISPICKVAL($User.VisionLink_Access__c, '1') || ISPICKVAL($User.VisionLink_Access__c, '2') ||
+                                                                      ISPICKVAL($User.VisionLink_Access__c, '4') || ISPICKVAL($User.VisionLink_Access__c, '5'))}"
+                                                            onclick="openWindow('#startModeWindow'); return false;" />
+                                        <apex:outputLabel value="" rendered="{!NOT(ISNULL(Asset__c.Schedule_Command__c))}"></apex:outputLabel>
+                                        <apex:outputField value="{!Asset__c.Schedule_Command__c}" rendered="{!NOT(ISNULL(Asset__c.Schedule_Command__c))}" />
+                                        <apex:outputLabel value="" rendered="{!NOT(ISNULL(Asset__c.Schedule_Command__c))}"></apex:outputLabel>
+                                        <apex:commandButton id="btnCancelSchedule" value="Cancel Schedule" rendered="{!NOT(ISNULL((Asset__c.Schedule_Command__c)))}"
+                                                            action="{!cancelSchedule}" status="smStatus"  rerender="startModeWindow, smPageBlock,mainBlock" />
+                                        
+                                        <apex:outputField value="{!Asset__c.Current_Tamper_Level__c}" />
+                                        <apex:outputField value="{!Asset__c.Tamper_Level__c}" />
+                                        <apex:outputField value="{!Asset__c.Tamper_Level_Timestamp__c}" />
+                                        <!-- Tamper Level button disabled if user is not VL Access Level 1 or Access Level 2 or Access Level 5 -->
+                                        <apex:commandButton id="btnUpdateTamperLevel"
+                                                            value="{!$Label.vl_setTamperLevel}"
+                                                            disabled="{!NOT(ISPICKVAL($User.VisionLink_Access__c, '1') || ISPICKVAL($User.VisionLink_Access__c, '2') ||
+                                                                      ISPICKVAL($User.VisionLink_Access__c, '5'))}"
+                                                            onclick="openWindow('#tamperWindow'); return false;" />
+                                        <apex:inputHidden value="{!Asset__c.SOURCE__c}"/>
+                                    </apex:pageBlockSection>
+                                </apex:pageBlock>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-----
+<div>
+<td style="width: 25%; vertical-align: top;">
+<apex:pageBlock id="mapBlock">
+<apex:pageBlockSection columns="1" title="{!$Label.Location}">
+<div id="map"></div>
+</apex:pageBlockSection>
+</apex:pageBlock></td>
+</div>
+------>
+                    
+                </table>
+            </div>
+            
+        </apex:outputPanel>
+    </apex:form> 
+</apex:page>

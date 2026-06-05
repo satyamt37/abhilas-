@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Jane_Total_Net_Investment_50K</fullName>
+    <booleanFilter>(1 AND 2) AND 3</booleanFilter>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Total_Past_Due__c</columns>
+    <columns>CCAN__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>AUD 50000</value>
+    </filters>
+    <filters>
+        <field>Total_Past_Due__c</field>
+        <operation>greaterThan</operation>
+        <value>AUD 20000</value>
+    </filters>
+    <filters>
+        <field>Total_Past_Due__c</field>
+        <operation>greaterThan</operation>
+        <value>AUD 100000</value>
+    </filters>
+    <label>Jane Total Net Investment &gt; $50K</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>Australia</group>
+    </sharedTo>
+</ListView>

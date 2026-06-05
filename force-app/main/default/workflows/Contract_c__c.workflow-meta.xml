@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Clear_Collection_Payment_received_flag</fullName>
+        <field>Collection_Payment_Received__c</field>
+        <literalValue>0</literalValue>
+        <name>Clear_Collection_Payment_received_flag</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Contract_Remove_Payment_Made</fullName>
+        <field>CC_Payment_Date__c</field>
+        <name>Contract - Remove Payment Made</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Contract_Update_Payment_Date</fullName>
+        <field>CC_Payment_Date__c</field>
+        <formula>NOW()</formula>
+        <name>Contract - Update Payment Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Current_Collections_Case_Open</fullName>
+        <field>Collection_Case_Status__c</field>
+        <literalValue>Current - Collections Case Open</literalValue>
+        <name>Current - Collections Case Open</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Current_No_Collections_Case_Open</fullName>
+        <field>Collection_Case_Status__c</field>
+        <literalValue>Current - No Collections Case Open</literalValue>
+        <name>Current - No Collections Case Open</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Late_Charges_Only_Collections_Case_Ope</fullName>
+        <field>Collection_Case_Status__c</field>
+        <literalValue>Late Charges Only – Collections Case Open</literalValue>
+        <name>Late Charges Only – Collections Case Ope</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Late_Charges_Only_No_Collections_Case</fullName>
+        <field>Collection_Case_Status__c</field>
+        <literalValue>Late Charges Only – No Collections Case Open</literalValue>
+        <name>Late Charges Only – No Collections Case</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Loss_Expectation_Update</fullName>
+        <field>Loss_Expectation__c</field>
+        <literalValue>Removed</literalValue>
+        <name>Loss Expectation Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Past_Due_Collections_Case_Open</fullName>
+        <field>Collection_Case_Status__c</field>
+        <literalValue>Past Due - Collections Case Open</literalValue>
+        <name>Past Due - Collections Case Open</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Past_Due_No_Collections_Case_Open</fullName>
+        <field>Collection_Case_Status__c</field>
+        <literalValue>Past Due - No Collections Case Open</literalValue>
+        <name>Past Due - No Collections Case Open</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Payment_Made_Collections_Case_Open</fullName>
+        <field>Collection_Case_Status__c</field>
+        <literalValue>Payment Made - Collections Case Open</literalValue>
+        <name>Payment Made - Collections Case Open</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Payment_Made_No_Collections_Case_Open</fullName>
+        <field>Collection_Case_Status__c</field>
+        <literalValue>Payment Made - No Collections Case Open</literalValue>
+        <name>Payment Made - No Collections Case Open</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_PCL_Probability_to_Null</fullName>
+        <field>Loss_Expectation__c</field>
+        <name>Set PCL Probability to Null</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Commencement_Date_Text</fullName>
+        <field>Commencement_Date_Text__c</field>
+        <formula>TEXT(Month( Commencement_Date__c ))+ &quot;/&quot;+ TEXT(Day( Commencement_Date__c ))+ &quot;/&quot;+ TEXT(Year( Commencement_Date__c)) + &quot;,&quot; + TEXT(Day( Commencement_Date__c ))+ &quot;/&quot;+ TEXT(Month( Commencement_Date__c ))+ &quot;/&quot;+ TEXT(Year( Commencement_Date__c)) + &quot;,&quot; + TEXT(Year( Commencement_Date__c ))+ &quot;-&quot;+ TEXT(Month( Commencement_Date__c ))+ &quot;-&quot;+ TEXT(Day( Commencement_Date__c))</formula>
+        <name>Update Commencement Date Text</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Continuation_Filed_By_Removed</fullName>
+        <field>Continuation_Filed_By__c</field>
+        <name>Update Continuation Filed By Removed</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Continuation_Filing_By</fullName>
+        <field>Continuation_Filed_By__c</field>
+        <formula>$User.FirstName + &quot; &quot;+ &quot; &quot; +$User.LastName</formula>
+        <name>Update Continuation Filing By</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Continuation_Filing_Date</fullName>
+        <field>UCC_Continuation_Filing_Date__c</field>
+        <formula>Today()</formula>
+        <name>Update Continuation Filing Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Continuation_Filing_Date_Removed</fullName>
+        <field>UCC_Continuation_Filing_Date__c</field>
+        <name>Update Continuation Filing Date Removed</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Next_Invoice_Date_Text</fullName>
+        <field>Next_Invoice_Date_Text__c</field>
+        <formula>TEXT(Month( Next_Invoice_Date__c ))+ &quot;/&quot;+ TEXT(Day( Next_Invoice_Date__c ))+ &quot;/&quot;+ TEXT(Year( Next_Invoice_Date__c)) + &quot;,&quot; + TEXT(Day( Next_Invoice_Date__c ))+ &quot;/&quot;+ TEXT(Month( Next_Invoice_Date__c ))+ &quot;/&quot;+ TEXT(Year( Next_Invoice_Date__c)) + &quot;,&quot; + TEXT(Year( Next_Invoice_Date__c ))+ &quot;-&quot;+ TEXT(Month( Next_Invoice_Date__c ))+ &quot;-&quot;+ TEXT(Day( Next_Invoice_Date__c))</formula>
+        <name>Update Next Invoice Date Text</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Oldest_Reportable_Date_Text</fullName>
+        <field>Oldest_Reportable_Billable_Date_Text__c</field>
+        <formula>TEXT(Month(  Oldest_Reportable_Open_Billable_Date__c  ))+ &quot;/&quot;+ TEXT(Day( Oldest_Reportable_Open_Billable_Date__c ))+ &quot;/&quot;+ TEXT(Year( Oldest_Reportable_Open_Billable_Date__c)) + &quot;,&quot; + TEXT(Day( Oldest_Reportable_Open_Billable_Date__c ))+ &quot;/&quot;+ TEXT(Month( Oldest_Reportable_Open_Billable_Date__c ))+ &quot;/&quot;+ TEXT(Year( Oldest_Reportable_Open_Billable_Date__c)) + &quot;,&quot; + TEXT(Year( Oldest_Reportable_Open_Billable_Date__c ))+ &quot;-&quot;+ TEXT(Month( Oldest_Reportable_Open_Billable_Date__c ))+ &quot;-&quot;+ TEXT(Day( Oldest_Reportable_Open_Billable_Date__c))</formula>
+        <name>Update Oldest Reportable Date Text</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Records_Verif_By_Removed</fullName>
+        <field>Records_Verified_By__c</field>
+        <name>Update Records Verif By Removed</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Records_Verif_Updated_Removed</fullName>
+        <field>Records_Verification_Updated__c</field>
+        <name>Update Records Verif Updated Removed</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Records_Verification_Updated</fullName>
+        <field>Records_Verification_Updated__c</field>
+        <formula>Today()</formula>
+        <name>Update Records Verification Updated</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Records_Verified_By</fullName>
+        <field>Records_Verified_By__c</field>
+        <formula>$User.FirstName + &quot; &quot;+ &quot; &quot; +$User.LastName</formula>
+        <name>Update Records Verified By</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_UCC_Filing_Date</fullName>
+        <field>UCC_Records_Updated_Date__c</field>
+        <formula>Today()</formula>
+        <name>Update UCC Filing Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_UCC_Filing_Date_Removed</fullName>
+        <field>UCC_Records_Updated_Date__c</field>
+        <name>Update UCC Filing Date Removed</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_UCC_Filing_Verified_By</fullName>
+        <field>UCC_Records_Updated_By__c</field>
+        <formula>$User.FirstName + &quot; &quot;+ &quot; &quot; +$User.LastName</formula>
+        <name>Update UCC Filing Verified By</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_UCC_Filing_Verified_By_Removed</fullName>
+        <field>UCC_Records_Updated_By__c</field>
+        <name>Update UCC Filing Verified By Removed</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Contract Records Not Verified</fullName>
+        <actions>
+            <name>Update_Records_Verif_By_Removed</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Records_Verif_Updated_Removed</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contract_c__c.Records_Verified_Date__c</field>
+            <operation>equals</operation>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Contract Records Verified</fullName>
+        <actions>
+            <name>Update_Records_Verification_Updated</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Records_Verified_By</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contract_c__c.Records_Verified_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Contract UCC Continuation Removed</fullName>
+        <actions>
+            <name>Update_Continuation_Filed_By_Removed</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Continuation_Filing_Date_Removed</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contract_c__c.UCC_Continuation_Filed__c</field>
+            <operation>equals</operation>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Contract UCC Continuation Set</fullName>
+        <actions>
+            <name>Update_Continuation_Filing_By</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Continuation_Filing_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contract_c__c.UCC_Continuation_Filed__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Contract UCC Filing Removed</fullName>
+        <actions>
+            <name>Update_UCC_Filing_Date_Removed</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_UCC_Filing_Verified_By_Removed</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contract_c__c.UCC_Filing_Verified__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Contract UCC Filing Set</fullName>
+        <actions>
+            <name>Update_UCC_Filing_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_UCC_Filing_Verified_By</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contract_c__c.UCC_Filing_Verified__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Current - Collections Case Open</fullName>
+        <actions>
+            <name>Contract_Remove_Payment_Made</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Current_Collections_Case_Open</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>( ISCHANGED(Past_Due_Total__c) || ISCHANGED(CC_Payment_Date__c) || ISCHANGED(Collection_Case_Open__c) ) &amp;&amp;    NULLVALUE(Past_Due_Total__c, 0) &lt;= 0 &amp;&amp;  NULLVALUE(CC_Payment_Date__c, (NOW()-1)) &lt; NOW() &amp;&amp;  Collection_Case_Open__c = TRUE</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Current - No Collections Case Open</fullName>
+        <actions>
+            <name>Contract_Remove_Payment_Made</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Current_No_Collections_Case_Open</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>((  ISCHANGED(Past_Due_Total__c) || ISCHANGED(CC_Payment_Date__c) || ISCHANGED(Collection_Case_Open__c)  ) || ISNEW()) &amp;&amp;  NULLVALUE(Past_Due_Total__c, 0) &lt;= 0 &amp;&amp;  NULLVALUE(CC_Payment_Date__c, (NOW()-1)) &lt; NOW() &amp;&amp;  Collection_Case_Open__c = FALSE</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Late Charges Only %E2%80%93 Collections Case Open</fullName>
+        <actions>
+            <name>Contract_Remove_Payment_Made</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Late_Charges_Only_Collections_Case_Ope</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>( ISCHANGED(CC_Payment_Amount__c)|| ISCHANGED(Past_Due_Total__c) || ISCHANGED(Past_Due_Rental__c) || ISCHANGED(Misc_Ins_Balance__c) || ISCHANGED(Late_Charges__c)   || ISCHANGED(CC_Payment_Date__c) || ISCHANGED(Collection_Case_Open__c)  ) &amp;&amp; NULLVALUE(CC_Payment_Amount__c, 0) &lt; NULLVALUE(Past_Due_Total__c, 0) &amp;&amp;  NULLVALUE(Past_Due_Total__c, 0) &gt; 0 &amp;&amp;  NULLVALUE(Past_Due_Rental__c, 0) &lt;=0 &amp;&amp;  NULLVALUE(Misc_Ins_Balance__c, 0) &lt;= 0 &amp;&amp;  NULLVALUE(Late_Charges__c, 0) &gt; 0 &amp;&amp;  NULLVALUE(CC_Payment_Date__c, (NOW()-1)) &lt; NOW() &amp;&amp;   Collection_Case_Open__c = TRUE</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Late Charges Only %E2%80%93 No Collections Case Open</fullName>
+        <actions>
+            <name>Contract_Remove_Payment_Made</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Late_Charges_Only_No_Collections_Case</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>((  ISCHANGED(CC_Payment_Amount__c)|| ISCHANGED(Past_Due_Total__c) || ISCHANGED(Past_Due_Rental__c) || ISCHANGED(Misc_Ins_Balance__c) || ISCHANGED(Late_Charges__c) || ISCHANGED(CC_Payment_Date__c) || ISCHANGED(Collection_Case_Open__c)  )|| ISNEW()) &amp;&amp;  NULLVALUE(CC_Payment_Amount__c, 0) &lt; NULLVALUE(Past_Due_Total__c, 0) &amp;&amp;  NULLVALUE(Past_Due_Total__c, 0) &gt; 0 &amp;&amp;  NULLVALUE(Past_Due_Rental__c, 0) &lt;=0 &amp;&amp;  NULLVALUE(Misc_Ins_Balance__c, 0) &lt;= 0 &amp;&amp;  NULLVALUE(Late_Charges__c, 0) &gt; 0 &amp;&amp;  NULLVALUE(CC_Payment_Date__c, (NOW()-1)) &lt; NOW() &amp;&amp;  Collection_Case_Open__c = FALSE</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Past Due - Collections Case Open</fullName>
+        <actions>
+            <name>Contract_Remove_Payment_Made</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Past_Due_Collections_Case_Open</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>(  ISCHANGED(CC_Payment_Amount__c)|| ISCHANGED(Past_Due_Total__c) || ISCHANGED(Past_Due_Rental__c) || ISCHANGED(Misc_Ins_Balance__c) || ISCHANGED(Late_Charges__c) || ISCHANGED(CC_Payment_Date__c) || ISCHANGED(Collection_Case_Open__c)  ) &amp;&amp;  NULLVALUE(Past_Due_Total__c, 0) &gt; 0 &amp;&amp;  ( NULLVALUE(Past_Due_Rental__c, 0) &gt; 0 || NULLVALUE(Misc_Ins_Balance__c, 0) &gt; 0 || NULLVALUE(Late_Charges__c, 0) &lt;= 0 ) &amp;&amp;  NULLVALUE(CC_Payment_Date__c, (NOW()-1)) &lt; NOW() &amp;&amp;  Collection_Case_Open__c = TRUE</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Past Due - No Collections Case Open</fullName>
+        <actions>
+            <name>Contract_Remove_Payment_Made</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Past_Due_No_Collections_Case_Open</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>(( ISCHANGED(CC_Payment_Amount__c)|| ISCHANGED(Past_Due_Total__c) || ISCHANGED(Past_Due_Rental__c) || ISCHANGED(Misc_Ins_Balance__c) || ISCHANGED(Late_Charges__c) || ISCHANGED(CC_Payment_Date__c) || ISCHANGED(Collection_Case_Open__c) ) || ISNEW()) &amp;&amp; NULLVALUE(Past_Due_Total__c, 0) &gt; 0 &amp;&amp; ( NULLVALUE(Past_Due_Rental__c, 0) &gt; 0 || NULLVALUE(Misc_Ins_Balance__c, 0) &gt; 0 || NULLVALUE(Late_Charges__c, 0) &lt;= 0 ) &amp;&amp; NULLVALUE(CC_Payment_Date__c, (NOW()-1)) &lt; NOW() &amp;&amp; Collection_Case_Open__c = FALSE</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Payment Made - Collections Case Open</fullName>
+        <actions>
+            <name>Payment_Made_Collections_Case_Open</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>(  ISCHANGED(CC_Payment_Amount__c)|| ISCHANGED(Past_Due_Total__c) || ISCHANGED(Collection_Case_Open__c)  ) &amp;&amp;  NULLVALUE(CC_Payment_Amount__c, 0) &gt;= NULLVALUE(Past_Due_Total__c, 0) &amp;&amp;  NULLVALUE(Past_Due_Total__c, 0) &gt; 0 &amp;&amp; Collection_Case_Open__c = TRUE</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Payment Made - No Collections Case Open</fullName>
+        <actions>
+            <name>Payment_Made_No_Collections_Case_Open</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>(  ISCHANGED(CC_Payment_Amount__c)|| ISCHANGED(Past_Due_Total__c) || ISCHANGED(Collection_Case_Open__c)  ) &amp;&amp;  NULLVALUE(CC_Payment_Amount__c, 0) &gt;= NULLVALUE(Past_Due_Total__c, 0) &amp;&amp;  NULLVALUE(Past_Due_Total__c, 0) &gt; 0 &amp;&amp;  Collection_Case_Open__c = FALSE</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Payment Made - Re evaluate after 3 days</fullName>
+        <actions>
+            <name>Contract_Update_Payment_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>This workflow will reevaluate the Contract status, if the status is Payment Made and remains Payment Made for 3 days</description>
+        <formula>ISPICKVAL(Collection_Case_Status__c, &apos;Payment Made - Collections Case Open&apos;) ||  ISPICKVAL(Collection_Case_Status__c, &apos;Payment Made - No Collections Case Open&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>Contract_Remove_Payment_Made</name>
+                <type>FieldUpdate</type>
+            </actions>
+            <offsetFromField>Contract_c__c.CC_Payment_Date__c</offsetFromField>
+            <timeLength>3</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+    <rules>
+        <fullName>Send Email When VMT Collateral Call Throws Error</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contract_c__c.VMT_Error_Flag__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <description>This rule checks to see if the VMT Error Flag is set to true. If it is, it will send an email to the team.</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Set PCL Value</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contract_c__c.Loss_Expectation__c</field>
+            <operation>equals</operation>
+            <value>Certain,Likely,Uncertain</value>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>TestPCL</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contract_c__c.Net_Investment__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Commencement Date Text</fullName>
+        <actions>
+            <name>Update_Commencement_Date_Text</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contract_c__c.Commencement_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Next Invoice Date Text</fullName>
+        <actions>
+            <name>Update_Next_Invoice_Date_Text</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contract_c__c.Next_Invoice_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Oldest Reportable Billing Date Text</fullName>
+        <actions>
+            <name>Update_Oldest_Reportable_Date_Text</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Contract_c__c.Oldest_Reportable_Open_Billable_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

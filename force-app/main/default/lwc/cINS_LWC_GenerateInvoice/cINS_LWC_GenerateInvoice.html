@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Generate Invoice" icon-name="custom:custom63">
+        <lightning-record-view-form record-id={recordId} object-api-name="Participant_Invoice__c">
+            <template if:false={isLoaded}>
+               <div  class="slds-p-around_x-large">
+                <!-- Using the if:false directive we will conditionaly show/hide the spinner -->
+                <lightning-spinner alternative-text="Loading" style="z-index: 1" size="large" variant="brand"></lightning-spinner>
+               </div>
+            </template>
+        <div class="slds-m-around_medium">
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text"
+                    data-id="contactName" 
+                    label="Contact Name"                     
+                    value={Contact_Name} 
+                    message-when-value-missing="Please provide Contact Name"
+                    onchange={handle_Contact_Name_Change} required>
+                </lightning-input>
+            </div>            
+            <div class="slds-p-around_medium lgc-bg">                               
+                <lightning-input type="date"
+                value={myDate} 
+                 name="input1" 
+                 label="Date"  
+                 onchange={handle_Date_Change}> 
+                </lightning-input>                
+            </div>            
+            <div class="slds-p-around_medium lgc-bg">
+            
+                <lightning-button label="Create Invoice" onclick={handleInvoiceLoad}></lightning-button>
+            
+        </div>
+            
+        </div>
+    </lightning-record-view-form>
+    </lightning-card>
+    
+</template>

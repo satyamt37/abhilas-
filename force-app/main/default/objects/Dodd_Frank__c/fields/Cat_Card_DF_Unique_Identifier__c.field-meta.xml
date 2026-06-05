@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cat_Card_DF_Unique_Identifier__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+AND(
+Online_Credit_Application__r.OCA_Locale__c = &apos;en_US&apos;,
+OR(
+Online_Credit_Application__r.RecordType.Name= &apos;OCA Dual Record Type&apos;,
+Online_Credit_Application__r.RecordType.Name= &apos;Cat Card Record Type&apos;
+)
+),
+
+&apos;EDBQKYOPJUCJKLOJDE72&apos; &amp; RIGHT(Online_Credit_Application__r.Name , LEN(Online_Credit_Application__r.Name ) - LEN(&apos;OCA-&apos;)),
+&apos;&apos;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Cat Card DF Unique Identifier</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

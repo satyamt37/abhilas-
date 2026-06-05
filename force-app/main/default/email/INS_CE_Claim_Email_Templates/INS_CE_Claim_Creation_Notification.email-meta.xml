@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email to be sent when a new claim is created.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>INS_CAT_Insurance</letterhead>
+    <name>PD Claim Creation Notification</name>
+    <style>formalLetter</style>
+    <subject>New Claim Notification: Reference Number: {!Claim.Name}</subject>
+    <textOnly>Reference Number: {!Claim.Name} has been assigned to the Claims Intake Queue. Please log in to the system or click on the link below to view the record.
+
+{!Claim.Link}</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

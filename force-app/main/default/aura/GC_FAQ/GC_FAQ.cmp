@@ -1,0 +1,71 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    6/26/18
+ - @group 
+ -
+ - @description Frequently Asked Questions
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 6/26/18     dbacher          Initial Creation (US285)
+ - 1/20/21     fusteeb          Cat Card CA 7204
+ -->
+<aura:component controller="GC_FAQController" description="GC_FAQ" implements="forceCommunity:availableForAllPageTypes">
+    <aura:attribute name="locale" type="string"/>
+    <aura:attribute name="showCatCard" type="boolean" default="false"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    
+    <h2 class="slds-text-heading_medium">{!$Label.c.GP_Frequently_Asked_Questions}</h2>
+    
+    <c:GC_CC_ExpandableSection title="{!$Label.c.GP_Creating_an_Account_or_Logging_In}">
+        <p><strong>{!$Label.c.GP_Register_error_message}</strong></p>
+        <p>{!$Label.c.GC_Register_error_message_answer}</p>
+        <br/>
+        <p><strong>{!$Label.c.GP_Cannot_login}</strong></p>
+        <p>{!$Label.c.GC_CannotLogin}</p>
+    </c:GC_CC_ExpandableSection>
+    
+    <c:GC_CC_ExpandableSection title="{!$Label.c.GC_Adding_Contracts}">
+        <p><strong>{!$Label.c.GP_Multiple_customer_numbers}</strong></p>
+        <p>{!$Label.c.GC_Multiple_customer_numbers_answer}</p>
+    </c:GC_CC_ExpandableSection>
+    
+    <c:GC_CC_ExpandableSection title="{!$Label.c.GP_Settings_and_Preferences}">
+        <p><strong>{!$Label.c.GP_How_change_address}</strong></p>
+        <p>{!$Label.c.GC_How_change_address_answer}</p>
+    </c:GC_CC_ExpandableSection>
+    
+    <aura:if isTrue="{!v.showCatCard}">
+        <c:GC_CC_ExpandableSection title="{!$Label.c.GC_CA_FAQTitle}">
+            <aura:if isTrue="{!$Label.c.GC_CA_FAQQ1 != '.'}">
+                <p><strong>{!$Label.c.GC_CA_FAQQ1}</strong></p>
+                <p>{!$Label.c.GC_CA_FAQA1}</p>
+                <br/>
+            </aura:if>
+            <aura:if isTrue="{!$Label.c.GC_CA_FAQQ2 != '.'}">
+                <p><strong>{!$Label.c.GC_CA_FAQQ2}</strong></p>
+                <p>{!$Label.c.GC_CA_FAQA2}</p>
+                <br/>
+            </aura:if>
+            <aura:if isTrue="{!$Label.c.GC_CA_FAQQ3 != '.'}">
+                <p><strong>{!$Label.c.GC_CA_FAQQ3}</strong></p>
+                <p>{!$Label.c.GC_CA_FAQA3}</p>
+                <br/>
+            </aura:if>
+            <aura:if isTrue="{!$Label.c.GC_CA_FAQQ4 != '.'}">
+                <p><strong>{!$Label.c.GC_CA_FAQQ4}</strong></p>
+                <p>{!$Label.c.GC_CA_FAQA4}</p>
+                <br/>
+            </aura:if>
+            <aura:if isTrue="{!$Label.c.GC_CA_FAQQ5 != '.'}">
+                <p><strong>{!$Label.c.GC_CA_FAQQ5}</strong></p>
+                <p>{!$Label.c.GC_CA_FAQA5}</p>
+                <br/>
+            </aura:if>
+        </c:GC_CC_ExpandableSection>
+    </aura:if>
+    
+</aura:component>

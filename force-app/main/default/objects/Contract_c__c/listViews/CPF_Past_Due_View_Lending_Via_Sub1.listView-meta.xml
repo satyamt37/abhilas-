@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPF_Past_Due_View_Lending_Via_Sub1</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Last_Payment_Date__c</columns>
+    <columns>Next_Due_Date__c</columns>
+    <columns>Oldest_Reportable_Open_Billable_Date__c</columns>
+    <columns>Oldest_Open_Rental_Date__c</columns>
+    <columns>Next_Invoice_Date__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Past_Due_1_30__c</columns>
+    <columns>Past_Due_31_60__c</columns>
+    <columns>Past_Due_61_90__c</columns>
+    <columns>Past_Due_91__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Profit_Center_Code__c</field>
+        <operation>contains</operation>
+        <value>,920,950</value>
+    </filters>
+    <filters>
+        <field>Branch__c</field>
+        <operation>equals</operation>
+        <value>,920,950</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>contains</operation>
+        <value>MX,UK,SG,CA</value>
+    </filters>
+    <filters>
+        <field>Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 1</value>
+    </filters>
+    <label>CPF Past Due View - Lending Via Sub - SA</label>
+    <sharedTo>
+        <group>CatPowerFinance</group>
+    </sharedTo>
+</ListView>

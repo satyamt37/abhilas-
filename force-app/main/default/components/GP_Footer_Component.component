@@ -1,0 +1,115 @@
+<apex:component id="GP_Footer_Component" layout="none" controller="GP_HeaderController" language="{!language}" >
+<html  lang="en">
+
+<style>
+html {
+  position: relative;
+  min-height: 100%;
+}
+html,body{
+    height: 100%
+}
+body {
+              /* Margin bottom by footer height */
+          //    margin-bottom: 180px;
+            //margin-top:10px;
+            }
+.footer1 {
+    //position:absolute !important;
+    //width: 100%;
+    //bottom: 0;
+    //height: 10px !important;
+    //background-color:#FFFFFF !important
+}
+</style>
+<body >
+<apex:variable var="baseImageURL" value="/servlet/servlet.FileDownload?file=" />
+<div id="footerBody" class="footer1">
+<div class="container">
+  <div id="myCarousel" class="carousel slide" data-ride="carousel">
+    <!-- Indicators -->
+    <ol class="carousel-indicators">
+     <!-- <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+      <li data-target="#myCarousel" data-slide-to="1"></li>
+      <li data-target="#myCarousel" data-slide-to="2"></li> -->
+      <!--<li data-target="#myCarousel" data-slide-to="3"></li>-->
+      <apex:variable value="{!0}" var="rowNum"/>
+      <apex:repeat value="{!banners}" var="bann">
+          <li data-target="#myCarousel" data-slide-to="{!rowNum}" class="{!IF(Contains(bann.name,'1'),'active','')}"></li>
+          <apex:variable var="rowNum" value="{!rowNum + 1}"/>
+      </apex:repeat>
+    </ol>
+
+    <!-- Wrapper for slides -->
+    <div class="carousel-inner" role="listbox">
+     <!-- <div class="item active">
+        <img src="http://s7d2.scene7.com/is/image/Caterpillar/C10863535" alt="CAT" />
+      </div>
+
+      <div class="item">
+        <img src="http://s7d2.scene7.com/is/image/Caterpillar/C10863536" alt="CAT"/>
+      </div>
+    
+      <div class="item">
+        <img src="http://s7d2.scene7.com/is/image/Caterpillar/C10863537" alt="CAT"/>
+      </div> -->
+      <apex:repeat value="{!banners}" var="ban">
+          <div class="item {!IF(Contains(ban.name,'1'),'active','')}">
+              <a href="{!bannerURLlink}" target="_blank" ><apex:image url="{!ban.image}"/></a>
+          </div>
+      </apex:repeat>
+        
+      <!--<div class="item">
+        <img src="{!$Resource.sliders2}" alt="CAT"/>
+      </div>-->
+    </div>
+
+    <!-- Left and right controls -->
+    <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
+      <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
+      <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+      <span class="sr-only">Next</span>
+    </a>
+  </div>
+  </div>
+  <br></br>
+
+  <div class="inline_display">
+  <div class="row-fluid fluid_row">
+  <div class="footr footr_container">
+   <div class="footr_container_inner">
+   <p class="privacystatement"> {!$label.GP_Copy_Right}  </p>
+   
+    <apex:outputLink value="{!PrivacyLinkURL}" styleclass="privacystatement privacy_st" target="_blank" >&nbsp;&nbsp;&nbsp;{!$label.GP_Privacy_Statement}  </apex:outputLink> 
+ 
+  <!-- <a href=""><p class="privacystatement privacy_st" >&nbsp;&nbsp;&nbsp;{!$label.GP_Privacy_Statement}</p></a> -->
+     
+  <p>
+  <ul class="footericons">
+     <apex:outputPanel rendered="{!country == 'CN'}">
+
+       <li><a href="http://weixin.qq.com/r/rnW3uAHEPD9DhxDbnyCK" target="_blank"><img  src="{!$Resource.RD_Weechaticon_M}" height="25px" width="29px"/></a></li>
+       
+     </apex:outputPanel>
+          
+   <apex:outputPanel rendered="{!country != 'CN'}">
+
+       <li><a href="https://www.facebook.com/CatFinancial" target="_blank" ><img  src="{!$Resource.RD_Facbookicon_M}" height="25px" width="29px"/></a></li>
+       <li><a href="https://twitter.com/CatFinancial" target="_blank" ><img  src="{!$Resource.RD_Twitteicon_M}" height="30px" width="30px"/></a></li>
+       <li><a href="https://www.youtube.com/user/CatFinancial" target="_blank" ><img  src="{!$Resource.RD_YouTubeicon_M}" height="35px" width="35px"/></a></li>
+            </apex:outputPanel>
+
+   </ul>    
+  </p>
+  </div>
+  </div>
+  </div>
+  </div>
+  
+  </div>
+</body>
+</html>
+</apex:component>

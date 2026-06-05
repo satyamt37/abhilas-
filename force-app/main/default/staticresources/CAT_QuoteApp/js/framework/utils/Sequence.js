@@ -1,0 +1,1 @@
+define(function(){return{sequences:{},next:function(a){var b=this.sequences[a];return null==b&&(b=0),b++,this.sequences[a]=b,b},reset:function(a,b){$.isNull(b)?this.sequences[a]=0:this.sequences[a]=b},clear:function(a){delete this.sequences[a]}}});

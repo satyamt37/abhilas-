@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Aged_Vessel_Surcharge__c</fullName>
+    <formula>IF(ISPICKVAL(Aged_Vessel_26_29_Yrs_Old__c, &quot;Yes&quot;),
+	IF(IF(Aged_Vessel_Rate_Override__c = 0, Insured_Value__c * Participant_Policy_Coverage__r.Rates__r.Rate_Book__r.Aged_Vessel_26_29Yrs__c, Insured_Value__c * Aged_Vessel_Rate_Override__c) &lt; 500 &amp;&amp; Apply_Minimum_Premium__c = TRUE,
+		500,
+		IF(Aged_Vessel_Rate_Override__c = 0,
+			Insured_Value__c * Participant_Policy_Coverage__r.Rates__r.Rate_Book__r.Aged_Vessel_26_29Yrs__c,
+			Insured_Value__c * Aged_Vessel_Rate_Override__c
+		)
+	),
+	IF(ISPICKVAL(Aged_Vessel_30Yrs_Above_Yrs_Old__c, &quot;Yes&quot;),
+		IF(IF(Aged_Vessel_Rate_Override__c = 0, Insured_Value__c * Participant_Policy_Coverage__r.Rates__r.Rate_Book__r.Aged_Vessel_30Yrs__c, Insured_Value__c * Aged_Vessel_Rate_Override__c) &lt; 500 &amp;&amp; Apply_Minimum_Premium__c = TRUE,
+			500,
+			IF(Aged_Vessel_Rate_Override__c = 0,
+				Insured_Value__c * Participant_Policy_Coverage__r.Rates__r.Rate_Book__r.Aged_Vessel_30Yrs__c,
+				Insured_Value__c * Aged_Vessel_Rate_Override__c)
+			),
+		0
+	)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Aged Vessel Surcharge</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

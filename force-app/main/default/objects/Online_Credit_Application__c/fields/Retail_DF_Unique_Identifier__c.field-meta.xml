@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Retail_DF_Unique_Identifier__c</fullName>
+    <description>Retail Dodd Frank Unique Identifier Field</description>
+    <externalId>false</externalId>
+    <formula>IF(
+    AND(
+        OCA_Locale__c = &apos;en_US&apos;,
+        OR(
+            RecordType.Name= &apos;OCA Dual Record Type&apos;,
+            RecordType.Name= &apos;OCA Retail Record Type&apos;
+        )
+    ),
+    &apos;5493000DKUX0M5ZSZO34&apos; &amp; RIGHT(Name, LEN(Name) - LEN(&apos;OCA-&apos;)),
+    &apos;&apos;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Retail DF Unique Identifier</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

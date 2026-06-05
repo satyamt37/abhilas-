@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Terms_Accepted__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+AND(
+ISBLANK(TEXT(Authorize_Application_Sharing__c)),
+ISBLANK(TEXT(Dealer_T_Cs_Agreement__c))
+),
+&quot;&quot;,
+IF(
+AND(
+TEXT(Authorize_Application_Sharing__c) = &quot;Yes&quot;,
+TEXT(Dealer_T_Cs_Agreement__c) = &quot;Yes&quot;
+),
+&quot;Yes&quot;,
+&quot;No&quot;
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Dealer Terms Accepted</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

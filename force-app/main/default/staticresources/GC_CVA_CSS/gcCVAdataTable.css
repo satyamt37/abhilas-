@@ -1,0 +1,223 @@
+/* fix cellAttributes: {alignment: 'right'} issue caused by app css */
+th .slds-grid_align-end div, td .slds-grid_align-end div {
+	text-align: right;
+}
+
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-icon.slds-icon-utility-none {
+	display: none;
+}
+	
+.contract-detail-data .cGC_CC_DataTable.data-table-custom thead lightning-icon.slds-icon-utility-none {
+	border: var(--lwc-borderWidthThin,1px) solid var(--slds-g-color-border-base-1, var(--lwc-colorBorderPrimary,rgb(201, 201, 201)));
+	background-color: white;
+	margin: 0 auto;
+	display: block;
+	height: 1rem;
+	width: 1rem;
+	border-radius: 0;
+	position: relative;
+}
+
+.contract-detail-data .cGC_CC_DataTable.data-table-custom thead lightning-icon.slds-icon-utility-none, 
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button, 
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button_is-checked, 
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button_is-disabled 
+{
+	--sds-c-checkbox-toggle-color-background-checked: #FFCC00;
+	--sds-c-checkbox-toggle-color-border-checked: #FFCC00;
+	--sds-c-checkbox-toggle-color-background-checked-hover: #FFCC00;
+	--sds-c-checkbox-toggle-color-border-checked-hover: #FFCC00;
+    --slds-c-checkbox-toggle-color-background-checked-focus: #FFCC00;
+    --slds-c-checkbox-toggle-color-border-checked: #FFCC00;
+    --slds-c-checkbox-toggle-color-border-checked-focus: #FFCC00;
+    --slds-c-checkbox-toggle-mark-color-foreground: black;
+}
+
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button, 
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button_is-checked, 
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button_is-disabled 
+{
+	height: 1rem;
+	width: 1rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: var(--lwc-borderWidthThin,1px) solid var(--slds-g-color-border-base-4, var(--lwc-buttonColorBorderPrimary,rgb(204, 204, 204)));
+	border-radius: 0;
+	color: var(--slds-g-color-brand-base-30, var(--lwc-colorBrandDarker,#004466));
+	cursor: pointer;
+	position: relative;
+}
+
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button_is-checked, 
+.contract-detail-data .cGC_CC_DataTable.data-table-custom thead lightning-icon.slds-icon-utility-none.slds-checkbox-button_is-checked, 
+.contract-detail-data .cGC_CC_DataTable.data-table-custom thead lightning-icon.slds-icon-utility-none.slds-checkbox-button_is-minus {
+	background-color: var(--sds-c-checkbox-toggle-color-background-checked, var(--lwc-brandAccessible,rgb(0, 102, 153)));
+	border-color: var(--sds-c-checkbox-toggle-color-border-checked, var(--lwc-brandAccessible,rgb(0, 102, 153)));
+}
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button_is-checked::after, 
+.contract-detail-data .cGC_CC_DataTable.data-table-custom thead lightning-icon.slds-icon-utility-none.slds-checkbox-button_is-checked::after{
+    --slds-c-checkbox-toggle-switch-color-background: transparent;
+    --slds-c-checkbox-toggle-radius-border: 0;
+    content: ' ';
+    position: absolute;
+    top: 0.2rem;
+    left: 0.3rem;
+    height: 0.5rem;
+    width: 0.27rem;
+    border-bottom-width: var(--lwc-borderWidthThick,2px);
+    border-bottom-style: solid;
+    border-bottom-color: var(--slds-c-checkbox-toggle-mark-color-foreground, var(--sds-c-checkbox-toggle-mark-color-foreground, var(--slds-g-color-neutral-base-100, var(--lwc-colorBorderToggleChecked,rgb(255, 255, 255)))));
+    border-right-width: var(--lwc-borderWidthThick,2px);
+    border-right-style: solid;
+    border-right-color: var(--slds-c-checkbox-toggle-mark-color-foreground, var(--sds-c-checkbox-toggle-mark-color-foreground, var(--slds-g-color-neutral-base-100, var(--lwc-colorBorderToggleChecked,rgb(255, 255, 255)))));
+    transform: rotate(45deg);
+}
+.contract-detail-data .cGC_CC_DataTable.data-table-custom thead lightning-icon.slds-icon-utility-none.slds-checkbox-button_is-minus::after{
+    content: ' ';
+    text-align: center;
+    position: absolute;
+    top: calc(50% - 1px);
+    left: 3px;
+    width: calc(100% - 6px);
+    border-top: 3px solid;
+}
+
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button_is-disabled{
+	background-color: #eeeeee;
+	cursor: default !important;
+	pointer-events: none;
+}
+
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button > button.slds-button_icon-border-filled,
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button_is-checked > button.slds-button_icon-border-filled,
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button_is-disabled > button.slds-button_icon-border-filled
+{
+	background: transparent;
+	border: 0 none;
+	box-shadow: none !important;
+	width: auto;
+}
+
+.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button_is-disabled * {
+	cursor: default !important;
+	pointer-events: none;
+}
+
+.contract-detail-data .cGC_CC_DataTable .slds-table_bordered th .slds-truncate{
+	white-space: nowrap !important;
+}
+
+.cva-existing-quotes .slds-button_icon.slds-button_icon-bare[name="clone"] svg {
+	--slds-c-icon-color-foreground: #1991EB;
+}
+
+/* css for mobile layout with two columns per line */
+
+@media only screen and (max-width: 768px) {
+
+	.cGC_CC_DataTable.data-table-custom .data-table-body {
+		border: 0 none;
+		box-shadow: none;
+	}
+
+	.cGC_CC_DataTable.data-table-custom .slds-table_header-fixed {
+		border: 0 none;
+	}
+
+	.cGC_CC_DataTable.data-table-custom .slds-table_header-fixed_container[lightning-datatable_table] > .slds-scrollable_y[lightning-datatable_table]::before {
+		display: none;
+	}
+
+	.cGC_CC_DataTable.data-table-custom .slds-table_header-fixed tbody tr {
+		border: 1px solid #dddbda !important;
+		border-top: 1px solid #dddbda !important;
+		margin-top: 1rem;
+	}
+
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table_stacked-horizontal th,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table--stacked-horizontal th,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table_stacked-horizontal td,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table--stacked-horizontal td {
+		display: inline-block;
+		min-width: 50%;
+		max-width: 100%;
+		width: auto;
+	}
+
+	/*
+	to force a column half width in mobile view, pass in this style for the column header : 
+		cellAttributes: {
+            class: 'slds-small-size'
+        }
+	*/
+
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table_stacked-horizontal th.slds-small-size,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table--stacked-horizontal th.slds-small-size,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table_stacked-horizontal td.slds-small-size,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table--stacked-horizontal td.slds-small-size {
+		display: inline-block;
+		min-width: 50%;
+		max-width: 50%;
+		width: 50%;
+	}
+
+	/*
+	to force a column full width in mobile view, pass in this style for the column header : 
+		cellAttributes: {
+            class: 'slds-large-size'
+        }
+	*/
+
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table_stacked-horizontal th.slds-large-size, 
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table--stacked-horizontal th.slds-large-size, 
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table_stacked-horizontal td.slds-large-size, 
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table--stacked-horizontal td.slds-large-size {
+		min-width: 100%;
+		max-width: 100%;
+		width: 100%;
+	}
+
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table_stacked-horizontal th:before,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table--stacked-horizontal th:before,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table_stacked-horizontal td:before,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table--stacked-horizontal td:before {
+		white-space:nowrap;
+		font-size: 10px;
+		letter-spacing: .0525rem;
+
+	}
+
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table_stacked-horizontal th span.slds-grid button.slds-button,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table--stacked-horizontal th span.slds-grid button.slds-button {
+		height: auto;
+		line-height: inherit;
+	}
+
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table_stacked-horizontal th span.slds-grid div,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table--stacked-horizontal th span.slds-grid div,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table_stacked-horizontal td span.slds-grid div,
+	.cGC_CC_DataTable.data-table-custom .slds-max-medium-table--stacked-horizontal td span.slds-grid div {
+		font-weight: 700;
+		text-align: left !important;
+		padding-bottom: 0.5rem;
+	}
+
+	.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button, 
+	.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button_is-checked, 
+	.contract-detail-data .cGC_CC_DataTable.data-table-custom lightning-button-icon[variant="border-filled"].slds-checkbox-button_is-disabled 
+	{
+		position: absolute;
+		display: inline-block;
+		left: 0;
+		margin: 0 var(--lwc-spacingSmall,0.75rem);
+	}
+
+	lightning-button-icon button[name="clone"]::before, lightning-button-icon button[name="pdf"]:enabled:before {
+		content: attr(title);
+		text-transform: none;
+		padding-right: 0.25rem;
+		font-weight: normal;
+	}
+
+}

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Virtual_Accounts_All</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>SOURCE__c</columns>
+    <columns>VAN__c</columns>
+    <columns>RR_CCID__c</columns>
+    <columns>Account_Status__c</columns>
+    <columns>Cat_Credit_Account_ID__c</columns>
+    <columns>RR_Loyalty_Account_ID__c</columns>
+    <columns>Email_to_send_Certificate__c</columns>
+    <columns>ACCOUNT.CREATED_DATE</columns>
+    <columns>PARENT_NAME</columns>
+    <columns>Program_Name__c</columns>
+    <columns>Prepaid_Credit_Amount__c</columns>
+    <columns>Effective_Start_Date__c</columns>
+    <columns>Credit_Expiration_Date__c</columns>
+    <columns>Available_Amount__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Virtual_Account_Type</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.CREATED_DATE</field>
+        <operation>greaterThan</operation>
+        <value>1/1/2023 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>Credit_Type__c</field>
+        <operation>equals</operation>
+        <value>Misc. Prepaids</value>
+    </filters>
+    <filters>
+        <field>GC_CA_Virtual_Account_Status__c</field>
+        <operation>contains</operation>
+        <value>Active,Expired</value>
+    </filters>
+    <filters>
+        <field>Account_Status__c</field>
+        <operation>contains</operation>
+        <value>ACTIVE,EXPIRED</value>
+    </filters>
+    <filters>
+        <field>Available_Amount__c</field>
+        <operation>equals</operation>
+        <value>USD 0</value>
+    </filters>
+    <label>Virtual Accounts (Misc. Prepaids)</label>
+</ListView>

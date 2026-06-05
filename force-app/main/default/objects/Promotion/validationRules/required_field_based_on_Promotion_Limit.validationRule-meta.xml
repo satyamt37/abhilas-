@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>required_field_based_on_Promotion_Limit</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(TEXT(Promotion_Limit_Type__c))),
+    OR(ISBLANK( Description ),ISBLANK( EndDate ),
+       ISBLANK( PointFactor ),ISBLANK( Dealer_Code__c),
+       NOT( IsPointsWithFactor )
+     )   
+)</errorConditionFormula>
+    <errorMessage>Description, End Date, Point Factor, Points With Factor and Dealer Code is Essential when
+&quot;LMP Process Flow to Call&quot; is having value</errorMessage>
+</ValidationRule>

@@ -1,0 +1,78 @@
+<template>
+  <!-- Progress stepper-->
+  <h2 class="bold-title slds-p-left_xx-small">{label.newCoverageRequest}</h2>
+  <div class="slds-grid slds-wrap">
+    <div style="width:29%">
+      <div class="insurance-stepper">
+        <div class="slds-progress slds-progress_vertical">
+          <ol class="slds-progress__list">
+            <template for:each={steps} for:item="step">
+              <li class={step.className} key={step.label}>
+                <div class="slds-progress__marker">
+                  <span class="step-count">{step.number}</span>
+                </div>
+                <div class="slds-grid slds-grid_align-end slds-wrap">
+                  <lightning-button variant="base" label={step.label} title={step.label} data-step={step.step}
+                    disabled={step.disabled} onclick={handleNavigationClick}>
+                  </lightning-button>
+                </div>
+              </li>
+            </template>
+          </ol>
+        </div>
+        <div class="slds-progress mobile-progress">
+          <div class="slds-grid">
+            <div class="slds-col slds-size_5-of-6">
+              <ol class="slds-progress__list">
+                <template for:each={steps} for:item="step">
+                  <li class={step.className} key={step.label}>
+                    <div class="slds-progress__marker">
+                      <span class="step-count">{step.number}</span>
+                    </div>
+                    <div class="slds-progress__item_content slds-grid  slds-grid_align-spread section-button">
+                      <lightning-button  variant="base" label={step.label} title={step.label} data-step={step.step}
+                        disabled={step.disabled} onclick={handleNavigationClick}>
+                      </lightning-button>
+                    </div>
+                  </li>
+                </template>
+              </ol>
+              <div class="progress-bar-wrapper">
+                <div class="slds-progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                  role="progressbar">
+                  <span class="slds-progress-bar__value" style={progressBar}></span>
+                </div>
+              </div>
+            </div>
+            <div class="slds-col slds-size_1-of-6">
+              <div class="mobile-spacer"></div>
+            </div>
+          </div>
+        </div>
+        <div class="stepper-button-list slds-m-top_xx-large">
+          <template for:each={sections} for:item="section">
+            <div key={section.label} class="slds-p-vertical_x-small">
+              <lightning-button key={section.label} variant="brand-outline" label={section.label} title={section.label}
+                data-step={section.step} data-section={section.section} onclick={handleNavigationClick}
+                disabled={isDisabled}>
+              </lightning-button>
+              <div key={section.label}></div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+    <div class="responsive-div">
+      <template if:true={requestLoaded}>
+        <template if:true={isCustomerInformationVisible}>
+          <c-gc-_-ins-_-customer-information onnext={handleNext} onprevious={handlePrev}
+            request={requestData}></c-gc-_-ins-_-customer-information>
+        </template>
+        <template if:true={isEquipmentCoverageVisible}>
+          <c-gc-_ins-_-equipment-coverage request={requestData} oncoveragechange={handleCoverageChange}
+            onprev={handlePrev} onsave={handleSave}></c-gc-_ins-_-equipment-coverage>
+        </template>
+      </template>
+    </div>
+  </div>
+</template>

@@ -1,0 +1,319 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    1/28/19
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 1/28/19     	dbacher 
+ - 12/16/20		DKhamele		User story:#5814, Changes:Changed alignment of footer buttons to right align              
+ - 1/27/21		bradsma			User story:$5850, Changes:Commented out Create Customer/Save page (helper)
+ - 2/5/21		bradsma			User story:$5851, Changes:Added previous section event
+ - 2/25/21 		bradsma			User story:#7105, Changes: added edit address modal and close event
+-->
+<aura:component
+  description="MQA_QApp"
+  implements="forceCommunity:availableForAllPageTypes"
+  access="global"
+  controller="TA_MQA_QAppController"
+>
+  <aura:attribute name="finalQuoteId" type="String" />
+  <aura:attribute name="showContactUs" type="Boolean" default="true" />
+  <aura:attribute name="progressTitle" type="String" />
+  <aura:attribute name="progressStepper" type="List" default="[]" />
+  <aura:attribute name="progressPercentage" type="Integer" default="0" />
+  <aura:attribute name="currentStep" type="String" />
+  <aura:attribute name="currentIndex" type="Integer" default="0" />
+  <aura:attribute name="totalSteps" type="Integer" default="0" />
+  <aura:attribute name="savingForm" type="Boolean" default="false" /> 
+	<aura:attribute name="regulatedValue" type="String" />
+     <aura:handler name="regulatedValueChange" event="c:regulatedValueChangeEvent" action="{!c.handleregulatedValueChangeEvent}"/>
+  <aura:attribute
+    name="userType"
+    type="String"
+    description="User type of the current running user"
+  />
+
+  <aura:attribute
+    name="showQuoteTemplateModal"
+    type="Boolean"
+    default="false"
+    access="private"
+  />
+  <aura:attribute
+    name="selectedTemplate"
+    type="String"
+    default=""
+    access="private"
+  />
+  <aura:attribute name="templateOptions" type="List" access="private" />
+
+  <aura:attribute name="formSettings" type="Object" />
+  <aura:attribute name="countrySettings" type="TA_Country__c" />
+  <aura:attribute
+    name="quoteWrapper"
+    type="Object"
+    description="Wrapper object for Opp or Quote Template"
+    default="{}"
+  />
+  <aura:attribute name="dealerAccounts" type="List" default="[]" />
+  <aura:attribute name="quoteInputSettings" type="Object" />
+  <aura:attribute name="quoteResultFinancialProductsconfig" type="Object" />
+	<!--ALm3289 SP-->
+  <aura:attribute name="merchandisePrograms" type="List" default="[]" />
+  <aura:attribute name="quoteResultOutputs" type="List" default="[]" />
+  <aura:attribute
+    name="quoteResultFinancialProducts"
+    type="List"
+    default="[]"
+  />
+  <aura:attribute name="utilityComponent" type="Object" access="global" />
+  <aura:attribute
+    name="newAccount"
+    type="Account"
+    default="{ 'sobjectType' : 'Account' }"
+  />
+  <aura:attribute name="accountInputs" type="List" default="[]" />
+  <aura:attribute name="quoteDetailsData" type="List" default="[]" />
+  <aura:attribute name="quoteSelections" type="List" default="[]" />
+  <aura:attribute name="showEmailForm" type="Boolean" default="false" />
+  <aura:attribute name="oppId" type="string" />
+  <aura:attribute name="thelink" type="String" />
+  <aura:attribute name="template" type="String" />
+  <ltng:require
+    scripts="{!$Resource.GC_UtilityJs}"
+    afterScriptsLoaded="{!c.init}"
+  />
+
+  <aura:handler
+    name="cancelSection"
+    event="c:GC_CC_Progress_Stepper_Events"
+    action="{!c.cancelSection}"
+  />
+  <aura:handler
+    name="nextSection"
+    event="c:GC_CC_Progress_Stepper_Events"
+    action="{!c.nextSection}"
+  />
+  <aura:handler
+    name="previousSection"
+    event="c:GC_CC_Progress_Stepper_Events"
+    action="{!c.previousSection}"
+  />
+  <aura:handler
+    name="calculateQuoteResult"
+    event="c:GC_CC_Progress_Stepper_Events"
+    action="{!c.calculateQuote}"
+  />
+  <aura:handler
+    name="jumpToSection"
+    event="c:GC_CC_Progress_Stepper_Events"
+    action="{!c.jumpToSection}"
+  />
+  <aura:handler
+    name="getQuoteSelections"
+    event="c:GC_CC_DataTableSaveRowsEvent"
+    action="{!c.getQuoteSelections}"
+  />
+  <aura:handler
+    name="getAccountId"
+    event="c:GC_CC_AccountSaveEvent"
+    action="{!c.accountSelectedCreated}"
+  />
+  <aura:handler
+    name="saveToTemplate"
+    event="c:GC_CC_TemplateSaveEvent"
+    action="{!c.saveToTemplate}"
+  />
+
+  <aura:handler
+    name="sendQuoteEmail"
+    event="c:MQA_ModalEvent"
+    action="{!c.sendQuoteEmail}"
+  />
+    
+    <!--  === Added by Michael Bradshaw for #7105 == -->
+    <aura:attribute name="accountId" type="string" />
+    <aura:handler name="addressModalClose" event="c:MQA_AddressModal_CloseEvent" action="{!c.handleAddressModalClose}"/>
+    <aura:attribute name="showAddressModal" type="Boolean" default="false" />
+<aura:registerEvent name="getfinalQuoteId" type="c:GC_CC_AccountSaveEvent"/>
+    <aura:attribute name="isTemplate" type="boolean" default = "false" />
+
+  <lightning:notificationsLibrary aura:id="notifLib" />
+  <div class="cGC_OCA">
+    
+    <c:GC_CC_Progress_Stepper
+      progressStatus=""
+      currentStep="{!v.currentStep}"
+      currentIndex="{!v.currentIndex}"                      
+      progressStepper="{!v.progressStepper}"
+      progressPercentage="{!v.progressPercentage}"
+      showContactUs="{!v.showContactUs}"
+    >
+      <div class="stepper-list">
+        <aura:iteration items="{!v.progressStepper}" var="obj" indexVar="index">
+          <aura:if
+            isTrue="{!and(equals(index, v.currentIndex), equals(obj.component, 'MQA_QApp_QuoteDetails'))}"
+          >
+            <div class="right-column">
+                <aura:if isTrue="{!!v.isTemplate}">
+            <h1 class="slds-text-heading_large slds-p-bottom_xx-large top-heading">{!$Label.c.MQA_Quote_Detail_Title}</h1>
+                </aura:if>
+			<aura:if isTrue="{!v.isTemplate}">
+            <h1 class="slds-text-heading_large slds-p-bottom_xx-large top-heading">{!$Label.c.MQA_Template_Details}</h1>
+                </aura:if> 
+            <c:MQA_QApp_QuoteDetails
+              quoteWrapper="{!v.quoteWrapper}"
+              userType="{!v.userType}"
+              dealerAccounts="{!v.dealerAccounts}"
+              quoteInputSettings="{!v.quoteInputSettings}"
+                                     regulatedValue = "{!v.regulatedValue}"
+                                     userCountryCode="{!v.countrySettings.Country_Code__c}"
+            /> 
+            </div>
+          </aura:if>
+          <aura:if
+            isTrue="{!and(equals(index, v.currentIndex),equals(obj.component,'MQA_QApp_Equipment'))}"
+          >
+          
+            <div class="right-column">
+            <h1 class="slds-text-heading_large slds-p-bottom_xx-large top-heading">{!$Label.c.MQA_Equipment_Title}</h1>
+            <!--ALM3289 merchandiseProgramList
+merchandiseProgramList="{!v.merchandisePrograms}"
+  //US12740            
+-->
+                <c:MQA_QApp_Equipment
+              quoteWrapper="{!v.quoteWrapper}"
+              equipmentList="{!v.quoteWrapper.products}"
+              merchandiseProgramList="{!v.quoteWrapper.merchandisePrograms}"
+        		quoteInputSettings = "{!v.quoteInputSettings}"
+              userCountryCode="{!v.countrySettings.Country_Code__c}"
+              vmtFunction="{!v.quoteInputSettings.VMTFunction}"
+              fmpFunction="{!v.quoteInputSettings.FMPFunction}"
+              savingForm="{!v.savingForm}"
+            />
+              </div>
+          </aura:if>
+          <aura:if
+            isTrue="{!and(equals(index, v.currentIndex),equals(obj.component,'MQA_QApp_FinancialDetails'))}"
+          >
+              <div class="right-column">
+              <h1 class="slds-text-heading_large slds-p-bottom_xx-large top-heading">{!$Label.c.MQA_Financial_Detail_Title}</h1>
+            <c:MQA_QApp_FinancialDetails
+              quoteInputSettings="{!v.quoteInputSettings}"
+              quoteWrapper="{!v.quoteWrapper}"
+            />
+              </div>
+          </aura:if>
+          <aura:if
+            isTrue="{!and(equals(index, v.currentIndex),equals(obj.component,'MQA_QApp_QuoteResult'))}"
+          >
+  
+                  <aura:if isTrue="{!!v.isTemplate}">
+                        <h1 class="slds-text-heading_large slds-p-bottom_xx-large top-heading">{!$Label.c.MQA_Quote_Result_Title}</h1>
+                </aura:if>
+			<aura:if isTrue="{!v.isTemplate}">
+            <h1 class="slds-text-heading_large slds-p-bottom_xx-large top-heading">{!$Label.c.MQA_Template_Result_Title}</h1>
+                </aura:if>
+
+              
+              
+              <c:MQA_QApp_QuoteResult
+              quoteWrapper="{!v.quoteWrapper}"
+              quoteInputSettings="{!v.quoteInputSettings}"
+              quoteDetailsData="{!v.quoteDetailsData}"
+              quoteSelections="{!v.quoteSelections}"
+              quoteResultOutputs="{!v.quoteResultOutputs}"
+              quoteResultFinancialProducts="{!v.quoteResultFinancialProducts}"
+              quoteResultFinancialProductsconfig="{!v.quoteResultFinancialProductsconfig}"
+			  regulatedValue = "{!v.regulatedValue}"
+              userCountryCode="{!v.countrySettings.Country_Code__c}"
+              savingForm="{!v.savingForm}"
+            />
+          </aura:if>
+          <!-- === Removed by Michael Bradshaw as part of #5950
+      <aura:if isTrue="{!and(equals(index, v.currentIndex),equals(obj.component,'MQA_QApp_SelectCreateAccounts'))}">
+      <c:MQA_QApp_SelectCreateAccounts dealerAccountId="{!v.quoteWrapper.dealerId}" existingAccountId="{!v.quoteWrapper.accountId}" savingForm="{!v.savingForm}"/>
+     </aura:if> === -->
+        </aura:iteration>
+      </div>
+    </c:GC_CC_Progress_Stepper>
+
+    <aura:if isTrue="{!v.savingForm}">
+      <lightning:spinner
+        tabindex="-2"
+        alternativeText="Loading"
+        size="x-large"
+      />
+    </aura:if>
+
+    <aura:if isTrue="{!v.showQuoteTemplateModal}">
+      <section
+        role="dialog"
+        tabindex="-1"
+        aria-labelledby="modal-heading-01"
+        aria-modal="true"
+        aria-describedby="modal-content-id-1"
+        class="slds-modal slds-fade-in-open"
+      >
+        <div class="slds-modal__container">
+          <header class="slds-modal__header">
+            <h2
+              id="modal-heading-01"
+              class="slds-text-heading_medium slds-hyphenate"
+            >
+              {!$Label.c.MQA_CreateNewQuote}
+            </h2>
+          </header>
+          <div
+            class="slds-modal__content slds-p-around_medium"
+            id="modal-content-id-1"
+          >
+            <lightning:radioGroup
+              name="quotetype"
+              label="{!$Label.c.MQA_QuoteType}"
+              value="{!v.selectedTemplate}"
+              placeholder="{!$Label.c.MQA_SelectTemlate}"
+              options="{! v.templateOptions }"
+            />
+          </div>
+          <footer class="slds-modal__footer">
+              <lightning:button
+                variant="Brand-outline"
+                label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+                onclick="{! c.cancelModal }"
+              />
+              <lightning:button
+                variant="brand"
+                label="{!$Label.c.MQA_Start}"
+                onclick="{! c.startQuote }"
+              />
+          </footer>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+
+    <!-- Changes by Michael Bradshaw for #7105 -->
+    <!-- New Address Modal -->
+      <c:MQA_EditAddressModal
+                              Show_State= "{!v.quoteInputSettings.CSHideState == Null }"
+                              showModal="{!v.showAddressModal}"
+                              accountId="{!v.accountId}"
+                              opportunityId="{!v.oppId}"
+                              aura:id="editAddressModalComponent"
+                              />
+      
+    <c:MQA_SendQuoteModal
+      aura:id="sendquotecmp"
+      showModal="{!v.showEmailForm}"
+      opportunityId="{!v.oppId}"
+      link="{!v.thelink}"
+    />
+  </div>
+  <c:MQA_QApp_Common_Functions aura:id="utilityComponent" />
+</aura:component>

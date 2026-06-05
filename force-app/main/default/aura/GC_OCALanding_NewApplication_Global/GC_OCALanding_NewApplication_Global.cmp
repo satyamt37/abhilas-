@@ -1,0 +1,52 @@
+<aura:component description="GC_OCALanding_NewApplication_Global" access="global" controller="GC_OCALandingController" >
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+    
+    <aura:attribute name="buttonLabel" type="String" default="APPLY Now"/>
+    <aura:attribute name="buttonURL" type="String" default="/gc-selfregistration"/>
+    
+    <aura:attribute name="locale" type="String" access="private"/>
+    <aura:attribute name="isMXLocale" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="contentTileData" type="Object[]" access="private"/>
+    <aura:attribute name="closeModal" type="Boolean" default="false" access="private"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <div class="slds-align_absolute-center slds-p-bottom_medium slds-p-horizontal_xx-large">
+        <h2 class="slds-text-heading_medium slds-text-align_center">{!$Label.c.GC_NewApplicationTagline}</h2>
+    </div>
+    
+    <div class="slds-p-vertical--medium">
+        <c:GC_CC_ContentTiles contentTileData="{!v.contentTileData}"/>
+    </div>
+    
+    <div class="slds-align_absolute-center slds-p-vertical_small slds-p-horizontal_xx-large">
+        <h4 class="slds-text-heading_small slds-text-align_center">{!$Label.c.GC_ApplicationCompleteTime}</h4>
+    </div>
+    <div class="slds-align_absolute-center slds-p-around_small">
+        <lightning:button label="{!v.buttonLabel}" variant="brand" class="large" onclick="{!c.openModal}"/>
+    </div>
+    <!--Added by Rohit For CAT Card-->
+    <!--<c:gc_CA_CatCardPromotional/>-->
+    <!--<a href="{PromoURL_RevolvingCard}" target="_blank" class="imageAnchor"> -->
+    <aura:if isTrue="{!v.isMXLocale == false}">
+    <div class="imageAnchor">
+        <img src="{!$Resource.Cat_Card}" class="cardShadow"/>
+    </div>
+    </aura:if>
+    <!--</a>-->
+    <!--End-->
+    
+    
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="{! 'slds-modal ' + if(v.closeModal, 'slds-fade-in-open','')}">
+        <div class="slds-modal__container">
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <lightning:formattedRichText value="{!$Label.c.GC_GC_OCA_Privacy_Disclaimer}"/>				
+            </div>
+            <footer class="slds-modal__footer">
+                <lightning:button label="{!$Label.c.GC_OCA_Privacy_Disagree}" class="slds-button " onclick="{!c.closeModal}"/>
+                <lightning:button label="{!$Label.c.GC_GC_OCA_Privacy_Agree}" variant="brand" class="slds-button slds-button_brand" onclick="{!c.navigate}" value="{!v.buttonURL}"/>
+            </footer>
+        </div>
+    </section>
+    <div class="{! 'slds-backdrop ' + if(v.closeModal, 'slds-backdrop_open','')}"></div>
+</aura:component>

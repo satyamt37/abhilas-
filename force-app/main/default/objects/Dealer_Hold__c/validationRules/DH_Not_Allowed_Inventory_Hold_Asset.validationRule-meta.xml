@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DH_Not_Allowed_Inventory_Hold_Asset</fullName>
+    <active>true</active>
+    <description>Dealer hold is not allowed on Inventory Hold Asset.</description>
+    <errorConditionFormula>ISNEW() &amp;&amp; ISPICKVAL(Asset__r.RM_Asset_Status__c, &apos;Inventory Hold&apos;)</errorConditionFormula>
+    <errorDisplayField>Asset__c</errorDisplayField>
+    <errorMessage>Not allowed to create Dealer Hold for an Inventory Hold Asset.</errorMessage>
+</ValidationRule>

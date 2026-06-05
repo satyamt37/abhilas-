@@ -1,0 +1,473 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    15 JAN 2023
+ - @group 
+ -
+ - @description
+ - This Component is used for Rewards Summary Dashboard  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 15 JAN 2023     CAT FI Perficient(Sean Begna)          Initial Creation 
+ -->
+ <template>
+    <template if:false={showChild}>
+        <template if:true={RRSummaryPage}>
+            <div class="container">
+                <lightning-layout class="layout-up" multiple-rows>
+                    <template if:false={isCVREnabled}>
+                        <template if:false={isSpinner} for:each={summaryData} for:item="summary">
+                            <lightning-layout-item key={summary.label} padding="around-small">
+                                <div class={summary.outerBoxClass}>
+                                    <span class="summary-text">{summary.label}</span>
+                                    <div>{summary.subHeader}</div>
+                                    <lightning-helptext content={summary.body} style="float: right; margin-top:auto"></lightning-helptext>
+                                    <div class="inner-box slds-box slds-text-align_center"> 
+                            
+                                        <!-- [SB] Keeping this here just in case BAs want it back
+                                            <lightning-button-icon
+                                                icon-name="utility:info"
+                                                variant="bare"
+                                                size="large"
+                                                onclick={openPopover}
+                                                data-label={summary.label}>
+                                            </lightning-button-icon>
+                                        -->
+                                    <span class={summary.amountTextClass}>{summary.amount}</span>
+                                        <div style="margin-top: -6px; text-transform:uppercase; font-weight: bold;">{summary.underLabel}</div>
+                                        <div class="make-uppercase" style="margin-top: 5px; font-weight: bold;">
+                                            <a onclick={summary.handleClick}>{summary.link}</a>
+                                        </div>
+                                    </div> 
+                                        
+                                    <!-- TODO: Convert this popover to generic component -->
+                                    <!-- [SB] Keeping this here just in case BAs want it back
+                                    <div if:true={summary.showPopover} style={sectionStyle}>
+                                        <section class={sectionClass} role="dialog">
+                                            <button class="slds-button slds-button_icon slds-button_icon-small slds-float_right slds-popover__close" title="Close dialog" onclick={closePopover}>
+                                                <lightning-icon icon-name="utility:close" alternative-text="Close" title="Close" size="small" variant={iconVariant}></lightning-icon>
+                                            </button>
+                                            <header class="slds-popover__header" if:true={showHeader}>
+                                                <div class="slds-media slds-media_center slds-has-flexi-truncate">
+                                                    <div class="slds-media__figure" if:true={showIcon}>
+                                                        <span class="slds-icon_container slds-icon-utility-error">
+                                                            <lightning-icon icon-name={iconName} alternative-text="Error" title="Error" size="small" variant={iconVariant}></lightning-icon>
+                                                        </span>
+                                                    </div>
+                                                    <div class="slds-media__body">
+                                                        <h2 class="slds-truncate slds-text-heading_small">{summary.header}</h2>
+                                                        </div>
+                                                    </div>
+                                            </header>
+                                            <div class="slds-popover__body">
+                                                <p>{summary.body}</p>
+                                            </div>
+                                            <footer class="slds-popover__footer" if:true={showFooter}>
+                                                <p>{summary.footer}</p>
+                                            </footer>
+                                        </section>
+                                    </div>
+                                    -->
+                                </div>
+                            </lightning-layout-item> 
+                        </template>
+                    </template>
+                    <template if:true={isCVREnabled}>
+                        <template if:false={isSpinner} for:each={summaryTierData} for:item="summary">
+                            <div class="slds-grid slds-wrap" key={summary.label}>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-p-around_small">
+                                    <div class="outerRewards-box2">
+                                        <div class="upperBox">
+                                            <div class="helptext" style="height: 18px;">
+                                                 <template lwc:if={summary.isCatCreditsBalance}>
+                                                  <lightning-helptext content={summary.body}></lightning-helptext> 
+                                                 </template>
+                                            </div>
+                                                <lightning-formatted-rich-text
+                                                    class="summary-text-noupercase"
+                                                    value={summary.label}>
+                                                </lightning-formatted-rich-text>
+
+                                                <template lwc:if={summary.isCatCreditsBalance}>
+                                                    <div class="wrapper">{summary.subHeader}</div>
+                                                </template>
+                                                
+                                                <template lwc:if={summary.IsBarVisible}>
+                                                    <div class="slds-grid">
+                                                    <div class="slds-grid slds-gutters">
+                                                        <div class="slds-col slds-size_1-of-3 slds-p-bottom_small header-tier-icon">
+                                                        <template lwc:if={summary.isbronze}>
+                                                            <span><img src={tierImages.bronzeNlTierPng} class="tier-icon" /></span>
+                                                        </template>
+                                                        <template lwc:if={summary.issilver}>
+                                                            <span><img src={tierImages.silverNlTierPng} class="tier-icon" /></span>
+                                                        </template>
+                                                        <template lwc:if={summary.isgold}>
+                                                            <span><img src={tierImages.goldNlTierPng} class="tier-icon" /></span>
+                                                        </template>
+                                                        <template lwc:if={summary.isplatinum}>
+                                                            <span><img src={tierImages.platinumNlTierPng} class="tier-icon" /></span>
+                                                        </template>
+                                                        </div>
+                                                        <div class="slds-col slds-size_2-of-3 slds-p-around_x-small">
+                                                        <div class="summaryTier-text slds-is-absolute center-text slds-p-left_none blacktier-text">
+                                                            {summary.subHeader}
+                                                        </div>
+                                                        </div>
+
+                                                    </div>
+                                                    </div>
+                                                    <div class="slds-progress-bar bar slds-p-top_x-small slds-p-bottom_x-small" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" role="progressbar" >
+                                                        <span class="slds-progress-bar bar__track ">
+                                                                <span class="bar__fill" style={progressBarfill}></span>
+                                                                <span class="label-left">{labelsRR.ProgramSummaryCurrencyHelpText}{summary.currentTierSpend}</span>
+                                                             
+                                                            <template if:false={isMaxTier}>
+                                                               <span class="label-right">{labelsRR.ProgramSummaryCurrencyHelpText}{summary.toNextTierSpend}</span>
+                                                            </template>
+                                                        </span>
+                                                    </div>
+                                                </template>
+                                                <div class="inner slds-box">
+                                            <template lwc:if={summary.isMaxTier}>
+                                            </template>
+                                            <template lwc:if={summary.isManagedTier}>
+                                                <div class="summary-text-noupercase slds-p-top_xx-large">{summary.managelabel}</div>
+                                            </template>
+                                            
+                                            <template lwc:if={summary.isbronze}>
+                                                <div class="cta-container">
+                                                <div class="slds-grid">
+                                                    <div class="slds-grid slds-gutters">
+                                                    <div class="slds-col slds-size_2-of-3 next-tier-box"><span>
+                                                        <div class="threshold-line">
+                                                            <div><span class="label bold-text">{labelsRR.SPENDADITIONAL}</span></div>
+                                                            <div><span class="label">{labelsRR.ProgramSummaryCurrencyHelpText}{summary.nextThresholdSpend}</span></div>
+                                                            <div><span class="label bold-text uppercase">{labelsRR.GC_Or}</span></div>
+                                                            <div class="link-line">
+                                                            <span class="label">{labelsRR.OPENA}</span>
+                                                            <p><lightning-formatted-url value="https://mycatfinancial.com/s/gc-oca-tab"  label={labelsRR.CATCOMERCIAL} target="_blank" ></lightning-formatted-url></p>
+                                                        </div>   
+                                                        </div>
+                                                    </span></div>
+                                                        <div class="slds-col slds-size_1-of-3 next-tier-box">
+                                                            <div class="segment-label bold-text">{labelsRR.NEXT_TIER}</div>
+                                                            <span>
+                                                            <img src={tierImages.silverTierPng} class="tier-icon">
+                                                            <div class="segment-label bold-text blacktier-text">{labelsRR.TierSilverName}</div>
+                                                            </span>
+                                                        </div>
+                                                        </div>
+                                                </div>
+                                            </div>
+                                            </template>
+                                            <template lwc:if={summary.issilver}>
+                                                <div class="cta-container">
+                                                <div class="slds-grid">
+                                                    <div class="slds-grid slds-gutters">
+                                                    <div class="slds-col slds-size_2-of-3 next-tier-box"><span>
+                                                        <div class="threshold-line">
+                                                            <div><span class="label bold-text">{labelsRR.SPENDADITIONAL}</span></div>
+                                                            <div><span class="label">{labelsRR.ProgramSummaryCurrencyHelpText}{summary.nextThresholdSpend}</span></div>
+                                                            <div><span class="label bold-text uppercase">{labelsRR.GC_Or}</span></div>
+                                                            <div><span class="label ">{labelsRR.BUY1NEW}</span></div>
+                                                        </div>
+                                                    </span></div>
+                                                        <div class="slds-col slds-size_1-of-3 next-tier-box">
+                                                            <div class="segment-label bold-text">{labelsRR.NEXT_TIER}</div>
+                                                            <span>
+                                                            <img src={tierImages.goldTierPng} class="tier-icon">
+                                                            <div class="segment-label bold-text blacktier-text">{labelsRR.TierGoldName}</div>
+                                                            </span>
+                                                        </div>
+                                                        </div>
+                                                </div>
+                                            </div>
+                                            </template>
+                                            <template lwc:if={summary.isgold}>
+                                                <div class="cta-container">
+                                                <div class="slds-grid">
+                                                    <div class="slds-grid slds-gutters">
+                                                        <div class="slds-col slds-size_2-of-3 next-tier-box">
+                                                            <span>
+                                                            <div class="threshold-line">
+                                                                <div><span class="label bold-text">{labelsRR.SPENDADITIONAL}</span></div>
+                                                                <div><span class="label">{labelsRR.ProgramSummaryCurrencyHelpText}{summary.nextThresholdSpend}</span></div>
+                                                                <div><span class="label bold-text uppercase">{labelsRR.GC_Or}</span></div>
+                                                                <div><span class="label ">{summary.currentPartsMachine}</span></div>
+                                                            </div>
+                                                            </span>
+                                                        </div>
+                                                        <div class="slds-col slds-size_1-of-3 next-tier-box">
+                                                            <div class="segment-label bold-text">{labelsRR.NEXT_TIER}</div>
+                                                            <span>
+                                                            <img src={tierImages.platinumTierPng} class="tier-icon">
+                                                            <div class="segment-label bold-text blacktier-text">{labelsRR.TierPlatinumName}</div>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            </template>
+                                            <template lwc:if={summary.isCatCreditsBalance}>
+                                                <div class="centered-container">
+                                                    <div class={summary.amountTextClass}>{summary.amount}</div>
+                                                    <div class="uppercase bold-text slds-p-bottom_medium">{summary.underLabel}</div>
+                                                    <div class="inner-box-tier">
+                                                        <!-- <div class="slds-grid inner "> -->
+                                                        <div class="slds-grid slds-gutters">
+                                                            <button class="slds-button slds-button_brand button_loyal slds-m-right_xxx-small" onclick={rr_detail_link}>{buttomlabel.GC_ViewDetails}</button>     
+                                                            <button class="slds-button slds-button_brand button_loyal slds-m-left_xxx-small" onclick={rr_button_link}>{buttomlabel.GC_RR_Login_Register_Btn}</button>
+                                                        </div>
+                                                        <!-- </div> -->
+                                                    </div>
+                                                </div>
+                                            </template>
+                                            
+                                        </div> 
+                                            </div>
+                                        
+                                    </div>
+                            </div> 
+                            </div>
+                        </template>
+                        <template if:false={isSpinner}>
+                        <template if:false={isAustraliaCountry}> 
+                            <template if:true={isManagedTier}>
+                                    <div class="slds-p-left_medium">
+                                        <div class="tier-text-banner" role="note" aria-label="Tier information for managed accounts">
+                                            <p>
+                                                    <lightning-formatted-rich-text
+                                                        class="tier-text"
+                                                        value={labelsRR.MANAGETIER_TEXT1}>
+                                                    </lightning-formatted-rich-text>
+                                                </p>
+                                                <p>
+                                                <lightning-formatted-rich-text
+                                                    class="tier-text"
+                                                    value={labelsRR.MANAGETIER_TEXT2}>
+                                                </lightning-formatted-rich-text>
+                                                </p>
+                                        </div>
+                                    </div>
+                            </template>
+                            <template if:false={isManagedTier}>
+                                <span>
+                                    <span class="summary-text">{labelsRR.MEMBERSHIPTIER}</span>
+                                     <div class="slds-p-left_medium"><img  src={tierImages.tierTable}></div>
+                                </span>
+                            </template>
+                        </template>
+                            
+                        </template>     
+                    </template>
+                    
+                </lightning-layout>
+            </div>
+            <template if:false={isSpinner}>
+                    <template if:false ={isCVREnabled}>
+                        <template if:false ={pccBannerDisabled}>
+                            <lightning-layout class="slds-p-around_small layout-down" multiple-rows>
+                                <div class="slds-box parts-box2">
+                                    <div class="slds-grid slds-wrap slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1">
+                                        <!--<div class="slds-col slds-large-size_1-of-3 slds-medium-size_1-of-3 slds-small-size_1-of-3">-->
+                                        <div class="slds-col slds-large-size_3-of-12 slds-medium-size_3-of-12 slds-small-size_12-of-12">
+                                            <div>
+                                                <img src={imagesRR.redeem_cvr} class="cvr-icon">
+                                            </div>
+                                        </div>
+                                        <!-- <div class="slds-col slds-large-size_2-of-3 slds-medium-size_2-of-3 slds-small-size_2-of-3"> -->
+                                        <div class="slds-col slds-large-size_2-of-3 slds-medium-size_2-of-3 slds-small-size_3-of-3">
+                                            <div class="parts-label-text"><lightning-formatted-rich-text value={labelsRR.getCatPartsLabel}></lightning-formatted-rich-text></div>
+                                            <div class="parts-purchase-text"><lightning-formatted-rich-text value={labelsRR.partsPurchaseLabel}></lightning-formatted-rich-text></div>
+                                            <br>
+                                            <div class="buy-parts-button">
+                                                <button class="slds-button slds-button_brand button_stl" onclick={rr_button_link}>{labelsRR.login_register}</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-large-size_1-of-1 slds-medium-size_1-of-1 slds-small-size_1-of-1 slds-p-top_medium">
+                                    <!--<div class="cat-credits-underlabel governing-rule">{labelsRR.CatCreditsGoverningRuleLabel}</div>-->
+                                    <div class="cat-credits-underlabel governing-rule-cp">
+                                       <lightning-formatted-rich-text value={labelsRR.CatCreditsGoverningRuleLabel}></lightning-formatted-rich-text></div>
+                                    </div>
+                            </lightning-layout>
+                        </template>
+                    </template>
+                    <!--<template if:true ={isCVREnabled}>
+                        <lightning-layout class="slds-p-around_small layout-down" multiple-rows>
+                            <div class="slds-box credits-box">
+                                <div class="slds-grid slds-wrap slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1">
+                                    <div class="slds-col slds-large-size_3-of-12 slds-medium-size_3-of-12 slds-small-size_12-of-12">
+                                        <div>
+                                            <img src={imagesRR.redeem_cvr} class="cvr-icon">
+                                        </div>
+                                    </div>
+                                    <div class="slds-col slds-large-size_2-of-3 slds-medium-size_2-of-3 slds-small-size_3-of-3">
+                                        <div class="cat-credits uppercase-cp">
+                                            <lightning-formatted-rich-text value={labelsRR.catCreditsBoxLabel}></lightning-formatted-rich-text>
+                                        </div>
+                                        <div class="cat-credits-underlabel">
+                                            <lightning-formatted-rich-text value={labelsRR.catCreditsBoxUnderLabel}></lightning-formatted-rich-text>
+                                        </div>
+                                        <br>
+                                        <template if:false={isNAPage}>
+                                            <div class="find-dealer-button">
+                                                <button class="slds-button slds-button_brand button_stl" onclick={fd_button_link}>{labelsRR.findDealerLabel}</button>
+                                            </div>
+                                        </template>                                    
+                                    </div>
+                                </div>
+                            </div>
+                            <br><br><br><br>
+                            <div class="slds-col slds-large-size_1-of-1 slds-medium-size_1-of-1 slds-small-size_1-of-1">
+                                <div class="cat-credits-underlabel governing-rule-cp">
+                                <lightning-formatted-rich-text value={labelsRR.CatCreditsGoverningRuleLabel}></lightning-formatted-rich-text>
+                                </div>
+                            </div>
+                        </lightning-layout>
+                    </template>-->
+                </template>
+        </template>
+    </template>
+
+    <template if:true={RRErrorPage}>
+        <div class="container">
+            <lightning-layout>
+                <div style="border: 2px solid #DDDEDF; padding: 15px;">
+                    {labelsRR.Rewards_ErrorPage1}&nbsp;
+                    <a href={labelsRR.GetRewardedLink} style="color:#1991EB;">{labelsRR.cat_com_rewarded}</a>&nbsp;{labelsRR.Rewards_ErrorPage2}
+                </div>
+                
+            </lightning-layout>
+        </div>
+    </template>
+
+    <template if:true={RRMessagePage}> 
+        <div class="slds-box slds-text-heading_small">
+            <p>{AutoRedeemptionMsg}</p>
+        </div>
+    </template>
+
+    <template if:true={RRTilePage}>
+        <div class="container" style="margin-bottom: 0px;">
+            <lightning-layout>
+                <!-- No Account Labels -->
+                <span class="">
+
+                    <div>
+                        <div style="font-weight: bold; font-size: 16px; display: inline-block;">{labelsRR.program_overview}</div>
+                        <div style="display: inline-block; float: right;">
+                        <!--    <button class="slds-button slds-button_brand slds-col slds-size_1-of-1 slds-m-left_xx-small button_stl" style="height: 25px; font-size: 12px; vertical-align: baseline;">{labelsRR.Rewards_Enroll}</button> --> 
+
+                        </div>
+                        
+                    </div>
+                    <br>
+                <span>    
+                {labelsRR.Rewards_Tiles1}
+                </span>
+                <br>
+                <br>
+                <span> <lightning-formatted-rich-text value={labelsRR.rewardsAuxText}></lightning-formatted-rich-text> </span>
+                <br>
+                <br>
+                <!-- Reward Options -->
+                <div style="text-align: center; width: 100%">
+                    <div class="pic_box">
+                        <img src={imagesRR.rewards_join} style="width: 150px;">
+                        <br>
+                        <span class="under_pic1">{labelsRR.Rewards_Join1}</span>
+                        <br>
+                        <span class="under_pic2">{labelsRR.Rewards_Join2}</span>
+                    </div>
+                    
+        
+                    <div class="pic_box">
+                        <img src={imagesRR.rewards_earn} style="width: 150px;">
+                        <br>
+                        <span class="under_pic1">{labelsRR.Rewards_Earn1}</span>
+                        <br>
+                        <span class="under_pic2">{labelsRR.Rewards_Earn2}</span>
+                    </div>
+
+                    <div class="pic_box">
+                        <img src={imagesRR.rewards_redeem} style="width: 150px;">
+                        <br>
+                        <span class="under_pic1">{labelsRR.Rewards_Redeem1}</span>
+                        <br>
+                        <span class="under_pic2">{labelsRR.Rewards_Redeem2}
+                            <br>{labelsRR.Rewards_Redeem3}
+                        </span>
+                    </div>
+        
+                </div>
+                <!-- Reward Sign Up -->
+                <div class="reward-signup-chart slds-grid slds-wrap">
+                    <div class="slds-col slds-medium-size_2-of-3 slds-large-size_2-of-3 slds-small-size_1-of-1">
+                        <span style="margin: 20px; font-size: 15px;"> {labelsRR.catVantageSignUp} </span>
+                    </div>
+                    <div class="slds-col slds-medium-size_1-of-3 slds-large-size_1-of-3 slds-small-size_1-of-1">
+                        <button class="slds-button slds-button_brand" style="margin: 15px; border-radius: 3px; padding: 5px 30px 5px 30px ;" onclick={openPopUp}> {labelsRR.signUpButton} </button>
+                    </div>
+                </div>
+                </span>
+
+                <!-- Sign Up Pop-Up -->
+                <template if:true={showSignUpPopUp}>
+                    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                        <div class="slds-modal__container" style="margin-top: 0px; margin-bottom: 0px;">
+                            <article class="slds-card">
+
+                                <!-- Pop Up Header -->
+                                <span class="slds-icon_container slds-icon-utility-announcement slds-current-color" style="float: right;">
+                                    <lightning-icon onclick={closePopup} icon-name="utility:close" size="medium" style="color: black; padding-bottom: 0px;"></lightning-icon>
+                                </span>
+                                <div class="slds-card__header slds-grid" style="display: flex; justify-content: space-between; padding-top: 10px;">
+                                    <h2 class="slds-card__header-title" style="font-size: 45px; font-weight: bold;">
+                                        <span> {labelsRR.confirmSignUp} </span>
+                                    </h2>
+                                </div>
+
+                                <!-- Pop Up Body -->
+                                <div class="slds-media__body">
+                                    <p class="slds-p-horizontal_medium" style="font-size: medium; padding-bottom: 20px;"> {labelsRR.signUpPopUpText}</p>
+                                    <div class="slds-form-element">
+                                        <div class="slds-form-element__control" >
+                                            <input type="text" placeholder={labelsRR.signupNameInput} readonly value={popUpName} class="slds-input" />
+                                        </div>
+                                        <div class="slds-form-element__control">
+                                            <input type="text" placeholder={labelsRR.signupLastNameInput} readonly value={popUpLastName} class="slds-input" />
+                                        </div>
+                                        <div class="slds-form-element__control">
+                                            <input type="text" placeholder={labelsRR.signupEmailInput} readonly value={popUpEmail} class="slds-input" />
+                                        </div>
+                                    </div>
+                                    <div class="slds-checkbox" style="padding-left: 16px; padding-top: 10px;">
+                                        <input type="checkbox" name="options" id="checkbox-unique-id-81" aria-describedby="error_01" checked={popUpCheckbox} onchange={handlePopUpCheckboxChange} />
+                                        <label class="slds-checkbox__label" for="checkbox-unique-id-81">
+                                        <span class="slds-checkbox_faux"></span>
+                                        <span class="slds-form-element__label" style="font-size: large; margin-left: 10px;"> {labelsRR.signupCheckboxLabel} </span>
+                                        </label>
+                                    </div>
+                                    <div if:false={popUpCheckbox} class="slds-form-element__help" style="padding-left: 16px; color: #EA001E;"> {labelsRR.signupCheckboxHelpText} </div>
+                                </div>
+
+                                <!-- Pop Up Footer -->
+                                <footer class="slds-card__footer">
+                                    <button class="slds-button slds-button_brand slds-float_right" disabled={disableSubmitButton} style="font-size: 20px; padding: 20px 30px 20px 30px;" onclick={handleSubmit}> {labelsRR.submitButton} </button>
+                                </footer>
+                            </article>
+                        </div>
+                    </section>
+                    <div class="slds-backdrop slds-backdrop_open"></div>
+                </template>
+            </lightning-layout>
+        </div>
+    </template>
+    
+ 
+
+</template>

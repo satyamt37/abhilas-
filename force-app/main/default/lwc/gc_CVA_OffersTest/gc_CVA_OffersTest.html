@@ -1,0 +1,85 @@
+<template>
+  <c-gc_-c-a_-page-header title={labels.GC_CVA_CVA_Offers} show-button={showHeaderButton}></c-gc_-c-a_-page-header>
+      <div class="slds-p-vertical_x-large">
+          <div class="slds-col slds-align-bottom">
+              <h2>{labels.GC_CVA_Add_Equipment}</h2>
+          </div> 
+          &nbsp;
+          <div class="slds-p-around_large sub-body2">
+              <c-gc-_-c-v-a-_-generic-suggestion-field
+        onsearch={handleSearch}
+        onsuggestionclick={handleSuggestion}
+        onclear={handleClear}
+        suggestions={suggestionData}
+        placeholder={labels.GC_CVA_Model_Search}
+                  name = "Model Number"
+                  is-required="true"
+                  onchange={handleModelNumber} 
+        input-class="searchInputClass slds-form-element"
+                  class="input-text-style input-border-bottom">
+              </c-gc-_-c-v-a-_-generic-suggestion-field>
+              <lightning-combobox 
+                  placeholder={labels.GC_CVA_Equipment_Status} 
+                  variant="label-hidden" 
+                  required="true"
+                  name="status"
+                  onchange={handleEquipmentStatus}
+                  options={options}
+                  class="required-input input-text-style input-border-bottom">
+              </lightning-combobox>
+              <lightning-input type="text" 
+        name="serialNumber"
+        variant="label-hidden" 
+        placeholder={labels.GC_CVA_SerialNumber}
+        pattern="^[a-zA-Z0-9]{8,17}$"
+        message-when-pattern-mismatch={labels.GC_CVA_SerialMismatch_Message}
+        class="input-text-style input-border-bottom">
+              </lightning-input>
+              <br>
+              <lightning-button class="add-eqiupment-button slds-m-around_xx-small slds-float_right"
+                  label={labels.GC_CVA_AddEquipment} variant="brand" id="addEquipBtn" disabled={disableBtn} onclick={addProduct}>
+              </lightning-button>
+              <br><br>
+          </div>
+      </div> 
+  <template if:true={hasProducts}>
+  <div class="slds-col slds-align-bottom">
+    <h2>{labels.GC_CVA_Equipment_Summary}</h2>
+  </div>
+  &nbsp;
+  <template for:each={products} for:item="product">
+    <c-gc_-c-v-a-_-product-card1
+      product={product}
+      key={product.key}
+      oncloneproduct={handleProductClone}
+      ondeleteproduct={handleProductDelete}
+      onupdateproduct={handleProductUpdate}
+    ></c-gc_-c-v-a-_-product-card1>
+  </template>
+  </template>
+  <br><br><br><br><br>
+  <div class="slds-clearfix slds-float_right">
+      <lightning-button class="save-exit-button" label={labels.GC_CVA_SaveExit} variant="brand-outline" onclick={saveAndExit}></lightning-button>
+      &nbsp;&nbsp;
+      <lightning-button class="save-continue-button" label={labels.GC_CVA_SaveContinue} variant="brand" disabled={disableSaveBtn} onclick={saveAndContinue}></lightning-button>
+  </div>
+  <br><br>
+  <template if:true={openCancelQuotePopup}>  
+      <div class="slds-modal slds-fade-in-open slds-backdrop">
+          <div class="slds-modal__container slds-align_absolute-center">  
+              <!---HEADER Section-->  
+              <div class="slds-modal__header" style="border: 3px solid black; width:70% ; height: 50%;">  
+                  <h6>{labels.GC_CVA_Quote_Details_Cancel_Modal_Header}</h6>
+                  <br>
+                  <h1>{labels.GC_CVA_Exit_Quote_Info}</h1>
+                  <br>
+                  <div class="slds-m-around_xx-small slds-align_absolute-center">
+                      <lightning-button label={labels.GC_CVA_Cancel} variant="brand-outline" onclick={closeCancelQuotePopup} class="cancel-button"></lightning-button>
+                      &nbsp;
+                      <lightning-button label={labels.GC_CVA_DoNotSave} variant="brand" onclick={cancelConfirm} class="do-not-save-button"></lightning-button>
+                  </div>
+              </div>
+          </div>
+       </div>  
+  </template>  
+</template>

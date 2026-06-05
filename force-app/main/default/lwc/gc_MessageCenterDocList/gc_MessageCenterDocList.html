@@ -1,0 +1,45 @@
+<template>
+    <template if:true={hasDocList}>
+        <div if:true={isMobile}>
+            <div class="message-content-container-mobile ">
+                <div class="attachment-header">
+                    <label class="sub-line">{labels.attachements}</label>
+                </div>
+                <div class="slds-grid slds-wrap gridClass"> 
+                    <template for:each={docList} for:item="doc">
+                        <div key={doc.publicUrl} class="slds-m-around_x-small attachment-container ">                                            
+                            
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-align_absolute-center slds-m-bottom_small">
+                                    <lightning-icon data-id={doc.publicUrl} icon-name="doctype:unknown" size="large" onclick={handleDownloadDocument}></lightning-icon>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-align_absolute-center ">
+                                    <lightning-formatted-text data-id={doc.publicUrl} value={doc.docName} onclick={handleDownloadDocument} class="hyperlink"></lightning-formatted-text>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+        <div if:false={isMobile}>
+            <div class="message-content-container ">
+                <div class="attachment-header">
+                    <label class="sub-line">{labels.attachements}</label>
+                </div>
+                <div class="slds-grid gridClass slds-p-top_large"> 
+                    <template for:each={docList} for:item="doc">
+                        <div key={doc.publicUrl} class="slds-col slds-size_1-of-5 ">                                            
+                                <div class="slds-align_absolute-center slds-m-bottom_small">
+                                    <lightning-icon data-id={doc.publicUrl} icon-name="doctype:unknown" size="large" onclick={handleDownloadDocument}></lightning-icon>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-align_absolute-center ">
+                                    <lightning-formatted-text data-id={doc.publicUrl} value={doc.docName} onclick={handleDownloadDocument} class="hyperlinkDesktop"></lightning-formatted-text>
+                                </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

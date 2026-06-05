@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Check Remarketing Hold Inventory On Hold Reason field value</description>
+        <name>Check_Inventory_On_Hold_Reason</name>
+        <label>Check Inventory On Hold Reason</label>
+        <locationX>446</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>Update_Asset_Inventory_On_Hold_Reason_2</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Net Investment &lt;&gt; Residual</defaultConnectorLabel>
+        <rules>
+            <name>Contract_on_Renewal</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Inventory_On_Hold_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Contract on Renewal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Contract_on_Renewal_Update</targetReference>
+            </connector>
+            <label>Contract on Renewal</label>
+        </rules>
+        <rules>
+            <name>Credit_Balance_on_Contract</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Inventory_On_Hold_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Credit Balance on Contract</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Credit_Balance_on_Contract_Update</targetReference>
+            </connector>
+            <label>Credit Balance on Contract</label>
+        </rules>
+        <rules>
+            <name>Open_Amount_on_Contract</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Inventory_On_Hold_Reason__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Open Amount on Contract</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Open_Amount_on_Contract_Update</targetReference>
+            </connector>
+            <label>Open Amount on Contract</label>
+        </rules>
+    </decisions>
+    <description>Update Remarketing Hold&apos;s related Asset based on field &quot;Inventory on Hold Reason&quot;</description>
+    <environments>Default</environments>
+    <interviewLabel>Inventory on Hold Reason Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Inventory on Hold Reason Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Inventory On Hold Reason is Contract on Renewal</description>
+        <name>Contract_on_Renewal_Update</name>
+        <label>Contract on Renewal Update</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Inventory_On_Hold_Reason__c</field>
+            <value>
+                <stringValue>Contract on Renewal</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Asset__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Inventory On Hold Reason is Credit Balance on Contract</description>
+        <name>Credit_Balance_on_Contract_Update</name>
+        <label>Credit Balance on Contract Update</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Inventory_On_Hold_Reason__c</field>
+            <value>
+                <stringValue>Credit Balance on Contract</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Asset__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Inventory On Hold Reason is Open Amount on Contract</description>
+        <name>Open_Amount_on_Contract_Update</name>
+        <label>Open Amount on Contract Update</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Inventory_On_Hold_Reason__c</field>
+            <value>
+                <stringValue>Open Amount on Contract</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Asset__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Other</description>
+        <name>Update_Asset_Inventory_On_Hold_Reason_2</name>
+        <label>Update Asset Inventory On Hold Reason</label>
+        <locationX>842</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>Inventory_On_Hold_Reason__c</field>
+            <value>
+                <stringValue>Net Investment &lt;&gt; Residual</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Asset__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>320</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Inventory_On_Hold_Reason</targetReference>
+        </connector>
+        <filterLogic>(1 AND 2) OR (1 AND 3) OR (1 AND 4) OR (1 AND 5)</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>012F0000000rlI1IAI</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Inventory_On_Hold_Reason__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Contract on Renewal</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Inventory_On_Hold_Reason__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Credit Balance on Contract</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Inventory_On_Hold_Reason__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Open Amount on Contract</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Inventory_On_Hold_Reason__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Net Investment &lt;&gt; Residual</stringValue>
+            </value>
+        </filters>
+        <object>Remarketing_Hold__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>200</triggerOrder>
+</Flow>

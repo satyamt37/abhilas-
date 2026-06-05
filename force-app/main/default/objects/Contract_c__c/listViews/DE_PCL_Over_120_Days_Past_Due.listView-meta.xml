@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DE_PCL_Over_120_Days_Past_Due</fullName>
+    <columns>Branch_Code__c</columns>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Legal_Status_Code__c</columns>
+    <columns>Product_Name__c</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Internal_Write_Down_Amount__c</columns>
+    <columns>Total_Collateral__c</columns>
+    <columns>Past_Due_31_60__c</columns>
+    <columns>Past_Due_61_90__c</columns>
+    <columns>Past_Due_91_120__c</columns>
+    <columns>Past_Due_120__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Contract_c__c.Unison_Contract_Record_Type</value>
+    </filters>
+    <filters>
+        <field>Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 1</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>DE_CFSHS_OU,DE_CFSHA_OU,DE_CFSHG_OU,DE_CLLGR_OU</value>
+    </filters>
+    <filters>
+        <field>Loss_Expectation__c</field>
+        <operation>notEqual</operation>
+        <value>Certain,Likely,Uncertain</value>
+    </filters>
+    <filters>
+        <field>Past_Due_120__c</field>
+        <operation>greaterThan</operation>
+        <value>EUR 0</value>
+    </filters>
+    <label>CEA-PCL 121+ Missing PLC</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+    </sharedTo>
+</ListView>

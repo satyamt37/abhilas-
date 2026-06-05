@@ -1,0 +1,85 @@
+<template>
+    <div class="slds-col slds-grid slds-grid_align-center slds-m-top_x-large">
+        <!--<div class="stepper-list">-->
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_8-of-12">
+            <div if:false={isLinkCreditSuccess}>
+                <div class="slds-clearfix slds-p-bottom_small slds-border_bottom borderDiv">
+                    <span>
+                        <h1 class="headerh1">{catCreditsHeading}</h1>
+                    </span>
+                </div>
+            </div>
+
+            <div if:false={isLinkCreditSuccess}>
+                <div class="slds-theme_default slds-p-vertical_small">
+                    <label class="slds-form-element__label slds-m-bottom_large slds-m-top_small enterYourInfo"
+                        for="effectivedate">{labelsArr.register_your_info}</label>
+                    <div class="slds-form-element">
+                        <template if:true={contractNumberHelpText} class="slds-is-relative">
+                            <lightning-helptext content={contractNumberHelpText}
+                                style="color: black"></lightning-helptext>
+                        </template>
+                        <lightning-input type="text" variant={contractVariant} required="true"
+                            class="linkcontractinput checkContractValue" value={contractNumber}
+                            name={labelsArr.catCreditsAccNumberLabel} label={labelsArr.catCreditsAccNumberLabel}
+                            placeholder={account_number_label_placeholder} onchange={catCreditsItemChange}
+                            style="color:black;">
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-form-element">
+                        <template if:true={serialNumberHelpText} class="slds-is-relative">
+                            <lightning-helptext content={serialNumberHelpText} style="color: black">
+                            </lightning-helptext>
+                        </template>
+                        <lightning-input type="text" variant={serialVariant} required="true"
+                            class="linkcontractinput checkSerialValue" value={serialNumber}
+                            name={labelsArr.catCreditsAccNameLabel} label={labelsArr.catCreditsAccNameLabel}
+                            placeholder={account_name_label_placeholder} onchange={catCreditsItemChange}
+                            style="color:black;">
+                        </lightning-input>
+                    </div>
+
+                    <br><br>
+                    <div class="slds-grid slds-grid_align-end slds-wrap">
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-text-align_right">
+                            <lightning-button variant="brand" label={labelsArr.submitButtonLabel}
+                                title={labelsArr.submitButtonLabel} onclick={handleCatCreditsSubmit}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Show After Link Credits START-->
+            <template if:true={isLinkCreditSuccess} class="slds-is-relative">
+                <div class="slds-m-top_xx-large">
+                    <h2 class="slds-text-heading_medium">{labelsArr.catCreditsSuccessHeader}</h2>
+
+                    <div class="slds-p-vertical_medium">
+                        <lightning-formatted-rich-text value={labelsArr.catCreditsSuccessDescription}>
+                        </lightning-formatted-rich-text>
+                    </div>
+
+                    <div class="slds-grid slds-grid_align-end slds-wrap">
+                        <div
+                            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-text-align_right">
+                            <a onclick={showCatCreditList} role="button" variant="brand"
+                                class="slds-button slds-button_brand large slds-m-top_x-large">
+                                {labelsArr.showCatCreditLabelButton}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!--Show After Link Contract END-->
+        </div>
+    </div>
+
+    <template if:true={isSpinner} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index: 1"></lightning-spinner>
+    </template>
+
+</template>

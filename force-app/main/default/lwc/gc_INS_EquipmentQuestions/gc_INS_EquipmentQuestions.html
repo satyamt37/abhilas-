@@ -1,0 +1,188 @@
+<template>
+  <div class="container">
+    <br />
+    <div class="slds-grid slds-wrap slds-gutters">
+      <div class="slds-col slds-size_1-of-1 bold-text">
+        <lightning-radio-group
+          name="antitheft"
+          label={label.GC_INS_operating_anti_theft}
+          options={yesornoOption}
+          value={antitheft}
+          onchange={handleInputChange}
+          required
+        ></lightning-radio-group>
+      </div>
+      <p>{label.GC_INS_Examples}</p>
+      <template if:true={showEquipmentTheft}>
+        <div class="slds-col slds-size_1-of-1">
+          <lightning-input
+            data-id="equipmentTheft"
+            value={equipmentTheft}
+            name="equipmentTheft"
+            type="text"
+            label={label.GC_INS_EquipmentTheft}
+            placeholder={label.GC_INS_EquipmentTheft}
+            class="addressInfo required-data"
+            required
+            onchange={handleInputChange}
+          >
+          </lightning-input>
+        </div>
+      </template>
+
+    <!--  <div class="slds-col slds-size_1-of-1 bold-text">
+        <lightning-radio-group
+          name="fireSuppression"
+          label={label.GC_INS_FireSuppression}
+          options={suppressionDeviceOptions}
+          value={fireSuppression}
+          onchange={handleInputChange}
+          required
+        ></lightning-radio-group>
+      </div> -->
+
+
+       <div class="slds-col slds-size_1-of-1 faux-checkbox-group business-involved-checkbox-group">
+       
+            <legend class="slds-form-element__legend slds-form-element__label">
+                <abbr class="slds-required" title="required">*</abbr>
+                 {label.GC_INS_FireSuppression}
+            </legend>
+            <template for:each={suppressionDeviceOptions} for:item="box">
+                <div class="slds-form-element__control" key={box.value}>
+                    <lightning-input 
+                        type="checkbox"
+                        name="fireSuppression"
+                        label={box.label}
+                        value={box.value}
+                        onchange={handleInputChange}
+                        class="business-involved-checkbox"
+                        onblur={handlefireSuppressionBlur}
+                        onfocus={handlefireSuppressionFocus}
+                    ></lightning-input>
+                </div>
+            </template>
+            <div class="slds-form-element__help" data-help-message role="alert">{label.GC_INS_Faux_Checkbox_Group_Error}</div>
+        
+    </div>
+
+<!--
+
+          <div class="slds-col slds-size_1-of-1 ">
+            <legend class="slds-form-element__legend ">
+                <abbr class="slds-required" title="required">*</abbr>
+                 {label.GC_INS_FireSuppression}
+            </legend>
+            <template for:each={suppressionDeviceOptions} for:item="box">
+                <div class="" key={box.value}>
+                    <lightning-input 
+                        type="checkbox"
+                        name="fireSuppression"
+                        label={box.label}
+                        value={box.value}
+                        onchange={handleInputChange}
+                        class="business-involved-checkbox"
+                    ></lightning-input>
+                </div>
+            </template>
+            <div class="slds-form-element__help" data-help-message role="alert">{label.GC_INS_Faux_Checkbox_Group_Error}</div>
+        
+    -->
+
+
+      </div>
+      <template if:true={showriskOfFire}>
+        <div class="slds-col slds-size_1-of-1 margin">
+          <lightning-input
+            data-id="riskOfFire"
+            value={riskOfFire}
+            name="riskOfFire"
+            type="text"
+            label={label.GC_INS_RiskOfFire}
+            placeholder={label.GC_INS_RiskOfFire}
+            class="addressInfo required-data"
+            required
+            onchange={handleInputChange}
+          >
+          </lightning-input>
+        </div>
+      </template>
+
+      <div class="slds-col slds-size_1-of-1 bold-text">
+        <lightning-radio-group
+          name="maintenanceOfEquipment"
+          label={label.GC_INS_MaintenanceOfEquipment}
+          options={yesornoOption}
+          value={maintenanceOfEquipment}
+          onchange={handleInputChange}
+          required
+        ></lightning-radio-group>
+      </div>
+
+      <template if:true={showwhoMaintains}>
+        <div class="slds-col slds-size_1-of-1 bold-text">
+          <lightning-radio-group
+            name="whoMaintains"
+            label={label.GC_INS_WhoMaintains}
+            options={maintainedByOPtions}
+            value={whoMaintains}
+            onchange={handleInputChange}
+            required
+          ></lightning-radio-group>
+        </div>
+      </template>
+
+      <template if:true={showmaintennaceMethod}>
+        <div class="slds-col slds-size_1-of-1 leftAllign margin">
+          <lightning-input
+            data-id="maintennaceMethod"
+            value={maintennaceMethod}
+            name="maintennaceMethod"
+            type="text"
+            label={label.GC_INS_MaintenanceMethod}
+            placeholder={label.GC_INS_MaintenanceMethod}
+            class="addressInfo required-data"
+            required
+            onchange={handleInputChange}
+          >
+          </lightning-input>
+        </div>
+      </template>
+
+      <div class="slds-col slds-size_1-of-1 bold-text">
+        <lightning-radio-group
+          name="operatorTraining"
+          label={label.GC_INS_OperatorTraining}
+          options={yesornoOption}
+          value={operatorTraining}
+          onchange={handleInputChange}
+          required
+        ></lightning-radio-group>
+      </div>
+
+      <div class="slds-col slds-size_1-of-1 bold-text">
+        <lightning-radio-group
+          name="yearsExperience"
+          label={label.GC_INS_YearsExperience}
+          options={yearExperienceOptions}
+          value={yearExperience}
+          onchange={handleInputChange}
+          required
+        ></lightning-radio-group>
+      </div>
+
+      <div class="slds-col slds-size_1-of-1">
+        <lightning-input
+          data-id="constructionOPerations"
+          value={constructionOPerations}
+          name="constructionOPerations"
+          type="text"
+          label={label.GC_INS_ConstructionOperations}
+          placeholder={label.GC_INS_ConstructionOperations}
+          class="addressInfo"
+          onchange={handleInputChange}
+        >
+        </lightning-input>
+      </div>
+    </div>
+</template>

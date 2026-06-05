@@ -1,0 +1,31 @@
+<aura:component controller="LEX_CollectionPaymentOptionsController" implements="force:lightningQuickAction,force:hasRecordId" access="global" >
+    <aura:attribute name="recordId" type="string"/>
+    <aura:attribute name="contractColumns" type="List" access="private"/>
+	<aura:attribute name="caseContracts" type="List" access="private"/>
+    <aura:attribute name="selectedItems" type="List" access="private"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+	<aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowSelected}"/>
+    
+    <lightning:button aura:id="promiseToPay" variant="brand"
+                          label="Promise To Pay" title="Promise To Pay"
+                          onclick="{!c.buttonHandler}"/>&nbsp;
+    <lightning:button aura:id="clearPayment" variant="brand"
+                          label="Clear Scheduled Payment" title="Clear Scheduled Payment"
+                          onclick="{!c.buttonHandler}"/>&nbsp;
+    <lightning:button aura:id="schedulePayment" variant="brand"
+                          label="Schedule Payment" title="Schedule Payment"
+                          onclick="{!c.buttonHandler}"/>
+    
+    <c:GC_CC_DataTableClientSide
+					HideCheckboxColumn="false"
+                    keyField="id"
+                    ShowSearch="false"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="Contracts"
+					pagesize="10"
+					Columns="{!v.contractColumns}"
+					Data="{!v.caseContracts}"
+			/>
+</aura:component>

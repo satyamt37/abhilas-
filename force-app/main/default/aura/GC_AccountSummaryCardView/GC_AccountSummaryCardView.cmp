@@ -1,0 +1,800 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_AccountSummaryCardController">
+    <ltng:require styles="{!$Resource.GP_CSS}" />
+    
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+    <aura:attribute name="tableData" type="List" default="[]"/>  
+    <aura:attribute name="Data" type="List" default="[]"/>    
+    <aura:attribute name="activeLink" type="string" default="active" />
+    <aura:attribute name="isActive" type="Boolean" default="true" />
+    <aura:attribute name="Columns" type="List"/>
+    <aura:attribute name="iconName" type="string" default="standard:drafts" description="complete icon name eg. standard:account" /> 
+    
+    <aura:attribute name="NoActDataAvailableMessage" type="String" default="{!$Label.c.GC_ActiveMessage}"/>
+    <aura:attribute name="NoInActDataAvailableMessage" type="String" default="{!$Label.c.GC_InActiveMessage}"/>
+    <aura:attribute name="ActContracts" type="String" default="Active Contracts" />
+    <aura:attribute name="InActContracts" type="String" default="InActive Contracts" />    
+    <aura:attribute name="actContractList" type="Object" />
+    <aura:attribute name="inActContractList" type="Object" />
+    
+    <aura:attribute name="actContractsDisplay" type="Boolean" default="true" />
+    <aura:attribute name="inactContractsDisplay" type="Boolean" default="false" />
+    
+    <aura:attribute name="selectedaccountId" type="String"/>
+    <aura:attribute name="ShowPagination" type="Boolean" default="false"/>
+    <aura:attribute name="filteredData" type="List" default="[]" access="private"/>
+    <aura:attribute name="activeData" type="List" default="[]" access="private"/>
+    <aura:attribute name="inActiveData" type="List" default="[]" access="private"/>
+    <aura:attribute name="pageSize" type="Integer" default="5"/>
+    
+    <aura:attribute name="PaginationList" type="List" access="private"/>
+    
+    <aura:attribute name="startPage" type="Integer" access="private"/>
+    <aura:attribute name="endPage" type="Integer" access="private"/>
+    <aura:attribute name="currentPage" type="Integer" default="1" access="private"/>
+    <aura:attribute name="totalPages" type="Integer" default="1" access="private"/>
+    <aura:attribute name="pageButtons" type="String[]" default="[]" access="private"/>
+    <aura:attribute name="totalRecords" type="Integer" access="private"/>
+    
+    <aura:attribute name="selectedRowsByPage" type="List" default="[]" access="private"/>
+    <aura:attribute name="selectedKeys" type="List" default="[]" access="private"/>
+    
+    <aura:attribute name="countrycode" type="String"/>
+    <aura:attribute name="tooltipText" type="String"/>
+    <aura:attribute name="selectedcurrencyCode" type="String"/>
+    <aura:method name="myMethod" action="{!c.executeMyMethod}">     
+        <aura:attribute name="accId" type="String"/>
+        <aura:attribute name="CCode" type="String"/>
+    </aura:method>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />  
+    
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    
+    <!-- START Added By Amit Amol on 28 SEP 2021 User Story 9366 for Tooltip BG color -->
+    <aura:html tag="style">
+        .slds-popover_tooltip, .slds-popover--tooltip {
+        background:  #575757;
+        }
+    </aura:html>
+    <!-- END Added By Amit Amol on 28 SEP 2021 User Story 9366 for Tooltip BG color -->
+    
+    <div class="slds-grid slds-hide_small">
+        <div onclick="{!c.loadActive}" class="{! v.actContractsDisplay ? 'slds-col slds-size_1-of-2 activeTab' : 'slds-col slds-size_1-of-2 inactiveTab' }">{!$Label.c.GP_Active_Contracts}<br />
+        <!--  <img src="/resource/AccountSummaryIcons/activeTab.png" width="24" class="{! v.actContractsDisplay ? '' : 'inactiveImgIcon' }" /> -->
+        <!--US 15375 START-->
+        <img src="{!$Resource.AccountSummaryIcons +'/activeTab.png'}" width="24" class="{! v.actContractsDisplay ? '' : 'inactiveImgIcon' }" />
+        <!--US 15375 END-->
+            {!v.ActContracts}
+        </div> 
+        <div onclick="{!c.loadInActive}" class="{! v.inactContractsDisplay ? 'slds-col slds-size_1-of-2 activeTab' : 'slds-col slds-size_1-of-2 inactiveTab' }">{!$Label.c.GP_Inactive_Contracts}<br />
+        <!-- <img src="/resource/AccountSummaryIcons/InActiveTab.png" width="24" class="{! v.inactContractsDisplay ? '' : 'inactiveImgIcon' }"  /> -->
+            <!--US 15375 START -->
+            <img src="{!$Resource.AccountSummaryIcons +'/InActiveTab.png'}" width="24" class="{! v.inactContractsDisplay ? '' : 'inactiveImgIcon' }"  />
+            <!--US 15375 END-->
+            {!v.InActContracts}
+        </div> 
+        
+    </div>
+    
+    <div class="slds-grid slds-show_small">
+        
+        <div onclick="{!c.loadActive}" class="{! v.actContractsDisplay ? 'slds-col slds-size_2-of-6 activeTab' : 'slds-col slds-size_2-of-6 inactiveTab' }">{!$Label.c.GP_Active_Contracts}<br />
+        <!--    <img src="/resource/AccountSummaryIcons/activeTab.png" width="24" class="{! v.actContractsDisplay ? '' : 'inactiveImgIcon' }" /> -->
+            <!--US 15375 START -->
+            <img src="{!$Resource.AccountSummaryIcons +'/activeTab.png'}" width="24" class="{! v.actContractsDisplay ? '' : 'inactiveImgIcon' }" />
+            <!--US 15375 END-->
+            {!v.ActContracts}
+        </div> 
+        <div onclick="{!c.loadInActive}" class="{! v.inactContractsDisplay ? 'slds-col slds-size_2-of-6 activeTab' : 'slds-col slds-size_2-of-6 inactiveTab' }">{!$Label.c.GP_Inactive_Contracts}<br />
+        <!--    <img src="/resource/AccountSummaryIcons/InActiveTab.png" width="24" class="{! v.inactContractsDisplay ? '' : 'inactiveImgIcon' }"  /> -->
+            <!--US 15375 START -->
+            <img src="{!$Resource.AccountSummaryIcons +'/InActiveTab.png'}" width="24" class="{! v.inactContractsDisplay ? '' : 'inactiveImgIcon' }"  />
+             <!--US 15375 END-->
+            {!v.InActContracts}
+        </div> 
+        
+        
+    </div>
+    
+    <div class="slds-col slds-size_1-of-1 slds-m-top_large">
+        
+        <div class="contacts-data"> <aura:if isTrue="{!v.actContractsDisplay}">
+            
+            
+            <div class="slds-box slds-m-bottom_small customoutside-slds-box">
+                
+                <aura:iteration items="{!v.PaginationList}" var="con">
+                    <div class="slds-box slds-m-bottom_small custom-slds-box">
+                        
+                        <!-- Mobile Active Contracts-->
+                        <div class="borderBottom slds-p-bottom_x-small slds-hide_small">
+                            <div class="slds-p-around_x-small slds-col slds-size_1-of-1">
+                                <div class="slds-input-has-icon slds-input-has-icon_right">
+                                    <lightning:icon class="slds-input__icon slds-input__icon_right" iconName="utility:edit" size="x-small" alternativeText="Custom Contract Title"/>
+                                    <lightning:input 
+                                                     id="{!con.Id}" 
+                                                     aura:id="{!con.Id}" 
+                                                     class="slds-input-has-icon slds-input-has-icon_right" 
+                                                     type="text" 
+                                                     value="{!con.contractTitle}" 
+                                                     placeholder="{!$Label.c.GC_Custom_Contract_Title}"
+                                                     maxlength="50"
+                                                     variant="label-hidden"
+                                                     oncommit="{!c.saveInput}"/>
+                                </div>
+                                <lightning:button name="{!con.Id}" variant="base" label="{!con.Name}" class="buttonLink" onclick="{! c.navigate }"/><br/>
+                                {!con.assetName} </div>
+                           
+                            <div class="slds-p-around_x-small slds-col slds-size_1-of-1 slds-p-left_x-small ">
+                                <aura:if isTrue="{!con.isLegalContract}">
+                                    <span class="textUnderline">{!con.contractBalanceLabel}</span><br/>
+                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/>
+                                    
+                                    <aura:set attribute="else">
+                                        <aura:if isTrue="{!and(v.countrycode =='CA',con.contractStatus == 'EVERGREEN')}">
+                                            <span class="textUnderline">{!$Label.c.GC_Residual_Amount}</span><br/>
+                                            <lightning:formattedNumber value="{!con.Residual_Amount}" minimumFractionDigits="2" maximumFractionDigits="2" style="currency"
+                                                                       currencyCode="{!con.CurrencyIsoCode}" currencyDisplayAs="code" class="slds-text-title_bold"/>
+                                            
+                                            <aura:set attribute="else">
+                                                <aura:if isTrue="{!con.noModelNumber}">
+                                                    <span class="textUnderline">{!con.contractBalanceLabel}
+                                                    </span><br/>
+                                                    <span class="slds-text-title_bold">{!con.modelNumber}</span>
+                                                    <aura:set attribute="else">
+                                                        <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Remaining__c}">
+                                                            <aura:if isTrue="{!con.noContractBalance}">
+                                                                <span class="textUnderline">{!con.contractBalanceLabel}
+                                                                    <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                    <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                                        <lightning:helptext
+                                                                                            content="{!v.tooltipText}"
+                                                                                            iconName="utility:info"
+                                                                                            class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                            />
+                                                                    </aura:if>
+                                                                    <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                </span><br/>
+                                                                <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/>
+                                                                
+                                                                <aura:set attribute="else">
+                                                                    <span class="textUnderline">{!con.contractBalanceLabel}
+                                                                        <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                        <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                                            <lightning:helptext
+                                                                                                content="{!v.tooltipText}"
+                                                                                                iconName="utility:info"
+                                                                                                class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                                />
+                                                                        </aura:if>
+                                                                        <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                    </span><br/>
+                                                                    <lightning:formattedNumber value="{!con.Balance_Remaining}" minimumFractionDigits="2" maximumFractionDigits="2" style="currency"
+                                                                                               currencyCode="{!con.CurrencyIsoCode}" currencyDisplayAs="code" class="slds-text-title_bold"/> 
+                                                                </aura:set>
+                                                            </aura:if>
+                                                            <aura:set attribute="else">
+                                                                <aura:if isTrue="{!con.noContractBalance}">
+                                                                    <span class="textUnderline">{!con.contractBalanceLabel}
+                                                                        <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                        <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                                            <lightning:helptext
+                                                                                                content="{!v.tooltipText}"
+                                                                                                iconName="utility:info"
+                                                                                                class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                                />
+                                                                        </aura:if>
+                                                                        <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                    </span><br/>
+                                                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/>
+                                                                    
+                                                                    <aura:set attribute="else">
+                                                                        <span class="textUnderline">{!con.contractBalanceLabel}
+                                                                            <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                            <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                                                <lightning:helptext
+                                                                                                    content="{!v.tooltipText}"
+                                                                                                    iconName="utility:info"
+                                                                                                    class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                                    />
+                                                                            </aura:if>
+                                                                            <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                        </span><br/>
+                                                                        <lightning:formattedNumber value="{!con.Net_Investment}" minimumFractionDigits="2" maximumFractionDigits="2" style="currency"
+                                                                                                   currencyCode="{!con.CurrencyIsoCode}" currencyDisplayAs="code" class="slds-text-title_bold"/> 
+                                                                    </aura:set>
+                                                                </aura:if>
+                                                            </aura:set>
+                                                            
+                                                        </aura:if>
+                                                    </aura:set>
+                                                </aura:if>
+                                            </aura:set>
+                                        </aura:if>
+                                    </aura:set>
+                                </aura:if>
+                            </div>
+                            
+                            <div class="slds-p-around_x-small slds-col slds-size_1-of-1 slds-p-left_x-small"><span class="textUnderline"><lightning:formattedText value="{!$Label.c.GP_Payment_Due_Date}"/></span><br/>
+                                <aura:if isTrue="{!con.Next_Invoice_Date == 'N/A'}">
+                                    <lightning:formattedText value="N/A" class="slds-text-title_bold"/> <br/>
+                                    <aura:set attribute="else">
+                                        <lightning:formattedDateTime value="{!con.Next_Invoice_Date}" timeZone="GMT" class="slds-text-title_bold"/> <br/>
+                                    </aura:set>
+                                </aura:if>
+                                <aura:if isTrue="{!not(con.isLegalContract)}"> 
+                                    <aura:if isTrue="{!con.paymentIcon == 'Past Due'}">
+                                       <!-- <img src="/resource/AccountSummaryIcons/duedate.png" alt="{!$Label.c.GC_Past_Due}" class="image"/> &nbsp; <span class="slds-text-title_bold"><lightning:formattedText value="{!$Label.c.GC_Past_Due}"/></span> -->
+                                       <!--US 15375 START -->
+                                       <img src="{!$Resource.AccountSummaryIcons +'/duedate.png'}" alt="{!$Label.c.GC_Past_Due}" class="image"/> &nbsp; <span class="slds-text-title_bold"><lightning:formattedText value="{!$Label.c.GC_Past_Due}"/></span>
+                                       <!--US 15375 END -->
+                                        <!-- Start added to show the Account Summary Modification request hyperlink Story. 9270 by Amol 29 Sep 20221-->
+                                        <aura:if isTrue="{!and(con.isDaysPassDue,con.Current_User_Country.GC_EnableModificationReqAccountSummary__c)}">
+                                            <lightning:button name="{!con.accountId}" value="{!con.Id}" variant="base" label="{!$Label.c.GC_RequestPaymentModification}" class="buttonenrollLink" onclick="{! c.navigatToRequestPaymentModification }"/>
+                                        </aura:if>
+                                        <!-- End added to show the Account Summary Modification request hyperlink Story. 9270 by Amol 29 Sep 20221-->
+                                    
+                                    </aura:if>                    
+                                    <aura:if isTrue="{!con.paymentIcon == 'Auto-Pay Enrolled'}">
+                                        <!--<img src="/resource/AccountSummaryIcons/Autopay.png" alt="Auto Pay" class="image"/>&nbsp; <span class="slds-text-title_bold"><lightning:formattedText value="{!$Label.c.GC_Auto_Pay_Enrolled}"/></span>  -->
+                                        <!--US 15375 START -->
+                                         <img src="/resource/AccountSummaryIcons/Autopay.png" alt="Auto Pay" class="image"/>&nbsp; <span class="slds-text-title_bold"><lightning:formattedText value="{!$Label.c.GC_Auto_Pay_Enrolled}"/></span>  
+                                       <!--US 15375 END --> 
+                                    </aura:if> 
+                                </aura:if>
+                                <aura:if isTrue="{!con.Current_User_Country.GC_Enroll_Direct_Debit_Pay_Enabled__c}"><!--Added this Condition by Amit Amol on 25 AUG 2021 for User Story 9245-->
+                                    <aura:if isTrue="{!and(con.paymentIcon != 'Past Due',con.paymentIcon != 'Auto-Pay Enrolled')}">
+                                        <aura:if isTrue="{!not(con.isLegalContract)}">
+                                          <!--  <img src="/resource/AccountSummaryIcons/AutopayEnrollnow.png" alt="Auto Pay" class="image"/>&nbsp;<lightning:button name="{!con.Id}" variant="base" label="{!$Label.c.GC_Enrollnow}" class="buttonenrollLink" onclick="{! c.navigateenroll }"/> -->
+                                            <!--US 15375 START -->
+                                            <img src="{!$Resource.AccountSummaryIcons +'/AutopayEnrollnow.png'}" alt="Auto Pay" class="image"/>&nbsp;<lightning:button name="{!con.Id}" variant="base" label="{!$Label.c.GC_Enrollnow}" class="buttonenrollLink" onclick="{! c.navigateenroll }"/> 
+                                       <!--US 15375 END -->
+                                        </aura:if>  
+                                    </aura:if>
+                                </aura:if>
+                                
+                            </div>
+                        </div>
+                        
+                        
+                        <!-- Desktop Active Contracts-->
+                        
+                        <div class="slds-grid borderBottom slds-p-bottom_x-small slds-show_small">
+                            <div class="slds-col slds-size_1-of-3">
+                                <div class="slds-input-has-icon slds-input-has-icon_right">
+                                    <lightning:icon class="slds-input__icon slds-input__icon_right" iconName="utility:edit" size="x-small" alternativeText="Custom Contract Title"/>
+                                    <lightning:input 
+                                                     id="{!con.Id}" 
+                                                     aura:id="{!con.Id}" 
+                                                     class="slds-input-has-icon slds-input-has-icon_right" 
+                                                     type="text" 
+                                                     value="{!con.contractTitle}" 
+                                                     placeholder="{!$Label.c.GC_Custom_Contract_Title}"
+                                                     maxlength="50"
+                                                     variant="label-hidden"
+                                                     oncommit="{!c.saveInput}"/>
+                                </div>
+                                <!--<lightning:formattedUrl value="{!con.ContractUrl}" label="{!con.Name}" />-->
+                                <lightning:button name="{!con.Id}" variant="base" label="{!con.Name}" class="buttonLink" onclick="{! c.navigate }"/><br/>
+                                {!con.assetName} </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-left_x-small borderLeft" style="width: 28.5%;">
+                                <aura:if isTrue="{!con.isLegalContract}">
+                                    <span class="textUnderline">{!con.contractBalanceLabel}</span><br/>
+                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/>
+                                    
+                                    <aura:set attribute="else">
+                                        <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Remaining__c}"> 
+                                            <aura:if isTrue="{!con.noContractBalance}">
+                                                <span class="textUnderline">{!con.contractBalanceLabel}
+                                                    <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                    <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                        <lightning:helptext
+                                                                            content="{!v.tooltipText}"
+                                                                            iconName="utility:info"
+                                                                            class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                            />
+                                                    </aura:if>
+                                                    <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                </span><br/>
+                                                <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/>
+                                                
+                                                <aura:set attribute="else">
+                                                    <span class="textUnderline">{!con.contractBalanceLabel}
+                                                        <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                        <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                            <lightning:helptext
+                                                                                content="{!v.tooltipText}"
+                                                                                iconName="utility:info"
+                                                                                class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                />
+                                                        </aura:if>
+                                                        <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                    </span><br/>
+                                                    <lightning:formattedNumber value="{!con.Balance_Remaining}" minimumFractionDigits="2" maximumFractionDigits="2" style="currency"
+                                                                               currencyCode="{!con.CurrencyIsoCode}" currencyDisplayAs="code" class="slds-text-title_bold"/> 
+                                                    
+                                                    
+                                                </aura:set>
+                                            </aura:if>                                            
+                                            <aura:set attribute="else">
+                                                <aura:if isTrue="{!and(v.countrycode =='CA',con.contractStatus == 'EVERGREEN')}">
+                                                    <span class="textUnderline">{!$Label.c.GC_Residual_Amount}</span><br/>
+                                                    <lightning:formattedNumber value="{!con.Residual_Amount}" minimumFractionDigits="2" maximumFractionDigits="2" style="currency"
+                                                                               currencyCode="{!con.CurrencyIsoCode}" currencyDisplayAs="code" class="slds-text-title_bold"/>                                                      
+                                                    <aura:set attribute="else">
+                                                        <aura:if isTrue="{!con.noModelNumber}">
+                                                            <span class="textUnderline">{!con.contractBalanceLabel}
+                                                            </span><br/>
+                                                            <span class="slds-text-title_bold">{!con.modelNumber}</span>
+                                                            <aura:set attribute="else">
+                                                                <aura:if isTrue="{!con.noContractBalance}">
+                                                                    <span class="textUnderline">{!con.contractBalanceLabel}
+                                                                        <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                        <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                                            <lightning:helptext
+                                                                                                content="{!v.tooltipText}"
+                                                                                                iconName="utility:info"
+                                                                                                class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                                />
+                                                                        </aura:if>
+                                                                        <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                    </span><br/>
+                                                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/>
+                                                                    
+                                                                    <aura:set attribute="else">
+                                                                        <span class="textUnderline">{!con.contractBalanceLabel}
+                                                                            <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                            <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                                                <lightning:helptext
+                                                                                                    content="{!v.tooltipText}"
+                                                                                                    iconName="utility:info"
+                                                                                                    class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                                    />
+                                                                            </aura:if>
+                                                                            <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                        </span><br/>
+                                                                        <lightning:formattedNumber value="{!con.Net_Investment}" minimumFractionDigits="2" maximumFractionDigits="2" style="currency"
+                                                                                                   currencyCode="{!con.CurrencyIsoCode}" currencyDisplayAs="code" class="slds-text-title_bold"/> 
+                                                                        
+                                                                        
+                                                                    </aura:set>
+                                                                </aura:if>
+                                                            </aura:set>
+                                                        </aura:if>
+                                                    </aura:set>
+                                                </aura:if>
+                                            </aura:set>
+                                        </aura:if>
+                                        
+                                    </aura:set>
+                                </aura:if>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-left_x-small borderLeft"><span class="textUnderline"><lightning:formattedText value="{!$Label.c.GP_Payment_Due_Date}"/></span><br/>
+                                <aura:if isTrue="{!con.Next_Invoice_Date == 'N/A'}">
+                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/> <br/>
+                                    <aura:set attribute="else">
+                                        <lightning:formattedDateTime value="{!con.Next_Invoice_Date}" timeZone="GMT" class="slds-text-title_bold"/> <br/>
+                                    </aura:set>
+                                </aura:if>
+                                <aura:if isTrue="{!not(con.isLegalContract)}"> 
+                                    <aura:if isTrue="{!con.paymentIcon == 'Past Due'}">
+                                       <!--  <img src="/resource/AccountSummaryIcons/duedate.png" alt="Past Due" class="image"/> &nbsp; <span class="slds-text-title_bold"><lightning:formattedText value="{!$Label.c.GC_Past_Due}"/></span>-->
+                                        
+                                        <!--US 15375 START -->
+                                       <img src="{!$Resource.AccountSummaryIcons +'/duedate.png'}" alt="Past Due" class="image"/> &nbsp; <span class="slds-text-title_bold"><lightning:formattedText value="{!$Label.c.GC_Past_Due}"/></span>  
+                                        <!--US 15375 END -->
+
+                                        <!-- Start added to show the Account Summary Modification request hyperlink Story. 9270 by Amol 29 Sep 20221-->
+                                        <aura:if isTrue="{!and(con.isDaysPassDue,con.Current_User_Country.GC_EnableModificationReqAccountSummary__c)}">
+                                            <lightning:button name="{!con.accountId}" value="{!con.Id}" variant="base" label="{!$Label.c.GC_RequestPaymentModification}" class="buttonenrollLink" onclick="{! c.navigatToRequestPaymentModification }"/>
+                                        </aura:if>
+                                        <!-- End added to show the Account Summary Modification request hyperlink Story. 9270 by Amol 29 Sep 20221-->
+                                        
+                                    </aura:if>                    
+                                    <aura:if isTrue="{!con.paymentIcon == 'Auto-Pay Enrolled'}">
+                                      <!--  <img src="/resource/AccountSummaryIcons/Autopay.png" alt="Auto Pay" class="image"/>&nbsp; <span class="slds-text-title_bold"><lightning:formattedText value="{!$Label.c.GC_Auto_Pay_Enrolled}" /></span>  -->
+
+                                        <!--US 15375 START -->
+                                        <img src="{!$Resource.AccountSummaryIcons +'/Autopay.png'}" alt="Auto Pay" class="image"/>&nbsp; <span class="slds-text-title_bold"><lightning:formattedText value="{!$Label.c.GC_Auto_Pay_Enrolled}" /></span> 	
+                                        <!--US 15375 END -->
+
+                                    </aura:if> 
+                                    
+                                </aura:if> 
+                                <aura:if isTrue="{!con.Current_User_Country.GC_Enroll_Direct_Debit_Pay_Enabled__c}"><!--Added this Condition by Amit Amol on 25 AUG 2021 for User Story 9245-->
+                                    <aura:if isTrue="{!and(con.paymentIcon != 'Past Due',con.paymentIcon != 'Auto-Pay Enrolled')}">
+                                        <aura:if isTrue="{!not(con.isLegalContract)}">
+                                           <!-- <img src="/resource/AccountSummaryIcons/AutopayEnrollnow.png" alt="Auto Pay" class="image"/>&nbsp;<lightning:button name="{!con.Id}" variant="base" label="{!$Label.c.GC_Enrollnow}" class="buttonenrollLink" onclick="{! c.navigateenroll }"/>  -->
+                                             <!--US 15375 START -->
+                                             <img src="{!$Resource.AccountSummaryIcons +'/AutopayEnrollnow.png'}" alt="Auto Pay" class="image"/>&nbsp;<lightning:button name="{!con.Id}" variant="base" label="{!$Label.c.GC_Enrollnow}" class="buttonenrollLink" onclick="{! c.navigateenroll }"/>
+                                             <!--US 15375 END -->
+                                        </aura:if>  
+                                    </aura:if>
+                                </aura:if>
+                                
+                            </div>
+                        </div>
+                        <!-- mobile and Desktop view should have button alignment 5916-->
+                        <aura:if isTrue="{!$Browser.formFactor != 'PHONE'}">
+                            <div class="slds-col slds-size_1-of-1 slds-text-align_right slds-m-top_x-small">
+                                <!-- Added by Amit Amol on 05 AUG 2021 START-->
+                                <aura:if isTrue="{!and(con.amortisationLabel, not(con.isLegalContract))}">
+                                    <lightning:button label="{!con.amortisationLabel}" value="{!con.amortisationLink}" onclick="{!c.onClick}"/>
+                                </aura:if>
+                                <!-- Added by Amit Amol on 05 AUG 2021 END-->
+                                
+                                <!-- Added by Amit Amol on 07 SEP 2021 START-->
+                                <aura:if isTrue="{!and(con.contractDocumentsLabel, not(con.isLegalContract))}">
+                                    <lightning:button label="{!con.contractDocumentsLabel}" value="{!con.contractDocumentsLink}" onclick="{!c.onClick}"/>
+                                </aura:if>
+                                <!-- Added by Amit Amol on 07 SEP 2021 END-->
+                                
+                                <aura:if isTrue="{!and(con.payoffLabel, not(con.isLegalContract))}">
+                                    <lightning:button label="{!con.payoffLabel}" value="{!con.payoffLink}" onclick="{!c.onClick}" />
+                                </aura:if>
+                                <aura:if isTrue="{!and(con.invoiceLabel, not(con.isLegalContract))}">
+                                    <lightning:button label="{!con.invoiceLabel}" value="{!con.invoiceLink}" onclick="{!c.onClick}" />
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!and(con.paymentLabel, not(con.isLegalContract))}">
+                                    <lightning:button label="{!con.paymentLabel}" value="{!con.paymentLink}" onclick="{!c.onClick}" variant="brand"/>
+                                </aura:if>
+
+                                <!-- Added by Niraj Prajakta on 15 FEB 2022 START-->
+                                <aura:if isTrue="{!and(con.paymentHistoryLabel, not(con.isLegalContract))}">
+                                    <lightning:button label="{!con.paymentHistoryLabel}" value="{!con.paymentHistoryLink}" onclick="{!c.onClick}" />
+                                </aura:if>
+                                <aura:if isTrue="{!and(con.openItemLabel, not(con.isLegalContract))}">
+                                    <lightning:button label="{!con.openItemLabel}" value="{!con.openItemLink}" onclick="{!c.onClick}" />
+                                </aura:if>
+                                <!-- Added by Niraj Prajakta on 15 FEB 2022 END-->
+                                
+                            </div>
+                            <aura:set attribute="else">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_right slds-m-top_x-small">
+                                    <!-- Added by Amit Amol on 05 AUG 2021 START-->
+                                    <aura:if isTrue="{!and(con.amortisationLabel, not(con.isLegalContract))}">
+                                        <lightning:button label="{!con.amortisationLabel}" value="{!con.amortisationLink}" onclick="{!c.onClick}" class="slds-m-top_x-small"/>
+                                    </aura:if>
+                                    <!-- Added by Amit Amol on 05 AUG 2021 END-->
+                                    
+                                    <!-- Added by Amit Amol on 07 SEP 2021 START-->
+                                    <aura:if isTrue="{!and(con.contractDocumentsLabel, not(con.isLegalContract))}">
+                                        <lightning:button label="{!con.contractDocumentsLabel}" value="{!con.contractDocumentsLink}" onclick="{!c.onClick}" class="slds-m-top_x-small"/>
+                                    </aura:if>
+                                    <!-- Added by Amit Amol on 07 SEP 2021 END-->
+                                    
+                                    
+                                    <aura:if isTrue="{!and(con.payoffLabel, not(con.isLegalContract))}">
+                                        <lightning:button label="{!con.payoffLabel}" value="{!con.payoffLink}" onclick="{!c.onClick}" class="slds-m-top_x-small"/>
+                                    </aura:if>
+                                    <aura:if isTrue="{!and(con.invoiceLabel, not(con.isLegalContract))}">
+                                        <lightning:button label="{!con.invoiceLabel}" value="{!con.invoiceLink}" onclick="{!c.onClick}" class="slds-m-top_x-small"/>
+                                    </aura:if>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_right slds-m-top_x-small"> 
+                                    <aura:if isTrue="{!and(con.paymentLabel, not(con.isLegalContract))}">
+                                        <lightning:button label="{!con.paymentLabel}" value="{!con.paymentLink}" onclick="{!c.onClick}" variant="brand"/>
+                                    </aura:if>
+                                </div>
+                            </aura:set>
+                        </aura:if>
+                    </div>
+                </aura:iteration>
+                
+                <aura:if isTrue="{!empty(v.activeData)}">
+                    <h3 class="slds-text-align_left slds-text-title_bold no-available-data">
+                        {! v.NoActDataAvailableMessage }
+                    </h3>
+                </aura:if>          
+            </div>              
+            
+            </aura:if></div>
+        
+        <div class="contacts-data"> <aura:if isTrue="{!v.inactContractsDisplay}">
+            <div class="slds-box slds-m-bottom_small customoutside-slds-box">
+                <aura:iteration items="{!v.PaginationList}" var="con">
+                    <div class="slds-box slds-m-bottom_small custom-slds-box">
+                        <!--  <div class="slds-grid borderBottom slds-p-bottom_x-small">-->
+                        <!-- Mobile InActive Contracts-->        
+                        <div class="borderBottom slds-p-bottom_x-small slds-hide_small">
+                            <div class="slds-p-around_x-small slds-col slds-size_1-of-1">
+                                <div class="slds-input-has-icon slds-input-has-icon_right">
+                                    <lightning:icon class="slds-input__icon slds-input__icon_right" iconName="utility:edit" size="x-small" alternativeText="Custom Contract Title"/>
+                                    <lightning:input 
+                                                     id="{!con.Id}" 
+                                                     aura:id="{!con.Id}" 
+                                                     class="slds-input-has-icon slds-input-has-icon_right" 
+                                                     type="text" 
+                                                     value="{!con.contractTitle}" 
+                                                     placeholder="{!$Label.c.GC_Custom_Contract_Title}"
+                                                     maxlength="50"
+                                                     variant="label-hidden"
+                                                     oncommit="{!c.saveInput}"/>
+                                </div>
+                                <lightning:button name="{!con.Id}" variant="base" label="{!con.Name}" class="buttonLink" onclick="{! c.navigate }"/><br/>
+                                {!con.assetName} </div>
+                            <div class="slds-p-around_x-small slds-col slds-size_1-of-1 slds-p-left_x-small">
+                                <aura:if isTrue="{!con.noModelNumber}">
+                                    <span class="textUnderline">{!con.contractBalanceLabel}
+                                    </span><br/>
+                                    <span class="slds-text-title_bold">{!con.modelNumber}</span>
+                                </aura:if>
+                                <aura:set attribute="else">
+	                                <aura:if isTrue="{!con.isLegalContract}">
+                                    <span class="textUnderline">{!con.contractBalanceLabel}</span><br/>
+                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/>
+                                    
+                                    <aura:set attribute="else">
+                                        <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Remaining__c}"> 
+                                            <aura:if isTrue="{!con.noContractBalance}">
+                                                <span class="textUnderline">{!con.contractBalanceLabel}
+                                                    <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                    <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                        <lightning:helptext
+                                                                            content="{!v.tooltipText}"
+                                                                            iconName="utility:info"
+                                                                            class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                            />
+                                                    </aura:if>
+                                                    <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                </span><br/>
+                                                <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/>
+                                                <aura:set attribute="else">
+                                                    <span class="textUnderline">{!con.contractBalanceLabel}
+                                                        <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                        <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                            <lightning:helptext
+                                                                                content="{!v.tooltipText}"
+                                                                                iconName="utility:info"
+                                                                                class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                />
+                                                        </aura:if>
+                                                        <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                    </span><br/>
+                                                    <lightning:formattedNumber value="{!con.Balance_Remaining}" minimumFractionDigits="2" maximumFractionDigits="2" style="currency"
+                                                                               currencyCode="{!con.CurrencyIsoCode}" currencyDisplayAs="code" class="slds-text-title_bold"/> 
+                                                </aura:set>
+                                            </aura:if>
+                                            <aura:set attribute="else">
+                                                <aura:if isTrue="{!and(v.countrycode =='CA',con.contractStatus == 'EVERGREEN')}">
+                                                    <span class="textUnderline">{!$Label.c.GC_Residual_Amount}</span><br/>
+                                                    <lightning:formattedNumber value="{!con.Residual_Amount}" minimumFractionDigits="2" maximumFractionDigits="2" style="currency"
+                                                                               currencyCode="{!con.CurrencyIsoCode}" currencyDisplayAs="code" class="slds-text-title_bold"/>  
+                                                    
+                                                    <aura:set attribute="else">
+                                                        <aura:if isTrue="{!con.noContractBalance}">
+                                                            <span class="textUnderline">{!con.contractBalanceLabel}
+                                                                <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                                    <lightning:helptext
+                                                                                        content="{!v.tooltipText}"
+                                                                                        iconName="utility:info"
+                                                                                        class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                        />
+                                                                </aura:if>
+                                                                <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                            </span><br/>
+                                                            <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/>
+                                                            <aura:set attribute="else">
+                                                                <span class="textUnderline">{!con.contractBalanceLabel}
+                                                                    <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                    <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                                        <lightning:helptext
+                                                                                            content="{!v.tooltipText}"
+                                                                                            iconName="utility:info"
+                                                                                            class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                            />
+                                                                    </aura:if>
+                                                                    <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                </span><br/>
+                                                                <lightning:formattedNumber value="{!con.Net_Investment}" minimumFractionDigits="2" maximumFractionDigits="2" style="currency"
+                                                                                           currencyCode="{!con.CurrencyIsoCode}" currencyDisplayAs="code" class="slds-text-title_bold"/> 
+                                                            </aura:set>
+                                                        </aura:if>
+                                                    </aura:set>
+                                                </aura:if>
+                                            </aura:set>
+                                        </aura:if>
+                                    </aura:set>
+                                </aura:if>
+                                </aura:set>
+                            </div>
+                            <div class="slds-p-around_x-small slds-col slds-size_1-of-1 slds-p-left_x-small"><span class="textUnderline"><lightning:formattedText value="{!$Label.c.GP_Payment_Due_Date}"/></span><br/>
+                                <aura:if isTrue="{!con.Next_Invoice_Date == 'N/A'}">
+                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/> <br/>
+                                    <aura:set attribute="else">
+                                        <lightning:formattedDateTime value="{!con.Next_Invoice_Date}" timeZone="GMT" class="slds-text-title_bold"/> <br/>
+                                    </aura:set>
+                                </aura:if>
+                                
+                            </div>
+                        </div>
+                        
+                        <!-- Desktop InActive Contracts-->
+                        <div class="slds-grid borderBottom slds-p-bottom_x-small slds-show_small">    
+                            <div class="slds-col slds-size_1-of-3">
+                                <div class="slds-input-has-icon slds-input-has-icon_right">
+                                    <lightning:icon class="slds-input__icon slds-input__icon_right" iconName="utility:edit" size="x-small" alternativeText="Custom Contract Title"/>
+                                    <lightning:input 
+                                                     id="{!con.Id}" 
+                                                     aura:id="{!con.Id}" 
+                                                     class="slds-input-has-icon slds-input-has-icon_right" 
+                                                     type="text" 
+                                                     value="{!con.contractTitle}" 
+                                                     placeholder="{!$Label.c.GC_Custom_Contract_Title}"
+                                                     maxlength="50"
+                                                     variant="label-hidden"
+                                                     oncommit="{!c.saveInput}"/>
+                                </div>
+                                <lightning:button name="{!con.Id}" variant="base" label="{!con.Name}" class="buttonLink" onclick="{! c.navigate }"/><br/>
+                                {!con.assetName} </div>
+                            
+                            <div class="slds-col slds-size_1-of-3 slds-p-left_x-small borderLeft">
+                                <aura:if isTrue="{!con.isLegalContract}">
+                                    <span class="textUnderline">{!con.contractBalanceLabel}</span><br/>
+                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/>
+                                    <aura:set attribute="else">
+                                        <aura:if isTrue="{!con.noModelNumber}">
+                                            <span class="textUnderline">{!con.contractBalanceLabel}
+                                            </span><br/>
+                                            <span class="slds-text-title_bold">{!con.modelNumber}</span>
+                                            <aura:set attribute="else">
+                                                <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Remaining__c}"> 
+                                                    <aura:if isTrue="{!con.noContractBalance}">
+                                                        <span class="textUnderline">{!con.contractBalanceLabel}
+                                                            <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                            <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                                <lightning:helptext
+                                                                                    content="{!v.tooltipText}"
+                                                                                    iconName="utility:info"
+                                                                                    class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                    />
+                                                            </aura:if>
+                                                            <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                        </span><br/>
+                                                        <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/>
+                                                        
+                                                        <aura:set attribute="else">
+                                                            <span class="textUnderline">{!con.contractBalanceLabel}
+                                                                <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                                    <lightning:helptext
+                                                                                        content="{!v.tooltipText}"
+                                                                                        iconName="utility:info"
+                                                                                        class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                        />
+                                                                </aura:if>
+                                                                <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                            </span><br/>
+                                                            <lightning:formattedNumber value="{!con.Balance_Remaining}" minimumFractionDigits="2" maximumFractionDigits="2" style="currency"
+                                                                                       currencyCode="{!con.CurrencyIsoCode}" currencyDisplayAs="code" class="slds-text-title_bold"/> 
+                                                        </aura:set>
+                                                    </aura:if>
+                                                    <aura:set attribute="else">
+                                                        <aura:if isTrue="{!and(v.countrycode =='CA',con.contractStatus == 'EVERGREEN')}">
+                                                            <span class="textUnderline">{!$Label.c.GC_Residual_Amount}</span><br/>
+                                                            <lightning:formattedNumber value="{!con.Residual_Amount}" minimumFractionDigits="2" maximumFractionDigits="2" style="currency"
+                                                                                       currencyCode="{!con.CurrencyIsoCode}" currencyDisplayAs="code" class="slds-text-title_bold"/>  
+                                                            <aura:set attribute="else">
+                                                                <aura:if isTrue="{!con.noContractBalance}">
+                                                                    <span class="textUnderline">{!con.contractBalanceLabel}
+                                                                        <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                        <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                                            <lightning:helptext
+                                                                                                content="{!v.tooltipText}"
+                                                                                                iconName="utility:info"
+                                                                                                class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                                />
+                                                                        </aura:if>
+                                                                        <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                    </span><br/>
+                                                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/>
+                                                                    
+                                                                    <aura:set attribute="else">
+                                                                        <span class="textUnderline">{!con.contractBalanceLabel}
+                                                                            <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                            <aura:if isTrue="{!con.Current_User_Country.GC_Enable_Contract_Balance_Tooltip__c}">
+                                                                                <lightning:helptext
+                                                                                                    content="{!v.tooltipText}"
+                                                                                                    iconName="utility:info"
+                                                                                                    class="slds-m-left_xx-small slds-m-bottom_xx-small"
+                                                                                                    />
+                                                                            </aura:if>
+                                                                            <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                                                                        </span><br/>
+                                                                        <lightning:formattedNumber value="{!con.Net_Investment}" minimumFractionDigits="2" maximumFractionDigits="2" style="currency"
+                                                                                                   currencyCode="{!con.CurrencyIsoCode}" currencyDisplayAs="code" class="slds-text-title_bold"/> 
+                                                                    </aura:set>
+                                                                </aura:if>
+                                                            </aura:set>
+                                                        </aura:if>
+                                                    </aura:set>
+                                                </aura:if>
+                                            </aura:set>
+                                        </aura:if>
+                                    </aura:set>
+                                </aura:if>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3 slds-p-left_x-small borderLeft"><span class="textUnderline">{!$Label.c.GP_Payment_Due_Date}</span><br/>
+                                <aura:if isTrue="{!con.Next_Invoice_Date == 'N/A'}">
+                                    <lightning:formattedText value="{!$Label.c.GP_N_A}" class="slds-text-title_bold"/> <br/>
+                                    <aura:set attribute="else">
+                                        <lightning:formattedDateTime value="{!con.Next_Invoice_Date}" timeZone="GMT" class="slds-text-title_bold"/> <br/>
+                                    </aura:set>
+                                </aura:if>             
+                                
+                            </div>
+                        </div>
+                        
+                        <div class="slds-col slds-size_1-of-1 slds-text-align_right slds-m-top_x-small">
+                            <aura:if isTrue="{!and(con.invoiceLabel, not(con.isLegalContract))}">
+                                <lightning:button label="{!con.invoiceLabel}" value="{!con.invoiceLink}" onclick="{!c.onClick}" />
+                            </aura:if>
+                            <aura:if isTrue="{!and(con.paymentLabel, not(con.isLegalContract))}">
+                                <lightning:button label="{!con.paymentLabel}" value="{!con.paymentLink}" onclick="{!c.onClick}" variant="brand"/>
+                            </aura:if>
+                            <aura:if isTrue="{!and(con.paidInFullDocLabel, not(con.isLegalContract))}">
+                                <lightning:button label="{!con.paidInFullDocLabel}" value="{!con.paidInFullDocLink}" onclick="{!c.onClick}" variant="brand"/>
+                            </aura:if>
+                            <aura:if isTrue="{!and(con.clearanceLetterDocLabel, not(con.isLegalContract))}">
+                                <lightning:button class="clearanceButton" label="{!con.clearanceLetterDocLabel}" value="{!con.clearanceLetterDocLink}" onclick="{!c.onClick}" variant="brand"/>
+                            </aura:if>
+                        </div>
+                        
+                    </div>
+                </aura:iteration>
+                
+                
+                
+                
+                <aura:if isTrue="{!empty(v.inActiveData)}">
+                    <h3 class="slds-text-align_left slds-text-title_bold no-available-data">
+                        {! v.NoInActDataAvailableMessage }
+                    </h3>
+                </aura:if>
+            </div>              
+            
+            </aura:if> </div>
+        
+        
+        <aura:if isTrue="{!v.ShowPagination}">
+            <div class="slds-col slds-size_1-of-1 slds-text-align_center data-table-footer ">
+                <div class="data-table-pagination cGC_CC_DataTable_Pagination">
+                    
+                    <lightning:buttonGroup>
+                        <lightning:button label="" disabled="{!v.startPage == 0}" 
+                                          onclick="{!c.goToPrevPage}"
+                                          variant="neutral"
+                                          class="pagination-left"
+                                          iconName='utility:chevronleft'/>
+                        
+                        <aura:iteration items="{!v.pageButtons}" var="obj" indexVar="index">
+                            <aura:if isTrue="{!equals(obj.status, 'current')}">
+                                <lightning:button label="{!obj.page}" variant="brand"/>
+                                
+                                <aura:set attribute="else">
+                                    <aura:if isTrue="{!equals(obj.status, 'goto-page')}">
+                                        <lightning:button label="{!obj.page}" onclick="{!c.goToPage}"
+                                                          name="{!obj.page}"/>
+                                        <aura:set attribute="else">
+                                            <aura:if isTrue="{!equals(obj.status, 'dots')}">
+                                                <lightning:button class="black-text" label="{!obj.page}"/>
+                                            </aura:if>
+                                        </aura:set>
+                                    </aura:if>
+                                </aura:set>
+                            </aura:if>
+                        </aura:iteration>
+                        
+                        <lightning:button label="" disabled="{!v.endPage >= v.totalRecords - 1}" 
+                                          onclick="{!c.goToNextPage}"
+                                          variant="neutral"
+                                          class="pagination-right"
+                                          iconName='utility:chevronright' iconPosition='right'/>
+                    </lightning:buttonGroup>
+                </div>
+            </div>
+        </aura:if>
+    </div>
+</aura:component>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credit_Apps_Pending_Retail1</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 7</booleanFilter>
+    <columns>Dealer_Name__c</columns>
+    <columns>Dealer_Region__c</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>FE_Credit_App_Number__c</columns>
+    <columns>Credit_App__c</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>Dealer_Code__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Case_Age_Hours__c</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed,Cancelled</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Credit Application,Credit Line,Credit Line Rehash,Credit Rehash</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.NABC_Origination</value>
+    </filters>
+    <filters>
+        <field>Credit_Business_Division__c</field>
+        <operation>equals</operation>
+        <value>CBC,CBC - CREDIT</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Pending</value>
+    </filters>
+    <filters>
+        <field>Dealer_Region__c</field>
+        <operation>equals</operation>
+        <value>DEnver,Seattle,Los Angeles</value>
+    </filters>
+    <filters>
+        <field>CASES.CREATED_DATE</field>
+        <operation>lessThan</operation>
+        <value>LAST_N_DAYS:15</value>
+    </filters>
+    <label>Credit - Apps - Pending - Western Region</label>
+    <language>en_US</language>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+        <group>BusinessTechnology</group>
+    </sharedTo>
+</ListView>

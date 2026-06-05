@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overpay_Project_Case</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>Date_Due__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.RECORDTYPE</columns>
+    <columns>Summary__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>Sub_Status__c</columns>
+    <columns>Sub_Type__c</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>UPDATEDBY_USER.ALIAS</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed - First Call,Closed,Cancelled</value>
+    </filters>
+    <label>Overpay Project</label>
+    <queue>Overpay_Project</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,25 @@
+<template>
+    <article class="slds-card title-card">
+      <div class="slds-card__header">
+        <header class="slds-media slds-media_center slds-has-flexi-truncate slds-no-flex">
+          <span style="color: black !important; font-size: 22px !important;">
+            <strong> {labels.gc_CPC_ProgramTerms} </strong>
+          </span>
+        </header>
+        <div class="slds-grid slds-gutters" style="padding-top: 10px;">
+          <div class="slds-col slds-size_3-of-4">
+            <span> {attachmentsData.programName} </span>
+          </div>
+        </div>
+      </div>
+    </article>
+    <template if:true={attachmentsData}>
+      <template for:each={attachmentsData.lstContentVersion} for:item=attachment>
+        <div class="program-number-card" key={attachment.Id}>
+          <lightning-tile label={attachment.Title} href={attachment.Description} type="media">
+            <lightning-icon slot="media" icon-name="doctype:pdf"></lightning-icon>
+          </lightning-tile>
+        </div>
+      </template>
+    </template>
+  </template>

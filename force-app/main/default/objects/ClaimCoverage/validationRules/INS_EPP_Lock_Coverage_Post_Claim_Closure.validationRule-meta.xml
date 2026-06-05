@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INS_EPP_Lock_Coverage_Post_Claim_Closure</fullName>
+    <active>true</active>
+    <description>This rule prevents users from editing a Claim Coverage once the associated EPP claim has been closed.</description>
+    <errorConditionFormula>AND(
+   !$Setup.INS_Application_Settings__c.INS_Disable_Claim_and_Related_Lock_VR__c,
+   RecordType.DeveloperName = &quot;EPP_Claim&quot;,
+   Claim.RecordType.DeveloperName  =
+   TRIM($CustomMetadata.INS_Application_Defaults__mdt.INS_EPP_CLM_Rec_Type_Dev_Name.INS_Short_Text_Value__c),
+   $Profile.Name &lt;&gt; &quot;System Administrator&quot;,
+   Claim.IsClosed = true
+)</errorConditionFormula>
+    <errorMessage>This record is locked. If you need to edit it, contact your admin.</errorMessage>
+</ValidationRule>

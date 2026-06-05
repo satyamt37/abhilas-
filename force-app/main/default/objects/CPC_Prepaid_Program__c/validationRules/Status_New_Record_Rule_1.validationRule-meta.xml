@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_New_Record_Rule_1</fullName>
+    <active>true</active>
+    <description>When a NEW record is being inserted then the value of Status__c field should be Blank. (Except Admin)</description>
+    <errorConditionFormula>AND(AND(ISNEW(), OR(ISPICKVAL(Status__c, &quot;Active&quot;),ISPICKVAL(Status__c, &quot;Under Review&quot;),ISPICKVAL(Status__c, &quot;Inactive&quot;))),NOT($Profile.Name = &quot;System Administrator&quot;), NOT( $Profile.Name = &quot;FPD-Integration User&quot;))</errorConditionFormula>
+    <errorMessage>Status should be set to blank/empty when a New Program is created. Make sure you submit the record for Approval.</errorMessage>
+</ValidationRule>

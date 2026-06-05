@@ -1,0 +1,555 @@
+<!--
+ - @author  unknown
+ - @date    unknown
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =================================================================================================================
+ - Date        	Developer        Description
+ - =================================================================================================================
+ - 12/16/2020	khamed			User story:#5814, Changes:Changed alignment of footer buttons to right align
+ - 12/16/2020	mbhagwat	    User story:#5840, turned off graph dispay      
+ - 1/27/2021	bradsma			User story:#5850, changed Next button to Save after removing the next page
+ - 1/29/2021	bradsma			User story:#7195, added handleNext function to helper and associated attributes in component
+ - 2/3/2021		bradsma			User story:#5851, added Previous button 
+ - 2/25/2021	bradsma			User story:#7105, added EditAddressModal and event
+ -->
+
+<aura:component controller="TA_MQA_QApp_QuoteApplicationController" access="global" >
+    
+    <aura:attribute name="quoteDetailsData" type="List"/>
+    <aura:attribute name="quoteInputSettings" type="Object"/>
+    <aura:attribute name="quoteSelections" type="List"/>
+    <aura:attribute name="quoteResultOutputs" type="List"/>
+    <aura:attribute name="quoteResultFinancialProducts" type="List"/>
+    <aura:attribute name="quoteResultFinancialProductsconfig" type="Object"/>
+    <aura:attribute name="isTypeVisible" type="Map" 
+                    default="{ 'Loan': 'N', 'FinanceLease': 'N', 'OperatingLease':'N' }" />
+    <aura:attribute name="quoteWrapper" type="Object"/>
+    <aura:attribute name="savingForm" type="Boolean"/>
+    <aura:attribute name="downPayment" type="String"/>
+    <aura:attribute name="customerRateColumn" type="Object"/>
+    <aura:attribute name="termNetFinancedColumn" type="Object"/>
+    <aura:attribute name="dealerDiscountColumn" type="Object"/>
+    <aura:attribute name="dummy" type="List" default="[1,2]" />
+    <aura:attribute name="UserLocale" type="String"   />
+    <aura:attribute name="setupCountdown" type="Integer" default="2"/>
+    <aura:attribute name="isDealerUser" type="Boolean"/>
+    <aura:attribute name="isInternalUser" type="Boolean"/>
+    <aura:attribute name="showSpinnerImage" type="Boolean" default="false" />
+    <aura:method name="showSpinner" action="{!c.showSpinner}" access="public"/>
+    <aura:method name="hideSpinner" action="{!c.hideSpinner}" access="public"/>
+    
+    <aura:attribute name="showoperatinglease" type="String"  default="No"/>
+    
+    <aura:attribute name="tablesArray" type="List" default="[]"/>
+    <aura:attribute name="columns" type="List"/>
+    <aura:attribute name="tableIsLoading" type="Boolean" default="false"/>
+    <aura:attribute name="defaultSortColumn" type="String" default="term"/>
+    <aura:attribute name="selectedQuoteRows" type="List" default="[]"/>
+    <!--<aura:attribute name="allQuoteRows" type="List" default="[]"/> -->
+    <aura:attribute name="openTCDialog" type="Boolean" default="false"/>
+    <aura:attribute name="showVMTMessage" type="Boolean" default="false"/>
+    <aura:attribute name="editedTableIndex" type="Integer"/>
+    <aura:attribute name="editedRows" type="List"/>
+    
+    <aura:attribute name="isfinalquoteconfig" type="String"  default="No"/>
+    <aura:attribute name="regulatedValue" type="String" />
+    <!-- === Added for template saving === -->
+    
+    <aura:attribute name="isDownPaymentPerc" type="Boolean"/>
+    <aura:attribute name="ShowQuoteNetFinancedAmount" type="Boolean"/>
+    <aura:attribute name="showTemplateModal" type="Boolean"/>
+    <aura:attribute name="templateDetails" type="Object"/>
+    <aura:registerEvent name="saveToTemplate" type="c:GC_CC_TemplateSaveEvent"/>
+    <!-- === US13879 SP === -->
+    <aura:handler name="regulatedValueChange" event="c:regulatedValueChangeEvent" action="{!c.handleregulatedValueChangeEvent}"/>
+    
+    
+    
+    <!-- === Added by Michael Bradshaw for #7195 === -->
+    <aura:attribute name="selectedAccountForm" type="String" default="existing"/>
+    <aura:attribute name="NetFinAmount" type="String" />
+    <aura:attribute name="existingAccountId" type="Id"/>
+    <aura:attribute name="newAccount" type="Account" default="{ 'sobjectType' : 'Account' }"/>
+    <aura:attribute name="existingAccount" type="Account"/>
+    <aura:attribute name="template" type="Boolean"/>
+    <aura:registerEvent name="getAccountId" type="c:GC_CC_AccountSaveEvent"/>
+    
+    <!-- === Added by Michael Bradshaw for #5851 == -->
+    <aura:registerEvent name="previousSection" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:attribute name="openCancelDialog" type="Boolean" default="false"/>
+    <aura:registerEvent name="cancelButtonClicked" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:attribute name="userCountryCode" type="String"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    
+    <aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.quoteRowSelected}"/>
+    <aura:handler name="rowsEdited" event="c:GC_CC_TableSaveEvent" action="{!c.quoteRowsEdited}"/>
+    <aura:registerEvent name="cancelSection" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:registerEvent name="nextSection" type="c:GC_CC_Progress_Stepper_Events"/>
+    
+    <aura:registerEvent name="getQuoteSelections" type="c:GC_CC_DataTableSaveRowsEvent"/>
+    
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.utilityLoaded}"/>
+    <ltng:require scripts="/resource/ChartJS273/Chart.js-2.7.3/dist/Chart.min.js" afterScriptsLoaded="{!c.chartJSLoaded}"/>
+    
+    
+    <aura:if isTrue="{!v.showVMTMessage}">
+        <h2 class="slds-m-vertical--large" style="font-weight:bold; font-size: 16px; color: rgb(176,14,14); line-height: 25px;">
+            {!$Label.c.MQA_QApp_Residual_Message}
+        </h2>
+    </aura:if>
+    <center>
+        <aura:renderIf isTrue="{!v.showSpinnerImage}">
+            <div class="spinnerContainer">
+                <span class="spinnerGif"><img src="{!$Resource.QQprocessinggraphic}"/></span>     
+            </div>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:renderIf>
+    </center>
+    
+    
+   
+    
+    <lightning:layout multipleRows="true"  >
+        
+        <aura:iteration items="{!v.tablesArray}" var="table" indexVar="taIndex">
+            <aura:if  isTrue="{! table.visibleToUser}" >
+                
+                <lightning:layoutItem size="12" smallDeviceSize="12" mediumDeviceSize="6" largeDeviceSize="6" padding="around-xxsmall">
+                    <div class="multiCard">
+                        <div style="font-size: 20px; line-height: 30px; text-align:left; width: 100%; padding-bottom: 10px; height: 35px; vertical-align: baseline; background-color: #FFFFFF; color: #000000; padding: 5px; "><b>{! table.fieldLabel}</b>
+                            
+                            <span style="display: inline-block; float: right;">
+                            </span>
+                        </div>
+                        <div class="qqbox">
+                            <div class="slds-align-middle slds-text-align--left">
+                                <lightning:radioGroup name="{!table.databaseField + 'AARadioGroup'}"
+                                                      options="{!table.aaOptions}"
+                                                      value="{!table.paymentTimeFrame}"
+                                                      type="button"
+                                                      required="false"
+                                                      class="slds-m-bottom--none"
+                                                      onchange="{!c.timeFrameChanged}"/>
+                            </div>
+                            <div style="font-family: arial; font-size: 16px; padding: 5px; line-height: 25px;margin-top:10px;">
+                                <!-- Userstory 12255 --> 
+                                <aura:if isTrue="{!v.ShowQuoteNetFinancedAmount}">
+                                    {!v.NetFinAmount}:  
+                                    <lightning:formattedNumber value="{!table.filteredData[0].QuoteNetFinancedAmount}" style="currency" currencyCode="{!v.quoteWrapper.quoteCurrency}" currencyDisplayAs="code"/>
+                                    <br/>
+                                </aura:if> 
+                                <!-- formatted downpayment --> <!-- US14670 by SP --> 
+                        <aura:if isTrue="{!v.userCountryCode!='FR'}">
+                                    
+                                    <aura:if isTrue="{!v.isDownPaymentPerc}">
+                                       {!$Label.c.MQA_QuoteResult_Downpayment}: {! v.downPayment}  <br />
+                                        <aura:set attribute="else">
+                                            {!$Label.c.MQA_QuoteResult_Downpayment}: 
+                                            <lightning:formattedNumber value="{!v.downPayment}" style="currency" currencyCode="{!v.quoteWrapper.quoteCurrency}" currencyDisplayAs="code"/>  
+                                             <br />
+                                        </aura:set>
+                                    </aura:if>
+                                </aura:if>
+                                
+                                <aura:if isTrue="{!v.userCountryCode=='FR'}">
+                                    
+                                    <aura:if isTrue="{!table.databaseField =='Loan'}">
+                                        <aura:if isTrue="{!v.isDownPaymentPerc}">
+                                           {!$Label.c.MQA_QuoteResult_Downpayment}: {! v.downPayment} <br />
+                                            <aura:set attribute="else">
+                                               {!$Label.c.MQA_QuoteResult_Downpayment}: 
+                                                <lightning:formattedNumber value="{!v.downPayment}" style="currency" currencyCode="{!v.quoteWrapper.quoteCurrency}" currencyDisplayAs="code"/>  
+                                                 <br />
+                                            </aura:set>
+                                        </aura:if>
+                                    </aura:if>
+                                    <aura:if isTrue="{!(table.databaseField =='FinanceLease' || table.databaseField =='OperatingLease') }">
+                                        <aura:if isTrue="{!v.isDownPaymentPerc}">
+                                            {!$Label.c.MQA_QuoteResult_Downpayment_Lease}: {! v.downPayment} <br />
+                                            <aura:set attribute="else">
+                                               {!$Label.c.MQA_QuoteResult_Downpayment_Lease}:
+                                                <lightning:formattedNumber value="{!v.downPayment}" style="currency" currencyCode="{!v.quoteWrapper.quoteCurrency}" currencyDisplayAs="code"/>  
+                                                 <br />
+                                            </aura:set>
+                                        </aura:if>
+                                    </aura:if>
+                                </aura:if>
+                                {!$Label.c.MQA_QuoteResult_PaymentFrequency}: {!v.quoteWrapper.paymentFrequency}<br />
+                            </div>
+                            <aura:iteration items="{!table.filteredData}" var="card" indexVar="cardIndex">
+                                <aura:if isTrue="{!card.isVisible}">  
+                                    <div class="termsGrid">
+                                        
+                                        <div class="top1">{! card.term }&nbsp;{!$Label.c.MQA_QuoteResult_Payments}</div>
+                                        
+                                        <div class="top2">
+                                            <lightning:formattedNumber value="{!card.QuotePayment}" style="currency" currencyCode="{!v.quoteWrapper.quoteCurrency}" currencyDisplayAs="code"/>
+                                        </div>
+                                        
+                                        <br />
+                                        <div class="hline1">
+                                            <hr />
+                                        </div>
+                                        <br />
+                                        
+                                        <div class="mid1-1">
+                                            <aura:if isTrue="{!v.customerRateColumn}">
+                                                <div class="input_container" style="">
+                                                    <c:MQA_QApp_QuoteResult_Element
+                                                                                    field="{!v.customerRateColumn}"
+                                                                                    card="{!card}"
+                                                                                    currencyCode="{!v.quoteWrapper.quoteCurrency}"
+                                                                                    taIndex="{!taIndex}"
+                                                                                    cardIndex="{!cardIndex}"
+                                                                                    onEdit="{!c.cardEdited}"
+                                                                                    parent="{!this}"
+                                                                                    UserLocale = "{!v.UserLocale}"
+                                                                                    />
+                                                </div>
+                                            </aura:if>
+                                            <aura:if isTrue="{!v.termNetFinancedColumn}">
+                                                <div class="input_container" style="">
+                                                    <c:MQA_QApp_QuoteResult_Element
+                                                                                    field="{!v.termNetFinancedColumn}"
+                                                                                    card="{!card}"
+                                                                                    currencyCode="{!v.quoteWrapper.quoteCurrency}"
+                                                                                    taIndex="{!taIndex}"
+                                                                                    cardIndex="{!cardIndex}"
+                                                                                    UserLocale = "{!v.UserLocale}"
+                                                                                    onEdit="false"
+                                                                                    />
+                                                </div>
+                                            </aura:if>
+                                            
+                                            
+                                            <aura:if isTrue="{!v.dealerDiscountColumn}">
+                                                <div class="input_container" style="">
+                                                    <c:MQA_QApp_QuoteResult_Element
+                                                                                    field="{!v.dealerDiscountColumn}"
+                                                                                    card="{!card}"
+                                                                                    currencyCode="{!v.quoteWrapper.quoteCurrency}"
+                                                                                    taIndex="{!taIndex}"
+                                                                                    cardIndex="{!cardIndex}"
+                                                                                    UserLocale = "{!v.UserLocale}"
+                                                                                    onEdit="{!c.cardEdited}"
+                                                                                    parent="{!this}"
+                                                                                    />
+                                                </div>
+                                            </aura:if>
+                                            <aura:iteration items="{!table.columns}" var="field">
+                                                <aura:if isTrue="{! field.fieldName == 'QuoteStandardRate'}">
+                                                    <div class="input_container" style="">
+                                                        
+                                                        <c:MQA_QApp_QuoteResult_Element
+                                                                                        field="{!field}"
+                                                                                        card="{!card}"
+                                                                                        currencyCode="{!v.quoteWrapper.quoteCurrency}"
+                                                                                        taIndex="{!taIndex}"
+                                                                                        cardIndex="{!cardIndex}"
+                                                                                        UserLocale = "{!v.UserLocale}"
+                                                                                        onEdit="{!c.cardEdited}"
+                                                                                        parent="{!this}"
+                                                                                        />
+                                                    </div>
+                                                </aura:if>
+                                            </aura:iteration>
+                                            
+                                        </div>
+                                        
+                                        <div class="mid1-2">
+                                            <aura:iteration items="{!table.columns}" var="field">
+                                                
+                                                <aura:if isTrue="{! field.fieldName != 'term' &amp;&amp; field.fieldName != 'TermNetFinancedAmount' &amp;&amp; field.fieldName != 'QuoteNetFinancedAmount' &amp;&amp; field.fieldName != 'QuotePayment' &amp;&amp; field.fieldName != 'QuoteDealerDiscount' &amp;&amp; field.fieldName != 'QuoteCustomerRate' &amp;&amp; field.fieldName != 'QuoteStandardRate' }">
+                                                   <!-- <aura:if isTrue="{! field.fieldName != 'QuoteAPRUK'  ||  v.regulatedValue == 'Regulated'}"> -->
+                                                  
+                                                    <aura:if isTrue="{! field.fieldName == 'QuoteAPRUK'}">
+                                                                     
+                                                                      <aura:if isTrue="{!((v.userCountryCode=='GB'  &amp;&amp;  v.regulatedValue == 'Regulated')  
+                                                                     || (v.userCountryCode=='FR'  &amp;&amp; table.databaseField =='Loan')) }">
+                                      			 
+									                      <div class="input_container" style="">
+                                                            <c:MQA_QApp_QuoteResult_Element
+                                                                                            field="{!field}"
+                                                                                            card="{!card}"
+                                                                                            taIndex="{!taIndex}"
+                                                                                            cardIndex="{!cardIndex}"
+                                                                                            currencyCode="{!v.quoteWrapper.quoteCurrency}"
+                                                                                            onEdit="{!c.cardEdited}"
+                                                                                            parent="{!this}"
+                                                                                            UserLocale = "{!v.UserLocale}"
+                                                                                            />
+                                                        </div>
+                                                        </aura:if>
+                                                        <aura:set attribute="else">
+                                                            <div class="input_container" style="">
+                                                                <c:MQA_QApp_QuoteResult_Element
+                                                                                                field="{!field}"
+                                                                                                card="{!card}"
+                                                                                                taIndex="{!taIndex}"
+                                                                                                cardIndex="{!cardIndex}"
+                                                                                                currencyCode="{!v.quoteWrapper.quoteCurrency}"
+                                                                                                onEdit="{!c.cardEdited}"
+                                                                                                parent="{!this}"
+                                                                                                UserLocale = "{!v.UserLocale}"
+                                                                                                />
+                                                            </div>
+    													</aura:set>
+                                                    </aura:if>
+                                                </aura:if>
+                                            </aura:iteration>
+                                        </div>
+                                        <br />
+                                        <div class="hline2">
+                                            <hr />
+                                        </div>
+                                        <br />
+                                        <div class="bot1">
+                                            <lightning:input aura:id="cbSelect" type="checkbox" value="{! taIndex + ':' + cardIndex}" label="{!$Label.c.MQA_QuoteResult_Select}" onchange="{! c.onSelectCheckboxChange}"></lightning:input>
+                                        </div>
+                                        
+                                        
+                                        
+                                        <aura:if isTrue="{!v.isfinalquoteconfig == 'Yes'}">  
+                                            <div class="bot2">
+                                                <lightning:input aura:id="cbFinalQuote" type="checkbox" label="{!$Label.c.MQA_QuoteResult_FinalQuote}" value="{! taIndex + ':' + cardIndex}" onchange="{! c.onFinalQuoteCheckboxChange}"></lightning:input>
+                                            </div>
+                                            
+                                        </aura:if>
+                                        
+                                        
+                                    </div>
+                                    <br />
+                                </aura:if>
+                                
+                            </aura:iteration>
+                        </div>
+                        
+                        
+                        
+                        
+                    </div>
+                </lightning:layoutItem>
+            </aura:if>
+        </aura:iteration>
+        
+    </lightning:layout>
+    
+    <!-- === Changes done by Dinesh Khamele against user story #5814 on 12/16/2020 ===  -->    
+    <lightning:layout horizontalAlign="end">
+        <!-- === Changes done by Michael Bradshaw against user story #5851 on 2/3/2021 === -->
+        <lightning:layoutItem>
+            <div class="slds-p-horizontal_xx-small">
+                <lightning:button
+                                  label="{!$Label.c.MQA_Previous}"
+                                  onclick="{!c.previousSection}"
+                                  variant="neutral" />
+            </div>
+        </lightning:layoutItem>
+        
+        <lightning:layoutItem alignmentBump="left">
+            <div class="slds-p-horizontal_xx-small">
+                <!-- === Changes done by Michael B against user story #5851 on 3/1/2021 ===  -->    
+                <lightning:button
+                                  label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+                                  onclick="{!c.cancelButtonClicked}"
+                                  variant="Brand-outline"/>
+            </div>
+        </lightning:layoutItem>
+
+        <!-- === Changes done by Michael Bradshaw against user story #5850 on 1/27/2021 ===      
+             === Changes done by Michael Bradshaw against user story #5851 on 3/1/2021 ===      
+          disabled="{!empty(v.selectedQuoteRows)}" -->
+        
+        <aura:if isTrue="{!!v.template}">
+            <lightning:layoutItem>
+                <div class="slds-p-horizontal_xx-small">
+                    <lightning:button
+                                      label="{!$Label.c.MQA_QApp_Save_Quote}"
+                                      onclick="{!c.saveQuoteClicked}"
+                                      variant="Brand" />
+                </div>
+            </lightning:layoutItem>
+        </aura:if> 
+        
+        <aura:if isTrue="{!v.isDealerUser }">
+            <aura:if isTrue="{!v.template}">
+                <lightning:layoutItem>
+                    <div class="slds-p-horizontal_xx-small">
+                        <lightning:button label="{!$Label.c.MQA_QApp_Save_As_Template}"
+                                          onclick="{!c.saveTemplateConfirmed}"
+                                          variant="brand"
+                                          />
+                    </div>
+                </lightning:layoutItem>
+            </aura:if></aura:if>
+        
+    </lightning:layout>
+    <!-- 
+    <div class="slds-grid slds-wrap slds-footer-wrap">
+        <div class="{!'slds-col slds-size_1-of-1 slds-small-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-3'}"/>
+        <div class="{!'slds-col slds-size_1-of-1 slds-small-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-3'}">
+            <lightning:button label="{!$Label.c.cancel}"
+                              onclick="{!c.cancelSection}"
+                              variant="Brand-outline"
+                              class="slds-m-top_medium"/>
+        </div>
+        <div class="{!'slds-col slds-size_1-of-1 slds-small-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-3'}">
+            <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Next}"
+                              onclick="{!c.saveQuoteClicked}"
+                              variant="brand"
+                              class="slds-m-top_medium"
+                              disabled="{!empty(v.selectedQuoteRows)}"/>
+        </div>
+    </div>
+-->
+    
+    <aura:if isTrue="{!v.showTemplateModal}">
+        <section role="dialog"
+                 tabindex="-1"
+                 aria-labelledby="modal-heading-01"
+                 aria-modal="true"
+                 aria-describedby="modal-content-id-1"
+                 class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                        {!$Label.c.MQA_QApp_Save_As_Template}
+                    </h2>
+                </header>
+                
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning:layout multipleRows="true">
+                        <lightning:layoutItem size="6">
+                            <lightning:input type="date"
+                                             label="{!$Label.c.MQA_Start_Date}"
+                                             value="{!v.templateDetails.startDate}"
+                                             class="slds-m-right--medium"
+                                             disabled="true"/>
+                        </lightning:layoutItem>
+                        <lightning:layoutItem size="6">
+                            <lightning:input type="date"
+                                             label="{!$Label.c.MQA_ExpirationDate}"
+                                             value="{!v.templateDetails.expirationDate}"
+                                             class="slds-m-right--medium"
+                                             required="true"
+                                             min="{!v.todaysDate}"/>
+                        </lightning:layoutItem>
+                        <lightning:layoutItem size="12">
+                            <lightning:input aura:id="templateNameInput"
+                                             type="text"
+                                             label="{!$Label.c.MQA_QApp_Template_Name}"
+                                             value="{!v.templateDetails.name}"
+                                             required="true"/>
+                        </lightning:layoutItem>
+                        <lightning:layoutItem size="12">
+                            <lightning:input type="text"
+                                             label="{!$Label.c.MQA_QApp_Template_Description}"
+                                             value="{!v.templateDetails.description}"/>
+                        </lightning:layoutItem>
+                    </lightning:layout>
+                </div>
+                
+                <footer class="slds-modal__footer">
+                    <lightning:button variant="neutral" label="{!$Label.c.cancel}" title="{!$Label.c.cancel}"
+                                      onclick="{!c.saveTemplateCanceled}"/>
+                    <lightning:button variant="brand" label="{!$Label.c.save}" title="{!$Label.c.save}"
+                                      onclick="{!c.saveTemplateConfirmed}"/>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+    
+    <aura:if isTrue="{!v.openTCDialog}">
+        <section role="dialog"
+                 tabindex="-1"
+                 aria-labelledby="modal-heading-01"
+                 aria-modal="true"
+                 aria-describedby="modal-content-id-1"
+                 class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_medium">
+                    <span>{!$Label.c.MQA_QApp_TC_Message}</span>
+                </div>
+                
+                <footer class="slds-modal__footer">
+                    
+                    <!--                        <div class="slds-grid slds-wrap slds-footer-wrap ">
+class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-top_large slds-text-align_right" -->
+                    
+                    <lightning:layout horizontalAlign="end">
+                        <lightning:layoutItem>
+                            
+                            <div >	
+                                <lightning:button variant="Brand-outline" 
+                                                  label="{!$Label.c.No}" 
+                                                  title="{!$Label.c.No}"
+                                                  onclick="{!c.modalCanceled}"  />
+                                
+                                <lightning:button variant="brand" 
+                                                  label="{!$Label.c.Yes}" 
+                                                  title="{!$Label.c.Yes}"
+                                                  onclick="{!c.modalConfirmed}" />
+                                
+                                
+                                
+                            </div>
+                        </lightning:layoutItem></lightning:layout>
+                    
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+    
+    <!-- === Changes done by Michael Bradshaw against user story #5851 on 3/1/2021 === -->
+    <aura:if isTrue="{!v.openCancelDialog}">
+        <section role="dialog"
+                 tabindex="-1"
+                 aria-labelledby="modal-heading-01"
+                 aria-modal="true"
+                 aria-describedby="modal-content-id-1"
+                 class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__content slds-p-around_medium">
+                    <span>{!$Label.c.MQA_Cancel_Quote_Message}</span>
+                </div>
+                
+                <footer class="slds-modal__footer">
+                    
+                    <!--                        <div class="slds-grid slds-wrap slds-footer-wrap ">
+class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-top_large slds-text-align_right" -->
+                    
+                    <lightning:layout horizontalAlign="end">
+                        <lightning:layoutItem>
+                            
+                            <div >	
+                                <lightning:button variant="Brand-outline" 
+                                                  label="{!$Label.c.Yes}" 
+                                                  title="{!$Label.c.Yes}"
+                                                  onclick="{!c.cancelSection}"  />
+                                
+                                <lightning:button variant="brand" 
+                                                  label="{!$Label.c.No}" 
+                                                  title="{!$Label.c.No}"
+                                                  onclick="{!c.modalCanceled}" />
+                                
+                                
+                                
+                            </div>
+                        </lightning:layoutItem></lightning:layout>
+                    
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+    
+    
+</aura:component>

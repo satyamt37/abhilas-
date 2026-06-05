@@ -1,0 +1,246 @@
+<!--
+- @author  CAT FI Perficient
+- @date    12 NOV 2020
+- @group 
+-
+- @description
+- This Component is used as CAT Card Promotional  
+- @log
+- =======================================================================================
+- Date            Developer                               Description       
+- =======================================================================================
+- 12 NOV 2020     CAT FI Perficient(Amit Behere)          Initial Creation 
+- 24 Jul 2025     CAT FI Perficient(Sanfiya Begum)         updated- US:71151
+- 01 AUG 2025     CAT FI Perficient(Sanfiya Begum)         updated- US:74191
+-->
+<template>
+  <template if:true={isLoaded}>
+    <template if:true={NewPromotionalPage}>
+       <div class="desktop-only">
+    <!--Main Heading START-->
+   <div class="slds-grid slds-grid_align-spread slds-p-top_small slds-m-left_xx-small slds-m-right_xx-small ">
+      <!-- <template if:false={LogInUserCountryCheckingCA}> -->
+        <div class="slds-col header-container">
+
+          <h1 class="headerh2">
+            <lightning-formatted-rich-text value={catCardLabels.CatCardPromoTitle}></lightning-formatted-rich-text>
+          </h1>
+        </div>
+      <div class="slds-col">
+        <!-- <button class="slds-button slds-button_brand custom-button" onclick={redirectToOcaLandingPage}>
+          {catCardLabels.CatCardPromoApplyNow}
+        </button> -->
+        <lightning-button class="action-button" variant="brand" label={catCardLabels.CatCardPromoApplyNow} title={catCardLabels.CatCardPromoApplyNow} onclick={redirectToOcaLandingPage}></lightning-button>
+      </div>
+    </div>
+    <div style=" border-bottom: 4px solid #FFCC00;width: 52px;padding-top:5px;"></div>
+    <br>
+      <div class=" header-container" style="font-size: 16px; font-family: Noto Sans Regular; color: rgb(96, 91, 91); line-height: 1.45;">
+       <lightning-formatted-rich-text value={catCardLabels.CatCardPromoContent}></lightning-formatted-rich-text>
+       </div>
+    <!--Main Heading END-->
+    <!--Sub-Heading START-->
+    <div class="slds-grid slds-p-top_small slds-m-left_xx-small" style="align-items: flex-start;padding-top:20px;">
+      <div style="width: 300px; margin-right: 30px;">
+        <h2 style="font-size: 16px; font-weight: 700; white-space: nowrap;">
+          {catCardLabels.CatCardPromoSubTitle}
+        </h2>
+        <div style=" border-bottom: 4px solid #FFCC00;width: 40px; padding-top:5px;"></div>
+      </div>
+      <div style="width: 300px;">
+        <h2 style="font-size: 16px; font-weight: 700; white-space: nowrap;">
+          {catCardLabels.CatCardPromoExclusiveOffers}
+        </h2>
+        <div style=" border-bottom: 4px solid #FFCC00;width: 40px; padding-top:5px;"></div>
+      </div>
+    </div>
+    <div class="image-container">
+      <img src={catCardWireImage} alt="Product Image" class="image-item1" />
+      <img src={catCardmanImage} alt="Worker Image" class="image-item" />
+    </div>
+    <!--Sub-Heading END-->
+    <div class="slds-p-vertical_small slds-p-horizontal_large" style="text-align: left;">
+      <p
+        style="font-style: italic; font-size: 14px; color: #4B4B4B; margin-left:-25px;margin-right:190px;padding-top:16px;">
+        {catCardLabels.CatCardPromoAlreadyLinked}&nbsp;
+        <a href="" onclick={redirectLinkCatCardPage} class="imageAnchor"
+          style="color: #0067B8; font-weight: bold; text-decoration: none;">
+          {catCardLabels.CatCardPromoLinkAccount}
+        </a>&nbsp;
+        {catCardLabels.CatCardPromoLinkAccountEndPart}
+      </p>
+    </div>
+    </div>
+    <div class="mobile-only">
+      <div class="slds-p-top_small slds-m-left_xx-small slds-m-right_xx-small ">
+        <div class=" header-container">
+
+          <h1 class="headerh2">
+            <lightning-formatted-rich-text value={catCardLabels.CatCardPromoTitle}></lightning-formatted-rich-text>
+          </h1>
+        </div>
+        <div style=" border-bottom: 4px solid #FFCC00;width: 83px;padding-top:5px;"></div>
+        <br>
+      <div class="slds-m-top_small">
+        <!-- <button class="slds-button slds-button_brand custom-button" onclick={redirectToOcaLandingPage}>
+          {catCardLabels.CatCardPromoApplyNow}
+        </button> -->
+        <lightning-button class="action-button" variant="brand" label={catCardLabels.CatCardPromoApplyNow} title={catCardLabels.CatCardPromoApplyNow} onclick={redirectToOcaLandingPage}></lightning-button>
+
+      </div>
+    </div>
+    <br>
+      <div class=" header-container" style="font-size: 16px; font-family: Noto Sans Regular; color: rgb(96, 91, 91); line-height: 1.45;">
+       <lightning-formatted-rich-text value={catCardLabels.CatCardPromoContent}></lightning-formatted-rich-text>
+       </div>
+       <div class="slds-p-top_small slds-m-left_xx-small" style="padding-top: 20px;">
+  <!-- First block: Header + Image -->
+  <div class="slds-m-bottom_medium">
+    <h2 style="font-size: 16px; font-weight: 700; white-space: nowrap;">
+      {catCardLabels.CatCardPromoSubTitle}
+    </h2>
+    <div style="border-bottom: 4px solid #FFCC00; width: 42px; padding-top: 5px;"></div>
+    <div class="slds-m-top_small">
+      <img src={catCardWireImage} alt="Product Image" class="image-item1" />
+    </div>
+  </div>
+
+  <!-- Second block: Header + Image -->
+  <div>
+    <h2 style="font-size: 16px; font-weight: 700; white-space: nowrap;">
+      {catCardLabels.CatCardPromoExclusiveOffers}
+    </h2>
+    <div style="border-bottom: 4px solid #FFCC00; width: 40px; padding-top: 5px;"></div>
+    <div class="slds-m-top_small">
+      <img src={catCardmanImage} alt="Worker Image" class="image-item" />
+    </div>
+  </div>
+  <!-- <div class="slds-p-vertical_small slds-p-horizontal_large" style="text-align: left;"> -->
+  <p style="font-style: italic; font-size: 12px; color: #4B4B4B; padding-top: 10px; line-height: 1.4; margin: 0;">
+    {catCardLabels.CatCardPromoAlreadyLinked}&nbsp; 
+    <a href="" onclick={redirectLinkCatCardPage} class="imageAnchor"
+       style="color: #0067B8; font-weight: bold; text-decoration: none;">
+       {catCardLabels.CatCardPromoLinkAccount}
+    </a>
+   <span style="display: block;">
+        {catCardLabels.CatCardPromoLinkAccountEndPart}
+    </span>
+  </p>
+
+</div>
+
+    </div>
+  </template>
+  
+  <template if:false={NewPromotionalPage}>
+    <!--Main Heading START-->
+     <div class="slds-align_absolute-center slds-m-left_xx-small slds-p-top_small slds-p-right_medium slds-grid slds-wrap">            
+                      <span><b><h1 class="headerh1 slds-text-align_center">{catCardLabels.promotionalHeading}</h1></b></span>
+     </div>
+     <!--Main Heading END-->
+     <!--Sub-Heading START-->
+ 
+     <div
+       class="slds-align_absolute-center slds-p-horizontal_xx-large slds-m-top_medium">
+       <b><h2 class="slds-text-heading_small slds-text-align_center">
+         {catCardLabels.promotionalSubHeading}
+       </h2>
+     </b>
+     </div>
+     <!--Sub-Heading END-->
+ 
+      <!-- Card Tile Start-->
+ 
+     <div class="slds-p-vertical--medium slds-align_absolute-center">
+ <!-- Revolving Account Cat Card Start-->
+       <lightning-layout class="slds-text-align_center">
+         <div class="slds-grid slds-wrap slds-p-right_small slds-p-left_small slds-p-top_small">
+            <div class="slds-p-left_medium slds-p-right_medium slds-grid slds-wrap">
+             <div class="slds-col slds-size_1-of-1 slds-align-bottom title" >
+         <lightning-layout-item
+         class="cardTileContent"
+           padding="around-small"
+           flexibility="auto"
+           size="12"
+           small-device-size="12"
+           medium-device-size="3"
+           large-device-size="3" 
+           >
+          
+           <a href={PromoURL_RevolvingCard} target="_blank" class="imageAnchor"> 
+             <img src={catCardblack} class="cardShadow">
+           </a>
+       
+             
+                 <lightning-layout-item
+                 class="cardTileContent"
+                   padding="around-small"
+                   flexibility="auto"
+                   size="12"
+                   small-device-size="12"
+                   medium-device-size="3"
+                   large-device-size="3" 
+                   >
+                 </br></br>
+             
+                         <lightning-layout-item
+                          class="cardTileContent"
+                           padding="around-small"
+                           flexibility="auto"
+                           size="12"
+                           small-device-size="12"
+                           medium-device-size="3"
+                           large-device-size="3" 
+                          >
+                         </br>
+                        
+                         <div class="slds-align_absolute-center cardDescription slds-large-size_3-of-4">
+                           <lightning-formatted-text value={catCardLabels.catCardDescription}></lightning-formatted-text>
+                          
+                         </div>
+                          
+                        
+                         </lightning-layout-item>
+                      
+                   
+                 </lightning-layout-item>
+               
+           
+         </lightning-layout-item>
+ </div>
+ 
+         </div>
+         </div>
+       </lightning-layout>
+ <!-- Revolving Account Cat Card End-->
+ 
+     </div>
+     <!-- Card Tile END-->
+     <div class="slds-align_absolute-center slds-p-vertical_small slds-p-horizontal_xx-large slds-text-align_cente" style="padding-top: 0px;">
+       <p class="slds-text-align_center"><u tabindex="0" onclick={openLink} onkeypress={openLink}><a href={PromoURL_RevolvingCard} target="_blank" class="imageAnchor"> {catCardLabels.learnMoreCatCardLinkTitle}</a> </u> {catCardLabels.learnMoreCatCardLinkTitleDesc}</p>
+       </div>
+ 
+   <div class="slds-align_absolute-center slds-p-around_small ">
+   
+         <lightning-button  variant="brand" 
+         onclick={redirectpage}
+         label={catCardLabels.catCardPromotionalButtonLabel} 
+         title={catCardLabels.catCardPromotionalButtonLabel} 
+         class="slds-m-left_x-small pay-now slds-p-around_x-small"
+         > </lightning-button>
+         <lightning-button  variant="brand" 
+         onclick={redirectToOcaLandingPage}
+         label={catCardLabels.applyForCreditButtonLabel} 
+         title={catCardLabels.applyForCreditButtonLabel} 
+         class="slds-m-left_x-small pay-now slds-p-around_x-small"
+         > </lightning-button>
+   </div>
+  </template>
+ </template>
+  <template if:false={isLoaded} >
+    <div class="spinnerOnly">
+    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+  </template>
+  <!-- </lightning-card> -->
+</template>

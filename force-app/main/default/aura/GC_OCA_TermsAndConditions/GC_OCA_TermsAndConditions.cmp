@@ -1,0 +1,48 @@
+<aura:component controller="GC_OCA_TermsAndConditionsController" implements="forceCommunity:availableForAllPageTypes">
+	<aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+	<aura:attribute name="tcs" type="String" />
+	
+	<aura:attribute name="dealerTcs" type="String" />
+	<aura:attribute name="displayDealerTcs" type="boolean" default="false" />
+	<aura:attribute name="ocaRegistration" type="Online_Credit_Application__c" />
+	<aura:attribute name="isCatCard" type="Boolean" default="false" />
+	<aura:attribute name="isFrenchTabClicked1" type="Boolean" default="false"/>
+
+	<aura:attribute name="frenchTranslation" type="Object" />
+
+
+
+	<div>
+		
+		<h3 class="sub-section">
+			<aura:if isTrue="{!v.isFrenchTabClicked1}">
+			{!v.frenchTranslation.GC_OCA_Cat_Terms_Of_Use_Title}
+			<aura:set attribute="else">
+				{!$Label.c.GC_OCA_Cat_Terms_Of_Use_Title}
+
+			</aura:set>
+			
+			</aura:if>
+		</h3>
+		<div class="slds-scrollable" style="height:300px;width:100%" >
+			<lightning:formattedRichText value="{!v.tcs}" />
+		</div>
+	</div>
+
+	<br />
+	<br />
+
+	<aura:if isTrue="{!v.displayDealerTcs}">
+		<div>
+			<h3 class="sub-section">
+				{!$Label.c.GC_OCA_Dealer_Terms_Of_Use_Title}
+			</h3>
+			<div class="slds-scrollable" style="height:300px;width:100%">
+				<lightning:formattedRichText value="{!v.dealerTcs}" />
+			</div>
+		</div>
+
+	</aura:if>
+
+</aura:component>

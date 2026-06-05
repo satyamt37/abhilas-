@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RR_Reward_Units_Earned__c</fullName>
+    <description>The Accrual Processor will calculate the Reward Units Earned as follows.
+Reward Eligible Amount  * Accrual Multiplying Factor (To be parameterized).
+
+Rounded to nearest dollar.
+Example : For Reward Eligible Amount of $750.75 the Reward Units Earned will be : $750.75* 0.05 = $37.5375 which rounded to nearest dollar will be $38
+
+Similarly For Reward Eligible Amount of $749.75  the Reward Units Earned will be 37.4875 which rounded to nearest dollar will be $37
+
+The Rewards Units Earned will roll up into  Cat Rewards Balance field of Loyalty Account.
+All accrual reversals will have negative amount in this field.</description>
+    <label>Reward Units Earned</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

@@ -1,0 +1,164 @@
+:host {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+}
+
+footer {
+    margin: 0;
+    padding: 0;
+}
+
+.footer-shell {
+    color: #ffffff;
+    background-color: #000000;
+    font-family: Arial, sans-serif;
+    width: 100%;
+    margin: 0;
+}
+
+.footer-inner {
+    width: min(95%, 1200px);
+    margin: 0 auto;
+    padding: 0.75rem 0.5rem;
+}
+
+/* slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center handle flex layout */
+.footer-row {
+    gap: 1rem;
+    padding: 0.25rem 0;
+}
+
+.footer-row-bottom {
+    margin-top: 0.25rem;
+    padding-top: 0.5rem;
+}
+
+/* slds-grid slds-wrap slds-grid_vertical-align-center handle flex layout on these containers */
+.footer-links {
+    gap: 0.25rem;
+}
+
+.footer-meta {
+    gap: 0.4rem;
+}
+
+.social-links {
+    gap: 0.5rem;
+}
+
+.text-link {
+    background: none;
+    border: 0;
+    color: #ffffff;
+    text-decoration: underline;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+.text-link:hover,
+.text-link:focus {
+    color: #ffffff;
+}
+
+.divider {
+    opacity: 0.85;
+    padding: 0 0.2rem;
+}
+
+.social-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    min-width: 1.5rem;
+    object-fit: contain;
+}
+
+.social-icon-large {
+    width: 3.5rem;
+    height: 3.5rem;
+}
+
+.language-value {
+    text-decoration: underline;
+}
+
+.social-links-mobile {
+    display: none;
+}
+
+@media only screen and (max-width: 768px) {
+    .footer-inner {
+        width: 100%;
+        padding: 0.9rem 1rem;
+    }
+
+    /* Stack both rows as a single vertical column */
+    .footer-row,
+    .footer-row-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    .footer-row .footer-links {
+        margin-bottom: 0.55rem;
+    }
+
+    .footer-row-bottom {
+        border-top: 0;
+        margin-top: 0;
+    }
+
+    /* Each link group stacks its items vertically */
+    .footer-links {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        align-content: flex-start;
+        align-self: flex-start;
+        gap: 0.55rem;
+        width: 100%;
+    }
+
+    /* Language + copyright each on their own line */
+    .footer-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        align-content: flex-start;
+        align-self: flex-start;
+        gap: 0.3rem;
+        width: 100%;
+    }
+
+    /* Hide desktop social icons and pipe dividers */
+    .social-links {
+        display: none;
+    }
+
+    .divider {
+        display: none;
+    }
+
+    /* Social icons in-flow at the bottom */
+    .social-links-mobile {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        justify-content: flex-start;
+        align-self: flex-start;
+        position: static;
+        margin-top: 0.75rem;
+        width: 100%;
+    }
+
+    .text-link {
+        font-size: 0.85rem;
+    }
+}

@@ -1,0 +1,37 @@
+<aura:component description="GC_OCALandingGuest_Retail" implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_OCALandingController">
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+
+	<!-- <aura:attribute name="buttonLabelNew" type="String" default="CREATE ACCOUNT"/>GC_OCA_Create_Account -->
+    <aura:attribute name="buttonLabel" type="String" default="Create Account"/>
+    <!-- <aura:attribute name="buttonURLLOGIN" type="String" default="LOG IN"/>GC_OCA_Log_In -->
+    <aura:attribute name="buttonURL" type="String" default="/gc-selfregistration"/>
+
+	<aura:attribute name="locale" type="String" access="private"/>
+	<aura:attribute name="contentTileData" type="Object[]" access="private"/>
+
+      
+    <aura:attribute name="B2C_loginURL" type="String" default=""/>
+    <aura:attribute name="B2C_registerURL" type="String" default=""/>
+
+    <div class="slds-align_absolute-center slds-p-bottom_medium">
+        <h1 class="slds-text-heading_large slds-text-align_center">{!$Label.c.GC_CreditApplications_heading}</h1>
+    </div>
+	<div class="slds-align_absolute-center slds-p-bottom_medium slds-p-horizontal_xx-large">
+		<h2 class="slds-text-heading_medium slds-text-align_center">{!$Label.c.GC_NewApplicationTagline}</h2>
+	</div>
+  
+	<div class="slds-p-vertical--medium">
+		<c:GC_CC_ContentTiles contentTileData="{!v.contentTileData}"/>
+	</div>
+
+	<div class="slds-align_absolute-center slds-p-vertical_small slds-p-horizontal_xx-large">
+		<h4 class="slds-text-heading_small slds-text-align_center">{!$Label.c.GC_ApplicationCompleteTime}</h4>
+	</div>
+	<div class="slds-align_absolute-center slds-p-around_small">
+		<lightning:button label="{!$Label.c.GC_OCA_Create_Account}" variant="brand" class="large" onclick="{!c.openregister}"/>
+        <lightning:button label="{!$Label.c.GC_OCA_Log_In}" onclick="{!c.openlogin}"/>
+                                
+	</div>
+   
+ 
+</aura:component>

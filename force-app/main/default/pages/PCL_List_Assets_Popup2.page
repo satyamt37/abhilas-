@@ -1,0 +1,139 @@
+<apex:page sidebar="false" showHeader="false" controller="PCLPopupController" tabstyle="Contract_c__c">
+<apex:includeScript value="{!URLFOR($Resource.jquery_ui, 'jquery-ui-1.10.3/jquery-1.9.1.js')}"/>
+
+<style>    
+    .loading {            
+        background: url('/img/loading32.gif') scroll no-repeat 0 0;            
+        width: 32px;            
+        height: 32px;            
+        position: absolute;            
+        left: 50%;        
+    }        
+    
+    .bPageBlock .pbTitle {
+	    width: 50% !important;
+    }
+    
+</style>            
+<apex:form >
+<apex:pageMessages />
+<apex:pageBlock id="pgAsset" Title="List of Assets of this Contract: Select Assets to Update the Collateral Value">
+    <apex:pageBlockSection Title="Active Assets">
+        <apex:dataTable value="{!activeAssets}" var="a" columnswidth="50px,50px" cellpadding="4" border="1">
+            <apex:column >
+                <apex:facet name="header"> 
+                    <apex:inputCheckbox >
+                        <apex:actionSupport event="onclick" action="{!GetSelected}" onsubmit="checkAll(this)" rerender="Selected_PBS,Manual_PBS"/>
+                    </apex:inputCheckbox>
+                </apex:facet>
+                <apex:inputCheckbox value="{!a.selected}" id="checkedone">
+                    <apex:actionSupport event="onclick" action="{!GetSelected}" rerender="Selected_PBS,Manual_PBS"/>
+                </apex:inputCheckbox>
+            </apex:column>
+                 
+            <apex:column headervalue="Asset Name" value="{!a.asset.Name}" />
+            <apex:column headervalue="Serial Number" value="{!a.asset.SerialNumber__c}" />
+            <apex:column headervalue="Model" value="{!a.asset.Model__c}" />
+            <apex:column headervalue="Year" value="{!a.asset.Year__c}" />
+            <apex:column headervalue="Net Investment" value="{!a.asset.Net_Investment__c}" />
+            <apex:column headervalue="Collateral Value" value="{!a.asset.Collateral_Value__c}" />
+            <apex:column headervalue="Value Last Updated" value="{!a.asset.Collateral_Value_Last_Updated__c}" />
+            <apex:column headervalue="VMT Last Collateral Evaluation Comments" value="{!a.asset.Collateral_Evaluation_Comments__c}" />
+        </apex:dataTable>
+    </apex:pageBlockSection>
+    
+    
+    
+    <apex:pageBlockSection Title="Inactive Assets">
+        <apex:dataTable value="{!InActiveAssets}" var="a" columnswidth="50px,50px" cellpadding="4" border="1">
+            <apex:column >
+                <apex:facet name="header"> 
+                    <apex:inputCheckbox >
+                        <apex:actionSupport event="onclick" action="{!GetSelected}" onsubmit="checkAllInactive(this)" rerender="Selected_PBS,Manual_PBS"/>
+                    </apex:inputCheckbox>
+                </apex:facet>
+                <apex:inputCheckbox value="{!a.selected}" id="checkinactive">
+                    <apex:actionSupport event="onclick" action="{!GetSelected}" rerender="Selected_PBS,Manual_PBS"/>
+                </apex:inputCheckbox>
+            </apex:column>
+            <apex:column headervalue="Asset Name" value="{!a.asset.Name}" />
+            <apex:column headervalue="Serial Number" value="{!a.asset.SerialNumber__c}" />
+            <apex:column headervalue="Model" value="{!a.asset.Model__c}" />
+            <apex:column headervalue="Year" value="{!a.asset.Year__c}" />
+            <apex:column headervalue="Net Investment" value="{!a.asset.Net_Investment__c}" />
+            <apex:column headervalue="Collateral Value" value="{!a.asset.Collateral_Value__c}" />
+            <apex:column headervalue="Value Last Updated" value="{!a.asset.Collateral_Value_Last_Updated__c}" />
+            <apex:column headervalue="VMT Last Collateral Evaluation Comments" value="{!a.asset.Collateral_Evaluation_Comments__c}" />
+        </apex:dataTable>
+    </apex:pageBlockSection>
+    
+    
+
+    <apex:pageBlockSection Title="Selected Assets" id="Selected_PBS">
+        <apex:dataTable value="{!SelectedAssets}" var="s" columnswidth="50px,50px" cellpadding="4" border="1">
+            <apex:column headervalue="Asset Name" value="{!s.Name}" />
+            <apex:column headervalue="Serial Number" value="{!s.SerialNumber__c}" />
+            <apex:column headervalue="Model" value="{!s.Model__c}" />
+            <apex:column headervalue="Year" value="{!s.Year__c}" />
+            <apex:column headervalue="Net Investment" value="{!s.Net_Investment__c}" />
+            <apex:column headervalue="Collateral Value" value="{!s.Collateral_Value__c}" />
+            <apex:column headervalue="Value Last Updated" value="{!s.Collateral_Value_Last_Updated__c}" />
+            <apex:column headervalue="VMT Last Collateral Evaluation Comments" value="{!s.Collateral_Evaluation_Comments__c}" />
+        </apex:dataTable>
+    </apex:pageBlockSection>
+
+
+    <apex:pageBlockSection Title="Assets Pending Collateral Values" id="Manual_PBS">
+        <apex:dataTable value="{!manualList}" var="m" columnswidth="50px,50px" cellpadding="4" border="1">
+            <apex:column headervalue="Asset Name" value="{!m.Name}" />
+            <apex:column headervalue="Serial Number" value="{!m.SerialNumber__c}" />
+            <apex:column headervalue="Model" value="{!m.Model__c}" />
+            <apex:column headervalue="Year" value="{!m.Year__c}" />
+            <apex:column headervalue="Net Investment" value="{!m.Net_Investment__c}" />
+            <apex:column headervalue="Collateral Value" value="{!m.Collateral_Value__c}" />
+            <apex:column headervalue="Value Last Updated" value="{!m.Collateral_Value_Last_Updated__c}" />
+            <apex:column headervalue="VMT Last Collateral Evaluation Comments" value="{!m.Collateral_Evaluation_Comments__c}" />
+        </apex:dataTable>
+    </apex:pageBlockSection>
+</apex:pageBlock>
+<div align="center" id="cmdButton">
+       <apex:commandButton value="Retrieve Collateral Values" action="{!collateralValues}" onclick="hideButton();"/>
+</div>
+<div id="loader" style="display:none" align="center"> 
+     <span class="waitingDescription">Please Wait. Processing...</span>
+</div>
+  
+     
+   
+
+
+<script>
+function checkAll(cb)
+{
+    var inputElem = document.getElementsByTagName("input");
+    for(var i=0; i<inputElem.length; i++)
+    {
+    if(inputElem[i].id.indexOf("checkedone")!=-1)
+    inputElem[i].checked = cb.checked;
+    }
+}
+
+function checkAllInactive(flag)
+{
+    var inputElem = document.getElementsByTagName("input");
+    for(var i=0; i<inputElem.length; i++)
+    {
+    if(inputElem[i].id.indexOf("checkinactive")!=-1)
+    inputElem[i].checked = flag.checked;
+    }
+}
+
+function hideButton(){
+   $('#loader').show();
+   $('#cmdButton').hide();
+}
+    
+</script>
+
+</apex:form>
+</apex:page>

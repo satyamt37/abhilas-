@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outcome_Reason_for_Other_Req</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND ( 
+ISPICKVAL(Process_Outcome_Reason__c, &quot;Other&quot;),ISBLANK( Detailed_Reason_for_Other__c ) 
+)</errorConditionFormula>
+    <errorMessage>Detailed Reason for Other is a Required field when Outcome Reason of &quot;Other&quot; is Selected</errorMessage>
+</ValidationRule>

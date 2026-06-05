@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Masked_Bank_Account_Number__c</fullName>
+    <complianceGroup>PII</complianceGroup>
+    <externalId>false</externalId>
+    <formula>IF(LEN(Bank_Account_Number__c)=19, &quot;XXXXXXXXXXXXXXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=18, &quot;XXXXXXXXXXXXXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=17, &quot;XXXXXXXXXXXXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=16, &quot;XXXXXXXXXXXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=15, &quot;XXXXXXXXXXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=14, &quot;XXXXXXXXXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=13, &quot;XXXXXXXXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=12, &quot;XXXXXXXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=11, &quot;XXXXXXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=10, &quot;XXXXXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=9, &quot;XXXXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=8, &quot;XXXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=7, &quot;XXX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=6, &quot;XX&quot;+ RIGHT( Bank_Account_Number__c , 4), 
+IF(LEN(Bank_Account_Number__c)=0, null,&quot;XXXXXX&quot; + RIGHT( Bank_Account_Number__c , 4))))))))))))))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Bank Account Number</label>
+    <required>false</required>
+    <securityClassification>Confidential</securityClassification>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

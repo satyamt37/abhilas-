@@ -1,0 +1,21 @@
+<template>
+    <template if:true={hasCards}>
+        <section class="popular-actions-wrap slds-p-horizontal_x-small slds-p-vertical_small">
+            <div class="popular-actions-title slds-m-bottom_medium slds-text-heading_large slds-text-align_center">
+                {label.GC_PopularActions}
+            </div>
+            <div class={gridContainerClass}>
+                <template for:each={allRecords} for:item="card">
+                    <article class="action-card" key={card.id}>
+                        <template if:true={card.hasImage}>
+                            <div class="action-card__icon-wrap">
+                                <img src={card.iconUrl} alt={card.title} class="action-card__icon" />
+                            </div>
+                        </template>
+                        <p class="action-card__title slds-text-align_center">{card.title}</p>
+                    </article>
+                </template>
+            </div>
+        </section>
+    </template>
+</template>

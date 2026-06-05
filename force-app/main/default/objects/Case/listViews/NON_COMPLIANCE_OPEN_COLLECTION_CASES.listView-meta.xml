@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NON_COMPLIANCE_OPEN_COLLECTION_CASES</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>Contract_Numbers__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>Summary__c</columns>
+    <columns>Amount_Due__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Sub_Type__c</columns>
+    <columns>Sub_Type_1__c</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Source_Database__c</field>
+        <operation>contains</operation>
+        <value>US</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Non-Compliance Collection</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed</value>
+    </filters>
+    <label>NON-COMPLIANCE OPEN COLLECTION CASES</label>
+    <language>en_US</language>
+</ListView>

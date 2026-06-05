@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Doc_Gen_Req_For_Deal_Funding_Date</fullName>
+    <active>true</active>
+    <description>Checks to ensure that the Doc Generated Date is populated before the Deal Funding Date is populated.</description>
+    <errorConditionFormula>AND ( 
+NOT(ISBLANK( Funding_Date__c)), 
+ISBLANK( Doc_Generated_Date__c) 
+)</errorConditionFormula>
+    <errorDisplayField>Funding_Date__c</errorDisplayField>
+    <errorMessage>Doc Generated Date must be populated before the Deal Funding Date is populated.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,53 @@
+<div class="modal-dialog width550px">
+    <div class="modal-content">
+      <div class="modal-body">
+
+         <%if(products!==null){%>
+         <div class="modal-header">
+			<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+			<div class="modal-title" id="myModalLabel"><%-bundle.lblequipmentsearch%></div>
+		</div>
+
+        <!-- <div class="panel panel-default">
+            <div class="panel-heading blcolor">
+            <span class="pull-left textcat spanwidthequipmentsearch "><%-bundle.lblequipmentsearch%></span>
+
+            </div> -->
+            <%if(products.length > 0){%>
+            <div class="panel-heading searchmodel">
+            <span class="pull-left textcat spanwidth searchmodel black"><b><%-bundle.lblmodel%></b></span>
+
+            </div>
+            <div class="panel-body modelpopup edit-group">
+
+
+<%_.each(products,function(item,key) {
+if(item){%>
+                <div class="list-group cat-list-group resetMargin">
+                  <div class="list-group-item  clearfix">
+                  <tr>
+                  <span class="pull-left spanwidth">
+                    <a data-dismiss="modal" href="#" class="lists" data-family-model="<%-item.family%>_<%-item.model%>"><%-item.model%></a></span>
+                    <span class="pull-left spandata" ><button type="button" class="btn closepopup lists pull-right" data-dismiss="modal" param="<%-item.productId%>" data-family-model="<%-item.family%>_<%-item.model%>"><%-commonbundle.lblSelectSearch%></button></span>
+                  </tr>
+                  </div>
+                </div>
+<%}}); %>
+            <%}else{%>
+            <div class="panel-body">
+            <div class="list-group cat-list-group resetMargin">
+                 <div class="list-group-item  clearfix">
+            <span><%-commonbundle.noresultfound%></span>
+            </div>
+                  </div>
+<%}%>
+        </div>
+        <%}%>
+      </div>
+      <div class="modal-footer modelpopup-footer">
+    <button type="button" class="btn closepopup lists pull-left" data-dismiss="modal" data-family-model="NCE_"><%-bundle.lblothers%></button>
+        <button type="button" class="btn closepopup" data-dismiss="modal"><%-commonbundle.btnclose%></button>
+      </div>
+    </div>
+  </div>
+</div>

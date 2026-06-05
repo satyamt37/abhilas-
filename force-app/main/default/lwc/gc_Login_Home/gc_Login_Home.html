@@ -1,0 +1,105 @@
+<template>
+    <header class="header-container slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+        
+        <div class="logo-section">
+            <img src={catLogo} alt="Cat Logo" class="cat-logo">
+        </div>
+
+        <div class="action-section">
+            <template lwc:if={shouldShowSignIn}>
+                <div class="sign-in-wrapper slds-grid slds-grid_vertical-align-center" onclick={toggleOverlay}>
+                    <img src={signInImage} alt="Sign In icon" class="sign-in-icon">
+                    <span class="sign-in-text slds-m-left_x-small">{label.signInBtn}</span>
+                </div>
+            </template>
+        </div>
+
+        <template lwc:if={isOverlayOpen}>
+            <section class="account-overlay slds-p-around_large">
+                
+                <div class="overlay-header slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                    <h2 class="overlay-title">{label.accountTitle}</h2>
+                    <span class="close-x" onclick={toggleOverlay}>✕</span>
+                </div>
+                
+                <div class="divider-line"></div>
+
+                <div class="overlay-body">
+                    <button class="btn-primary slds-button slds-button_stretch" onclick={handleSignIn}>
+        {label.signInBtn} 
+    </button>
+    
+    <button class="btn-secondary slds-button slds-button_stretch" type="button" onclick={handleOpenCreateAccount}>
+        {label.createAccountBtn}
+    </button>
+    
+    <p class="account-info-text">
+        {label.accountInfo}
+    </p>
+       <p class="brand-tagline">{label.accountTheme}</p>   
+                    
+                    <div class="divider-line"></div>
+
+                    <div class="dealer-section slds-m-top_medium">
+                        <a href="#" class="dealer-link" onclick={handleDealerLoginClick}>{label.dealerLogin}</a>
+                    </div>
+                </div>
+            </section>
+        </template>
+    </header>
+    <template lwc:if={isDealerLoginView}>
+    <c-gc-_-dealer-login></c-gc-_-dealer-login>
+    </template>
+    <template if:false={isDealerLoginView}>
+    <main class="page-shell">
+    <section class="banner-shell section-shell section-shell--full-bleed">
+       
+            <template lwc:if={shouldDisplayBanner}>
+                <c-gc-_-login-banner country={countryCode} language={languageCode}></c-gc-_-login-banner>
+            </template>
+        
+    </section>
+    <section class="section-shell section-shell--muted section-shell--popular-actions">
+        <c-gc-_-popular-actions country={countryCode} language={languageCode}></c-gc-_-popular-actions>
+    </section>
+    <section class="section-shell section-shell--white section-shell--feature-row section-shell--tight-bottom">
+        <c-gc-_-tile-menu country={countryCode} language={languageCode} card-section="Section1" class="tileMenuSection"></c-gc-_-tile-menu>
+    </section>
+    <section class="section-shell section-shell--muted section-shell--compact-cards">
+        <c-gc-_-tile-menu country={countryCode} language={languageCode} card-section="Section2" class="tileMenuSection"></c-gc-_-tile-menu>
+    </section>
+    <section class="new-content-section section-shell section-shell--white">
+        <div class="text-content content-container">
+            <h2 class="section-title">{label.finaceCatMachinery}</h2>
+            <p class="section-body">{label.whenOpportunitiesArise}</p>
+        </div>
+        <c-gc-_-tile-menu country={countryCode} language={languageCode} card-section="Section3" class="tileMenuSection"></c-gc-_-tile-menu>
+    </section>
+    <section class="new-content-section section-shell section-shell--muted section-shell--last">
+        <div class="text-content content-container">
+            <h2 class="section-title">{label.protectYourInvestment}</h2>
+            <p class="section-body">{label.protectYourInvestmentText}</p>
+        </div>
+        <c-gc-_-tile-menu country={countryCode} language={languageCode} card-section="Section4" class="tileMenuSection"></c-gc-_-tile-menu>
+    </section>
+    </main>
+
+    <template lwc:if={isCreateAccountModalOpen}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            class="slds-modal slds-fade-in-open gc-create-account-modal gc-create-account-modal--no-header"
+            onclick={handleCreateAccountOverlayClick}
+        >
+          
+        <div class="slds-modal__content gc-create-account-modal__content slds-p-around_medium" id="create-account-modal-content">
+            <c-gc-_-create-account onmodalclose={handleCloseCreateAccount}></c-gc-_-create-account>
+        </div>
+          
+        </section>
+    </template>
+
+    <c-gc-_-login-_-footer></c-gc-_-login-_-footer>
+</template>
+</template>

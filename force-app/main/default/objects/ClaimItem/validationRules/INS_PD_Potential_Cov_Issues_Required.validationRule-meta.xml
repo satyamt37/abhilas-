@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INS_PD_Potential_Cov_Issues_Required</fullName>
+    <active>true</active>
+    <description>This rule ensures that the Potential Coverage Issues field is populated before allowing the sub status to be changed to &quot;Underwriter Review&quot;.</description>
+    <errorConditionFormula>AND(
+   !$Setup.INS_Application_Settings__c.INS_Disable_Mandatory_Validation_VR__c,
+   RecordType.DeveloperName = 
+   TRIM($CustomMetadata.INS_Application_Defaults__mdt.INS_PD_CLM_Item_RT_Dev_Name.INS_Short_Text_Value__c),
+   ISCHANGED(INS_Sub_Status__c),
+   ISPICKVAL(INS_Sub_Status__c, &quot;Underwriter Review&quot;),
+   ISBLANK(INS_Potential_Coverage_Issues__c)
+)</errorConditionFormula>
+    <errorDisplayField>INS_Potential_Coverage_Issues__c</errorDisplayField>
+    <errorMessage>Please populate the &quot;Potential Coverage Issues&quot; field before changing the sub status to &quot;Underwriter Review&quot;.</errorMessage>
+</ValidationRule>

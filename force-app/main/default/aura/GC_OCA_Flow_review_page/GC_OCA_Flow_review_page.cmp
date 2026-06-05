@@ -1,0 +1,55 @@
+<!--New component for buttons-->
+<aura:component implements="lightning:availableForFlowScreens,lightning:availableForFlowActions,force:lightningQuickActioN"  access="global" controller="GC_OnlineCreditAppController">
+   <!-- Pass the value of the selected option back to the flow -->
+   <aura:attribute name="value" type="String" />
+    
+    <aura:attribute name="ocaId" type="String" access="global"/>
+    <aura:attribute name="cancelUrl" type="String" access="global"/>
+    <aura:attribute name="finishUrl" type="String" access="global"/>
+    <aura:attribute name="displayCancel" type="Boolean" access="global"/>
+    <aura:attribute name="displayFinish" type="Boolean" access="global"/>
+    <aura:attribute name="displayNext" type="Boolean" access="global"/>
+    <aura:attribute name="displayPrev" type="Boolean" access="global"/>
+    <aura:attribute name="cancelLabel" type="String" access="global"/>
+    <aura:attribute name="finishLabel" type="String" access="global"/>
+    <aura:attribute name="displaySubmit" type="Boolean" access="global"/>
+    <aura:attribute name="SubmitURl" type="String" access="global"/>
+    <aura:attribute name="SubmitLabel" type="String" access="global"/>
+    <aura:attribute name="finishVariant" type="String" access="global" default="neutral"/>
+    
+    <lightning:navigation aura:id="navService"/>
+    <div class="slds-grid slds-wrap slds-m-top_medium ">
+        <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+    <lightning:buttongroup >
+        <aura:renderif isTrue="{!v.displayCancel}">
+    
+        <lightning:button label="{!v.cancelLabel}"
+        onclick="{!c.cancel}" 
+        variant="neutral"
+        class="slds-m-top_medium"/>
+        </aura:renderif>
+        <aura:renderif isTrue="{!v.displayFinish}">
+
+        <lightning:button label="{!v.finishLabel}"
+        onclick="{!c.invoke}" 
+        variant="{!v.finishVariant}"
+        class="slds-m-top_medium"/>
+    </aura:renderif>
+    <aura:renderif isTrue="{!v.displayPrev}">
+    <lightning:button label="Previous" aura:id="Participate_No" 
+    variant="neutral" onclick="{!c.handlePrev}"   class="slds-m-top_medium"/>
+    </aura:renderif>
+    <aura:renderif isTrue="{!v.displayNext}">
+    <lightning:button label="Next" aura:id="Participate_Yes" 
+    variant="brand" onclick="{!c.handleChange}"   class="slds-m-top_medium"/>
+    </aura:renderif>
+   <aura:renderif isTrue="{!v.displaySubmit}">
+        <lightning:button label="{!v.SubmitLabel}" aura:id="Participate_Yes" 
+        variant="brand" onclick="{!c.handleChange}"   class="slds-m-top_medium"/>
+        </aura:renderif>
+
+</lightning:buttongroup> 
+
+</div>
+</div>
+</aura:component>

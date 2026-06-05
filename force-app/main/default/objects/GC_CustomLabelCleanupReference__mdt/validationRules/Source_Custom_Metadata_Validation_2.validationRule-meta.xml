@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Custom_Metadata_Validation_2</fullName>
+    <active>true</active>
+    <description>When Source = Custom Metadata, Metadata_Field__c is required</description>
+    <errorConditionFormula>IF( ISPICKVAL( Source__c, &quot;Custom Metadata&quot; ) &amp;&amp; ISBLANK( Metadata_Field__c ), true, false )</errorConditionFormula>
+    <errorDisplayField>Metadata_Field__c</errorDisplayField>
+    <errorMessage>Please enter a field name for this custom metadata type</errorMessage>
+</ValidationRule>

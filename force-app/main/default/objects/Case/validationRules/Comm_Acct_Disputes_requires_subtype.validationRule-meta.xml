@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Comm_Acct_Disputes_requires_subtype</fullName>
+    <active>true</active>
+    <description>Rule to prevent users from closing cases without setting subtype for type Comm Acct - Disputes.</description>
+    <errorConditionFormula>AND(
+Enforce_Validation_Rules__c,
+ISPICKVAL(Status, &quot;Closed&quot;),
+ISPICKVAL(Sub_Type__c, &quot;&quot;),
+ISPICKVAL(Type, &quot;Comm Acct - Disputes&quot;)
+)</errorConditionFormula>
+    <errorDisplayField>Sub_Type__c</errorDisplayField>
+    <errorMessage>Cannot close without having a sub-type select for Comm Acct - Disputes</errorMessage>
+</ValidationRule>

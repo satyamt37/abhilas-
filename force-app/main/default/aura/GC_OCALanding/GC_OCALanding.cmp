@@ -1,0 +1,112 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    7/27/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 7/27/18     dbacher          
+ -->
+<aura:component description="GC_OCALanding" implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_OCALandingController">
+
+	<aura:attribute name="isGuest" type="Boolean" access="private" default="false"/>
+	<aura:attribute name="buttonLabel" type="String" access="private"/>
+	<aura:attribute name="buttonURL" type="String" access="private"/>
+	<aura:attribute name="onlineCreditApp" type="Online_Credit_Application__c" access="private"/>
+    <aura:attribute name="currentStep" type="String" />
+	<aura:attribute name="owners" type="List" access="private"/>
+	<aura:attribute name="user" type="User" access="private"/>
+    <aura:attribute name="isLoaded" type="Boolean" default="false"/>
+    <aura:attribute name="hasCatCardOrOCA" type="Boolean" default="false"/>
+    <aura:attribute name="hasCatCard" type="Boolean" default="false"/>
+    <aura:attribute name="hasOCA" type="Boolean" default="false"/>
+    <aura:attribute name="dualEnabled" type="Boolean" default="false"/>
+    <aura:attribute name="pilotDealerDual" type="Boolean" default="false"/>
+    <aura:attribute name="dualDesignTrue" type="Boolean" default="false"/>
+    <aura:attribute name="displayProductOfInterestTilePage" type="Boolean" default="false" />
+    <aura:attribute name="isSubmittedApplicationExist" type="Boolean" default="false" />
+    <aura:attribute name="enableNewUIDesign" type="Boolean" default="false" />
+
+    <!-- Added as part of UserStory#63157 -->
+    <aura:attribute name="ShowMessage" type="Boolean" default="false"/>
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+	<aura:if isTrue="{!v.isLoaded}" >   
+        
+        <aura:if isTrue="{! and(v.onlineCreditApp != null, !v.isGuest)}" >
+            <!-- <c:GC_OCALanding_ExistingApplication dualEnabled="{!v.dualEnabled}" dualDesignTrue="{!v.dualDesignTrue}" onlineCreditApp="{!v.onlineCreditApp}" owners="{!v.owners}" user="{!v.user}"/> -->
+            <!-- Start: Conditionally Display Existing Application or Product of Interets Tile Page  -->
+            <aura:if isTrue="{!v.displayProductOfInterestTilePage}">
+                <c:gC_OCA_DualOCA isTilePage="{!v.displayProductOfInterestTilePage}" displaySubmittedApplication="{!v.isSubmittedApplicationExist}" enableNewUIDesign="{!v.enableNewUIDesign}" oca="{!v.onlineCreditApp}" owners="{!v.owners}" user="{!v.user}"></c:gC_OCA_DualOCA>
+                <aura:set attribute="else">
+                    <aura:if isTrue="{!v.enableNewUIDesign}">
+                        <c:gc_oca_applicationStatusPage oca="{!v.onlineCreditApp}" owners="{!v.owners}" user="{!v.user}"></c:gc_oca_applicationStatusPage>
+                        <aura:set attribute="else">
+                            <c:GC_OCALanding_ExistingApplication dualEnabled="{!v.dualEnabled}" dualDesignTrue="{!v.dualDesignTrue}" onlineCreditApp="{!v.onlineCreditApp}" owners="{!v.owners}" user="{!v.user}"/>  
+                        </aura:set> 
+                    </aura:if>
+                </aura:set>
+            </aura:if> 
+            <aura:set attribute="else">
+                <!--starting of auraif-->
+                <!--what condition should I put-->
+                <!---->
+                <!-- <aura:if isTrue="{v.pilotDealerDual}"> -->
+                
+               		<!-- </aura:if> -->
+                <!-- Added by Santoshi to handle landing flow for US/CA-->
+              <!-- {!v.hasCatCardOrOCA}--> 
+                 <!--  <aura:if isTrue="{!v.hasCatCard}"> --> 
+                   <!--new comp--> 
+                       <aura:if isTrue="{!v.dualEnabled}">
+                       <!--new comp--> 
+                               <aura:if isTrue="{!v.pilotDealerDual}">
+                                   <c:gc_OCA_DealerPilot onDealerPilot="{!c.continueDealerPilot}"></c:gc_OCA_DealerPilot>
+                                   <aura:set attribute="else">
+                                        <c:gC_OCA_DualOCA isTilePage="{!v.displayProductOfInterestTilePage}" displaySubmittedApplication="{!v.isSubmittedApplicationExist}" enableNewUIDesign="{!v.enableNewUIDesign}" oca="{!v.onlineCreditApp}" owners="{!v.owners}" user="{!v.user}"></c:gC_OCA_DualOCA>
+                                   </aura:set>
+                               </aura:if>  
+                            <aura:set attribute="else">
+                                <aura:if isTrue="{!v.hasCatCard}">
+                                    <!-- Added as part of UserStory#63157 -->
+                                    <aura:if isTrue="{!v.ShowMessage}">
+                                        <div class="slds-align_absolute-center slds-p-bottom_medium">
+                                            <h6 class="slds-text-heading_small slds-text-align_center" style="color: red;"> {!$Label.c.GC_CreditApplications_ATOM}</h6>
+                                        </div>
+                                    </aura:if>
+                                    <div class="slds-align_absolute-center slds-p-bottom_medium">
+                                        <h1 class="slds-text-heading_large slds-text-align_center"> {!$Label.c.GC_CreditApplications_heading}</h1>
+                                    </div>
+                                    <c:GC_OCALanding_NewApplication_Global buttonLabel="{!v.buttonLabel}" buttonURL="{!v.buttonURL}"/> 
+                                	<aura:set attribute="else">
+                                        <!-- Added as part of UserStory#63157 
+                                        <aura:if isTrue="{!v.ShowMessage}">
+                                            <div class="slds-align_absolute-center slds-p-bottom_medium">
+                                                <h6 class="slds-text-heading_large slds-text-align_center" style="color: red;"> {!$Label.c.GC_CreditApplications_ATOM}</h6>
+                                            </div>
+                                        </aura:if>-->
+                                        <div class="slds-align_absolute-center slds-p-bottom_medium">
+                                           <h1 class="slds-text-heading_large slds-text-align_center"> {!$Label.c.GC_CreditApplications_heading}</h1>
+                                        </div>
+                                        <c:GC_OCALanding_NewApplication buttonLabel="{!v.buttonLabel}" buttonURL="{!v.buttonURL}"/>
+                                    </aura:set>
+                                </aura:if>
+                            </aura:set>
+                       </aura:if>
+            </aura:set>
+        </aura:if>
+        <!-- Add New Component Here -->
+
+        <aura:set attribute="else">
+            <div class="spinnerHolder">
+                <lightning:spinner alternativeText="Loading" />
+
+            </div>
+        </aura:set>
+    </aura:if>
+</aura:component>

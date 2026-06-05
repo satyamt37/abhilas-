@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_TL_Option_Opportunities_Open</fullName>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>Dealer__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>OPPORTUNITY.AMOUNT</columns>
+    <columns>OPPORTUNITY.PROBABILITY</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>OPPORTUNITY.NEXT_STEP</columns>
+    <columns>CORE.USERS.LAST_NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>OPPORTUNITY.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Opportunity.Standard_Opportunity_Record_Type</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.WON</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Dealer__c</field>
+        <operation>startsWith</operation>
+        <value>DIRECT</value>
+    </filters>
+    <filters>
+        <field>Dealer__c</field>
+        <operation>contains</operation>
+        <value>TAX PO</value>
+    </filters>
+    <label>All TL Option Opportunities (Open)</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>NABCSalesMgr</role>
+        <role>NABC_East_SSM</role>
+        <role>NABC_West_SSM</role>
+    </sharedTo>
+</ListView>

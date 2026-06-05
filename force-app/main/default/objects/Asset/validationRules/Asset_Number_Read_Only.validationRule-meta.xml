@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Asset_Number_Read_Only</fullName>
+    <active>true</active>
+    <description>Forces the Asset name or number to be read only for the FPD Standard user.</description>
+    <errorConditionFormula>AND (ISCHANGED (Name ), $Profile.Name &lt;&gt; &quot;System Administrator&quot;)</errorConditionFormula>
+    <errorDisplayField>Name</errorDisplayField>
+    <errorMessage>The Asset Name or Number is Read Only</errorMessage>
+</ValidationRule>

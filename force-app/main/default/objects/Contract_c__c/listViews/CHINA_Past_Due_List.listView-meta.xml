@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CHINA_Past_Due_List</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5</booleanFilter>
+    <columns>Contract_Type__c</columns>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Oldest_Open_Rental_Date__c</columns>
+    <columns>Collection_Status_Date__c</columns>
+    <columns>Collection_Status__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Total_Rental_Past_Due__c</columns>
+    <columns>Past_Due_1_30__c</columns>
+    <columns>Past_Due_31_60__c</columns>
+    <columns>Past_Due_61_90__c</columns>
+    <columns>Past_Due_120__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Past_Due_Total__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Active_Assets__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Contract_Type__c</field>
+        <operation>equals</operation>
+        <value>Internal Write Down</value>
+    </filters>
+    <filters>
+        <field>Past_Due_1_30__c</field>
+        <operation>equals</operation>
+        <value>USD 0</value>
+    </filters>
+    <label>CHINA PD 30 days+ Internal Write Down</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>CCFLChina</group>
+    </sharedTo>
+</ListView>

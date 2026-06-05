@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Sends an escalation email to the Underwriting team when a claim breaches the SLA, using the email address stored in custom metadata.</description>
+        <name>Send_Underwriting_SLA_Escalation_Email</name>
+        <label>Send Underwriting SLA Escalation Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>formula_CEUnderwritingTeamEmail</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <stringValue>no-reply@catfinancial.com</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>composeEmailContent</name>
+            <value>
+                <stringValue>True</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Escalation: Claims Breached Underwriting SLA</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>text_template_UnderwritingSLAEscalationEmail</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>sendRichBody</name>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+        <offset>0</offset>
+        <versionString>1.0.1</versionString>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Checks whether a claim that breached the Underwriting SLA was retrieved in the previous step.</description>
+        <name>Decision_Is_Underwriting_SLA_Breached_Claim_Found</name>
+        <label>Decision: Is Underwriting SLA-Breached Claim Found?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Claim Not Found</defaultConnectorLabel>
+        <rules>
+            <name>Claim_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Record_Lookup_Claim_Breached_Underwriting_SLA</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Decision_Send_Underwriting_SLA_Escalation_Email</targetReference>
+            </connector>
+            <label>Claim Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether the Underwriting SLA escalation email should be triggered based on defined conditions and criteria.</description>
+        <name>Decision_Send_Underwriting_SLA_Escalation_Email</name>
+        <label>Decision: Send Underwriting SLA Escalation Email?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Do Not Send</defaultConnectorLabel>
+        <rules>
+            <name>Send_Escalation_Email</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_CEUnderwritingTeamEmail</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Record_Lookup_Claims_Breached_Underwriting_SLA_Report</targetReference>
+            </connector>
+            <label>Send Escalation Email</label>
+        </rules>
+    </decisions>
+    <description>Flow to automatically monitor claims against the Underwriting SLA. If the SLA is breached, the flow sends an escalation email notification to the Underwriting team to prompt timely follow-up.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>formula_BaseOrgUrl</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Api.Partner_Server_URL_260}, FIND( &apos;/services&apos;, {!$Api.Partner_Server_URL_260}))</expression>
+    </formulas>
+    <formulas>
+        <name>formula_CEClaimRecordTypeDeveloperName</name>
+        <dataType>String</dataType>
+        <expression>TRIM({!$CustomMetadata.INS_Application_Defaults__mdt.INS_CE_CLM_Rec_Type_Dev_Name.INS_Short_Text_Value__c})</expression>
+    </formulas>
+    <formulas>
+        <name>formula_CEClaimsBreachedUnderwritingSLAReportUniqueName</name>
+        <dataType>String</dataType>
+        <expression>TRIM({!$CustomMetadata.INS_Application_Defaults__mdt.INS_CE_CLM_Breached_UW_SLA_Rpt_Name.INS_Short_Text_Value__c})</expression>
+    </formulas>
+    <formulas>
+        <name>formula_CEUnderwritingTeamEmail</name>
+        <dataType>String</dataType>
+        <expression>TRIM({!$CustomMetadata.INS_Application_Defaults__mdt.INS_CE_Underwriting_Team_Email.INS_Short_Text_Value__c})</expression>
+    </formulas>
+    <formulas>
+        <name>formula_SLAReportMessage</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!Record_Lookup_Claims_Breached_Underwriting_SLA_Report.Id}), &apos;&apos;, &apos;For more details, please review the report: &apos; &amp; &apos;&lt;a href = &quot;&apos; &amp; {!formula_BaseOrgUrl} &amp; &apos;/&apos; &amp; {!Record_Lookup_Claims_Breached_Underwriting_SLA_Report.Id} &amp; &apos;&quot;&gt;&apos; &amp; {!Record_Lookup_Claims_Breached_Underwriting_SLA_Report.Name} &amp; &apos;&lt;/a&gt;&apos;)</expression>
+    </formulas>
+    <interviewLabel>Schedule-Triggered Flow: Send Underwriting SLA Escalation Email {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Schedule-Triggered Flow: INS CE Send Underwriting SLA Escalation Email</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Retrieves details of the CE Claim record type.</description>
+        <name>Record_Lookup_CE_Claim_Record_Type</name>
+        <label>Record Lookup: CE Claim Record Type</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Record_Lookup_Claim_Breached_Underwriting_SLA</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>formula_CEClaimRecordTypeDeveloperName</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Claim</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Retrieves a single Claim record that has breached the Underwriting SLA to determine if an escalation email should be sent.</description>
+        <name>Record_Lookup_Claim_Breached_Underwriting_SLA</name>
+        <label>Record Lookup: Claim Breached Underwriting SLA</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Decision_Is_Underwriting_SLA_Breached_Claim_Found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>INS_Underwriting_SLA_Due_Time__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>INS_Underwriting_SLA_Due_Time__c</field>
+            <operator>LessThanOrEqualTo</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Claims Intake</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>INS_Sub_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Underwriter Review</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>INS_Underwriting_SLA_Completion_Time__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Record_Lookup_CE_Claim_Record_Type.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Claim</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Retrieves the CE Claims Breached Underwriting SLA report details.</description>
+        <name>Record_Lookup_Claims_Breached_Underwriting_SLA_Report</name>
+        <label>Record Lookup: Claims Breached Underwriting SLA Report</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Send_Underwriting_SLA_Escalation_Email</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>formula_CEClaimsBreachedUnderwritingSLAReportUniqueName</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Report</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Record_Lookup_CE_Claim_Record_Type</targetReference>
+        </connector>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2025-09-03</startDate>
+            <startTime>17:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>text_template_UnderwritingSLAEscalationEmail</name>
+        <isViewedAsPlainText>false</isViewedAsPlainText>
+        <text>&lt;p&gt;&lt;img src={!$Label.INS_CAT_Logo_Document_URL} alt=&quot;Letterhead&quot;&gt;&lt;/p&gt;&lt;br&gt;
+&lt;p style=&quot;color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin-bottom: 0cm; line-height: normal;&quot;&gt;Dear Underwriting Team,&lt;/p&gt;
+&lt;p style=&quot;color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin-bottom: 0cm; line-height: normal;&quot;&gt;This is an automated message to inform you that one or more claims have exceeded the 2-day SLA for the &quot;Underwriting Review&quot; status.&lt;/p&gt;
+&lt;p style=&quot;color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin-bottom: 0cm; line-height: normal;&quot;&gt; Please review the claim(s) at your earliest convenience. These has been logged for audit and reporting purposes.&lt;/p&gt;
+&lt;p style=&quot;color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin-bottom: 0cm; line-height: normal;&quot;&gt;{!formula_SLAReportMessage}&lt;/p&gt;
+&lt;p style=&quot;color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin-bottom: 0cm; line-height: normal;&quot;&gt;Best Regards,&lt;/p&gt;
+&lt;p style=&quot;color: rgb(0, 0, 0); font-family: arial; font-size: 12pt; margin-bottom: 0cm; line-height: normal;&quot;&gt;Physical Damage Claims Team&lt;/p&gt;</text>
+    </textTemplates>
+</Flow>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Labor_Rate_Code</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Labor_Rate_Code__c)),
+
+    OR(
+
+        LEN(Labor_Rate_Code__c) &lt;&gt; 4,
+
+        NOT(REGEX(Labor_Rate_Code__c, &quot;^[A-Z0-9]{4}$&quot;)),
+
+     AND(
+          CONTAINS(TEXT(PM_Description__c), &quot;Labor&quot;),
+          Labor_Rate_Code__c = &quot;0000&quot;
+    ),
+
+     AND(
+          NOT(CONTAINS(TEXT(PM_Description__c), &quot;Labor&quot;)),
+          Labor_Rate_Code__c &lt;&gt; &quot;0000&quot;
+    
+     )
+
+   )
+)</errorConditionFormula>
+    <errorMessage>Please enter valid Labor Rate Code</errorMessage>
+</ValidationRule>

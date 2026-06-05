@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>GC_Payment_Icon__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+	OR(AND(NOT(ISBLANK(Oldest_Reportable_Open_Billable_Date__c)),Oldest_Reportable_Open_Billable_Date__c&lt; TODAY(),Past_Due_Total__c &gt;1),
+		AND(ISBLANK(Oldest_Reportable_Open_Billable_Date__c),NOT(ISBLANK(Next_Invoice_Date__c)),Next_Invoice_Date__c &lt; TODAY(),Past_Due_Total__c &gt;1)), &apos;Past Due&apos;,
+	IF(
+		Direct_Debit__c,&apos;Auto-Pay Enrolled&apos;,&apos;&apos;	
+	)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Payment Icon</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

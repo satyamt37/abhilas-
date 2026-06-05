@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NABC_Request_for_Reversal_CA</fullName>
+    <booleanFilter>1 AND (2 OR 3 OR 4 OR 5) AND (6 OR 7)</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>Date_Due__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Sub_Type__c</columns>
+    <columns>Sub_Type_1__c</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>CCAN__c</columns>
+    <columns>Country__c</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>Case_Age_Days__c</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>CASES.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Sub_Type__c</field>
+        <operation>equals</operation>
+        <value>Reversal Team</value>
+    </filters>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>equals</operation>
+        <value>NABC - Request for Reversal</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>notEqual</operation>
+        <value>ACCTG-APPROVEDCHECKREFUNDS</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>notEqual</operation>
+        <value>ACCTG-APPROVEDWIREREFUNDS</value>
+    </filters>
+    <filters>
+        <field>Source_Database__c</field>
+        <operation>equals</operation>
+        <value>CA,CA_CFSLU_OU,CA_CFSL_OU</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>Canada</value>
+    </filters>
+    <label>NABC - Request for Reversal (CA)</label>
+    <queue>NABC_Request_for_Reversal</queue>
+    <sharedTo>
+        <group>Credit_App_Group</group>
+        <group>USFCC</group>
+    </sharedTo>
+</ListView>

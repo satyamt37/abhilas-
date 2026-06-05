@@ -1,0 +1,262 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    12/18/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 12/18/18     dbacher          
+ -->
+<aura:component description="GC_NA_Buyout_InlineQuote">
+	<aura:attribute name="detailedResult" type="Object"/>
+	<aura:attribute name="contract" type="Contract_c__c"/>
+	<aura:attribute name="assets" type="Asset__c[]"/>
+	<aura:attribute name="dataWrapper" type="Object"/>
+
+	<lightning:layout multipleRows="true" class="slds-box slds-box_small">
+		<lightning:layoutItem padding="around-small" class="slds-border_bottom" size="12">
+			<div class="slds-align-bottom slds-text-title slds-text-heading_small ">
+				<h3>{! $Label.c.Payoff_Quote}</h3>
+			</div>
+		</lightning:layoutItem>
+
+		<lightning:layoutItem padding="around-small" size="12" class="slds-form slds-form_horizontal">
+
+			<div class="slds-form-element">
+				<span class="slds-form-element__label">
+					{!$Label.c.ContractNum}
+				</span>
+				<div class="slds-form-element__control">
+					<div class="slds-form-element__static">{!v.contract.Name}</div>
+				</div>
+			</div>
+
+			<div class="slds-form-element">
+				<span class="slds-form-element__label">
+					{!$Label.c.CustomerName}
+				</span>
+				<div class="slds-form-element__control">
+					<div class="slds-form-element__static">
+						{!v.detailedResult.customerName} <br/>
+						{!v.detailedResult.mailingAddressLineOne} <br/>
+						<aura:if isTrue="{! !empty(v.detailedResult.mailingAddressLineTwo)}">
+							{!v.detailedResult.mailingAddressLineTwo}<br/>
+						</aura:if>
+						{!v.detailedResult.mailingCity}, {!v.detailedResult.mailingStateProvince}&nbsp;{!v.detailedResult.mailingPostalCode}
+						<br/>
+						{!v.detailedResult.mailingCountry}
+					</div>
+				</div>
+			</div>
+
+			<p class="slds-m-bottom_x-small">{!$Label.c.BO_Letter_Body_US} </p>
+			<p class="slds-m-bottom_x-small">{!$Label.c.BO_Letter_Body4_US}</p>
+		</lightning:layoutItem>
+
+		<lightning:layoutItem padding="around-small" size="12">
+			<lightning:layout multipleRows="true">
+				<!-- col 1 -->
+				<lightning:layoutItem padding="around-small" size="12" smallDeviceSize="12" mediumDeviceSize="6"
+				                      largeDeviceSize="6" class="slds-form slds-form_horizontal">
+
+					<div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_x-small">
+						<div class="slds-form-element">
+							<span class="slds-form-element__label">
+								{!$Label.c.Payoff_Total}
+							</span>
+							<div class="slds-form-element__control">
+								<div class="slds-form-element__static">
+									<lightning:formattedNumber value="{!v.detailedResult.contractPayoff}"
+									                           style="currency"
+									                           currencyCode="{!v.detailedResult.currencyCode}"
+									                           currencyDisplayAs="code"/>
+								</div>
+							</div>
+						</div>
+
+						<div class="slds-form-element">
+							<span class="slds-form-element__label">
+								{!$Label.c.Per_Diem}
+							</span>
+							<div class="slds-form-element__control">
+								<div class="slds-form-element__static">
+									<lightning:formattedNumber value="{!v.detailedResult.contractPayoffPerDiem}"
+									                           style="currency"
+									                           currencyCode="{!v.detailedResult.currencyCode}"
+									                           currencyDisplayAs="code"/>
+								</div>
+							</div>
+						</div>
+
+						<div class="slds-form-element">
+							<span class="slds-form-element__label">
+								{!$Label.c.Good_Through_Date}
+							</span>
+							<div class="slds-form-element__control">
+								<div class="slds-form-element__static">
+									<lightning:formattedDateTime value="{!v.detailedResult.contractPayoffDate}"/>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_x-small">
+						<div>{!$Label.c.Payoff_total_includes_all_line_items_below}</div>
+
+						<div class="slds-form-element">
+							<span class="slds-form-element__label">
+								{!$Label.c.BO_Letter_Tax}
+							</span>
+							<div class="slds-form-element__control">
+								<div class="slds-form-element__static">
+									<lightning:formattedNumber value="{!v.detailedResult.contractSalesTax}"
+									                           style="currency"
+									                           currencyCode="{!v.detailedResult.currencyCode}"
+									                           currencyDisplayAs="code"/>
+								</div>
+							</div>
+						</div>
+
+						<div class="slds-form-element">
+							<span class="slds-form-element__label">
+								{!$Label.c.BO_Letter_Late_Charge}
+							</span>
+							<div class="slds-form-element__control">
+								<div class="slds-form-element__static">
+									<lightning:formattedNumber value="{!v.detailedResult.contractLateCharges}"
+									                           style="currency"
+									                           currencyCode="{!v.detailedResult.currencyCode}"
+									                           currencyDisplayAs="code"/>
+								</div>
+							</div>
+						</div>
+
+						<aura:if isTrue="{!or( and( v.detailedResult.contractProcessingFee != null, greaterthan(v.detailedResult.contractProcessingFee, 0) ), v.detailedResult.contractPPF == null, lessthanorequal(v.detailedResult.contractPPF, 0) )}">
+							<div class="slds-form-element">
+								<span class="slds-form-element__label">
+									{!$Label.c.BO_Letter_Process_Fee}
+								</span>
+								<div class="slds-form-element__control">
+									<div class="slds-form-element__static">
+										<lightning:formattedNumber value="{!v.detailedResult.contractProcessingFee}"
+										                           style="currency"
+										                           currencyCode="{!v.detailedResult.currencyCode}"
+										                           currencyDisplayAs="code"/>
+									</div>
+								</div>
+							</div>
+						</aura:if>
+
+						<aura:if isTrue="{! and(v.detailedResult.contractPPF != null, greaterthan(v.detailedResult.contractPPF, 0) )}">
+							<div class="slds-form-element">
+								<span class="slds-form-element__label">
+									{!$Label.c.BO_Letter_PrePay_Fee}
+								</span>
+								<div class="slds-form-element__control">
+									<div class="slds-form-element__static">
+										<lightning:formattedNumber value="{!v.detailedResult.contractPPF}"
+										                           style="currency"
+										                           currencyCode="{!v.detailedResult.currencyCode}"
+										                           currencyDisplayAs="code"/>
+									</div>
+								</div>
+							</div>
+						</aura:if>
+
+						<div class="slds-form-element">
+							<span class="slds-form-element__label">
+								{!$Label.c.BO_Letter_Repair}
+							</span>
+							<div class="slds-form-element__control">
+								<div class="slds-form-element__static">
+									<lightning:formattedNumber value="{!v.detailedResult.contractTMR}"
+									                           style="currency"
+									                           currencyCode="{!v.detailedResult.currencyCode}"
+									                           currencyDisplayAs="code"/>
+								</div>
+							</div>
+						</div>
+
+						<div class="slds-form-element">
+							<span class="slds-form-element__label">
+								{!$Label.c.BO_Letter_Insurance}
+							</span>
+							<div class="slds-form-element__control">
+								<div class="slds-form-element__static">
+									<lightning:formattedNumber value="{!v.detailedResult.contractOpenItems}"
+									                           style="currency"
+									                           currencyCode="{!v.detailedResult.currencyCode}"
+									                           currencyDisplayAs="code"/>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_x-small">
+						<table>
+							<tr>
+								<th>{!$Label.c.Serial_Num}</th>
+								<th>{!$Label.c.Model_Num}</th>
+							</tr>
+							<aura:iteration items="{!v.assets}" var="a">
+								<tr>
+									<td>{!a.SerialNumber__c}</td>
+									<td>{!a.Model__c}</td>
+								</tr>
+							</aura:iteration>
+						</table>
+					</div>
+
+				</lightning:layoutItem>
+
+				<!-- col 2 -->
+				<lightning:layoutItem padding="around-small" size="12" smallDeviceSize="12" mediumDeviceSize="6"
+				                      largeDeviceSize="6">
+
+					<div class="slds-form-element">
+						<span class="slds-form-element__label underline">
+							{!$Label.c.Pay_By_Wire}
+						</span>
+						<div class="slds-form-element__control">
+							<div class="slds-form-element__static"><ui:outputRichText value="{!v.dataWrapper.wireAddress}"/></div>
+						</div>
+					</div>
+
+					<div class="slds-form-element">
+						<span class="slds-form-element__label underline">
+							{!$Label.c.Pay_Online}
+						</span>
+						<div class="slds-form-element__control">
+							<div class="slds-form-element__static">{!$Label.c.Pay_Online_Info}</div>
+						</div>
+					</div>
+
+					<div class="slds-form-element">
+						<span class="slds-form-element__label underline">
+							{!$Label.c.Pay_By_Check}
+						</span>
+						<div class="slds-form-element__control">
+							<div class="slds-form-element__static">
+								{!v.detailedResult.lockBoxAddressLineOne} <br/>
+								<aura:if isTrue="{! !empty(v.detailedResult.lockBoxAddressLineTwo)}">
+									{!v.detailedResult.lockBoxAddressLineTwo}<br/>
+								</aura:if>
+								{!v.detailedResult.lockBoxCity}, {!v.detailedResult.lockBoxStateProvince}&nbsp;{!v.detailedResult.lockBoxPostalCode}
+								<br/>
+								{!$Label.c.Contract_Num}&nbsp;{!v.contract.Name}
+							</div>
+						</div>
+					</div>
+
+					<div>
+						<b>{!$Label.c.Include_ContractNo}</b>&nbsp;{!$Label.c.Include_ContractNo_Info}
+					</div>
+				</lightning:layoutItem>
+			</lightning:layout>
+		</lightning:layoutItem>
+	</lightning:layout>
+</aura:component>

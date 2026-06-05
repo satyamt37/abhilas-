@@ -1,0 +1,171 @@
+<template>
+	<lightning-card class="product-info-card">
+		<div class="slds-grid _small slds-m-left--x-large slds-gutters slds-m-top--xx-small accordion-header">
+			<div class="slds-col slds-size_12-of-12 slds-medium-size_9-of-12 slds-large-size-6-of-12">
+				<div class="slds-grid slds-wrap slds-gutters">
+					<div class="slds-col slds-size_1-of-3"><b>{labels.GC_CVA_Model}: </b>{cvaProduct.modelNumber} </div>
+					<div class="slds-col slds-size_1-of-3"><b>{labels.GC_CVA_Status_Label}:</b> {cvaProduct.status}
+					</div>
+					<div class="slds-col slds-size_1-of-3"><b>{labels.GC_CVA_Model_SN}:</b> {cvaProduct.serialNumber}
+					</div>
+				</div>
+			</div>
+			<!-- <div class="slds-col slds-size_12-of-12 slds-medium-size_9-of-12 slds-large-size-6-of-12 headerslabel">
+				<div class="slds-grid slds-wrap slds-gutters">
+					<div class="slds-col slds-size_1-of-3"><b>{labels.GC_CVA_Model}: </b>{cvaProduct.modelNumber} </div>
+					<div class="slds-col slds-size_1-of-3"><b>{labels.GC_CVA_Status_Label}: </b>{cvaProduct.status} </div>
+					<div class="slds-col slds-size_1-of-3"><b>{labels.GC_CVA_Model_SN}: </b>{cvaProduct.serialNumber}</div>
+				</div>
+			</div> -->
+		</div>
+		<template if:false={isExpired}>
+			<lightning-button-icon icon-name="utility:edit" variant="bare" alternative-text={labels.GC_CVA_Edit}
+				class="slds-m-right_small slds-is-absolute icon-align-right" title={labels.GC_CVA_Edit}
+				onclick={editAssetDetails}>
+			</lightning-button-icon>
+		</template>
+		<lightning-accordion allow-multiple-sections-open active-section-name={activeSections}
+			onsectiontoggle={handleSectionToggle} class="cva-offer-accordion">
+			<lightning-accordion-section name="Model">
+				<div class="table-data">
+					<div class="slds-p-vertical_x-medium">
+						<div class="slds-grid slds-wrap">
+							<div class="slds-col slds-size_12-of-12 slds-medium-size_9-of-12 slds-large-size-6-of-12">
+								<div class="slds-grid slds-wrap table-header table-headers">
+									<div class="slds-col slds-size_12-of-12"><span> </span></div>
+									<div class="slds-col slds-size_6-of-12">{labels.GC_CVA_Program_Code}</div>
+									<div class="slds-col slds-size_6-of-12">{labels.GC_CVA_Amount}</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="slds-grid slds-wrap">
+						<div class="slds-col slds-size_12-of-12 slds-medium-size_9-of-12 slds-large-size-6-of-12">
+							<template for:each={cvaProduct.discounts.programs} for:item="programcode">
+								<template if:true={programcode.selected}>
+									<div key={programcode.programCode} class="slds-grid  table-row table-rows">
+										<div class="slds-col slds-size_6-of-12">{programcode.programCode}</div>
+										<div class="slds-col slds-size_6-of-12"><lightning-formatted-number
+												value={programcode.amount} format-style="currency" currency-code="USD"
+												currency-display-as="code"></lightning-formatted-number></div>
+									</div>
+								</template>
+							</template>
+							<div class="slds-grid table-row">
+								  <div class="slds-col slds-size_6-of-12">{labels.GC_CVA_Customer_Deposit}</div>
+								  <div class="slds-col slds-size_6-of-12"><lightning-formatted-number
+										value={cvaProduct.discounts.cfasCustomerDeposit} format-style="currency"
+										currency-code="USD" currency-display-as="code"></lightning-formatted-number>
+								</div>
+							</div>
+							<div class="slds-grid table-row">
+								<div class="slds-col slds-size_6-of-12">{labels.GC_CVA_CFAS_Discount}</div>
+								<div class="slds-col slds-size_6-of-12"><lightning-formatted-number
+										value={cvaProduct.discounts.cfasDiscount} format-style="currency"
+										currency-code="USD" currency-display-as="code"></lightning-formatted-number>
+								</div>
+							</div>
+							<div class="slds-grid table-row">
+								<div class="slds-col slds-size_6-of-12">{labels.GC_CVA_Dealer_Discount}</div>
+								<div class="slds-col slds-size_6-of-12"><lightning-formatted-number
+										value={cvaProduct.discounts.dealerDiscount} format-style="currency"
+										currency-code="USD" currency-display-as="code"></lightning-formatted-number>
+								</div>
+							</div>
+							<div class="slds-grid table-row">
+								<div class="slds-col slds-size_6-of-12">{labels.GC_CVA_FPD_Discount}</div>
+								<div class="slds-col slds-size_6-of-12"><lightning-formatted-number
+										value={cvaProduct.discounts.fpdDiscount} format-style="currency"
+										currency-code="USD" currency-display-as="code"></lightning-formatted-number>
+								</div>
+							</div>
+						</div>
+					</div>
+					<br><br>
+					<div class="slds-p-vertical_x-medium scrolling-enabled">
+						<div if:true={displayFilterDiscount} class="offers-table">
+							<div class="slds-grid slds-wrap slds-gutters table-header table-headers">
+
+								<div class="slds-col slds-size_12-of-12"><span> </span></div>
+								<div class="slds-col slds-size_1-of-12">{labels.GC_CVA_Accept}</div>
+								<div class="slds-col slds-size_3-of-12">{labels.GC_CVA_Description}</div>
+								<div class="slds-col slds-size_2-of-12">{labels.GC_CVA_CVA_Cost}</div>
+								<div class="slds-col slds-size_2-of-12">{labels.GC_CVA_Discounted_Cost}</div>
+								<div class="slds-col slds-size_1-of-12">{labels.GC_CVA_Tax}</div>
+								<div class="slds-col slds-size_2-of-12">{labels.GC_CVA_Net_Cost}</div>
+								<div class="slds-col slds-size_1-of-12">{labels.GC_CVA_FilterDiscount}</div>
+							</div>
+							<template for:each={cvaProduct.cvaOffers} for:item="offer">
+								<template if:true={offer.selected}>
+									<div key={offer.des} class=" slds-grid slds-gutters table-row table-rows">
+								<div class="slds-col slds-size_1-of-12 slds-align_absolute-center">
+									<input type="radio" id={cvaProduct.id} name={cvaProduct.id} data-name={offer.id}
+										onclick={handleRadio} class="cva-radio" checked={offer.accepted}
+										disabled={isExpired}>
+								</div>
+								<div class="slds-col slds-size_3-of-12">{offer.description}</div>
+								<div class="slds-col slds-size_2-of-12"><lightning-formatted-number
+										value={offer.totalPrice} format-style="currency"
+										currency-code="USD"></lightning-formatted-number></div>
+								<div class="slds-col slds-size_2-of-12"><lightning-formatted-number
+										value={offer.customerPrice} format-style="currency"
+										currency-code="USD"></lightning-formatted-number></div>
+								<div class="slds-col slds-size_1-of-12"><lightning-formatted-number
+										value={offer.customerSalesTax} format-style="currency"
+										currency-code="USD"></lightning-formatted-number></div>
+								<div class="slds-col slds-size_2-of-12"><lightning-formatted-number
+										value={offer.netCost} format-style="currency"
+										currency-code="USD"></lightning-formatted-number></div>
+								<div class="slds-col slds-size_1-of-12">
+									<lightning-formatted-number value={offer.filterDiscount} format-style="currency"
+										currency-code="USD"></lightning-formatted-number>
+								</div>
+						</div>
+</template>
+</template>
+<template if:true={showError}>
+	<p class="modal-error-msg">{labels.GC_CVA_QuoteSummary_Error_Msg}</p>
+</template>
+</div>
+<div if:false={displayFilterDiscount} class="offers-table">
+	<div class="slds-grid slds-wrap slds-gutters table-header table-headers">
+
+		<div class="slds-col slds-size_12-of-12"><span> </span></div>
+		<div class="slds-col slds-size_1-of-12">{labels.GC_CVA_Accept}</div>
+		<div class="slds-col slds-size_3-of-12">{labels.GC_CVA_Description}</div>
+		<div class="slds-col slds-size_2-of-12">{labels.GC_CVA_CVA_Cost}</div>
+		<div class="slds-col slds-size_2-of-12">{labels.GC_CVA_Discounted_Cost}</div>
+		<div class="slds-col slds-size_2-of-12">{labels.GC_CVA_Tax}</div>
+		<div class="slds-col slds-size_2-of-12">{labels.GC_CVA_Net_Cost}</div>
+	</div>
+	<template for:each={cvaProduct.cvaOffers} for:item="offer">
+		<template if:true={offer.selected}>
+			<div key={offer.des} class="slds-grid slds-gutters table-row table-rows">
+				<div class="slds-col slds-size_1-of-12 slds-align_absolute-center">
+					<input type="radio" id={cvaProduct.id} name={cvaProduct.id} data-name={offer.id}
+						onclick={handleRadio} class="cva-radio" checked={offer.accepted} disabled={isExpired}>
+				</div>
+				<div class="slds-col slds-size_3-of-12">{offer.description}</div>
+				<div class="slds-col slds-size_2-of-12"><lightning-formatted-number value={offer.totalPrice}
+						format-style="currency" currency-code="USD"></lightning-formatted-number></div>
+				<div class="slds-col slds-size_2-of-12"><lightning-formatted-number value={offer.customerPrice}
+						format-style="currency" currency-code="USD"></lightning-formatted-number></div>
+				<div class="slds-col slds-size_2-of-12"><lightning-formatted-number value={offer.customerSalesTax}
+						format-style="currency" currency-code="USD"></lightning-formatted-number></div>
+				<div class="slds-col slds-size_2-of-12"><lightning-formatted-number value={offer.netCost}
+						format-style="currency" currency-code="USD"></lightning-formatted-number></div>
+
+			</div>
+		</template>
+	</template>
+	<template if:true={showError}>
+		<p class="modal-error-msg">{labels.GC_CVA_QuoteSummary_Error_Msg}</p>
+	</template>
+</div>
+</div>
+</div>
+</lightning-accordion-section>
+</lightning-accordion>
+</lightning-card>
+<br>
+</template>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_Schedule_Time_VisionLink</fullName>
+    <active>true</active>
+    <description>If a date/time has been selected for the command schedule field, a value must be entered for start mode.</description>
+    <errorConditionFormula>NOT(ISNULL(Schedule_Command__c))&amp;&amp; ISPICKVAL(Start_Mode__c, &quot;&quot;)</errorConditionFormula>
+    <errorMessage>Command schedule must have a valid value for start mode.</errorMessage>
+</ValidationRule>

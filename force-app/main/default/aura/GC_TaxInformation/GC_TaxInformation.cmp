@@ -1,0 +1,55 @@
+<aura:component controller="GC_TaxInformationController" implements="forceCommunity:availableForAllPageTypes,force:hasRecordId"
+                access="global">
+
+    <aura:attribute name="month" type="String"/>
+    <aura:attribute name="year" type="String"/>
+    <aura:attribute name="startYear" type="String" />
+    <aura:attribute name="endYear" type="String" />
+    <aura:attribute name="accounts" type="List"/>
+    <aura:attribute name="account" type="String" />
+    <aura:attribute name="contract" type="Contract_c__c"/>
+    <aura:handler name="yearMonthEvent" event="c:GC_YearMonthPickerEvent" action="{!c.handleDateChange}"/>
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.afterScriptsLoaded}"/>
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    
+        <c:GC_PageHeader title="{!$Label.c.GC_TaxInformation }"/>
+        <br/>
+
+        <h3 class="title" style="font-size: 28px">
+            <ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> - 
+            <ui:outputText class="strong" value="{!v.contract.Name}" />
+    	</h3>
+        <h4 class="company" style="font-size: 18px;text-transform:capitalize">
+            <ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> - 
+            <ui:outputText value="{!v.contract.Account__r.Name}" />
+    	</h4>
+	<div class="mainbox">
+        <div class="slds-grid">
+            <div class="slds-col slds-size_1-of-1">
+                <!--<lightning:combobox required="true" label="{! $Label.c.GP_Select_Account}" aura:id="account"
+                                    placeholder="{!$Label.c.GP_None}" options="{! v.accounts }"
+                                    onchange="{!c.selectAccount }"/>-->
+
+                <h2>{! $Label.c.GP_Select_a_month_and_year}</h2><br/>
+                {! $Label.c.GP_select_a_month_and_year_description}<br/>
+                <c:GC_YearMonthPicker startYear="{!v.startYear}" endYear="{!v.endYear}"/>
+                <lightning:layout>
+                    <lightning:layoutItem padding="around-small">
+                        <lightning:button variant="brand" label="{!$Label.c.GP_Generate_Letter}"
+                                  title="{!$Label.c.GP_Generate_Letter}" onclick="{!c.generateLetter }"/>
+                    </lightning:layoutItem>
+                     <aura:if isTrue="{!$Browser.isAndroid}">
+				{!$Label.c.GC_Androidpdfmessage}
+            </aura:if>
+                    <!--<lightning:layoutItem padding="around-small">
+                        <lightning:button class="cancel-button" variant="base" label="{!$Label.c.cancel}" title="{!$Label.c.cancel}" onclick="{!c.generateLetter}"/>
+                    </lightning:layoutItem>-->
+                </lightning:layout>
+                   
+                {!$Label.c.GP_Tax_generate_letter_description}
+            </div>
+        </div>
+    </div>
+</aura:component>

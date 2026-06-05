@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TA_VR_Operating_Lease_not_for_dealer</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Database_Field__c, &apos;OperatingLease&apos;),Visible_to_Dealer__c == true,
+Country_Field__r.Name  &lt;&gt; &apos;CANADA&apos;)</errorConditionFormula>
+    <errorDisplayField>Visible_to_Dealer__c</errorDisplayField>
+    <errorMessage>Operating Lease  is not available for dealers.Please uncheck and save.</errorMessage>
+</ValidationRule>

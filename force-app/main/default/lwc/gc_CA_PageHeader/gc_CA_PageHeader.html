@@ -1,0 +1,26 @@
+<!--
+ - @author  CAT FI Perficient, salesforce.com
+ - @date    09 dec 2020
+ - @group 
+ -
+ - @description
+ - This is Page header componets. 
+ - @log
+ - =============================================================================
+ - Date            Developer                  Description
+ - =============================================================================
+ - 09 dec 2020     CAT FI Perficient(Amol)          Initial Creation 
+ -->
+ <template>
+       <div class="slds-grid title">
+        <div class="slds-col slds-align-bottom">
+            <h1 class="titleClass" ><lightning-formatted-rich-text value={title}></lightning-formatted-rich-text></h1>
+        </div>
+        <template if:true={isButtonVisible}>
+        <div class="slds-col slds-text-align--right view-all slds-m-bottom_x-small">
+                <a onclick={redirectpage} tabindex="0" onkeypress={handleAllCardsOnTab} data-menu-item-link={buttonLink} class={btnClass} >{buttonTitle}</a>
+        </div>
+    </template>
+    </div>
+
+</template>

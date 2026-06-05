@@ -1,0 +1,33 @@
+<template>
+    <template if:true={openInvoicesAndCreditsPaymentsExist}>
+        <div class="slds-box slds-var-m-bottom_large">
+            <div class="slds-grid slds-wrap">
+                <div class={divClass}>
+                    <span>
+                        <template lwc:if={processingApplyCreditsRequestOpenCase}>
+                            <h4 class="containerTitle">{labels.applyCreditsRequestPendingTitle}</h4>
+                            <p>{labels.applyCreditsRequestPendingBody}</p>
+                        </template>
+                        <template lwc:else>
+                            <h4 class="containerTitle">{labels.availableCredits}</h4>
+                            <p>{labels.textYouHaveAvailableCredits}</p>
+                        </template>
+                    </span>
+                  </div>
+                  <div class="slds-col btnContainer">
+                    <span>
+                        <template if:false={processingApplyCreditsRequestOpenCase}>
+                            <lightning-button 
+                            variant="Brand" 
+                            label={labels.applyCredits}
+                            title={labels.applyCredits}
+                            onclick={handleClick}
+                            class="slds-var-m-left_x-small slds-float_right"
+                            ></lightning-button>
+                        </template>
+                    </span>
+                  </div>
+            </div>
+        </div>
+    </template>
+</template>

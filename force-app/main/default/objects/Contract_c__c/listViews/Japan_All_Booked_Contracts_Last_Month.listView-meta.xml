@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Japan_All_Booked_Contracts_Last_Month</fullName>
+    <columns>Account__c</columns>
+    <columns>NAME</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>Branch__c</columns>
+    <columns>Booking_Date__c</columns>
+    <columns>Contract_Type__c</columns>
+    <columns>Term__c</columns>
+    <columns>Customer_Rate__c</columns>
+    <columns>Gross_Equipment_Cost__c</columns>
+    <columns>Net_Investment__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Active_Assets__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Booking_Date__c</field>
+        <operation>equals</operation>
+        <value>LAST_MONTH</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>JP_CFKK_OU</value>
+    </filters>
+    <label>Japan All Booked Contracts (Last Month)</label>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <group>Japan</group>
+        <role>JapanTerritoryManager</role>
+    </sharedTo>
+</ListView>

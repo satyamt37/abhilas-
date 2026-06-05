@@ -1,0 +1,68 @@
+
+  <div class="modal-dialog">
+    <div class="modal-content " >
+
+
+      <div class="modal-body">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <div class="modal-title" id="myModalLabel"><%-bundle.lblemerch%></div>
+
+      </div>
+         <div class="modal-title"><%-equipment.model%></div>
+         <%if(fmpModel!==null){%>
+        <div class="panel panel-default">
+            <div class="panel-heading">
+            	<%-bundle.lblemerch%><span class="pull-right"><%-bundle.lblinc%></span>
+            </div>
+            <div class="panel-body">
+
+            	<div class="h5 combinable-fmp"><%-bundle.lblprograms%></div>
+				<%_.each(fmpModel,function(item,key) {
+
+					 if(item.stackable==true && item.productType.toLowerCase() == statusvalue.toLowerCase()){%>
+                <div class="list-group cat-list-group resetMargin">
+                  <div class="list-group-item position-static clearfix">
+                  	<span class="pull-left"><%-item.merchandisename%></span>
+                    <div class="btn-group cat-yesNoBtn pull-right selectedToggle " data-toggle="buttons">
+                      <label class="btn btn-default toggleswitch  fmp stackable-fmp cat-emailbtn"  id="<%-item.gcssProgramCode%>" param="<%-item.merchandisename%>_<%-item.variancePercent%>_<%-item.disclaimer%>_<%-item.productId%>_<%-equipment.model%>">
+                        <span class="yes-nobtn position-static"><%-bundle.lblNo%></span>
+                        <input type="checkbox">
+                      </label>
+                    </div>
+                  </div>
+                </div>
+				 <%}}); %>
+
+				 <div class="h5 "><%-bundle.lbleprograms%></div>
+				<%_.each(fmpModel,function(item,key) {
+					 if(item.stackable==false && item.productType.toLowerCase() == statusvalue.toLowerCase()){%>
+                <div class="list-group cat-list-group resetMargin">
+                  <div class="list-group-item position-static clearfix ">
+                  	<span class="pull-left"><%-item.merchandisename%></span>
+                    <div class="btn-group cat-yesNoBtn pull-right selectedToggle" data-toggle="buttons" >
+                      <label style="padding: 0px 12px;" class="btn btn-default toggleswitch  fmp non-stackable-fmp cat-emailbtn" id="<%-item.gcssProgramCode%>" param="<%-item.merchandisename%>_<%-item.variancePercent%>_<%-item.disclaimer%>_<%-item.productId%>_<%-equipment.model%>">
+                        <span class="yes-nobtn position-static"><%-bundle.lblNo%></span>
+                        <input type="checkbox">
+                      </label>
+                    </div>
+                  </div>
+                </div>
+				 <%}}); %>
+
+
+				<span class="pull-right text-left"><%-bundle.lblmerchdisclaimer%></span>
+            </div>
+        </div>
+        <%}else{%>
+        <div class="well-sm"><%-bundle.lblNoFmp%></div>
+        <%}%>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button type="button" class="btn closepopup disabled" data-dismiss="modal" id="saveFMP" index="<%-index%>"><%-commonbundle.btnsave%></button>
+      </div>
+    </div>
+  </div>

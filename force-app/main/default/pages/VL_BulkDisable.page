@@ -1,0 +1,52 @@
+<apex:page controller="VL_BulkDisableController" showHeader="false" applyHtmlTag="false">
+<apex:pageMessages />
+
+
+<apex:outputpanel id="scheduledMessg" rendered="{!existingSchedule}">
+                <apex:outputText value="A job is already scheduled"></apex:outputText>
+            </apex:outputPanel>
+<apex:form >
+<apex:commandButton action="{!startHourlyScheduler}" value="Admin: Start Scheduler" rendered="{!NOT(schedulerRunning) && $Profile.Name == 'System Administrator'}"></apex:commandButton>
+<apex:pageBlock title="Schedule Bulk Shutdown">
+
+        <apex:pageBlockSection columns="2" rendered="{!NOT(existingSchedule)}">
+            <apex:repeat value="{!$ObjectType.VisionLink_Shutdown__c.FieldSets.Schedule}" var="field">
+                <apex:inputField value="{!vlShutdown[field]}" required="{!field.required}"/>
+            </apex:repeat>
+            <apex:commandbutton title="" value="Set Schedule" action="{!setDisableSchedule}"></apex:commandbutton>
+        </apex:pageBlockSection>
+
+        <apex:pageBlockSection columns="1" rendered="{!existingSchedule}">
+            <apex:repeat value="{!$ObjectType.VisionLink_Shutdown__c.FieldSets.Schedule}" var="field">
+                <apex:outputField value="{!vlShutdown[field]}"/>
+            </apex:repeat>
+            <apex:commandbutton title="" value="Cancel Existing Schedule" action="{!cancelSchedule}"></apex:commandbutton>
+         </apex:pageBlockSection>
+</apex:pageBlock>
+
+</apex:form>
+
+
+<br></br>
+<apex:pageBlock title="Shutdown History">
+    <apex:pageBlockTable value="{!shutdownHistories}" var="history">
+        <apex:column >
+            <apex:outputLink value="/{!history.id}" rendered="{!NOT(ISNull(history.Shutdown_Start_Time__c))}">View</apex:outputLink>
+        </apex:column>
+        <apex:column value="{!history.Date__c}"/>
+        <apex:column value="{!history.RecordType.Name}"/>
+        <apex:column value="{!history.User__c}"/>
+        <apex:column value="{!history.Shutdown_Time__c}"/>
+        <apex:column value="{!history.Shutdown_Options__c}"/> 
+        <apex:column value="{!history.Shutdown_Start_Time__c}"/>
+        <apex:column value="{!history.Shutdown_Finish_Time__c}"/>
+        <apex:column value="{!history.Total_Machines__c}"/>
+        <apex:column value="{!history.Failures__c}"/>
+    </apex:pageBlockTable> 
+</apex:pageBlock>
+
+
+
+
+
+</apex:page>

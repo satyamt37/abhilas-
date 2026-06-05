@@ -1,0 +1,1 @@
+define({homeMenu:"Początek ",createQuoteMenu:"Utwórz kalkulacje ",existingAccountsMenu:"Istniejące konta",createTemplateMenu:"Szablony",userSettingsMenu:"Ustawienia użytkownika.",faqMenu:"FAQ",logoutMenu:"Wyloguj",welcomeMenu:"Witaj",btnDone:"Done"});

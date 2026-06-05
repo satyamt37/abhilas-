@@ -1,0 +1,100 @@
+<apex:component controller="TA_Cls_advnceQuoteSettingsHandler">
+     <apex:attribute name="type" required="true" description="used to pass what type of action to be performed" 
+         type="String" assignTo="{!DBField}"/>
+     <apex:attribute name="recrdId" required="true" description="used to pass the record Id" type="String"
+         assignTo="{!recId}"/>
+     <apex:attribute name="country" required="true" description="used to pass the country name" type="String"
+         assignTo="{!cntry}"/>
+     
+    
+   <span style="margin-left:197px;display:{!IF($CurrentPage.parameters.type != '','none','')};">
+     <span style="display:{!IF(cntry != 'JAPAN','none','')};">
+      <b>
+      <a href="javascript:void(0);" 
+      onClick="window.open('/apex/TA_VF_Config_AdvanceSettings?type={!DBField}&id={!recId}&pop=1','Ratting','width=550,height=500,left=700,top=170,status=0,');">
+       {!CASE(DBField,'PhysicalDamageInsurance','CONFIGURE INSURANCE PREMIUM','Tax1','CONFIGURE PROPERTY TAX','')}    
+      </a>
+      </b>
+     </span> 
+   </span>
+   
+    <apex:form rendered="{!($CurrentPage.parameters.pop == '1')}">   
+    
+    <apex:pageBlock title="Configure Settings" rendered="{!($CurrentPage.parameters.Type == 'PhysicalDamageInsurance')}">
+      <apex:pageBlockSection collapsible="true" title="Insurance Premium">
+        Current Insurance Premium Rate(in %) :
+        <apex:inputText value="{!ratesList[0].rate__c}" title="" label=""/>
+      </apex:pageBlockSection>     
+    </apex:pageBlock> 
+     
+   
+    <apex:pageBlock title="Check Calculations" id="calcIns" rendered="{!($CurrentPage.parameters.Type == 'PhysicalDamageInsurance')}">
+      <apex:actionRegion >               
+      <apex:pageBlockSection collapsible="true" title="Calculate Insurance">
+                                 
+        <apex:outputLabel value="Enter Machine Price"/>
+        <apex:inputText value="{!machPrice}" title="" label=""/>
+        
+        <apex:outputLabel value="Enter Term in Months"/>
+        <apex:inputText value="{!trm}" title="" label=""/>
+         
+        <apex:outputLabel value="Enter residual amount (for lease only)" />
+        <apex:inputText value="{!residualVal}" title="" label=""/> 
+        
+        <apex:outputLabel value="Enter Skip Months" />
+        <apex:inputText value="{!skipmnths}" title="" label=""/> 
+              
+      </apex:pageBlockSection> 
+      <br/> 
+        <center>
+          <apex:commandButton value="Calculate" action="{!checkCalculation}" reRender="cal"/>   
+        </center>  
+      </apex:actionRegion>  
+    </apex:pageBlock>  
+  
+   <apex:pageBlock title="Configure Property Tax" rendered="{!($CurrentPage.parameters.Type == 'Tax1')}">
+      <apex:pageBlockSection collapsible="true" title="Property Tax Rates">
+         <apex:pageBlockTable columns="4" value="{!ratesList}" var="r" >
+           <apex:column headerValue="Staring Term(Months)">
+             <apex:inputText value="{!r.Start_Term__c}" style="width:50px;"/>
+           </apex:column>
+           <apex:column headerValue="Ending Term(Months)" >
+             <apex:inputText value="{!r.End_Term__c}" style="width:50px;"/>
+           </apex:column>
+           <apex:column headerValue="Factor in %" >
+             <apex:inputText value="{!r.Multiplication_Factor__c}" style="width:50px;"/>
+           </apex:column>
+           <apex:column headerValue="Rate in %">
+             <apex:inputText value="{!r.Rate__c}" style="width:50px;"/>
+           </apex:column>   
+         </apex:pageBlockTable> 
+      </apex:pageBlockSection>
+  </apex:pageBlock> 
+  
+  <apex:pageBlock title="Check Calculations" rendered="{!($CurrentPage.parameters.Type == 'Tax1')}">
+      <apex:actionRegion >
+      <apex:pageBlockSection collapsible="true" title="Calculate Property Tax">        
+        Enter Machine Price
+        <apex:inputText value="{!machPrice}" title="" label=""/>
+        Enter Term in Months
+        <apex:inputText value="{!trm}" title="" label=""/>        
+      </apex:pageBlockSection> 
+      <center> 
+        <apex:commandButton value="Calculate" action="{!checkCalculation}" reRender="cal"/> 
+      </center>
+      </apex:actionRegion>      
+    </apex:pageBlock> 
+    <center>
+    <apex:outputPanel id="cal">
+      <apex:outputLabel value="The calculated cost is" rendered="{!calcCost <> null}"/>&nbsp;
+      <apex:outputText value="{!calcCost}" label="The calculated cost is" title="The calculated cost is"/>    
+    </apex:outputPanel>    
+    <br/>  
+      <apex:commandButton action="{!saveConfig}" value="SAVE CONFIGURATION"/>
+      <apex:commandButton onclick="window.close();" value="CLOSE WINDOW"/>
+  </center>
+  
+  </apex:form>
+  <br/><br/>        
+     
+</apex:component>

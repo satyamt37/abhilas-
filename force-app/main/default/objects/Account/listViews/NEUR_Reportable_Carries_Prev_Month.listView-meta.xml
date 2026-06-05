@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NEUR_Reportable_Carries_Prev_Month</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CCAN__c</columns>
+    <columns>Country__c</columns>
+    <columns>Customer_Legal_Code__c</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Total_Past_Due_61_90__c</columns>
+    <columns>Total_Past_Due_91_120__c</columns>
+    <columns>Total_Past_Due_121__c</columns>
+    <columns>Collection_Status__c</columns>
+    <columns>Last_Collection_Call_Date__c</columns>
+    <columns>Last_Contact_Made_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Total_Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Total_Rental_Past_Due__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Total__c</field>
+        <operation>equals</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Total_Past_Due_31_60__c</field>
+        <operation>equals</operation>
+        <value>USD 0</value>
+    </filters>
+    <label>NEUR - Reportable Carries - Prev Month</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <role>NEURCustomerServiceManager</role>
+        <roleAndSubordinates>NEBC_MD_Managing_Director</roleAndSubordinates>
+        <roleAndSubordinates>NEURCustomerServiceManager</roleAndSubordinates>
+    </sharedTo>
+</ListView>

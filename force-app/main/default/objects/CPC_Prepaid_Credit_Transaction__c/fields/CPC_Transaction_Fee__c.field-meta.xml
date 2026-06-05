@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPC_Transaction_Fee__c</fullName>
+    <complianceGroup>Non_personal_Information</complianceGroup>
+    <description>The transaction fee for the transaction as determined by the transaction amount and the transaction fee percentage from the Dealer Location</description>
+    <formula>CPC_Transaction_Amount__c * CPC_Prepaid_Credit_POS_Order__r.CPC_Dealer_Location__r.CPC_Transaction_Fee__c * -1</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>The transaction fee for the transaction as determined by the transaction amount and the transaction fee percentage from the Dealer Location</inlineHelpText>
+    <label>Transaction Fee Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

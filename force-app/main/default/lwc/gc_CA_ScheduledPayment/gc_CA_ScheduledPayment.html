@@ -1,0 +1,169 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    29 DEC 2020
+ - @group 
+ -
+ - @description
+ - This Component is used in Make a Payment page  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 29 DEC 2020     CAT FI Perficient(Amit Behere)          Initial Creation 
+ -->
+ <template>
+
+  <div class="slds-container--fluid">
+    <!-- <div style="text-align: center;display: flow-root;"> --> <!-- # disabled for now #-->
+    <!-- # START: AutoPay Section #-->
+    <div if:true={showAutoPaySection} class="slds-box slds-p-around_medium divShadow slds-m-top_small">
+      <div if:false={showAutoPayEnrolledFlag}>
+        <!--<p><b>{scheduled_payment_lables.auto_pay}</b></p>
+        {scheduled_payment_lables.can_paid_automatically_part_one}
+        <a onclick={redirectToAutoPayPage}>
+          <span style="
+              font-family: arial;
+              font-size: 12px;
+              font-weight: bold;
+              padding-left: 0px;
+              color:#3036DD;
+            "> {scheduled_payment_lables.can_paid_automatically_part_two} </span>
+        </a>
+        {scheduled_payment_lables.can_paid_automatically_part_three}-->
+        <!--Start 70893-->
+        <div class="slds-grid slds-wrap">
+          <div class="slds-col slds-size_1-of-12">
+              <img style="width:55%;" src={Money_Send_Image_Url}/>
+          </div>
+          <div class="slds-col slds-size_11-of-12"
+          style="margin-top: 7px; margin-left: -14px;">
+              <span>{scheduled_payment_lables.EnhancePayment} <a onclick={redirectToAutoPayPage}>
+                  <span style="
+                      font-family: arial;
+                      font-size: .875rem;
+                      font-weight: bold;
+                      padding-left: 0px;
+                      color:#006788;
+                    ">{scheduled_payment_lables.can_paid_automatically_part_two}</span></a> {scheduled_payment_lables.EnhancePayment2}</span>
+          </div>
+      </div>
+      <!--End 70893-->
+
+      </div>
+      <!-- Start added code for Auto Pay Enrolled Flag indicator - 17209 -->
+      <div if:true={showAutoPayEnrolledFlag} style={formatDirectDebitTextBox}>
+
+      <!--Start 70893-->
+      
+      <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-12">
+            <img style="width:40%;" src={success_check_green_URL}/>
+        </div>
+        <div class="slds-col slds-size_11-of-12"
+        style="margin-left: -25px; margin-top: 4px;">
+            <span>{scheduled_payment_lables.YoureEnrolled} <a onclick={redirectToAutoPayPage}>
+                <span style="
+                    font-family: arial;
+                    font-size: .875rem;
+                    font-weight: bold;
+                    padding-left: 0px;
+                    color:#006788;">{scheduled_payment_lables.gc_ca_manage}</span></a> {scheduled_payment_lables.YoureEnrolled2}</span>
+        </div>
+        </div>
+      </div>
+      
+      <!--End 70893 & also commented out the section below-->
+        <!--<div if:true={showAutoPayEnrolledFlag} style="width: 100px;width: 200px;float: left;height: 50px;">
+          <span style="font-weight: bold;font-size: 16px;"> <span><img src={autoPayicon}
+                class="img-icon-green slds-p-right_x-small"
+                style="width: 14%;" />{scheduled_payment_lables.auto_pay_enrolled}</span></span>
+        </div>
+        
+        <span if:true={nextPaymentScheduled} style="
+            font-family: arial;
+            font-size: 16px;
+            font-weight: bold;
+            padding-left: 0px;
+            display: inline-block;
+          ">
+          {scheduled_payment_lables.automatic_payment_schedule} <lightning-formatted-date-time
+            value={minimumPaymentDate}></lightning-formatted-date-time>
+        </span>
+        <span if:true={setupAutomaticPayments} style="
+            font-family: arial;
+            font-size: 16px;
+            font-weight: bold;
+            padding-left: 0px;
+            display: inline-block;
+          ">
+          {scheduled_payment_lables.setup_automatic_payment}
+          
+        </span><br>
+        <span if:true={showAutoPayEnrolledFlag}>
+          <a onclick={redirectToManageAutoPayPage}>
+            <span style="
+              font-family: arial;
+              font-size: 12px;
+              font-weight: bold;
+              padding-left: 0px;
+              color:#006788;
+            ">{scheduled_payment_lables.enroll_manage_auto_pay} </span>
+          </a>
+        </span>-->
+      </div>
+    
+    
+    <div class="slds-box slds-p-around_medium divShadow slds-m-top_small"
+      style="text-align: center;display: flow-root;">
+      <span> 
+        <span if:false={isPaymentScheduled} style="
+            font-family: arial;
+            font-size: 16px;
+            font-weight: bold;
+            padding-left: 0px;
+          ">{scheduled_payment_lables.no_scheduled_payment}
+          <template if:false={loadSpinners}>
+            <lightning-spinner size="small">
+            </lightning-spinner>
+          </template>
+        </span>
+        <span if:true={isPaymentScheduled} style="
+            font-family: arial;
+            font-size: 16px;
+            font-weight: bold;
+            padding-left: 0px;
+          ">
+          {scheduled_payment_lables.next_payment_scheduled_lableOne} <lightning-formatted-date-time value={scheduledPayDate}></lightning-formatted-date-time>
+          {scheduled_payment_lables.next_payment_scheduled_lableTwo} <lightning-formatted-number value={scheduledPayAmount} format-style="currency" currency-code={scheduledCurrencyIsoCode} currency-display-as="code"></lightning-formatted-number>
+        </span>
+      </span>
+      <div class="payment-schdule-wrapper">
+        <a href="" onclick={showHideMangePayments}>
+          <span if:true={isPaymentScheduled} style="
+              font-family: arial;
+              font-size: 12px;
+              font-weight: bold;
+              padding-left: 0px;
+              color:#006788;
+            ">{scheduled_payment_lables.view_Manage_payment}
+          </span>
+        </a>
+      </div>
+      </div> <!-- # disabled for now #-->
+      <div if:true={showHideTable}>
+        <c-gc-_-c-a-_-scheduled-payment-list-table oncancelscheduledpayment={getScheduledPayments}
+          scheduled-payment-data={scheduledPaymentData} make-payment-data={makePaymentData} acc-details={accountDetails}
+          column-list={columnsList} load-spinners={loadSpinners} select-account-list={selectAccountList}
+          all-payors-data={allPayorsData} account-list={accountList}>
+        </c-gc-_-c-a-_-scheduled-payment-list-table>
+        <span if:true={isPaymentScheduled} style="
+            font-family: arial;
+            font-size: 11px;
+            font-weight: bold;
+            padding-left: 0px;
+          ">{scheduled_payment_lables.view_Manage_payment_footer}
+        </span>
+    </div>
+    <!-- # END: ManualPay Section #-->
+  </div>
+</template>

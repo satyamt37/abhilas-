@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Release_Dealer__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Dealer where equipment is currently located.  Used for release authorization to pick up equipment.</description>
+    <inlineHelpText>Dealer where equipment is currently located.  Used for release authorization to pick up equipment.</inlineHelpText>
+    <label>Release Dealer</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Dealer Account Type, Dealer Account Type, Business Partner Account Type, Unison Dealer Account Type</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Assets (Release Dealer)</relationshipLabel>
+    <relationshipName>Assets2</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

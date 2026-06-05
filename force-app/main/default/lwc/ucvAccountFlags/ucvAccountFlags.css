@@ -1,0 +1,131 @@
+:host { display: block; }
+
+/* ── 3-column layout (FlexCard-like) ────────────── */
+.columns-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border: 1px solid #dddbda;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Each vertical column */
+.column {
+    border-right: 1px solid #dddbda;
+}
+.column:last-child {
+    border-right: none;
+}
+
+/* ── Column header (collapsible, white + blue) ─── */
+.column-header {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: 100%;
+    padding: 0.6rem 0.5rem;
+    margin: 0;
+    background-color: #ffffff;
+    border: none;
+    border-bottom: 1px solid #dddbda;
+    cursor: pointer;
+    text-align: left;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.column-header:hover { background-color: #f7f9fb; }
+.column-header:focus { outline: none; box-shadow: 0 0 3px 1px #0176d3; }
+
+.column-chevron {
+    flex-shrink: 0;
+    --slds-c-icon-color-foreground-default: #0176d3;
+}
+
+.column-title {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #0176d3;
+    line-height: 1.25;
+}
+
+/* ── 2-column flag grid ─────────────────────────── */
+.flag-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 0.5rem;
+    padding: 0.35rem 0.5rem 0.25rem;
+}
+
+/* ── Flag items ─────────────────────────────────── */
+.flag-item {
+    min-height: 1.5rem;
+    line-height: 1.5rem;
+}
+
+.flag-label {
+    font-size: 0.8125rem;
+    line-height: 1.15;
+    vertical-align: middle;
+    color: #3e3e3c;
+}
+
+/* ── Custom checkbox (pure CSS) ─────────────────── */
+.custom-checkbox {
+    display: inline-block;
+    position: relative;
+    width: 16px; height: 16px; min-width: 16px;
+    vertical-align: middle;
+    margin-right: 0.4rem;
+    border-radius: 4px;
+    border: 1px solid #c9c7c5;
+    background-color: #ecebea;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.custom-checkbox.checked {
+    background-color: #0176d3;
+    border-color: #0176d3;
+}
+
+.custom-checkbox.checked::after {
+    content: '';
+    position: absolute;
+    left: 4.5px; top: 1.5px;
+    width: 5px; height: 9px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* ── Helptext icon ────────────────────────────────── */
+.flag-item lightning-helptext {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-left: 0.15rem;
+    transform: translateY(-3.5px);
+}
+
+/* ── Active flag: normal weight ─────────────────── */
+.flag-active .flag-label {
+    font-weight: 400;
+}
+
+/* ── Inactive flag: normal weight, standard text ──── */
+.flag-inactive .flag-label {
+    color: #3e3e3c;
+}
+
+/* ── Responsive: stack columns on small screens ── */
+@media (max-width: 550px) {
+    .columns-wrapper {
+        grid-template-columns: 1fr;
+    }
+    .column {
+        border-right: none;
+        border-bottom: 1px solid #dddbda;
+    }
+    .column:last-child {
+        border-bottom: none;
+    }
+}

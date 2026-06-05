@@ -1,0 +1,81 @@
+<template>
+    <template if:true={isSpinner}>
+        <div class="mainbox">
+            <c-gc_-c-a_-page-header title={label.pageTitle}  button-title={label.btnLabel}  cat-card-url={contractListUrl}></c-gc_-c-a_-page-header>
+        </div>
+        <h3 class="title" style="font-size: 28px">
+            <lightning-formatted-text class="strong" value={label.contractName}></lightning-formatted-text>  -  <lightning-formatted-text class="strong" value={accName}></lightning-formatted-text>
+        </h3>
+        <h4 class="company" style="font-size: 18px;text-transform:capitalize">
+            <lightning-formatted-text class="slds-m-bottom_medium" value={label.accountName}></lightning-formatted-text>    -    <lightning-formatted-text value={accNumber}></lightning-formatted-text>
+        </h4>
+    </template>
+
+   <div>
+
+            <div class="slds-grid slds-wrap slds-tabs_card data-table-custom cGC_CC_DataTable slds-m-top_large">
+                <div class="slds-col slds-size_1-of-1 data-table-body">
+                   <lightning-datatable  
+                        data={Statementdata} columns={statementColumnsList} class="slds-max-medium-table_stacked-horizontal" 
+                     key-field="Id" hide-checkbox-column="true" onrowaction={onClickRowAction}>  
+                  </lightning-datatable>
+                   
+    
+                    <template if:true={emptymessage}>
+                     
+                        <template if:false={useCustomEmptyMessage}>
+                            <h3 class="slds-text-align_center no-available-data">
+                                {label.noDataAvailable}
+                            </h3>
+                        </template>
+                    </template>
+
+                    <template if:false ={isPeginationVisible}> 
+                    <div class="slds-col slds-size_1-of-1 slds-text-align_right data-table-footer ">
+                        <div class="data-table-pagination cGC_CC_DataTable_Pagination">
+                            <div class="slds-align_absolute-center slds-float--right">
+                               <template if:false={hasPrev}>
+    
+                                    <button disabled class="slds-button slds-button_neutral" onclick={onPrev}>
+                                        <lightning-icon icon-name='utility:chevronleft' variant="neutral"
+                                            class="pagination-left" size='x-small'>
+                                        </lightning-icon>
+                                    </button>
+    
+                                </template>
+                            
+                                <template for:each={totalpages} for:item="pageNumber">
+    
+                                    <button data-id={pageNumber} key={pageNumber} onclick={onPageClick}
+                                        class="slds-button slds-button_brand">{pageNumber}</button>
+                                      
+                                </template>
+    
+                                <template if:false={hasNext}>
+    
+                                    <button disabled class="slds-button slds-button_neutral" onclick={onNext}>
+                                        <lightning-icon icon-name='utility:chevronright' variant="neutral"
+                                            class="pagination-right" size='x-small'>
+                                        </lightning-icon>
+                                    </button>
+    
+                                </template>    
+                            </div>
+                        </div>
+                    </div>
+                    </template>
+                </div>
+            </div>
+        
+        <!--<c-gc-_-c-a-_-data-table-generic load-spinners={loadSpinners} is-page-size-visible={isPageSizeVisible} accdata={Statementdata} column-list={statementColumnsList} is-search={isSearch}>
+        </c-gc-_-c-a-_-data-table-generic>-->
+    </div>
+
+    <template if:false={isSpinner} class="slds-is-relative">
+        <lightning-spinner
+           alternative-text="Loading"
+           size="medium"
+           style="z-index: 1"
+           ></lightning-spinner>
+     </template>
+</template>

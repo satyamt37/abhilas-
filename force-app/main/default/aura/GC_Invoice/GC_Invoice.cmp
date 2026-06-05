@@ -1,0 +1,255 @@
+<aura:component controller="GC_InvoiceController" implements="forceCommunity:availableForAllPageTypes,force:hasRecordId,force:hasSObjectName,force:lightningQuickAction" access="global" >
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+    
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="pdfURL" type="String"/>
+    <aura:attribute name="contract" type="object" />
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+    <aura:attribute name="tableData" type="List" default="[]"/> 
+    <aura:attribute name="Data" type="List" default="[]"/> 
+    <aura:attribute name="CurrencyCode" type="String"/>
+    <aura:attribute name="activeLink" type="string" default="active" />
+    <aura:attribute name="Columns" type="List"/>
+    <aura:attribute name="SwitchView" type="Boolean" default="false"/>
+    <aura:attribute name="frView" type="Boolean" default="false"/>
+    <aura:attribute name="dataLoaded" type="Boolean" default="false"/>
+    <aura:attribute name="EnableDisclaimer" type="Boolean" default="false"/>
+    
+    <aura:registerEvent name="Refreshing" type="c:GC_CC_DataTable_Events"/>
+    <!-- SP 10_01 Begins -->
+    <aura:attribute name="attachments" type="list"/>
+     <!-- Start Added For Date filter by Amol on 06 sep User Story 8621 -->
+    <aura:attribute name="unfilteredItems" type="List" default="[]"/>
+    <aura:attribute name="dataStartDate" type="Date" default=""/>
+    <aura:attribute name="dataEndDate" type="Date" default=""/>
+    <aura:handler name="startDate" event="c:GC_DateFilterApplied" action="{!c.setStartDate}" />
+    <aura:handler name="endDate" event="c:GC_DateFilterApplied" action="{!c.setEndDate}" />
+    <aura:handler name="UpdateData" event="c:GC_CC_DataTable_Events" action="{!c.filterData}" />
+    <aura:attribute name="defaultSortbyColumn" type="string" default="CA_GDT"/>
+    <aura:attribute name="countrySettings" type="Object" />
+    <aura:attribute name="pathPrefix" type="String"/>
+    <aura:attribute name="contractCountryCode" type="String"/>
+    <aura:attribute name="invoiceView" type="String"/>
+    <aura:attribute name="medInvoiceLinkUrl" type="String" />
+    <aura:attribute name="showAdditionalPaymentOptions" type="Boolean" default="false"/>
+    <aura:attribute name="isMEDView" type="Boolean" default="false"/>
+    <aura:attribute name="Show_Invoices_Wire_Instructions" type="Boolean" default="false"/>
+
+    
+     <!-- End Added For Date filter by Amol on 06 sep User Story 8621 -->
+    <aura:attribute name="EnableInvoiceDateFilter" type="Boolean" default="false"/>   <!-- Added to make Date filter configurable by Amol on 22 sep User Story 9326 -->
+    <!--  isMobile attribute is used to change the parameters on the getInvoices table and fix mobile PDF rendering issues -->
+    <aura:attribute name="isMobile" type="Boolean" default="false"/>
+
+    <c:GC_PageHeader title="{! $Label.c.Invoices }" buttonTitle="{! $Label.c.GP_View_All }" buttonLink="/gc-contracts" />
+    <div>
+        <br/>
+         <aura:if isTrue="{!v.isMEDView}">
+        <h3 class="title" style="font-size: 28px">
+            <ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> -
+            <ui:outputText class="strong" value="{!v.contract.Name}" />
+        </h3>
+        <h4 class="company" style="font-size: 18px;text-transform:capitalize">
+            <ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> -
+            <ui:outputText value="{!v.contract.Account__r.Name}" />
+        </h4>
+        <div class="slds-grid slds-wrap slds-m-top_medium">
+        <div class="slds-col slds-size_1-of-1">
+            <div class="med-invoice-border">
+        <p class="invoice-message-text">
+            {!$Label.c.GC_Med_InvoiceText}<br/><br/>
+
+            {!$Label.c.GC_Med_InvoiceText1}<br/>
+
+            {!$Label.c.GC_Med_InvoiceText2}<br/><br/>
+
+            <a href="{!v.medInvoiceLinkUrl}" target="_blank" class="invoice-link">{!$Label.c.GC_Med_Invoice_Link}</a><br/><br/>
+
+            {!$Label.c.GC_Med_InvoiceText3}<br/><br/>
+
+            {!$Label.c.GC_Med_InvoiceText4}<br/><br/>
+
+           {!$Label.c.GC_Med_InvoiceText5}&nbsp;<a href="{!'mailto:' + $Label.c.GC_Med_Support_Email}" class="invoice-link">{!$Label.c.GC_Med_Support_Email}
+            </a><span class="email-period">.</span>
+        </p>
+    </div>
+        </div>
+    </div>
+    
+    <aura:set attribute="else">
+        <h3 class="title" style="font-size: 28px">
+            <ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> - 
+            <ui:outputText class="strong" value="{!v.contract.Name}" />
+        </h3>
+        <h4 class="company" style="font-size: 18px;text-transform:capitalize">
+            <ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> - 
+            <ui:outputText value="{!v.contract.Account__r.Name}" />
+        </h4>
+        <!-- Start Added For Date filter by Amol on 06 sep User Story 8621 -->
+         <aura:if isTrue="{!equals(v.EnableInvoiceDateFilter, true)}">  <!-- Added to make Date filter configurable by Amol on 22 sep User Story 9326 -->
+        <c:GC_CC_DateFilter />
+        </aura:if>
+        <!-- India Invoice Disclaimer -->
+        <aura:if isTrue="{!not(empty(v.countrySettings))}">
+            <aura:if isTrue="{!v.countrySettings.Country_Code__c == 'IN'}">
+                                <div class= "indiadisclaimerStyle slds-text-align_center">
+                                    <p>{!$Label.c.GC_India_IvoiceDisclaimer}</p>
+                                </div>
+            </aura:if> 
+        </aura:if>
+       <!--Start Added for Invoice page Disclaimer for NRLA Countries by Dipeeka-->
+       <aura:if isTrue="{!v.EnableDisclaimer}"> 
+            <div>
+                    <p>{!$Label.c.GC_NRLA_Invoice_Info}</p>
+            </div>
+        </aura:if>
+        
+        <!-- Start wire Instructions, Added by Niraj for user Story 10437 -->
+        <aura:if isTrue="{!v.Show_Invoices_Wire_Instructions}">
+                <div class="slds-col slds-size_1-of-1 section">
+                    <div>
+                        <div class="slds-box">
+                            <p><a href="javascript:void(0)" onclick="{!c.showAdditionalOptions}">{!$Label.c.GC_Wire_and_Cheque_Instructions}</a></p>
+                            <aura:if isTrue="{!v.showAdditionalPaymentOptions}">
+                                <br/>
+                                <div>
+                                    <div>
+                                        <c:gc_ContractPaymentInfo currentRecordProductName="{!v.contract.Product_Name__c}"
+                                                                  isCPFChecked="{!v.contract.SHARING_CPF__c}" 
+                                                                  paymtMthdName="{!v.contract.Payment_Method__c}"
+                                                                  isCMFChecked="{!v.contract.SHARING_CMF__c}" 
+                                                                  productName="{!v.countrySettings.Product_Name__c}"
+                                                                  recordId="{!v.contract.Id}"
+                                                                  pageName="Invoice"
+                                         > </c:gc_ContractPaymentInfo>
+                                    </div>
+                                </div>
+                            </aura:if>
+                        </div> 
+                    </div> 
+                </div>
+            </aura:if>
+        <!-- End wire Instructionss, Added by Niraj for user Story 10437 -->
+        
+        <!-- SP 10_01 Begins -->
+        <aura:iteration items="{!v.attachments}" var="attachment">
+            <div class="slds-box slds-box_x-small">
+                <p>
+                    <ui:outputText value="{!$Label.c.GC_Customer_Invoice_Guide}" />
+                    <!--<a href="{!'../servlet/servlet.FileDownload?file='+attachment.Id+'&amp;type=pdf'}" class="slds-m-left_medium" target="_blank" >
+                        <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />&nbsp;&nbsp;{!$Label.c.GC_Customer_Invoice_Guide}
+                    </a>-->
+                    <a href='' class="slds-m-left_medium" target="_blank" data-value="{!attachment.ContentDocumentId}" onclick = "{!c.openAttachment}">
+                        <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />&nbsp;&nbsp;{!$Label.c.GC_Customer_Invoice_Guide}
+                    </a>
+                     <aura:if isTrue="{!$Browser.isAndroid}">
+				{!$Label.c.GC_Androidpdfmessage}
+            </aura:if>
+                </p>
+            </div>
+        </aura:iteration>
+        <!-- SP 10_01 ends -->
+        <aura:if isTrue="{!equals(v.dataLoaded, true)}">
+        
+        <aura:if isTrue="{!equals(v.SwitchView, true)}">
+            
+            <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1">
+                        <h3 style="color:#FF0000; font-weight: bold;">{!$Label.c.GP_Important}</h3>
+                        {!$Label.c.GC_Invoice_Billing_Cycle_Info}
+                        <br/>
+                        <br/>
+                        <br/>
+                    </div>
+                </div>
+            </div>
+            <br/>
+            <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1">
+                        <h5>{!$Label.c.GC_Invoice_Billing_Title}</h5>
+                        <br/>
+              <!-- This is false positive on checkmarx, The content id is saved on Salesforce and it can compromised when SF is compromised. If we add the extra '/' as requested from Checkmarx the functionality will break-->
+                        <a href="{!v.pdfURL}" target="_blank" class="slds-m-top_medium">
+                            <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />&nbsp;&nbsp;{!$Label.c.GP_Print_View}
+                        </a>
+                         <aura:if isTrue="{!$Browser.isAndroid}">
+				{!$Label.c.GC_Androidpdfmessage}
+            </aura:if>
+                        <br/>
+                        <br/>
+                        {!$Label.c.GC_Invoice_Billing_Cycle_Link_Info}
+                    </div>
+                </div>
+            </div>                
+                <aura:set attribute="else">
+                    <aura:if isTrue="{!equals(v.frView, true)}">
+                        <aura:if isTrue="{!$Browser.isAndroid}">
+                            {!$Label.c.GC_PleaseDoubleTap}
+                        </aura:if>
+                        <div class="slds-grid slds-wrap slds-tabs_card data-table-custom cGC_CC_DataTable">
+                             <div class="slds-col slds-size_1-of-1">
+                                 <div class="slds-grid slds-wrap slds-gutters slds-grid_vertical-align-center data-table-header">
+                                     <div class="slds-col slds-size_1-of-1 data-table-body slds-p-horizontal_none">
+                                         <c:GC_CC_DataTableClientSide aura:id="invoicesTable"
+                                         ShowSearch="true"     
+                                         ShowPagination="true"
+                                         ShowTitle="false"
+                                         pagesize="25"
+                                         Title="{!$Label.c.Invoices}"
+                                         IsLoading="{!v.IsLoading}"
+                                         Columns="{!v.Columns}"
+                                         Data="{!v.tableData}"
+                                         sortedBy="{!v.defaultSortbyColumn}"
+                                         sortedDirection="DESC" 
+                                         keyField = "invoiceNumber"
+                                         rowAction="{!c.handleRowAction}"/>
+                                     </div>
+                                 </div>
+                             </div>
+                            
+                        </div>
+                        <!-- Fr Invoice Disclaimer -->
+                        <aura:if isTrue="{!not(empty(v.countrySettings))}">
+                            <aura:if isTrue="{!v.countrySettings.Country_Code__c == 'FR'}">
+                                <div class= "disclaimerStyle">
+                                    <p class="disclaimerHeading">{!$Label.c.GC_Notice}</p><br />
+                                    <p>{!$Label.c.GC_FR_InvoiceDisclaimer_Part1}</p><br />
+                                    <p>{!$Label.c.GC_FR_InvoiceDisclaimer_Part2}</p>
+                                </div>
+                            </aura:if> 
+                        </aura:if>
+                        <aura:set attribute="else">
+                            
+                            <aura:if isTrue="{!$Browser.isAndroid}">
+                                {!$Label.c.GC_PleaseDoubleTap}
+                            </aura:if>
+
+                            <c:GC_CC_DataTableClientSide aura:id="invoicesTable"
+                                             ShowSearch="true"     
+                                             ShowPagination="true"
+                                             ShowTitle="false"
+                                             pagesize="25"
+                                             Title="{!$Label.c.Invoices}"
+                                             IsLoading="{!v.IsLoading}"
+                                             Columns="{!v.Columns}"
+                                             Data="{!v.tableData}"
+                                             sortedBy="{!v.defaultSortbyColumn}"
+                                             sortedDirection="DESC" 
+                                             keyField = "CA_GIN"
+                                             rowAction="{!c.handleRowAction}"/>
+                       </aura:set>
+                    </aura:if>
+                </aura:set>
+        </aura:if>
+            <aura:set attribute="else">
+                <div>
+                    <lightning:spinner alternativeText="Loading" size="medium" />
+                </div>
+            </aura:set>
+        </aura:if>
+         </aura:set>
+    </aura:if>
+    </div>
+</aura:component>

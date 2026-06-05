@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Open_Opp_by_Transaction_Status</fullName>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>OPPORTUNITY.AMOUNT</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>OPPORTUNITY.PROBABILITY</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>Is_Competitive_Data_Available__c</columns>
+    <columns>OPPORTUNITY.NEXT_STEP</columns>
+    <columns>Transaction_Status__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Transaction_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Booked,Cancelled,Transaction Cancelled</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Opportunity.Standard_Opportunity_Record_Type</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.STAGE_NAME</field>
+        <operation>notEqual</operation>
+        <value>Closed Won,Closed Lost,Closed - No Sale of Cat Equipment,Duplicate/Error,Canceled in Capital Stream</value>
+    </filters>
+    <label>My Open Opp. by Transaction Status</label>
+</ListView>

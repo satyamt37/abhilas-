@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PLEASE_DO_NOT_DELETE_GPF_EAME_Opps</fullName>
+    <columns>CORE.USERS.FULL_NAME</columns>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>OPPORTUNITY.AMOUNT</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>OPPORTUNITY.PROBABILITY</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <columns>OPPORTUNITY.NEXT_STEP</columns>
+    <columns>Project_Location__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>OPPORTUNITY.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Opportunity.Standard_Opportunity_Record_Type</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>equals</operation>
+        <value>jrose,bverm,spurb,etan,vpopo,ojaco</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.STAGE_NAME</field>
+        <operation>notEqual</operation>
+        <value>Declined,Closed Lost,Closed No Deal,Closed Won</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.FISCAL_PERIOD</field>
+        <operation>notEqual</operation>
+        <value>Closed - No Sale of Cat Equipment</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.PROBABILITY</field>
+        <operation>greaterThan</operation>
+        <value>0.1</value>
+    </filters>
+    <label>CPF EAME Opportunities</label>
+    <language>en_US</language>
+    <sharedTo>
+        <roleAndSubordinates>GPFEAME</roleAndSubordinates>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Address__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF (!ISBLANK(Dealer__r.BillingStreet),Dealer__r.BillingStreet + BR() ,&quot;&quot;)+
+IF (!ISBLANK(Dealer__r.BillingCity), Dealer__r.BillingCity + &quot;, &quot;,&quot;&quot;)+
+IF (!ISBLANK(Dealer__r.BillingState), Dealer__r.BillingState +&quot; &quot;,&quot;&quot;)+
+IF (!ISBLANK(Dealer__r.BillingPostalCode),Dealer__r.BillingPostalCode + BR(),&quot;&quot;) +
+IF (!ISBLANK(Dealer__r.BillingCountry),Dealer__r.BillingCountry,&quot;&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Dealer Address</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

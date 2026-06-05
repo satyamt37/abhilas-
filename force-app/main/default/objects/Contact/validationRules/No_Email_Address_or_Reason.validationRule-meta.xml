@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Email_Address_or_Reason</fullName>
+    <active>false</active>
+    <description>The Email Address is not populated, AND Reason for No Email is not selected</description>
+    <errorConditionFormula>AND( ISBLANK( Email ) ,  ISPICKVAL( Reason_for_No_Email__c, &quot;&quot;) )</errorConditionFormula>
+    <errorDisplayField>Reason_for_No_Email__c</errorDisplayField>
+    <errorMessage>Please enter an Email Address or select a Reason for No Email</errorMessage>
+</ValidationRule>

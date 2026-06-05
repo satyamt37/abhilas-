@@ -1,0 +1,6 @@
+<aura:component implements="force:appHostable,lightning:isUrlAddressable" access="global" controller="LEX_HourlyMonitorController">
+    <aura:attribute name="isRunning" type="String" default="" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <ui:outputText value="{!v.isRunning}" />
+</aura:component>

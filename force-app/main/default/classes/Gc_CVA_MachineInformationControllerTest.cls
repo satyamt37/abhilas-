@@ -1,0 +1,51 @@
+@IsTest 
+public with sharing class Gc_CVA_MachineInformationControllerTest {
+    @TestSetup
+	static void makeData(){
+        Id aftermarketRecordTypeId = Asset__c.getSObjectType().getDescribe().getRecordTypeInfosByDeveloperName().get('Aftermarket').getRecordTypeId();
+        Id contractRecordTypeId = Contract_c__c.getSObjectType().getDescribe().getRecordTypeInfosByDeveloperName().get('Aftermarket_Contract_Record_Type').getRecordTypeId();
+
+        Contract_c__c contract = new Contract_c__c(Name = 'CON-000' , 
+                                                    Active_Assets__c=2,
+                                                    RecordTypeId = contractRecordTypeId,
+                                                    CVA_Status__c = 'Active');
+        Insert contract;
+		Asset__c asset = new Asset__c(Name = 'test asset', 
+                                        RecordtypeId = aftermarketRecordTypeId,
+                                        Contract_Number__c = contract.Id,
+                                        CVA_Status__c = 'Active',
+                                        Agreement_Type__c = 'Used Asset',
+                                        SerialNumber__c = '12345',
+                                        Equipment_Configuration__c = 'test',
+                                        Preventative_Maintenance__c = 'test',
+                                        Model__c = 'test', 
+                                        Product_Family__c = 'test', 
+                                        Description__c = 'test', 
+                                        Generation__c = 'test'
+                                    );
+        insert asset;
+        List<Preventative_Maintenance__c> pmList = new List<Preventative_Maintenance__c>();
+        for(integer p = 1; p<4; p++){
+            string completed = 'NO';
+            if (p > 2){
+                completed = 'YES';
+            }
+            pmList.add(
+                new Preventative_Maintenance__c(
+                    Asset__c = asset.Id,
+                    Completed__c = completed,
+                    Interval_Name__c = 'interval ' + string.valueof(p*500),
+                    Interval_Sequence__c = p*500
+                )
+            );
+        }
+        insert pmList;
+
+	}
+
+    @isTest
+    static void testGetAsset(){
+        Asset__c asset = [select id from Asset__c where Name = 'test asset' limit 1];
+		Gc_CVA_MachineInformationController.getAsset(asset.Id);
+    }
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NABC_CR_Open_Support_Team_Cases1</fullName>
+    <booleanFilter>(1 or 3) and 2</booleanFilter>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>Summary__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>KPI_Date__c</columns>
+    <columns>Case_Age_Days__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>Source_Database__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>equals</operation>
+        <value>nabc-custrel,nabc-writedown,nabc-crinterestltr</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open,On Hold,Pending</value>
+    </filters>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>contains</operation>
+        <value>shawdi,rab,vermillion,amanda low,emilie rop,abimbola,elizabeth evan,brittney master,andrea robins,morgan biv,molly barrett,steph gagnon,joseph Stewart</value>
+    </filters>
+    <label>NABC CR Open Support Team Cases</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

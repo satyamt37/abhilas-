@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Required_Merge_Account_With</fullName>
+    <active>false</active>
+    <description>If &apos;Is to be merged&apos; is checked, make &apos;Merge Account With&apos; as required</description>
+    <errorConditionFormula>(Is_to_be_merged__c = true &amp;&amp; ISBLANK(Merge_Account_With__c)) ||
+(Is_to_be_merged__c = true &amp;&amp;  (Merge_Account_With__r.RecordTypeId != &apos;012A0000000TYdz&apos; || Merge_Account_With__r.RecordTypeId != &apos;0121Y000001B3mpQAC&apos;))</errorConditionFormula>
+    <errorDisplayField>Merge_Account_With__c</errorDisplayField>
+    <errorMessage>Please choose a Prospect account to merge.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,183 @@
+<apex:page controller="GC_CVA_PaymentInfoController" renderAs="pdf" showHeader="false" contentType="application/pdf">
+    <html>
+        <head>
+            <style>
+                @page {
+                    size: A4;
+                    margin: 35px 40px 50px 40px;
+                }
+                body {
+                    font-family: Arial, sans-serif;
+                    font-size: 11px;
+                    color: #000;
+                }
+                .header-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-bottom: 0px;
+                }
+                .header-left {
+                    width: 60%;
+                    vertical-align: top;
+                }
+                .header-right {
+                    width: 100%;
+                    text-align: right;
+                    vertical-align: bottom;
+                    margin-right: 80px;
+                }
+                .header-left img {
+                    height: 38px;
+                }
+                .header-left p{
+                    margin: 4px 0 0 0;
+                    line-height: 1.3em;
+                }
+                .header-right h2{
+                    font-size: 16px;
+                    font-weight: bold;
+                    margin: 0;
+                }
+                .gold-bar {
+                    width: 100%;
+                    height: 4px;
+                    background-color: #f2c100;
+                    margin: 4px 0 15px 0;
+                }
+                .details-table {
+                    width: 100%;
+                    margin-bottom: 16px;
+                    border-collapse: collapse;
+                }
+                .details-title {
+                    font-size: 13px;
+                    font-weight: bold;
+                    border-bottom: 1px solid #ccc;
+                    padding-bottom: 3px;
+                    margin-bottom: 4px;
+                }
+                .details-content p {
+                    margin: 3px 0;
+                    line-height: 1.4em;
+                }
+                table.payment-history {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 6px;
+                    font-size: 10.5px;
+                }
+                table.payment-history th, table.payment-history td {
+                    border: 0.7px solid #000;
+                    padding: 6px 5px;
+                    text-align: left;
+                }
+                table.payment-history th {
+                    background-color: #f9f9f9;
+                    font-weight: bold;
+                }
+                .footer {
+                    text-align: center;
+                    font-size: 9px;
+                    margin-top: 25px;
+                    border-top: 1px solid #ddd;
+                    padding-top: 6px;
+                }
+            </style>
+        </head>
+        <body>
+            <table class="header-table" style="width: 100%;
+                    border-collapse: collapse;
+                    margin-bottom: 0px;">
+                <tr>
+                    <td class="header-left">
+                        <!--<img src="{!$Resource.GP_Catpdflogo}" height="60" alt="CAT Logo"/>-->
+                        <apex:image url="{!$Resource.GP_Catpdflogo}" height="60" alt="CAT Logo"/>
+                       
+                    </td>
+                    <td class="header-right" style="width: 100%;
+                    text-align: right;
+                    vertical-align: bottom;
+                    margin-right: 80px;">
+                        <h5>CVA PAYMENTS</h5>
+                    </td>
+                   
+                </tr>        
+            </table>
+            <div class="gold-bar" style=" width: 100%;
+                    height: 4px;
+                    background-color: #f2c100;
+                    margin: 4px 0 15px 0;"></div>
+            <div class="details-title" style="font-size: 13px;
+                    padding-bottom: 3px;
+                    margin-bottom: 4px;">
+             <p>2120 West End Avenue<br/>
+                        Nashville, TN 37203<br/>
+                        1-800-651-0567</p>
+            </div>
+            <table class ="details-table" style="width: 100%;
+                    margin-bottom: 10px;
+                    border-collapse: collapse;">
+                <tr>
+                    <td width="50%" valign="top">
+                        <div class="details-title" style="font-size: 13px;
+                    font-weight: bold;
+                    padding-bottom: 2px;
+                    margin-bottom: 3px;">Customer Value Agreement</div>
+                        <div class="details-content" style="margin: 0; 
+                        font-size: 13px;
+                    line-height: 1.1em;">   
+                            <p style="margin: 0; padding: 0"><b>Account Name:</b> {!accountName}<br/>
+                            <b>Model:</b> {!model}<br/>
+                            <b>Serial Number:</b> {!serial}<br/>
+                            <b>Status:</b> {!status}<br/></p>
+                        </div>
+                    </td> 
+                    <td class="header-right" width="50%" valign="top" style="text-align: right;" > 
+                    <div class="details-title" style="font-size: 13px;
+                    font-weight: bold;
+                    padding-bottom: 2px;
+                    margin-bottom: 3px;">Preventative Maintenance</div>
+                        <div class="details-content" style="margin: 0;
+                    line-height: 1.1em; font-size: 13px;">
+                            <p style="margin: 0; padding: 0">{!preventativeMaintenance}</p>
+                            
+                        </div>
+                    </td>           
+                </tr>
+            </table><br/>
+            <div class="details-title" style="font-size: 13px;
+                    font-weight: bold;
+                    border-bottom: 1px solid #ccc;
+                    padding-bottom: 3px;
+                    margin-bottom: 4px;">Payment History</div>
+                <table class="payment-history" style="width: 100%;
+                    border-collapse: collapse;
+                    margin-top: 6px;
+                    font-size: 10.5px;">
+                    <tr>
+                        <th style="border: 1px solid #000 !important; padding: 6px 5px; text-align: left; background-color: #f2f2f2;">Receipt Number</th>
+                        <th style="border: 1px solid #000 !important; padding: 6px 5px; text-align: left; background-color: #f2f2f2;">Due Date</th>
+                        <th style="border: 1px solid #000 !important; padding: 6px 5px; text-align: left; background-color: #f2f2f2;">Receipt Date</th>
+                        <th style="border: 1px solid #000 !important; padding: 6px 5px; text-align: left; background-color: #f2f2f2;">Payment Method</th>
+                        <th style="border: 1px solid #000 !important; padding: 6px 5px; text-align: left; background-color: #f2f2f2;">Applied Amount</th>
+                    </tr>
+                    <apex:repeat value="{!paymentHistoryList}" var="p">
+                        <tr>
+                            <td style="border: 1px solid #000 !important; padding: 6px 5px; text-align: left;">{!p.receiptNumber}</td>
+                            <td style="border: 1px solid #000 !important; padding: 6px 5px; text-align: left;">{!p.dueDate}</td>
+                            <td style="border: 1px solid #000 !important; padding: 6px 5px; text-align: left;">{!p.receiptDate}</td>
+                            <td style="border: 1px solid #000 !important; padding: 6px 5px; text-align: left;">{!p.paymentMethod}</td>
+                            <td style="border: 1px solid #000 !important; padding: 6px 5px; text-align: left;">{!p.appliedAmount}</td>
+                        </tr>
+                    </apex:repeat>
+                </table>
+                <div class="footer" style="text-align: center;
+                    font-size: 9px;
+                    margin-top: 25px;
+                    border-top: 1px solid #ddd;
+                    padding-top: 6px;">
+                    Caterpillar Financial Services | 2120 West End Avenue | Nashville, TN 37203 | 1-800-651-0561
+                </div>
+        </body>
+    </html>
+</apex:page>

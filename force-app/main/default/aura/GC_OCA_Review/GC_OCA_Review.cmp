@@ -1,0 +1,1593 @@
+<aura:component access="global" controller="GC_OnlineCreditAppController">
+    <aura:attribute name="ocaRegistration" type="Online_Credit_Application__c" default="{}"/>
+    <aura:attribute name="formSettings" type="Object" />
+    <aura:attribute name="primeOCAOwner" type="Online_Credit_Application_Owner__c" />
+    <aura:attribute name="realPropreitator" type="Online_Credit_Application_Owner__c" />
+    <aura:attribute name="resourceProvider" type="Online_Credit_Application_Owner__c" />
+    <aura:attribute name="SectionIndex" type="Integer"/>
+    <aura:attribute name="ocaOwners" type="List" default="[]" access="global"/>
+    <aura:attribute name="ownersMex" type="List" default="[]" access="global"/>
+    <aura:attribute name="realPropreitatorMailing" type="Object"/>
+    <aura:attribute name="resourceProviderValues" type="Object"/>
+    <aura:attribute name="parentMethod" type="Aura.Component" required="true"/>
+    <aura:attribute name="DisableNextSection" type="Boolean" default="true"/>
+    <aura:attribute name="requiredFields" type="Object"/>
+    <aura:attribute name="progressStepper" type="List"/>
+    <aura:attribute name="nextSectionLabel" type="String" default="{!$Label.c.GC_OCA_Button_Label_Next}"/>
+    <aura:attribute name="isConfirmed" type="Boolean" default="false"/>
+    <aura:attribute name="isSerialNumber" type="Boolean" default="false"/>
+    <aura:attribute name="isPrimeSerialNumber" type="Boolean" default="false"/>
+    <aura:attribute name="ocamobile" type="String" />
+    <aura:attribute name="isCatCard" type="Boolean" default="false" />
+    <aura:attribute name="validateReview" type="Boolean" default="false"/>
+    <aura:attribute name="isSubmitButtonPressed" type="Boolean" default="false"/>
+    <aura:attribute name="containsCAandNY" type="Boolean" default="false"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:registerEvent name="saveAndExit" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:registerEvent name="nextSection" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:registerEvent name="goBack" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:attribute name="validateSignSubmit" type="Boolean" default="false"/>
+    <aura:attribute name="shippinghouseNumberExternal" type="String"/>
+    <aura:attribute name="shippinghouseNumberInternal" type="String"/>
+    <aura:attribute name="shippingNeighborhoodVal" type="String"/>
+    <aura:attribute name="shippingStreetAddress" type="String"/>
+    <aura:attribute name="billinghouseNumberExternal" type="String"/>
+    <aura:attribute name="billinghouseNumberInternal" type="String"/>
+    <aura:attribute name="billingNeighborhoodVal" type="String"/>
+    <aura:attribute name="billingStreetAddress" type="String"/>
+    <aura:attribute name="relatedPartyNumber" type="String"/>
+    <aura:attribute name="individualBusinessType" type="Boolean" default="false"/>
+    <aura:attribute name="countryMexico" type="Boolean" default="false"/>
+    <aura:handler event="c:OCA_CatCard_Evt" action="{!c.nextSectionEvt}"/>
+    <aura:handler event="c:OCA_CatCard_Evt" action="{!c.saveAndExitEvt}"/>  
+    <h2 class="slds-text-heading_medium">
+        {!$Label.c.GC_OCA_Review_Title}
+    </h2>
+    
+    <p class="sub-summary">
+        <lightning:formattedRichText value="{!$Label.c.GC_OCA_Review_Summary}"/>&nbsp;
+        <aura:if isTrue="{!AND(v.isCatCard, v.containsCAandNY)}">
+            <lightning:formattedRichText value="{!$Label.c.GC_OCA_Sign_and_Submit_CA_Disclosure}"/>
+        </aura:if>
+    
+    </p>
+    <span style="color:rgb(194, 57, 52);">*</span><lightning:formattedRichText value="{!$Label.c.GC_OCA_Required_Fields}"/>
+    <div style="border: solid 1px black;" class="slds-p-left_medium slds-p-top_small">
+        <!-- Cat Card Review section -->
+        <aura:if isTrue="{!v.isCatCard}">
+            <div class="slds-scrollable" style="height:300px;width:100%" >
+            <aura:if isTrue="{!v.formSettings.appSetting.Display_Preliminary_Questions__c}">
+                <p>
+                    <h3 class="slds-text-heading_small">
+                        {!v.ocaRegistration.businessTypeLabel}
+                        <u>{!$Label.c.GC_OCA_Preliminary_Questions_Title}</u> 
+                        (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_Preliminary_Questions_Title}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                    </h3>
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Business_Type}: </span>{!v.ocaRegistration.businessTypeLabel}<br/>
+                    <span class="fieldLabel"> {!$Label.c.GC_OCA_Field_Label_Owner}: </span><aura:if isTrue="{!v.ocaRegistration.Are_you_oca_owner__c}"> {!$Label.c.GC_OCA_YES}
+                    <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set></aura:if><br/>
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Dealership_Contact}: </span><aura:if isTrue="{!v.ocaRegistration.Dealer_Contact__c}"> {!$Label.c.GC_OCA_YES}
+                    <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set></aura:if><br/>
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Preferred_Dealership}: </span>{!v.ocaRegistration.Dealer__c} 
+                    <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingStreet != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingStreet}</aura:if>
+                    <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingCity != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingCity}</aura:if>
+                    <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingState != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingState}</aura:if>
+                    <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingCountry != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingCountry}</aura:if>
+                    <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingPostalCode != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingPostalCode}</aura:if>
+                    <br/>
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact}:</span> {!v.ocaRegistration.Dealer_Salesperson__c}<br/>
+              
+              
+                    <aura:if isTrue="{!v.formSettings.prelimSetting.Display_DCN__c}">
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_DealerCustomerNumber}:</span> {!v.ocaRegistration.Account__r.DCN__c}
+                    </aura:if>
+                </p>
+                <br/>
+            </aura:if>
+            <aura:if isTrue="{!v.formSettings.appSetting.Display_Business_Background__c}">
+                <p>
+                    <h3 class="slds-text-heading_small">
+                        <u>{!$Label.c.GC_OCA_Business_Information_Title}</u>
+                        (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_Business_Information_Title}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                    </h3>
+                    
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Business_Information_Section__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Business_Type}: </span>{!v.ocaRegistration.businessTypeLabel}<br/>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Business_Name__c}">
+                            <aura:if  isTrue="{!and(v.countryMexico,v.individualBusinessType)}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Business_Name}: </span>
+                            {!v.ocaRegistration.Account__r.Name}
+                            <br/>
+                            <aura:set attribute="else">
+                                <aura:if isTrue="{!v.countryMexico == false}">
+                                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Business_Name}: </span>
+                                    {!v.ocaRegistration.Account__r.Name} 
+                                    <br/>
+                                </aura:if>
+                                </aura:set>     
+                            </aura:if>
+                           
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Doing_Business_As__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Doing_Business_As}: </span>
+                            {!v.ocaRegistration.Account__r.Cust_DBA__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Business_Description__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Business_Description}: </span>
+                            {!v.ocaRegistration.Account__r.Description}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Industry_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Industry}: </span>
+                            {!v.ocaRegistration.Account__r.OCA_Industry__c}
+                            <br/>
+                        </aura:if>
+                        <!-- for phone-->
+                        
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Phone__c}">
+                            <aura:if  isTrue="{!and(v.countryMexico,v.individualBusinessType)}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Field_Label_Phone}: </span>
+                            {!v.ocaRegistration.Business_Phone__c}
+                            <br/>
+                        <aura:set attribute="else">
+                            <aura:if isTrue="{!v.countryMexico == false}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Field_Label_Phone}: </span>
+                            {!v.ocaRegistration.Business_Phone__c}
+                            <br/>
+                            </aura:if>
+                        </aura:set>
+                        </aura:if>    
+                        </aura:if>                   
+    
+                    <!-- for phone end-->
+                    <!--Added to display contact Names US: 41110-->
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_First_Name__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_First_Name}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.FirstName}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Second_Name__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Second_Last_Name}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.Middle_Name__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Last_Name__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Last_Name}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.LastName}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Second_Last_Name__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Second_Last_Name}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.Second_Last_Name__c}
+                        <br/>
+                    </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Business_Start_Date_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Business_Start_Date}: </span>
+                            <lightning:formattedDateTime value="{!v.ocaRegistration.Account__r.Cust_Business_Start_Date__c}"/>
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Country_of_Incorporation_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Corporate_Jurisdiction}: </span>
+                            {!v.ocaRegistration.Account__r.Country_of_incorporation__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.State_Incorporated_Display__c}">
+                            <span class="fieldLabel">{!v.formSettings.backgroundSetting.State_Incorporated_Name__c}: </span>
+                            {!v.ocaRegistration.Account__r.State_Incorporated__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Federal_Tax_ID_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Federal_Tax_ID_Number}: </span>
+                            {!v.ocaRegistration.Federal_Tax_ID_Number__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Fiscal_Code__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Fiscal_Code}: </span>
+                            {!v.ocaRegistration.Fiscal_Code__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Years_of_Experience_required__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Years_of_experience}: </span>
+                            {!v.ocaRegistration.Years_of_Experience__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_POW__c}">
+                            <aura:if isTrue="{!v.ocaRegistration.isJointApp__c}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_POW}: </span>
+                                <aura:if isTrue="{!v.ocaRegistration.PO_Required__c}">{!$Label.c.GC_OCA_YES}
+                                    <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set>
+                                </aura:if>                    
+                                <br/>
+                            </aura:if>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Invoice__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Invoice}: </span>
+                            <aura:if isTrue="{!v.ocaRegistration.Invoice_Requested__c}">{!$Label.c.GC_OCA_YES}
+                                <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set>
+                            </aura:if>
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Total_Net_Asset_position_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Total_Net_Asset_position}: </span>
+                            {!v.ocaRegistration.Total_Net_Asset_Position__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Number_of_Employees_display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Number_Of_Employees}: </span>
+                            {!v.ocaRegistration.Number_of_Employees__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Total_Revenues_Turnover_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Total_Revenues_Turnover}: </span>
+                            {!v.ocaRegistration.Total_Revenues_Turnover__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.ACN_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_ACN_Number}: </span>
+                            {!v.ocaRegistration.ACN__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Work_on_Hand_Amount_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_WORK_on_Hand_Amount}: </span>
+                            {!v.ocaRegistration.Work_on_Hand_Amount__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Work_on_Hand_Amount_Information_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Work_on_Hand_information}: </span>
+                            {!v.ocaRegistration.Work_On_Hand_Information__c}
+                            <br/>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Sales_Tax_Exempt_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Sales_Tax_Exempt}: </span>
+                            <aura:if isTrue="{!v.ocaRegistration.Sales_Tax_Exempt__c}">{!$Label.c.GC_OCA_YES}
+                                <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set>
+                            </aura:if>
+                            <br/>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.formSettings.backgroundSetting.Prior_Bankruptcy_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Prior_Bankruptcy}: </span>
+                            {!v.ocaRegistration.Prior_Bankruptcy__c}
+                            <br/>
+                        </aura:if>    
+                    </aura:if>
+                </p>
+                <br/>
+          <!---  </aura:if>-->
+            <!---  <aura:if isTrue="{!(v.formSettings.appSetting.Display_Business_Contact__c) ||(v.toDisplayBusinessContact)}">-->
+                <p>
+                    <h3 class="slds-text-heading_small">
+                        {!$Label.c.GC_OCA_Business_Contact_Title}:
+                     <!--   (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_Business_Contact_Title}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)-->
+                    </h3>
+                    <aura:if isTrue="{!equals(v.formSettings.contactSetting.Display_Business_Physical_Addr_Section__c,true)}">
+                        <h4 >
+                            {!$Label.c.GC_OCA_Business_Contact_Section_2_title}
+                        </h4>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Physical_Country_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}: </span>
+                            {!v.ocaRegistration.Account__r.ShippingCountry}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Physical_Address_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}: </span>
+                            {!v.shippingStreetAddress}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Display_House_Number_External__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_House_Number_External}: </span>
+                            {!v.shippinghouseNumberExternal}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Display_House_Number_Internal__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_House_Number_Internal}: </span>
+                            {!v.shippinghouseNumberInternal}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Display_Neighborhood__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Neighborhood}: </span>
+                            {!v.shippingNeighborhoodVal}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Physical_City_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}: </span>
+                            {!v.ocaRegistration.Account__r.ShippingCity}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Physical_State_Province_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_State}: </span>
+                            {!v.ocaRegistration.Account__r.ShippingState}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Physical_Zip_Postal_Code_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}: </span>
+                            {!v.ocaRegistration.Account__r.ShippingPostalCode}
+                            <br/>
+                        </aura:if>
+                    </aura:if>
+                    <aura:if isTrue="{!equals(v.formSettings.contactSetting.Display_Business_Physical_Addr_Section__c,true)}">
+                        <h4 >
+                            {!$Label.c.GC_OCA_Business_Contact_Section_3_title}
+                        </h4>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Billing_Country_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}: </span>
+                            {!v.ocaRegistration.Account__r.Billing_Country_OCA__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Billing_Address_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}: </span>
+                            {!v.billingStreetAddress}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Display_House_Number_External__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_House_Number_External}: </span>
+                            {!v.billinghouseNumberExternal}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Display_House_Number_Internal__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_House_Number_Internal}: </span>
+                            {!v.billinghouseNumberInternal}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Display_Neighborhood__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Neighborhood}: </span>
+                            {!v.billingNeighborhoodVal}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Billing_City_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}: </span>
+                            {!v.ocaRegistration.Account__r.BillingCity}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Billing_State_Province_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_State}: </span>
+                            {!v.ocaRegistration.Account__r.BillingState}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.contactSetting.Billing_Zip_Postal_Code_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}: </span>
+                            {!v.ocaRegistration.Account__r.BillingPostalCode}
+                            <br/>
+                        </aura:if>
+                    </aura:if>
+                </p>
+                <br/>
+            </aura:if>
+            <aura:if isTrue="{!v.formSettings.appSetting.Display_Primary_Applicant__c}">
+                <p>
+                    <h3 class="slds-text-heading_small">
+                        <u>{!$Label.c.GC_OCA_Primary_Applicant_Summary_Title}</u>
+                        (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_Primary_Applicant_Summary_Title}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                    </h3>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Are_you_an_Owner__c}">
+                    <span class="fieldLabel"> {!$Label.c.GC_OCA_Field_Label_Owner}: </span><aura:if isTrue="{!v.ocaRegistration.Are_you_oca_owner__c}"> {!$Label.c.GC_OCA_YES}
+                    <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set>
+                </aura:if>
+                <br/>
+            </aura:if>
+               
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_First_Name__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_First_Name}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.FirstName}
+                        <br/>
+                    </aura:if>
+                     <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Middle_Name__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Second_Last_Name}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.Middle_Name__c}
+                        <br/>
+                    </aura:if> 
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Last_Name__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Last_Name}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.LastName}
+                        <br/>
+                    </aura:if>            
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Second_Last_Name__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Second_Last_Name}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.Second_Last_Name__c}
+                        <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Owner_Second_Last_Name__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Second_Last_Name}: </span>
+                        {!v.primeOCAOwner.Second_Last_Name__c}
+                        <br/>
+                    </aura:if>            
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Occupation__c}">
+                         <span class="fieldLabel">{!$Label.c.GC_OCA_Occupation}: </span>
+                         {!v.primeOCAOwner.Occupation__c}
+                         <br/>
+                         </aura:if>
+                         <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Gender__c}">
+                          <span class="fieldLabel">{!$Label.c.GC_OCA_Gender}: </span>
+                          {!v.primeOCAOwner.Gender__c}
+                          <br/>
+                          </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Title__c}">
+                        <aura:if isTrue="{!!v.ocaRegistration.Are_you_oca_owner__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Title}: </span>
+                            {!v.ocaRegistration.Business_Contact__r.Title}
+                            <br/>
+                        </aura:if>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Email__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Email}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.Email}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Federa_Tax_ID__c}">
+                        <aura:if isTrue="{!and(v.countryMexico == true,v.individualBusinessType == true)}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Federal_Tax_ID_Number}: </span>
+                        {!v.primeOCAOwner.Individual_Tax_Id__c}
+                        <br/>
+                       
+                    </aura:if>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Phone__c}">
+                        <aura:if isTrue="{!and(v.countryMexico == true,v.individualBusinessType == false)}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Phone}: </span>
+                        <aura:if isTrue= "{!v.ocaRegistration.Business_Contact__r.Phone}">
+                            {!v.ocaRegistration.Business_Contact__r.Phone}
+                            <aura:set attribute="else">{!v.ocaRegistration.Business_Contact__r.MobilePhone}</aura:set>
+                            <br/>
+                        </aura:if>
+                        <br/>
+                        <aura:set attribute="else">
+                            <aura:if isTrue="{!v.countryMexico == false}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Phone}: </span>
+                                <aura:if isTrue= "{!v.ocaRegistration.Business_Contact__r.Phone}">
+                                    {!v.ocaRegistration.Business_Contact__r.Phone}
+                                    <aura:set attribute="else">{!v.ocaRegistration.Business_Contact__r.MobilePhone}
+                                    </aura:set> 
+                                </aura:if> 
+                                <br/>
+                                </aura:if>        
+                        </aura:set> 
+                        </aura:if>
+                    </aura:if>
+                   
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_is_mobile_phone__c}">
+                        <aura:if isTrue="{!and(v.countryMexico == true,v.individualBusinessType == false)}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Is_MobilePhone}: </span>
+                        <aura:if isTrue="{!equals(v.primeOCAOwner.Is_this_a_mobile_phone__c, 'Yes')}"> {!$Label.c.GC_OCA_YES}
+                            <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set></aura:if>
+                            <br/> 
+                            <aura:set attribute="else">
+                                <aura:if isTrue="{!v.countryMexico == false}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Is_MobilePhone}: </span>
+                        <aura:if isTrue="{!equals(v.primeOCAOwner.Is_this_a_mobile_phone__c, 'Yes')}"> {!$Label.c.GC_OCA_YES}
+                            <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set></aura:if>
+                            <br/>
+                            </aura:if>
+                                </aura:set>   
+                            </aura:if>                  
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Fax__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Fax}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.Fax}
+                        <br/>
+                    </aura:if>
+                    <!--Added to display Prior Bankruptcy-->
+                    
+                       <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Prior_Bankruptcy__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Prior_Bankruptcy}: </span>
+                            {!v.ocaRegistration.Prior_Bankruptcy__c}
+                            <br/>
+                        </aura:if>
+                           <aura:if isTrue="{!AND(v.ocaRegistration.Are_you_oca_owner__c == true, v.formSettings.primeApplicantSetting.Display_PEP_Option__c == true)}"> 
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_PEP_Option}: </span>
+                             <aura:if isTrue="{!v.primeOCAOwner.Politically_Exposed__c == true}">
+                                Yes
+                                  <aura:set attribute="else">
+                                    No
+                                        </aura:set>
+                                </aura:if>
+                            <br/>
+                        </aura:if>
+                        <!--Added cond of mx us: 35672-->
+                        <aura:if isTrue="{!OR(v.ocaRegistration.Are_you_oca_owner__c == true, v.countryMexico == true)}">
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Tax_ID__c}">
+                            <aura:if isTrue="{!and(v.countryMexico == true,v.individualBusinessType == false)}">
+                            <!-- <span class="fieldLabel">{!v.formSettings.primeApplicantSetting.Tax_ID_Name__c}: </span> -->
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_SSN}: </span>
+                            {!v.primeOCAOwner.Social_Security_Number__c}
+                            <br/>
+                            <aura:set attribute="else">
+                                <aura:if isTrue="{!v.countryMexico == false}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_SSN}: </span>
+                                 {!v.primeOCAOwner.Social_Security_Number__c}
+                                 <br/>
+                                    </aura:if>
+                                    </aura:set>      
+                        </aura:if>            
+                        </aura:if>
+                       
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_DOB__c}">
+                            <aura:if isTrue="{!and(v.countryMexico == true,v.individualBusinessType == false)}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Date_Of_Birth}: </span>
+                            <lightning:formattedDateTime value="{!v.primeOCAOwner.Date_of_Birth__c}"/>
+                            <br/>  
+                            <aura:set attribute="else">
+                                <aura:if isTrue="{!v.countryMexico == false}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Date_Of_Birth}: </span>  
+                            <lightning:formattedDateTime value="{!v.primeOCAOwner.Date_of_Birth__c}"/>
+
+                            <br/>
+                        </aura:if> 
+                            </aura:set>    
+                        </aura:if>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!and(v.countryMexico == true,v.individualBusinessType == false)}">
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Country_of_Birth_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_Owner_Country_Of_birth}: </span>
+                            {!v.primeOCAOwner.Country_of_Birth__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.State_Of_Birth_Display__c}">
+                            <span class="fieldLabel">{!$Label.c.Gc_Owner_State_Of_birth}: </span>
+                           {!v.primeOCAOwner.State_of_Birth__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Nationality__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Nationality}: </span>
+                           {!v.primeOCAOwner.Nationality__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Politically_Exposed__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Polliticaly_Exposed}: </span>
+                           <aura:if isTrue="{!v.primeOCAOwner.Politically_Exposed__c == true}">
+                           {!$Label.c.GC_OCA_YES}
+                            <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set>                           
+                        </aura:if>
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Applicant_Serial_Number__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Serial_Number_of_Firma}: </span>
+                        <aura:if isTrue="{!v.isPrimeSerialNumber == true}">
+                           {!$Label.c.GC_OCA_NO}
+                            <aura:set attribute="else">{!$Label.c.GC_OCA_YES}</aura:set>                           
+                        </aura:if> 
+                        <br/>
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Serial_Number}: </span>
+                           {!v.primeOCAOwner.Applicant_Serial_Number__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Years_As_Owner__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Years_As_Business_Owner}: </span>
+                            {!v.primeOCAOwner.Contact__r.Years_As_Owner__c}
+                            <br/>
+                        </aura:if>
+                        </aura:if>
+                        <!-- <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Ownership_Percentage__c}">
+                            <aura:if isTrue="{!equals(v.ocaRegistration.Owner_Type__c,'Owner')}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Percentage_Of_Ownership}: </span>
+                                <lightning:formattedNumber value="{!v.primeOCAOwner.of_Ownership__c/100}" style="percent"/>
+                                <br/>
+                            </aura:if>
+                        </aura:if> -->
+    
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Driver_s_License_Number__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Driver_License_Number}:</span>
+                            {!v.primeOCAOwner.Drivers_Licence_Number__c}
+                            <br/>
+                        </aura:if>
+                    
+                            <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Ownership_Percentage__c}">
+                                <aura:if isTrue="{!v.isCatCard}">  
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Percentage_Of_Ownership}: </span>
+                                <lightning:formattedNumber value="{!v.primeOCAOwner.of_Ownership__c/100}" style="percent"/>
+                                <br/>
+    
+                                <aura:set attribute="else">
+                                    <aura:if isTrue="{!equals(v.ocaRegistration.Owner_Type__c,'Owner')}">
+                                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Percentage_Of_Ownership}: </span>
+                                        <lightning:formattedNumber value="{!v.primeOCAOwner.of_Ownership__c/100}" style="percent"/>
+                                        <br/>
+                                   </aura:if>
+                               </aura:set>
+                               </aura:if>
+                            </aura:if>
+                        
+                     
+    
+    
+                        
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Driver_s_License_State__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Driver_License_State}:</span>
+                            {!v.primeOCAOwner.Drivers_License_State__c}
+                            <br/>
+                        </aura:if>
+                        <!--<aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Driver_s_License_Number__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Driver_License_Number}:</span>
+                            {!v.primeOCAOwner.Drivers_Licence_Number__c}
+                            <br/>
+                        </aura:if>-->
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Are_you_a_Homeowner__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Are_you_Homeowner}:</span>
+                            {!v.primeOCAOwner.Are_you_a_Homeowner__c}
+                            <br/>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Annual_Income__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Individual_Annual_Income}: </span>
+                            <lightning:formattedNumber value="{!v.primeOCAOwner.Annual_Income__c}" style="currency" currencyCode="{!v.ocaRegistration.CurrencyIsoCode}"/>
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Net_Income__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Individual_Net_Income}: </span>
+                            <lightning:formattedNumber value="{!v.primeOCAOwner.Net_Income__c}" style="currency" currencyCode="{!v.ocaRegistration.CurrencyIsoCode}"/>
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Net_Worth__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Individual_Net_Worth}: </span>
+                            <lightning:formattedNumber value="{!v.primeOCAOwner.Net_Worth__c}" style="currency" currencyCode="{!v.ocaRegistration.CurrencyIsoCode}"/>
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!equals(v.formSettings.primeApplicantSetting.Display_Address_Section__c,true)}">
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Country__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}: </span>
+                            {!v.ocaRegistration.Business_Contact__r.MailingCountry}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Address__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}: </span>
+                            {!v.ocaRegistration.Business_Contact__r.MailingStreet}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_City__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}: </span>
+                            {!v.ocaRegistration.Business_Contact__r.MailingCity}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_State__c}">
+                            <!-- <span class="fieldLabel">{!v.formSettings.primeApplicantSetting.Region_Name__c}: </span> -->
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Primary_Applicant_State}: </span>
+                            {!v.ocaRegistration.Business_Contact__r.MailingState}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Postal_Code__c}">
+                            <!-- <span class="fieldLabel">{!v.formSettings.primeApplicantSetting.Postal_Code_Name__c}: </span> -->
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Primary_Applicant_ZipCode}: </span>
+                            {!v.ocaRegistration.Business_Contact__r.MailingPostalCode}
+                            <br/>
+                        </aura:if>
+                        </aura:if>
+                        <aura:if isTrue="{!equals(v.formSettings.primeApplicantSetting.Display_Have_you_resided_at_this_address__c,true)}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Primary_Applicant_PreAddress_Duration}: </span>
+                            <!-- {!v.primeOCAOwner.Have_you_resided_at_this_address_for_3__c} -->
+                              <aura:if isTrue="{!equals(v.primeOCAOwner.Have_you_resided_at_this_address_for_3__c, 'Yes')}"> {!$Label.c.GC_OCA_YES}
+                            <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set></aura:if>
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.primeOCAOwner.Have_you_resided_at_this_address_for_3__c == 'No'}">
+                            <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Previous_Home_Country__c}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Previous_Home_Country} </span>
+                                {!v.primeOCAOwner.Previous_Home_Country__c}
+                                <br/>
+                            </aura:if>
+                            <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Previous_Home_Street__c}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Previous_Home_Street} </span>
+                                {!v.primeOCAOwner.Previous_Home_Street__c}
+                                <br/>
+                            </aura:if>
+                            <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Previous_Home_City__c}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Previous_Home_City} </span>
+                                {!v.primeOCAOwner.Previous_Home_City__c}
+                                <br/>
+                            </aura:if>
+                            <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Previous_Home_State__c}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Previous_Home_State} </span>
+                                {!v.primeOCAOwner.Previous_Home_State__c}
+                                <br/>
+                            </aura:if>
+                            <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Previous_Home_Postal_Code__c}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Previous_Home_Postal_Code} </span>
+                                {!v.primeOCAOwner.Previous_Home_Postal_Code__c}
+                            </aura:if>
+                        </aura:if>
+                    </aura:if>
+                </p>
+                <br/>
+         <!--   </aura:if>
+            <aura:if isTrue="{!((v.formSettings.appSetting.Display_Co_Applicants__c) || (v.toDisplayCoApp))}">-->
+                <aura:if isTrue="{!v.countryMexico == false}">  
+            <p>
+                    <h3 class="slds-text-heading_small">
+                        {!$Label.c.GC_OCA_CoApplicants}:
+                     <!--   (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_CoApplicants}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)-->
+                        
+                    </h3>
+                    <aura:iteration items="{!v.ocaOwners}" var="coApp">
+                        <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_Co_Applicant_Type__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant}: </span> {!coApp.coAppLabel}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!and(equals(coApp.Co_Applicant_Type__c,'Co-Signer') ,equals(v.formSettings.coApplicantSetting.Display_Co_Signer_Type__c,true))}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoSigner}: </span> {!coApp.Co_Signer_Type__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!!equals(coApp.Co_Applicant_Type__c,'Business')}">
+                            <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_First_Name__c}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_First_Name}: </span> {!coApp.First_Name__c}
+                                <br/>
+                            </aura:if>
+                            <aura:if isTrue="{!v.countryMexico == true}">
+                            <aura:if isTrue="{!equals(v.formSettings.coApplicantSetting.Display_Middle_Name__c,true)}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Second_Last_Name}: </span> {!coApp.Middle_Name__c}
+                                <br/>  
+                             </aura:if>
+                            </aura:if>
+                            <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_Last_Name__c}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_Last_Name}: </span> {!coApp.Last_Name__c}
+                                <br/>
+                            </aura:if>
+                            <aura:if isTrue="{!v.countryMexico == true}">
+                            <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_Second_Last_Name__c}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_Second_Last_Name}: </span> {!coApp.Second_Last_Name__c}
+                                <br/>
+                            </aura:if>
+                           </aura:if>
+                            <aura:set attribute="else">
+                                <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_Business_Name__c}">
+                                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_Business_Name}: </span> {!coApp.Business_Name__c}
+                                    <br/>
+                                </aura:if>
+                            </aura:set>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_Email__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_Email}: </span> {!coApp.Business_Email__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!and(equals(v.formSettings.coApplicantSetting.Display_CoOwnership_Percentage__c,true), equals(coApp.Co_Applicant_Type__c,'Individual'))}">
+                            <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_Email__c}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_Ownership_Pct}: </span> 
+                                <lightning:formattedNumber value="{!coApp.of_Ownership__c/100}" style="percent"/>
+                                <br/>
+                            </aura:if>
+                        </aura:if>
+                     
+                        <br/>
+                    </aura:iteration>
+                </p>
+                </aura:if>
+
+                <!-- <br/> -->
+            </aura:if>
+                <br/>
+                <aura:if isTrue="{!v.isCatCard}">
+                    <aura:if isTrue="{!v.countryMexico == true}">
+                        <!-- <h3 class="slds-text-heading_small">
+                            <u>{!$Label.c.GC_OCA_Field_Label_Owner}</u>
+                            (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_Primary_Applicant_Summary_Title}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                            
+                        </h3> -->
+                        
+                        <!-- <aura:iteration items="{!v.ownersMex}" var="owner" indexVar="index">
+                            <aura:if isTrue="{!owner.Related_Party_Type__c != 'Primary'}"> -->
+                                <!--Added for mx-->
+                                 <!--{!$Label.c.GC_OCA_Field_Label_Owner}&nbsp;{!index + 1}
+                            <br/>
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_First_Name}: </span> {!owner.Contact__r.FirstName}
+                            <br/>
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Second_Last_Name}: </span> {!owner.Contact__r.Middle_Name__c}
+                            <br/>
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_Last_Name}: </span> {!owner.Contact__r.LastName}
+                            <br/>
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Second_Last_Name}: </span> {!owner.Second_Last_Name__c}
+                            <br/>
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Federal_Tax_ID_Number}: </span> {!owner.Individual_Tax_Id__c}
+                            <br/>
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Percentage_Of_Ownership}: </span> {!owner.of_Ownership__c}
+                            <br/> 
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Polliticaly_Exposed}: </span>
+                            <aura:if isTrue="{!owner.Politically_Exposed__c == true}">
+                           {!$Label.c.GC_OCA_YES}
+                            <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set>                           
+                        </aura:if> 
+                            <br/>
+                            <br/>
+                            </aura:if>
+                        </aura:iteration>  
+                         -->
+                        <!-- <h3 class="slds-text-heading_small">
+                            Added for mx
+                            <u>{!$Label.c.GC_OCA_realProptext}</u>
+                             </h3>
+                        
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_First_Name}: </span>{!v.realPropreitator.Contact__r.FirstName}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Last_Name}: </span>{!v.realPropreitator.Contact__r.LastName}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Second_Last_Name}: </span>{!v.realPropreitator.Second_Last_Name__c}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Nationality}: </span>{!v.realPropreitator.Nationality__c}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_Owner_Country_Of_birth}: </span>{!v.realPropreitator.Country_of_Birth__c}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.Gc_Owner_State_Of_birth}: </span>{!v.realPropreitator.State_of_Birth__c}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_National_ID}: </span>{!v.realPropreitator.National_ID_Passport__c}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Gender}: </span>{!v.realPropreitator.Gender__c}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Phone}: </span>{!v.realPropreitator.Contact__r.Phone}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}: </span>{!v.realPropreitator.Contact__r.MailingCountry}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}: </span>{!v.realPropreitator.Contact__r.MailingCity}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}: </span>{!v.realPropreitatorMailing.street}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_House_Number_External}: </span>{!v.realPropreitatorMailing.houseNumberExternal}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_House_Number_Internal}: </span>{!v.realPropreitatorMailing.houseNumberInternal}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Neighborhood}: </span>{!v.realPropreitatorMailing.neighborhood}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Primary_Applicant_State}: </span>{!v.realPropreitator.Contact__r.MailingState}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Primary_Applicant_ZipCode}: </span>{!v.realPropreitator.Contact__r.MailingPostalCode}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Polliticaly_Exposed}: </span>
+                        <aura:if isTrue="{!v.realPropreitator.Politically_Exposed__c == true}">
+                            {!$Label.c.GC_OCA_YES}
+                             <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set>                           
+                         </aura:if> 
+                        <br/>
+                        <br/>-->
+                        
+                        <aura:if isTrue="{!v.resourceProvider != null}">
+                        <h3 class="slds-text-heading_small">
+                         <!--Added for mx-->
+                            <u>{!$Label.c.GC_OCA_ResourceProvider}</u>
+                              </h3>
+                        
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_First_Name}: </span>{!v.resourceProvider.Contact__r.FirstName}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Second_Last_Name}: </span>{!v.resourceProvider.Contact__r.Middle_Name__c}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Last_Name}: </span>{!v.resourceProvider.Contact__r.LastName}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Second_Last_Name}: </span>{!v.resourceProvider.Second_Last_Name__c}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Nationality}: </span>{!v.resourceProvider.Nationality__c}
+                        <br/>
+                        <!--span class="fieldLabel">{!$Label.c.GC_Owner_Country_Of_birth}: </span>{!v.resourceProviderValues.Country_of_Birth__c}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.Gc_Owner_State_Of_birth}: </span>{!v.resourceProviderValues.State_of_Birth__c}
+                        <br/-->
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Federal_Tax_ID_Number}: </span>{!v.resourceProvider.Individual_Tax_Id__c}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_National_ID}: </span>{!v.resourceProvider.National_ID_Passport__c}
+                        <br/>
+                        <!--span class="fieldLabel">{!$Label.c.GC_OCA_Gender}: </span>{!v.resourceProvider.Gender__c}
+                        <br/-->
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Occupation}: </span>{!v.resourceProvider.Occupation__c}
+                        <br/>
+                        <!--span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Email}: </span>{!v.resourceProvider.Contact__r.Email}
+                        <br/-->
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Date_Of_Birth}: </span>{!v.resourceProvider.Date_of_Birth__c}
+                        <br/>
+                        <!--span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Phone}: </span>{!v.resourceProvider.Contact__r.Phone}
+                        <br/-->
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}: </span>{!v.resourceProvider.Contact__r.MailingCountry}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}: </span>{!v.resourceProvider.Contact__r.MailingCity}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}: </span>{!v.resourceProviderValues.street}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_House_Number_External}: </span>{!v.resourceProviderValues.houseNumberExternal}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_House_Number_Internal}: </span>{!v.resourceProviderValues.houseNumberInternal}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Neighborhood}: </span>{!v.resourceProviderValues.neighborhood}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Primary_Applicant_State}: </span>{!v.resourceProvider.Contact__r.MailingState}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Primary_Applicant_ZipCode}: </span>{!v.resourceProvider.Contact__r.MailingPostalCode}
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Polliticaly_Exposed}: </span>
+                        <aura:if isTrue="{!v.resourceProvider.Politically_Exposed__c == true}">
+                           {!$Label.c.GC_OCA_YES}
+                            <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set>                           
+                        </aura:if> 
+                        <br/> 
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Serial_Number_of_Firma}: </span>
+                        <aura:if isTrue="{!v.isSerialNumber == true}">
+                           {!$Label.c.GC_OCA_NO}
+                            <aura:set attribute="else">{!$Label.c.GC_OCA_YES}</aura:set>                           
+                        </aura:if> 
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Serial_Number}: </span>{!v.resourceProvider.Applicant_Serial_Number__c}
+                        <br/>
+                        <br/>
+                        </aura:if>
+                    </aura:if>
+                </aura:if>
+                &nbsp;
+            <aura:if isTrue="{!v.formSettings.appSetting.Display_Models__c}">
+                <p>
+                    <aura:if isTrue="{!!v.isCatCard}">
+                        <h3 class="slds-text-heading_small">
+                            <u>{!$Label.c.GC_OCA_Equipment_Title}</u>
+                            (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_Equipment_Title}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                        </h3>
+                        <aura:if isTrue="{!v.formSettings.modelSetting.Display_Family__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Model_Family_Label}: </span> {!v.ocaRegistration.familyLabel}<br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.modelSetting.Display_Model__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Model_Name_Label}: </span> {!v.ocaRegistration.Product__r.Name}<br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.modelSetting.Display_Price__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Model_Price_Label}: </span> <lightning:formattedNumber value="{!v.ocaRegistration.Product_Price__c}" style="currency" currencyCode="{!v.ocaRegistration.CurrencyIsoCode}"/> ({!v.ocaRegistration.CurrencyIsoCode})<br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.modelSetting.Display_Used_New__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Used_or_New} : </span> {!v.ocaRegistration.usedNewLabel}<br/> 
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.modelSetting.Display_Machine_Operator__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Lable_Machine_Operator} : </span> {!v.ocaRegistration.Machine_Operator__c}       
+                        </aura:if>  
+    
+                        <aura:set attribute="else">
+                            <h3 class="slds-text-heading_small">
+                                <u>{!$Label.c.GC_OCA_FINANCING_TITLE}</u>
+                                (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_FINANCING_TITLE}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                            </h3>
+                            
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Model_requestingcreditlimitof}: </span> 
+                            <lightning:formattedNumber value="{!v.ocaRegistration.Credit_Amount__c}"
+                            style="currency"
+                            currencyCode="{!v.ocaRegistration.CurrencyIsoCode}"
+                            currencyDisplayAs="code"/>
+                            <br/>
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Reason_for_Cat_Card}: </span> {!v.ocaRegistration.reasonforcatcardLabel} 
+                            <br/>
+                            <aura:if isTrue="{!v.countryMexico == false}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Model_Cat_Card_Promo_Code}: </span> {!v.ocaRegistration.Cat_Card_Promo_Code__c} 
+                            <br/>
+                        </aura:if>
+                            <!--aura:if isTrue="{!v.countryMexico == true}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Rental_Rebuild}: </span>  
+                            <lightning:formattedNumber value="{!v.ocaRegistration.Rental_Rebuild_Repair_Price__c}" style="currency" currencyCode="{!v.ocaRegistration.CurrencyIsoCode}" currencyDisplayAs="code"/>
+                            <br/>
+                                </aura:if-->
+                            
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Model_Additional_Auth_User_Name}: </span> {!v.ocaRegistration.Additional_Authorized_User_Name__c}
+                            <br/>
+                            <aura:if isTrue="{!v.countryMexico == true}">
+                                <aura:if isTrue="{!(v.ocaRegistration.Need_more_Authorized_Users__c == 'Yes')}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_Need_More_Authorized_User}: </span> {!$Label.c.GC_OCA_YES}
+                                <br/> 
+                                <aura:set attribute="else">
+                                    <span class="fieldLabel">{!$Label.c.GC_OCA_Need_More_Authorized_User}: </span> {!$Label.c.GC_OCA_NO} 
+                                    <br/>   
+                                    </aura:set>  
+                                </aura:if>
+                                <aura:if isTrue="{!(v.ocaRegistration.Need_more_Authorized_Users__c == 'Yes')}">
+                                    <span class="fieldLabel">{!$Label.c.GC_OCA_Additional_Authorized_User_Name2}: </span> {!v.ocaRegistration.Additional_Authorized_User_Name_2__c} 
+                                  <br/> 
+                                    </aura:if>
+                                </aura:if>
+                      <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Dealership_Contact}: </span><aura:if isTrue="{!v.ocaRegistration.Dealer_Contact__c}"> {!$Label.c.GC_OCA_YES}
+                    <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set></aura:if><br/>
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Preferred_Dealership}: </span>{!v.ocaRegistration.Dealer__c}  
+                    <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingStreet != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingStreet}</aura:if>
+                    <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingCity != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingCity}</aura:if>
+                    <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingState != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingState}</aura:if>
+                    <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingCountry != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingCountry}</aura:if>
+                    <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingPostalCode != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingPostalCode}</aura:if>
+                    <br/>
+                    <aura:if isTrue="{!v.countryMexico == false}">
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact}:</span> {!v.ocaRegistration.Dealer_Salesperson__c}<br/>       
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_DealerCustomerNumber}:</span> {!v.ocaRegistration.Account__r.DCN__c}
+                    </aura:if>
+                        </aura:set>
+                    </aura:if>                    	
+                </p>
+                <br/>
+            </aura:if>
+        </div>
+        <!-- Retail Display review section  -->
+        <aura:set attribute="else">
+        <aura:if isTrue="{!v.formSettings.appSetting.Display_Preliminary_Questions__c}">
+            <p>
+                <h3 class="slds-text-heading_small">
+                    <u>{!$Label.c.GC_OCA_Preliminary_Questions_Title}</u> 
+                    (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_Preliminary_Questions_Title}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                </h3>
+                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Business_Type}: </span>{!v.ocaRegistration.businessTypeLabel}<br/>
+                <span class="fieldLabel"> {!$Label.c.GC_OCA_Field_Label_Owner}: </span><aura:if isTrue="{!v.ocaRegistration.Are_you_oca_owner__c}"> {!$Label.c.GC_OCA_YES}
+                <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set></aura:if><br/>
+                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Dealership_Contact}: </span><aura:if isTrue="{!v.ocaRegistration.Dealer_Contact__c}"> {!$Label.c.GC_OCA_YES}
+                <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set></aura:if><br/>
+                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Preferred_Dealership}: </span>{!v.ocaRegistration.Dealer__c} 
+                <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingStreet != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingStreet}</aura:if>
+                <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingCity != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingCity}</aura:if>
+                <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingState != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingState}</aura:if>
+                <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingCountry != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingCountry}</aura:if>
+                <aura:if isTrue="{!v.ocaRegistration.Opportunity__r.Dealer__r.BillingPostalCode != null}">, {!v.ocaRegistration.Dealer_Name__r.BillingPostalCode}</aura:if>
+                <br/>
+                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact}:</span> {!v.ocaRegistration.Dealer_Salesperson__c}<br/>
+          
+          
+             
+                <aura:if isTrue="{!v.formSettings.prelimSetting.Display_DCN__c}">
+                <span class="fieldLabel">{!$Label.c.GC_OCA_DealerCustomerNumber}:</span> {!v.ocaRegistration.Account__r.DCN__c}
+                </aura:if>
+            </p>
+            <br/>
+        </aura:if>
+        <aura:if isTrue="{!v.formSettings.appSetting.Display_Models__c}">
+            <p>
+                <aura:if isTrue="{!!v.isCatCard}">
+                    <h3 class="slds-text-heading_small">
+                        <u>{!$Label.c.GC_OCA_Equipment_Title}</u>
+                        (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_Equipment_Title}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                    </h3>
+                    <aura:if isTrue="{!v.formSettings.modelSetting.Display_Family__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Model_Family_Label}: </span> {!v.ocaRegistration.familyLabel}<br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.modelSetting.Display_Model__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Model_Name_Label}: </span> {!v.ocaRegistration.Product__r.Name}<br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.modelSetting.Display_Price__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Model_Price_Label}: </span> <lightning:formattedNumber value="{!v.ocaRegistration.Product_Price__c}" style="currency" currencyCode="{!v.ocaRegistration.CurrencyIsoCode}"/> ({!v.ocaRegistration.CurrencyIsoCode})<br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.modelSetting.Display_Used_New__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Used_or_New} : </span> {!v.ocaRegistration.usedNewLabel}<br/> 
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.modelSetting.Display_Machine_Operator__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Lable_Machine_Operator} : </span> {!v.ocaRegistration.Machine_Operator__c}       
+                    </aura:if>  
+
+                    <aura:set attribute="else">
+                        <h3 class="slds-text-heading_small">
+                            <u>{!$Label.c.GC_OCA_FINANCING_TITLE}</u>
+                            (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_FINANCING_TITLE}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                        </h3>
+                        
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Model_requestingcreditlimitof} </span> 
+                        <lightning:formattedNumber value="{!v.ocaRegistration.Credit_Amount__c}"
+                        style="currency"
+                        currencyCode="{!v.ocaRegistration.CurrencyIsoCode}"
+                        currencyDisplayAs="code"/>
+                        <br/>
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Reason_for_Cat_Card}: </span> {!v.ocaRegistration.reasonforcatcardLabel} 
+                        <br/>
+                        <!--  ${!
+                            if(v.ocaRegistration.Credit_Amount__c > 1000, (v.ocaRegistration.Credit_Amount__c/1000) + 'k', v.ocaRegistration.Credit_Amount__c)
+                        }<br/> -->
+                        
+                     <!--   <span class="fieldLabel">{!$Label.c.GC_OCA_Model_Billing_Preference}: </span> {!v.ocaRegistration.billingPrefLabel}<br/>-->
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Model_Additional_Auth_User_Name}: </span> {!v.ocaRegistration.Additional_Authorized_User_Name__c}
+                        <br/>
+                     
+
+                    </aura:set>
+                </aura:if>                    	
+            </p>
+            <br/>
+        </aura:if>
+        <aura:if isTrue="{!v.formSettings.appSetting.Display_Primary_Applicant__c}">
+            <p>
+                <h3 class="slds-text-heading_small">
+                    <u>{!$Label.c.GC_OCA_Primary_Applicant_Summary_Title}</u>
+                    (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_Primary_Applicant_Summary_Title}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                </h3>
+                <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_First_Name__c}">
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_First_Name}: </span>
+                    {!v.ocaRegistration.Business_Contact__r.FirstName}
+                    <br/>
+                </aura:if>
+                 <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Middle_Name__c}">
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Second_Last_Name}: </span>
+                    {!v.ocaRegistration.Business_Contact__r.Middle_Name__c}
+                    <br/>
+                </aura:if> 
+                <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Last_Name__c}">
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Last_Name}: </span>
+                    {!v.ocaRegistration.Business_Contact__r.LastName}
+                    <br/>
+                </aura:if>            
+                <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Second_Last_Name__c}">
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Second_Last_Name}: </span>
+                    {!v.ocaRegistration.Business_Contact__r.Second_Last_Name__c}
+                    <br/>
+                </aura:if>            
+                <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Title__c}">
+                    <aura:if isTrue="{!!v.ocaRegistration.Are_you_oca_owner__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Title}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.Title}
+                        <br/>
+                    </aura:if>
+                </aura:if>
+                <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Email__c}">
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Email}: </span>
+                    {!v.ocaRegistration.Business_Contact__r.Email}
+                    <br/>
+                </aura:if>
+                <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Phone__c}">
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Phone}: </span>
+                    <aura:if isTrue= "{!v.ocaRegistration.Business_Contact__r.Phone}">
+                        {!v.ocaRegistration.Business_Contact__r.Phone}
+                        <aura:set attribute="else">{!v.ocaRegistration.Business_Contact__r.MobilePhone}</aura:set>
+                    </aura:if>
+                    <br/>
+                </aura:if>
+                <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_is_mobile_phone__c}">
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Is_MobilePhone}: </span>
+                    <aura:if isTrue="{!equals(v.primeOCAOwner.Is_this_a_mobile_phone__c, 'Yes')}"> {!$Label.c.GC_OCA_YES}
+                        <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set></aura:if>
+                    <br/>
+                </aura:if>
+                <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Fax__c}">
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Fax}: </span>
+                    {!v.ocaRegistration.Business_Contact__r.Fax}
+                    <br/>
+                </aura:if>
+                <aura:if isTrue="{!equals(v.ocaRegistration.Are_you_oca_owner__c, true)}">
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Tax_ID__c}">
+                        <!-- <span class="fieldLabel">{!v.formSettings.primeApplicantSetting.Tax_ID_Name__c}: </span> -->
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_SSN}: </span>
+                        {!v.primeOCAOwner.Social_Security_Number__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_DOB__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Date_Of_Birth}: </span>
+                        <lightning:formattedDateTime value="{!v.primeOCAOwner.Date_of_Birth__c}"/>
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Years_As_Owner__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Years_As_Business_Owner}: </span>
+                        {!v.primeOCAOwner.Contact__r.Years_As_Owner__c}
+                        <br/>
+                    </aura:if>
+                    <!-- <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Ownership_Percentage__c}">
+                        <aura:if isTrue="{!equals(v.ocaRegistration.Owner_Type__c,'Owner')}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Percentage_Of_Ownership}: </span>
+                            <lightning:formattedNumber value="{!v.primeOCAOwner.of_Ownership__c/100}" style="percent"/>
+                            <br/>
+                        </aura:if>
+                    </aura:if> -->
+
+                     
+                
+						<aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Ownership_Percentage__c}">
+                            <aura:if isTrue="{!v.isCatCard}">  
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Percentage_Of_Ownership}: </span>
+                            <lightning:formattedNumber value="{!v.primeOCAOwner.of_Ownership__c/100}" style="percent"/>
+                            <br/>
+
+					        <aura:set attribute="else">
+								<aura:if isTrue="{!equals(v.ocaRegistration.Owner_Type__c,'Owner')}">
+								    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Percentage_Of_Ownership}: </span>
+								    <lightning:formattedNumber value="{!v.primeOCAOwner.of_Ownership__c/100}" style="percent"/>
+								    <br/>
+						       </aura:if>
+                           </aura:set>
+                           </aura:if>
+                        </aura:if>
+
+
+                    
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Driver_s_License_State__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Driver_License_State}:</span>
+                        {!v.primeOCAOwner.Drivers_License_State__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Driver_s_License_Number__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Driver_License_Number}:</span>
+                        {!v.primeOCAOwner.Drivers_Licence_Number__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Are_you_a_Homeowner__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Are_you_Homeowner}:</span>
+                        {!v.primeOCAOwner.Are_you_a_Homeowner__c}
+                        <br/>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Annual_Income__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Individual_Annual_Income}: </span>
+                        <lightning:formattedNumber value="{!v.primeOCAOwner.Annual_Income__c}" style="currency" currencyCode="{!v.ocaRegistration.CurrencyIsoCode}"/>
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Net_Income__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Individual_Net_Income}: </span>
+                        <lightning:formattedNumber value="{!v.primeOCAOwner.Net_Income__c}" style="currency" currencyCode="{!v.ocaRegistration.CurrencyIsoCode}"/>
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Net_Worth__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Individual_Net_Worth}: </span>
+                        <lightning:formattedNumber value="{!v.primeOCAOwner.Net_Worth__c}" style="currency" currencyCode="{!v.ocaRegistration.CurrencyIsoCode}"/>
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Country__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.MailingCountry}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Address__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.MailingStreet}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_City__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.MailingCity}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_State__c}">
+                        <!-- <span class="fieldLabel">{!v.formSettings.primeApplicantSetting.Region_Name__c}: </span> -->
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Primary_Applicant_State}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.MailingState}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Postal_Code__c}">
+                        <!-- <span class="fieldLabel">{!v.formSettings.primeApplicantSetting.Postal_Code_Name__c}: </span> -->
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Primary_Applicant_ZipCode}: </span>
+                        {!v.ocaRegistration.Business_Contact__r.MailingPostalCode}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!equals(v.formSettings.primeApplicantSetting.Display_Have_you_resided_at_this_address__c,true)}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Primary_Applicant_PreAddress_Duration}: </span>
+                        <!-- {!v.primeOCAOwner.Have_you_resided_at_this_address_for_3__c} -->
+                          <aura:if isTrue="{!equals(v.primeOCAOwner.Have_you_resided_at_this_address_for_3__c, 'Yes')}"> {!$Label.c.GC_OCA_YES}
+                        <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set></aura:if>
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.primeOCAOwner.Have_you_resided_at_this_address_for_3__c == 'No'}">
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Previous_Home_Country__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Previous_Home_Country} </span>
+                            {!v.primeOCAOwner.Previous_Home_Country__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Previous_Home_Street__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Previous_Home_Street} </span>
+                            {!v.primeOCAOwner.Previous_Home_Street__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Previous_Home_City__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Previous_Home_City} </span>
+                            {!v.primeOCAOwner.Previous_Home_City__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Previous_Home_State__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Previous_Home_State} </span>
+                            {!v.primeOCAOwner.Previous_Home_State__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.primeApplicantSetting.Display_Previous_Home_Postal_Code__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Previous_Home_Postal_Code} </span>
+                            {!v.primeOCAOwner.Previous_Home_Postal_Code__c}
+                        </aura:if>
+                    </aura:if>
+                </aura:if>
+            </p>
+            <br/>
+        </aura:if>
+        <aura:if isTrue="{!(v.formSettings.appSetting.Display_Business_Contact__c)}">
+            <p>
+                <h3 class="slds-text-heading_small">
+                    <u>{!$Label.c.GC_OCA_Business_Contact_Title}</u>
+                    (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_Business_Contact_Title}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                </h3>
+                <aura:if isTrue="{!equals(v.formSettings.contactSetting.Display_Business_Physical_Addr_Section__c,true)}">
+                    <h4 >
+                        {!$Label.c.GC_OCA_Business_Contact_Section_2_title}
+                    </h4>
+                    <aura:if isTrue="{!v.formSettings.contactSetting.Physical_Country_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}: </span>
+                        {!v.ocaRegistration.Account__r.ShippingCountry}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.contactSetting.Physical_Address_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}: </span>
+                        {!v.ocaRegistration.Account__r.ShippingStreet}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.contactSetting.Physical_City_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}: </span>
+                        {!v.ocaRegistration.Account__r.ShippingCity}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.contactSetting.Physical_State_Province_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_State}: </span>
+                        {!v.ocaRegistration.Account__r.ShippingState}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.contactSetting.Physical_Zip_Postal_Code_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}: </span>
+                        {!v.ocaRegistration.Account__r.ShippingPostalCode}
+                        <br/>
+                    </aura:if>
+                </aura:if>
+                <aura:if isTrue="{!equals(v.formSettings.contactSetting.Display_Business_Physical_Addr_Section__c,true)}">
+                    <h4 >
+                        {!$Label.c.GC_OCA_Business_Contact_Section_3_title}
+                    </h4>
+                    <aura:if isTrue="{!v.formSettings.contactSetting.Billing_Country_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Country}: </span>
+                        {!v.ocaRegistration.Account__r.Billing_Country_OCA__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.contactSetting.Billing_Address_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Street}: </span>
+                        {!v.ocaRegistration.Account__r.BillingStreet}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.contactSetting.Billing_City_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_City}: </span>
+                        {!v.ocaRegistration.Account__r.BillingCity}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.contactSetting.Billing_State_Province_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_State}: </span>
+                        {!v.ocaRegistration.Account__r.BillingState}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.contactSetting.Billing_Zip_Postal_Code_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Contact_Mailing_Postal_Code}: </span>
+                        {!v.ocaRegistration.Account__r.BillingPostalCode}
+                        <br/>
+                    </aura:if>
+                </aura:if>
+            </p>
+            <br/>
+        </aura:if>
+        <aura:if isTrue="{!v.formSettings.appSetting.Display_Business_Background__c}">
+            <p>
+                <h3 class="slds-text-heading_small">
+                    <u>{!$Label.c.GC_OCA_Business_Information_Title}</u>
+                    (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_Business_Information_Title}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                </h3>
+                <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Business_Information_Section__c}">
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Business_Name__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Business_Name}: </span>
+                        {!v.ocaRegistration.Account__r.Name}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Doing_Business_As__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Doing_Business_As}: </span>
+                        {!v.ocaRegistration.Account__r.Cust_DBA__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Business_Description__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Business_Description}: </span>
+                        {!v.ocaRegistration.Account__r.Description}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Industry_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Industry}: </span>
+                        {!v.ocaRegistration.Account__r.OCA_Industry__c}
+                        <br/>
+                    </aura:if>
+                    <!-- for phone-->
+
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Phone__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_CA_Field_Label_Phone}: </span>
+                        {!v.ocaRegistration.Business_Phone__c}
+                        <br/>
+                    </aura:if> 
+
+                <!-- for phone end-->
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Business_Start_Date_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Business_Start_Date}: </span>
+                        <lightning:formattedDateTime value="{!v.ocaRegistration.Account__r.Cust_Business_Start_Date__c}"/>
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Country_of_Incorporation_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Corporate_Jurisdiction}: </span>
+                        {!v.ocaRegistration.Account__r.Country_of_incorporation__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.State_Incorporated_Display__c}">
+                        <span class="fieldLabel">{!v.formSettings.backgroundSetting.State_Incorporated_Name__c}: </span>
+                        {!v.ocaRegistration.Account__r.State_Incorporated__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Federal_Tax_ID_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Federal_Tax_ID_Number}: </span>
+                        {!v.ocaRegistration.Federal_Tax_ID_Number__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_POW__c}">
+                        <aura:if isTrue="{!v.ocaRegistration.isJointApp__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_POW}: </span>
+                            <aura:if isTrue="{!v.ocaRegistration.PO_Required__c}">{!$Label.c.GC_OCA_YES}
+                                <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set>
+                            </aura:if>                    
+                            <br/>
+                        </aura:if>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Display_Invoice__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Invoice}: </span>
+                        <aura:if isTrue="{!v.ocaRegistration.Invoice_Requested__c}">{!$Label.c.GC_OCA_YES}
+                            <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set>
+                        </aura:if>
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Total_Net_Asset_position_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Total_Net_Asset_position}: </span>
+                        {!v.ocaRegistration.Total_Net_Asset_Position__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Number_of_Employees_display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Number_Of_Employees}: </span>
+                        {!v.ocaRegistration.Number_of_Employees__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Total_Revenues_Turnover_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Total_Revenues_Turnover}: </span>
+                        {!v.ocaRegistration.Total_Revenues_Turnover__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.ACN_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_ACN_Number}: </span>
+                        {!v.ocaRegistration.ACN__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Work_on_Hand_Amount_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_WORK_on_Hand_Amount}: </span>
+                        {!v.ocaRegistration.Work_on_Hand_Amount__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Work_on_Hand_Amount_Information_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Work_on_Hand_information}: </span>
+                        {!v.ocaRegistration.Work_On_Hand_Information__c}
+                        <br/>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Sales_Tax_Exempt_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Sales_Tax_Exempt}: </span>
+                        <aura:if isTrue="{!v.ocaRegistration.Sales_Tax_Exempt__c}">{!$Label.c.GC_OCA_YES}
+                            <aura:set attribute="else">{!$Label.c.GC_OCA_NO}</aura:set>
+                        </aura:if>
+                        <br/>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!v.formSettings.backgroundSetting.Prior_Bankruptcy_Display__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Prior_Bankruptcy}: </span>
+                        {!v.ocaRegistration.Prior_Bankruptcy__c}
+                        <br/>
+                    </aura:if>  
+                    
+                    
+
+                </aura:if>
+            </p>
+            <br/>
+        </aura:if>
+        <aura:if isTrue="{!(v.formSettings.appSetting.Display_Co_Applicants__c)}">
+   
+            <p>
+                <h3 class="slds-text-heading_small">
+                    <u>{!$Label.c.GC_OCA_CoApplicants}</u>
+                    (<a href="javascript:void(0)" id="{!$Label.c.GC_OCA_CoApplicants}" onclick="{!c.jumpToSection}" >{!$Label.c.GC_OCA_Review_Edit}</a>)
+                    
+                </h3>
+                <aura:iteration items="{!v.ocaOwners}" var="coApp">
+                    <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_Co_Applicant_Type__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant}: </span> {!coApp.coAppLabel}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!and(equals(coApp.Co_Applicant_Type__c,'Co-Signer') ,equals(v.formSettings.coApplicantSetting.Display_Co_Signer_Type__c,true))}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoSigner}: </span> {!coApp.Co_Signer_Type__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!!equals(coApp.Co_Applicant_Type__c,'Business')}">
+                        <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_First_Name__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_First_Name}: </span> {!coApp.First_Name__c}
+                            <br/>
+                        </aura:if>
+                        <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_Last_Name__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_Last_Name}: </span> {!coApp.Last_Name__c}
+                            <br/>
+                        </aura:if>
+                        <aura:set attribute="else">
+                            <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_Business_Name__c}">
+                                <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_Business_Name}: </span> {!coApp.Business_Name__c}
+                                <br/>
+                            </aura:if>
+                        </aura:set>
+                    </aura:if>
+                    <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_Email__c}">
+                        <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_Email}: </span> {!coApp.Business_Email__c}
+                        <br/>
+                    </aura:if>
+                    <aura:if isTrue="{!and(equals(v.formSettings.coApplicantSetting.Display_CoOwnership_Percentage__c,true), equals(coApp.Co_Applicant_Type__c,'Individual'))}">
+                        <aura:if isTrue="{!v.formSettings.coApplicantSetting.Display_Email__c}">
+                            <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_CoApplicant_Ownership_Pct}: </span> 
+                            <lightning:formattedNumber value="{!coApp.of_Ownership__c/100}" style="percent"/>
+                            <br/>
+                        </aura:if>
+                    </aura:if>
+                    <!-- <aura:if isTrue="{!and(equals(v.formSettings.coApplicantSetting.Display_Driver_s_License_State__c,true), equals(coApp.Co_Applicant_Type__c,'Individual'))}">
+                    <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Driver_License_State}: </span>
+                    {!coApp.Drivers_License_State__c}
+                    <br/>
+                </aura:if>
+                <aura:if isTrue="{!and(equals(v.formSettings.coApplicantSetting.Display_Driver_s_License_Number__c,true), equals(coApp.Co_Applicant_Type__c,'Individual'))}">
+                 <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Driver_License_Number}: </span>
+                    {!coApp.Drivers_Licence_Number__c}
+                    <br/>
+                </aura:if>
+                <aura:if isTrue="{!and(equals(v.formSettings.coApplicantSetting.Display_Are_you_a_Homeowner__c,true), equals(coApp.Co_Applicant_Type__c,'Individual'))}">
+                 <span class="fieldLabel">{!$Label.c.GC_OCA_Field_Label_Are_you_Homeowner}: </span>
+                    {!coApp.Are_you_a_Homeowner__c}
+                    <br/>
+                </aura:if> -->
+                    <br/>
+                </aura:iteration>
+            </p>
+            <!-- <br/> -->
+        </aura:if>
+       </aura:set>
+     </aura:if>
+    </div>
+    <!-- <br/> -->
+    <aura:if isTrue="{!equals(v.isCatCard, false)}">
+    <lightning:input type="checkbox" checked="{!v.isConfirmed}" onchange="{!c.setConfirmed}" label="{!$Label.c.GC_OCA_Field_Label_Review_Confirmed}" aura:id="isConfirm" required="true" class="slds-m-top_medium"/>
+    </aura:if>
+    <hr/>
+    <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+      <aura:if isTrue="{!equals(v.isCatCard, false)}">
+  
+        <div class="slds-grid slds-wrap slds-m-top_medium">
+            <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                
+                <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}" 
+                                  variant="brand-outline"
+                                  disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.saveAndExit}"
+                                  class="slds-m-top_medium"/>
+                <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot }"
+                                  disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                                  class="slds-m-top_medium"/>
+                <lightning:button label="{!v.nextSectionLabel}"
+                                  variant="brand"
+                                  onclick="{!c.nextSection}" 
+                                  class="slds-m-top_medium"                                     
+                                  disabled="{!equals(v.DisableNextSection, true)}"/>
+            </div>
+        </div>
+    </aura:if>
+    </aura:if>
+    <aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+        <!--Added to hide buttons-->
+       <aura:if isTrue="{!equals(v.isCatCard, false)}">
+  
+        <div class="slds-grid slds-wrap slds-footer-wrap slds-grid--align-space
+                    slds-grid_align-center slds-m-top_medium" role="group">
+            
+            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}"
+                                  variant="brand-outline"
+                                  disabled="{!equals(v.ocaRegistration.Account__c, null)}" 
+                                  onclick="{!c.saveAndExit}"
+                                  class="slds-max-small-size_1-of-1 slds-small-size_1-of-2 "
+                                  />
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                                  disabled="{!equals(v.ocaRegistration.Account__c, null)}" 
+                                  onclick="{!c.gotoPrevious}" variant= "neutral"
+                                  class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" 
+                                  />
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!v.nextSectionLabel}"
+                                  variant="brand"
+                                  onclick="{!c.nextSection}"
+                                  class="slds-max-small-size_1-of-1 slds-small-size_1-of-2"
+                                  disabled="{!equals(v.DisableNextSection, true)}"
+                                  />
+            </div>
+            
+            
+        </div>
+</aura:if>
+    </aura:if>
+
+</aura:component>

@@ -1,0 +1,77 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    9/6/18
+ - @group 
+ -
+ - @description Conversion of TA_VF_CountryDealerList.page
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 9/6/18     dbacher          US554
+ -->
+<aura:component description="LEX_TA_CountryDealerList" controller="LEX_CountryDealerList" access="global"
+                implements="force:hasRecordId,flexipage:availableForRecordHome">
+
+	<aura:attribute name="isSpinner" type="Boolean" default="false" access="private"/>
+	<aura:attribute name="countryList" type="List" access="private"/>
+	<aura:attribute name="countrySelect" type="String" default="null" access="private"/>
+	<aura:attribute name="accountList" type="List" default="[]" access="private"/>
+	<aura:attribute name="accountColumns" type="List" default="[]" access="private"/>
+	<aura:attribute name="accountSelect" type="List" default="[]" access="private"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+	<aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+
+	<aura:if isTrue="{!v.isSpinner}">
+		<lightning:spinner variant="brand" size="large" alternativeText="Please Wait. Processing..."/>
+	</aura:if>
+
+	<lightning:notificationsLibrary aura:id="notifLib"/>
+
+	<div class="slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_medium slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+
+		<div class="slds-align_absolute-center">
+			<lightning:button title="Add Dealers" label="Add Dealers" variant="brand" onclick="{!c.onSaveDealers}"/>
+		</div>
+
+		<hr class="slds-m-vertical_small"/>
+
+		<lightning:layout multipleRows="true">
+			<lightning:layoutItem padding="around-small" size="12">
+				<div class="slds-form-element">
+					<label class="slds-form-element__label" for="countrySelectList">Country</label>
+					<div class="slds-form-element__control">
+						<ui:inputSelect multiple="true" class="multiple" aura:id="countrySelectList" change="{!c.onCountrySelectChange}">
+							<aura:iteration items="{!v.countryList}" var="item">
+								<ui:inputSelectOption text="{!item.value}" label="{!item.label}"/>
+							</aura:iteration>
+						</ui:inputSelect>
+					</div>
+				</div>
+			</lightning:layoutItem>
+
+			<lightning:layoutItem padding="around-small" size="12">
+				<span>Showing {!v.accountList.length} Dealers. Maximum 1000 dealers can be displayed.</span>
+				<lightning:datatable
+						aura:id="accountTable"
+						class="slds-max-medium-table_stacked-horizontal"
+						data="{! v.accountList }"
+						columns="{! v.accountColumns }"
+						keyField="Id"
+						hideCheckboxColumn="false"
+						onrowselection="{! c.handleRowSelection }"
+				/>
+			</lightning:layoutItem>
+		</lightning:layout>
+
+		<hr class="slds-m-vertical_small"/>
+
+		<div class="slds-align_absolute-center">
+			<lightning:button title="Add Dealers" label="Add Dealers" variant="brand" onclick="{!c.onSaveDealers}"/>
+		</div>
+
+	</div>
+</aura:component>

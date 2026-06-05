@@ -1,0 +1,158 @@
+<!--
+  @description       : 
+  @author            : 
+  @last modified on  : 03-28-2024
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    
+    <div class="container">
+      <div class="full-width-header slds-p-around_medium">
+        <p>{label.GC_INS_LossHistory}</p>
+      </div>
+      <br />
+      <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-radio-group 
+                    name="sustaineddamage" 
+                    label={label.GC_INS_Sustained_Damage}
+                    options={sustainedDamageOption} 
+                    value={setSustainedDamage}
+                    onchange={handleSustainedInput}
+                    class=""
+                    required
+                ></lightning-radio-group>
+
+                <div if:true={showLoss}>
+                    <div class="slds-grid slds-gutters slds-wrap">
+                        <div class="slds-col slds-size_1-of-1">
+                            <p>{label.GC_INS_Information_on_losses}</p>
+                        </div>  
+                    </div>                   
+                    <br />
+                    <template if:true={lossRecords} for:each={lossRecords} for:item="record" for:index="i">
+                        <div key={record.Id} >
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <div class="slds-col slds-size_2-of-3">
+                                   <p class="slds-text-heading_small" style="margin-bottom: 16px;">Loss #{record.displayIndex}</p>
+                                </div>  
+                                <div class="slds-col slds-size_1-of-3 slds-text-align_right" >
+                                    <lightning-button-icon icon-name="action:delete"  alternative-text="Delete" title="Delete" class="slds-icon_large slds-icon-text-error" data-id={record.Id} onclick={handleDeleteLossRecord}></lightning-button-icon>
+                                </div> 
+                            </div>
+
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <lightning-input 
+                                        label= {label.GC_INS_Date_of_Loss}
+                                        name="lossDateHistory"
+                                        type="date"
+                                        placeholder={label.GC_INS_Date_of_Loss}
+                                        value={record.LossofDate}
+                                        required
+                                        data-id={record.Id}
+                                        class="addressInfo required-data"
+                                        onchange={updateRecord}
+                                        message-when-bad-input=""
+                                        
+                                    ></lightning-input>
+                                </div>
+
+                                <div class="slds-col slds-size_1-of-3">
+                                    <lightning-input 
+                                        label= {label.GC_INS_Amount_of_Loss}
+                                        name="lossAmountHistory"
+                                        type="number"
+                                        formatter="currency"
+                                        step="0.01"
+                                        data-id={record.Id}
+                                        placeholder={label.GC_INS_Amount_of_Loss}
+                                        value={record.LossofAmount} 
+                                        onchange={updateRecord}
+                                        required
+                            
+                                        message-when-bad-input="Please enter a numeric value only"
+                                    ></lightning-input>
+                                </div>
+
+                                <div class="slds-col slds-size_1-of-3">
+                                    <lightning-input 
+                                        label= {label.GC_INS_Equipment_Involved}
+                                        name="lossEquipmentInvolved"
+                                        type="text"
+                                        data-id={record.Id}
+                                        placeholder={label.GC_INS_Equipment_Involved}
+                                        value={record.LossEquipment}
+                                        onchange={updateRecord}
+                                        required
+                                    
+                                        message-when-bad-input=""
+                                    ></lightning-input>
+                                </div>
+                                
+                            </div>
+                
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-radio-group 
+                                        name={record.Id}
+                                        data-id={record.Id}
+                                        label={label.GC_INS_Cause_of_Loss}
+                                        options={causeofLossOption} 
+                                        value={record.CauseofLoss} 
+                                        onchange={updateRecord}
+                                        
+                                        type="radio"
+                                        required
+                                    ></lightning-radio-group>    
+                                </div>
+                            </div>
+
+                            <div if:true={record.showcauseoflosssummary} class="slds-grid slds-gutters slds-wrap">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input 
+                                        label={label.GC_INS_Cause_of_Loss_Summary}
+                                        name="causeoflosssummary"
+                                        type="text"
+                                        placeholder={label.GC_INS_Cause_of_Loss_Summary}
+                                        value={record.CauseofLossSummary}
+                                        required
+                                        data-id={record.Id}
+                                        onchange={updateRecord}
+                                        message-when-bad-input=""
+                                    ></lightning-input>    
+                                </div>
+                            </div>
+
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-input 
+                                        label={label.GC_INS_Future_Loss_Prevention}
+                                        name="futurelossprevention"
+                                        type="text"
+                                        placeholder={label.GC_INS_Future_Loss_Prevention}
+                                        value={record.FutureLossPrevention}
+                                        required
+                                        data-id={record.Id}
+                                        onchange={updateRecord}
+                                        message-when-bad-input=""
+                                    ></lightning-input>
+                                </div>  
+                            </div>
+                        </div>
+                    </template> 
+
+                    <div class="slds-grid slds-gutters slds-wrap">
+                        <div class="slds-col slds-size_1-of-1" >
+                            <p>
+                                <span class="add-contact-button" onclick={handleAddLossRecord}>+</span>
+                                <span class="add-contact-subtext">{label.GC_INS_Add_Additional_Equipment}</span>
+                            </p>
+                            <!-- <lightning-button label={label.GC_INS_Add_Additional_Equipment} class="custom-button slds-m-top_medium" slot="actions" variant="brand" icon-name="utility:add" onclick={handleAddLossRecord}></lightning-button> -->
+                        </div> 
+                    </div>        
+                </div>
+            </div>
+      </div> 
+    </div>
+</template>

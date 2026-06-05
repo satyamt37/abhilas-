@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Update Master Customer ID and Sharing Flag (Migrated from Event Update Sharing Flag from Account workflow rule)</description>
+    <environments>Default</environments>
+    <interviewLabel>Event Update Sharing Flag from Account {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Event Update Sharing Flag from Account</label>
+    <migratedFromWorkflowRuleName>Event Update Sharing Flag from Account</migratedFromWorkflowRuleName>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Update Master Customer Id and sharing flag fields on the Event record</description>
+        <name>UpdateEventFields</name>
+        <label>UpdateEventFields</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>SF2SF_MST_ID__c</field>
+            <value>
+                <elementReference>$Record.Account.SF2SF_MST_ID__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>SHARING_FLAG__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>UpdateEventFields</targetReference>
+        </connector>
+        <filterFormula>{!$Record.Account.SHARING_FLAG__c}</filterFormula>
+        <object>Event</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

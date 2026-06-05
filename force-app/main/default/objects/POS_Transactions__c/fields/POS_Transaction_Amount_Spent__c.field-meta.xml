@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>POS_Transaction_Amount_Spent__c</fullName>
+    <label>POS Transaction Amount Spent</label>
+    <summarizedField>POS_Transaction_Details__c.Tender_Amount__c</summarizedField>
+    <summaryFilterItems>
+        <field>POS_Transaction_Details__c.Transaction_Status__c</field>
+        <operation>equals</operation>
+        <value>Open Auth, Approved</value>
+    </summaryFilterItems>
+    <summaryForeignKey>POS_Transaction_Details__c.POS_Transaction_Number__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

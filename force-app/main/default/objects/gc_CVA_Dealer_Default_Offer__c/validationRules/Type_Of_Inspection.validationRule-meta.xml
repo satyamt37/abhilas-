@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type_Of_Inspection</fullName>
+    <active>true</active>
+    <description>When PM Description is &apos;Inspection Only&apos; the Type of Inspection cannot be &apos;No Inspections Included&apos;</description>
+    <errorConditionFormula>AND( ISPICKVAL(PM_Description__c, &apos;Inspection Only&apos;) ,
+
+ ISPICKVAL(Type_of_Inspection__c, &apos;No Inspections Included&apos;) )</errorConditionFormula>
+    <errorMessage>When PM Description is &apos;Inspection Only&apos; the Type of Inspection cannot be &apos;No Inspections Included&apos;</errorMessage>
+</ValidationRule>

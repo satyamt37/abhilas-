@@ -1,0 +1,406 @@
+<template>
+ <template if:true={trxmodal}> 
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container modalContainer">
+            <div class="slds-modal__header headerSec slds-p-around_none">
+                <div class="slds-p-around_xxx-small"></div>
+            </div>
+            <div class="slds-modal__content slds-p-around_x-large" id="modal-content-id-1">
+                <div class="spinnerStyle">
+                    <template if:false={loaded}>
+                        <lightning-spinner alternative-text="Loading"></lightning-spinner>
+                    </template>
+                </div>
+                <template if:true={loaded}>
+                <div class="slds-grid slds-gutters slds-var-m-bottom_medium">
+                    <div class="slds-col slds-size_2-of-3">
+                        <span>
+                            <h1>
+                                <b>{labels.POS_TransactionDetails} {trxDetailNumber}</b>
+                            </h1>
+                        </span>
+                    </div>
+                    <div class="slds-col slds-size_1-of-3">
+                        <span>
+                            <template if:true={isReceiptHide}>
+                                <lightning-button variant="brand-outline" label={labels.POS_Receipt} title={labels.POS_Receipt} icon-name="utility:chevrondown" icon-position="right" onclick={handleReceipt} class="slds-var-m-left_x-small slds-float_right btnReceipt" disabled></lightning-button>
+                            </template>
+                            <template if:false={isReceiptHide}>
+                               <div class="dropdown">
+                               <!-- <div> -->
+                                    <lightning-button variant="brand-outline" label={labels.POS_Receipt} title={labels.POS_Receipt} icon-name="utility:chevrondown" icon-position="right" onclick={handleReceipt} class="slds-var-m-left_x-small slds-float_right btnReceipt"></lightning-button>
+                                    <template if:true={receiptdrpDwnFlag}>
+                                       <div class="dropdown-content" data-id="receiptdrpDwnFlag">
+                                       <div style="display: inline-block; margin-right: 38px; cursor: pointer;">
+                                       <img src={imagesIcon.Print_Icon} style="width: 20px; margin-right: 20px;">
+                                       <span  onclick={handlePrint}>{labels.GC_POS_Print}</span>
+                                       </div>
+                                       <hr style="margin:7px;">
+                                       <div style="display: inline-block; margin-right: 38px; cursor: pointer;">
+                                       <img src={imagesIcon.Envelope_Icon} style="width: 20px; margin-right: 20px;">
+                                       <span onclick={handleEmailOpen}>{labels.GC_POS_email}</span>
+                                       </div>
+                                       </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </span>
+                    </div>
+                </div>
+                <div class="slds-grid slds-gutters slds-var-m-top_small slds-var-m-bottom_small">
+                    <div class="slds-col slds-size_1-of-2">
+                        <span>
+                            <h3 class="fieldFormat1">{labels.POS_CorpAccount}</h3>
+                        </span>
+                        <b>{corpAccount}</b>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <span class={badgeStyle}><span class={badgeIcon}></span>{badgeValue}</span>
+                    </div>
+                </div>
+                <div class="slds-grid slds-gutters slds-var-m-top_small slds-var-m-bottom_small">
+                    <div class="slds-col slds-size_1-of-2">
+                        <span>
+                            <h3 class="fieldFormat1">{labels.POS_Location}</h3>
+                        </span>
+                        <b>{location}</b>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <span>
+                            <div class="slds-grid slds-gutters">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <span>
+                                        <h3 class="fieldFormat1">{labels.POS_TransactionDate}</h3>
+                                    </span>
+                                    <!-- <b><lightning-formatted-date-time value={transactionDate}></lightning-formatted-date-time></b> -->
+                                    <b style="white-space: pre-line;">{formattedTrxDate}</b>
+
+                                </div>
+                                <div if:true={showAuthExpiration} class="slds-col slds-size_1-of-2">
+                                    <span>
+                                        <h3 class="fieldFormat1">{labels.POS_AuthExpiration}</h3>
+                                    </span>
+                                    <b><lightning-formatted-date-time value={authExpiration}></lightning-formatted-date-time></b>
+                                </div>
+                            </div>
+                        </span>
+                    </div>
+                </div>
+                <div class="slds-grid slds-gutters slds-var-m-top_small">
+                    <div class="slds-col slds-size_1-of-2">
+                        <span>
+                            <h3 class="fieldFormat1">{labels.POS_IndivAccount}</h3>
+                        </span>
+                        <b>{indivAccount}</b>
+                    </div>
+                    <div if:true={showSubAccount} class="slds-col slds-size_1-of-2">
+                        <span><h3 class="fieldFormat1">{labels.POS_SubAccount}</h3></span>
+                        <b>{subAccount}</b>
+                    </div>
+                </div>
+                <hr class="separator">
+                <template if:true={isEditable}>
+                    <div class="slds-grid slds-gutters slds-var-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2 relative">
+                            <span><span class="requiredVal">*</span>{labels.POS_Amount}</span>
+                            <div class={isoBoxStyle}>{valCurrencyCode}</div>
+                            <lightning-input class={amountFieldStyle} value={valAmount}  variant="label-hidden" type="number" label={labels.POS_Amount} name="amount" onfocus={handleIsoBox} onchange={handleChange} onfocusout={handleChange} step=".01"></lightning-input>
+                            <!-- <lightning-input class="slds-input slds-p-left_none inputStyle" variant="label-hidden" type="number" formatter="currency" label={labels.POS_Amount} name="amount" onchange={handleChange} onfocusout={handleChange} step=".01"></lightning-input> -->
+                            <template if:true={requiredFlagA}>
+                                <span class="requiredVal">Complete this field.</span>
+                            </template>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <span><span class="requiredVal">*</span>{labels.POS_InvoiceNumber}</span>
+                            <lightning-input class="slds-input slds-p-left_none inputStyle" value={valInvoiceNumber} variant="label-hidden" type="text"  label={labels.POS_InvoiceNumber} name="invoicenumber" onchange={handleChange} onfocusout={handleChange} max-length="80"></lightning-input>
+                            <template if:true={requiredFlagIN}>
+                                <span class="requiredVal">Complete this field.</span>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-gutters slds-var-m-top_small slds-var-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <!-- <span><span class="requiredVal">*</span>{labels.POS_InvoiceType}</span>
+                            <lightning-combobox
+                                class="comboStyle"
+                                name="transactiontype"
+                                value={valInvoiceType}
+                                options={invoiceTypeOptions}
+                                onchange={handleChange} ></lightning-combobox>
+                                <template if:true={requiredFlagTT}>
+                                    <span class="requiredVal">Complete this field.</span>
+                                </template> --> 
+
+                                <span>{labels.POS_PONumber}</span>
+                                <lightning-input class="slds-input slds-p-left_none inputStyle" value={valPoNumber} variant="label-hidden" type="text"  label={labels.POS_PONumber} name="ponumber" onchange={handleChange} onfocusout={handleChange} max-length="80"></lightning-input>
+                                
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <!-- START: Modified under 47294, now this field is not required -->
+                             <div if:false={posNewTransactionView1Enabled}>
+                                <span>{labels.POS_DealerCustomerNumber}</span>
+                                <lightning-input class="slds-input slds-p-left_none inputStyle" value={valDealerCustomerNumber} variant="label-hidden" type="text"  label={labels.POS_DealerCustomerNumber} name="dealercustomernumber" onchange={handleChange} onfocusout={handleChange} max-length="80"></lightning-input>
+                             </div>
+                             <div if:true={posNewTransactionView1Enabled}>
+                                <span><span class="requiredVal">*</span>{labels.POS_DealerCustomerNumber}</span>
+                                <lightning-input class="slds-input slds-p-left_none inputStyle" value={valDealerCustomerNumber} variant="label-hidden" type="text"  label={labels.POS_DealerCustomerNumber} name="dealercustomernumber" onchange={handleChange} onfocusout={handleChange} max-length="80"></lightning-input>
+                                <template if:true={requiredFlagDCN}>
+                                    <span class="requiredVal">Complete this field.</span>
+                                </template>
+                             </div>
+                            
+
+                            <!-- DR -->
+                            <!-- <span>{labels.POS_DealerCustomerNumber}</span>
+                            <lightning-input class="slds-input slds-p-left_none inputStyle" value={valDealerCustomerNumber} variant="label-hidden" type="text"  label={labels.POS_DealerCustomerNumber} name="dealercustomernumber" onchange={handleChange} onfocusout={handleChange}></lightning-input> -->
+                           <!-- DR -->
+                            <!-- END: Modified under 47294 -->
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_2-of-4">
+                            <!-- START: Modified under 47294, now this field is not required -->
+                            <!-- <span><span class="requiredVal">*</span>{labels.POS_PONumber}</span>
+                            <span><lightning-input class="slds-input slds-p-left_none inputStyle" value={valPoNumber} variant="label-hidden" type="text"  label={labels.POS_PONumber} name="ponumber" onchange={handleChange} onfocusout={handleChange}></lightning-input></span>
+                            <template if:true={requiredFlagPON}>
+                                <span class="requiredVal">Complete this field.</span>
+                            </template> -->
+
+
+                            <!-- <span>{labels.POS_PONumber}</span>
+                            <lightning-input class="slds-input slds-p-left_none inputStyle" value={valPoNumber} variant="label-hidden" type="text"  label={labels.POS_PONumber} name="ponumber" onchange={handleChange} onfocusout={handleChange}></lightning-input> -->
+                           
+                           
+                            <!-- END: Modified under 47294 -->
+
+                            <span><h3>{labels.POS_InvoiceType}</h3></span>
+                            <b><lightning-formatted-text value={valInvoiceType1} ></lightning-formatted-text></b>
+                        </div>
+                    </div>
+                </template>
+                <template if:false={isEditable}>
+                    <div class="slds-grid slds-gutters slds-var-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <!--32613 Shows Original Amount only When Return button clicked-->
+                            <template lwc:if={showOriginalAmountLabel}><!--45080 updated condition to show Original Amount for Sale type Trx when Return button clicked OR For Return type Trx-->
+                                <span><h3 class="fieldFormat1">{labels.GC_CA_OriginalAmount}</h3></span>
+                            </template>
+                            <template lwc:else>
+                             <span><h3 class="fieldFormat1">{labels.POS_Amount}</h3></span>
+
+                            </template>
+                            <!--32613 Changes Ends-->
+                            <b><lightning-formatted-number value={valAmount} format-style="currency" currency-code={valCurrencyCode} currency-display-as="code"></lightning-formatted-number></b>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <!--32613 Shows Original Invoice Number only When Return button clicked-->
+                            <template lwc:if={showOriginalInvoiceNumberLabel}><!--45080 updated condition to show Original Invoice Number for Sale type Trx when Return button clicked OR For Return type Trx-->
+                                <span><h3 class="fieldFormat1">{labels.GC_POS_Original_Invoice_Number}</h3></span>
+                            </template>
+                            <template lwc:else>
+                                <span><h3 class="fieldFormat1">{labels.POS_InvoiceNumber}</h3></span>
+                            </template>
+                            <!--32613 Changes Ends-->
+                            <div class="slds-truncate" style="max-width:100%;" title={valDealerCustomerNumber}>
+                                <b><lightning-formatted-text value={valInvoiceNumber} ></lightning-formatted-text></b>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-gutters slds-var-m-top_small slds-var-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <!-- <span><h3 class="fieldFormat1">{labels.POS_InvoiceType}</h3></span>
+                            <b><lightning-formatted-text value={valInvoiceType1} ></lightning-formatted-text></b> -->
+                            <span><h3 class="fieldFormat1">{labels.POS_PONumber}</h3></span>
+                            <div class="slds-truncate" style="max-width:100%;" title={valPoNumber}>
+                                <b><lightning-formatted-text value={valPoNumber}></lightning-formatted-text></b>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <span><h3 class="fieldFormat1">{labels.POS_DealerCustomerNumber}</h3></span>
+                            <div class="slds-truncate" style="max-width:100%;" title={valDealerCustomerNumber}>
+                                <b><lightning-formatted-text value={valDealerCustomerNumber} ></lightning-formatted-text></b>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_2-of-4">
+                            <span><h3 class="fieldFormat1">{labels.POS_InvoiceType}</h3></span>
+                            <b><lightning-formatted-text value={valInvoiceType1} ></lightning-formatted-text></b>
+                            <!-- <span><h3 class="fieldFormat1">{labels.POS_PONumber}</h3></span>
+                            <b><lightning-formatted-text value={valPoNumber} ></lightning-formatted-text></b> -->
+                        </div>
+                    </div>
+                </template>
+                <!--45080 shows credit invoices amount, credit invoice number as editable fields ONLY for Return Type Transaction with Batch status as Pending Capture.-->
+                <template if:true={isRetunTypeTransactionEditable}><!--45080 Credit Invoice Amount, Credit Invoice Number are Editable.-->
+                    <hr class="separator">
+                    <div class="slds-grid slds-gutters slds-var-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2 relative">
+                            <span><span class="requiredVal">*</span>{labels.GC_POS_Credit_Invoice_Amount}</span>
+                            <div data-id="creditInvoiceAmountCode" class="isoCodeBoxHide">{valCurrencyCode}</div>
+                            <lightning-input data-id="creditInvoiceAmount" class="slds-input slds-p-left_none inputStyle" value={valCreditInvoiceAmount}  variant="label-hidden" type="number" label={labels.GC_POS_Credit_Invoice_Amount} name="creditInvoiceAmount" onchange={handleReturnChange} onfocus={hideCreditInvoiceAmountCurrencyCode} onfocusout={handleReturnChange} step="0.01" message-when-step-mismatch=" "></lightning-input> <!--US-91107 prevent browser default step up mismatch message to allow custom error-->
+                             <template if:true={invalidDecimalDigits}>
+                                <span class="requiredVal">{labels.GC_POS_InvalidIncrementError}</span>
+                            </template>
+                            <template if:true={requiredFlagCreditInvoiceAmount}>
+                                <span class="requiredVal">{labels.CPC_POS_RequierdFieldMsg}</span>
+                            </template>
+                            <template if:true={invalidCreditInvoiceAmount}>
+                                <span class="requiredVal">{labels.GC_POS_Invalid_Credit_Invoice_Amount}</span>
+                            </template>
+                            <template if:true={errorCreditInvoiceAmount}>
+                                <span class="requiredVal">{labels.GC_POS_Return_Amount_Error}</span>
+                            </template>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <span><span class="requiredVal">*</span>{labels.CPC_POS_CreditInvoiceNumber}</span>
+                            <lightning-input class="slds-input slds-p-left_none inputStyle" value={valCreditInvoiceNumber} variant="label-hidden" type="text"  label={labels.CPC_POS_CreditInvoiceNumber} name="crediInvoiceNumber" onchange={handleReturnChange} onfocusout={handleReturnChange}></lightning-input>
+                            <template if:true={requiredFlagCreditInvoiceNumber}>
+                                <span class="requiredVal">{labels.CPC_POS_RequierdFieldMsg}</span>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-gutters slds-var-m-top_small slds-var-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2" if:true={showAmountEligibleForReturn}>
+                            <b>
+                                {valCurrencyCode}&nbsp;
+                                <lightning-formatted-number value={valAmountSpent} minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number>
+                            </b>
+                            &nbsp;<span>{labels.GC_POS_Eligible_for_Return}</span>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:true={isRetunTypeTransactionReadOnly}><!--45080 Credit Invoice Amount, Credit Invoice Number are Read Only.-->
+                    <hr class="separator">
+                    <div class="slds-grid slds-gutters slds-var-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <span><h3 class="fieldFormat1">{labels.GC_POS_Credit_Invoice_Amount}</h3></span>
+                            <b><lightning-formatted-number value={valCreditInvoiceAmount} format-style="currency" currency-code={valCurrencyCode} currency-display-as="code"></lightning-formatted-number></b>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <span><h3 class="fieldFormat1">{labels.CPC_POS_CreditInvoiceNumber}</h3></span>
+                            <b><lightning-formatted-text value={valCreditInvoiceNumber} ></lightning-formatted-text></b>
+                        </div>
+                    </div>
+                </template>
+                <!--45080 Changes Ends-->
+                <hr class="separator">
+                <div class="slds-grid slds-gutters">
+                    <div class="slds-col slds-size_1-of-2">
+                        <span>
+                            <h3 class="fieldFormat1">{labels.POS_CreatedBy}</h3>
+                        </span>
+                        <b>{createdBy}</b>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <span>
+                            <h3 class="fieldFormat1">{labels.POS_TransactionType}</h3>
+                        </span>
+                        <!-- <b>{transactionType}</b><br> -->
+                        <b>{trxTypeValue}</b><br> 
+                        <!--US 50716 : Added translated value of transaction Type -->
+                        <template if:true={showOffer}>
+                            <p>{valFinancingOffer}</p>
+                        </template>
+                    </div>
+                </div>
+                <!--32613 Shows Process A Return Section When Return Button is Clikced-->
+                <template if:true = {isSubmitReturn}><!--45080 in SIT it is showing processAReturn but correct property is isSubmitReturn-->
+                    <hr class="separator">
+                    <b><span><h3 class="fieldFormat1 slds-var-m-bottom_small">{labels.GC_POS_Process_Return}</h3></span></b>
+                    <div class="slds-grid slds-gutters slds-var-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2 relative">
+                            <span><span class="requiredVal">*</span>{labels.GC_POS_Credit_Invoice_Amount}</span>
+                            <template if:false={creditAmountReadOnly}>
+                            <div data-id="creditInvoiceAmountCode" class="isoCodeBoxHide">{valCurrencyCode}</div>
+                            <lightning-input data-id="creditInvoiceAmount" class="slds-input slds-p-left_none inputStyle" value={valCreditInvoiceAmount}  variant="label-hidden" type="number" label={labels.GC_POS_Credit_Invoice_Amount} name="creditInvoiceAmount" onchange={handleReturnChange} onfocus={hideCreditInvoiceAmountCurrencyCode} onfocusout={handleReturnChange} step="0.01" message-when-step-mismatch=" "></lightning-input> <!--US-91107 prevent browser default step up mismatch message to allow custom error-->
+                            </template>
+                            <template if:true={creditAmountReadOnly}>
+                   <div class="slds-form-element__control slds-border_bottom slds-p-vertical_xx-small">
+                       <lightning-formatted-number 
+                        value={valAmountSpent} 
+                        format-style="currency" 
+                        currency-code={valCurrencyCode} 
+                        currency-display-as="code">
+                      </lightning-formatted-number>
+                    </div>
+             </template>
+                            <template if:true={invalidDecimalDigits}>
+                                <span class="requiredVal">{labels.GC_POS_InvalidIncrementError}</span>
+                            </template>
+                            <template if:true={requiredFlagCreditInvoiceAmount}>
+                                <span class="requiredVal">{labels.CPC_POS_RequierdFieldMsg}</span>
+                            </template>
+                            <template if:true={invalidCreditInvoiceAmount}>
+                                <span class="requiredVal">{labels.GC_POS_Invalid_Credit_Invoice_Amount}</span>
+                            </template>
+                            <template if:true={errorCreditInvoiceAmount}>
+                                <span class="requiredVal">{labels.GC_POS_Return_Amount_Error}</span>
+                            </template>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <span><span class="requiredVal">*</span>{labels.CPC_POS_CreditInvoiceNumber}</span>
+                            <lightning-input class="slds-input slds-p-left_none inputStyle" value={valCreditInvoiceNumber} variant="label-hidden" type="text"  label={labels.CPC_POS_CreditInvoiceNumber} name="crediInvoiceNumber" onchange={handleReturnChange} onfocusout={handleReturnChange}></lightning-input>
+                            <template if:true={requiredFlagCreditInvoiceNumber}>
+                                <span class="requiredVal">{labels.CPC_POS_RequierdFieldMsg}</span>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-gutters slds-var-m-top_small slds-var-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <b>
+                                {valCurrencyCode}&nbsp;
+                                <lightning-formatted-number value={valAmountSpent} minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number>
+                            </b>
+                            &nbsp;<span>{labels.GC_POS_Eligible_for_Return}</span>
+                        </div>
+                    </div>
+                </template>
+                <!--32613 Changes Ends-->
+                <hr class="separator">
+                <div class="slds-grid slds-gutters">
+                    <div class="slds-col slds-size_1-of-3">
+                        <span>
+                            <lightning-button variant="brand-outline" label={labels.POS_Close} title={labels.POS_Close} onclick={handleClose} class="slds-var-m-left_x-small"></lightning-button>
+                        </span>
+                    </div>
+                    <div class="slds-col slds-size_2-of-3">
+                        <span>
+                            <lightning-button variant="brand" label={labels.POS_Capture} title={labels.POS_Capture} onclick={handleCapture} class={btnCapture}></lightning-button>
+                            <lightning-button variant="brand" label={labels.POS_ReCapture} title={labels.POS_ReCapture} onclick={handleReCapture} class={btnReCapture} disabled={disableSubmitReturnButton}></lightning-button>
+                            <lightning-button variant="neutral" label={labels.POS_ReAuthorize} title={labels.POS_ReAuthorize} onclick={handleReAuth} class={btnReAuthorize}></lightning-button>
+                            <lightning-button variant="neutral" label={labels.POS_Clone} title={labels.POS_Clone} onclick={handleClone} class={btnClone}></lightning-button>
+                            <!--32613 Added handleReturn method, disable logic for Return Button-->
+                            <template lwc:if={isSubmitReturn}>
+                                <lightning-button variant="neutral" label={labels.GC_POS_Submit_Return} title={labels.GC_POS_Submit_Return} onclick={handleSubmitReturn} class={btnReturn} disabled={disableSubmitReturnButton}></lightning-button>
+                            </template>
+                            <template lwc:else>
+                                <lightning-button variant="neutral" label={labels.POS_Return} title={labels.POS_Return} onclick={handleReturn} class={btnReturn}></lightning-button>
+                            </template>
+                            <lightning-button variant="destructive" label={labels.POS_Void} title={labels.POS_Void} onclick={handleVoid} class={btnVoid}></lightning-button>
+                        </span>
+                    </div>
+                </div>
+                </template>
+            </div>
+            <div class="slds-modal__footer footerSec slds-p-around_none">
+                <div class="slds-p-around_xxx-small"></div>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>  
+<!--us -  32611 starts -->
+<template if:true={processsTransactionModal}>
+    <!-- 45075 added modal value id to show red declined-->
+    <c-gc-_-p-o-s-_-process-transaction-modal
+     oncancelevent={cancelevent}
+     showbanner={nobanner}
+     is-voided={isVoided}
+     modalvalueid={trxdetailid} >
+    </c-gc-_-p-o-s-_-process-transaction-modal>
+
+</template>
+<!--us -  32611 ends-->
+</template>

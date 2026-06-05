@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Code_Data_Validation</fullName>
+    <active>true</active>
+    <description>Validate that Dealer Code matches with substring before &quot;|&quot; inDCN External ID.</description>
+    <errorConditionFormula>NOT(CONTAINS( RR_DCN_External_ID__c ,(RR_Dealer_Code__c &amp; &quot;|&quot;)))</errorConditionFormula>
+    <errorMessage>Dealer code should be same as it is in DCN External ID.</errorMessage>
+</ValidationRule>

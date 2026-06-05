@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>New_Competitor_Added</fullName>
+        <ccEmails>Jill.Krummel@cat.com</ccEmails>
+        <ccEmails>Anjalina.Crow@cat.com</ccEmails>
+        <description>New Competitor Added</description>
+        <protected>false</protected>
+        <senderType>CurrentUser</senderType>
+        <template>Competitor/New_Competitor_II</template>
+    </alerts>
+    <alerts>
+        <fullName>Strategic_Competitor_Alert</fullName>
+        <ccEmails>james.mullinax@cat.com</ccEmails>
+        <ccEmails>heather.brandt@cat.com</ccEmails>
+        <description>Strategic Competitor Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Alert_Recipient_2__c</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <field>Alert_Recipient_3__c</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <field>Alert_Recipient__c</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <field>LastModifiedById</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Competitor/Strategic_Competitor</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Reset_Strategic_Competitor_Field</fullName>
+        <description>Resets the strategic competitor flag so that a user can trigger the email again.</description>
+        <field>Strategic_Competitor__c</field>
+        <literalValue>0</literalValue>
+        <name>Reset Strategic Competitor Field</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Last_Triggered_Date</fullName>
+        <description>Updated the last triggered date field to signify when the alert was last triggered for a specific Competing Opportunity.</description>
+        <field>Last_Alert_Triggered__c</field>
+        <formula>NOW()</formula>
+        <name>Update Last Triggered Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Email Unlisted Competitors</fullName>
+        <actions>
+            <name>New_Competitor_Added</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <description>Will send an email to distribution list when sales person adds a competitor that was not listed in accounts under an opportunity</description>
+        <formula>IF(ISBLANK ( Competitor_Name_Not_Listed__c ) , false, true)</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Strategic Competitor</fullName>
+        <actions>
+            <name>Strategic_Competitor_Alert</name>
+            <type>Alert</type>
+        </actions>
+        <actions>
+            <name>Reset_Strategic_Competitor_Field</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Last_Triggered_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Competing_Opportunities__c.Strategic_Competitor__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

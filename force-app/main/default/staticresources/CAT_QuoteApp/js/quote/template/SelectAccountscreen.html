@@ -1,0 +1,717 @@
+<div class="height35"></div>
+<div class="cat-finQuote">
+  <div class="cat-selectAccount">
+    <div class="alert alert-info"><%-bundle.lblaccountdesc%></div>
+  <div id="selorcreateacct" >
+    <section>
+      <div class="h1"><%-bundle.lblselect%></div>
+      <ul class="nav nav-tabs nav-justified" id="selectActTab">
+        <li id="selectAccountTab" class="active"><a data-toggle="tab" href="#selectAccount" class="selTabHeightChange" ><%-bundle.lblexisting%></a></li>
+        <li id="createNewAccount" ><a data-toggle="tab" href="#creatAccount" class="selTabHeightChange"><%-bundle.lblcreatenewAcc%></a></li>
+      </ul>
+      <div class="tab-content accountscreentabcontent">
+        <div id="selectAccount" class="tab-pane fade in active" >
+          <div class="col-sm-12 col-md-12 cat-search cat-sa-position">
+            <form class="navbar-form" role="search" method="get" id="search-form" name="search-form">
+              <div class="input-group">
+                <div class="input-group-btn">
+                  <button type="submit" class="btn btn-default" id="filterQuery"><span class="glyphicon glyphicon-search"></span></button>
+                </div>
+                <input type="text" class="form-control" id="query" name="query" value="">
+              </div>
+            </form>
+          </div>
+          <div class="list-group margin-btm65">
+            <div class="col-sm-12 col-md-12 cat-sa-position ">
+           <%if(model!=null){%>
+			<%_.each(model.accounts,function(item,key) { %>
+				<%if(key%2!==0){%>
+					<a href="#" class="list-group-item listItemColor" id="selectedAccount" param=<%-item.id%> <span class="list-group-item-heading"><%-item.AccountName__c%> <b><%-bundle.lbladdress%></b> <%-item.Address__c%></span> </a>
+				<%}else{%>
+					<a href="#" class="list-group-item " id="selectedAccount" param=<%-item.id%> <span class="list-group-item-heading"><%-item.AccountName__c%> <b><%-bundle.lbladdress%></b> <%-item.Address__c%></span> </a>
+			<% }}); if(model.accounts.length==0){ %>
+				<div class="h6">
+						<br><%-commonbundle.noresultfound%>
+					</div>
+			<%}}%>
+			</div>
+          </div>
+        </div>
+        <div id="creatAccount" class="tab-pane fade " style="height:85%;">
+          <form class="form-horizontal cat-formControl" role="form" novalidate id="frmCrtAcct">
+            <div class="panel panel-primary">
+              <div class="panel-heading clearfix">
+                <div class="panel-title pull-left"><%-bundle.lblcustomer%></div>
+              </div>
+              <%if(sessionInfo.role!=="CATInternalUser"){%>
+	              <div class="form-group">
+	                <div class="controls">
+	                  <div class="input-group">
+	                    <label class="control-label input-group-addon"><%-bundle.lbldealer%></label>
+	                    <span class="pull-right padding12" ><strong><%-sessionInfo.dealersList[0].DealerName__c%></strong></span>
+	                  </div>
+	                </div>
+	              </div>
+              <%}%>
+              <div class="form-group" id="divCustomerName">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblcustomername%>*</label>
+                    <input type="text" class="form-control " value="" name="customerName" id="cat-txt-customerName">
+					               <p id="customerNameError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group" id="divFirstName">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblfirstname%>*</label>
+                    <input type="text" class="form-control capitalize" value="" name="firstName" id="cat-txt-firstName" data-field-type="firstName" data-error-field="firstNameError">
+					               <p id="firstNameError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group" id="divLastName">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lbllastname%>*</label>
+                    <input type="text" class="form-control capitalize" value="" name="lastName" id="cat-txt-lastName" data-field-type="lastName" data-error-field="lastNameError">
+					               <p id="lastNameError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="panel panel-primary">
+              <div class="panel-heading clearfix">
+                <div class="panel-title pull-left"><%-commonbundle.lblAddress%></div>
+              </div>
+              <div class="form-group" id="divCountryList">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblcountry%></label>
+
+	                  <select class="selectpicker show-tick" data-live-search="false" name="countryList" id="countryList">
+
+                   	 </select>
+
+                  </div>
+                </div>
+              </div>
+              <div class="form-group" id="divAddress">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblAddress%></label>
+                    <input type="text" class="form-control capitalize" name="address" id="address">
+                  </div>
+                </div>
+              </div>
+              <div class="form-group" id="divCity">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblcity%></label>
+                    <input type="text" class="form-control capitalize" name="city" id="city" data-field-type="city" data-error-field="cityError">
+                    <p id="cityError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group" id="divState">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblstate%></label> <!--<%-commonbundle.lblprovince%>-->
+                    <input type="text" class="form-control capitalize" name="state" id="state" data-field-type="state" data-error-field="stateError">
+                    <p id="stateError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group" id="divPostalCode">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblpostalcode%></label>
+                    <input type="text" class="form-control" name="postalCode" id="postalCode"data-field-type="postalcode" data-error-field="postalCodeError">
+                    <p id="postalCodeError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="panel panel-primary">
+              <div class="panel-heading clearfix">
+                <div class="panel-title pull-left"><%-bundle.lblcontact%></div>
+              </div>
+              <div class="form-group" id="divPhoneOffice">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblphoneoff%></label>
+                    <input type="text" class="form-control" name="phoneOffice" id="phoneOffice" data-field-type="">
+					          <p id="phoneNumberError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group" id="divPhoneMobile">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblphonemob%></label>
+                    <input type="text" class="form-control" name="phoneMobile" id="phoneMobile" data-field-type="">
+					               <p id="mobileNumberError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group" id="divEmailAddress">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblemailaddress%></label>
+                    <input type="email" class="form-control" value="" name="emailAddress" id="emailAddress" data-field-type="email" data-error-field="emailAddressError">
+					               <p id="emailAddressError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+          <form class="form-horizontal cat-formControl" role="form" novalidate id="frmSelActType">
+            <div class="panel panel-primary">
+              <div class="panel-heading clearfix">
+                <div class="panel-title pull-left"><%-bundle.lblselectaccounttype%></div>
+              </div>
+              <div class="form-group">
+              <div class="controls">
+                <div class="input-group">
+                  <label class="control-label input-group-addon"><%-bundle.lblaccounttype%></label>
+                  <select class="selectpicker show-tick" data-live-search="false" name="accountType" id="accountType" data-error-field="accountTypeError">
+                    <option value="Select"><%-bundle.lblSelect%></option>
+                    <option value="Business"><%-bundle.lblbusiness%></option>
+                    <option value="Individual"><%-bundle.lblindividual%></option>
+                  </select>
+                  <p id="accountTypeError" class="error hide"></p>
+                </div>
+              </div>
+            </div>
+            </div>
+          </form>
+          <form class="form-horizontal cat-formControl" role="form" novalidate id="frmCrtAcctForIndFinal">
+            <div class="panel panel-primary">
+              <div class="panel-heading clearfix">
+                <div class="panel-title pull-left"><%-bundle.lblIndividualDtls%></div>
+              </div>
+                <%if(sessionInfo.role!=="CATInternalUser"){%>
+  	              <div class="form-group">
+  	                <div class="controls">
+  	                  <div class="input-group">
+  	                    <label class="control-label input-group-addon"><%-bundle.lbldealer%></label>
+  	                    <span class="pull-right padding12" ><strong><%-sessionInfo.dealersList[0].DealerName__c%></strong></span>
+  	                  </div>
+  	                </div>
+  	              </div>
+                <%}%>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblfirstname%>*</label>
+                      <input type="text" class="form-control capitalize" value="" name="firstNameForIndFinal" id="firstNameForIndFinal" data-field-type="firstNameForIndFinal" data-error-field="firstNameForIndFinalError">
+  					               <p id="firstNameForIndFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lbllastname%>*</label>
+                      <input type="text" class="form-control capitalize" value="" name="lastNameForIndFinal" id="lastNameForIndFinal" data-field-type="lastNameForIndFinal" data-error-field="lastNameForIndFinalError">
+  					               <p id="lastNameForIndFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblcustomername%>*</label>
+                      <input type="text" class="form-control " value="" name="customerNameForIndFinal" id="customerNameForIndFinal">
+  					               <p id="customerNameForIndFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-bundle.lblDBA%></label>
+                      <input type="text" class="form-control capitalize" value="" name="DbaForIndFinal" id="DbaForIndFinal" data-field-type="DbaForIndFinal" >
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel panel-primary">
+                <div class="panel-heading clearfix">
+                  <div class="panel-title pull-left"><%-commonbundle.lblAddress%></div>
+                </div>
+                <div class="form-group" >
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblcountry%>*</label>
+
+  	                  <select class="selectpicker show-tick countryList" data-live-search="false" name="countryListForIndFinal" id="countryListForIndFinal" data-field-type="countryListForIndFinal" data-error-field="countryListForIndFinalError" param="stateListForIndFinal">
+
+                     	 </select>
+                       <p id="countryListForIndFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblAddress%>*</label>
+                      <input type="text" class="form-control capitalize" name="addressForIndFinal" id="addressForIndFinal" data-field-type="addressForIndFinal" data-error-field="addressForIndFinalError">
+  					          <p id="addressForIndFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblcity%>*</label>
+                      <input type="text" class="form-control capitalize" name="cityForIndFinal" id="cityForIndFinal" data-field-type="cityForIndFinal" data-error-field="cityForIndFinalError">
+                      <p id="cityForIndFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <!--<div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblstate%>*</label>
+                      <input type="text" class="form-control capitalize" name="stateForIndFinal" id="stateForIndFinal" data-field-type="stateForIndFinal" data-error-field="stateForIndFinalError">
+                      <p id="stateForIndFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>-->
+
+                <div class="form-group" >
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblstate%>*</label>
+                      <select class="selectpicker show-tick" data-live-search="false"  name="stateListForIndFinal" id="stateListForIndFinal" >
+                      </select>
+                      <p id="stateListForIndFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblpostalcode%>*</label>
+                      <input type="text" class="form-control" name="postalCodeForIndFinal" id="postalCodeForIndFinal"data-field-type="postalcodeForIndFinal" data-error-field="postalCodeForIndFinalError">
+                      <p id="postalCodeForIndFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel panel-primary">
+                <div class="panel-heading clearfix">
+                  <div class="panel-title pull-left"><%-bundle.lblcontact%></div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblphonemob%>*</label>
+                      <input type="text" class="form-control" name="phoneMobileForIndFinal" id="phoneMobileForIndFinal" data-field-type="">
+  					               <p id="mobileNumberForIndFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblphoneoff%>*</label>
+                      <input type="text" class="form-control" name="phoneOfficeForIndFinal" id="phoneOfficeForIndFinal" data-field-type="">
+  					               <p id="phoneNumberForIndFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group" id="divEmailAddress">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblemailaddress%>*</label>
+                      <input type="email" class="form-control" value="" name="emailAddressForIndFinal" id="emailAddressForIndFinal" data-field-type="email" data-error-field="emailAddressErrorForIndFinal">
+  					               <p id="emailAddressErrorForIndFinal" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+            <form class="form-horizontal cat-formControl" role="form" novalidate id="frmCrtAcctForBusFinal">
+              <div class="panel panel-primary">
+                <div class="panel-heading clearfix">
+                  <div class="panel-title pull-left"><%-bundle.lblBusName%></div>
+                </div>
+                <%if(sessionInfo.role!=="CATInternalUser"){%>
+                  <div class="form-group">
+                    <div class="controls">
+                      <div class="input-group">
+                        <label class="control-label input-group-addon"><%-bundle.lbldealer%></label>
+                        <span class="pull-right padding12" ><strong><%-sessionInfo.dealersList[0].DealerName__c%></strong></span>
+                      </div>
+                    </div>
+                  </div>
+                <%}%>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-bundle.lblBusName%>*</label>
+                      <input type="text" class="form-control capitalize" value="" name="busNameForBusFinal" id="busNameForBusFinal" data-field-type="busNameForBusFinal" data-error-field="busNameForBusFinalError">
+                      <p id="busNameForBusFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel panel-primary">
+                <div class="panel-heading clearfix">
+                  <div class="panel-title pull-left"><%-commonbundle.lblAddress%></div>
+                </div>
+                <div class="form-group" >
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblcountry%>*</label>
+                      <select class="selectpicker show-tick countryList" data-live-search="false" name="countryListForBusFinal" id="countryListForBusFinal" data-field-type="countryListForBusFinal" data-error-field="countryListForBusFinalError" param="stateListForBusFinal">
+
+                       </select>
+                       <p id="countryListForBusFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblAddress%>*</label>
+                      <input type="text" class="form-control capitalize" name="addressForBusFinal" id="addressForBusFinal" data-field-type="addressForBusFinal" data-error-field="addressForBusFinalError">
+                      <p id="addressForBusFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblcity%>*</label>
+                      <input type="text" class="form-control capitalize" name="cityForBusFinal" id="cityForBusFinal" data-field-type="cityForBusFinal" data-error-field="cityForBusFinalError">
+                      <p id="cityForBusFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <!--<div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblstate%>*</label>
+                      <input type="text" class="form-control capitalize" name="stateForBusFinal" id="stateForBusFinal" data-field-type="stateForBusFinal" data-error-field="stateForBusFinalError">
+                      <p id="stateForBusFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>-->
+
+                <div class="form-group" >
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblstate%>*</label>
+                      <select class="selectpicker show-tick" data-live-search="false"  name="stateListForBusFinal" id="stateListForBusFinal" >
+                      </select>
+                      <p id="stateListForBusFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblpostalcode%>*</label>
+                      <input type="text" class="form-control" name="postalCodeForBusFinal" id="postalCodeForBusFinal"data-field-type="postalcodeForBusFinal" data-error-field="postalCodeForBusFinalError">
+                      <p id="postalCodeForBusFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel panel-primary">
+                <div class="panel-heading clearfix">
+                  <div class="panel-title pull-left"><%-bundle.lblcontact%></div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblfirstname%>*</label>
+                      <input type="text" class="form-control capitalize" value="" name="firstNameForBusFinal" id="firstNameForBusFinal" data-field-type="firstNameForBusFinal" data-error-field="firstNameForBusFinalError">
+                      <p id="firstNameForBusFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lbllastname%>*</label>
+                      <input type="text" class="form-control capitalize" value="" name="lastNameForBusFinal" id="lastNameForBusFinal" data-field-type="lastNameForBusFinal" data-error-field="lastNameForBusFinalError">
+                      <p id="lastNameForBusFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblphonemob%>*</label>
+                      <input type="text" class="form-control" name="phoneMobileForBusFinal" id="phoneMobileForBusFinal" data-field-type="">
+                      <p id="mobileNumberForBusFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblphoneoff%>*</label>
+                      <input type="text" class="form-control" name="phoneOfficeForBusFinal" id="phoneOfficeForBusFinal" data-field-type="">
+                      <p id="phoneNumberForBusFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblemailaddress%>*</label>
+                      <input type="email" class="form-control" value="" name="emailAddressForBusFinal" id="emailAddressForBusFinal" data-field-type="email" data-error-field="emailAddressForBusFinalError">
+                      <p id="emailAddressForBusFinalError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+            <form class="form-horizontal cat-formControl" role="form" novalidate id="frmCrtAcctForInd">
+              <div class="panel panel-primary">
+                <div class="panel-heading clearfix">
+                  <div class="panel-title pull-left"><%-bundle.lblIndividualDtls%></div>
+                </div>
+                <%if(sessionInfo.role!=="CATInternalUser"){%>
+  	              <div class="form-group">
+  	                <div class="controls">
+  	                  <div class="input-group">
+  	                    <label class="control-label input-group-addon"><%-bundle.lbldealer%></label>
+  	                    <span class="pull-right padding12" ><strong><%-sessionInfo.dealersList[0].DealerName__c%></strong></span>
+  	                  </div>
+  	                </div>
+  	              </div>
+                <%}%>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblfirstname%>*</label>
+                      <input type="text" class="form-control capitalize" value="" name="firstNameForInd" id="firstNameForInd" data-field-type="firstNameForInd" data-error-field="firstNameForIndError">
+                      <p id="firstNameForIndError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lbllastname%>*</label>
+                      <input type="text" class="form-control capitalize" value="" name="lastNameForInd" id="lastNameForInd" data-field-type="lastNameForInd" data-error-field="lastNameForIndError">
+                      <p id="lastNameForIndError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblcustomername%>*</label>
+                        <input type="text" class="form-control" name="custNameForInd" id="custNameForInd">
+                        <p id="custNameForIndError" class="error hide"></p>
+						        </div>
+					       </div>
+				        </div>
+              </div>
+              <div class="panel panel-primary">
+                <div class="panel-heading clearfix">
+                  <div class="panel-title pull-left"><%-commonbundle.lblAddress%></div>
+                </div>
+                <div class="form-group" >
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblcountry%>*</label>
+                      <select class="selectpicker show-tick countryList" data-live-search="false" name="countryListForInd" id="countryListForInd" data-error-field="countryListForIndError" param="stateListForInd">
+
+                       </select>
+                       <p id="countryListForIndError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblAddress%>*</label>
+                      <input type="text" class="form-control capitalize" name="addressForInd" id="addressForInd" data-error-field="addressForIndError">
+                      <p id="addressForIndError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblcity%>*</label>
+                      <input type="text" class="form-control capitalize" name="cityForInd" id="cityForInd" data-error-field="cityForIndError">
+                      <p id="cityForIndError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+              <!--  <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblstate%>*</label>
+                      <input type="text" class="form-control capitalize" name="stateForInd" id="stateForInd" data-error-field="stateForIndError">
+                      <p id="stateForIndError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div> -->
+
+                <div class="form-group" >
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblstate%>*</label>
+                      <select class="selectpicker show-tick" data-live-search="false"  name="stateListForInd" id="stateListForInd" >
+                      </select>
+                      <p id="stateListForIndError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblpostalcode%>*</label>
+                      <input type="text" class="form-control" name="postalCodeForInd" id="postalCodeForInd" data-error-field="postalCodeForIndError">
+                      <p id="postalCodeForIndError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+            <form class="form-horizontal cat-formControl" role="form" novalidate id="frmCrtAcctForBus">
+              <div class="panel panel-primary">
+                <div class="panel-heading clearfix">
+                  <div class="panel-title pull-left"><%-bundle.lblBusName%></div>
+                </div>
+                <%if(sessionInfo.role!=="CATInternalUser"){%>
+  	              <div class="form-group">
+  	                <div class="controls">
+  	                  <div class="input-group">
+  	                    <label class="control-label input-group-addon"><%-bundle.lbldealer%></label>
+  	                    <span class="pull-right padding12" ><strong><%-sessionInfo.dealersList[0].DealerName__c%></strong></span>
+  	                  </div>
+  	                </div>
+  	              </div>
+                <%}%>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-bundle.lblBusName%>*</label>
+                      <input type="text" class="form-control capitalize" value="" name="busNameForBus" id="busNameForBus" data-field-type="busNameForBus" data-error-field="busNameForBusError">
+                      <p id="busNameForBusError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel panel-primary">
+                <div class="panel-heading clearfix">
+                  <div class="panel-title pull-left"><%-bundle.lblIndividualDtls%></div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblfirstname%>*</label>
+                      <input type="text" class="form-control capitalize" value="" name="firstNameForBus" id="firstNameForBus" data-error-field="firstNameForBusError">
+                      <p id="firstNameForBusError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lbllastname%>*</label>
+                      <input type="text" class="form-control capitalize" value="" name="lastNameForBus" id="lastNameForBus" data-error-field="lastNameForBusError">
+                      <p id="lastNameForBusError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel panel-primary">
+                <div class="panel-heading clearfix">
+                  <div class="panel-title pull-left"><%-commonbundle.lblAddress%></div>
+                </div>
+                <div class="form-group" >
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblcountry%>*</label>
+                      <select class="selectpicker show-tick countryList" data-live-search="false" name="countryListForBus" id="countryListForBus" data-error-field="countryListForBusError" param="stateListForBus">
+
+                       </select>
+                       <p id="countryListForBusError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblAddress%>*</label>
+                      <input type="text" class="form-control capitalize" name="addressForBus" id="addressForBus" data-error-field="addressForBusError">
+                      <p id="addressForBusError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblcity%>*</label>
+                      <input type="text" class="form-control capitalize" name="cityForBus" id="cityForBus" data-error-field="cityForBusError">
+                      <p id="cityForBusError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+                <!--<div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblstate%>*</label> <
+                      <input type="text" class="form-control capitalize" name="stateForBus" id="stateForBus" data-error-field="stateForBusError">
+                      <p id="stateForBusError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>-->
+                <div class="form-group" >
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblstate%>*</label>
+                      <select class="selectpicker show-tick" data-live-search="false"  name="stateListForBus" id="stateListForBus" >
+                      </select>
+                      <p id="stateListForBusError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="controls">
+                    <div class="input-group">
+                      <label class="control-label input-group-addon"><%-commonbundle.lblpostalcode%>*</label>
+                      <input type="text" class="form-control" name="postalCodeForBus" id="postalCodeForBus" data-error-field="postalCodeForBusrror">
+                      <p id="postalCodeForBusError" class="error hide"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+		          <div class="height43"></div>
+            </div>
+          </div>
+        </section>
+            </div>
+    <div class="panel-footer navbar-fixed-bottom">
+              <div class="btn-toolbar" role="toolbar">
+                <button  class="btn cat-btn-cancel" id="cat-cancelBtn"><%-commonbundle.btncancel%></button>
+                <button type="button" id="cat-creatAccountBtn" class="btn cat-btn-success pull-right"><%-bundle.btncreateacc%></button>
+              </div>
+            </div>
+  </div>
+</div>
+<div class="modal fade cat-ModalFMPrograms data-model20" id="">
+	<div id="matchingaccounts"></div>
+</div>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Canada_Direct_Debits</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>Date_Due__c</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Sub_Type_1__c</columns>
+    <columns>Amount_Due__c</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Cash Apps Instructions</value>
+    </filters>
+    <filters>
+        <field>Sub_Type__c</field>
+        <operation>equals</operation>
+        <value>Direct Debit – US,Direct Debit – Canada</value>
+    </filters>
+    <filters>
+        <field>Sub_Type_1__c</field>
+        <operation>equals</operation>
+        <value>DD Pay Adj – Modify Amount,DD Pay Adj – Pull,DD Pay Adj – Skip</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>Canada</value>
+    </filters>
+    <label>Canada - Direct Debits</label>
+    <queue>NABC_Direct_Debit</queue>
+    <sharedTo>
+        <group>Canada</group>
+    </sharedTo>
+</ListView>

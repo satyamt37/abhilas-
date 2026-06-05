@@ -1,0 +1,80 @@
+<aura:component implements="flexipage:availableForAllPageTypes" 
+                description="MQA_QApp_Customer_Search_Modal"
+                controller="TA_MQA_QApp_CreateAccsController"
+                access="global" >
+    <aura:attribute name="userCountryCode" type="string" />	
+    <aura:attribute name="quoteWrapper" type="Object" description="Wrapper object for Opp or Quote Template"/>
+    <aura:attribute name="userType" type="String" description="User type of the current running user"/>    
+    <aura:attribute name="quoteInputSettings" type="Object" />
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:attribute name="showSearchModal" type="Boolean" default="false"/>
+    <aura:attribute name="columns" type="List" default="[]"/>
+    <aura:attribute name="searchValue" type="String" default="GM"/>
+    <aura:attribute name="accountList" type="Object[]"/>
+    <aura:attribute name="parentComponentInstance" type="Object"/>
+    <aura:method name="validateAccountsInputs" action="{!c.validateAccountInputs}" access="public"/>
+      
+    <aura:method name="showSearchAccountPopup" action="{!c.showSearchAccountPopup}" 
+                 description="Show Accounts search modal popup"> 
+        <aura:attribute name="component" type="object"/> 
+        <aura:attribute name="searchText" type="String" /> 
+    </aura:method>								 
+    
+    <lightning:notificationsLibrary aura:id="notifLib" />
+    
+    <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}"/>  
+           
+    <!--========================= START Equipment Search Modal ========================================================== -->
+    <lightning:layout>
+        <lightning:layoutItem flexibility="auto" class="container" >
+            <aura:if isTrue="{!equals(v.showSearchModal, true)}">
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1"  class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <h3 id="modal-heading-01" class="heading">{!$Label.c.FPD_CallCenterCon_CustomerSearch}</h3>
+                            <div class="helpText">
+                                <span>{!$Label.c.MQA_SelectCancel}</span>
+                            </div>
+                        </header>
+                        <div style="background-color:white;">
+                            <div class="modal-content2"
+                                 >
+                               <aura:if isTrue="{!$Browser.formFactor == 'DESKTOP'}">
+                                        <c:GC_CC_DataTableClientSide aura:id="accountTable"
+                                                                     tableIdentifier="accountSelect"
+                                                                     keyField="id__c"
+                                                                     ShowSearch="false"
+                                                                     ShowPagination="false"
+                                                                     HideCheckboxColumn="true"
+                                                                     IsLoading="{!v.tableIsLoading}"
+                                                                     pagesize="5"
+                                                                     Data="{!v.accountList}"
+                                                                     Columns="{!v.columns}"
+                                                                     NoDataAvailableMessage="{!$Label.c.MQA_NoCustomers}"/>
+                                    <aura:set attribute="else">
+                                         <c:TA_MQA_MobileTableView aura:id="accountTableMobileView"
+                                                                     tableIdentifier="accountSelect"
+                                                                     keyField="id__c"
+                                                                     IsLoading="{!v.tableIsLoading}"
+                                                                     Data="{!v.accountList}"
+                                                                     Columns="{!v.columns}"
+                                                                     NoDataAvailableMessage="{!$Label.c.MQA_NoCustomers}"/>
+                                    </aura:set>
+                                </aura:if> 
+                            </div>
+                            <br/>
+                            <br/>
+                        </div>
+                        <footer class="slds-modal__footer slds-p-bottom_medium">
+                            <lightning:button variant="Brand-outline" 
+                                              label="{!$Label.c.GC_OCA_Button_Label_Cancel}" 
+                                              onclick="{!c.closeModal}"/>
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open"/>
+            </aura:if>
+        </lightning:layoutItem>
+    </lightning:layout>
+    <!-- END Equipment Search Modal -->
+</aura:component>

@@ -1,0 +1,1 @@
+define({homeMenu:"Beranda",createQuoteMenu:"Buat Penawaran",existingAccountsMenu:"Akun Lama",createTemplateMenu:"Templat",userSettingsMenu:"Pengaturan Pengguna",faqMenu:"Pertanyaan Umum",logoutMenu:"Keluar",welcomeMenu:"Selamat datang",btnDone:"Done",cookieMenu:"Cookies"});

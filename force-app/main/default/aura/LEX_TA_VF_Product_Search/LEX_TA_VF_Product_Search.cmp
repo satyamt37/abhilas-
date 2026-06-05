@@ -1,0 +1,39 @@
+<aura:component controller="LEX_TA_VF_Product_SearchController" implements="flexipage:availableForRecordHome,force:hasRecordId" >
+    <aura:attribute name="searchTerm" type="String" default="" />
+    <aura:attribute name="serverAction" type="Boolean" default="false"/>
+    <aura:attribute name="products" type="List" default="[]" />
+    <aura:attribute name="columns" type="List" access="private" default="[]" />
+    <aura:attribute name="selectedProducts" type="List" access="public" default="[]" />
+
+    <aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.rowSelected}"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <aura:if isTrue="{!v.serverAction}">
+        <lightning:spinner alternativeText="$Label.c.Loading" size="x-large" />
+    </aura:if>
+
+
+
+    <lightning:input value="{!v.searchTerm}" label="{!$Label.c.LEX_TA_VF_Enter_Search}" required="true" type="text" maxlength="255" />
+    <br />
+    <lightning:button  variant="brand"
+                       label="{!$Label.c.Search}" title="{!$Label.c.Search}"
+                       onclick="{!c.search}" class="slds-m-right_large"/>
+
+
+    <c:GC_CC_DataTableClientSide
+            ShowSearch="false"
+            ShowPagination="true"
+            ShowTitle="true"
+            HideCheckboxColumn="false"
+            Title="{!format($Label.c.LEX_TA_VF_Showing_Products,v.products.length)}"
+            pagesize="10"
+            Columns="{!v.columns}"
+            Data="{!v.products}"
+            tableIdentifier="products"
+    />
+    <br/><br/>
+    <lightning:button variant="brand" label="{!$Label.c.LEX_TA_VF_Add_Products}" title="{!$Label.c.LEX_TA_VF_Add_Products}" onclick="{!c.doSave}" disabled="{! empty(v.selectedProducts) }"/>
+
+</aura:component>

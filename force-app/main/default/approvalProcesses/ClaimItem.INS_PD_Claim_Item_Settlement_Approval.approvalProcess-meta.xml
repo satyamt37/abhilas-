@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Claim</field>
+        <field>InsurancePolicyAsset</field>
+        <field>InsurancePolicyCoverage</field>
+        <field>INS_Item_Verified__c</field>
+        <field>INS_Problem_Description__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <approvalActions>
+            <action>
+                <name>Set_Sub_Status_to_Settlement_Approval</name>
+                <type>FieldUpdate</type>
+            </action>
+        </approvalActions>
+        <assignedApprover>
+            <approver>
+                <name>INS_CFIS_Senior_Claims_Account_Manager</name>
+                <type>queue</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Approval Submitted for the CFIS Senior Claims Account Manager.</description>
+        <label>CFIS Senior Claims Account Manager Approval</label>
+        <name>CFIS_Senior_Claims_Account_Manager_Approval</name>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>INS_CFIS_Claims_Team_Leader</name>
+                <type>queue</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Approval Submitted for the CFIS Claims Team Leader.</description>
+        <label>CFIS Claims Team Leader Approval</label>
+        <name>CFIS_Claims_Team_Leader_Approval</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>INS_CFIS_Claims_Manager</name>
+                <type>queue</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Approval Submitted for the CFIS Claims Manager.</description>
+        <entryCriteria>
+            <formula>OR(
+   INS_Claims_Manager_Approval_Required__c,
+   AND(
+    NOT(ISBLANK(Claim.INS_Claims_Team_Leader_Approval_Limit__c)),
+    Claim.ActualAmount &gt; Claim.INS_Claims_Team_Leader_Approval_Limit__c
+   )
+)</formula>
+        </entryCriteria>
+        <label>CFIS Claims Manager Approval</label>
+        <name>CFIS_Claims_Manager_Approval</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <description>This approval process is triggered when the claimed amount exceeds the predefined TPA Approval Limit for a PD Claim. It ensures that these large loss claims undergo proper review and authorization by designated approvers before any further processing can occur.</description>
+    <emailTemplate>INS_CE_Claim_Email_Templates/INS_PD_Settlement_Approval_Request_Email</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>AND(
+    RecordType.DeveloperName = &quot;PD_Claim&quot;,
+    NOT(ISBLANK(Claim.ActualAmount)),
+    NOT(ISBLANK(Claim.INS_TPA_Approval_Limit__c)),
+    Claim.ActualAmount &gt; Claim.INS_TPA_Approval_Limit__c
+)</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Set_Sub_Status_to_Supporting_Documents</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Set_Sub_Status_to_Approval_Rejected</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>INS PD Claim Item Settlement Approval</label>
+    <processOrder>2</processOrder>
+    <recallActions>
+        <action>
+            <name>INS_Send_PD_Claim_Item_Approval_Recall_Notification</name>
+            <type>Alert</type>
+        </action>
+        <action>
+            <name>Set_Sub_Status_to_Approval_Recalled</name>
+            <type>FieldUpdate</type>
+        </action>
+    </recallActions>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

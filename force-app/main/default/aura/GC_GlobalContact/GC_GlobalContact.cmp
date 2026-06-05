@@ -1,0 +1,36 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    8/20/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 8/20/18     dbacher          US280
+ -->
+<aura:component description="GC_GlobalContact" controller="GC_GlobalContactController" implements="forceCommunity:availableForAllPageTypes">
+
+	<aura:attribute name="contactCountries" type="List" default="[]"/>
+	<aura:attribute name="contactCountryColumns" type="List" access="private"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+	<div>
+		<c:GC_PageHeader title="{! $Label.c.GP_Need_Assistance }"/>
+
+		<div class="slds-p-vertical_small">
+			{!$Label.c.GP_Global_Contact_Info}
+		</div>
+
+		<c:GC_CC_DataTableClientSide
+				ShowSearch="false"
+				ShowPagination="false"
+				ShowTitle="false"
+				Columns="{!v.contactCountryColumns}"
+				Data="{!v.contactCountries}"
+		/>
+	</div>
+</aura:component>

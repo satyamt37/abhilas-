@@ -1,0 +1,227 @@
+<template>
+    <template if:true={LogInUserCountryChecking}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" style="background-color: rgba(25, 25, 25, .5)" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- Modal/Popup Box LWC header here -->
+                <header class="slds-modal__header trans-info-model-header">
+                        <h1 id="modal-heading-333" class="slds-text-heading_small slds-hyphenate close-trans-info-model-heading"> <b>
+                            <template if:true={managetitle}>
+                                {customLabels.GC_AutoPay_ManageDirectDebit}
+                            </template>
+                            <template if:false={managetitle}>
+                                {customLabels.GC_AutoPay_Enroll_SubHeader}
+                            </template>
+                        </b></h1>
+                </header>
+
+                <!-- Modal/Popup Box LWC body starts here -->
+                <div class="slds-modal__content" id="modal-content-id-1">   
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-01"  style ="padding-top:25px;padding-bottom:25px;">
+                        <div class="slds-col slds-size_1-of-1" style ="padding-left: 40px;padding-right:40px">
+                            <div class="">
+                                <div class="slds-form-element">
+
+                                    <div class="slds-grid slds-wrap  slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+                                        <div class="slds-align_absolute-center" style="margin-top:-5px; margin-bottom:15px"> 
+                                            <template if:false={managetitle}>
+                                                <!-- data of not enrolled accounts -->
+                                            <table>
+                                                <template for:each={acdata} for:item="number">  
+                                                    <tr key={number.accountId} style="font-size: 16px; margin-top:-10px; margin-bottom:10px">
+                                                        
+                                                        <td class="account-data">{number.accName}</td>
+                                                        <td class="account-data" style="padding-left:10px;"> - </td>
+                                                        <td class="account-data" style="padding-left:10px;">{number.accNumber1}</td>
+                                                        
+                                                    </tr>
+                                                </template>
+                                                </table>
+
+                                            </template>
+                                            
+
+                                            <template if:true={managetitle}>
+                                                <!-- Data for manage Accounts -->
+                                                <table>
+                                                    <template for:each={cbadata} for:item="number">  
+                                                        <tr key={number.accountId} style="font-size: 16px; margin-top:-10px; margin-bottom:10px">
+                                                            
+                                                            <td class="account-data">{number.accName}</td>
+                                                            <td class="account-data" style="padding-left:10px;"> - </td>
+                                                            <td class="account-data" style="padding-left:10px;">{number.accNumber1}</td>
+                                                            
+                                                        </tr>
+                                                    </template>
+                                                    </table>
+
+                                            </template>
+                                                
+                                        </div>
+                                    
+                                        <div class="slds-col slds-size_1-of-1" style="padding: 0px 0px;">
+                                    <fieldset class="custom-radio-group">
+                                        <legend class="slds-form-element__legend slds-form-element__label paymentOption italic" ><h1><b>{customLabels.GC_AutoPay_SelectPaymentOption}</b></h1></legend><br>
+                                        
+                                        <div class="slds-form-element">
+                                            <div class="slds-radio">
+                                                <input type="radio" id="active" name="paymentOption" value="Minimum Payment" checked={isMinimumPaymentSelected} onchange={handleChange} />
+                                                <label for="active" class="slds-radio__label option" style="margin-bottom: -5px">
+                                                    <span class="slds-radio_faux"></span>
+                                                    <span class="radio-label "> <b>{customLabels.GC_AutoPay_MinimumPayment}</b></span>
+                                                        <!-- <lightning-helptext class = "custom-helptext-container" content={customLabels.GC_AutoPay_MinimumPayment_Helptext}></lightning-helptext><br>
+                                                    <span class="subtext">{customLabels.GC_AutoPay_MinimumPayment_Subtext} </span> -->
+                                                    <div  class="icon-container"> 
+                                                    <span class="custom-helptext-trigger" onmouseover={showTooltip1} onmouseout={hideTooltip1}>
+                                                        <lightning-icon icon-name="utility:info" alternative-text="Info" size="xx-small" class="infoIcon1 infoIconPositioning"></lightning-icon>
+                                                    </span><br>
+                                                
+                                                    <!-- Custom Tooltip -->
+                                                    <template if:true={tooltipVisible1}>
+                                                        <div class="slds-popover slds-popover_tooltip slds-nubbin_top custom-tooltip">
+                                                            <div class="slds-popover__body">
+                                                                {customLabels.GC_AutoPay_MinimumPayment_Helptext}
+                                                            </div>
+                                                        </div>
+                                                    </template>
+                                                    </div>
+                                                    <!-- <span class="subtext">{customLabels.GC_AutoPay_MinimumPayment_Subtext} </span>  -->
+                                                </label>
+                                            </div>
+                                        </div>
+                                
+                                        <div class="slds-form-element">
+                                            <div class="slds-radio">
+                                                <input type="radio" id="inactive" name="paymentOption" value="Amount due to minimise interest charges" checked={isMinimiseInterestSelected} onchange={handleChange} />
+                                                <label for="inactive" class="slds-radio__label option">
+                                                    <span class="slds-radio_faux"></span>
+                                                    <span class="radio-label"><b>{customLabels.GC_AutoPay_Minimise_Interest}</b></span>
+                                                    <!-- <lightning-helptext  content={customLabels.GC_AutoPay_Minimise_Interest_Helptext}></lightning-helptext><br>
+                                                    <span class="subtext">{customLabels.GC_AutoPay_Minimise_Interest_Subtext}</span> -->
+                                                    <div  class="icon-container"> 
+                                                    <span class="custom-helptext-trigger" onmouseover={showTooltip} onmouseout={hideTooltip}>
+                                                        <lightning-icon icon-name="utility:info" alternative-text="Info" size="xx-small" class="infoIcon1 infoIconPositioning"></lightning-icon>
+                                                    </span><br>
+                                                
+                                                    <!-- Custom Tooltip -->
+                                                    <template if:true={tooltipVisible}>
+                                                        <div class="slds-popover slds-popover_tooltip slds-nubbin_top custom-tooltip">
+                                                            <div class="slds-popover__body">
+                                                                {customLabels.GC_AutoPay_Minimise_Interest_Helptext}
+                                                            </div>
+                                                        </div>
+                                                    </template>
+                                                    </div>
+                                                    <!-- <span class="subtext">{customLabels.GC_AutoPay_Minimise_Interest_Subtext}</span> -->
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                       
+
+                                        
+                                    </fieldset>
+                                        </div>
+
+                                    <div style=" font-style: italic; font-weight:bold ; font-size: 16px; margin-bottom: 8px; color: #666666"> {customLabels.GC_AutoPay_AccountDebited}</div>
+   
+                                    <div class="inputText">
+                                        <input class="slds-m-bottom_small inputsearchstyle1" type="text" required placeholder={customLabels.GC_AutoPay_AccountDebitName} value={AcctName}  oninput={AcctNamechange} onfocusout={AcctNamechange}></input>
+                                        <template if:true={AcctNameRequired}><label class="input-label-error">{customLabels.GC_AutoPay_AcctName_Req}</label></template>
+
+                                        <input class="slds-m-bottom_small inputsearchstyle1" type="text" required placeholder={customLabels.GC_AutoPay_BankName} value={bankName} oninput={bankNamechange} onfocusout={bankNamechange}></input>
+                                        <template if:true={bankNameRequired}><label class="input-label-error">{customLabels.GC_AutoPay_BankName_Req	}</label></template>
+
+                                        <input class="slds-m-bottom_small inputsearchstyle1" type="text" required placeholder={customLabels.GC_AutoPay_BSB} value={bsbNumber} maxlength="6" oninput={bsbHandleChange} onfocusout={bsbHandleChange}></input>
+                                        <template if:true={bsbValidMsg}><label class="input-label-error">{customLabels.GC_AutoPay_BSB_ValidMsg}</label></template>
+                                        <template if:true={bsbRequired}><label class="input-label-error">{customLabels.GC_AutoPay_BSB_Required}</label></template>
+                                        
+                                        <input class="slds-m-bottom_small inputsearchstyle1" type="text" required placeholder={customLabels.GC_AutoPay_AccoutNumber} value={AcctNumbermask} oninput={AcctNumberchange} onfocusout={AcctNumberBlur} maxlength="20" onclick={AccoutNumberRemove}></input>
+                                        <template if:true={AcctNumberRequired}><label class="input-label-error">{customLabels.GC_AutoPay_AccoutNumber_Req} </label></template>
+                                        <input class="slds-m-bottom_small inputsearchstyle1" type="text"  required placeholder={customLabels.GC_AutoPay_AccountNumber_Confirm} value={ConfirmAcctNumbermask} oninput={ConfirmAcctNumberchange} onfocusout={ConfirmAcctNumberBlur} maxlength="20" onclick={ConfirmAccoutNumberRemove}>
+                                        <template if:true={ConfirmAcctNumberRequired}><label class="input-label-error">{customLabels.GC_AutoPay_AccountNumber_Confirm_Req} </label></template></input>
+                                        <template if:true={accMismatched}><label class="input-label-error">Account number doesn't match</label></template></input>
+
+                                       </div>
+
+                                    <p style="font-style:italic; margin-bottom:12px; margin-top: 10px; font-size:14px">{customLabels.GC_AutoPay_AU_AgreementMsg1} <a href= '{customLabels.GC_AutoPay_AU_AgreementURL}' target="_blank" style="color: #0067B8;">{customLabels.GC_AutoPay_AU_AgreementMsg2}</a> {customLabels.GC_AutoPay_AU_AgreementMsg3}</p>
+
+                                    
+                                   
+                                    
+                                      </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <footer class="slds-modal__footer">
+                    <div class="slds-text-align_right">
+                        <lightning-button variant="brand-outline" label={customLabels.GC_AutoPay_CBA_Cancel} title={customLabels.GC_AutoPay_CBA_Cancel} onclick={handleCancel}> </lightning-button><span></span>
+                        <template if:true={disableBtn}>
+                            <lightning-button class="slds-m-left_small" variant="brand" label={customLabels.GC_AutoPay_CBA_Submit} title={customLabels.GC_AutoPay_CBA_Submit} onclick={handleSubmit} disabled="disabled"> </lightning-button>
+                        </template>
+                        <template if:false={disableBtn}>
+                            <lightning-button class="slds-m-left_small" variant="brand" label={customLabels.GC_AutoPay_CBA_Submit} title={customLabels.GC_AutoPay_CBA_Submit} onclick={handleSubmit}> </lightning-button>
+                        </template>
+                    </div>
+                    
+
+                </footer>
+                
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+   </template>
+    
+    <template if:false={isLoaded} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+      </template>
+
+
+      <template if:true={successModal}>
+            <section class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h1 class="slds-text-heading_small"> 
+                            
+                            <b><template if:true={managetitle}>
+                                {customLabels.GC_AutoPay_ManageDirectDebit}
+                            </template>
+                            <template if:false={managetitle}>
+                                {customLabels.GC_AutoPay_Enroll_SubHeader}
+                            </template></b></h1>
+
+                            
+                        <!-- <lightning-button-icon icon-name="utility:close" variant="bare" class="slds-text-heading_medium"
+                            alternative-text="Close" onclick={closeModal}></lightning-button-icon> -->
+                    </header>
+                    <div class="slds-modal__content slds-p-around_x-large" style="text-align: center;"> 
+                        <p>{customLabels.GC_Autopay_EnrollRequestMessage}</p> 
+                        <br>
+                        <div class="slds-grid slds-wrap  slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+                        <div class="slds-align_absolute-center">  
+                            <table>
+                                <template for:each={modalPopUpData} for:item="number">      
+                                    <tr key={number.accountId} style="font-weight: bold;">       
+                                        <td class="account-data">{number.accName}</td>
+                                        <td class="account-data" style="padding-left:10px;"> - </td>
+                                        <td class="account-data" style="padding-left:10px;">{number.accNumber1}</td>   
+                                    </tr>
+                                </template>
+                                </table>
+                        </div>
+                        </div>
+                        <br>
+                        <p>  {customLabels.GC_AutoPay_EnrollSuccessMsg1}</p><br>
+                        <p> {customLabels.GC_AutoPay_EnrollSuccessMsg2}</p>                 
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label={customLabels.GC_AutoPay_CatCard_Close} variant="neutral" onclick={closeModal}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    
+</template>

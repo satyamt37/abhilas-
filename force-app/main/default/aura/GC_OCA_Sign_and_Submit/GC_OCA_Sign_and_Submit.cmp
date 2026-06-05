@@ -1,0 +1,607 @@
+<aura:component access="global"  controller="GC_OCA_TermsAndConditionsController">
+    <aura:attribute name="ocaRegistration" type="Online_Credit_Application__c"/>
+    <aura:attribute name="formSettings" type="Object" />
+    <aura:attribute name="SignFormCheck" type="Boolean" default="false"/>
+    <aura:attribute name="isShareBasicInfo" type="Boolean" default="false"/>
+    <aura:attribute name="agree_checkbox_part1" type="Boolean" default="false"/>
+    <aura:attribute name="agree_checkbox_part2" type="Boolean" default="false"/>
+    <aura:attribute name="agree_checkbox_part3" type="Boolean" default="false"/>
+    <aura:attribute name="agree_checkbox_part4" type="Boolean" default="false"/>
+    <aura:attribute name="isJointApp" type="Boolean" default="true"/>
+    <aura:attribute name="marketingAuthorization" type="Boolean" default="false"/> <!--US:50214-->
+    <aura:attribute name="financialDisclosure" type="Boolean" default="false"/>
+    <aura:attribute name="SignName" type="String" default=""/>
+    <aura:attribute name="financialDisclosureSignature" type="String" default=""/>
+    <aura:attribute name="DisableNextSection" type="Boolean" default="true"/>
+    <aura:attribute name="SectionIndex" type="Integer"/>
+    <aura:attribute name="checkboxErrorpart1" type="String" />
+    <aura:attribute name="TcsInformation" type="String" />
+    <aura:attribute name="TcsInformationTab" type="String" />
+    <aura:attribute name="dealerTcs" type="String" />
+    <aura:attribute name="dealerName" type="String" />
+    <aura:attribute name="isDealerTcs" type="boolean" />
+    <aura:attribute name="recordId" type="string" />
+    <aura:attribute name="dealerAgreementId" type="string" />
+    <aura:attribute name="catAgreementId" type="string" />
+    <aura:attribute name="requiredFields" type="Object"/>
+    <aura:attribute name="ocamobile" type="String" />
+    <aura:attribute name="isCatCard" type="Boolean" default="false" />
+    <aura:attribute name="countryLocale" type="Boolean" default="false" />
+    <aura:attribute name="isSpinner" type="Boolean" default="false"/>	
+	<aura:attribute name="selectedDealerName" type="String" />
+    <aura:attribute name="selectedDealerPhone" type="String" />
+    <aura:attribute name="selectedDealerEmail" type="String" />
+    <aura:attribute name="selectedDealerAddress" type="String" />
+    <aura:attribute name="dealerInfo" type="String" />
+    <aura:attribute name="isSubmitPressed" type="Boolean" default="True"/>
+    <aura:attribute name="containsCalifornia" type="Boolean" default="false"/>
+    <aura:attribute name="containsNewYork" type="Boolean" default="false"/>
+    <aura:attribute name="user" type="User" access="private" default="null"/>
+    <aura:attribute name="methodName" type="String" default =""/>
+	<aura:registerEvent name="saveAndExit" type="c:GC_CC_Progress_Stepper_Events"/>
+	<aura:registerEvent name="nextSection" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:registerEvent name="goBack" type="c:GC_CC_Progress_Stepper_Events"/>
+	<aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    <aura:attribute name="spinner" type="boolean" default="false"/>
+    <aura:attribute name="CADisclosureLink1Clicked" type="Boolean" default="false"/>
+    <aura:attribute name="CADisclosureLink2Clicked" type="Boolean" default="false"/>
+  <!-- <aura:attribute name="CADisclosureLink3Clicked" type="Boolean" default="false"/>--> 
+    <aura:attribute name="CADisclosureSignAdded" type="Boolean" default="false"/>
+    <aura:attribute name="displaySubmit" type="Boolean" default="false"/>
+    <aura:attribute name="signButtonClicked" type="Boolean" default="false"/>
+    <aura:attribute name="isFrenchTabClicked" type="Boolean" default="false"/>
+    <aura:attribute name="frenchTranslation" type="Object" />
+    <aura:attribute name="isSubmitButtonPressed" type="Boolean" default="false"/>
+    <aura:attribute name="triggerNextValidation" type="Boolean" default="false"/>
+    <aura:attribute name="signAndSubmitNextDisabled" type="Boolean"/>
+    <aura:attribute name="userActingOwnNameOption" type="List" default="{!$Label.c.GC_OCA_is_mobile}"/>
+	<aura:attribute name="userActingOwnNameValue" type="String" default=""/>
+    <aura:attribute name="displayThirdPartyName" type="Boolean" default="false"/>
+    <aura:attribute name="haveOneOrMoreCreditOption" type="List" default="{!$Label.c.GC_OCA_is_mobile}"/>
+    <aura:attribute name="haveOneOrMoreCreditValue" type="String" default=""/>
+    <aura:attribute name="displaylastFourDigits" type="Boolean" default="false"/>
+    <aura:attribute name="politicalExposedOption" type="List" default="{!$Label.c.GC_OCA_is_mobile}"/>
+    <aura:attribute name="politicalExposedValue" type="String" default=""/>
+    <aura:attribute name="mortageLoanOption" type="List" default="{!$Label.c.GC_OCA_is_mobile}"/>
+    <aura:attribute name="mortageLoanValue" type="String" default=""/>
+    <aura:attribute name="autoLoanOption" type="List" default="{!$Label.c.GC_OCA_is_mobile}"/>
+    <aura:attribute name="autoLoanValue" type="String" default=""/>
+   <aura:registerEvent name="OCA_SignAndSubmit" type="c:OCA_CatCard_Evt" />
+
+    <aura:if isTrue="{!equals(v.isCatCard,false)}">
+	<h2 class="slds-text-heading_medium">
+		{!$Label.c.GC_OCA_Sign_and_Submit_Title}
+	</h2>
+ 
+    <p class="sub-summary">
+        <lightning:formattedRichText value="{!$Label.c.GC_OCA_Sign_and_Submit_Summary}"/>
+            <!-- <aura:if isTrue="{!AND(OR(v.formSettings.GC_OCA_Financial_Disclosure_California__c == true,v.formSettings.GC_OCA_Financial_Disclosure_NewYork__c == true),AND(v.containsCalifornia))}">
+            {!$Label.c.GC_OCA_Sign_and_Submit_CA_Disclosure}
+        </aura:if> -->
+    </p>
+</aura:if>
+
+ <!-- Open End Commercial Fanacing Disclosure (California) --> 
+ <aura:if isTrue="{!equals(v.containsCalifornia,true)}">
+   <aura:if isTrue="{!OR(v.formSettings.GC_OCA_Financial_Disclosure_California__c == true,v.formSettings.GC_OCA_Financial_Disclosure_NewYork__c == true)}">
+  
+       
+            <div style="font-size:16px;font-weight: bold">
+            <a href="javascript:void(0)" onclick="{!c.openFirstModel}" id="firstMethod"><u>{!v.ocaRegistration.Financial_Disclosure_label__c}</u></a>
+            </div>
+        <br/>
+      
+          
+   
+       <!-- <aura:if isTrue="{!v.isSpinner}">	
+            <div class="backgroundInverse"  >
+                <lightning:spinner alternativeText="Loading" size="small" />
+            </div>
+         </aura:if> -->
+         
+            <!--Itemization of Amount Financed Link second link / Added by harshdeep-->
+        <div style="font-size:16px;font-weight: bold;margin-top:-3%;" >
+            <a href="javascript:void(0)" onclick="{!c.openSecondModel}" id="secondMethod"><u>{!$Label.c.GC_OCA_Itemization_of_Amount_Financed}</u></a>
+              </div>
+             &nbsp; 
+
+             <!--Sign Document Text Note / Added by harshdeep-->
+             <div>
+             <lightning:formattedRichText value="{!$Label.c.GC_OCA_Financial_Disclosure_Document}" />
+            </div>
+            &nbsp; 
+
+ <!--Signature Input field to Sign the Document / Added by harshdeep-->
+ <div class = "slds-grid slds-gutters">
+    <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+      <div class="slds-col slds-size_2-of-3"> 
+      <span>
+                  <lightning:input aura:id="ocaRegistration"  
+                                  onchange="{!c.handleChange}" 
+                                  name="financialDisclosureSignature" 
+                                  label="{!$Label.c.GC_OCA_Label_Signature}" 
+                                  variant="label-hidden" 
+                                  value="{!v.financialDisclosureSignature}" 
+                                  required="true" 
+                                  placeholder="{!if(true, '* ','') + $Label.c.GC_OCA_Label_Signature}"/>
+    
+      </span>
+     </div>
+     </aura:if>  
+
+     <aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+      <div class="slds-col slds-size_2-of-4"> 
+          <span>
+                      <lightning:input aura:id="ocaRegistration"  
+                                      onchange="{!c.handleChange}" 
+                                      name="financialDisclosureSignature" 
+                                      label="{!$Label.c.GC_OCA_Label_Signature}" 
+                                      variant="label-hidden" 
+                                      value="{!v.financialDisclosureSignature}" 
+                                      required="true" 
+                                      placeholder="{!if(true, '* ','') + $Label.c.GC_OCA_Label_Signature}"/>
+        
+          </span>
+         </div>
+          </aura:if>
+
+
+     <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+      <!--Sign Document Button / Added by harshdeep-->
+      <div class="slds-col slds-size_2-of-3" style="margin-top:-0.5%">
+      <span> 
+          <aura:if isTrue="{!and(and(v.CADisclosureLink1Clicked,v.CADisclosureLink2Clicked),v.CADisclosureSignAdded)}"> <!-- Added by Ashwini to enable & disable Sign Disclosure button-->
+          <lightning:button 
+                          name="financialDisclosureSignatureButton"
+                          label="{!$Label.c.GC_OCA_SignDocument}" 
+                          onclick="{!c.updateSignDisclosureVal}"
+                          disabled = "false" 
+                          variant="neutral" />
+          <aura:set attribute="else">
+                  <lightning:button 
+                          label="{!$Label.c.GC_OCA_SignDocument}" 
+                          onclick="{!c.updateSignDisclosureVal}" 
+                          disabled = "true"
+                          variant="neutral"/>
+          </aura:set>
+          </aura:if>
+      </span>  
+      </div>
+     </aura:if>
+
+
+     <aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+          <!--Sign Document Button / Added by harshdeep-->
+          <div class="slds-col slds-size_3-of-4 slds-gutters " style="margin-top:-0.5%">
+          <span> 
+              <aura:if isTrue="{!and(and(v.CADisclosureLink1Clicked,v.CADisclosureLink2Clicked),v.CADisclosureSignAdded)}"> <!-- Added by Ashwini to enable & disable Sign Disclosure button-->
+              <lightning:button 
+                              label="{!$Label.c.GC_OCA_SignDocument}" 
+                              onclick="{!c.updateSignDisclosureVal}"
+                              disabled = "false" 
+                              variant="neutral" />
+              <aura:set attribute="else">
+                      <lightning:button 
+                              label="{!$Label.c.GC_OCA_SignDocument}" 
+                              onclick="{!c.updateSignDisclosureVal}" 
+                              disabled = "true"
+                              variant="neutral"/>
+              </aura:set>
+              </aura:if>
+          </span>  
+          </div>
+          </aura:if>
+
+            
+        </div>
+        </aura:if>
+        </aura:if>
+      
+      
+        <aura:if isTrue="{!and(v.formSettings.Display_Translation_Tabs__c,v.countryLocale)}">
+    
+        <br/>
+        <c:gC_OCA_Consent_Component  aura:id="childLwc" onchildmethod="{!c.handleClick}"/>
+     
+        <br/>
+        </aura:if> 
+        
+    
+    <aura:if isTrue="{!v.isFrenchTabClicked}">
+        <span style="color:rgb(194, 57, 52);">*</span><lightning:formattedRichText value="{!v.frenchTranslation.GC_OCA_Required_Fields}"/>
+        <c:GC_OCA_TermsAndConditions isCatCard="{!v.isCatCard}" 
+        ocaRegistration="{!v.ocaRegistration}" isFrenchTabClicked1="{!v.isFrenchTabClicked}" frenchTranslation="{!v.frenchTranslation}"/>
+    <aura:set attribute="else">
+        <span style="color:rgb(194, 57, 52);">*</span><lightning:formattedRichText value="{!$Label.c.GC_OCA_Required_Fields}"/>
+        <c:GC_OCA_TermsAndConditions isCatCard="{!v.isCatCard}" 
+        ocaRegistration="{!v.ocaRegistration}" />
+    </aura:set>
+</aura:if> 
+
+    <!--<c:GC_OCA_TermsAndConditions isCatCard="{!v.isCatCard}" 
+        ocaRegistration="{!v.ocaRegistration}" />-->
+
+        <aura:if isTrue="{!v.spinner}">
+            <div aura:id="spinnerId" class="slds-spinner_container">
+                <div class="slds-spinner--brand  slds-spinner slds-spinner--large slds-is-relative" role="alert">
+                    <span class="slds-assistive-text">Loading...</span>
+                    <div class="slds-spinner__dot-a"></div>
+                    <div class="slds-spinner__dot-b"></div>
+                </div>
+            </div>
+        </aura:if>
+        
+       
+    <aura:if isTrue="{!and(equals(v.ocaRegistration.isJointApp__c,true),equals(v.formSettings.Display_Joint_App__c,true))}">
+        <aura:if isTrue="{!v.isFrenchTabClicked}">
+            <lightning:input name="jointAppFlag" type="checkbox" checked="{!v.isJointApp}" label="{!v.frenchTranslation.GC_OCA_Field_Label_SnS_Joint_App}" aura:id="jointAppFlag" required="{!v.formSettings.Joint_App_Required__c}" class="slds-m-top_medium"/>
+            <ul class="slds-list_dotted">
+                <li>
+                    <lightning:formattedRichText value= "{!v.frenchTranslation.GC_OCA_IsJoint_App_Part_1}"></lightning:formattedRichText>&nbsp;{!v.selectedDealerName}&nbsp;({!v.dealerInfo})&nbsp;  
+                    <lightning:formattedRichText value ="{!v.frenchTranslation.GC_OCA_IsJoint_App_Part_3}"></lightning:formattedRichText>                                  
+                </li>
+                <li>
+                    {!v.frenchTranslation.GC_OCA_IsJointApp_Part_2}
+                </li>
+            </ul>
+            <aura:set attribute="else">
+                
+            
+        
+        <lightning:input name="jointAppFlag" type="checkbox" checked="{!v.isJointApp}" label="{!$Label.c.GC_OCA_Field_Label_SnS_Joint_App}" aura:id="jointAppFlag" required="{!v.formSettings.Joint_App_Required__c}" class="slds-m-top_medium"/>
+    	<ul class="slds-list_dotted">
+            <li>
+            <!--<aura:if isTrue="{!$Locale.country == 'US'}">
+                    {!$Label.c.GC_OCA_IsJointApp_Part_1_V1}<b>{!$Label.c.GC_OCA_IsJointApp_Part_1_V4}</b>{!format($Label.c.GC_OCA_IsJointApp_Part_1_V2,v.selectedDealerName, v.dealerInfo)}<b>Dealer</b>{!$Label.c.GC_OCA_IsJointApp_Part_1_V3}
+                    <aura:set attribute="else">
+                        {!$Label.c.GC_OCA_IsJointApp_Part_1_CA_V1}<b>{!$Label.c.GC_OCA_IsJointApp_Part_1_V4}</b>{!$Label.c.GC_OCA_IsJointApp_Part_1_CA_V2}
+                        <lightning:formattedRichText value="{!$Label.c.GC_OCA_IsJointApp_CA_Email}"></lightning:formattedRichText>
+                        {!format($Label.c.GC_OCA_IsJointApp_Part_1_CA_V3,v.selectedDealerName, v.dealerInfo)}<b>{!$Label.c.GC_OCA_IsJointApp_Part_1_CA_V4}</b>{!$Label.c.GC_OCA_IsJointApp_Part_1_CA_V5}
+                    </aura:set>
+                </aura:if>-->  
+
+                <!--Added By harshdeep for dealer checkbox updated text story : 21692 -->
+                <lightning:formattedRichText value= "{!$Label.c.GC_OCA_IsJoint_App_Part_1}"></lightning:formattedRichText>&nbsp;{!v.selectedDealerName}&nbsp;({!v.dealerInfo})&nbsp;  
+                <lightning:formattedRichText value ="{!$Label.c.GC_OCA_IsJoint_App_Part_3}"></lightning:formattedRichText>                                  
+            </li>
+            <li>
+                {!$Label.c.GC_OCA_IsJointApp_Part_2}
+            </li>
+        </ul>
+        </aura:set>
+        </aura:if> 
+    </aura:if>
+    
+    <aura:if isTrue="{!and(equals(v.formSettings.I_agree_to_share_my_basic_app__c,true),not(v.isCatCard))}">
+        
+    	<lightning:input name="shareBasicInfoConfirm" type="checkbox" checked="{!v.isShareBasicInfo}" onchange="{!c.handleChange}" label="{!$Label.c.GC_OCA_Sign_and_Submit_BasicInfo}" aura:id="isShareBasicInfoConfirm" required="{!v.formSettings.I_agree_to_share_my_basic_app_required__c}" />
+    </aura:if>
+    <br/>
+    <aura:if isTrue="{!and(equals(v.formSettings.I_agree_checkbox_display__c,false),equals(v.formSettings.sign_name_to_submit_display__c,false))}">
+         <lightning:formattedRichText value="{!$Label.c.GC_OCA_Sign_and_Submit_Disclaimer}"/>
+    </aura:if>
+  
+      <!--Added new fields to UI by harshdeep for US: 41324-->
+       <aura:if isTrue="{!equals(v.formSettings.Display_user_acting_in_own_name__c,true)}">  
+        <span style="color:rgb(194, 57, 52)">*</span>
+        {!$Label.c.GC_OCA_User_acting_in_own_name}              
+    <lightning:radioGroup name="userActingOwnName"
+                          aura:id="ocaRegistration"
+                          id="userActingOwnNameOption" 
+                          type="radio"
+                          label="{!$Label.c.GC_OCA_User_acting_in_own_name}"
+                          onchange="{!c.onChangeUserActingOwnName}"
+                          options="{!v.userActingOwnNameOption}"
+                          value="{!v.userActingOwnNameValue}"
+                          variant="label-hidden" 
+                          class="hide-standard-label"	
+                          required="{!v.formSettings.User_acting_own_name_required__c}"
+                          /> 
+    
+   <aura:if isTrue="{!equals(v.displayThirdPartyName, true) }"> 	
+        <lightning:input aura:id="ocaRegistration" name="ThirdPartyName" 
+                         label="{!$Label.c.GC_OCA_Third_party_name}"
+                         value="{!v.ocaRegistration.Third_Party_Name__c}"
+                         placeholder="{!if(v.formSettings.Third_party_name_required__c, '* ','') + $Label.c.GC_OCA_Third_party_name}"
+                         variant="label-hidden"
+                         required="{!v.displayThirdPartyName}"
+                         onchange="{!c.onChangeConditionalField}"/>
+    </aura:if>  
+ </aura:if> 
+
+ <aura:if isTrue="{!equals(v.formSettings.Display_Politically_Exposed__c,true)}">  
+    <span style="color:rgb(194, 57, 52)">*</span>
+    {!$Label.c.GC_OCA_Political_Exposed_Verbiage}              
+<lightning:radioGroup name="PoliticalExposed"
+                      aura:id="ocaRegistration"
+                      id="politicalExposedOption" 
+                      type="radio"
+                      label="{!$Label.c.GC_OCA_Political_Exposed_Verbiage}"
+                      onchange="{!c.onChangePoliticalExposed}"
+                      options="{!v.politicalExposedOption}"
+                      value="{!v.politicalExposedValue}"
+                      variant="label-hidden" 
+                      class="hide-standard-label"	
+                      required="{!v.formSettings.Politically_exposed_required__c}"
+                      /> 
+</aura:if>
+
+<aura:if isTrue="{!equals(v.formSettings.Display_have_one_or_more_credit__c,true)}">  
+    <span style="color:rgb(194, 57, 52)">*</span>
+    {!$Label.c.GC_OCA_have_one_or_more_credit}              
+<lightning:radioGroup name="haveOneOrMoreCredit"
+                      aura:id="ocaRegistration"
+                      id="haveOneOrMoreCreditOption" 
+                      type="radio"
+                      label="{!$Label.c.GC_OCA_have_one_or_more_credit}"
+                      onchange="{!c.onChangeHaveOneOrMoreCredit}"
+                      options="{!v.haveOneOrMoreCreditOption}"
+                      value="{!v.haveOneOrMoreCreditValue}"
+                      variant="label-hidden" 
+                      class="hide-standard-label"	
+                      required="{!v.formSettings.Have_one_or_more_credit_required__c}"
+                      /> 
+
+<aura:if isTrue="{!equals(v.displaylastFourDigits, true) }"> 	
+    <lightning:input aura:id="ocaRegistration" name="lastFourDigits" 
+                     label="{!$Label.c.GC_OCA_Last_Four_Digits}"
+                     value="{!v.ocaRegistration.Last_Four_Digits__c}"
+                     placeholder="{!if(v.formSettings.Last_four_digits_required__c, '* ','') + $Label.c.GC_OCA_Last_Four_Digits}"
+                     variant="label-hidden"
+                     required="{!v.displaylastFourDigits}"
+                     onchange="{!c.onChangeConditionalField}"
+                     />
+</aura:if> 
+</aura:if>
+
+
+<aura:if isTrue="{!equals(v.formSettings.Display_Mortage_Loan__c,true)}">  
+    <span style="color:rgb(194, 57, 52)">*</span>
+    {!$Label.c.GC_OCA_Mortage_Loan}              
+<lightning:radioGroup name="MortageLoan"
+                      aura:id="ocaRegistration"
+                      id="mortageLoanOption" 
+                      type="radio"
+                      label="{!$Label.c.GC_OCA_Mortage_Loan}"
+                      onchange="{!c.onChangeMortageLoan}"
+                      options="{!v.mortageLoanOption}"
+                      value="{!v.mortageLoanValue}"
+                      variant="label-hidden" 
+                      class="hide-standard-label"	
+                      required="{!v.formSettings.Mortage_loan_required__c}"
+                      /> 
+</aura:if>
+
+<aura:if isTrue="{!equals(v.formSettings.Display_Auto_Loan__c,true)}">  
+    <span style="color:rgb(194, 57, 52)">*</span>
+    {!$Label.c.GC_OCA_Auto_loan}              
+<lightning:radioGroup name="AutoLoan"
+                      aura:id="ocaRegistration"
+                      id="autoLoanOption" 
+                      type="radio"
+                      label="{!$Label.c.GC_OCA_Auto_loan}"
+                      onchange="{!c.onChangeAutoLoan}"
+                      options="{!v.autoLoanOption}"
+                      value="{!v.autoLoanValue}"
+                      variant="label-hidden" 
+                      class="hide-standard-label"	
+                      required="{!v.formSettings.Auto_loan_required__c}"
+                      /> 
+</aura:if> 
+    
+   <!--Added the checkboxes for US: 40919-->
+    <aura:if isTrue="{!equals(v.formSettings.I_agree_checkbox_part1_MX__c,true)}">
+            <lightning:formattedRichText value="{!$Label.c.GC_OCA_Agree_Checkbox_Part_1a +' '+ $Label.c.GC_OCA_Agree_Checkbox_Part_1b}"/>
+            <br/>
+            <br/>
+    </aura:if> 
+
+    <aura:if isTrue="{!equals(v.formSettings.I_agree_checkbox_part2_MX__c,true)}">
+            <lightning:input name="agree_checkbox_part2" type="checkbox" id="v.agree_checkbox_part2" checked="{!v.agree_checkbox_part2}" onchange="{!c.handleChange}" label="{!$Label.c.GC_OCA_Agree_Checkbox_Part_2}" aura:id="ocaRegistration" required="true"/>
+   </aura:if> 
+  
+    <aura:if isTrue="{!equals(v.formSettings.I_agree_checkbox_part3_MX__c,true)}">
+           <lightning:input name="agree_checkbox_part3" type="checkbox" id="v.agree_checkbox_part3" checked="{!v.agree_checkbox_part3}" onchange="{!c.handleChange}" label="{!$Label.c.GC_OCA_Agree_Checkbox_Part_3}" aura:id="ocaRegistration" required="true"/>
+   </aura:if> 
+  
+   <aura:if isTrue="{!equals(v.formSettings.I_agree_checkbox_part4_MX__c,true)}">
+        <lightning:input name="agree_checkbox_part4" type="checkbox" id="v.agree_checkbox_part4" checked="{!v.agree_checkbox_part4}" onchange="{!c.handleChange}" label="{!$Label.c.GC_OCA_Agree_Checkbox_Part_4}" aura:id="ocaRegistration" required="true"/>
+  </aura:if> 
+ 
+  <aura:if isTrue="{!equals(v.formSettings.I_agree_checkbox_part5_MX__c,true)}">
+     <lightning:formattedRichText value="{!$Label.c.GC_OCA_Agree_Checkbox_Part_5}"/>
+ </aura:if> 
+    <!--<br/>-->  
+
+    <!-- US:50214 Added by Harshdeep for Marketing authorization consent checkbox-->
+<aura:if isTrue="{!equals(v.formSettings.Marketing_Authorization__c,true)}">
+    <p class="sub-summary">
+        <lightning:formattedRichText value="{!$Label.c.GC_OCA_Marketing_Authorization}"/>
+        <br/>
+        <lightning:input aura:id="ocaRegistration" type="checkbox" label="{!$Label.c.GC_OCA_AuthorizationConsent}"
+    name="marketingAuthorization" id="v.marketingAuthorization" checked="{!v.marketingAuthorization}" required="false"/>
+    </p>  
+    <br/> 
+</aura:if>
+    
+    <aura:if isTrue="{!equals(v.formSettings.I_agree_checkbox_display__c,true)}">
+        
+        <aura:if isTrue="{!v.isFrenchTabClicked}">
+            <lightning:input aura:id="ocaRegistration" type="checkbox" label="{!v.frenchTranslation.GC_OCA_Label_Agree_to_Terms}" 
+                        name="signFormCheck" id="v.SignFormCheck" onchange="{! c.handleChange }" checked="{!v.SignFormCheck}" 
+                        required="true"/>
+            
+            <aura:set attribute="else">
+                <lightning:input aura:id="ocaRegistration" type="checkbox" label="{!$Label.c.GC_OCA_Label_Agree_to_Terms}" 
+                        name="signFormCheck" id="v.SignFormCheck" onchange="{! c.handleChange }" checked="{!v.SignFormCheck}" 
+                        required="true"/>
+            </aura:set>
+        </aura:if> 
+        
+         <!--<br/>-->   
+        <!-- <label for="Financial_Disclosure_ID1"><lightning:formattedRichText value ="{!$Label.c.GC_OCA_CA_Financial_Disclosure}"/></label>--> 
+          <!--Added By harshdeep for CA_Financial Disclosure Checkbox-->
+         
+         <!--  <aura:if isTrue="{!equals(v.containsCalifornia,true)}">
+         <aura:if isTrue="{!and(equals(v.formSettings.Financial_Disclosure__c,true))}">
+        <lightning:input name="financialDisclosure" id="financialDisclosure" type="checkbox" checked="{!v.financialDisclosure}" 
+        label="{!$Label.c.GC_OCA_CA_Financial_Disclosure}"
+        aura:id="ocaRegistration" onchange="{!c.handleChange}"
+        required="true" class="slds-m-top_medium"
+         />
+        </aura:if>
+    </aura:if> -->
+
+        <aura:if isTrue="{!equals(v.formSettings.sign_name_to_submit_display__c,true)}">
+            <lightning:input aura:id="ocaRegistration"  onchange="{!c.handleChange }" name="SignName" label="{!$Label.c.GC_OCA_Label_Signature}" 
+                                    variant="label-hidden" value="{!v.SignName}" required="true"
+                                     placeholder="{!if(true, '* ','') + $Label.c.GC_OCA_Label_Signature}"/>
+    </aura:if>
+    </aura:if> 
+
+    <aura:if isTrue="{!equals(v.formSettings.FIEL_Serial_Number_Display__c,true)}">
+        <lightning:input aura:id="ocaRegistration" required="{!v.formSettings.FIEL_Serial_Number_Required__c}"
+                            name="FIEL" label="{!$Label.c.GC_OCA_FIEL_Serial_Number}"
+                            value="{!v.ocaRegistration.FIEL_Serial_Number__c}"/>
+    </aura:if> 
+    
+    <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+    <!-- added to disable OR enable submit button   -->
+
+    <aura:if isTrue="{!and(and(v.containsCalifornia,v.signButtonClicked),v.isCatCard)}"> 
+        <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+            <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                                disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                                class="slds-m-top_medium" variant="neutral"/>                   
+                                <lightning:button label="{!$Label.c.GC_OCA_Label_Submit}"
+                                onclick="{!c.nextSection}" 
+                                disabled= "{!or(and(equals(v.triggerNextValidation,true),or(equals(v.DisableNextSection, true),equals(v.signAndSubmitNextDisabled,true))),equals(v.DisableNextSection, true))}"
+                                class="slds-m-top_medium" variant="brand"/>
+                            </div>
+    <aura:set attribute="else">
+                        <aura:if isTrue="{!equals(v.containsCalifornia, false)}">
+                            <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                            <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                                    disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                                    class="slds-m-top_medium" variant="neutral"/>                  
+                                    <lightning:button label="{!$Label.c.GC_OCA_Label_Submit}"
+                                    onclick="{!c.nextSection}" 
+                                    disabled= "{!or(and(equals(v.triggerNextValidation,true),or(equals(v.DisableNextSection, true),equals(v.signAndSubmitNextDisabled,true))),equals(v.DisableNextSection, true))}"
+                                    class="slds-m-top_medium" variant="brand"/>
+                        </div>
+                        <aura:set attribute="else">
+                            <aura:if isTrue="{!equals(OR(v.formSettings.GC_OCA_Financial_Disclosure_California__c,v.formSettings.GC_OCA_Financial_Disclosure_NewYork__c),true)}">
+                            <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                                <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                                                    disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                                                    class="slds-m-top_medium" variant="neutral"/>                  
+                                                    <lightning:button label="{!$Label.c.GC_OCA_Label_Submit}"
+                                                    onclick="{!c.nextSection}" disabled= "true"
+                                                    class="slds-m-top_medium" variant="brand"/>
+                                                </div>
+
+                                                <aura:set attribute="else">
+                    
+                                       <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                                     <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                                            disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                                            class="slds-m-top_medium" variant="neutral"/>                  
+                                    <lightning:button label="{!$Label.c.GC_OCA_Label_Submit}"
+                                         onclick="{!c.nextSection}" 
+                                         disabled= "{!or(and(equals(v.triggerNextValidation,true),or(equals(v.DisableNextSection, true),equals(v.signAndSubmitNextDisabled,true))),equals(v.DisableNextSection, true))}"
+                                         class="slds-m-top_medium" variant="brand"/>
+                                             </div>
+                                     </aura:set>
+
+
+                                                </aura:if>
+                        </aura:set>
+                        </aura:if>
+        </aura:set>
+        </aura:if>
+</aura:if>
+
+
+
+
+<aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+    <aura:if isTrue="{!and(and(v.containsCalifornia,v.signButtonClicked),v.isCatCard)}">
+    <div class="slds-grid slds-wrap slds-footer-wrap slds-grid--align-space
+                slds-grid_align-center slds-m-top_medium" role="group">
+        <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+            <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot }"
+                                disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                                class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" />
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+           
+            <lightning:button label="{!$Label.c.GC_OCA_Label_Submit}" onclick="{!c.nextSection}" 
+                              variant="brand" 
+                              disabled= "{!or(and(equals(v.triggerNextValidation,true),or(equals(v.DisableNextSection, true),equals(v.signAndSubmitNextDisabled,true))),equals(v.DisableNextSection, true))}"
+                              class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" />
+                            </div>
+    </div>
+    <aura:set attribute="else">
+        <aura:if isTrue="{!equals(v.containsCalifornia, false)}">
+            <div class="slds-grid slds-wrap slds-footer-wrap slds-grid--align-space
+            slds-grid_align-center slds-m-top_medium" role="group">
+    <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+        <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot }"
+                            disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                            class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" />
+    </div>
+    <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+       
+        <lightning:button label="{!$Label.c.GC_OCA_Label_Submit}" onclick="{!c.nextSection}" 
+                          variant="brand" 
+                          disabled= "{!or(and(equals(v.triggerNextValidation,true),or(equals(v.DisableNextSection, true),equals(v.signAndSubmitNextDisabled,true))),equals(v.DisableNextSection, true))}"
+                          class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" />
+                        </div>
+</div>
+<aura:set attribute="else">
+    <aura:if isTrue="{!equals(OR(v.formSettings.GC_OCA_Financial_Disclosure_California__c,v.formSettings.GC_OCA_Financial_Disclosure_NewYork__c),true)}">
+    <div class="slds-grid slds-wrap slds-footer-wrap slds-grid--align-space
+    slds-grid_align-center slds-m-top_medium" role="group">
+<div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+<lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot }"
+                    disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                    class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" />
+</div>
+<div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+
+<lightning:button label="{!$Label.c.GC_OCA_Label_Submit}" onclick="{!c.nextSection}" 
+                  variant="brand" disabled="true"
+                  class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" />
+                </div>
+                </div>
+
+                <aura:set attribute="else">
+                    <div class="slds-grid slds-wrap slds-footer-wrap slds-grid--align-space
+                    slds-grid_align-center slds-m-top_medium" role="group">
+                <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot }"
+                                    disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                                    class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" />
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                
+                <lightning:button label="{!$Label.c.GC_OCA_Label_Submit}" onclick="{!c.nextSection}" 
+                                  variant="brand" 
+                                  disabled= "{!or(and(equals(v.triggerNextValidation,true),or(equals(v.DisableNextSection, true),equals(v.signAndSubmitNextDisabled,true))),equals(v.DisableNextSection, true))}"
+                                  class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" />
+                                </div>
+                              </div>
+
+                </aura:set>
+           </aura:if>
+
+</aura:set>
+</aura:if>
+ </aura:set>
+    
+
+</aura:if>
+</aura:if>
+</aura:component>

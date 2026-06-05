@@ -1,0 +1,68 @@
+<template>
+	<template lwc:if={isInternalUser}>
+		<div class="slds-grid slds-wrap slds-gutters table-header">
+			<div class="slds-col slds-size_8-of-12"><span> </span></div>
+			<div class="slds-col slds-size_4-of-12"></div>
+			<div class="slds-col slds-size_1-of-12 accepted-offer">{labels.GC_CVA_Accepted}</div>
+			<div class="slds-col slds-size_2-of-12 select-offer">{labels.GC_CVA_Select_Offer}</div>
+			<div class="slds-col slds-size_3-of-12">{labels.GC_CVA_Description}<lightning-button-icon icon-name="utility:chevrondown" size="small" variant="bare" alternative-text="Sort" title="Sort" value="description" onclick={handleSort}></lightning-button-icon></div>
+			<div class="slds-col slds-size_2-of-12" style="padding: revert;">{labels.GC_CVA_CVA}<lightning-button-icon icon-name="utility:chevrondown" size="small" variant="bare" alternative-text="Sort" title="Sort" value="totalPrice" onclick={handleSort}></lightning-button-icon></div>
+			<div class="slds-col slds-size_2-of-12" style="padding-left: 44px;">{labels.GC_CVA_Net}<lightning-button-icon icon-name="utility:chevrondown" size="small" variant="bare" alternative-text="Sort" title="Sort" value="discount" onclick={handleSort}></lightning-button-icon></div>
+			<div class="slds-col slds-size_2-of-12">{labels.GC_CVA_FilterDiscount}<lightning-button-icon icon-name="utility:chevrondown" size="small" variant="bare" alternative-text="Sort" title="Sort" value="discount" onclick={handleSort}></lightning-button-icon></div>
+		</div>
+		<template lwc:if={offersReady}>
+			<template for:each={offers} for:item="offer">
+				<div key={offer.key} class="slds-grid slds-gutters table-row">
+					<div class="slds-col slds-size_1-of-12 slds-align_absolute-center">
+						<input type="radio" name={offer.key} checked={offer.accepted} onclick={handleRadio} class="cva-radio">
+					</div>
+					<div class="slds-col slds-size_2-of-12 slds-align_absolute-center">
+                    <lightning-input type="checkbox" name={offer.key} onchange={handleCheckbox} checked={offer.selected} class="cva-checkbox"></lightning-input>
+					</div>
+					<div class="slds-col slds-size_3-of-12">{offer.description}</div>
+					<div class="slds-col slds-size_2-of-12"><lightning-formatted-number value={offer.totalPrice} format-style="currency" currency-code="USD"></lightning-formatted-number></div>
+					<div class="slds-col slds-size_2-of-12" style="padding-left: 30px;"><lightning-formatted-number value={offer.discount} format-style="currency" currency-code="USD"></lightning-formatted-number></div>
+					<div class="slds-col slds-size_2-of-12"><lightning-formatted-number value={offer.filterDiscount} format-style="currency" currency-code="USD"></lightning-formatted-number></div>
+                </div>
+			</template>
+		</template>
+		<template lwc:else>
+			<div class="loader-container">
+				<c-gc_-m-c-f-_-loader></c-gc_-m-c-f-_-loader>
+			</div>
+		</template>
+	</template>
+	<template lwc:if={isNotInternalUser}>
+		<div class="slds-grid slds-wrap slds-gutters table-header">
+			<div class="slds-col slds-size_8-of-12"><span> </span></div>
+			<div class="slds-col slds-size_4-of-12"></div>
+			<div class="slds-col slds-size_1-of-12 accepted-offer" style ="padding-right: 52px;">{labels.GC_CVA_Accepted}</div>
+			<div class="slds-col slds-size_2-of-12 select-offer" style="padding-left: 13px;">{labels.GC_CVA_Select_Offer}</div>
+			<div class="slds-col slds-size_4-of-12" style="margin-right: -15px;">{labels.GC_CVA_Description}<lightning-button-icon icon-name="utility:chevrondown" size="small" variant="bare" alternative-text="Sort" title="Sort" value="description" onclick={handleSort}></lightning-button-icon></div>
+			<div class="slds-col slds-size_3-of-12">{labels.GC_CVA_CVA}<lightning-button-icon icon-name="utility:chevrondown" size="small" variant="bare" alternative-text="Sort" title="Sort" value="totalPrice" onclick={handleSort}></lightning-button-icon></div>
+			<div class="slds-col slds-size_2-of-12" style="padding-right: 36px;">{labels.GC_CVA_Net}<lightning-button-icon icon-name="utility:chevrondown" size="small" variant="bare" alternative-text="Sort" title="Sort" value="discount" onclick={handleSort}></lightning-button-icon></div>
+			<!--<div class="slds-col slds-size_2-of-12">{labels.GC_CVA_FilterDiscount}<lightning-button-icon icon-name="utility:chevrondown" size="small" variant="bare" alternative-text="Sort" title="Sort" value="discount" onclick={handleSort}></lightning-button-icon></div>-->
+		</div>
+		<template lwc:if={offersReady}>
+			<template for:each={offers} for:item="offer">
+				<div key={offer.key} class="slds-grid slds-gutters table-row">
+					<div class="slds-col slds-size_1-of-12 slds-align_absolute-center">
+						<input type="radio" name={offer.key} checked={offer.accepted} onclick={handleRadio} class="cva-radio">
+					</div>
+					<div class="slds-col slds-size_2-of-12 slds-align_absolute-center">
+                    <lightning-input type="checkbox" name={offer.key} onchange={handleCheckbox} checked={offer.selected} class="cva-checkbox"></lightning-input>
+					</div>
+					<div class="slds-col slds-size_4-of-12">{offer.description}</div>
+					<div class="slds-col slds-size_3-of-12"><lightning-formatted-number value={offer.totalPrice} format-style="currency" currency-code="USD"></lightning-formatted-number></div>
+					<div class="slds-col slds-size_2-of-12"><lightning-formatted-number value={offer.discount} format-style="currency" currency-code="USD"></lightning-formatted-number></div>
+					<!--<div class="slds-col slds-size_2-of-12"><lightning-formatted-number value={offer.filterDiscount} format-style="currency" currency-code="USD"></lightning-formatted-number></div>-->
+                </div>
+			</template>
+		</template>
+		<template lwc:else>
+			<div class="loader-container">
+				<c-gc_-m-c-f-_-loader></c-gc_-m-c-f-_-loader>
+			</div>
+		</template>
+	</template>
+</template>

@@ -1,0 +1,1 @@
+define({homeMenu:"ホーム",createQuoteMenu:"見積の作成",existingAccountsMenu:"既存アカウント",createTemplateMenu:"テンプレート",userSettingsMenu:"ユーザー設定",faqMenu:"よくある質問",logoutMenu:"ログアウト",welcomeMenu:"ようこそ",btnDone:"Done",existingQuotesMenu:"既存見積",cookieMenu:"クッキー"});

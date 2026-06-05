@@ -1,0 +1,185 @@
+<messaging:emailTemplate renderUsingSystemContextWithoutSharing="True"
+ subject="{!$Label.GC_Email_Subject_1} {!relatedTo.Online_Credit_Application__r.Name} {!$Label.GC_Email_Subject_2}" 
+    language="{!recipient.Portal_Locale__c}" 
+    recipientType="Contact" 
+    relatedToType="Online_Credit_Application_Owner__c"
+>
+    <messaging:HtmlEmailBody >
+        
+        <style>
+        .Rightaligned{
+         padding-left:50px;
+        }
+        </style>
+        
+        <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180801-53400-21045"/>
+     
+        <!--     <p>{!$Label.GC_OCA_CA_Greeting} {!relatedTo.First_Name__c},</p> -->
+
+       <apex:outputPanel rendered="{!(relatedTo.Co_Applicant_Type__c !='Business')}">
+            <p>{!$Label.GC_OCA_CA_Greeting} {!relatedTo.First_Name__c},</p>
+        </apex:outputPanel>
+        <apex:outputPanel rendered="{!(relatedTo.Co_Applicant_Type__c =='Business')}">
+            <p>{!$Label.GC_OCA_CA_Greeting} {!relatedTo.Business_Name__c},</p>
+        </apex:outputPanel> 
+        
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_CA_Coapplicant_Confimration_Email_1}" escape="false">
+                <apex:param value="{!relatedTo.Online_Credit_Application__r.Account__r.Name}"/>
+                <apex:param value="{!relatedTo.Online_Credit_Application__r.Business_Contact__r.Name}"/>                
+            </apex:outputText>
+        </p>
+
+            
+        {!$Label.GC_OCA_CA_Coapplicant_Confimration_Email_2}<br/>
+
+        <div style="margin-left:50px">
+        
+<!-- ******************************** For business customer ***********************************-->
+        
+         <apex:outputText value="{0} {1}<br/>{2} {3}<br/>{4}" escape="false" 
+           rendered="{!(relatedTo.Co_Applicant_Type__c =='Business')}">
+                <apex:param value="{!$Label.GC_CA_Email_Business_Name}"/>               
+                <apex:param value="{!relatedTo.Business_Name__c}"/>  
+                 
+                <apex:param value="{!$Label.GC_CA_Email_Email_Address}"/>               
+                <apex:param value="{!relatedTo.Business_Email__c}"/> 
+                <apex:param value="{!$Label.GC_OCA_CA_Email_Mobile_phone}"/>
+         </apex:outputText>               
+                                                              
+         <apex:outputText value=" {0}<br/>" escape="false" 
+           rendered="{!(relatedTo.Is_this_a_mobile_phone__c =='Yes' && relatedTo.Co_Applicant_Type__c =='Business')}">
+              <apex:param value="{!relatedTo.Contact__r.MobilePhone}"/>                          
+        </apex:outputText>               
+
+        <apex:outputText value=" {0}<br/>" escape="false" 
+           rendered="{!(relatedTo.Is_this_a_mobile_phone__c =='No' && relatedTo.Co_Applicant_Type__c =='Business')}">
+              <apex:param value="{!relatedTo.Contact__r.Phone}"/>  
+        </apex:outputText>               
+            
+       <apex:outputText value="{0} {1}<br/>{2} {3}<br/>" escape="false" 
+           rendered="{!(relatedTo.Co_Applicant_Type__c =='Business')}">
+           <apex:param value="{!$Label.GC_CA_Email_IsThis_Mobile_phone}"/>               
+           <apex:param value="{!relatedTo.Is_this_a_mobile_phone__c}"/> 
+                      
+           <apex:param value="{!$Label.GC_CA_Email_Mobile_Carrier}"/>               
+           <apex:param value="{!relatedTo.Mobile_Carrier__c}"/> 
+       </apex:outputText>
+                      
+     <apex:outputText value="{0} {1}<br/>{2} {3}<br/>{4} {5}<br/>{6} {7}<br/>{8} {9}<br/>" escape="false" 
+                           rendered="{!(relatedTo.Co_Applicant_Type__c =='Business')}">
+            <apex:param value="{!$Label.GC_OCA_CA_Business_Street_Address}"/>               
+            <apex:param value="{!relatedTo.Contact__r.MailingStreet}"/> 
+                          
+            <apex:param value="{!$Label.GC_CA_Email_City}"/>               
+            <apex:param value="{!relatedTo.Contact__r.MailingCity}"/>   
+                        
+            <apex:param value="{!$Label.GC_CA_Email_State}"/>               
+            <apex:param value="{!relatedTo.Contact__r.MailingState}"/>   
+                        
+            <apex:param value="{!$Label.GC_CA_Email_Postcode}"/>               
+            <apex:param value="{!relatedTo.Contact__r.MailingPostalCode}"/>   
+                        
+            <apex:param value="{!$Label.GC_CA_Email_Country}"/>               
+            <apex:param value="{!relatedTo.Contact__r.MailingCountry}"/>  
+     </apex:outputText>           
+
+<!-- *********************** For Individual customer *************************************** -->
+        
+         <apex:outputText value="{0} {1}<br/>{2} {3}<br/>{4} {5}<br/>{6}" escape="false" 
+                               rendered="{!(relatedTo.Co_Applicant_Type__c !='Business')}">
+                <apex:param value="{!$Label.GC_CA_Email_First_Name}"/>    
+                <apex:param value="{!relatedTo.Contact__r.FirstName}"/>    
+                <apex:param value="{!$Label.GC_CA_Email_Last_name}"/>     
+                <apex:param value="{!relatedTo.Contact__r.LastName}"/>
+                <apex:param value="{!$Label.GC_OCA_Field_Label_EmailAddress}:"/>     
+                <apex:param value="{!relatedTo.Business_Email__c}"/>
+                <apex:param value="{!$Label.GC_CA_Email_Mobile_phone}"/>
+        </apex:outputText>           
+
+        <apex:outputText value=" {0}<br/>" escape="false" 
+           rendered="{!(relatedTo.Is_this_a_mobile_phone__c =='Yes' && relatedTo.Co_Applicant_Type__c !='Business')}">
+              <apex:param value="{!relatedTo.Contact__r.MobilePhone}"/>                          
+        </apex:outputText>               
+
+        <apex:outputText value=" {0}<br/>" escape="false" 
+           rendered="{!(relatedTo.Is_this_a_mobile_phone__c =='No' && relatedTo.Co_Applicant_Type__c !='Business')}">
+              <apex:param value="{!relatedTo.Contact__r.Phone}"/>  
+        </apex:outputText>               
+            
+       <apex:outputText value="{0} {1}<br/>" escape="false" 
+                       rendered="{!(relatedTo.Co_Applicant_Type__c !='Business')}">
+              <apex:param value="{!$Label.GC_CA_Email_IsThis_Mobile_phone}"/>     
+              <apex:param value="{!relatedTo.Is_this_a_mobile_phone__c}"/>
+       </apex:outputText>     
+                    
+     <apex:outputText value="{0} {1}<br/>{2} {3}<br/>{4} {5}<br/>" escape="false" 
+                           rendered="{!(relatedTo.Co_Applicant_Type__c !='Business')}">
+            <apex:param value="{!$Label.GC_CA_Email_Mobile_Carrier}"/>     
+            <apex:param value="{!relatedTo.Mobile_Carrier__c}"/>
+           <!-- <apex:param value="{!$Label.GC_CA_Email_Social_Insurance_Number}"/>     
+            <apex:param value="{!relatedTo.Social_Security_Number__c}"/>
+            <apex:param value="{!$Label.GC_CA_Email_Date_of_Birth}"/>     
+            <apex:param value="{!relatedTo.Date_of_Birth__c}"/>-->
+            <apex:param value="{!$Label.GC_OCA_Field_Label_CoApplicant_Ownership_Pct}"/>     
+            <apex:param value="{!relatedTo.of_Ownership__c}"/>
+            <apex:param value="{!$Label.GC_CA_Email_Street_Address}"/>     
+            <apex:param value="{!relatedTo.Contact__r.MailingStreet}"/>
+     </apex:outputText>     
+     <apex:outputText value="{0} {1}<br/>{2} {3}<br/>{4} {5}<br/>{6} {7}<br/>{8} {9}<br/>" escape="false" 
+                           rendered="{!(relatedTo.Co_Applicant_Type__c !='Business')}">
+            <apex:param value="{!$Label.GC_CA_Email_City}"/>     
+            <apex:param value="{!relatedTo.Contact__r.MailingCity}"/>
+            <apex:param value="{!$Label.GC_Email_State}"/>     
+            <apex:param value="{!relatedTo.Contact__r.MailingState}"/>
+            <apex:param value="{!$Label.CA_Email_Postcode}"/>
+            <apex:param value="{!relatedTo.Contact__r.MailingPostalCode}"/>     
+            <apex:param value="{!$Label.GC_CA_Email_Country}"/>   
+            <apex:param value="{!relatedTo.Contact__r.MailingCountry}"/>  
+            <apex:param value="{!$Label.GC_CA_Email_Resided_2Years}"/>
+            <apex:param value="{!relatedTo.Have_you_resided_at_this_address_for_3__c}"/>
+                                           
+     </apex:outputText>     
+     <apex:outputText value="{0} {1}<br/>{2} {3}<br/>{4} {5}<br/>{6} {7}<br/>{8}" escape="false" 
+                           rendered="{!(relatedTo.Co_Applicant_Type__c !='Business')}">
+            <apex:param value="{!$Label.GC_CA_Email_Pre_Street_Address}"/>
+            <apex:param value="{!relatedTo.Previous_Home_Street__c}"/>     
+            <apex:param value="{!$Label.GC_CA_Email_Pre_City}"/>  
+            <apex:param value="{!relatedTo.Previous_Home_City__c}"/>   
+            <apex:param value="{!$Label.GC_Email_Pre_State}:"/> 
+            <apex:param value="{!relatedTo.Previous_Home_State__c}"/>    
+            <apex:param value="{!$Label.CA_Email_Pre_zip_code}:"/>
+            <apex:param value="{!relatedTo.Previous_Home_Postal_Code__c}"/>     
+            <apex:param value="{!$Label.GC_CA_Email_Pre_Country}"/>
+     </apex:outputText>     
+     <apex:outputText value="{0}<br/>" escape="false" 
+            rendered="{!(relatedTo.Co_Applicant_Type__c !='Business' && relatedTo.Previous_Home_State__c != '')}">
+            <apex:param value="{!relatedTo.Previous_Home_Country__c}"/>                     
+     </apex:outputText>     
+  </div>
+         
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_CA_Coapplicant_Confimration_Email_3}" escape="false">
+                <apex:param value="{!relatedTo.Online_Credit_Application__r.Name}"/>
+            </apex:outputText>
+        </p>
+        
+           <p>
+            <apex:outputText value="{!$Label.GC_OCA_Coapplicant_Confimration_Email_4}" escape="false">
+                <apex:param value="{!relatedTo.Online_Credit_Application__r.Business_Contact__r.Name}"/>
+            </apex:outputText>
+        </p>
+        
+          <p>
+            <apex:outputText value="{!$Label.GC_OCA_Coapplicant_Confimration_Email_5}" escape="false">
+            </apex:outputText>
+        </p>
+        
+
+      <!--  <c:GC_OCA_CA_RelatedPartyButton buttonLabel="{!$Label.GC_Button_Label_Complete_My_Application}" linkString="{!relatedTo.Encrypted_String__c}" 
+                                        language="{!relatedTo.Online_Credit_Application__r.Contact_Language__c}"/> -->
+
+        <c:GC_MCF_Email_Footer />
+
+    </messaging:HtmlEmailBody>
+</messaging:emailTemplate>

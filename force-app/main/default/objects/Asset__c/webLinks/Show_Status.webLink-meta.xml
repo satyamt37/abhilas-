@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Show_Status</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>IL Show Status</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>var DisplayMessage = &quot;&quot;;
+var sAstatus = &quot;{!Asset__c.RM_Asset_Status__c}&quot;;
+var sFlag = &quot;{!Asset__c.Inventory_On_Hold__c}&quot;;
+var sReason = &quot;{!Asset__c.Inventory_On_Hold_Reason__c}&quot;;
+var sSold = &quot;{!Asset__c.Sold_Status__c}&quot;;
+var pStatus = &quot;{!Asset__c.Process_Status__c}&quot;;
+var dHold = &quot;{!Asset__c.Dealer_Hold__c}&quot;;
+
+DisplayMessage = &quot;Asset Status:  &quot; +  sAstatus + &quot;\n\n&quot;;
+
+DisplayMessage = DisplayMessage + &quot;Inventory On Hold Reason:  &quot; + sReason + &quot;\n\n&quot;;
+
+if(dHold == 1){
+DisplayMessage = DisplayMessage + &quot;Dealer Hold: Yes  &quot; + &quot;\n\n&quot;;
+}else{
+DisplayMessage = DisplayMessage + &quot;Dealer Hold: No  &quot; + &quot;\n\n&quot;;
+}
+
+DisplayMessage = DisplayMessage + &quot;Sold Status:  &quot; + sSold + &quot;\n\n&quot;;
+
+DisplayMessage = DisplayMessage + &quot;Process Status:  &quot; + pStatus + &quot;\n\n&quot;;
+
+alert(DisplayMessage);</url>
+</WebLink>

@@ -1,0 +1,436 @@
+<div class="height35"></div>
+<div class="cat-finQuote cat-previewQuote">
+	<div>
+		<div class="cat-alert-congrats">
+			<h2><%-bundle.lblcongratulation%>!</h2>
+			<p>
+				<%if(accountType=="New"){%><%-bundle.lblnewcust%><strong>"<%-customerDetails.companyName%>"</strong><%-bundle.lblsuccess%> <%}%>
+				<%-bundle.lblnewquote%><strong>"<%-QuoteDetails.quoteName%>"</strong><%-bundle.lblsaved%>
+			</p>
+			<p>
+				<%-bundle.lbltoedit%>
+			</p>
+			<button id="gotoaccount" type="button" class="btn btn-default">
+				<%-customerDetails.companyName%>
+			</button>
+		</div>
+		<%if((resultForPreview.length)>0){%>
+		<section class="">
+			<div id="previewSection">
+				<div class="h1">
+					<%-bundle.lblPreviewQuote%>
+				</div>
+				<div class="panel">
+					<div class="cat-previewHead">
+						<span class="cat-catLogo pull-left"></span>
+						<span class="cat-dealerLogo pull-right"><img src="data:image/jpeg;base64,<%- dealer.dealerLogo%>" alt="" onerror="$('.cat-dealerLogo').hide();"></span>
+					</div>
+					<div class="cat-gaf"></div>
+					<div class="h5 clearFloat disc">
+						<strong><%-bundle.lbldisclaimer%></strong>
+					</div>
+					<div class="well">
+						<%-bundle.lblcal%>
+					</div>
+					<div class="list-group cat-list-group resetMargin">
+						<div class="list-group-item">
+							<span class="pull-left"><%-bundle.lbldates%>:</span><strong><%-moment(QuoteDetails.startDate).format(dateformat)%> <%-bundle.lblto%> <%-moment(QuoteDetails.ExpirationDate).format(dateformat)%></strong>
+						</div>
+						<div class="list-group-item cat-marginBtm25">
+							<span class="pull-left"><%-bundle.lblDescription%>:</span><strong><%-QuoteDetails.quoteDescription%></strong>
+						</div>
+					</div>
+					<div class="h5 clearFloat">
+						<strong><%-bundle.lblCustomer%></strong>
+					</div>
+					<div class="list-group cat-list-group resetMargin">
+						<div class="list-group-item">
+							<span class="pull-left"><%-commonbundle.lblcustomername%>:</span><strong><%-customerDetails.companyName%></strong>
+						</div>
+						<div class="list-group-item">
+							<span class="pull-left"><%-bundle.lblContactname%>:</span><strong><%-customerDetails.customerFirstName%>&#160 <%-customerDetails.customerLastName%></strong>
+						</div>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-commonbundle.lblcountry%>:</span><strong><%-customerDetails.country%></strong>
+						</div>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-commonbundle.lblAddress%>:</span><strong><%-customerDetails.address%></strong>
+						</div>
+						<div class="list-group-item">
+							<span class="pull-left"><%-commonbundle.lblcity%>:</span><strong><%-customerDetails.city%></strong>
+						</div>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-commonbundle.lblstate%>/<%-commonbundle.lblprovince%>:</span><strong><%-customerDetails.state%></strong>
+						</div>
+						<div class="list-group-item">
+							<span class="pull-left"><%-commonbundle.lblpostalcode%>:</span><strong><%-customerDetails.postalCode%></strong>
+						</div>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-commonbundle.lblphoneoff%>:</span><strong>
+								<% if(customerDetails.phoneOffice !== null){%>
+								<a href="tel:+<%-customerDetails.phoneOffice%>" class="colorBlack">
+									<%var isAlpha=isNaN(customerDetails.phoneOffice);if(isAlpha){%><%-customerDetails.phoneOffice%>
+									<%}else{%><%-customerDetails.phoneOffice.phoneFormat(phoneFormat)%><%}%>
+
+									</a><%}%>
+								</strong>
+						</div>
+						<div class="list-group-item">
+							<span class="pull-left"><%-commonbundle.lblphonemob%>:</span><strong>
+								<% if(customerDetails.phoneMobile !== null){%>
+								<a href="tel:+<%-customerDetails.phoneMobile%>" class="colorBlack">
+									<%var isAlpha=isNaN(customerDetails.phoneMobile);if(isAlpha){%><%-customerDetails.phoneMobile%>
+									<%}else{%><%-customerDetails.phoneMobile.phoneFormat(phoneFormat)%><%}%>
+									</a><%}%></strong>
+						</div>
+						<div class="list-group-item cat-marginBtm20">
+							<span class="pull-left"><%-bundle.lblmail%>:</span><a href="mailto:<%-customerDetails.custEmail%>" class="colorBlack"><strong><%-customerDetails.custEmail%></strong></a>
+						</div>
+
+					</div>
+
+						<div class="h5 clearFloat">
+						<strong><%-bundle.lblDealer%></strong>
+					</div>
+					<div class="list-group cat-list-group resetMargin">
+						<%if(dealer.role !="CATInternalUser"){%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-bundle.lblDealerName%>:</span><strong><%-dealer.dealersList[0].dealerName%></strong>
+						</div>
+						<%}%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-bundle.lblSalesperson%>:</span><strong><%-dealer.firstName%>&#160 <%-dealer.lastName%></strong>
+						</div>
+						<div class="list-group-item">
+							<span class="pull-left"><%-bundle.lblTelephone%>:</span><strong>
+								<% if(dealer.mobilePhone !== null){%>
+								<a href="tel:+<%-dealer.mobilePhone%>" class="colorBlack"><%- dealer.mobilePhone.phoneFormat(phoneFormat)%></a><%}%></strong>
+						</div>
+						<div class="list-group-item cat-marginBtm10">
+							<span class="pull-left"><%-bundle.lblmail%>:</span><a href="mailto:<%-dealer.dealerEmail%>" class="colorBlack"><strong>
+								<%var isAlpha=isNaN(dealer.dealerEmail);if(isAlpha){%><%-dealer.dealerEmail%>
+								<%}else{%><%-dealer.dealerEmail.phoneFormat(phoneFormat)%><%}%>
+
+								</strong></a>
+						</div>
+					</div>
+
+					<div class="h5 clearFloat">
+						<strong><%-bundle.lblequipdetail%></strong>
+					</div>
+					<div class="list-group cat-list-group cat-marginBtm-10">
+
+
+						<table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="cat-removeBorder text-left"><strong class="underline"><%-bundle.lblUsedNew%></strong></th>
+                                    <th class="cat-removeBorder text-left"><strong class="underline"><%-bundle.lblModel%></strong></th>
+                                    <th class="cat-removeBorder text-right"><strong class="underline"><%-bundle.lblQuantity%></strong></th>
+                                    <th class="cat-removeBorder text-right"><strong class="underline"><%-bundle.lblsale%></strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+						<%_.each(QuoteDetails.products,function(item,key) { %>
+						<tr>
+										<td>
+											<div class="text-left"><%-item.status__c%></div>
+
+										</td>
+										<td >
+											<div class="text-left"><%-item.model__c%></div>
+
+										</td>
+										<td >
+											<div class="text-right"><%-item.quantity__c%></div>
+
+										</td>
+										<td >
+											<div class="text-right"><%- numeral(item.salePrice__c).format("0,0")%></div>
+
+										</td>
+										</tr>
+						<% }); %>
+
+						</tbody>
+                        </table>
+					</div>
+					<div class="h5 clearFloat">
+						<strong><%-bundle.lblpricing%></strong>
+					</div>
+					<div class="list-group cat-list-group resetMargin">
+						<%if(inputfieldLabels["Currency"] !==undefined){%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-inputfieldLabels["Currency"]%>:</span><strong><%-QuoteDetails.quoteCurrency %></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["DealerVariance"] !==undefined){%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-inputfieldLabels["DealerVariance"]%>:</span><strong><%-QuoteDetails.dealerDiscount%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["DownPayment"] !==undefined){%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-inputfieldLabels["DownPayment"]%>:</span><strong><%-QuoteDetails.downPayment %></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["EPP_ECS"] !==undefined){%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-inputfieldLabels["EPP_ECS"]%>:</span><strong><%-QuoteDetails.EPP_ESC %></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["PhysicalDamageInsurance"] !==undefined){%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-inputfieldLabels["PhysicalDamageInsurance"]%>:</span><strong><%-QuoteDetails.physicalDamageInsurance%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["TradeIn"] !==undefined){%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-inputfieldLabels["TradeIn"]%>:</span><strong><%-QuoteDetails.tradeIn%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["TradeInPayoff"] !==undefined){%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-inputfieldLabels["TradeInPayoff"]%>:</span><strong><%-QuoteDetails.tradeInPayoff%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["Tax1"] !==undefined){%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-inputfieldLabels["Tax1"]%>:</span><strong><%-QuoteDetails.tax1%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["Tax2"] !==undefined){%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-inputfieldLabels["Tax2"]%>:</span><strong><%-QuoteDetails.tax2%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["Tax3"] !==undefined){%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-inputfieldLabels["Tax3"]%>:</span><strong><%-QuoteDetails.tax3%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["AdditionalFees"]!==undefined){%>
+						<div class="list-group-item">
+							<span class="pull-left"><%-inputfieldLabels["AdditionalFees"]%>:</span><strong><%-QuoteDetails.additionalFees%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["AdditionalCosts"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["AdditionalCosts"]%>:</span><strong><%-QuoteDetails.additionalCosts%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["SkipPayment"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["SkipPayment"]%>:</span><strong><%-QuoteDetails.SkipMonthsPayment%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["NonFinanceableCosts"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["NonFinanceableCosts"]%>:</span><strong><%-QuoteDetails.nonFinanceableCosts%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["PartnershipLevel"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["PartnershipLevel"]%>:</span><strong><%-QuoteDetails.partnershipLevel%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["PaymentFrequency"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["PaymentFrequency"]%>:</span><strong><%-QuoteDetails.paymentFrequency%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["NonFinanceableFees"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["NonFinanceableFees"]%>:</span><strong><%-QuoteDetails.nonFinanceableFees%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["GracePeriod"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["GracePeriod"]%>:</span><strong><%-QuoteDetails.gracePeriod%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["dealerSpecificTax1"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["dealerSpecificTax1"]%>:</span><strong><%-QuoteDetails.dealerSpecificTax1%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["dealerSpecificTax2"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["dealerSpecificTax2"]%>:</span><strong><%-QuoteDetails.dealerSpecificTax2%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["dealerSpecificTax3"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["dealerSpecificTax3"]%>:</span><strong><%-QuoteDetails.dealerSpecificTax3%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["dealerSpecificAdditionalFees"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["dealerSpecificAdditionalFees"]%>:</span><strong><%-QuoteDetails.dealerSpecificAdditionalFees%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["dealerSpecificAdditionalCosts"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["dealerSpecificAdditionalCosts"]%>:</span><strong><%-QuoteDetails.dealerSpecificAdditionalCosts%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["dealerSpecificNonFinanceableFees"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["dealerSpecificNonFinanceableFees"]%>:</span><strong><%-QuoteDetails.dealerSpecificNonFinanceableFees%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["dealerSpecificNonFinanceableCosts"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["dealerSpecificNonFinanceableCosts"]%>:</span><strong><%-QuoteDetails.dealerSpecificNonFinanceableCosts%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["NonFinancedTax1"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["NonFinancedTax1"]%>:</span><strong><%-QuoteDetails.NonFinancedTax1%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["NonFinancedTax2"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["NonFinancedTax2"]%>:</span><strong><%-QuoteDetails.NonFinancedTax2%></strong>
+						</div>
+						<%}%>
+						<%if(inputfieldLabels["NonFinancedFee2"] !==undefined){%>
+						<div class="list-group-item ">
+							<span class="pull-left"><%-inputfieldLabels["NonFinancedFee2"]%>:</span><strong><%-QuoteDetails.NonFinancedFee2%></strong>
+						</div>
+						<%}%>
+					</div>
+					<div class="h2">
+						<%-bundle.lblMonthlyPayment%>
+					</div>
+					<div class="floatlegend">
+						<%if((previewChartData.loan).length>0){%>
+							<span class="label cat-label-legend-yellowTag pull-right cat-graph-legend"><%-labels.loanLabel%></span>
+						<%}
+						if((previewChartData.finLease).length>0){%>
+							<span class="label cat-label-legend-grayTag pull-right cat-graph-legend"><%-labels.financeLeaseLabel%></span>
+						<%}
+						if((previewChartData.opLease).length>0){%>
+							<span class="label cat-label-legend-blackTag pull-right cat-graph-legend"><%-labels.operatingLeaseLabel%></span>
+						<%}%>
+
+					</div>
+
+
+					<div class="emailPreviewaCancas">
+						<span class="cat-chartXaxisTxt"><%-bundle.lblpay%></span>
+						<canvas id="canvas"></canvas>
+					</div>
+					<div class="lblTerms">
+						<%-bundle.lblTerms%>
+					</div>
+					<div class="cat-paymentList">
+
+						<table class="table">
+	 <tbody>
+
+
+
+							<%_.each(resultForPreview,function(item,key) {%>
+									<tr class="sendEmailOuterLoan">
+										<td class="text-left cat-width190">
+											<div class="h5"><strong><%-item.QuoteTerm%> <%-bundle.lblMonth%>
+											<%if(item.QuoteType=="Loan"){%> <%- labels.loanLabel %> <%}
+												else if(item.QuoteType=="OperatingLease"){%> <%-labels.operatingLeaseLabel %> <%}
+												else if(item.QuoteType=="FinanceLease")	{%> <%-labels.financeLeaseLabel%> <%}%>
+											</strong></div>
+											<div class="list-group cat-list-group resetMargin">
+											<div class="list-group-item clearfix show">
+													<span class="pull-left cat-width110"></span>
+
+														<table width="100%">
+														<% _.each(fieldLabel,function(item2) {
+                                                           if(item && item2){
+                                                           	if(item2[0]!="QuoteType" && item2[0]!="QuotePaymentTimeFrame" && item2[0]!="QuoteTerm"){
+
+                                                           		if( item.QuoteType =="FinanceLease" && item2[0] == "QuoteOptions"){
+                                                           			if(item[item2[0]] !== undefined){%>
+                                                                  <tr><td><%-item2[1]%></td>
+                                                                  	<%if(item[item2[0]] > 999){%>
+                                                                  	<td><%-numeral(item[item2[0]]).format("0,0")%></td></tr>
+                                                                  <%}else{%>
+                                                                  	<td><%-item[item2[0]]%></td></tr>
+                                                                  <%}%>
+                                                                <%}}
+								<!-- princmr - Removing userRole == CATInternalUser to make viewable for dealers -->
+                                                                else if(item.QuoteType =="OperatingLease" && item2[0] == "QuoteResidualValue"){
+                                                                	if(item[item2[0]] !== undefined){%>
+                                                                  <tr><td><%-item2[1]%></td><td><%-item[item2[0]]%></td></tr>
+                                                                <%}}
+
+                                                                else if(item.QuoteType =="Loan" && item2[0] == "QuoteBalloonPayment"){
+                                                                	if(item[item2[0]] !== undefined){%>
+                                                                  <tr><td><%-item2[1]%></td>
+                                                                  	<%if(item[item2[0]] > 999){%>
+                                                                  		<td><%-numeral(item[item2[0]]).format("0,0")%></td></tr>
+                                                                 	 <%}else{%>
+                                                                  	<td><%-item[item2[0]]%></td></tr>
+                                                                  <%}%>
+                                                                <%}}
+
+                                                                else if(item2[0] != "QuoteResidualValue" && item2[0]  != "QuoteOptions" && item2[0]  != "QuoteBalloonPayment"){
+                                                                	if(item[item2[0]] !== undefined){%>
+                                                                  <tr><td><%-item2[1]%></td>
+                                                                  	<%if(item[item2[0]] > 999){%>
+	                                                                  	<td><%-numeral(item[item2[0]]).format("0,0")%></td></tr>
+	                                                                  <%}else{%>
+                                                                  	<td><%-item[item2[0]]%></td></tr>
+                                                                  <%}%>
+                                                                <%}}
+                                                            }
+                                                            }
+                                                            }); %>
+
+														</table>
+
+
+													</div>
+											</div>
+										</td>
+										</tr>
+
+
+								<% }); %>
+
+                            </tbody>
+						</table>
+					</div>
+				<div class ="additional-info hide">
+					<div class="h5 clearFloat">
+						<strong><%-bundle.lbladditionalinfo%></strong>
+					</div>
+
+					<div class="list-group cat-list-group resetMargin">
+
+						<%_.each(QuoteDetails.products,function(item,key) { %>
+						<div class="list-group-item">
+							<%_.each(item.merchandisePrograms,function(item1,key1) { %>
+							<span class="pull-left cat-marginBtm20"><%-item1.disclaimer%></span>
+							<% }); %>
+						</div>
+						<% }); %>
+					</div>
+				</div>
+
+				</div>
+		</section>
+		<%}%>
+	</div>
+	<div class="panel-footer navbar-fixed-bottom">
+		<div class="btn-toolbar" role="toolbar">
+			<button id="cat-cancelBtn" class="btn cat-btn-cancel">
+				<%-commonbundle.btnclose%>
+			</button>
+			<button id="save" type="button" class="btn cat-btn-success pull-right">
+				<%-bundle.btnEmailQuote%>
+			</button>
+		</div>
+	</div>
+</div>
+<div class="height43"></div>
+</div>

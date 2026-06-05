@@ -1,0 +1,192 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="GC_UserMaintenanceController">
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+    
+	<aura:attribute name="user" type="User"/>
+    <aura:attribute name="isInternalUser" type="boolean" default="false"/>
+	<aura:attribute name="confirmEmail" type="string"/>
+    <aura:attribute name="mobilePhone" type="string"/>
+	<aura:attribute name="primaryLocSelect" type="String"/>
+	<aura:attribute name="passwordChangeLink" type="string"/>
+	<aura:attribute name="savingForm" type="boolean" default="false"/>
+	<aura:attribute name="languageList" type="List" default="[]"/>
+    <aura:attribute name="portalCountry" type="string"/>
+    <aura:attribute name="mobileCountryCode" type="string"/>
+	<aura:attribute name="portalCountryMap" type="string"/>   
+    <aura:attribute name="phoneVariant" type="string"/>
+    <aura:attribute name="phonePlaceholder" type="string"/>
+    <aura:attribute name="mobileNumEnabled" type="Boolean"/>
+    <aura:attribute name="enableInfo" type="Boolean" default="false"/>
+    <aura:attribute name ="phoneMaxLen" type="integer" default="25" />
+    <!-- Added by DP for country list -->
+    <aura:attribute name="countriesList" type="List" default="[]"/>
+    <aura:attribute name="isValidPhone" type="boolean" default="true"/>
+    
+    <!--start to add for company role field for user story 9148 by amol amit on 29 oct 2021-->
+    <aura:attribute name="isRoleFieldEnable" type="boolean"/>
+    <aura:attribute name="options" type="List" />
+    <aura:attribute name="selectedValue" type="String"/>
+
+    <!-- Added for delete my account -->
+    <aura:attribute name="deleteAccount" type="Boolean" default="false"/>
+    <aura:attribute name="customerPortalUser" type="Boolean" default="false"/>
+    <aura:attribute name="dealerPortalUser" type="Boolean" default="false"/>
+    <aura:attribute name="internalPortalUser" type="Boolean" default="false"/>
+
+    <!--Added url for Security Settings Button-->
+    <aura:attribute name="securityLink" type="String"/>
+
+	<c:GC_PageHeader title="{!$Label.c.GP_Update_Personal_Information}"/>
+	<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+		<div class="slds-col slds-size_1-of-1">  
+            <!-- MCF UI: princmr - updated all inputs on cmp with new styling/requirements -->
+            <!-- MCF UI: princmr - these inputs need to be initialized with a blank variant since they are prepopulated with data -->
+            <lightning:input 
+                    type="text"
+                    aura:id="userdata" 
+                    required="true"
+                    disabled="{!v.isInternalUser ? true : false}"
+                    placeholder="{! '* ' + $Label.c.GP_First_Name}"   
+                    variant=""
+                    onchange="{!c.itemsChange}"
+                    label="{!$Label.c.GP_Name}"
+                    ariaLabel="{!$Label.c.GP_First_Name}" 
+                    class="form-field" 
+                    value="{!v.user.FirstName}"/>
+ 		</div>
+ 		<div class="slds-col slds-size_1-of-1">
+             <lightning:input 
+                    type="text"
+                    aura:id="userdata" 
+                    required="true"
+                    disabled="{!v.isInternalUser ? true : false}"
+                    placeholder="{! '* ' + $Label.c.GP_Last_Name}"   
+                    variant=""
+                    onchange="{!c.itemsChange}"
+                    label="{!$Label.c.GP_Last_Name}"
+                    ariaLabel="{!$Label.c.GP_Last_Name}" 
+                    class="form-field" 
+                    value="{!v.user.LastName}"/>
+ 		</div>
+ 		<div class="slds-col slds-size_1-of-1">
+            <lightning:input 
+                    type="text"
+                    aura:id="userdata" 
+                    required="true"
+                    disabled="{!v.isInternalUser ? true : false}"
+                    placeholder="{! '* ' + $Label.c.GP_Email_Addr}"   
+                    variant=""
+                    onchange="{!c.itemsChange}"
+                    label="{!$Label.c.GP_Email_Addr}"
+                    ariaLabel="{!$Label.c.GP_Email_Addr}" 
+                    class="form-field" 
+                    value="{!v.user.Email}"/>
+ 		</div>
+ 		<div class="slds-col slds-size_1-of-1">
+            <lightning:input 
+                    type="text"
+                    aura:id="userdata" 
+                    required="true"
+                    disabled="{!v.isInternalUser ? true : false}"
+                    placeholder="{! '* ' + $Label.c.GP_Re_enter_Email_Address}"   
+                    variant=""
+                    onchange="{!c.itemsChange}"
+                    label="{!$Label.c.GP_Re_enter_Email_Address}"
+                    ariaLabel="{!$Label.c.GP_Re_enter_Email_Address}" 
+                    class="form-field" 
+                    value="{!v.confirmEmail}"/>
+ 		</div>
+        <!--start to add for company role field for user story 9148 by amol amit on 29 oct 2021-->
+        <div class="slds-col slds-size_1-of-1">
+            <aura:if isTrue="{!v.isRoleFieldEnable}">
+                <div>  
+                    <lightning:select name="role" label="{!$Label.c.GC_Company_Role}" aura:id="contactRoledata" onchange="{! c.onChangeRole }" class="custom_font">
+                        
+                        <aura:iteration items="{!v.options}" var="option">
+                            <option text="{!option.label}" value="{!option.value}" selected="{!option.value == v.selectedValue}"/>
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+            </aura:if>
+        </div>
+        <!--End to add for company role field for user story 9148 by amol amit on 29 oct 2021-->
+      <!--<aura:if isTrue="{!not(v.isInternalUser)}">-->
+      <!-- MCF UI: princmr - only show mobile num if enabled on country obj and user is not internal -->
+      <aura:if isTrue="{!and(v.mobileNumEnabled, not(v.isInternalUser))}">
+        <!-- Added by DP for country list -->
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-7 slds-large-size_1-of-5">
+
+ 			<lightning:select aura:id="phonecode" label="{!$Label.c.GC_Code}" onchange="{!c.updateChoice}">
+                	<option value="{!v.portalCountryMap}">{!v.portalCountryMap}</option>
+        			<aura:iteration items="{!v.countriesList}" var="ph" indexVar="index" >
+            			<option value="{!ph}" >{!ph}</option>
+        			</aura:iteration>
+    		</lightning:select>
+
+        </div> 	
+		<div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-7 slds-large-size_4-of-5">
+            <lightning:input 
+                    type="tel"
+                    id="phone"
+                    aura:id="phone"  
+                    variant="{!v.phoneVariant}"
+                    onchange="{!c.itemsChange}"
+                    placeholder="{!v.phonePlaceholder}"
+                    label="{!$Label.c.GC_MobilePhone}"
+                    ariaLabel="{!$Label.c.GC_MobilePhone}" 
+                    class="form-field phone"
+                    value="{!v.mobilePhone}"
+                    maxlength="25"
+                    minlength="3"
+                    onblur="{!c.checkValidity}"
+                    onfocus="{!c.showInfo}"
+                    />
+        </div>
+          <aura:if isTrue="{!v.enableInfo}">
+              <b>{!$Label.c.Mobile_Legal_info_Header}</b><br/>
+              <div>
+              {!$Label.c.Mobile_Legal_info}
+              </div>
+          </aura:if>
+      </aura:if>
+ 		<div class="slds-col slds-size_1-of-1 mobilePadding">
+ 			<lightning:select aura:id="languageSelect" label="{!$Label.c.GP_PrimaryLanguage}" required = "true">
+        			<aura:iteration items="{!v.languageList}" var="lang" indexVar="index">
+            			<option value="{!lang.value}" selected="{!lang.value==v.primaryLocSelect}">{!lang.label}</option>
+        			</aura:iteration>
+    		</lightning:select>
+ 		</div>
+ 		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+ 		</div>
+ 		
+
+ 		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-top_large slds-text-align_right">
+            
+			
+            <lightning:button aura:id="resetForm" variant="brand-outline"
+			                  label="{!$Label.c.GP_Reset}" title="{!$Label.c.GP_Reset}"
+			                  onclick="{!c.resetFormData}" class="mobileButton"/>
+            <lightning:button aura:id="submit" variant="brand"
+			                  label="{!$Label.c.GP_Submit}" title="{!$Label.c.GP_Submit}"
+			                  onclick="{!c.updateUserData}" class="mobileButton"/>
+	 	</div>
+ 	</div>
+     <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-top_large">
+        <aura:if isTrue="{!not(or(v.dealerPortalUser, v.internalPortalUser))}">
+            <lightning:button aura:id="deleteAccount" variant="brand-outline"
+                        label="{!$Label.c.GC_Delete_My_Account}" title="{!$Label.c.GC_Delete_My_Account}"
+                        onclick="{!c.deleteMyAccount}" class="mobileButton"/>
+            <lightning:button variant="neutral" label="{!$Label.c.GC_RR_SecuritySettings}"
+            onclick="{!c.goToLink}" name="{!v.securityLink}"/>
+        </aura:if> 
+    </div>
+     <aura:if isTrue="{!v.deleteAccount}">
+        <div class="slds-modal__content">
+            <c:gC_DeleteMyAccount UserData="{!v.user.Id}"/>
+        </div>
+     </aura:if>
+     
+ 	<aura:if isTrue="{!v.savingForm}">
+        <lightning:spinner alternativeText="Loading" size="x-large" />
+    </aura:if>
+	
+</aura:component>

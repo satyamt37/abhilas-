@@ -1,0 +1,84 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes,lightning:isUrlAddressable,flexipage:availableForAllPageTypes"
+                controller="GC_DealerLocatorController">
+    
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+    <aura:attribute name="retailSupportPhone" type="String"/>
+    <aura:attribute name="cvaSupportPhone" type="String"/>
+    <aura:attribute name="cardSupportPhone" type="String"/>
+    <aura:attribute name="dealerLocatorURL" type="String"/>
+    <aura:attribute name="hasCatCard" type="boolean" default="false"/>
+    <aura:attribute name="isInternalUser" type="boolean" default="false"/>
+    <aura:attribute name="isCvaUser" type="boolean" default="false"/>
+    <aura:attribute name="isDealerPortalUser" type="boolean" default="false"/>
+
+
+    <aura:attribute name="CatVantageSupportPhoneLink" type="String"/>
+    <aura:attribute name="CatVantageSupportPhone" type="String"/>
+    <aura:attribute name="GC_RR_Cat_Vantage" type="String"/>
+    <aura:attribute name="catInsuranceInquiresPhone" type="String"/>
+
+    <aura:attribute name="hascatvantageenabled" type="String"/>
+    <aura:attribute name="hasCatInsuranceEnabled" type="boolean" default="false"/>
+    
+    <h4 class="slds-text-heading_small slds-m-horizontal_x-small slds-m-top_medium">{!$Label.c.Call_us}</h4>
+    <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+        <!--<div class="slds-p-around_x-small slds-m-vertical_x-small">{!format($Label.c.GC_LeaseLoanInquiries, '#')}</div>
+        <br/><br/>
+        <div class="slds-p-around_x-small slds-m-vertical_x-small">{!format($Label.c.GC_CatCardInquiries, '#')}</div>-->
+        <div class="slds-m-vertical_medium slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-2">
+                {!$Label.c.GC_LeaseLoanInquiries}
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                <lightning:formattedPhone value="{!v.retailSupportPhone}"/>
+            </div>
+            <aura:if isTrue="{!v.hasCatCard || v.isInternalUser || v.isDealerPortalUser}">
+                <br/><br/>
+                <div class="slds-col slds-size_1-of-2">
+                    {!$Label.c.GC_CatCardInquiries}
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                    <lightning:formattedPhone value="{!v.cardSupportPhone}"/>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!v.isCvaUser}">
+                <br/><br/>
+                <div class="slds-col slds-size_1-of-2">
+                    {!$Label.c.GC_CVA_Inquiries}:
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                    <lightning:formattedPhone value="{!v.GC_RR_Cat_Vantage}"/>
+                </div>
+            </aura:if>
+			<aura:if isTrue="{!v.hascatvantageenabled || v.isInternalUser}">
+                <br/><br/>
+                <div class="slds-col slds-size_1-of-2">
+                    {!$Label.c.GC_RR_Cat_Vantage}:
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                    <lightning:formattedPhone value="{!v.CatVantageSupportPhone}"/>
+                </div>
+                <!-- Enabling/Disabling insurance number -->
+            </aura:if>
+           <aura:if isTrue="{!v.hasCatInsuranceEnabled}">
+            <br/><br/>
+            <div class="slds-col slds-size_1-of-2">
+                {!$Label.c.GC_Ins_CAT_Insurance_Inquires}
+            </div>
+            <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                <lightning:formattedPhone value="{!v.catInsuranceInquiresPhone}"/>
+            </div>
+           </aura:if>
+        </div>
+        <br/>
+        <div class="slds-align_absolute-center">          
+            <lightning:button variant="neutral" label="{!$Label.c.GP_Loc_Cat_Dealer}" title="{!$Label.c.GP_Loc_Cat_Dealer}"
+                              class="slds-p-right_xxx-small locatebtn" onclick="{!c.navigateToDealerLocator}"> 
+                <img src="{!$Resource.GC_DealerLocatorIcon}" class="slds-float_left slds-m-left_none slds-m-right_x-small "/>
+                &nbsp;
+                <!--<lightning:icon src="{! $Resource.GC_DealerLocatorIcon }" alternativeText="{!$Label.c.GP_Loc_Cat_Dealer}" title="{!$Label.c.GP_Loc_Cat_Dealer}" />-->
+                {!$Label.c.GP_Loc_Cat_Dealer}
+            </lightning:button>
+        </div>
+    </div>
+</aura:component>

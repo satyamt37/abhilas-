@@ -1,0 +1,52 @@
+<template>
+        <template if:true={EnrollSubmitModelPopUpOpen}>
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1"  style="background-color: rgba(25, 25, 25, .5)" class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box LWC header here -->
+                    <header class="slds-modal__header trans-info-model-header">
+                            <h2 id="modal-heading-33" class="slds-text-heading_small slds-hyphenate close-trans-info-model-heading">{accountHeader}</h2>
+                    </header>
+            
+                    <!-- Modal/Popup Box LWC body starts here -->
+                    <div class="slds-modal__content" id="modal-content-id-003">   
+                        <div style="margin:auto; text-align:center" class="slds-align_absolute-center slds-p-horizontal_small"> 
+                        <p class = "prim-msg ">{primmsg}</p><br>
+                    </div> 
+                    <div class="slds-grid slds-wrap  slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+                        <!-- <div class="slds-m-vertical_medium"> -->
+                    <div class="slds-align_absolute-center"> 
+                        <table>
+                        <template for:each={acdata} for:item="number">
+                            
+                            <tr key={number.accountId}>
+                                    <td class="account-data">{number.accName}</td>
+                                <td class="account-data" style="padding-left:10px;"> - </td>
+                                <td class="account-data" style="padding-left:10px;">{number.accNumber1}</td>
+                                </tr>
+                            
+                        </template>
+                        </table>
+                    <!-- </div> -->
+                        </div>
+                    </div>
+                    <div style="margin:auto; text-align:center" class="slds-align_absolute-center slds-p-horizontal_small"> 
+                        <p class="secondary-msg">{secondmsg}</p>
+                    </div>
+                        
+                    </div>
+            
+                    <footer class="slds-modal__footer">
+                        <lightning-button variant="brand-outline"
+                            name={headerlables.Close}
+                            label={headerlables.Close}
+                            title={headerlables.Close}
+                            onclick={EnrollExitButton}
+                            class="slds-m-left_medium">
+                        </lightning-button>
+                    </footer>
+            
+                </div>
+                </section>
+        </template>
+        
+    </template>

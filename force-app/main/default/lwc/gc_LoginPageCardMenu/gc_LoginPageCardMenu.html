@@ -1,0 +1,21 @@
+<template>
+    <template if:true={hasMenucards}>
+        <section class="menu-cards-wrap">
+            <div class={cardsGridClass}>
+            <template for:each={menuCards} for:item="menucard">
+                <article key={menucard.id} class="menu-card">
+                    <p class="menu-card__title">
+                        {menucard.title}
+                    </p>
+                    <template if:true={menucard.cardDescription}>
+                        <p class="menu-card__description slds-text-wrap">{menucard.cardDescription}</p>
+                    </template>
+                    <template if:true={menucard.linklabel}>
+                        <a href={menucard.linkUrl} target="_blank" class="menu-card__link">{menucard.linklabel}</a>
+                    </template>
+                </article>
+            </template>
+            </div>
+        </section>
+    </template>
+</template>

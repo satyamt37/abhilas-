@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Location_Rule</fullName>
+    <active>true</active>
+    <description>Can associate only Active Dealer Locations that have same country as Account Country to a Dealer Contact.</description>
+    <errorConditionFormula>AND((Dealer_Location__r.Active__c = FALSE), OR((Account.RecordType.Name = &apos;Unison Dealer Account Type&apos;),(Account.RecordType.Name = &apos;Offsystem Dealer Account Type&apos;)))</errorConditionFormula>
+    <errorDisplayField>Dealer_Location__c</errorDisplayField>
+    <errorMessage>You can associate only Active Dealer Locations to a Dealer Contact.</errorMessage>
+</ValidationRule>

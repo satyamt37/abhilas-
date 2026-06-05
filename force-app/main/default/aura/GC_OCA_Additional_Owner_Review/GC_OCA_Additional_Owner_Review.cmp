@@ -1,0 +1,37 @@
+<aura:component>
+	<aura:attribute name="formSettings" type="Object" />
+	<aura:attribute name="ocaRegistration" type="Online_Credit_Application__c"/>
+	<aura:registerEvent name="nextSection" type="c:GC_CC_Progress_Stepper_Events"/>
+	<aura:attribute name="signFormCheck" type="boolean" default="false"/>
+	<aura:attribute name="signName" type="String"/>
+
+
+	<h2 class="slds-text-heading_medium">
+		{!$Label.c.GC_OCA_Additional_Owner_Review_Title}
+	</h2>
+
+	<p class="sub-summary">
+		<lightning:formattedRichText value="{!$Label.c.GC_OCA_Additional_Owner_Review_Paragraph_1}"/>
+	</p>
+
+	<c:GC_OCA_Detail recordId="{!v.ocaRegistration.Id}"/>
+
+	<c:GC_OCA_TermsAndConditions/>
+     <aura:if isTrue="{!equals(v.formSettings.I_agree_checkbox_display__c,true)}">
+
+	<p class="output-value">{!$Label.c.GC_OCA_Additional_Owner_Signitaure_Instruction}</p>
+	<lightning:input type="checkbox" label="{!$Label.c.GC_OCA_Label_Agree_to_Terms}" name="signFormCheck" checked="{!v.signFormCheck}" required="true"/>
+	<br/>
+	<lightning:input type="text" name="SignName" label="{!$Label.c.GC_OCA_Label_Sign_Name}"  value="{!v.signName}" required="true"/>
+ </aura:if> 
+	<div class="slds-grid slds-wrap">
+		<div class="slds-col slds-size_1-of-1 slds-text-align_left">
+			<!-- <lightning:button label="{!$Label.c.GP_Submit}" onclick="{!c.nextSection}"
+			                  disabled="{! or(equals(v.signFormCheck, false), or(equals(v.signName, null), equals(v.signName, '')))}"
+			                  variant="brand" class="slds-m-top_medium large"/> -->
+            <lightning:button label="{!$Label.c.GP_Submit}" onclick="{!c.nextSection}"
+			                   class="slds-m-top_medium large"/> 
+		</div>
+	</div>
+
+</aura:component>

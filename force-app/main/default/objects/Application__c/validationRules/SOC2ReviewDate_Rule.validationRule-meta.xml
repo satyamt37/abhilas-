@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SOC2ReviewDate_Rule</fullName>
+    <active>true</active>
+    <description>Date must not be a date in the future. Must be “today” or before.</description>
+    <errorConditionFormula>AND((NOT(ISNULL(SOC2ReviewDate__c))),SOC2ReviewDate__c &gt;  TODAY())</errorConditionFormula>
+    <errorDisplayField>SOC2ReviewDate__c</errorDisplayField>
+    <errorMessage>Date must not be a date in the future. Must be “today” or before.</errorMessage>
+</ValidationRule>

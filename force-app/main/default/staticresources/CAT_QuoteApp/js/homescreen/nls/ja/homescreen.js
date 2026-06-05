@@ -1,0 +1,1 @@
+define({welcomeText:"ようこそ。以下のオプションを選択して、見積作成または既存アカウントにアクセスしてください。",createQuote:"見積の作成",createQuoteText:"新規顧客または既存顧客の見積りを作成",existingAccount:"既存アカウント",existingAccountText:"既存顧客情報及び既存見積の表示・編集、または見積作成",search:"アカウントを検索",enterKey:"キーワードを入力してください",existingQuote:"既存見積"});

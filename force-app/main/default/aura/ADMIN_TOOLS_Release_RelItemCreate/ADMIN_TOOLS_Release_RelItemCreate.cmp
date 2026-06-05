@@ -1,0 +1,34 @@
+<aura:component controller="ADMIN_TOOLS_Release_Controller" implements="flexipage:availableForRecordHome,force:hasRecordId">    
+    <aura:attribute name="recId" type="String" />
+    <aura:attribute name="recRelId" type="String" />
+    <aura:attribute name="recUserId" type="String" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    
+   <div class="slds-p-around_medium">
+        <lightning:recordEditForm aura:id="RelItem_Record"  
+                                  objectApiName="Release_Item__c"
+                                  onsubmit="{!c.handleSubmit}"
+                                  onsuccess="{!c.handleSuccess}"
+                                  onerror="{!c.handleErrors}">
+            
+            <lightning:inputField aura:id="Field_RelItem_Owner" fieldName="Owner__c" value="{!v.recUserId}" disabled='true'/>
+            <lightning:inputField aura:id="Field_RelItem_Release" fieldName="Release__c" value="{!v.recId}" disabled='true'/>
+            <lightning:inputField aura:id="Field_RelItem_Name" fieldName="Name" required='true'/>
+            <lightning:inputField aura:id="Field_RelItem_Status" fieldName="Status__c" required='true'/>
+            <lightning:inputField aura:id="Field_RelItem_AutoRabit_Branch" fieldName="AutoRabit_Branch__c" />
+            <lightning:inputField aura:id="Field_RelItem_AutoRabit_Commit_Label" fieldName="AutoRabit_Commit_Label__c" />
+            <lightning:inputField aura:id="Field_RelItem_Manual_Tasks" fieldName="Manual_Tasks__c" />
+            <lightning:inputField aura:id="Field_RelItem_No_Components" fieldName="No_Components__c" />
+            <lightning:inputField aura:id="Field_RelItem_Change_Category" fieldName="Change_Category__c" />
+            <lightning:layoutItem padding="around-small">
+                <lightning:button aura:id="submitSave" type="submit"
+                                  label="Submit" title="Submit" variant="brand"
+                                  class="slds-m-right_large" /> <!--onclick="{!c.clickSave}"-->
+            </lightning:layoutItem>
+            
+        </lightning:recordEditForm>
+    </div>
+</aura:component>

@@ -1,0 +1,33 @@
+<template>
+    
+    <template if:true={hasTiles}>
+        <div class={gridContainerClass}>
+            <template for:each={tiles} for:item="tile">
+                <div key={tile.id} class="tile-column">
+                    <a href={tile.url} target="_blank" rel="noopener noreferrer" class={tileCardClass}>
+                        <template if:true={tile.hasImage}>
+                            <div class={tileImageContainerClass}>
+                                <img src={tile.imageUrl} alt={tile.title} class="tile-image" />
+                            </div>
+                        </template>
+                        <div class={tileBodyClass}>
+                            <h3 class={tileTitleClass}>
+                                {tile.title}
+                            </h3>
+                            <template if:true={tile.description}>
+                                <p class={tileDescriptionClass}>
+                                    {tile.description}
+                                </p>
+                            </template>
+                            <template if:true={tile.buttonLabel}>
+                                <span class={tileActionClass}>
+                                    {tile.buttonLabel}
+                                </span>
+                            </template>
+                        </div>
+                    </a>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>

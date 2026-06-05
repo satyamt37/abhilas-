@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>US_Marketing_Hub_Leads_Seattle_ATM</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.TITLE</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.COUNTRY</columns>
+    <columns>LEAD.STATE</columns>
+    <columns>LEAD.CITY</columns>
+    <columns>LEAD.EMAIL</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>Division__c</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Eloqua_Lead_Status__c</columns>
+    <columns>Dealer_Accept_Reject_Status__c</columns>
+    <columns>Eloqua_Dealer_Name__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.LAST_NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.LEAD_SOURCE</field>
+        <operation>equals</operation>
+        <value>Marketing Hub</value>
+    </filters>
+    <filters>
+        <field>LEAD.CREATED_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>1/1/2019 12:00 AM</value>
+    </filters>
+    <filters>
+        <field>Eloqua_Dealer_Name__c</field>
+        <operation>startsWith</operation>
+        <value>Quinn</value>
+    </filters>
+    <filters>
+        <field>Eloqua_Lead_Stage__c</field>
+        <operation>contains</operation>
+        <value>Prioritized</value>
+    </filters>
+    <label>US Marketing Hub Leads - Seattle ATM</label>
+    <sharedTo>
+        <group>USFCC</group>
+    </sharedTo>
+</ListView>

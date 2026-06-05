@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contract_Lease_Term_Peru_CISPSA</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6</booleanFilter>
+    <columns>LEAD.COMPANY</columns>
+    <columns>Contract_Number__c</columns>
+    <columns>Days_Until_Termination__c</columns>
+    <columns>Option_Amount__c</columns>
+    <columns>Termination_Date__c</columns>
+    <columns>CORE.USERS.LAST_NAME</columns>
+    <columns>Contract_Status__c</columns>
+    <columns>Source_Database__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Lead.Lease_Termination_Type</value>
+    </filters>
+    <filters>
+        <field>Source_Database__c</field>
+        <operation>equals</operation>
+        <value>PE_CISPSA_OU</value>
+    </filters>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>Open</value>
+    </filters>
+    <filters>
+        <field>LEAD.CURRENCY_ISO_CODE</field>
+        <operation>equals</operation>
+        <value>USD</value>
+    </filters>
+    <filters>
+        <field>Contract_Status__c</field>
+        <operation>notEqual</operation>
+        <value>TERMINATED,00</value>
+    </filters>
+    <filters>
+        <field>Termination_Date__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>1/1/2017</value>
+    </filters>
+    <label>Contract/Lease Term - Peru (CISPSA)</label>
+    <language>en_US</language>
+</ListView>

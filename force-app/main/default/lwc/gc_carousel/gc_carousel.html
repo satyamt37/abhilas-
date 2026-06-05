@@ -1,0 +1,88 @@
+<!--
+   - @author  CAT FI Perficient
+   - @date    02 FEB 2022
+   - @group 
+   -
+   - @description
+   - This component is used for displaying carousel banner's on community page
+   - @log
+   - =======================================================================================
+   - Date            Developer                               Description       
+   - =======================================================================================
+   - 02 FEB 2022     CAT FI Perficient(Pratyu)               Initial Creation 
+   -->
+<template>
+   <div class="slds-carousel">
+      <div class="slds-carousel__stage">
+         <div class="slds-carousel__panels" style="transform:translateX(-0%)">
+            <template for:each={CarouselsTemplates} for:item="ct">
+               <div key={ct.Id} id={ct.Id} class="slds-carousel__panel" role="tabpanel" aria-hidden="true" aria-labelledby={ct.Id}>
+                  <a href="#" class="slds-carousel__panel-action slds-text-link_reset" tabindex="-1">
+                     <div class="slds-carousel__content slds-p-around_none" style="overflow-y:hidden !important">
+                        <div class="container">
+                           <img src={ct.caroselBackground} class="backgroundImg" />
+                           <div class="slds-grid slds-wrap slds-text-align_left">
+                              <template if:true={ct.leftImg}>
+                                 <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-12 slds-large-size_6-of-12 imgContainer" style={ct.CatCard_Div__c} >    
+                                    <img src={ct.CatCard} style={ct.CatCard_Image_CSS__c}/>
+                                 </div>
+                              </template>
+                              <div data-id="bodytext" class={ct.Text_class__c} style={ct.TextCSS__c}>
+                                 <div style="display: table; width: -webkit-fill-available;">
+                                    <div style="display: table-cell;">
+                                       <h4 class={h4Classes}>
+                                          <lightning-formatted-rich-text
+                                             class="title-richtext-cls"
+                                             value={ct.Title__c}>
+                                          </lightning-formatted-rich-text>
+                                       </h4>
+                                       <div lwc:if={ct.Title_Border_Style__c} style={ct.Title_Border_Style__c}></div>
+                                       <!--<hr class="slds-m-vertical_small" style={ct.HR_CSS__c}>-->
+                                       <!--<p class="slds-m-bottom_small slds-m-top_small carouselBody carousel_text2" title={ct.Body__c}>{ct.Body__c}</p>-->
+                                        
+                                       <p class="slds-m-bottom_small slds-m-top_small carouselBody carousel_text2" title={ct.GC_Body_Tooltip__c}>
+                                        
+                                          <lightning-formatted-rich-text
+                                             class="body-richtext-cls"
+                                             value={ct.GC_Body__c} 
+                                             ></lightning-formatted-rich-text>
+                                            
+                                       </p>
+                                         
+                                    
+                                       <!--<lightning-button variant="brand" class="slds-m-left_small carouselButton" data-url={ct.navigationURL} label={ct.Apply_Button__c} title="test" onclick={handleApplyClick}></lightning-button>-->
+                                       <button title={ct.Apply_Button__c} class="slds-m-left_small carouselButton slds-button-custom slds-button_brand" data-url={ct.navigationURL} style={ct.Button_CSS__c} onclick={handleApplyClick} data-tab={ct.URLTab}>{ct.Apply_Button__c}</button>  
+                                    </div>
+                                 </div>
+                              </div>
+                               
+                              <template if:false={ct.leftImg}>
+                                 <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-12 slds-large-size_6-of-12" style={ct.CatCard_Div__c} >
+                                    <img src={ct.CatCard} style={ct.CatCard_Image_CSS__c}/>
+                                 </div>
+                              </template>
+                           </div>
+                        </div>
+                     </div>
+                  </a>
+               </div>
+            </template>
+         </div>
+         <div class="slds-col slds-size_1-of-1" style="position: absolute;display: flex;justify-content: center;align-items: flex-end;bottom: -5px;width: 100%;padding: 0;">
+            <ul class="slds-carousel__indicators" role="tablist">
+               <template for:each={CarouselsTemplates} for:item="temp" for:index="index">
+                  <li key={temp.Id} data-position={index} class="slds-carousel__indicator" role="presentation" onclick={handleclick}>
+                     <a id={temp.Id} class="slds-carousel__indicator-action slds-is-active" href="#" role="tab" tabindex="0" aria-selected="true" aria-controls={temp.Id} title="">
+                     </a>
+                  </li>
+               </template>
+            </ul>
+            <div class="slds-carousel__indicators" if:false={hasSingleCarousel}>
+               <label class="carousel-control prev" onclick={handleNavLeft}>‹</label>
+               <label class="carousel-control next" onclick={handleNavRight}>›</label>
+            </div>
+         </div>
+      </div>
+   </div>
+   
+</template>

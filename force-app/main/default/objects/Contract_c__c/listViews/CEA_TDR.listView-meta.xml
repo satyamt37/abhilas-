@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CEA_TDR</fullName>
+    <columns>Profit_Center_Code__c</columns>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Troubled_Debt_Restructure__c</columns>
+    <columns>Legal_Status_Code__c</columns>
+    <columns>Contract_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>DE_CFSHS_OU,DE_CFSHA_OU,DE_CFSHG_OU,DE_CLLGR_OU</value>
+    </filters>
+    <filters>
+        <field>Contract_Status__c</field>
+        <operation>contains</operation>
+        <value>booked,expired,terminated</value>
+    </filters>
+    <filters>
+        <field>Troubled_Debt_Restructure__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>CEA-TDR</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+    </sharedTo>
+</ListView>

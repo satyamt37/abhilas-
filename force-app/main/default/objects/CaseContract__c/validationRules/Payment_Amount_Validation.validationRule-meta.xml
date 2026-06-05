@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Amount_Validation</fullName>
+    <active>false</active>
+    <description>Payment Amount needs Check/ Conf #</description>
+    <errorConditionFormula>(NOT(ISBLANK(Payment_Amount__c)))&amp;&amp;(ISBLANK(Check_Conf__c)) &amp;&amp; (NOT($Profile.Name = &quot;FPD-Integration User&quot;))</errorConditionFormula>
+    <errorDisplayField>Check_Conf__c</errorDisplayField>
+    <errorMessage>Payment amount should have Check/Conf# populated !!</errorMessage>
+</ValidationRule>

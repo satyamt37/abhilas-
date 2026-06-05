@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NABC_Suspense_CA_Unidentified</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>Date_Due__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Sub_Type__c</columns>
+    <columns>Sub_Type_1__c</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>CCAN__c</columns>
+    <columns>Country__c</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>Case_Age_Days__c</columns>
+    <columns>CREATEDBY_USER.ALIAS</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>CASES.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Source_Database__c</field>
+        <operation>equals</operation>
+        <value>,CA,CA_CFSLU_OU,CA_CFSL_OU</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.NAME</field>
+        <operation>equals</operation>
+        <value>UA - Unidentifiable (CA - USD),UA - Unidentifiable (CA - CAD)</value>
+    </filters>
+    <label>NABC - Suspense - CA Unidentified</label>
+    <queue>NABC_Suspense_CA</queue>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Western_Active_Deals_TEST</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 7</booleanFilter>
+    <columns>CORE.USERS.LAST_NAME</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>FE_Credit_App_Number__c</columns>
+    <columns>Prospect__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.TYPE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed - First Call,Closed,Rejected,Cancelled</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Credit Application,Credit Line,Credit Line Rehash,Credit Rehash</value>
+    </filters>
+    <filters>
+        <field>Dealer_Region__c</field>
+        <operation>contains</operation>
+        <value>ca-west,CA-WEST</value>
+    </filters>
+    <filters>
+        <field>CMF_Flag__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>CPF_Flag__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Dealer_Code__c</field>
+        <operation>notContain</operation>
+        <value>N030R,N050R,N070R,N090R,N09AR,N120R,N120AR,N140R,N14AR,C915R,C920R,N03CR</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>contains</operation>
+        <value>Canada,CA</value>
+    </filters>
+    <label>*** Western Active Deals</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <group>Canada</group>
+    </sharedTo>
+</ListView>

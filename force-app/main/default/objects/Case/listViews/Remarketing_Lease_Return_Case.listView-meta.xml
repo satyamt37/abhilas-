@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Remarketing_Lease_Return_Case</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>Sub_Type__c</columns>
+    <columns>Sub_Type_1__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>UPDATEDBY_USER.ALIAS</columns>
+    <columns>CASES.LAST_UPDATE_DATE_ONLY</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open,On Hold,Approved,Pending</value>
+    </filters>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>contains</operation>
+        <value>Remarketing Lease Return,Jamie Cody,David Woods,Chelsea Creasy,Alicia Harper,Robin Cavin,Matt Ringer,Janice Hughes,Robin Hornsby,Landon Meier,David Mullis</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Buyout,Disposition,End of Term,Inventory,Option Resolution</value>
+    </filters>
+    <filters>
+        <field>Source_Database__c</field>
+        <operation>equals</operation>
+        <value>US_CFSC_OU</value>
+    </filters>
+    <label>Remarketing Lease Return</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+        <group>All_Users</group>
+    </sharedTo>
+</ListView>

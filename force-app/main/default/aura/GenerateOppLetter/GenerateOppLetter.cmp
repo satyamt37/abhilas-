@@ -1,0 +1,116 @@
+<aura:component  description = 'GenerateOppLettercmp' 
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+				Description ='GenerateOppLetter'
+			    controller = 'GenerateOppController'
+				 access="global"  >
+	<aura:attribute name="selectedLetterType" type="String"/>
+    <aura:attribute name="refClass" type = "SB_Ref_Table__c" default="{'sobjectType': 'SB_Ref_Table__c'}"/>
+	<aura:attribute name="OpportunityLetter" type = "Opportunity_Letter__c" default="{'sobjectType': 'Opportunity_Letter__c'}"/>
+	<aura:attribute name="recordId" type="String"/>
+	<aura:attribute name="fieldLabels" type="Object"/>
+    <aura:attribute name="letterTypes" type = "List" default="[]"/>
+	<aura:attribute name="letterList" type = "List" default="[]"/>
+    <aura:attribute name="processing" type="boolean" default="false"/>
+    <aura:attribute name="Quotes" type="List" default="[]" />
+    <aura:attribute name="quoteColumns" type = "List" default="[]"/>
+	<aura:attribute name="QLIs" type="List" default="[]" />
+    <aura:attribute name="QLIColumns" type = "List" default="[]"/>
+    <aura:attribute name="SelectedQuotelist" type = "List" default="[]"/>
+    <aura:attribute name="SelectedQLIs" type = "List" default="[]"/>
+	<aura:attribute name="Qt" type = "List" />
+	<aura:attribute name="ObjectType" type = "String" />
+    <aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.QueryQQlitems}" />
+    
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+       <div class="slds-card">
+		<h3 class="slds-section-title--divider">{!$Label.c.CVA_Opportunity_Letters}</h3>
+
+		<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+			<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+			  	<lightning:select aura:id="OppLetterData" label = '' value="{!v.selectedLetterType}" onchange = "{!c.selectedLetterTypeChanged}">
+		        		<option value="">{!$Label.c.None}</option>
+		    			<aura:iteration items="{!v.letterTypes}" var="letterType" indexVar="index">
+		        			<option value="{!letterType.value}">{!letterType.label}</option>
+		    			</aura:iteration>
+		    	</lightning:select>
+            </div> 
+             
+            
+    	    	<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-top_large">
+		    	<lightning:button  variant="brand"
+					                  label="{!$Label.c.generate_letter}" title="{!$Label.c.generate_letter}"
+					                  onclick="{!c.generateLetter}" class="slds-m-right_large"/> 
+				<lightning:button  variant="neutral"
+					                  label="{!'Back to ' + v.ObjectType}" title= "{!'Back to ' + v.ObjectType}"
+                  					  onclick="{!c.navigateToOpp}" class="slds-m-left_large"/>
+				</div> 
+            </div> 			  
+			<aura:if isTrue="{!notequals(v.Quotes.length,0)}">
+	    		<div class="slds-m-top_medium">
+		    		<c:GC_CC_DataTableClientSide
+					ShowSearch="false"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="Related Quotes"
+					pageSize ="5"
+					Columns="{!v.quoteColumns}"
+					Data="{!v.Quotes}" 
+					HideCheckboxColumn="false"
+					tableIdentifier="Quotesl"
+					/>
+				</div>
+	    	</aura:if>
+      		<aura:if isTrue="{!notequals(v.QLIs.length,0)}"> 
+              
+	    		<div class="slds-m-top_medium">
+		    		<c:GC_CC_DataTableClientSide
+					ShowSearch="false"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="Related QuoteLineItems"
+					pageSize ="5"
+					Columns="{!v.QLIColumns}"
+					Data="{!v.QLIs}" 
+					HideCheckboxColumn="false"
+					tableIdentifier="QLIs"
+                    maxRowSelection="1"
+					/>
+				</div>
+	    	</aura:if>
+            {!v.QLIs}
+ 
+		</div>
+ <!-- Existing letters table -->
+		<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_medium slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+			<table class="slds-table slds-table_bordered slds-table_cell-buffer slds-m-top_medium">
+				<thead>
+					<tr class="slds-text-title_caps">
+						<th scope="col">
+							<div class="slds-truncate" title="{!$Label.c.letter_type}">{!$Label.c.letter_type}</div>
+						</th>
+							<th scope="col">
+						<div class="slds-truncate" title="{!$Label.c.letter_date}">{!$Label.c.letter_date}</div>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					<aura:iteration items="{!v.letterList}" var="ll" indexVar="index">	
+						<tr>
+							<td scope="row" data-label="{!$Label.c.letter_type}">
+								<div class="slds-truncate" title="{!ll.name}"><a href="{!ll.link}" target="_blank">{!ll.name}</a></div>
+							</td>
+							<td data-label="{!$Label.c.letter_date}">
+								<div class="slds-truncate">
+									<lightning:formattedDateTime value="{!ll.createdDate}"/>
+								</div>
+							</td>
+						</tr>
+					</aura:iteration>
+				</tbody>
+			</table>
+		</div>  
+
+	<aura:if isTrue="{!v.processing}">
+        <lightning:spinner alternativeText="Loading" size="x-large" />
+    </aura:if>
+</aura:component>

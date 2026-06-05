@@ -1,0 +1,391 @@
+<!--
+ - @author  CAT FI Perficient, salesforce.com
+ - @date    09 dec 2020
+ - @group 
+ -
+ - @description
+ - This is used to display account detail according to the record id on card summary page. 
+ - @log
+ - =============================================================================
+ - Date            Developer                  Description
+ - =============================================================================
+ - 09 dec 2020     CAT FI Perficient(Amol)          Initial Creation 
+ - 07 Aug 2024     CAT FI Perficient(Dipeeka)       Created a new account detail view
+ -->
+ <template>
+    <template if:true ={isloading}> 
+        <lightning-spinner  size="small">
+            </lightning-spinner>
+    </template>
+    <!-- Added isNewView flag for Account Details/Card Summary Old and New View -->
+    <div if:false={isNewView}>
+    <template if:false ={isloading}> 
+        <lightning-record-view-form record-id={recordId} object-api-name="Account">
+        <div class="slds-m-left_xx-small slds-p-top_small slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap">            
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_10-of-12">
+                <h4><lightning-formatted-text class="accNameClass" value={nameValue}></lightning-formatted-text> - <lightning-formatted-text class="accNameClass" value={cardNumber}></lightning-formatted-text></h4>
+            </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-12 slds-float_right">
+                    <span class="slds-float_right">
+                        <lightning-button variant="brand" label={label.payNowBtn} title={label.payNowBtn} onclick={handlePayNowBtn} class="slds-m-left_medium pay-now"></lightning-button>
+                    </span>
+                </div>
+           </div>
+
+           <div class="slds-p-left_medium slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap slds-border_top slds-border_right slds-border_bottom slds-border_left">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                <p><lightning-formatted-number value={currentBalValue}
+                            class="accFieldValue"
+                            format-style="currency"
+                            currency-code={currencyIsocodeValue}
+                            currency-display-as="code">
+                </lightning-formatted-number></p>
+                <lightning-formatted-text class="accFieldLabel" value={label.currentBalance}></lightning-formatted-text>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+               <p> <lightning-formatted-number value={availableCreditValue}
+                class="accFieldValue"
+                format-style="currency"
+                currency-code={currencyIsocodeValue}
+                currency-display-as="code">
+                </lightning-formatted-number></p>
+                <lightning-formatted-text class="accFieldLabel" value={label.availableCredit}></lightning-formatted-text>
+            </div>  
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+               <p> <lightning-formatted-number value={creditLimitValue}
+                class="accFieldValue"
+                format-style="currency"
+                currency-code={currencyIsocodeValue}
+                currency-display-as="code">
+                </lightning-formatted-number></P>
+                <lightning-formatted-text class="accFieldLabel" value={label.creditLimit}></lightning-formatted-text>
+                <!-- START: Added for 'Request an Increase' story - 20760 -->
+                <template if:true ={enableCreditLimitIncrease}>
+                    <p><u><span><a onclick={handleRequestIncreaseModal}>{label.REQUEST_AN_INCREASE}</a></span></u></p>
+                </template>
+                <!-- END: Added for 'Request an Increase' story - 20760 -->
+            </div>
+        </div>
+     <div if:false={productTypeCheck}>
+        <div class="slds-p-left_medium slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap slds-border_top slds-border_right slds-border_bottom slds-border_left slds-m-top_small">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                <P><lightning-formatted-number value={minPaymentValue}
+                class="accFieldValue"
+                format-style="currency"
+                currency-code={currencyIsocodeValue}
+                currency-display-as="code"> 
+                </lightning-formatted-number></P>
+                <lightning-formatted-text class="accFieldLabel" value={label.minimumPayment}></lightning-formatted-text>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                <p class="accFieldValue on-time-date"><lightning-formatted-date-time value={paymentDueDateValue} time-zone="GMT"></lightning-formatted-date-time></p>
+                <lightning-formatted-text class="accFieldLabel" value={label.paymentDueDate}></lightning-formatted-text>
+            </div>
+            <!-- Start added code for Auto Pay Enrolled Flag indicator - 16042-->
+             <!-- Kevin to fix for 48608 -->
+
+        <div if:false={disableAutoPayView}>
+
+            <div if:true={pastDueCheck} class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                <p class="accFieldValue"><span> <span class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><img src={passDueicon} class="img-icon-red slds-p-right_x-small " style="width: 17%;margin-top: -3px;"/>{label.past_due}</span></span></p>
+            </div>
+            <div if:true={autoPayEnrolledCheck} class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                <p class="accFieldValue"><span> <span class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><img src={autoPayicon} class="img-icon-red slds-p-right_x-small " style="width: 12%;"/><a href="" onclick={redirectToManageAutoPayPage} data-id={recordId}>{label.auto_pay_enrolled}</a></span></span></p>
+            </div> 
+            <!--  enable 16042 for feb -->
+           <div if:true={manageAutoPayCheck} class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                <p class="accFieldValue"><span> <span class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><img src={manageAutoPayIcon} class="img-icon-red slds-p-right_x-small " style="width: 12%;"/><a href="" onclick={redirectToManageAutoPayPage} data-id={recordId}>{label.manage_auto_pay}</a></span></span></p>
+          </div>
+          
+        </div>
+           <!-- End added code for Auto Pay Enrolled Flag indicator - 16042 -->
+    </div>
+     </div>
+        </lightning-record-view-form>
+    </template> 
+    </div>
+    <!-- Added the New Card Summary/Account Detail view for Mexico-->
+    <div if:true={isNewView}>
+        <template if:false ={isloading}> 
+            <lightning-record-view-form record-id={recordId} object-api-name="Account">
+            <div  if:true={makePaymentButton}>
+            <div class="slds-m-left_xx-small slds-p-top_small slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_9-of-12">
+                    <h4><lightning-formatted-text class="accNameClass" value={nameValue}></lightning-formatted-text> - <lightning-formatted-text class="accNameClass" value={cardNumber}></lightning-formatted-text></h4>
+                </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-float_right">
+                            <!--Kevin Add 50888 -->
+                        <span class="slds-float_right">
+                            <lightning-button variant="brand" label={label.payNowBtn} title={label.payNowBtn} onclick={handlePayNowBtn} class="slds-m-left_medium pay-now"></lightning-button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div  if:true={paymentOptionButton}>
+            <div class="slds-m-left_xx-small slds-p-top_small slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_9-of-12">
+                    <h4><lightning-formatted-text class="accNameClass" value={nameValue}></lightning-formatted-text> - <lightning-formatted-text class="accNameClass" value={cardNumber}></lightning-formatted-text></h4>
+                </div>               
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12 slds-float_right">
+                        <span class="slds-float_right">
+                            <lightning-button variant="brand" label={label.GC_CA_PaymentOptions} title={label.GC_CA_PaymentOptions} onclick={handlePaymentOptions} class="slds-m-left_medium pay-now"></lightning-button>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        
+
+
+            
+    
+    
+               <div class="slds-p-left_medium slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap slds-border_top slds-border_right slds-border_bottom slds-border_left">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                    <p>
+                        <template if:false={isFISVview}>
+                            <lightning-formatted-number value={currentBalValue}
+                                    class="accFieldValue"
+                                    format-style="currency"
+                                    currency-code={currencyIsocodeValue}
+                                    currency-display-as="code">
+                            </lightning-formatted-number>
+                       </template>  
+                    
+                        <template if:true={isFISVview}>
+                            <lightning-formatted-number value={aggOutstandingBalValue}
+                                    class="accFieldValue"
+                                    format-style="currency"
+                                    currency-code={currencyIsocodeValue}
+                                    currency-display-as="code">
+                            </lightning-formatted-number>
+                        </template>
+                    </p>
+                    <div class="label-container">
+                        <lightning-formatted-text class="accFieldLabel label-text" value={label.currentBalance}></lightning-formatted-text>
+                        <!--Start us:63071-->
+                        <template if:true={accountViewTooltip}>
+                            <div class="icon-container">
+                            <lightning-icon
+                                icon-name="utility:info"
+                                alternative-text="Info"
+                                size="x-small"
+                                class="infoIcon1 infoIconPositioning"
+                                onmouseenter={mouseActionOnIcon}
+                                onmouseleave={mouseActionOnIcon}
+                                onclick={mouseActionOnIcon}>
+                            </lightning-icon>
+                        <div class="slds-popover slds-popover_tooltip slds-nubbin_bottom-left custom-tooltip1" role="tooltip" id="help" lwc:if={showTooltip}>
+                            <div class="slds-popover__body">{label.CurrentbalanceTooltipContent}</div>
+                        </div>
+                    </div>
+                        </template>
+                    </div>
+                </div>
+                   <!--End us: 63071-->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                   <p> <lightning-formatted-number value={availableCreditValue}
+                    class="accFieldValue"
+                    format-style="currency"
+                    currency-code={currencyIsocodeValue}
+                    currency-display-as="code">
+                    </lightning-formatted-number></p>
+                    <lightning-formatted-text class="accFieldLabel" value={label.availableCredit}></lightning-formatted-text>
+                </div>  
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                   <p> <lightning-formatted-number value={creditLimitValue}
+                    class="accFieldValue"
+                    format-style="currency"
+                    currency-code={currencyIsocodeValue}
+                    currency-display-as="code">
+                    </lightning-formatted-number></P>
+                    <lightning-formatted-text class="accFieldLabel" value={label.creditLimit}></lightning-formatted-text>
+                    <!-- START: Added for 'Request an Increase' story - 20760 -->
+                    <template if:true ={enableCreditLimitIncrease}>
+                        <template if:true ={enableRequestForIncrease}>
+                            <p><u><span><a onclick={handleRequestIncreaseModal}>{label.REQUEST_AN_INCREASE}</a></span></u></p>
+                        </template>
+                        
+                        <template if:false ={enableRequestForIncrease}>
+                            <p><span style="color: #2c9860; font-weight: bold;">{label.GC_CA_IncreaseRequested} {caseRequestedDate}</span></p>
+                        </template>
+                       
+                    </template>
+                    
+                    <!-- END: Added for 'Request an Increase' story - 20760 -->
+                    
+                </div>
+            </div>
+         <div if:false={productTypeCheck}>
+            <div class="slds-p-left_medium slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap slds-border_top slds-border_right slds-border_bottom slds-border_left slds-m-top_small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                    <P><lightning-formatted-number value={minPaymentValue}
+                    class="accFieldValue"
+                    format-style="currency"
+                    currency-code={currencyIsocodeValue}
+                    currency-display-as="code"> 
+                    </lightning-formatted-number></P>
+                    <lightning-formatted-text class="accFieldLabel" value={label.minimumPayment}></lightning-formatted-text>
+                </div>
+                <!-- Added the check for changing the colour of Past Due Date -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                    <div if:true={pastDueCheck}>
+                        <p class="accFieldValue past-due-date"><lightning-formatted-date-time value={paymentDueDateValue} time-zone="GMT"></lightning-formatted-date-time></p>
+                        <lightning-formatted-text class="accFieldLabel" value={label.paymentDueDate}></lightning-formatted-text>
+                    </div>
+                    <div if:false={pastDueCheck}>
+                        <p class="accFieldValue on-time-date"><lightning-formatted-date-time value={paymentDueDateValue} time-zone="GMT"></lightning-formatted-date-time></p>
+                        <lightning-formatted-text class="accFieldLabel" value={label.paymentDueDate}></lightning-formatted-text>
+                    </div>
+                </div>
+                <!-- Start added code for Auto Pay Enrolled Flag indicator - 16042 -->
+                <div if:true={pastDueCheck} class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                    <p class="accFieldValue"><span> <span class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><img src={passDueicon} class="img-icon-red slds-p-right_x-small " style="width: 17%;margin-top: -3px;"/>{label.past_due}</span></span></p>
+                </div>
+                <div if:true={autoPayEnrolledCheck} class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                    <p class="accFieldValue"><span> <span class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><img src={autoPayicon} class="img-icon-red slds-p-right_x-small " style="width: 12%;"/><a href="" onclick={redirectToManageAutoPayPage} data-id={recordId}>{label.auto_pay_enrolled}</a></span></span></p>
+                </div>
+                <!--  According to new account detail page we do not required Enroll autopay link for Mexico. Added a country config to hide the link. -->
+               <div if:false={isManageAutoPaydisabled} class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                    <div if:true={manageAutoPayCheck}>
+                        <p class="accFieldValue"><span> <span class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><img src={manageAutoPayIcon} class="img-icon-red slds-p-right_x-small " style="width: 12%;"/><a href="" onclick={redirectToManageAutoPayPage} data-id={recordId}>{label.manage_auto_pay}</a></span></span></p>
+                    </div>  
+               </div>
+            </div>
+         </div>
+        </lightning-record-view-form>
+        <!-- Display Account Hierarchy in NewView US-48220  -->
+        <div class="slds-p-left_medium slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap slds-border_top slds-border_right slds-border_bottom slds-border_left slds-m-top_small">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12 slds-m-bottom_medium">
+                <P class="acchierarchy">{label.GC_CA_AccountsLabel}</P>
+                <c-gc_-c-a_-account-hierarchy account-id={recordId} newaccview ={isNewView}></c-gc_-c-a_-account-hierarchy>
+            </div>
+        </div>
+        </template> 
+    </div>
+    
+    <!-- START: modal -->     
+    <template if:true={isShowModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_small">
+            <div class="slds-modal__container">
+                <template if:false={infoScreenVis}>
+                    <template if:false={infoScreenError}>
+                        <div class="slds-modal__header">
+                            <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate"><b>{label.REQUEST_AN_INCREASE}</b></h1>
+                            <div style="display: block; padding-top: 10px;">
+                            <div class="slds-col slds-size_1-of-2 slds-medium-size_4-of-12 topBoxName" style="display: inline-block; text-align: left;">
+                                <span style="text-transform: uppercase; font-weight: bold; font-size: 13px !important;" >{nameValue}</span>
+                                <br>
+                                {label.GC_CA_Account_Name}
+                            </div>
+                            <div class="slds-col slds-size_2-of-2 slds-medium-size_4-of-12" style="display: inline-block; text-align: left; padding-left: 10%;">
+                                    <lightning-formatted-number value={creditLimitValue}
+                                    class="accFieldValue"
+                                    format-style="currency"
+                                    currency-code={currencyIsocodeValue}
+                                    currency-display-as="code"
+                                    style="font-size: 13px !important; font-weight: bold !important;">
+                                    </lightning-formatted-number>
+                                <br>
+                                {label.GC_CA_CurrentCreditLimit}   
+                            </div>
+                            </div>
+                        </div>
+                        
+                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                            
+                                <input data-entry 
+                                    onfocus={removeCurrencyCodeFromOtherAmount}
+                                    onfocusout={getOtherAmountValue}
+                                    onchange={removeCharFromOtherAmount} 
+                                    placeholder={label.GC_CA_NewCreditLimit} type="text" value={inputRequestedIncreaseAmount} class="slds-float_left  slds-m-bottom_small inputsearchstyle1 input-field-error" oninput={handleRequestedIncreaseAmount} required/>
+                                <template if:true={requiredRequestedIncreaseAmount}><label class="input-label-error">{label.VALIDATION_MESSAGE}</label></template>
+                            
+                                <!-- DR Start -->
+                                <select class="slds-m-bottom_small inputsearchstyle1" required onchange={handleReasonforIncrease}>
+                                    <option value="" disabled selected>* {label.REASON_FOR_INCREASE}</option>
+                                        <template for:each={options} for:item="item">
+                                            <option key={item.key} value={item.value} class="optionSelect">{item.label}</option>
+                                        </template>
+                                </select>
+                                
+
+                                <!-- DR End -->
+
+
+                                <template if:true={requiredReasonForIncrease}><label class="input-label-error">{label.VALIDATION_MESSAGE}</label></template>
+
+                                <template if:true={renderOptionalField}>
+                                    <lightning-textarea class="customVal1" style ="Display:inline"  maxlength={label.GC_CA_MaxCharacters} name="OtherDetails" label={label.GC_CA_PleaseDescribeOther} onchange={handleOtherDetails} required></lightning-textarea>
+
+
+                                    {remainingChar}<span class="count"></span>&nbsp;{label.GC_CA_CharactersRemaining}
+                                </template>
+                                <br>
+                                <br>
+                                
+
+                                <lightning-input data-name="consentCheckbox" class="customVal" style ="Display:inline" value={consentCheckbox} type="Checkbox" onchange={handleConsentCheckbox} label ={label.GC_CA_AuthorizeRequest} required></lightning-input>
+                                
+                                
+                                <!--<input placeholder={currentUserEmailId} type="text" class="slds-m-bottom_small inputsearchstyle1 input-field-error" value={currentUserEmailId} disabled/>
+                                <lightning-input style ="Display:inline" type="Checkbox" checked={checingAcctValue} required onchange={checingAcctValuemethod} label ={Requiredlables.CheckingAccount}></lightning-input>-->
+                        </div>
+                        <div class="slds-modal__footer">
+                            <button class="slds-button slds-button_outline-brand" onclick={handleRequestIncreaseModal} aria-label="Cancel and close">{label.CANCEL}</button>
+                            <button class="slds-button slds-button_brand" disabled={disableBtn} onclick={handleSubmit}>{label.SUBMIT}</button>
+                        </div>
+                    </template>
+                </template>
+
+                <template if:true={infoScreenVis}>
+
+                    <div class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate"><b>{label.REQUEST_AN_INCREASE}</b></h1>
+                    </div>
+
+                    <div class="slds-modal__content slds-p-around_medium" style="text-align: center;">
+                        {label.GC_CA_Request_Submitted}
+                        <br>
+                        <br>
+                        <span style="text-transform: uppercase; font-weight: bold; font-size: 13px !important;" >{nameValue}</span>
+                        <br>
+                        <br>
+                        {label.GC_CA_Processing}
+                        <br>
+                        {label.GC_CA_Decision}
+                    </div>
+
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_outline-brand" onclick={handleInformationScreenClose} aria-label="Cancel and close">{label.GC_CA_Close}</button>
+                    </div>
+                </template>
+
+
+                <template if:true={infoScreenError}>
+
+                    <div class="slds-modal__header">
+                        <h1 class="slds-modal__title slds-hyphenate"><b>{label.REQUEST_AN_INCREASE}</b></h1>
+                    </div>
+
+                    <div class="slds-modal__content slds-p-around_medium" style="text-align: center;">
+                        {label.GC_CA_ErrorTitle}
+                        <br>
+                        <br>
+                        <span style="text-transform: uppercase; font-weight: bold; font-size: 13px !important;" >{nameValue}</span>
+                        <br>
+                        <br>
+                        {label.GC_CVA_Processing_Error}
+                    </div>
+
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_outline-brand" onclick={handleInformationScreenClose} aria-label="Cancel and close">{label.GC_CA_Close}</button>
+                    </div>
+                </template>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+<!-- END: modal -->
+</template>

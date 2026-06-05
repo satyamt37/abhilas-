@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Sale_Value__c</fullName>
+    <description>IfNull ([Sales Price], 0.00) + IfNull ([Sales Tax], 0.00) +  IfNull ([Freight Amount], 0.00)  +  IfNull ([Doc Fees], 0.00) + IfNull ([Extended Warranty], 0.00) + IfNull ([Attachments], 0.00) + IfNull ([Other], 0.00)  - IfNull ([Cash Down], 0.00)</description>
+    <formula>Sales_Price__c  +  Sales_Tax__c  +  Freight_Amount__c  +  Doc_Fees__c  +  Extended_Warranty__c  +  Attachments__c  +  Other__c  -  Cash_Down__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Total Sale Value</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

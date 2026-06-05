@@ -1,0 +1,132 @@
+:host, * {
+    /* 1. Kill the standard SLDS text decoration */
+    --slds-c-button-text-decoration: none !important;
+    --slds-c-button-text-decoration-hover: none !important;
+    --slds-c-button-text-decoration-active: none !important;
+    
+    /* 2. Kill the Kinetix scale variables (all states) */
+    --slds-kx-button-underline-scale-x: 0 !important;
+    --slds-kx-button-underline-scale-x-hover: 0 !important;
+    --slds-kx-button-underline-scale-x-focus: 0 !important;
+    --slds-kx-button-underline-scale-x-active: 0 !important;
+    
+    /* 3. THE FAILSAFE: If Salesforce still forces the line to draw, 
+          this pushes the line 1000 pixels down, making it invisible */
+    --slds-kx-button-underline-offset-y: 1000px !important;
+    --slds-kx-button-underline-translate-y: 1000px !important;
+}
+
+.doc-name-cell {
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+lightning-datatable .slds-truncate {
+  white-space: normal;
+}
+
+.data-table-custom {
+  background: #fff;    
+}
+
+.data-table-custom .data-table-header {
+  padding: 10px 0;
+}
+
+.data-table-custom .data-table-header .data-table-search {
+  display: inline-block;
+}
+
+.data-table-custom .data-table-header .data-table-search label{
+  display: none;
+}
+
+.data-table-custom .data-table-footer {
+  padding: 10px 0;
+}
+
+.data-table-custom .data-table-footer .data-table-pagination .pagination-left svg,
+.data-table-custom .data-table-footer .data-table-pagination .pagination-right svg{
+  margin: 0;
+}
+
+.data-table-custom .data-table-footer .data-table-pagination .slds-button_neutral, 
+.data-table-custom .data-table-footer .data-table-pagination .slds-button_brand{
+  padding: 0 1rem;
+}
+
+.data-table-custom .slds-form-element {
+    margin: 0;
+}
+
+.data-table-custom .data-table-title span {
+  font-size: 1.8em;
+  display: inline-block;
+}
+
+.data-table-custom .no-available-data{
+  padding: 20px;
+}
+
+.data-table-custom .data-table-body {
+  position: relative;
+}
+
+.data-table-custom a {
+  text-decoration: none;
+}
+
+/* --- TARGETED BUTTON FIXES --- */
+
+/* 1. Neutralize the button wrapper variables */
+.btnPdfStmt {
+    --slds-kx-button-underline-scale-x: 0 !important;
+    text-decoration: none !important;
+}
+
+/* 2. Target the button and its internal label */
+.btnPdfStmt button,
+.btnPdfStmt .slds-button,
+.btnPdfStmt .slds-button__label {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    /* Force variables to zero at the element level */
+    --slds-kx-button-underline-scale-x: 0 !important;
+}
+
+/* 3. Handle the primitive cell button specifically */
+lightning-primitive-cell-button button {
+    height: auto !important;
+    line-height: 2.0 !important;
+    text-align: left !important;
+    display: inline !important; 
+    text-decoration: none !important;
+    border-bottom: none !important;
+}
+
+/* 4. Remove the manual border that was causing the strikeout look */
+lightning-primitive-cell-button button .slds-truncate {
+    white-space: normal !important;
+    overflow: visible !important;
+    display: inline !important; 
+    border-bottom: none !important; /* This was the culprit */
+    padding-bottom: 0px !important;
+    text-decoration: none !important;
+}
+
+/* 5. Suppress hover states */
+.btnPdfStmt button:hover,
+.btnPdfStmt button:focus {
+    text-decoration: none !important;
+    border-bottom: none !important;
+    --slds-kx-button-underline-scale-x: 0 !important;
+}
+
+.data-table-body td {
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+    vertical-align: middle;
+}

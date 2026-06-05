@@ -1,0 +1,279 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    30 JAN 2023
+ - @group 
+ -
+ - @description
+ - This Component is used in Cat Vantage Reward Redeem  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 30 JAN 2023     CAT FI Perficient (Sean Begna)          Initial Creation 
+ -->
+ <template>
+
+    <template if:true={isLoaded}>
+
+        <c-gc_-c-a_-page-header title={pageTitle} show-button="false"></c-gc_-c-a_-page-header>
+
+        <div class="slds-m-top_medium">
+            <h4>
+                <lightning-formatted-text class="accName" value={accName}> </lightning-formatted-text> - &nbsp;
+                <lightning-formatted-text class="accName" value={accNumber}> </lightning-formatted-text>
+            </h4>
+        </div>
+
+        <template if:true={RRMessagePage}>
+            <div class="slds-box slds-text-heading_small slds-m-around_xx-large">
+                <p>{AutoRedeemptionMsg}</p>
+            </div>
+        </template>
+        <template if:true={isINTchecked}>
+            <template if:false={RRMessagePage}>
+                <div class ="slds-grid slds-gutters slds-wrap">
+                    <template if:false={isCVREnabled}>
+                        <div class ="slds-col slds-large-size_1-of-2 slds-medium-size_1-of-2 slds-small-size_1-of-1">
+                            <c-gc-_-r-r-_-rewards-redeem-amount
+                                account-data={accountDetails}
+                                contact-email={rewardContactEmail}
+                                rewards-bal-value={rewardsBalanceValue}
+                                rewards-temporarily-unavailable={rewardsTemporarilyUnavailable}
+                                onredeem={amountRedeemed}
+                                is-int-page={loadINTPage}
+                                vip-red-enabled={vipRedEnabled}
+                                check-past-due={checkPastDue}
+                                disable-redemption={disableRedemption}>
+                            </c-gc-_-r-r-_-rewards-redeem-amount>
+                        </div>
+                    
+                    
+                        <div class ="slds-col slds-large-size_1-of-2 slds-medium-size_1-of-2 slds-small-size_1-of-1">
+                            <c-gc-_-r-r-_-rewards-cat-prepaid-credits-total
+                                cat-credits-balance={catCreditsBalanceValue}
+                                currency-iso-code={currencyIsoCodeValue}
+                                onredeem={amountRedeemed}
+                                pcc-banner-disabled={pccBannerDisabled}
+                            ></c-gc-_-r-r-_-rewards-cat-prepaid-credits-total>
+                        </div>
+                    </template>
+                    <template if:true={isCVREnabled}>
+                        <!-- Cat Credits Balance box -->
+                        <div class="slds-grid slds-gutters slds-wrap slds-align_absolute-center">
+                            <template if:true={tierLevelLoad} for:each={summaryTierData} for:item="summary">
+                                <div class="slds-grid slds-wrap cards-row" key={summary.label}>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-p-around_small">
+                                        <div class="outerRewards-box">
+                                            <div class="upperBox">
+                                                <div class="helptexttier" style="height: 18px;">
+                                                     <template lwc:if={summary.isCatCreditsBalance}>
+                                                        <lightning-helptext content={summary.body}></lightning-helptext> 
+                                                     </template>
+                                                </div> 
+                                                    <lightning-formatted-rich-text
+                                                        class="summary-text-noupercase"
+                                                        value={summary.label}>
+                                                    </lightning-formatted-rich-text>
+                                                
+                                                    <template lwc:if={summary.isCatCreditsBalance}>
+                                                        <div class="wrapper">{summary.subHeader}</div>
+                                                    </template>
+                                                    
+                                                    <template lwc:if={summary.IsBarVisible}>
+                                                        <div class="slds-grid">
+                                                        <div class="slds-grid slds-gutters">
+                                                            <div class="slds-col slds-size_1-of-3 slds-p-bottom_small header-tier-icon">
+                                                            <template lwc:if={summary.isbronze}>
+                                                                <span><img src={tierImages.bronzeNlTierPng} class="tier-icon" /></span>
+                                                            </template>
+                                                            <template lwc:if={summary.issilver}>
+                                                                <span><img src={tierImages.silverNlTierPng} class="tier-icon" /></span>
+                                                            </template>
+                                                            <template lwc:if={summary.isgold}>
+                                                                <span><img src={tierImages.goldNlTierPng} class="tier-icon" /></span>
+                                                            </template>
+                                                            <template lwc:if={summary.isplatinum}>
+                                                                <span><img src={tierImages.platinumNlTierPng} class="tier-icon" /></span>
+                                                            </template>
+                                                            </div>
+                                                            <div class="slds-col slds-size_2-of-3 slds-p-around_x-small">
+                                                            <div class="summaryTier-text slds-is-absolute center-text slds-p-left_none blacktier-text">
+                                                                {summary.subHeader}
+                                                            </div>
+                                                            </div>
+
+                                                        </div>
+                                                        </div>
+                                                        <div class="slds-progress-bar bar slds-p-top_x-small slds-p-bottom_x-small" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" role="progressbar" >
+                                                        <span class="slds-progress-bar bar__track ">
+                                                                <span class="bar__fill" style={progressBarfill}></span>
+                                                                <span class="label-left">{labelsRR.ProgramSummaryCurrencyHelpText} {summary.currentTierSpend}</span>
+                                                            
+                                                            
+                                                            <template if:false={isMaxTier}>
+                                                               <span class="label-right">{labelsRR.ProgramSummaryCurrencyHelpText}{summary.toNextTierSpend}</span>
+                                                            </template>
+                                                        </span>
+                                                    </div>
+                                                    </template>
+                                                    <div class="inner slds-box">
+                                                <template lwc:if={summary.isMaxTier}>
+                                                </template>
+                                                <template lwc:if={summary.isManagedTier}>
+                                                    <div class="summary-text-noupercase slds-p-top_xx-large">{summary.managelabel}</div>
+                                                </template>
+                                                
+                                                <template lwc:if={summary.isbronze}>
+                                                    <div class="cta-container">
+                                                    <div class="slds-grid">
+                                                        <div class="slds-grid slds-gutters">
+                                                        <div class="slds-col slds-size_2-of-3 next-tier-box"><span>
+                                                            <div class="threshold-line">
+                                                                <div><span class="label bold-text">{labelsRR.SPENDADITIONAL}</span></div>
+                                                                <div><span class="label">{labelsRR.ProgramSummaryCurrencyHelpText}{summary.nextThresholdSpend}</span></div>
+                                                                <div><span class="label bold-text uppercase">{labelsRR.GC_Or}</span></div>
+                                                                <div class="link-line">
+                                                                <span class="label">{labelsRR.OPENA}</span>
+                                                                    <p><lightning-formatted-url value="https://mycatfinancial.com/s/gc-oca-tab"  label={labelsRR.CATCOMERCIAL} target="_blank" ></lightning-formatted-url></p>
+                                                                
+                                                            </div>   
+                                                            </div>
+                                                        </span></div>
+                                                            <div class="slds-col slds-size_1-of-3 next-tier-box">
+                                                                <div class="segment-label bold-text">{labelsRR.NEXT_TIER}</div>
+                                                                <span>
+                                                                <img src={tierImages.silverTierPng} class="tier-icon">
+                                                                <div class="segment-label bold-text blacktier-text">{labelsRR.TierSilverName}</div>
+                                                                </span>
+                                                            </div>
+                                                            </div>
+                                                    </div>
+                                                </div>
+                                                </template>
+                                                <template lwc:if={summary.issilver}>
+                                                    <div class="cta-container">
+                                                    <div class="slds-grid">
+                                                        <div class="slds-grid slds-gutters">
+                                                        <div class="slds-col slds-size_2-of-3 next-tier-box"><span>
+                                                            <div class="threshold-line">
+                                                                <div><span class="label bold-text">{labelsRR.SPENDADITIONAL}</span></div>
+                                                                <div><span class="label">{labelsRR.ProgramSummaryCurrencyHelpText}{summary.nextThresholdSpend}</span></div>
+                                                                <div><span class="label bold-text uppercase">{labelsRR.GC_Or}</span></div>
+                                                                <div><span class="label ">{labelsRR.BUY1NEW}</span></div>
+                                                            </div>
+                                                        </span></div>
+                                                            <div class="slds-col slds-size_1-of-3 next-tier-box">
+                                                                <div class="segment-label bold-text">{labelsRR.NEXT_TIER}</div>
+                                                                <span>
+                                                                <img src={tierImages.goldTierPng} class="tier-icon">
+                                                                <div class="segment-label bold-text blacktier-text">{labelsRR.TierGoldName}</div>
+                                                                </span>
+                                                            </div>
+                                                            </div>
+                                                    </div>
+                                                </div>
+                                                </template>
+                                                <template lwc:if={summary.isgold}>
+                                                    <div class="cta-container">
+                                                    <div class="slds-grid">
+                                                        <div class="slds-grid slds-gutters">
+                                                        <div class="slds-col slds-size_2-of-3 next-tier-box"><span>
+                                                            <div class="threshold-line">
+                                                                <div><span class="label bold-text">{labelsRR.SPENDADITIONAL}</span></div>
+                                                                <div><span class="label">{labelsRR.ProgramSummaryCurrencyHelpText}{summary.nextThresholdSpend}</span></div>
+                                                                <div><span class="label bold-text uppercase">{labelsRR.GC_Or}</span></div>
+                                                                <div><span class="label ">{summary.currentPartsMachine}</span></div>
+                                                            </div>
+                                                        </span></div>
+                                                            <div class="slds-col slds-size_1-of-3 next-tier-box">
+                                                                <div class="segment-label bold-text">{labelsRR.NEXT_TIER}</div>
+                                                                <span>
+                                                                <img src={tierImages.platinumTierPng} class="tier-icon">
+                                                                <div class="segment-label bold-text blacktier-text">{labelsRR.TierPlatinumName}</div>
+                                                                </span>
+                                                            </div>
+                                                            </div>
+                                                    </div>
+                                                </div>
+                                                </template>
+                                                <template lwc:if={summary.isCatCreditsBalance}>
+                                                    <div class="centered-container">
+                                                    <div class={summary.amountTextClass}>{summary.amount}</div>
+                                                    <div class="uppercase bold-text slds-p-bottom_large">{summary.underLabel}</div>
+                                                    <div class="inner-box-tier">
+                                                        <!-- <div class="inner-box-tier"> -->
+                                                        <button class="slds-button slds-button_brand button_loyal" onclick={rr_button_link}>{buttomlabel.GC_RR_Login_Register_Btn}</button>
+                                                        <!-- </div> -->
+                                                    </div>
+                                                    </div>
+                                                </template>
+                                                
+                                            </div> 
+                                                </div>
+                                            
+                                        </div>
+                                </div> 
+                                </div>
+                            </template>
+                        </div>
+                        <!--<div class ="slds-col slds-large-size_1-of-2 slds-medium-size_1-of-2 slds-small-size_1-of-1">
+                            <div class="slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-box slds-m-top_large slds-text-align_center cat-credits-box">                    
+                                <div>
+                                    <span class="summary-text">
+                                        <lightning-formatted-rich-text value={labelsCatCredits.catCreditsBalanceLabel}></lightning-formatted-rich-text>
+                                    </span>
+                                    <span class="helptext" style="height: 18px;">
+                                        <lightning-helptext content={labelsCatCredits.activeCatCreditsInfoLabel}></lightning-helptext>
+                                    </span> 
+                                </div>
+                                <div class="slds-m-top_large inner-box slds-box slds-p-around_medium slds-text-align_center">
+                                    <span class="amount-text">{catCreditsBalanceValue}</span>
+                                    <div style="margin-top: -6px; text-transform:uppercase; font-weight: bold;" class="font">{currencyIsoCodeValue}</div>
+                                </div>
+                            </div>
+                        </div>-->
+                        <!-- Find Dealer/Buy Parts Box 
+                        <div class ="slds-col slds-large-size_1-of-2 slds-medium-size_1-of-2 slds-small-size_1-of-1">
+                            <div class="slds-p-top_medium slds-p-bottom_medium slds-p-left_medium slds-box slds-m-top_large slds-text-align_center governing-rule-box">                    
+                                <div class="summary-text">
+                                    <lightning-formatted-rich-text value={labelsCatCredits.catCreditsBoxHeader}></lightning-formatted-rich-text>
+                                </div>
+                                <div class="font slds-m-top_small inner-box slds-box slds-p-around_medium slds-text-align_center">
+                                    <lightning-formatted-rich-text value={labelsCatCredits.partsPurchaseLabel}></lightning-formatted-rich-text>
+                                    <div class="findDealer">
+                                        <button class="slds-button slds-button_brand button_stl" title={labelsCatCredits.findDealerLabel} onclick={rr_button_link}>{labelsCatCredits.findDealerLabel}</button>
+                                    </div>
+                                </div>
+                                <div class="governing-rule">
+                                    <span>
+                                        <lightning-formatted-rich-text value={labelsCatCredits.CatCreditsGoverningRuleLabel}></lightning-formatted-rich-text>
+                                    </span>
+                                    <span> {labelsCatCredits.catCreditsGoverningRule}</span>
+                                </div>        
+                            </div>
+                        </div>-->
+                    </template>
+                </div>
+
+                <c-gc_-r-r_-rewards-cat-prepaid-credits 
+                    account-id={accountId}
+                    load-i-n-t-page={loadINTPage}
+                    is-show-marketing-message={isShowMarketingMessage}
+                    contact-email={rewardContactEmail}
+                    cat-credits-balance={catCreditsBalanceValue}
+                    currency-iso-code={currencyIsoCodeValue}
+                    onhandlerefresh={getAccountData}
+                    onredeem={amountRedeemed}
+                    loyalty-account-source={loyaltyAccountSourceValue}
+                    is-cvr-enabled={isCVREnabled}>
+                </c-gc_-r-r_-rewards-cat-prepaid-credits>
+
+            </template>      
+        </template>
+    </template>
+
+    <template if:false={isLoaded} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+    </template>
+
+</template>

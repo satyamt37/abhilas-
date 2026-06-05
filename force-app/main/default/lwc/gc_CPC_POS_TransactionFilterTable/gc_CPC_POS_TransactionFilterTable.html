@@ -1,0 +1,35 @@
+<template>
+    <div>&nbsp;</div> <!-- empty div for margin -->
+    <div class="slds-m-top_medium slds-m-bottom_medium">
+        <div class="slds-clearfix slds-m-top_x-large">
+          <span class="slds-text-title_bold title">{labels.GC_CPC_Existing_Transaction_Header}</span>
+          <div class="slds-float_right"> 
+            <a href={csvData} target="_self"  download={csvFileName} onclick={exportToExcel} onkeypress={exportToExcel} tabindex="0">{labels.Export_Spreadsheet}  <lightning-icon icon-name="doctype:gsheet" alternative-text="Speardsheet" title="Speardsheet" size="small" class="slds-m-left_x-small"></lightning-icon></a>
+          </div>
+        </div> 
+        <div class="table">
+          <c-gc-_-c-a-_-data-table-generic 
+            key-field={Id}
+            column-list={columnsList} 
+            load-spinners={loadSpinners}
+            is-search
+            show-title={showTitle}
+            is-page-size-visible
+            is-pegination-visible=true
+            perpage=5
+            default-page=5
+            hide-checkbox-column
+            use-custom-data-types
+            isfiltercomp={isFilterComp}
+            onrowdata={getRowData}>
+          </c-gc-_-c-a-_-data-table-generic>
+        </div>
+      </div>
+      <template if:true={isTrxModal}>
+        <!-- gc_POS_TrxDetailsModal -->
+        <c-gc-_-p-o-s-_-trx-details-modal row-transaction-details={transactionDetailsRow} onclose={handleCloseTrxModal} onemail={handleOpenEmailModal} onposaction={handleReloadData} onemailstatus={handeEmailStatus}></c-gc-_-p-o-s-_-trx-details-modal>
+      </template>
+      <template if:true={isEmailModal}>
+        <c-gc-_-p-o-s-_-process-transaction-modal-email trx-id={trxId} oncancelevent={handleCancel} onemailstatus={handeEmailStatus}></c-gc-_-p-o-s-_-process-transaction-modal-email>
+      </template>
+</template>

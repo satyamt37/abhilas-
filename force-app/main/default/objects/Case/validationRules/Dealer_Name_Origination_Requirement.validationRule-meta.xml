@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Name_Origination_Requirement</fullName>
+    <active>true</active>
+    <description>When a user creates a case type of Policy Exception, Country Proposals (Credit Limits) or Rehash on the Origination Case Record Type or when the opportunity originates from CS, the Dealer field is not a required field.</description>
+    <errorConditionFormula>AND(
+  Enforce_Validation_Rules__c,
+  RecordTypeId = &apos;012F0000000rlHq&apos;,
+  NOT(OR(
+    ISPICKVAL(Type, &quot;Policy Exception&quot;),
+    ISPICKVAL(Type, &quot;Country Proposals&quot;),
+    ISPICKVAL(Type, &quot;Rehash&quot;)
+  )),
+  ISBLANK(Dealer_Name__c),
+  Origination_System__c = &quot;Captial Stream&quot;
+)</errorConditionFormula>
+    <errorDisplayField>Dealer_Name__c</errorDisplayField>
+    <errorMessage>Dealer Name is required.</errorMessage>
+</ValidationRule>

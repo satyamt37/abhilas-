@@ -1,0 +1,10 @@
+<apex:component access="global" controller="GC_OCA_RelatedPartyLinkController">
+	<apex:attribute name="buttonLabel" description="This is the label used for the button" type="String"/>
+    <apex:attribute name="linkString" description="encrypted owner string" type="String"/>
+    <apex:attribute name="language" description="owner language" type="String"/>
+	<div style="text-align: center;	margin-top: 25px;margin-bottom: 10px; ">
+		<apex:outputLink value="{!RelatedPartyUrl + '?link=' + linkString + '&language=' + language + '&override=true'}" >
+			<button style="padding: 5px 10px;background-color: DodgerBlue;color: white; font-weight: 700; cursor: pointer;" type="button">{!buttonLabel}</button>
+		</apex:outputLink>
+	</div>
+</apex:component>

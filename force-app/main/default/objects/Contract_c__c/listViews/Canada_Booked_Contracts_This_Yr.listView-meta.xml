@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Canada_Booked_Contracts_This_Yr</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Booking_Date__c</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>Active_Assets__c</columns>
+    <columns>Contract_Type__c</columns>
+    <columns>Promotion__c</columns>
+    <columns>Gross_Equipment_Cost__c</columns>
+    <columns>Term__c</columns>
+    <columns>Customer_Rate__c</columns>
+    <columns>Reportable_Collection_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>contains</operation>
+        <value>CA</value>
+    </filters>
+    <filters>
+        <field>Active_Assets__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Booking_Date__c</field>
+        <operation>lessOrEqual</operation>
+        <value>3/30/2019</value>
+    </filters>
+    <filters>
+        <field>Contract_Type__c</field>
+        <operation>contains</operation>
+        <value>400</value>
+    </filters>
+    <label>Canada Booked Contracts (This Yr)</label>
+    <sharedTo>
+        <role>CAEast</role>
+        <role>CAWest</role>
+        <role>Canada</role>
+    </sharedTo>
+</ListView>

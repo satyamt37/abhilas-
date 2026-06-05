@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Create_New_Share_Record</name>
+        <label>Create New Share Record</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>RequestShareRecord.ParentId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>RequestShareRecord.UserOrGroupId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.CreatedById</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>RequestShareRecord.AccessLevel</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Edit</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Insert_Share</targetReference>
+        </connector>
+    </assignments>
+    <constants>
+        <name>DirectCERequest</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Direct_CE_Insurance</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <name>What_Type_of_Request_Is_This</name>
+        <label>What Type of Request Is This?</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Direct_CE_Insurance_Request</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>DirectCERequest</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_New_Share_Record</targetReference>
+            </connector>
+            <label>Direct CE Insurance Request</label>
+        </rules>
+    </decisions>
+    <description>Flow for handling record sharing on Request object based on various criteria</description>
+    <environments>Default</environments>
+    <interviewLabel>Request Sharing Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Request Sharing Flow When Owner Changes</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Insert_Share</name>
+        <label>Insert Share</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputReference>RequestShareRecord</inputReference>
+    </recordCreates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>What_Type_of_Request_Is_This</targetReference>
+        </connector>
+        <filterFormula>{!$Record.OwnerId}!={!$Record.CreatedById} &amp;&amp;(ISNEW() || ISCHANGED({!$Record.OwnerId}))</filterFormula>
+        <object>Request__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>RequestShareRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Request__Share</objectType>
+    </variables>
+</Flow>

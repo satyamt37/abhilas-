@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Comment_Req_When_Sig_Pay_Delay_Checked</fullName>
+    <active>true</active>
+    <description>Requires user to specify number of months in payment delay in the comments, if significant payment delay checkbox is checked.</description>
+    <errorConditionFormula>AND(
+Significant_Payment_Delay_4_Months__c = TRUE,
+ISBLANK(Comment__c), Enforce_Validation_Rules__c )</errorConditionFormula>
+    <errorDisplayField>Comment__c</errorDisplayField>
+    <errorMessage>Significant Payment Delay selected. Required: Add # of months in payment delay to Comments.</errorMessage>
+</ValidationRule>

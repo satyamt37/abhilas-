@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X43343_Cat_Card_Accounts</fullName>
+    <columns>SOURCE__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ACCOUNT.ACCOUNT_NUMBER</columns>
+    <columns>ACCOUNT.RECORDTYPE</columns>
+    <columns>Outstanding_Balance__c</columns>
+    <columns>Credit_Limit__c</columns>
+    <columns>Aggregate_Available_Credit_TSYS__c</columns>
+    <columns>Outstanding_Balance_CAFI_TSYS__c</columns>
+    <columns>Credit_Limit_CAFI_TSYS__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Commercial_Account_Type</value>
+    </filters>
+    <filters>
+        <field>Aggregate_Outstanding_Authorization_TSYS__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <label>43343 - Cat Card Accounts</label>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+    </sharedTo>
+</ListView>

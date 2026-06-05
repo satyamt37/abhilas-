@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RR_Virtual_Account__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Lookup to Virtual Account that was created during Redemption.</description>
+    <label>Virtual Account (North America)</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>You can associate only Virtual Account.</errorMessage>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Virtual Account Type</value>
+        </filterItems>
+        <infoMessage>Search results show only Virtual Accounts.</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Rewards Redemption Detail (Virtual Account)</relationshipLabel>
+    <relationshipName>Virtual_Account</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,75 @@
+<template>
+    <div class="slds-grid slds-grid_align-spread">
+        <div class="slds-col">
+            <h2 class="titleClass">{labels.contactTitle} {contactNumber}</h2>
+        </div>
+        <div class="slds-col">
+            <lightning-icon icon-name="utility:delete" alternative-text="Delete Contact" variant="error" size="xx-small" name="delete" onclick={handleContactDelete}></lightning-icon>
+        </div>
+    </div>
+    <div lwc:if={hasContacts}>
+        <h2 class="titleClass">{contactDetail}</h2>
+        <lightning-combobox
+            class="input-text-style"
+            value={contactId}
+            label={labels.selectAnOption}
+            options={contactPicklistValues}
+            onchange={handleContactSelect}
+        ></lightning-combobox>
+    </div>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-p-bottom_small slds-col slds-size_1-of-2">
+            <lightning-input type="text" label={labels.firstName} placeholder={labels.firstName} name="firstName" onchange={handleContactUpdate}
+                class="input-text-style slds-border_bottom required-data quoteInfo" value={firstName} required>
+            </lightning-input>
+        </div>
+        <div class="slds-p-bottom_small slds-p-left_small slds-col slds-size_1-of-2">
+            <lightning-input type="text" label={labels.lastName} placeholder={labels.lastName} name="lastName" onchange={handleContactUpdate}
+                class="input-text-style slds-border_bottom required-data quoteInfo" value={lastName} required>
+            </lightning-input>
+        </div>
+        <div class="slds-p-bottom_small slds-col slds-small-size--1-of-2  ">
+            <c-gc-_-c-v-a-_-generic-phone-field 
+                ongetphoneflag={getPhoneFlag}  
+                is-country-code-disabled={isContactCodeDisabled} 
+                code_class="input-text-style slds-border_bottom"
+                phone_class="input-text-style slds-border_bottom"
+                phone-field-ready={phoneFieldReady}
+                passed-in-phone={phone}
+                name="mobile"
+                code_label={labels.phoneCode}
+            ></c-gc-_-c-v-a-_-generic-phone-field>
+        </div>
+        <div class="slds-p-bottom_small slds-col slds-size_1-of-2 leftSpaceDesktop"  >
+            <lightning-input type="email" label={labels.emailAddress} placeholder={labels.emailAddress} name="email" 
+                class="input-text-style slds-border_bottom not-required-data quoteInfo" value={email} onchange={handleContactUpdate}>
+            </lightning-input>
+        </div>
+        <div class="slds-p-bottom_small slds-col slds-size_1-of-2 leftSpaceMobile" >
+            <lightning-combobox
+                class="input-text-style slds-border_bottom required-data quoteOptionInfo"
+                name="contactType"
+                value={contactType}
+                options={contactTypeOptions}
+                placeholder={labels.contactType}
+                label={labels.contactType}
+                onchange={handleContactUpdate}
+                required
+            ></lightning-combobox>
+        </div>
+        <div class="slds-p-bottom_small slds-col slds-size_1-of-2 slds-p-horizontal_small slds-m-top_large">
+            <lightning-input
+                data-type="signor-checkbox"
+                type="checkbox"
+                label={labels.contractSigner}
+                name="signor"
+                checked={signor}
+                onchange={handleSignor}
+                class="checkbox not-required-data"
+            ></lightning-input>
+            <template if:false={validSignor}>
+                <span class="signor-error">{signorError}</span>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Un_Issue</fullName>
+    <active>true</active>
+    <description>Prevents &apos;Status&apos; from being updated after it&apos;s set to &quot;Issued&quot;</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(Status__c),
+    ISPICKVAL(Status__c,&quot;Draft&quot;),
+   OR(
+      ISPICKVAL(PRIORVALUE(Status__c),&quot;Issued&quot;),
+      ISPICKVAL(PRIORVALUE(Status__c),&quot;Pro-Rata Cancel&quot;),
+      ISPICKVAL(PRIORVALUE(Status__c),&quot;Flat Cancel&quot;)
+   )
+)</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>Once &quot;Issued&quot; a policy can not have it&apos;s status updated.</errorMessage>
+</ValidationRule>

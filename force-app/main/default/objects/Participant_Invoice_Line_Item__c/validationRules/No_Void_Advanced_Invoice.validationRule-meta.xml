@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Void_Advanced_Invoice</fullName>
+    <active>true</active>
+    <description>Prevents Users from voiding line items if their parent Invoice has been moved past the &quot;Pending&quot; Status</description>
+    <errorConditionFormula>AND(
+   ISCHANGED(Voided__c),
+   Voided__c = TRUE,
+   NOT(ISPICKVAL(Participant_Invoice__r.Invoice_Status__c,&quot;Pending&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Participant_Invoice__c</errorDisplayField>
+    <errorMessage>The associated Invoice has progressed too far to void this line item.</errorMessage>
+</ValidationRule>

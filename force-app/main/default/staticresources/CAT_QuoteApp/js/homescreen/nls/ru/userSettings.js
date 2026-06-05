@@ -1,0 +1,1 @@
+define({lblDealerName:"Название дилера",lblTerritory:"Территория",lblLanguage:"Язык",lblEnglish:"Английский",lblSpanish:"Испанский",lblJapanese:"Японский",lblRussian:"Русский",lblFrench:"Французский",lblPortuguese:"Португальский",lblCatBusinessUnit:"Подразделение Cat",presstoedit:"Нажмите для изменения"});

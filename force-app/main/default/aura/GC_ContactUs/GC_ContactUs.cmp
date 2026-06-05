@@ -1,0 +1,187 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes,lightning:isUrlAddressable" controller="GC_ContactUsController">
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+
+    <aura:attribute name="RETAIL_INQTYPE" type="String" default="'Lease/Loan Account Inquiry'"/>
+    <aura:attribute name="CATCARD_INQTYPE" type="String" default="'Cat Card Inquiry'"/>
+    <aura:attribute name="CVA_INQTYPE" type="String" default="'Customer Value Agreements'"/>
+    <aura:attribute name="CATVANTAGE_INQTYPE" type="String" default="Cat Vantage Rewards Inquiry"/>
+    <!--<aura:attribute name="purposeList" type="List" default="[]"/>-->
+    <aura:attribute name="retailPurposeList" type="List" default="[]"/>
+    <aura:attribute name="catCardPurposeList" type="List" default="[]"/> <!-- ca 7205-->
+    <aura:attribute name="cvaPurposeList" type="List" default="[]"/>
+    <aura:attribute name="catVantagePurposeList" type="List" default="[]"/>
+    <aura:attribute name="inqTypeList" type="List" default="[]"/>
+	<aura:attribute name="dealerLocatorURL" type="String"/>
+    <aura:attribute name="selectedInqType" type="String" default=""/>
+    <aura:attribute name="selectedAccount" type="String" default=""/>
+    <aura:attribute name="submiBtntDisabled" type="boolean" default="true"/>
+	<aura:attribute name="supportRequest" type="Case"/>
+	<aura:attribute name="supportPhone" type="String"/>
+	<aura:attribute name="savingForm" type="boolean" default="false"/>
+	<aura:attribute name="country" type="String"/>
+    <aura:attribute name="retailAccountList" type="List" default="[]"/>
+    <aura:attribute name="catcardAccountList" type="List" default="[]"/>
+    <aura:attribute name="catVantageAccountList" type="List" default="[]"/>
+   	<aura:attribute name="isDealerUser" type="String" default="false"/>
+    <aura:attribute name="isInternalUser" type="String" default="false"/>
+    <aura:attribute name="isCustomerUser" type="String" default="false"/>
+    <aura:attribute name="hasContract" type="boolean" default="false"/>
+    <aura:attribute name="hasCatCard" type="boolean" default="false"/>
+    <aura:attribute name="hasCatVantage" type="boolean" default="false"/>
+    <aura:handler  name="init" value="{!this}" action="{!c.doInit}"/>
+
+	<div>
+
+		<c:GC_PageHeader title="{!$Label.c.GP_ContactUS}"/>
+
+		<h4 class="slds-text-heading_small slds-m-horizontal_x-small slds-m-top_medium">{!$Label.c.GP_Email_Form}</h4>
+
+		<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+			<div class="slds-col slds-size_1-of-1">
+               <!-- MCF UI: princmr - updated all inputs on cmp with new styling/requirements -->
+               <!-- MCF UI: princmr - set label variant to none for prepopulated data -->
+                <lightning:input 
+                    type="text"
+                    aura:id="supportrequesdata" 
+                    required="true"
+                    placeholder="{! '* ' + $Label.c.GP_Name}"   
+                    variant=""
+                    onchange="{!c.itemsChange}"
+                    label="{!$Label.c.GP_Name}"
+                    ariaLabel="{!$Label.c.GP_Name}" 
+                    class="form-field" 
+                    value="{!v.supportRequest.SuppliedName}"
+                    messageWhenValueMissing="{!$Label.c.GP_Name_Required}"/>
+	        </div>
+	        <div class="slds-col slds-size_1-of-1">
+                <lightning:input 
+                    type="text"
+                    aura:id="supportrequesdata" 
+                    required="true"
+                    placeholder="{! '* ' + $Label.c.GP_Email_Addr}"   
+                    variant=""
+                    onchange="{!c.itemsChange}"
+                    label="{!$Label.c.GP_Email_Addr}"
+                    ariaLabel="{!$Label.c.GP_Email_Addr}" 
+                    class="form-field" 
+                    value="{!v.supportRequest.SuppliedEmail}"
+                    messageWhenValueMissing="{!$Label.c.GP_Email_is_required}"/>
+	        </div>
+	        <div class="slds-col slds-size_1-of-1">
+	       		<lightning:input 
+                    type="text"
+                    aura:id="supportrequesdata" 
+                    required="true"
+                    placeholder="{! '* ' + $Label.c.GP_Phone_Number}"   
+                    variant="label-hidden"
+                    onchange="{!c.itemsChange}"
+                    label="{!$Label.c.GP_Phone_Number}"
+                    ariaLabel="{!$Label.c.GP_Phone_Number}" 
+                    class="form-field" 
+                    value="{!v.supportRequest.SuppliedPhone}"
+                    messageWhenValueMissing="{!$Label.c.GP_Phone_Number_Required}"/>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1">
+                <lightning:select aura:id="inqTypeSelect" label="{!$Label.c.GC_InquiryType}" value="{!v.selectedInqType}" required = "true" onchange="{!c.onSelectchange}">
+                    <option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+                    <aura:iteration items="{!v.inqTypeList}" var="inqOpt" indexVar="index">
+                        <option value="{!inqOpt.value}" selected="{!v.inqOpt.value}" >{!inqOpt.label}</option>
+                    </aura:iteration>
+                </lightning:select>
+            </div>
+            <aura:if isTrue="{!not(v.isDealerUser)}">
+            <div class="slds-col slds-size_1-of-1">
+                <lightning:select aura:id="accountSelect" label="{!$Label.c.GC_CA_AccountLabel}" value="{!v.selectedAccount}" required = "true" onchange="{!c.onAccountSelectchange}">
+                     <aura:if isTrue="{!and(v.hasContract, equals(v.selectedInqType, v.RETAIL_INQTYPE))}">
+                        <option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+                        <aura:iteration items="{!v.retailAccountList}" var="acc" indexVar="index">
+                            <option value="{!acc.value}" selected="{!v.acc.value}" >{!acc.label}</option>
+                        </aura:iteration>
+                    </aura:if>
+                    <aura:if isTrue="{!and(v.hasCatCard, equals(v.selectedInqType, v.CATCARD_INQTYPE))}">
+                        <option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+                        <aura:iteration items="{!v.catcardAccountList}" var="acc" indexVar="index">
+                            <option value="{!acc.value}" selected="{!v.acc.value}" >{!acc.label}</option>
+                        </aura:iteration>
+                    </aura:if>
+                    <aura:if isTrue="{!and(v.hasCatVantage, equals(v.selectedInqType, v.CATVANTAGE_INQTYPE))}">
+                        <option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+                        <aura:iteration items="{!v.catVantageAccountList}" var="acc" indexVar="index">
+                            <option value="{!acc.value}" selected="{!v.acc.value}" >{!acc.label}</option>
+                        </aura:iteration>
+                    </aura:if>
+                </lightning:select>
+            </div>
+            </aura:if>
+            <div class="slds-col slds-size_1-of-1">
+                <lightning:select aura:id="supportrequesdata" label="{!$Label.c.GP_Purpose}" value="{!v.supportRequest.Subject}" required="true" onchange="{!c.onPurposechange}">
+                    <aura:if isTrue="{! equals(v.selectedInqType, v.RETAIL_INQTYPE) }">
+                        <option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+                        <aura:iteration items="{!v.retailPurposeList}" var="purpose" indexVar="index">
+                            <option value="{!purpose.value}" selected="{!purpose.value==v.supportRequest.Subject}">{!purpose.label}</option>
+                        </aura:iteration>
+                    </aura:if>
+                    <aura:if isTrue="{! equals(v.selectedInqType, v.CATCARD_INQTYPE) }">
+                        <option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+                        <aura:iteration items="{!v.catCardPurposeList}" var="purpose" indexVar="index">
+                            <option value="{!purpose.value}" selected="{!purpose.value==v.supportRequest.Subject}">{!purpose.label}</option>
+                        </aura:iteration>
+                    </aura:if>
+                    <aura:if isTrue="{! equals(v.selectedInqType, v.CVA_INQTYPE) }">
+                        <option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+                        <aura:iteration items="{!v.cvaPurposeList}" var="purpose" indexVar="index">
+                            <option value="{!purpose.value}" selected="{!purpose.value==v.supportRequest.Subject}">{!purpose.label}</option>
+                        </aura:iteration>
+                    </aura:if>
+                    <aura:if isTrue="{! equals(v.selectedInqType, v.CATVANTAGE_INQTYPE) }">
+                        <option value="">{!$Label.c.GC_OCA_Blank_Option_Label}</option>
+                        <aura:iteration items="{!v.catVantagePurposeList}" var="purpose" indexVar="index">
+                            <option value="{!purpose.value}" selected="{!purpose.value==v.supportRequest.Subject}">{!purpose.label}</option>
+                        </aura:iteration>
+                    </aura:if>
+                </lightning:select>
+            </div>
+
+	        <div class="slds-col slds-size_1-of-1">
+	            <lightning:textarea 
+                    class="messagebox" 
+                    aura:id="supportrequesdata" 
+                    required = "true" 
+                    placeholder="{! '* ' + $Label.c.GP_Message}"
+                    label="{!$Label.c.GP_Message}"
+                    ariaLabel="{!$Label.c.GP_Message}" 
+                    variant="label-hidden"
+                    onchange="{!c.itemsChange}"
+                    maxlength="32000"
+	                value="{!v.supportRequest.Description}" 
+                    messageWhenValueMissing="{!$Label.c.GP_Description_Required}"/>
+	        </div>
+	        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-top_medium slds-text-align_right">
+				<lightning:button aura:id="submit" variant="brand" disabled ="{!v.submiBtntDisabled}"
+				                  label="{!$Label.c.GP_Submit}" title="{!$Label.c.GP_Submit}"
+				                  onclick="{!c.submitSR}" />
+		    </div>
+
+		</div>
+
+        <!-- fusteeb 2/17/21 CA 7205
+		<h4 class="slds-text-heading_small slds-m-horizontal_x-small slds-m-vertical_medium" >{!$Label.c.GP_Telephone_Fax_Dealer_Locator}</h4>
+		<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+			<div class="slds-col slds-size_1-of-1 slds-m-vertical_x-small">
+				<span class="slds-m-right_x-small"><b>{!$Label.c.GP_Telephone}:</b> </span>
+				- princmr - Using slds formattedPhone to make phone num dial for mobile app -
+                <lightning:formattedPhone value="{!v.supportPhone}"/>
+                 
+                <lightning:button variant="neutral" class="slds-float_right" label="{!$Label.c.GP_Loc_Cat_Dealer}" title="{!$Label.c.GP_Loc_Cat_Dealer}"
+				onclick="{!c.navigateToDealerLocator}"/> 
+			</div>
+		</div>-->
+
+		<aura:if isTrue="{!v.savingForm}">
+	        <lightning:spinner alternativeText="Loading" size="x-large" />
+	    </aura:if>
+
+	</div>
+
+</aura:component>

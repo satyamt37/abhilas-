@@ -1,0 +1,68 @@
+<aura:component controller="ADMIN_TOOLS_Adm_Act_Controller" implements="flexipage:availableForRecordHome,force:hasRecordId">
+    <aura:attribute name="contactRecord" type="Contact" default="{!$Label.c.FPD_CallCenterCon_Contact}"/>
+    <aura:attribute name="releaseItemId" type="String" />
+	<aura:attribute name="actionName" type="String" />
+    <aura:attribute name="saveAction" type="String" />
+    
+    <aura:attribute name="radSelection" type="String" default="single" />
+    
+    <aura:attribute name="boolNewAction" type="Boolean" default="false" />
+    <aura:attribute name="boolCTObject" type="Boolean" default="false" />
+    <aura:attribute name="boolCTCode" type="Boolean" default="false" />
+    <aura:attribute name="boolCTConfig" type="Boolean" default="false" />
+    <aura:attribute name="boolRadSing" type="Boolean" default="true" />
+    <aura:attribute name="boolRadList" type="Boolean" default="false" />
+    
+    <aura:attribute name="aiCompType" type="String"/>
+    <aura:attribute name="aiCompComponent" type="String"/>
+    <aura:attribute name="aiCompFilePath" type="String"/>
+    <aura:attribute name="aiCompAction" type="String"/>
+    <aura:attribute name="aiCompList" type="String"/>
+    
+    
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    
+    <aura:attribute name="options" type="List" default="[
+    {'label': 'Single Component', 'value': 'single'},
+    {'label': 'List of Components', 'value': 'list'}
+    ]"/>
+    <aura:attribute name="value" type="String" default="single"/>
+
+    <lightning:radioGroup aura:id="aiCompRadio"
+                          name="radioButtonGroup"
+                          label="Select Component Create Type"
+                          options="{! v.options }"
+                          value="{! v.value }"
+                          type="button"
+                          required="false"
+                          onchange="{!c.onRadioChange}"/>
+    
+    
+    <div class="slds-m-around_small">
+        <aura:if isTrue="{!v.boolRadSing}" >
+            <lightning:layoutItem size="12" padding="around-small">    
+                <lightning:input aura:id="aiCompType" name="compType" label="Type" placeholder="Copy Component Type from AutoRabit list here..." onchange="{!c.onTextChange}"/>
+                <lightning:input aura:id="aiCompComponent" name="compComponent" label="Component" placeholder="Copy Component from AutoRabit list here..." onchange="{!c.onTextChange}"/>
+                <lightning:input aura:id="aiCompFilePath" name="compFilePath" label="File Path" placeholder="Copy Component File Path from AutoRabit list here..." onchange="{!c.onTextChange}"/>
+                <lightning:input aura:id="aiCompAction" name="compAction" label="Action" placeholder="Copy Component Action from AutoRabit list here..." onchange="{!c.onTextChange}"/>
+            </lightning:layoutItem>
+        </aura:if>
+        <aura:if isTrue="{!v.boolRadList}" >                
+            <lightning:layoutItem size="12" padding="around-small">
+                <h2 class="header">Change List</h2>
+                <lightning:textarea name="compChangeList" aura:id='aiCompList'
+                                    label="Type,Component,File Path,Action" onfocusout="" onchange="{!c.onTextChange}"
+                                    placeholder="Place each entry on a new line, separating each line's values with a comma:(Ex. ApexClass,SomeApexClass,unpackaged/classes/SomeApexClass.cls,Modified)"
+                                    />
+            </lightning:layoutItem>
+        </aura:if>
+        
+        <lightning:layoutItem size="12" padding="around-small">    
+            <lightning:button aura:id="submitComp" variant="brand"
+                              label="Submit" title="" disabled =""
+                              onclick="{!c.clickSubmit}" class="slds-m-right_large" 
+                              />
+        </lightning:layoutItem>
+        
+    </div>
+</aura:component>

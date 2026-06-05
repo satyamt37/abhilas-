@@ -1,0 +1,36 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="slds-align_absolute-center slds-m-vertical_large">
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:false={isLoading}>
+        <div class="slds-grid slds-wrap">
+            
+            <!-- SIDEBAR: Only show for legacy -->
+            <template if:false={isLoyaltyCloudEnabled}>
+                <div class="slds-col slds-size_12-of-12 slds-large-size_3-of-12">
+                    <div class="sidebar-menu">
+                        <!-- Legacy Sidebar Components -->
+                        <c-gc_-c-p-c-_-p-o-s-_-side-bar-menu></c-gc_-c-p-c-_-p-o-s-_-side-bar-menu>
+                        <c-gc_-c-p-c-_-p-o-s-_-help-section></c-gc_-c-p-c-_-p-o-s-_-help-section>
+                    </div>
+                </div>
+            </template>
+
+            <!-- MAIN CONTENT -->
+            <div class={mainContentClass}>
+                <!-- Loyalty Cloud: NEW UI (full width) -->
+                <template if:true={isLoyaltyCloudEnabled}>
+                    <c-gacca_-p-o-s_-process-sale></c-gacca_-p-o-s_-process-sale>
+                </template>
+
+                <!-- Legacy: OLD UI (with sidebar) -->
+                <template if:false={isLoyaltyCloudEnabled}>
+                    <c-gc_-c-p-c-_-p-o-s-_-transactions-tab></c-gc_-c-p-c-_-p-o-s-_-transactions-tab>
+                </template>
+            </div>
+        </div>
+    </template>
+</template>

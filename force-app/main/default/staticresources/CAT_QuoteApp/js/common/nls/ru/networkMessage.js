@@ -1,0 +1,1 @@
+define({checkInternetMsg:"Проверьте подключение к Интернету.",accessTknInvalidMsg:"Маркер доступа недействителен",msgNetworkConnectivity:"Проверьте настройки сетевого соединения.",loginUrlMsg:"URL-адрес учетной записи недоступен."});

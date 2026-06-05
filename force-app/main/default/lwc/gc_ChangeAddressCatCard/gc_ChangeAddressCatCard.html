@@ -1,0 +1,143 @@
+<template>
+        <div class="mainbox">
+            <c-gc_-c-a_-page-header title={headerlables.GP_Change_Address} show-button="false"></c-gc_-c-a_-page-header>
+        </div>
+        <p style="font-size: 20px;">{headerlables.catcard_AutoPay}</p>
+        <div>
+            <!--<div class="contract-header">
+    
+    
+                <a id="activelink" onclick={loadStatementData} onkeypress={handleStatementTab} tabindex="0" class={divClass}
+                    role="button" variant="brand">
+                    {label.statementBillTab}</a>
+                <a id="inactivelink" onclick={loadInvoiceData} onkeypress={handleInvoiceTab} tabindex=0 class={divClass1}
+                    role="button" variant="brand">{label.invoiceBillTab}</a>
+            </div>-->
+            <c-gc-_-c-v-a-_-data-table 
+                key-field={accountId}
+                accdata={accdata} 
+                load-spinners={loadSpinners} 
+                column-list={columnsList} 
+                is-search={isSearch}
+                emptymessage={isBlankDataFound}
+                is-page-size-visible={isPageSizeVisible}
+                is-pegination-visible={peginationVisibleInDataTable}
+                perpage={perpage}
+                hide-checkbox-column={hideCheckboxColumn}
+                for-which-row-selection={handleRowSelection}
+                onrowselection={handleRowSelection}>
+            </c-gc-_-c-v-a-_-data-table>
+            
+            <div class="slds-float_right">
+                <lightning-button variant ="brand" name={headerlables.GP_Change_Address} label={headerlables.GP_Change_Address} title={headerlables.GP_Change_Address} onclick={openCAModal} disabled={disablebutton}></lightning-button>
+            </div>
+            <div class="slds-m-top_medium">
+                <p>{headerlables.GC_Needtodo}&nbsp;<a onclick={navigateToContactSupportPage}>{headerlables.GP_ContactUS}</a></p>
+            </div>
+            <template if:false={isLoaded}>
+                <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+            </template>
+            
+            <!--Model Popup For Address change request-->
+        <template if:true={changeAddressModal}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                        <b>{headerlables.GC_Request_Change_Address_Catcard}</b></h2><br>
+                        
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1">
+                            <fieldset class="slds-form-element slds-form_compound">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1 slds-form-element  slds-form-element__control">
+                                        <div class="input-text-style remove-border">
+                                            <lightning-input type="text" data-id="forminput"
+                                                label={headerlables.GC_Street_Address_1} placeholder={headerlables.GC_Street_Address_1}
+                                                required name="addressLine1Change" 
+                                                class="gc-form-input change-address-form inputfield slds-border_bottom addressInfo required-data" 
+                                                onchange={handleLabel}>
+                                            </lightning-input>
+                                        </div>
+                                        <div class="input-text-style remove-border">
+                                        <lightning-input type="text" data-id="optionalinput"
+                                            class="gc-form-input change-address-form inputfield addressInfo"
+                                            label={headerlables.GC_Street_Address_2} placeholder={headerlables.GC_Street_Address_2}
+                                            name="addressLine2Change" onchange={handleLabel}></lightning-input>
+                                        </div>
+                                        <div class="slds-grid slds-wrap">
+                                            <div class="slds-col slds-size_4-of-8 slds-form-element__control input-text-style remove-border ">
+                                                <lightning-input type="text" data-id="forminput"
+                                                class="gc-form-input change-address-form inputfield addressInfo required-data"
+                                                label={headerlables.GP_City} placeholder={headerlables.GP_City} required name="cityChange"
+                                                 onchange={handleLabel}></lightning-input>
+                                            </div>
+                                            <div class="slds-col slds-size_2-of-8 slds-form-element__control input-text-style remove-border">
+                                                <lightning-input type="text" data-id="forminput"
+                                                class="gc-form-input change-address-form inputfield addressInfo required-data"
+                                                label={headerlables.State} placeholder={headerlables.State} required 
+                                                name="stateChange"  onchange={handleLabel}></lightning-input>
+                                            </div>
+                                            <div class="slds-col slds-size_2-of-8 slds-form-element__control remove-border">
+                                                <lightning-input type="text" data-id="forminput"
+                                                class="gc-form-input change-address-form inputfield addressInfo required-data"
+                                                label={headerlables.GP_Zip} placeholder={headerlables.GP_Zip} required
+                                                name="zipCodeChange"  onchange={handleLabel}></lightning-input>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="slds-col slds-size_1-of-1 remove-border">
+                                            <c-gc-_-c-v-a-_-generic-phone-field 
+												ongetphoneflag={getPhoneFlag} 
+                                                code_name="codeChange"
+                                                phone_name="phoneChange" 
+												code_class="gc-form-input input-border-bottom"
+												phone_class="gc-form-input change-address-form"
+                                                is-country-code-disabled ={isContactCodeDisabled} 
+                                                is-phone-number-disabled ={isContactNumDisabled}
+                                                phone_placeholder ={headerlables.GP_Phone}
+                                                code_placeholder ={headerlables.GC_Code}
+												phone_required={phoneRequired}
+												code_required={codeRequired}>	
+											</c-gc-_-c-v-a-_-generic-phone-field>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p><b>{headerlables.GC_Address_to_be_affected}</b></p>
+                                    </div>
+                                    <br><br>
+                                    <div class=" slds-col slds-size_8-of-8 slds-grid slds-wrap">
+                                        <div class="slds-col slds-size_2-of-8">
+                                            <lightning-input data-id="checkbox" type="checkbox" name = "Business" label={headerlables.GP_Business} onchange={handleCheckboxChange}></lightning-input>
+                                        </div>
+                                        <div class="slds-col slds-size_2-of-8"> 
+                                            <lightning-input data-id="checkbox" type="checkbox" name = "Billing" label={headerlables.GP_Billing} onchange={handleCheckboxChange}></lightning-input>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label={headerlables.GP_Cancel} title={headerlables.GP_Cancel}
+                        onclick={hideChangeAddressModal}>
+                    </lightning-button> &nbsp;
+                    <lightning-button variant="brand" label={headerlables.Submit_Request} title={headerlables.Submit_Request} disabled={disablesubmit}
+                        onclick={SaveChangeAddress}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+<!--Model Popup For Address change request  END-->
+</div>
+</template>

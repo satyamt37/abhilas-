@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credit_Sub_Received_Date_req_w_Satges</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISBLANK(  Credit_Decision_Received_Date__c ),NOT(ISBLANK( Credit_Submission_Sent_Date__c)),OR(ISPICKVAL( Interaction_Stage__c, &quot;Approved&quot;),ISPICKVAL( Interaction_Stage__c, &quot;Closing Docs&quot;),ISPICKVAL( Interaction_Stage__c, &quot;Funded&quot;),ISPICKVAL( Interaction_Stage__c, &quot;Declined&quot;)))</errorConditionFormula>
+    <errorDisplayField>Credit_Decision_Received_Date__c</errorDisplayField>
+    <errorMessage>Please specify what date the Credit Decision was received.</errorMessage>
+</ValidationRule>

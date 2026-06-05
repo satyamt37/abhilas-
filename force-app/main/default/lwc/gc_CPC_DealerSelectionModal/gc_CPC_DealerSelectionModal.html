@@ -1,0 +1,74 @@
+<template>
+    
+    <!--Plus Icon Button Model START-->
+    <!--<template if:true={isMoreInfoModalOpen}>-->
+       <!-- Modal/Popup Box LWC starts here -->
+       <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+           <div class="slds-modal__container">
+               <!-- Modal/Popup Box LWC header here -->
+               <header class="slds-modal__header trans-info-model-header">
+                   <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse trans-info-model" title="Close" style="fill:black;" onclick={handleCancel}>
+                       <lightning-icon icon-name="utility:close"
+                           alternative-text="close"
+                           variant="inverse"
+                           size="small"></lightning-icon>
+                       <span class="slds-assistive-text">{label.GC_CA_Close}</span>
+                   </button>
+                  <b>
+                      <h2 id="modal-heading-01" class="slds-text-heading_small slds-hyphenate close-trans-info-model-heading">{label.GC_POS_Change_Location}</h2>
+                  </b> 
+               </header>
+               <!-- Modal/Popup Box LWC body starts here -->
+               <div class="slds-modal__content" id="modal-content-id-1">
+                   
+                    <h3>{label.GC_POS_Select_Dealer}</h3>
+                    <div class="slds-m-around_medium main-div">
+                        <div>
+                            <div class="slds-grid">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <div class="icon-div">
+                                        <lightning-icon class="utility" icon-name="utility:search" size="x-small"></lightning-icon>
+                                        {label.GC_POS_Filter_Locations}
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-size_2-of-3 border-div">
+                                    <input class="input-div" type="text" onkeyup={handleKeyup} placeholder={label.GC_POS_SelectDealer}></input>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="radio-group">
+                            <lightning-radio-group name="radioGroup"
+                                          class="radioButton"
+                                          onchange={handleChange}
+                                          options={options}
+                                          value={selectedValue}
+                                          type="radio"></lightning-radio-group>
+                        </div>
+                    </div>
+
+                   <div class="model-pop-spinner">
+                     <!--template if:false={modalLoadSpinners} class="slds-is-relative model-pop-spinner">
+                       <lightning-spinner
+                         alternative-text="Loading"
+                         size="medium"
+                         style="z-index:1;"
+                         class="model-edit-cancel"
+                       ></lightning-spinner>
+                     </template--> 
+                    </div>
+               </div>
+               
+               <!-- Modal/Popup Box LWC footer starts here-->
+               <footer class="slds-modal__footer">
+                    <lightning-button label={label.GC_CA_Cancel} onclick={handleCancel}></lightning-button>
+                    <lightning-button class="slds-m-left_medium" label={label.GC_CVA_Save} variant="brand" onclick={handelSave}></lightning-button>
+   
+                   
+               </footer> 
+           </div>
+       </section>
+       <div class="slds-backdrop slds-backdrop_open"></div>
+   <!--</template>-->
+   <!--Plus Icon Button Model END-->
+   
+   </template>

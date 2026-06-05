@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Custom_Metadata_Name_Check</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL( Metadata_Type__c , &apos;Custom Metadata&apos;) &amp;&amp;  ! CONTAINS( Object__c, &apos;__mdt&apos;)</errorConditionFormula>
+    <errorDisplayField>Object__c</errorDisplayField>
+    <errorMessage>Object Name must end in &apos;__mdt&apos;</errorMessage>
+</ValidationRule>

@@ -1,0 +1,1 @@
+define({lblNewQuote:"Utwórz nową kalkulację ",lblfrmscratch:"Utwórz nową kalkulację od podstaw dla istniejącego lub nowego klienta. ",lbltempQuote:"Utwórz kalkulację używając  szablonu",lblQuote:"Utwórz nową kalkulację lub użyj szablonu dla istniejącego lub nowego klienta.",lblequipstatus:"Urządzenie",btnusetemp:"Użyj szablonu"});

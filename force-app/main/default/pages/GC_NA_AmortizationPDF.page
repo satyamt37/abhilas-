@@ -1,0 +1,93 @@
+<apex:page controller="GC_NA_AmortizationController" renderAs="{!renderAs}">
+    <div class="panel panel-default mainPanel" >
+        <div class="panel-body" >
+            <apex:define name="body">
+                <apex:image url="{!$Resource.CATFinancial}" styleClass="letterHeaderLogo"/>
+                <table class="letterHeaderAddress">
+                    <!--
+<tr><td>{!settings.financialCorporationName__c}</td></tr>
+<tr><td>{!settings.Corp_Address_1__c}</td></tr>
+<tr><td>{!settings.Corp_Address_2__c}</td></tr>
+<tr><td>{!settings.Corp_Address_3__c}</td></tr>
+<tr><td>{!settings.Support_Phone__c}</td></tr>--><!--fix it-->
+                </table>
+                <div class="fillerDiv20">&nbsp;</div>
+                <table class="addressTable">
+                    <tr>
+                        <th>{!$Label.Contract_Number}: </th>
+                        <td>{!amortList.contract.name}</td>
+                    </tr>
+                    <tr>
+                        <th>{!$Label.Today_s_Date} </th>
+                        <td>{!currentDate}</td>
+                    </tr>
+                    <tr>
+                        <th>{!$Label.Contract_Rate} </th>
+                        <td>{!amortList.Rate}%</td>
+                    </tr>
+                </table>
+                <p class="red" >{!$Label.important}</p>
+                <p>{!$Label.amortization_disclaimer}</p><br/>  
+                <b class="fontSize16">{!$Label.Amortization}</b>
+                <br/>
+                <apex:outputText rendered="{!ISNULL(amortList)}">
+                    <div class="formIntDiv">
+                        <p><b>{!$Label.Amortization_Schedule}</b></p>
+                        <div class="fillerDiv10">&nbsp;</div>
+                    </div>
+                </apex:outputText>
+                <div  id="amorPDFTableWrap">
+                    <table  id="dtablePDF"  style="width:100%;-fs-table-paginate: paginate; "> 
+                        <thead>
+                            <tr>
+                                <th  style="padding: 15px 8px; border: 1px solid #E6E6E6;" width="5">{!$Label.Payment_Number}</th>
+                                <th style="padding: 15px 8px; border: 1px solid #E6E6E6;">{!$Label.Date}</th>
+                                <th  style="padding: 15px 8px; border: 1px solid #E6E6E6; text-align: right;" >{!$Label.Payment_Amount_01}</th>
+                                <th  style="padding: 15px 8px; border: 1px solid #E6E6E6;text-align: right;">{!$Label.Interest}</th>   
+                                <th  style=" padding: 15px 8px; border: 1px solid #E6E6E6;text-align: right;">{!$Label.Principal}</th> 
+                                <th   style=" padding: 15px 8px; border: 1px solid #E6E6E6;text-align: right;">{!$Label.Ending_Balance}</th>                 
+                            </tr>
+                        </thead>
+                        <tbody >
+                            <apex:repeat rendered="{!NOT(ISNULL(amortList))}" value="{!amortList.items}" var="x" > 
+                                <tr>
+                                    <td>
+                                        <apex:outputText id="invoiceNo" value="{!x.paymentNumber}"/>
+                                    </td>
+                                    <td> 
+                                        <apex:outputText id="dueDate" value="{0,date,{!date_format}}">
+                                            <apex:param value="{!x.dueDate }" /> 
+                                        </apex:outputText>
+                                    </td> 
+                                    <td style="text-align: right; "> 
+                                        <apex:outputText value="{!amortList.contract.currencyIsoCode}{0,number, #,###,###,##0.00}">
+                                            <apex:param value="{!x.paymentAmount}" />
+                                        </apex:outputText> 
+                                    </td> 
+                                    <td style="text-align: right; "> 
+                                        <apex:outputText rendered="{!x.interest<0}" value="{!amortList.contract.currencyIsoCode} -{0,number, (#,###,###,##0.00)}">
+                                            <apex:param value="{!x.interest}" />
+                                        </apex:outputText> 
+                                        <apex:outputText rendered="{!x.interest>=0}" value="{!amortList.contract.currencyIsoCode} {0,number, #,###,###,##0.00}">
+                                            <apex:param value="{!x.interest}" />
+                                        </apex:outputText> 
+                                    </td>     
+                                    <td style="text-align: right; "> 
+                                        <apex:outputText value="{!amortList.contract.currencyIsoCode} {0,number, #,###,###,##0.00}">
+                                            <apex:param value="{!x.principal}" />
+                                        </apex:outputText>
+                                    </td> 
+                                    <td style="text-align: right; ">                   
+                                        <apex:outputText value="{!amortList.contract.currencyIsoCode} {0,number, #,###,###,##0.00}">
+                                            <apex:param value="{!x.endingBalance}" />
+                                        </apex:outputText> 
+                                    </td>
+                                </tr>
+                            </apex:repeat>
+                        </tbody>
+                    </table>
+                </div>
+            </apex:define>
+        </div>
+    </div>
+</apex:page>

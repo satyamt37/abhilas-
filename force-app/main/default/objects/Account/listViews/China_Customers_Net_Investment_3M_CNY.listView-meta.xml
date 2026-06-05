@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>China_Customers_Net_Investment_3M_CNY</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>CCAN__c</columns>
+    <columns>Total_Active_Assets__c</columns>
+    <columns>Cust_Number_of_Contracts__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Total_Active_Original_Amt__c</columns>
+    <columns>ACCOUNT.ADDRESS1_CITY</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Unison_Customer_Account_Type</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>CN_CCFL_OU</value>
+    </filters>
+    <filters>
+        <field>Total_Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>CNY 3000000</value>
+    </filters>
+    <label>China Customers Net Investment &gt; 3M CNY</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <group>CCFLChina</group>
+        <group>CCFLChinaManagers</group>
+        <group>CCFLChinaSales</group>
+    </sharedTo>
+</ListView>

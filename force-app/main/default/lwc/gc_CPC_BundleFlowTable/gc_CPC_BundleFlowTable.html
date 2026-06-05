@@ -1,0 +1,181 @@
+<template>
+
+  <template if:false={showCancelButton}>
+    <template if:true={theresNoParent}>
+      <template if:true={displayErrorMessage}>
+        <span style="color: red; margin-bottom: 20px;"> {label.gc_CPC_Bundle_Flow_No_Parent_Help_Text} </span>
+      </template>
+    </template>
+    <template if:true={trackSpinner}>
+      <lightning-spinner size="medium"></lightning-spinner>
+    </template>
+    <template if:true={isApprovalFlow}>
+      <!-- Radio Button component -->
+      <fieldset class="slds-form-element">
+        <legend class="slds-form-element__legend slds-form-element__label">
+          {label.gc_CPC_Approve_Reject_Radio_Button_Label}</legend>
+        <div class="slds-form-element__control">
+          <span class="slds-radio">
+            <input type="radio" id="radio-61" value={isApprove} name="default"
+              onchange={handleChangeOnApproveRadioButton} />
+            <label class="slds-radio__label" for="radio-61">
+              <span class="slds-radio_faux"></span>
+              <span class="slds-form-element__label">{label.gc_CPC_Approve_Reject_Approve_Option}</span>
+            </label>
+          </span>
+          <span class="slds-radio">
+            <input type="radio" id="radio-62" value={isRejected} name="default"
+              onchange={handleChangeOnRejectRadioButton} />
+            <label class="slds-radio__label" for="radio-62">
+              <span class="slds-radio_faux"></span>
+              <span class="slds-form-element__label">{label.gc_CPC_Approve_Reject_Reject_Option}</span>
+            </label>
+          </span>
+        </div>
+      </fieldset>
+    </template>
+    <template if:true={isBundleFlow}>
+      <!-- Radio Button component -->
+      <fieldset class="slds-form-element" style="margin-top: 20px;">
+        <legend class="slds-form-element__legend slds-form-element__label">
+          {label.gc_CPC_Bundle_Flow_Radio_Button_Bundle_Records}</legend>
+        <div class="slds-form-element__control">
+          <span class="slds-radio">
+            <input type="radio" id="radio-63" value={isCreate} name="default" onchange={handleChangeOnCreateRadioButton}
+              checked={isCreate} />
+            <label class="slds-radio__label" for="radio-63">
+              <span class="slds-radio_faux"></span>
+              <span class="slds-form-element__label">{label.gc_CPC_Bundle_Flow_Radio_Button_Create_New}</span>
+            </label>
+          </span>
+          <span class="slds-radio">
+            <input type="radio" id="radio-64" value={isAddExisting} name="default"
+              onchange={handleChangeOnAddExistingRadioButton} checked={isAddExisting} />
+            <label class="slds-radio__label" for="radio-64">
+              <span class="slds-radio_faux"></span>
+              <span class="slds-form-element__label">{label.gc_CPC_Bundle_Flow_Radio_Button_Add_Existing}</span>
+            </label>
+          </span>
+        </div>
+      </fieldset>
+    </template>
+    <div class="cpc-datatable bundleClass">
+      <div class="slds-p-vertical_small">
+        <template if:true={isBigHeaderRequired}>
+          <div class="slds-grid slds-wrap slds-tabs_card data-table-custom cGC_CC_DataTable data-generic-table-trans">
+            <div class="slds-col slds-size_1-of-1 data-table-body">
+              <!-- Permanent Spinner Issue
+                            <template if:false ={trackSpin}><lightning-spinner  size="small"></lightning-spinner></template>-->
+              <template if:true={isApproveFlow}>
+                <lightning-datatable key-field="Id" data={currentPageData} columns={approveColumnList}
+                  class="slds-max-medium-table_stacked-horizontal" onrowaction={onClickRowAction} data-id="datarow"
+                  hide-checkbox-column={hideCheckboxColumn} onsort={handleSortdata} sorted-by={sortBy}
+                  sorted-direction={sortDirection} onrowselection={handleRowSelection}></lightning-datatable>
+              </template>
+              <template if:false={isApproveFlow}>
+                <lightning-datatable key-field="Id" data={currentPageData} columns={bundleColumnList}
+                  class="slds-max-medium-table_stacked-horizontal" onrowaction={onClickRowAction} data-id="datarow"
+                  hide-checkbox-column={hideCheckboxColumn} onsort={handleSortdata} sorted-by={sortBy}
+                  sorted-direction={sortDirection} onrowselection={handleRowSelection}></lightning-datatable>
+              </template>
+              <template if:true={emptymessage}>
+                <h3 class="slds-text-align_center no-available-data"> {label.noDataAvailable} </h3>
+              </template>
+              <div class="slds-grid data-table-footer slds-gutters ">
+                <div class="slds-col slds-size_3-of-5 slds-text-align_right">
+                  <div class="data-table-pagination cGC_CC_DataTable_Pagination">
+                    <div class="slds-align_right slds-float--right">
+                      <!-- <ul class="slds-button-group-row"> -->
+                      <template if:true={showPageArrows}>
+                        <template if:true={hasPrev}>
+                          <button class="slds-button slds-button_neutral" onclick={onPrev}>
+                            <lightning-icon icon-name='utility:chevronleft' variant="neutral" class="pagination-left"
+                              size='x-small'></lightning-icon>
+                          </button>
+                        </template>
+                        <template if:false={hasPrev}>
+                          <button disabled class="slds-button slds-button_neutral" onclick={onPrev}>
+                            <lightning-icon icon-name='utility:chevronleft' variant="neutral" class="pagination-left"
+                              size='x-small'></lightning-icon>
+                          </button>
+                        </template>
+                        <template for:each={totalpages} for:item="pageNumber">
+                          <button data-id={pageNumber} key={pageNumber} onclick={onPageClick}
+                            class="slds-button slds-button_neutral">{pageNumber}</button>
+                          <!-- <button data-id={pageNumber}
+                                                                class="paginationbtnbackg"
+                                                                onclick={onPageClick}>{pageNumber}</button><span onclick={onPageClick}>{pageNumber}</span>-->
+                        </template>
+                        <template if:true={hasNext}>
+                          <button class="slds-button slds-button_neutral" onclick={onNext}>
+                            <lightning-icon icon-name='utility:chevronright' variant="neutral" class="pagination-right"
+                              size='x-small'></lightning-icon>
+                          </button>
+                        </template>
+                        <template if:false={hasNext}>
+                          <button disabled class="slds-button slds-button_neutral" onclick={onNext}>
+                            <lightning-icon icon-name='utility:chevronright' variant="neutral" class="pagination-right"
+                              size='x-small'></lightning-icon>
+                          </button>
+                        </template>
+                      </template>
+                      <!-- </ul> -->
+                    </div>
+                  </div>
+                </div>
+                <div class="slds-col slds-text-align_right slds-float_right" style="padding-right: 30px">
+                  <div
+                    class="slds-grid slds-wrap slds-gutters slds-grid_vertical-align-center slds-text-align_right slds-float_right">
+                    <div class="slds-form-element data-table-search per-page">
+                      <div class="slds-form-element__control slds-grow">
+                        <div class="slds-select_container slds-align_right slds-float_right">
+                          <select class="slds-select" onchange={updatePageSize}>
+                            <option key={defaultPage} value={defaultPage} selected="selected">5</option>
+                            <template for:each={options} for:item="item">
+                              <option key={item.value} value={item.value}>{item.label}</option>
+                            </template>
+                          </select>
+                        </div>
+                      </div>
+                    </div> {label.perPageLbl}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+        <template if:true={isApprovalFlow}>
+          <div class="slds-clearfix" style="margin-top: 10px;">
+            <div class="slds-float_right">
+              <lightning-button variant="neutral" label={label.gc_CPC_CancelLabel} title="Cancel"
+                onclick={handleClickBundleCancel} style="padding-right: 10px;"></lightning-button>
+              <lightning-button variant="brand" label={label.gc_CPC_Approve_Reject_Finish_Button} title="Next"
+                onclick={handleClick}></lightning-button>
+            </div>
+          </div>
+        </template>
+        <template if:true={isBundleFlow}>
+          <div class="slds-clearfix" style="margin-top: 10px;">
+            <div class="slds-float_right">
+              <lightning-button variant="neutral" label={label.gc_CPC_CancelLabel} title="Cancel"
+                onclick={handleClickBundleCancel} style="padding-right: 10px;"></lightning-button>
+              <lightning-button variant="brand" label={label.GC_OCA_Button_Label_Next} title="next"
+                onclick={handleClickBundleNext}></lightning-button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </template>
+
+  <template if:true={showCancelButton}>
+    <div class="slds-clearfix" style="margin-top: 10px;">
+      <div class="slds-float_right">
+        <lightning-button variant="neutral" label={label.gc_CPC_CancelLabel} title="Cancel"
+          onclick={handleClickBundleCancel} style="padding-right: 10px;"></lightning-button>
+        <lightning-button variant="brand" label={label.GC_OCA_Button_Label_Next} title="next"
+          onclick={handleClickBundleNext}></lightning-button>
+      </div>
+    </div>
+  </template>
+</template>

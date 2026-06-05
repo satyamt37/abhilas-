@@ -1,0 +1,156 @@
+<template>
+  <div class="full-width-header slds-p-around_medium slds-m-top_x-large">
+    <template lwc:if={showOptionalCoverage}>
+      <p>{labels.optionalCoverage}</p>
+    </template>
+    <template lwc:else>
+      <p>{labels.additionalCoverage}</p>
+    </template>
+  </div>
+  <!--US 50145 -->
+  <div>
+    <template lwc:if={showOptionalCoverage}>
+      <lightning-radio-group name="borrowedEquipCoverage" label={labels.GC_ins_EquipmentCoverage}
+        options={borrowedOptions} value={borrowedEquipCoverage} onchange={handleInput}
+        required></lightning-radio-group>
+    </template>
+    <template lwc:else>
+      <lightning-radio-group name="borrowedEquipCoverage" label={labels.borrowedCoverage} options={borrowedOptions}
+        value={borrowedEquipCoverage} onchange={handleInput}
+        required></lightning-radio-group>
+    </template>
+
+    <!-- Only show this section if the above question is "yes" -->
+    <template lwc:if={showBorrowed}>
+      <template lwc:if={showOptionalCoverage}>
+        <lightning-checkbox-group name="equipmentTypes" label={labels.GC_Ins_TypeofEquiprental}
+          options={equipmentOptions} value={equipmentTypes} onchange={handleInput} class="has-other"
+          required></lightning-checkbox-group>
+        <template lwc:if={showOtherDesc}>
+          <lightning-input name="otherEquipDescription" onchange={handleInput} placeholder={labels.otherEquipDesc}
+            label={labels.otherEquipDesc} value={otherEquipDescription} required
+            class="addressInfo required-data slds-m-left_xx-large offset-input has-other"></lightning-input>
+        </template>
+        <div class="slds-grid slds-wrap slds-gutters">
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-combobox name="annualRentals" label={labels.numAnnualRentals} value={annualRentals}
+              options={annualRentalsOptions} placeholder={labels.numAnnualRentals} onchange={handleInput} required
+              class="addressOptionInfo required-data ins-input"></lightning-combobox>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-input name="totalCost" type="number" formatter="currency" step="0.01" onchange={handleInput}
+              placeholder={labels.totalAnnualCost} label={labels.totalAnnualCost} value={totalCost} required
+              class="addressInfo required-data ins-input" message-when-bad-input={labels.GC_INS_OnlyNumbers}></lightning-input>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-input name="averageValue" type="number" formatter="currency" step="0.01" onchange={handleInput}
+              placeholder={labels.avgValue} label={labels.avgValue} value={averageValue} required
+              class="addressInfo required-data ins-input" message-when-bad-input={labels.GC_INS_OnlyNumbers}></lightning-input>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-input name="highestValue" type="number" formatter="currency" step="0.01" onchange={handleInput}
+              placeholder={labels.highValue} label={labels.highValue} value={highestValue} required
+              class="addressInfo required-data ins-input" message-when-bad-input={labels.GC_INS_OnlyNumbers}></lightning-input>
+          </div>
+        </div>
+        <div class="slds-grid slds-wrap slds-gutters">
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-input name="desiredLimit" type="number" formatter="currency" step="0.01" onchange={handleInput}
+              placeholder={labels.desiredValue} label={labels.desiredValue} value={desiredLimit} required
+              class="addressInfo required-data ins-input" message-when-bad-input={labels.GC_INS_OnlyNumbers}></lightning-input>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-combobox name="deductible1" label={labels.deductible} value={deductible1}
+              options={deductible1Options} placeholder={labels.deductible} onchange={handleInput} required
+              class="addressOptionInfo required-data ins-input">
+            </lightning-combobox>
+          </div>
+        </div>
+      </template>
+      <template lwc:else>
+        <lightning-checkbox-group name="equipmentTypes" label={labels.equipTypes} options={equipmentOptions}
+          value={equipmentTypes} onchange={handleInput} class="has-other" required></lightning-checkbox-group>
+        <template lwc:if={showOtherDesc}>
+          <lightning-input name="otherEquipDescription" onchange={handleInput} placeholder={labels.otherEquipDesc}
+            label={labels.otherEquipDesc} value={otherEquipDescription} required
+            class="addressInfo required-data slds-m-left_xx-large offset-input has-other"></lightning-input>
+        </template>
+        <div class="slds-grid slds-gutters slds-wrap">
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-combobox name="annualRentals" label={labels.numAnnualRentals} value={annualRentals}
+              options={annualRentalsOptions} placeholder={labels.numAnnualRentals} onchange={handleInput} required
+              class="addressOptionInfo required-data ins-input"></lightning-combobox>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-input name="totalCost" type="number" formatter="currency" step="0.01" onchange={handleInput}
+              placeholder={labels.totalAnnualCost} label={labels.totalAnnualCost} value={totalCost} required
+              class="addressInfo required-data ins-input" message-when-bad-input={labels.GC_INS_OnlyNumbers}></lightning-input>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-input name="averageValue" type="number" formatter="currency" step="0.01" onchange={handleInput}
+              placeholder={labels.avgValue} label={labels.avgValue} value={averageValue} required
+              class="addressInfo required-data ins-input" message-when-bad-input={labels.GC_INS_OnlyNumbers}></lightning-input>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-input name="highestValue" type="number" formatter="currency" step="0.01" onchange={handleInput}
+              placeholder={labels.highValue} label={labels.highValue} value={highestValue} required
+              class="addressInfo required-data ins-input" message-when-bad-input={labels.GC_INS_OnlyNumbers}></lightning-input>
+          </div>
+        </div>
+      </template>
+    </template>
+    <template lwc:if={showOptionalCoverage}>
+      <lightning-radio-group name="miscToolsCoverage" label={labels.miscToolsClothing1} options={miscToolsOptions}
+        value={miscToolsCoverage} onchange={handleInput} required></lightning-radio-group>
+      <template lwc:if={showMiscTools}>
+         <span class="required-item" style="color:#ea001e">*
+        <lightning-radio-group name="limitAndDeductible" label={labels.limitDeductible1} options={deductibleOptions1} style="margin-left: 7px; margin-top: -23px;"
+            value={limitAndDeductible} onchange={handleInput} class="radio-combo-vert slds-m-bottom_none has-other slds-required"
+        ></lightning-radio-group></span>
+          
+        <div class="slds-grid slds-wrap slds-gutters">
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-input name="perOccurenceLimit" type="number" formatter="currency" step="0.01"
+              onchange={handleInput} placeholder={labels.perOccurenceValue} label={labels.perOccurenceValue}
+              value={perOccurenceLimit} required class="addressInfo required-data ins-input"
+              message-when-bad-input={labels.GC_INS_OnlyNumbers}
+              message-when-range-underflow={labels.GC_INS_PerOccurenceError}
+              min={labels.GC_INS_PerOccurenceMaxLimit}></lightning-input>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-input name="perEmployeeLimit" type="number" formatter="currency" step="0.01"
+              onchange={handleInput} placeholder={labels.perEmployeeValue} label={labels.perEmployeeValue}
+              value={perEmployeeLimit} readonly class="addressInfo required-data ins-input"
+              message-when-bad-input={labels.GC_INS_OnlyNumbers}></lightning-input>
+          </div>
+          <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+            <lightning-input name="deductibleLimit" type="number" formatter="currency" step="0.01"
+              onchange={handleInput} placeholder={labels.decutibleValue} label={labels.decutibleValue}
+              value={deductibleLimit} readonly class="addressInfo required-data ins-input"
+              message-when-bad-input={labels.GC_INS_OnlyNumbers}></lightning-input>
+          </div>
+        </div>
+      </template>
+    </template>
+      <template lwc:else>
+        <lightning-radio-group name="miscToolsCoverage" label={labels.miscToolsClothing} options={miscToolsOptions}
+        value={miscToolsCoverage} onchange={handleInput} required></lightning-radio-group>
+      <template lwc:if={showMiscTools}>
+        <!-- Only show this section if the above question is "yes" -->
+        <lightning-radio-group name="limitAndDeductible" label={labels.limitDeductible} options={deductibleOptions}
+          value={limitAndDeductible} onchange={handleInput} class="radio-combo-vert slds-m-bottom_none has-other"
+          required></lightning-radio-group>
+        <template lwc:if={showMaxLimit}>
+          <lightning-input name="maxLimit" type="number" formatter="currency" step="0.01" onchange={handleInput}
+            placeholder={labels.otherDeductible} label={labels.otherDeductible} value={maxLimit} required
+            class="addressInfo required-data slds-m-left_xx-large offset-input"
+            message-when-bad-input={labels.GC_INS_OnlyNumbers}></lightning-input>
+        </template>
+      </template>
+    </template>
+    <div class="slds-grid ">
+      <lightning-input type="date" label={labels.GC_INS_Requested_Policy_Date} required min={today} value={requestedPolicyDate} name="requestedPolicyDate" onchange={handleInput} placeholder={labels.GC_INS_SelectADate} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 ins-input"> </lightning-input>
+    </div>
+    
+  </div>
+</template>

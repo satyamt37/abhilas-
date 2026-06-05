@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Star_Rating__c</fullName>
+    <externalId>false</externalId>
+    <formula>IMAGE(
+IF(SBRI_Knockout_Score__c = &quot;L&quot;, &quot;/img/samples/stars_500.gif&quot;,
+IF(SBRI_Knockout_Score__c = &quot;H&quot;, &quot;/img/samples/stars_100.gif&quot;,
+IF(VALUE(Global_Business_Ranking_GBR__c) =1, &quot;/img/samples/stars_500.gif&quot;,
+IF(VALUE(Global_Business_Ranking_GBR__c) =2, &quot;/img/samples/stars_400.gif&quot;,
+IF(VALUE(Global_Business_Ranking_GBR__c) =3, &quot;/img/samples/stars_300.gif&quot;,
+IF(VALUE(Global_Business_Ranking_GBR__c) =4, &quot;/img/samples/stars_200.gif&quot;,
+IF(VALUE(Global_Business_Ranking_GBR__c) =5, &quot;/img/samples/stars_100.gif&quot;,
+&quot;/img/samples/stars_100.gif&quot;))))))),
+&quot;Rating&quot;)</formula>
+    <inlineHelpText>This is a sample formula field that displays stars based on the lead&apos;s rating.</inlineHelpText>
+    <label>Star Rating</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

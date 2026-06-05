@@ -1,0 +1,302 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="GC_Account_Summary_MainController">
+   <aura:attribute name="accounts" type="List" default="[]"/>
+   <aura:attribute name="customerNumber" type="String"/>
+   <aura:attribute name="accountName" type="String"/>
+   <aura:attribute name="singleAccount" type="Boolean" default="true"/>
+   <aura:attribute name="accountBalance" type="Decimal"/>
+   <aura:attribute name="currencyCode" type="String"/>
+   <aura:attribute name="IsLoading" type="Boolean" default="false" />
+    
+   <aura:attribute name="accountBalanceRemainingEnabled" type="Boolean"/>
+   <aura:attribute name="accountBalanceRemaining" type="Decimal"/>
+   <aura:attribute name="nrlaTotalDue" type="Decimal"/>
+   <aura:attribute name="paymentDues" type="List" />
+   <aura:attribute name="accountBalTootltipEnabled" type="Boolean"/> <!--Added by Amit for user story 9394 on SEP 20, 2021-->
+   <aura:attribute name="accountCurrentPaymentDueEnabled" type="Boolean"/><!--Added by Dipeeka for US 17160-->
+   <aura:attribute name="accountCurrentPaymentDueList" type="List"/>
+   <aura:attribute name="accountCurrentPaymentTooltipDueEnable" type="Boolean"/><!--Added by Dipeeka for US 21691 -->
+   <aura:attribute name="accountBalanceFieldIsBalanceRemaining" type="Boolean"/>
+   <aura:attribute name="accountBalanceFieldIsNetInvestment" type="Boolean"/>
+   <aura:attribute name="isView11" type="Boolean"/>
+   <aura:attribute name="isView10" type="Boolean"/>
+   
+   <aura:handler name="init" value="{!this}" action="{!c.init}" />
+   <!-- START Added By Amit Amol on 28 SEP 2021 User Story 9366 for Tooltip BG color -->
+    <aura:html tag="style">
+        .slds-popover_tooltip, .slds-popover--tooltip {
+        background:  #575757;
+        }
+    </aura:html>
+    <!-- END Added By Amit Amol on 28 SEP 2021 User Story 9366 for Tooltip BG color-->
+   <aura:if isTrue="{!! v.IsLoading }">
+    <aura:if isTrue="{!v.singleAccount}"> 
+        <div class="slds-size_1-of-1">
+            <div class="slds-text-heading_small acctName">{!v.accountName}</div>
+            <br/>
+        </div>
+    
+        <aura:set attribute="else"> 
+                <div class="slds-size_1-of-1">
+                    <lightning:select name="accounts" label="" aura:id="accountsId" onchange="{! c.onChange }">
+                        <aura:iteration items="{!v.accounts}" var="option">
+                            <option text="{!option.Account__r.Name}" value="{!option.Account__c}"/>
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+        </aura:set>    
+    </aura:if>
+        
+    <div class="slds-grid slds-wrap slds-m-bottom_x-small">
+        <!--<div class="slds-col slds-size_3-of-4 slds-large-size_3-of-4 slds-m-bottom_x-small">-->
+            <div class="slds-col slds-m-bottom_x-small">
+                <div class="slds-text-body_regular custNo">{!$Label.c.GP_Customer_Num}: {!v.customerNumber}</div>
+        </div>
+
+        <aura:if isTrue="{!v.isView11}">
+            <!-- Start added sum of all Balance Remaining fields for all contracts linked to the account for Account Balance By Amol Sep 9 US 9325-->
+            <!-- MCF UI: princmr - acct balance is using contract currency code to display amount -->  
+            <!-- if screen above 768px, bump acc bal box to far right -->
+            <div class="slds-col_bump-right slds-show_medium">
+                <div class="accBal slds-float_right">
+                    <u class="accBalLabel">{!$Label.c.GC_Total_Payment_Amount}</u>
+                    <lightning:helptext
+                        content="{!$Label.c.GC_Total_Payment_Amount_Help_Text}"
+                        iconName="utility:info"
+                        class="slds-m-left_xx-small"
+                        />
+                    <br/>
+                    <b>
+                    <lightning:formattedNumber value="{!v.nrlaTotalDue}"
+                        style="currency"
+                        currencyCode="{!v.currencyCode}"
+                        currencyDisplayAs="code"/>
+                    </b>
+                </div>
+            </div>
+
+            <!-- if screen below 768px, acc bal box goes below customer number -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-hide_medium">
+                <div class="slds-float_right accBal">
+                    <u class="accBalLabel">{!$Label.c.GC_Total_Payment_Amount}</u>
+                        <lightning:helptext
+                            content="{!$Label.c.GC_Total_Payment_Amount_Help_Text}"
+                            iconName="utility:info"
+                            class="slds-m-left_xx-small"
+                            />
+                    <br/>
+                    <b>
+                    <lightning:formattedNumber value="{!v.nrlaTotalDue}"
+                        style="currency"
+                        currencyCode="{!v.currencyCode}"
+                        currencyDisplayAs="code"/>
+                    </b>
+                </div>
+            </div>
+            <!-- End added sum of all Balance Remaining fields for all contracts linked to the account for Account Balance By Amol Sep 9 US 9325-->
+        </aura:if>
+
+        <!--Added for the Soco Country-->
+        <aura:if isTrue="{!v.isView10}">  
+            <!-- if screen above 768px, bump acc bal box to far right -->
+            <div class="slds-col_bump-right slds-show_medium">
+                <div class="accBal slds-float_right">
+                    <u class="accBalLabel">{!$Label.c.GC_Total_Payment_Amount}</u>
+                    <lightning:helptext
+                        content="{!$Label.c.GC_Total_Payment_Amount_Help_Text}"
+                        iconName="utility:info"
+                        class="slds-m-left_xx-small"
+                        />
+                    <br/>
+                    <aura:if isTrue="{!not(empty(v.paymentDues))}">
+            			<aura:iteration items="{!v.paymentDues}" var="payDue">
+                            <b><lightning:formattedNumber value="{!payDue.paymentDue}" style="currency" currencyCode="{!payDue.payDueCurrency}" /></b><br/>
+                        </aura:iteration>
+                     </aura:if>
+                </div>
+            </div>
+
+            <!-- if screen below 768px, acc bal box goes below customer number -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-hide_medium">
+                <div class="slds-float_right accBal">
+                    <u class="accBalLabel">{!$Label.c.GC_Total_Payment_Amount}</u>
+                        <lightning:helptext
+                            content="{!$Label.c.GC_Total_Payment_Amount_Help_Text}"
+                            iconName="utility:info"
+                            class="slds-m-left_xx-small"
+                            />
+                    <br/>
+                    <aura:if isTrue="{!not(empty(v.paymentDues))}">
+            			<aura:iteration items="{!v.paymentDues}" var="payDue">
+                            <b><lightning:formattedNumber value="{!payDue.paymentDue}" style="currency" currencyCode="{!payDue.payDueCurrency}" /></b><br/>   
+           		  		</aura:iteration>
+                     </aura:if>
+                </div>
+            </div>
+        </aura:if>
+        <!--End SoCo Country View-->
+
+        <!-- Depending on the value Preferred_Account_Balance_field__c on Country Obj whether it is Balance Remaining or Net Investment, the respective value will be displayed. US 45490 Rodrigo T -->
+        <aura:if isTrue="{!v.accountBalanceFieldIsBalanceRemaining}">
+            <!-- Start added sum of all Balance Remaining fields for all contracts linked to the account for Account Balance By Amol Sep 9 US 9325-->
+            <!-- MCF UI: princmr - acct balance is using contract currency code to display amount -->  
+            <!-- if screen above 768px, bump acc bal box to far right -->
+            <div class="slds-col_bump-right slds-show_medium">
+                <div class="accBal slds-float_right">
+                    <u class="accBalLabel">{!$Label.c.Account_Balance}</u>
+                    <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                    <aura:if isTrue="{!v.accountBalTootltipEnabled}">
+                        <lightning:helptext
+                                            content="{!$Label.c.GC_TotalContractBalanceForActiveContractTooltip}"
+                                            iconName="utility:info"
+                                            class="slds-m-left_xx-small"
+                                            />
+                    </aura:if>
+                    <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                    <br/>
+                    <b>
+                    <lightning:formattedNumber value="{!v.accountBalanceRemaining}"
+                        style="currency"
+                        currencyCode="{!v.currencyCode}"
+                        currencyDisplayAs="code"/>
+                    </b>
+                </div>
+            </div>
+
+            <!-- if screen below 768px, acc bal box goes below customer number -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-hide_medium">
+                <div class="slds-float_right accBal">
+                    <u class="accBalLabel">{!$Label.c.Account_Balance}</u>
+                    <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                    <aura:if isTrue="{!v.accountBalTootltipEnabled}">
+                        <lightning:helptext
+                                            content="{!$Label.c.GC_TotalContractBalanceForActiveContractTooltip}"
+                                            iconName="utility:info"
+                                            class="slds-m-left_xx-small"
+                                            />
+                    </aura:if>
+                    <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                    <br/>
+                    <b>
+                    <lightning:formattedNumber value="{!v.accountBalanceRemaining}"
+                        style="currency"
+                        currencyCode="{!v.currencyCode}"
+                        currencyDisplayAs="code"/>
+                    </b>
+                </div>
+            </div>
+            <!-- End added sum of all Balance Remaining fields for all contracts linked to the account for Account Balance By Amol Sep 9 US 9325-->
+        </aura:if>
+        <aura:if isTrue="{!v.accountBalanceFieldIsNetInvestment}">
+            <!-- MCF UI: princmr - acct balance is using contract currency code to display amount -->  
+            <!-- if screen above 768px, bump acc bal box to far right -->
+            <div class="slds-col_bump-right slds-show_medium">
+                <div class="accBal slds-float_right">
+                    <u class="accBalLabel">{!$Label.c.Account_Balance}</u>
+                    <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                    <aura:if isTrue="{!v.accountBalTootltipEnabled}">
+                        <lightning:helptext
+                                            content="{!$Label.c.GC_TotalContractBalanceForActiveContractTooltip}"
+                                            iconName="utility:info"
+                                            class="slds-m-left_xx-small"
+                                            />
+                    </aura:if>
+                    <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                    <br/>
+                    <b>
+                    <lightning:formattedNumber value="{!v.accountBalance}"
+                        style="currency"
+                        currencyCode="{!v.currencyCode}"
+                        currencyDisplayAs="code"/>
+                    </b>
+                </div>
+            </div>
+
+            <!-- if screen below 768px, acc bal box goes below customer number -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-hide_medium">
+                <div class="slds-float_right accBal">
+                    <u class="accBalLabel">{!$Label.c.Account_Balance}</u>
+                    <!-- START Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                    <aura:if isTrue="{!v.accountBalTootltipEnabled}">
+                        <lightning:helptext
+                                            content="{!$Label.c.GC_TotalContractBalanceForActiveContractTooltip}"
+                                            iconName="utility:info"
+                                            class="slds-m-left_xx-small"
+                                            />
+                    </aura:if>
+                    <!-- END Added By Amit Behere on 16 SEP 2021 User Story 9394-->
+                    <br/>
+                    <b>
+                    <lightning:formattedNumber value="{!v.accountBalance}"
+                        style="currency"
+                        currencyCode="{!v.currencyCode}"
+                        currencyDisplayAs="code"/>
+                    </b>
+                </div>
+            </div> 
+        </aura:if>
+
+        <aura:if isTrue="{!v.accountCurrentPaymentDueEnabled}"> 
+             
+            <!-- if screen above 768px, bump acc bal box to far right -->
+            <div class="slds-col_bump-right slds-show_medium">
+                <div class="accBal slds-float_right">
+                    <span class="accBalLabel">{!$Label.c.GC_Total_Payment_Due}
+                    
+                    <aura:if isTrue="{!v.accountCurrentPaymentTooltipDueEnable}">
+                        <lightning:helptext
+                                            content="{!$Label.c.GC_AccountCurrentPaymentDueTooltip}"
+                                            iconName="utility:info"
+                                            class="slds-m-left_xx-small"
+                                            />
+                        </aura:if> </span>
+					
+                    <b>
+                        <aura:iteration items="{!v.accountCurrentPaymentDueList}" var="paymentDue" indexVar="key">
+                            <lightning:formattedNumber value="{!paymentDue.value}"
+                                            style="currency"
+                                            currencyCode="{!paymentDue.key}"
+                                            currencyDisplayAs="code"/><br/>
+                        </aura:iteration>
+                    </b>
+                </div>
+            </div>
+
+            <!-- if screen below 768px, acc bal box goes below customer number -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-hide_medium">
+                <div class="slds-float_right accBal">
+                    <span class="accBalLabel">{!$Label.c.GC_Total_Payment_Due}
+                    <aura:if isTrue="{!v.accountCurrentPaymentTooltipDueEnable}">
+                        <lightning:helptext
+                                            content="{!$Label.c.GC_AccountCurrentPaymentDueTooltip}"
+                                            iconName="utility:info"
+                                            class="slds-m-left_xx-small"
+                                            />
+                    </aura:if></span>
+                    
+                    <br/>
+                    <b>
+                        <aura:iteration items="{!v.accountCurrentPaymentDueList}" var="paymentDue" indexVar="key">
+                            <lightning:formattedNumber value="{!paymentDue.value}"
+                                            style="currency"
+                                            currencyCode="{!paymentDue.key}"
+                                            currencyDisplayAs="code"/><br/>
+                        </aura:iteration>
+                    </b>
+                </div>
+            </div>
+        </aura:if>  
+    </div>
+        
+        <c:GC_AccountSummaryCardView aura:id="accCardView" />
+        <aura:set attribute="else">
+            <!--<lightning:spinner alternativeText="Loading" />-->
+            <div class="slds-spinner_container slds-is-fixed">
+                <div role="status" class="slds-spinner slds-spinner_medium">
+                  <span class="slds-assistive-text">Loading</span>
+                  <div class="slds-spinner__dot-a"></div>
+                  <div class="slds-spinner__dot-b"></div>
+                </div>
+              </div>
+        </aura:set>
+    </aura:if>
+</aura:component>

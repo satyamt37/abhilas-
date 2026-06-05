@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MacAllister</fullName>
+    <columns>Participation__c</columns>
+    <columns>Reason__c</columns>
+    <columns>NAME</columns>
+    <columns>Customer_Name__c</columns>
+    <columns>Model__c</columns>
+    <columns>Invoice_Sold__c</columns>
+    <columns>Serial_Number__c</columns>
+    <columns>Owner_Group__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Participation__c</field>
+        <operation>notEqual</operation>
+        <value>Participated,Did Not Participate,Not Applicable</value>
+    </filters>
+    <filters>
+        <field>Dealer_Name__c</field>
+        <operation>startsWith</operation>
+        <value>b270</value>
+    </filters>
+    <filters>
+        <field>Owner_Group__c</field>
+        <operation>notContain</operation>
+        <value>Corporate</value>
+    </filters>
+    <filters>
+        <field>Owner_Group__c</field>
+        <operation>notContain</operation>
+        <value>CMF</value>
+    </filters>
+    <filters>
+        <field>Dealer_Name__c</field>
+        <operation>startsWith</operation>
+    </filters>
+    <label>MacAllister</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>USFCC</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,73 @@
+<aura:component controller="GC_FormsController" implements="forceCommunity:availableForAllPageTypes" access="global" >
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" />
+                  
+    <aura:attribute name="attachments" type="list"/>
+    <aura:attribute name="catCardAttachments" type="list"/>
+    <aura:attribute name="docOptions" type="list"/>
+    <aura:attribute name="locale" type="string"/>
+    <aura:attribute name="hasCatCardAtt" type="Boolean" default="false"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    
+    
+    <div class="slds-grid slds-gutters title">
+        <div class="slds-col slds-align-middle slds-size_1-of-2 slds-medium-size_2-of-3">
+            <h1 class="pageTitleClass" >{!$Label.c.GP_Forms}</h1>
+        </div>
+        <div class="slds-col slds-align-bottom slds-size_1-of-2 slds-medium-size_1-of-3">
+            <lightning:select aura:id="select" name="select" label="" onchange="{!c.onChange}">
+                <aura:iteration items="{!v.docOptions}" var="lang">
+                    <option value="{!lang.value}" selected="{!lang.value==v.locale}">{!lang.label}</option>
+                </aura:iteration>
+            </lightning:select>
+        </div>
+    </div>
+
+    
+    <!--<c:GC_PageHeader title="{!$Label.c.GP_Forms}" />-->
+    <div class="slds-grid slds-gutters slds-wrap">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+             
+            <br/><br/>
+            <h3 class="titleClass">{!$Label.c.GP_Contracts}</h3>
+            <br/>
+             <aura:if isTrue="{!$Browser.isAndroid}">
+				{!$Label.c.GC_Androidpdfmessage}
+            </aura:if>
+            <aura:iteration items="{!v.attachments}" var="attachment">
+                <div class="slds-box">
+                    <a href="{!'../servlet/servlet.FileDownload?file='+attachment.Id+'&amp;type=pdf'}" target="_blank" >
+                        <!-- <img src="{!$Resource.RD_PDFicon}" style="height:25px"/> -->
+                        <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />
+                    </a>&nbsp;
+                    <a href="{!'../servlet/servlet.FileDownload?file='+attachment.Id+'&amp;type=pdf'}" target="_blank" >
+                        <span>{!attachment.Name}</span>
+                    </a><br/>
+                    <span>{!attachment.Description}</span>
+                </div>
+                
+      
+
+            </aura:iteration>
+        </div>
+        <aura:if isTrue="{!v.hasCatCardAtt}">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                <br/><br/>
+                <h3 class="titleClass">{!$Label.c.GC_CA_CatCard}</h3>
+                <br/>
+                <aura:iteration items="{!v.catCardAttachments}" var="cca">
+                    <div class="slds-box">
+                        <a href="{!'../servlet/servlet.FileDownload?file='+ cca.Id+'&amp;type=pdf'}" target="_blank" >
+                            <!--<img src="{!$Resource.RD_PDFicon}" style="height:25px"/>-->
+                            <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />
+                        </a>&nbsp;
+                        <a href="{!'/servlet/servlet.FileDownload?file='+ cca.Id+'&amp;type=pdf'}" target="_blank" >
+                            <span>{!cca.Name}</span>
+                        </a><br/>
+                        <span>{!cca.Description}</span>
+                    </div>
+                </aura:iteration>
+            </div>
+        </aura:if>
+    </div>
+</aura:component>

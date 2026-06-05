@@ -1,0 +1,222 @@
+<template>
+      <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+      <div if:true={showSpinner}>
+      <div class="demo-only" style="height:6rem;position:relative">
+        <div class="slds-spinner_container">
+        <div role="status" class="slds-spinner slds-spinner_medium slds-spinner_brand">
+        <span class="slds-assistive-text">Loading</span>
+        <div class="slds-spinner__dot-a"></div>
+        <div class="slds-spinner__dot-b"></div>
+        </div>
+        </div>
+        </div>
+      </div>
+      <div if:false ={showSpinner}>
+    <section
+      role="dialog"
+      tabindex="-1"
+      aria-modal="true"
+      aria-labelledby="modal-heading-01"
+      class="slds-modal slds-fade-in-open"
+    >
+      <div class="slds-modal__container">
+        <div class="slds-modal__header inline">
+          <h1
+            id="modal-heading-01"
+            class="slds-text-heading_small slds-text-title_bold slds-hyphenate slds-text-align_left"
+          >
+            {label.gc_INS_RequestAddressChange}
+          </h1>
+          <div class="close-button">
+            <lightning-icon
+              icon-name="utility:close"
+              alternative-text="Close"
+              title="Close"
+              size="x-small"
+              onclick={closeModal}
+            ></lightning-icon>
+          </div>
+        </div>
+  
+        <div
+          class="slds-modal__content slds-p-around_medium"
+          id="modal-content-id-1"
+        >
+          <div class="container">
+            <div class=" slds-text-title_bold ">
+              <p>{label.GC_INS_PhysicalAdresss}</p>
+            </div>
+            <br />
+            <div class="slds-grid slds-wrap slds-gutters">
+              <div class="slds-col slds-size_1-of-2">
+                <lightning-combobox
+                  label={label.GC_INS_Country}
+                  name="paCountry"
+                  value={paCountrySelectedValue}
+                  placeholder={label.GC_INS_Country}
+                  data-id="paCountry"
+                  onchange={handleInputChange}
+                  options={paCountryOption}
+                  required="true"
+                  class="gc-form-input"
+                  disabled={disableShippingAddress}
+                ></lightning-combobox>
+              </div>
+              <div class="slds-col slds-size_1-of-2">
+                <lightning-input
+                  label={label.GC_INS_StreetAddress}
+                  type="text"
+                  name="paStAddr"
+                  placeholder={label.GC_INS_StreetAddress}
+                  data-id="paStAddr"
+                  value={paStAddr}
+                  onchange={handleInputChange}
+                  required="true"
+                  class="addressInfo required-data"
+                  disabled={disableShippingAddress}
+                ></lightning-input>
+              </div>
+              <div class="slds-col slds-size_2-of-4">
+                <lightning-input
+                  label={label.GC_INS_City}
+                  type="text"
+                  name="paCity"
+                  placeholder={label.GC_INS_City}
+                  class="addressInfo required-data"
+                  data-id="paCity"
+                  onchange={handleInputChange}
+                  value={paCity}
+                  required="true"
+                  disabled={disableShippingAddress}
+                ></lightning-input>
+              </div>
+              <div class="slds-col slds-size_1-of-4">
+                <lightning-combobox
+                  label={label.GC_INS_State}
+                  name="paState"
+                  value={paStateSelectedValue}
+                  placeholder={label.GC_INS_State}
+                  data-id="paState"
+                  onchange={handleInputChange}
+                  options={paStateOption}
+                  required="true"
+                  class="addressOptionInfo required-data"
+                  disabled={disableShippingAddress}
+                ></lightning-combobox>
+              </div>
+              <div class="slds-col slds-size_1-of-4">
+                <lightning-input
+                  label={label.GC_INS_Zipcode}
+                  type="tel"
+                  name="paZipcode"
+                  placeholder={label.GC_INS_Zipcode}
+                  class="addressInfo required-data"
+                  data-id="paZipcode"
+                  onchange={handleInputChange}
+                  value={paZipcode}
+                  required="true"
+                  disabled={disableShippingAddress}
+                ></lightning-input>
+              </div>
+            </div>
+            <div class=" slds-text-title_bold">
+              <p>{label.GC_INS_BillingAdresss}</p>
+            </div>
+            <br />
+            <lightning-input
+              type="checkbox"
+              name="billingCheckbox"
+              label={label.GC_INS_BillingasPhysicalAdresss}
+              onchange={handleCheckChange}
+              disabled={disableBillingAddress}
+            ></lightning-input>
+            <div class="slds-grid slds-wrap slds-gutters">
+              <div class="slds-col slds-size_1-of-2">
+                <lightning-combobox
+                  label={label.GC_INS_Country}
+                  data-id="baCountry"
+                  placeholder={label.GC_INS_Country}
+                  name="baCountry"
+                  value={baCountrySelectedValue}
+                  onchange={handleInputChange}
+                  options={baCountryOption}
+                  required="true"
+                  class="bainputclass"
+                  disabled={disableBillingAddress}
+                ></lightning-combobox>
+              </div>
+              <div class="slds-col slds-size_1-of-2">
+                <lightning-input
+                  label={label.GC_INS_StreetAddress}
+                  type="text"
+                  placeholder={label.GC_INS_StreetAddress}
+                  name="baStAddr"
+                  data-id="baStAddr"
+                  value={baStAddr}
+                  onchange={handleInputChange}
+                  required="true"
+                  class="bainputclass addressInfo required-data"
+                  disabled={disableBillingAddress}
+                ></lightning-input>
+              </div>
+              <div class="slds-col slds-size_2-of-4">
+                <lightning-input
+                  label={label.GC_INS_City}
+                  type="text"
+                  placeholder={label.GC_INS_City}
+                  name="baCity"
+                  data-id="baCity"
+                  value={baCity}
+                  onchange={handleInputChange}
+                  required="true"
+                  class="bainputclass addressInfo required-data"
+                  disabled={disableBillingAddress}
+                ></lightning-input>
+              </div>
+              <div class="slds-col slds-size_1-of-4">
+                <lightning-combobox
+                  label={label.GC_INS_State}
+                  placeholder={label.GC_INS_State}
+                  name="baState"
+                  value={baStateSelectedValue}
+                  data-id="baState"
+                  onchange={handleInputChange}
+                  options={baStateOption}
+                  required="true"
+                  class="addressOptionInfo bainputclass required-data"
+                  disabled={disableBillingAddress}
+                ></lightning-combobox>
+              </div>
+              <div class="slds-col slds-size_1-of-4">
+                <lightning-input
+                  label={label.GC_INS_Zipcode}
+                  type="tel"
+                  placeholder={label.GC_INS_Zipcode}
+                  data-id="baZipcode"
+                  name="baZipcode"
+                  value={baZipcode}
+                  onchange={handleInputChange}
+                  required="true"
+                  class="bainputclass addressInfo required-data"
+                  disabled={disableBillingAddress}
+                ></lightning-input>
+              </div>
+            </div>
+  
+            
+          </div>
+        </div>
+        <div class="slds-modal__footer">
+              <lightning-button 
+              label={label.gc_INS_DiscardChanges} variant="neutral" 
+              class="custom-button slds-m-around_xx-small" onclick={closeModal}>
+          </lightning-button> 
+          <lightning-button 
+              label={label.gc_INS_SendRequest} variant="brand" onclick={sendRequest} disabled={disableSendRequest}
+              class="custom-button slds-m-around_xx-small slds-p-left_x-small">
+          </lightning-button> 
+          </div>
+      </div>
+    </section>
+  </div>
+  </template>

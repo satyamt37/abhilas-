@@ -1,0 +1,105 @@
+<aura:component controller="GC_NA_TaxInformationController"
+    implements="forceCommunity:availableForAllPageTypes,force:hasRecordId" access="global">
+
+    <aura:attribute name="contractId" type="Id" />
+    <aura:attribute name="accountName" type="String" />
+    <aura:attribute name="accountId" type="Id" />
+    <aura:attribute name="contract" type="Contract_c__c" />
+    <aura:attribute name="startYear" type="String" />
+    <aura:attribute name="endYear" type="String" />
+    <aura:attribute name="selectedYear" type="String" />
+    <aura:attribute name="selectedMonth" type="String" />
+    <aura:attribute name="disableGenerateButton" type="Boolean" default="true" />
+    <aura:attribute name="isNRLA" type="Boolean" default="false" />
+    <aura:attribute name="taxDisclaimer" type="String" />
+    <aura:attribute name="generatingLetter" type="Boolean" default="false" />
+    <aura:attribute name="pdfURL" type="String" />
+    <aura:attribute name="dateErrorMessage" type="String" default="{!$Label.c.Please_select_month_and_year}" />
+    <aura:attribute name="isMobile" type="Boolean"/>
+    <aura:attribute name="isAndroid" type="Boolean"/>
+
+    <aura:handler name="yearMonthEvent" event="c:GC_YearMonthPickerEvent" action="{!c.handleDateChange}"/>
+
+    <ltng:require scripts="{!$Resource.downloadjs}"/>
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}"
+                  afterScriptsLoaded="{!c.afterScriptsLoaded}"/>
+                  
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <div>
+        <c:GC_PageHeader title="{! $Label.c.GP_Tax_Information }" buttonTitle="{! $Label.c.GP_View_All }" buttonLink="/gc-contracts" />
+        <br/>
+		
+        <h3 class="title" style="font-size: 28px">
+            <ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> - 
+            <ui:outputText class="strong" value="{!v.contract.Name}" />
+        </h3>
+        <h4 class="company" style="font-size: 18px;text-transform:capitalize">
+            <ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> - 
+            <ui:outputText value="{!v.contract.Account__r.Name}" />
+        </h4>
+
+        <div class="slds-grid slds-wrap slds-p-around_medium ">
+            <div class="slds-col slds-size_1-of-1 section">
+
+                <lightning:layout multipleRows="true">
+                    <lightning:layoutItem size="12">
+                        <h2>{!$Label.c.GP_Select_a_month_and_year}</h2>
+                    </lightning:layoutItem>
+
+                    <lightning:layoutItem size="12">
+                        <span>{!$Label.c.GP_select_a_month_and_year_description}</span>
+                    </lightning:layoutItem>
+
+                    <lightning:layoutItem size="12">
+                        <c:GC_YearMonthPicker startYear="{!v.startYear}" endYear="{!v.endYear}"/>
+                    </lightning:layoutItem>
+
+                    <lightning:layoutItem class="slds-p-bottom_medium">
+                        <aura:if isTrue="{!v.generatingLetter}">
+                            <lightning:button variant="brand"
+                                              label="{!$Label.c.Loading}"
+                                              title="{!$Label.c.Loading}"
+                                              disabled="true"/>
+                            <aura:set attribute="else">
+                                <lightning:button variant="brand"
+                                                  label="{!$Label.c.GP_Generate_Letter}"
+                                                  title="{!$Label.c.GP_Generate_Letter}"
+                                                  disabled="{!v.disableGenerateButton}"
+                                                  onclick="{!c.generateLetter}"/>
+                            </aura:set>
+                        </aura:if>
+                    </lightning:layoutItem>
+
+                    <lightning:layoutItem size="12">
+                        <span>{!$Label.c.GP_Tax_generate_letter_description}</span>
+                        <aura:if isTrue="{!v.isNRLA}">
+                            <lightning:layoutItem size="12">
+                            <lightning:formattedRichText value="{!v.taxDisclaimer}" />
+                            </lightning:layoutItem>
+                        </aura:if>
+                    </lightning:layoutItem>
+                </lightning:layout>
+
+                <aura:if isTrue="{!v.pdfURL != null}">
+                    <lightning:layoutItem size="12" class="slds-p-top_large">
+                        <h2>{!$Label.c.GP_Tax_Letter}</h2>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-p-vertical_small">
+                        <lightning:button variant="neutral"
+                                          label="{!$Label.c.GP_Tax_Letter}"
+                                          title="{!$Label.c.GP_Tax_Letter}"
+                                          iconName="utility:download"
+                                          onclick="{!c.openLetter}"/>
+                    </lightning:layoutItem>
+                   
+                    <lightning:layoutItem size="12">
+                        <span>{!$Label.c.Tax_latter_description}</span>
+                    </lightning:layoutItem>
+                </aura:if>
+            </div>
+        </div>
+    </div>
+
+</aura:component>

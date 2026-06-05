@@ -1,0 +1,72 @@
+<!--
+    - @author  CAT FI Perficient
+    - @date    02 SEP 2021
+    - @group 
+    -
+    - @description
+    - This LWC is used for User Profile View Indicator 
+    - @log
+    - =======================================================================================
+    - Date            Developer                               Description       
+    - =======================================================================================
+    - 02 SEP 2021    CAT FI Perficient(Amit Behere)          Initial Creation 
+-->
+<template>
+    <div class="slds-border_bottom" if:true={loginUserCountryDetails.Enable_Profile_View_Indicator__c}>
+        <div class="slds-grid slds-gutters user-profile-progress-bar">
+            <div class="slds-col slds-size_3-of-3 slds-clearfix">
+                <lightning-icon icon-name="action:user" size="medium" class="slds-m-top_small slds-m-left_medium"></lightning-icon>
+    
+                <span> <b class="slds-m-left_medium font-bold-weight">{loginUserContactDetails.Name}</b></span>
+                </br>
+                <b class="slds-float_left slds-m-left_medium font-bold-weight">{userLables.profile_label}</b>
+                <b class="font-bold-weight slds-m-left_xx-large">{profilePercentCompleted}% {userLables.complete_label}</b>
+                <lightning-progress-indicator current-step={profilePercentCompleted} type="base">
+                    <lightning-progress-step label="" value="20"></lightning-progress-step>
+                    <lightning-progress-step label="" value="40"></lightning-progress-step>
+                    <lightning-progress-step label="" value="60"></lightning-progress-step>
+                    <lightning-progress-step label="" value="80"></lightning-progress-step>
+                    <lightning-progress-step label="" value="100"></lightning-progress-step>
+                </lightning-progress-indicator>
+            </div>
+        </div>
+        <div class="slds-grid slds-grid_align-center slds-m-top_small slds-m-bottom_small">
+            <div class="slds-col slds-size_1-of-3">
+                <figure class="item" onclick={updateProfile}>
+                    <img src={updateProfileLogoURL}/>
+                    <figcaption>{userLables.update_profile}</figcaption>
+                </figure>
+            </div>
+            <div class="slds-col slds-size_1-of-3">
+                <figure class="item" onclick={managePreference}>
+                    <img src={manageNotificationsLogoURL}/>
+                    <figcaption>{userLables.manage_preference}</figcaption>
+                </figure>
+            </div>
+             <template if:true ={showMFAIcon}>
+            <div class="slds-col slds-size_1-of-3 relative">
+                <figure class="item" onclick={navigateToMFASettings}>
+                    <img src={mfaLogoURL}/>
+                    <figcaption>{userLables.MFA_Settings_Label}</figcaption>
+                </figure>
+                 <template if:true ={showMFATooltip}>
+                <lightning-icon
+                    icon-name="utility:info"
+                    alternative-text="Info"
+                    title="Info"
+                    size="x-small"
+                    class="infoIcon infoIconPositioning"
+                    onmouseenter={mouseActionOnIcon}
+                    onmouseleave={mouseActionOnIcon}
+                    onclick={clickActionOnIcon}>
+                </lightning-icon>
+                
+                <div class="slds-popover slds-popover_tooltip slds-nubbin_bottom-right tooltip tooltipPositioning" role="tooltip" id="help" lwc:if={showTooltip}>
+                    <div class="slds-popover__body">{userLables.MFA_Settings_Tooltip_Label}</div>
+                </div>
+                </template>
+            </div>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,136 @@
+<apex:page docType="html-5.0" applyHtmlTag="false" applyBodyTag="false"
+           showHeader="false" showChat="false" sidebar="false" standardStylesheets="false"
+           controller="CAT_QuoteAppController">
+    <script>
+    (function() {
+         
+        window.CAT_QuoteApp_baseUrl = "{!URLFOR($Resource.CAT_QuoteApp)}";
+        window.CAT_QuoteApp_cwsSecureUrlPrefix = "{!secureUrlPrefix}";
+        window.CAT_QuoteApp_cwsUrlPrefix = "{!cwsUrlPrefix}";
+        window.CAT_QuoteApp_sfUrlPrefix = "{!sfUrlPrefix}";
+        window.CAT_QuoteApp_sfSecureUrlPrefix = "{!secureUrlPrefix}";
+        var redirectUrl = "{!secureUrlPrefix}";
+        
+        
+        
+        // if we want to show mobile app intro screen (terms and conditions/user type selection)
+        if (location.hash === '#intro' ||
+            location.hash === '#control/homescreen/showTermsAndConditionView' ||
+            location.hash === '#control/homescreen/showPrivacyStatementView') {
+            return;
+        }
+        
+        var query = window.location.search.substring(1).split('%');
+        var sessionId = query[0];
+        
+        if (window.location.href.indexOf(redirectUrl) === -1) {
+            localStorage.removeItem("CAT_QuoteApp_sessionId");
+        }
+        
+        // if token is already passed in the url
+        if (sessionId && sessionId !== "NULL_SESSION_ID") {
+            if (window.location.href.indexOf(redirectUrl) !== -1) {
+                localStorage.setItem("CAT_QuoteApp_sessionId", sessionId);
+            }
+            
+            if (location.hash && localStorage.getItem("CAT_QuoteApp_isDeepLink")) {
+                localStorage.setItem("CAT_QuoteApp_isDeepLink", true);
+                window.location.replace(redirectUrl + "?" + sessionId + location.hash);
+            } else if (!location.hash) {
+                localStorage.removeItem("CAT_QuoteApp_isDeepLink");
+                window.location.replace(redirectUrl);
+            }
+            return;
+        }
+        
+        // if token is not in the url, let's try to get one for current salesforce session
+        if (!sessionId) {
+            if (localStorage.getItem("CAT_QuoteApp_sessionId")) {
+                sessionId = localStorage.getItem("CAT_QuoteApp_sessionId");
+            } else {
+                sessionId = "{!$Api.Session_ID}";
+                if (window.location.href.indexOf(redirectUrl) !== -1) {    
+                    localStorage.setItem("CAT_QuoteApp_sessionId", sessionId);
+                }
+            }
+        }
+        
+        if (sessionId === "NULL_SESSION_ID") {
+            localStorage.removeItem("CAT_QuoteApp_sessionId");
+        }
+            
+        // if we have the token, but url is not quoteapp site, let's redirect to the site
+        // this way we can be sure that there is one origin for the app (prevents from CORS issue)
+        if (sessionId !== "NULL_SESSION_ID" && window.location.href.indexOf(redirectUrl) === -1) {
+            window.location.replace(redirectUrl + "?" + sessionId);
+            return;
+        
+        // if we're on the quoteapp site and we have valid token, let's just carry on with the app
+        } else if (sessionId !== "NULL_SESSION_ID") {
+            return;
+            
+            // if session is not valid (no token), redirect to login/intro page
+        } else {
+            window.location.replace(redirectUrl + "#intro");
+            //window.location.replace("{!sfUrlPrefix}");
+            return;
+               
+        }
+    })();
+    </script>
+    
+<html>
+ <head>
+ <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NB86GN3');</script>
+<!-- End Google Tag Manager -->
+
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" /> 
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/> 
+    <title>Caterpillar</title>
+    
+    <link href="{!URLFOR($Resource.CAT_QuoteApp, 'sass/compiledcss/common.css')}" rel="stylesheet" type="text/css" />
+    
+    <style>
+        .noHeader #mainContent > div > .height35 {
+            display: none;
+        }
+    </style>
+
+    <script src="{!URLFOR($Resource.CAT_QuoteApp, 'js/framework/libs/require/require.js')}" type="text/javascript"></script>
+    <script src="{!URLFOR($Resource.CAT_QuoteApp, 'js/modules.js')}" type="text/javascript"></script>
+ </head>
+ <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NB86GN3"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <div id="slider"></div>
+    <header id="header"></header>
+    <div class="cat-overlay" >
+        <div class="cat-overlay-spinner" >
+            <div class="bar1"></div>
+            <div class="bar2"></div>
+            <div class="bar3"></div>
+            <div class="bar4"></div>
+            <div class="bar5"></div>
+            <div class="bar6"></div>
+            <div class="bar7"></div>
+            <div class="bar8"></div>
+            <div class="bar9"></div>
+            <div class="bar10"></div>
+            <div class="bar11"></div>
+            <div class="bar12"></div>
+        </div>
+    </div> 
+    <div id="mainContent"><div id="menuoverlay"></div></div>
+    <script src="{!URLFOR($Resource.CAT_QuoteApp, 'js/initialize.js')}" type="text/javascript" ></script>
+</body>
+</html>
+</apex:page>

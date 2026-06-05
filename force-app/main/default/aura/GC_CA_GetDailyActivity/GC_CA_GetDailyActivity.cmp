@@ -1,0 +1,19 @@
+<aura:component controller="GC_CA_GetDailyActivity"
+                implements="forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader,force:hasRecordId" >
+    
+    <ltng:require styles="{!$Resource.multilineToastCSS}" />
+    <aura:html tag="style">.toastMessage.forceActionsText{white-space : pre-line !important;}</aura:html>
+    
+    <aura:attribute name="acctRecord" type="Account" access="private"/>
+    <aura:attribute name="resp" type="String" access="private"/>
+    <force:recordData aura:id="forceRecord"
+                      recordId="{!v.recordId}"
+                      targetFields="{!v.acctRecord}"
+                      fields="Id"
+                      mode="VIEW"
+                      recordUpdated="{!c.onRecordLoaded}" />
+    
+    <p>{!$Label.c.GC_CVA_Loading}</p>
+    <p></p>
+    
+</aura:component>

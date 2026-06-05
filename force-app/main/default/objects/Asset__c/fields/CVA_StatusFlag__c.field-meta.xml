@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CVA_StatusFlag__c</fullName>
+    <description>Indicates if the CVA status is active or extended</description>
+    <externalId>false</externalId>
+    <formula>IF(CVA_Status__c == &apos;Active&apos; || CVA_Status__c == &apos;Extended&apos;,
+    IMAGE(&quot;/img/samples/color_green.gif&quot;, &quot;green&quot;, 15, 75),
+			IMAGE(&quot;/img/samples/color_red.gif&quot;, &quot;red&quot;, 15, 75)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>CVA Status Flag</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

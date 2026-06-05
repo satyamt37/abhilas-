@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Completed_Tasks_Notes_Cannot_Be_Modified</fullName>
+    <active>false</active>
+    <description>When status is &apos;Completed&apos;, the comments should not be editable</description>
+    <errorConditionFormula>!ISNEW() &amp;&amp; ISPICKVAL(PRIORVALUE(Status), &apos;Completed&apos;)  &amp;&amp; $Profile.Name &lt;&gt; &apos;System Administrator&apos; &amp;&amp; 
+$Profile.Name &lt;&gt; &apos;FPD-Integration User&apos;</errorConditionFormula>
+    <errorMessage>Details cannot be modified when Task is set to Completed.</errorMessage>
+</ValidationRule>

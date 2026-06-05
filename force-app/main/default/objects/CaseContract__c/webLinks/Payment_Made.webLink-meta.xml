@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Made</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Payment Made</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/19.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/19.0/apex.js&quot;)} 
+var url = parent.location.href; 
+var records = {!GETRECORDIDS($ObjectType.CaseContract__c)};
+var caseStatus = {!Case.IsClosed};
+if( caseStatus == 1){
+alert(&quot;Cannot Record Payments from a Closed Case&quot;); 
+}
+else{
+if (records[0] == null) { 
+alert(&quot;Please select at least one contract to modify&quot;); 
+} 
+else { 
+var id = sforce.apex.execute(&quot;ctrlCaseAssetDeletionHandler&quot;,&quot;setContractsToPaymentMade&quot;, 
+{CaseContracts:records}); 
+alert(&quot;Successfully updated the selected contracts&quot;);
+parent.location.href = url;
+}
+}</url>
+</WebLink>

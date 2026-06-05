@@ -1,0 +1,73 @@
+<template>
+	<div class="slds-is-relative">
+		<div class="genericSlider slds-form-element slds-p-bottom_large" onmouseup={onMouseUp}>
+			<template if:true={showLabels}>
+				<label class="slds-form-element__label" for="slider-id-01">
+					<span class="slds-slider-label">
+						<template if:true={showLabel}>
+							<span class="slds-slider-label__label">{sliderLabel}</span>
+						</template>
+						<template if:true={showRangeLabel}>
+							<span class="slds-slider-label__range">{activeSliderRange}</span>
+						</template>
+					</span>
+				</label>
+			</template>
+			<div class="slds-form-element__control">
+				<template if:true={isDisabled}>
+					<div class="slider-coverup"></div>
+				</template>
+				<div class="slds-slider">
+					<section class="range-slider" if:true={showSlider} onmousemove={onMouseMove}>
+	
+						<div id="slider" class="slider"  ontouchmove={onMouseMove}
+							onmousedown={handleMouseDown}>
+							<div class="range" data-name="range"></div>
+							<template if:true={showTicks}>
+								<ul class="ticks">
+									<template for:each={tickList} for:item="tick">
+										<li 
+											key={tick.label} 
+											class={tick.className}
+											data-value={tick.value}
+											onclick={onTickClick}
+											style={tick.style}>
+										</li>
+									</template>
+								</ul>
+							</template>
+							<template if:true={showScale}>
+								<ul class="scale">
+									<template for:each={scaleList} for:item="scale">
+										<li 
+											key={scale.label} 
+											class={scale.className}
+											style={scale.labelStyle}	
+										>
+										<template if:true={showTicks}>
+											<span onclick={onTickClick} data-value={scale.value}>
+												{scale.label}
+											</span>
+										</template>
+										<template if:false={showTicks}>
+											{scale.label}
+										</template>
+										</li>
+									</template>
+								</ul>
+							</template>
+							<div class="thumb start" data-name="start" ontouchstart={handleMouseDown}
+								ontouchend={onMouseUp}>
+								<span ontouchstart={clearMove}></span>
+							</div>
+							<div class="thumb end" data-name="end" ontouchstart={handleMouseDown}
+								ontouchend={onMouseUp}>
+								<span ontouchstart={clearMove}></span>
+							</div>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+	</div>
+</template>

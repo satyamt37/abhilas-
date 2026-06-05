@@ -1,0 +1,15 @@
+<template>
+    <div>
+        <template if:true={showSpinner}>
+          <lightning-spinner alternative-text="Loading" class="spinner" variant="brand"></lightning-spinner>
+        </template>
+    </div>
+    <div>
+        <template if:true={recordId}>
+            <p class="staging-message">{message}</p>
+        </template>
+        <template if:false={recordId}>
+            <p class="staging-message">Error recieving record Id. Staging not compelete.</p>
+        </template>
+    </div>
+</template>

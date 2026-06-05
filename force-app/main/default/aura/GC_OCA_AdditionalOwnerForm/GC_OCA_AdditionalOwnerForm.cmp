@@ -1,0 +1,138 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_OCA_CoApplicantController">
+    <aura:attribute name="ocaOwner" type="object" default="" />
+    <aura:attribute name="hasValidId" type="boolean" default="false"/>
+    <aura:attribute name="ocaId" type="string" default=""/>
+    <aura:attribute name="link" type="string" default=""/>
+    <aura:attribute name="invalidReason" type="string" default=""/>
+    <aura:attribute name="formSettings" type="Object"/>
+    <aura:attribute name="savingForm" type="Boolean" default="false"/>
+    <aura:attribute name="getCountryList" type="List" default="[]"/>
+    <aura:attribute name="coappType" type="string" default="Owner"/>
+    <aura:attribute name="cosignerType" type="string"/>
+    <aura:attribute name="formLoaded" type="boolean" default="false"/>
+    <aura:attribute name="language" type="string" default="en_US"/>
+    <aura:attribute name="isMobile" type="boolean"/>
+    <aura:attribute name="dualEnabled" type="boolean" default="false"/>
+    <aura:attribute name="dualDesign" type="boolean" default="false"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+    <aura:if isTrue="{!and(v.dualEnabled,v.dualDesign)}">
+        <c:gC_OCA_CoApplicant_Form aura:id="coappForm" ocaOwner="{!v.ocaOwner}"/>
+        
+        <aura:set attribute="else">
+            
+            <h1 class="slds-text-heading_large slds-p-bottom_xx-large">
+                {!$Label.c.GC_OCA_CoApp_Form_Title}
+            </h1>
+            <div class="slds-grid slds-wrap">
+                
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3"> 
+                    <div class="slds-p-around_medium">
+                        <c:GC_CC_ContactUs/>
+                    </div>
+                </div> 
+                
+                
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3 ">
+                    <aura:if isTrue="{!v.hasValidId}">
+                        <div class="slds-border_left">
+                            <aura:if isTrue="{!v.formLoaded}">                            
+                                <c:GC_OCA_CoApp_Form 
+                                                     ocaOwner="{!v.ocaOwner}" 
+                                                     formSettings="{!v.formSettings}"
+                                                     coappType="{!v.coappType}"
+                                                     cosignerType="{!v.cosignerType}"
+                                                     countryList="{!v.getCountryList}"
+                                                     language="{!v.language}"
+                                                     hasValidId="{!v.hasValidId}"
+                                                     invalidReason="{!v.invalidReason}"
+                                                     isMobile="{!v.isMobile}"
+                                                     />
+                                
+                            </aura:if>
+                        </div>
+                        <aura:set attribute="else">
+                            <aura:if isTrue="{!equals(v.invalidReason, 'Already Signed')}">
+                                <div class="slds-p-around_medium" variant="brand">
+                                    <h2 class="slds-text-heading_medium">
+                                        {!$Label.c.GC_OCA_CoApp_Confirm_Title}
+                                    </h2>
+                                    <p class="sub-summary slds-m-top_medium">
+                                        <lightning:formattedRichText value="{!$Label.c.GC_OCA_CoApp_Confirm_Tagline}"/>
+                                    </p>
+                                    
+                                </div>
+                                <aura:set attribute="else">
+                                    <p class="sub-summary slds-m-top_medium">
+                                        {!v.invalidReason}
+                                    </p>
+                                </aura:set>
+                            </aura:if>
+                        </aura:set>
+                    </aura:if>
+                </div>
+            </div>
+            
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                     aria-describedby="modal-content-id-1"
+                     class="{! 'slds-modal ' + if(v.closeModal, 'slds-fade-in-open','')}">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                            {!$Label.c.GC_NewCreditApplication_Exit}
+                        </h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p>
+                            {!v.closeModalMsg}
+                        </p>
+                    </div>
+                    
+                    <!-- <footer class="slds-modal__footer">
+      <button class="slds-button slds-button_neutral" onclick="{!c.closeModal}">
+      {!$Label.c.GC_NewCreditApplication_Cancel}
+     </button> 
+                    
+    <aura:if isTrue="{!equals(v.ocaRegistration.Status__c, 'Submitted')}">
+      <button class="slds-button slds-button_brand" onclick="{!c.goToHome}">
+       {!$Label.c.GC_NewCreditApplication_Exit}
+      </button>
+      <aura:set attribute="else">
+       <button class="slds-button slds-button_brand" onclick="{!c.saveModal}">
+        {!$Label.c.GC_NewCreditApplication_Save}
+       </button>
+      </aura:set> 
+     </aura:if>
+    </footer>  -->
+                </div>
+            </section>
+            <div class="{! 'slds-backdrop ' + if(v.closeModal, 'slds-backdrop_open','')}"></div>  
+            
+            <aura:if isTrue="{!equals(v.formSettings.Show_address_coapp__c,true)}">  
+                
+                
+                <div class="slds-m-horizontal_small slds-p-vertical_small">				
+                    <span>{!$Label.c.GC_OCA_CAT_name}</span>
+                    <br> </br>
+                    <span>{!$Label.c.GC_OCA_CAT_name_1}</span>
+                    <br> </br>
+                    <span>{!$Label.c.GC_OCA_CAT_name_2}</span>
+                    <br> </br>
+                    <span>{!$Label.c.GC_OCA_CAT_name_3}</span>
+                    <br> </br>
+                    <span>{!$Label.c.GC_OCA_CAT_name_4} </span>
+                    <br> </br>
+                    <span>{!$Label.c.GC_OCA_Email}</span>
+                    
+                </div>  
+                
+                <div class="slds-m-horizontal_small slds-p-vertical_small">
+                    
+                    <h1>  <span>   {!$Label.c.GC_AddressVerbiage}  </span>  </h1> 
+                    
+                </div>
+                
+            </aura:if>  
+        </aura:set>
+    </aura:if>
+</aura:component>

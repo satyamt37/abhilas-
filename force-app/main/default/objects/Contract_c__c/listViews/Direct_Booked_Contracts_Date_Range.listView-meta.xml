@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Direct_Booked_Contracts_Date_Range</fullName>
+    <booleanFilter>1 AND 2 and 3</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>Active_Assets__c</columns>
+    <columns>Booking_Date__c</columns>
+    <columns>Contract_Type__c</columns>
+    <columns>Promotion__c</columns>
+    <columns>Gross_Equipment_Cost__c</columns>
+    <columns>Term__c</columns>
+    <columns>Customer_Rate__c</columns>
+    <columns>Net_Investment__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Active_Assets__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Booking_Date__c</field>
+        <operation>greaterThan</operation>
+        <value>8/1/2014</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>FCC</value>
+    </filters>
+    <label>Direct Booked Contracts (for Date Range)</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>NorthAmerica</role>
+        <roleAndSubordinates>NABCSalesMgr</roleAndSubordinates>
+    </sharedTo>
+</ListView>

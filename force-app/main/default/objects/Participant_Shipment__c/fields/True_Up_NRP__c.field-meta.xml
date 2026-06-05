@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>True_Up_NRP__c</fullName>
+    <formula>IF(
+   True_Up_Completed__c = TRUE,
+   True_Up_Premium__c,
+   IF(
+      OR(
+         ISPICKVAL(Invoice_Type__c, &quot;Reported Premium&quot;),
+         (True_Up_Premium_Calculated__c - Local_Fees__c - Local_Retention__c - Local_Tax__c) &lt;=0
+      ),
+      0, 
+      True_Up_Premium_Calculated__c - Local_Fees__c - Local_Retention__c - Local_Tax__c
+))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>True-Up Net Retained Premium</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

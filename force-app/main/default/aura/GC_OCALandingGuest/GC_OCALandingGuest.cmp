@@ -1,0 +1,18 @@
+<aura:component description="GC_OCALandingGuest" implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_OCALandingController">
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+
+	<aura:attribute name="locale" type="String" access="private"/>
+
+    <aura:if isTrue="{!or(or(or(v.locale == 'en_CA', v.locale == 'en_US'), v.locale == 'en_AU'), or(v.locale == 'fr_CA', v.locale == 'es_US'))}">
+        <aura:if isTrue="{!or(or(v.locale == 'en_US', v.locale == 'es_US'), v.locale == 'en_AU')}">
+        <c:gC_OCALandingGuest_Dual />
+        <aura:set attribute="else">
+            <c:GC_OCALandingGuest_CatCard />
+        </aura:set>
+    </aura:if>
+    <aura:set attribute="else">
+        <c:GC_OCALandingGuest_Retail />
+    </aura:set>       
+</aura:if>
+   
+</aura:component>

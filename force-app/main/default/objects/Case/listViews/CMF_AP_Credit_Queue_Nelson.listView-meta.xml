@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMF_AP_Credit_Queue_Nelson</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>KPI_Date__c</columns>
+    <columns>Last_Decision_Date__c</columns>
+    <columns>RM_Approval_Level_Required__c</columns>
+    <columns>Decision_Expires__c</columns>
+    <columns>Transaction_Status__c</columns>
+    <columns>RMComments__c</columns>
+    <columns>Dealer_Rep__c</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>Sub_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open</value>
+    </filters>
+    <filters>
+        <field>CASES.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Transaction_Status__c</field>
+        <operation>startsWith</operation>
+        <value>00,01,02,03,04,05,06,07,08,09</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Approval Expiration Date Extended,Contract Modification,Credit Application,Credit Line,LOC Credit App,Policy Exception,Quote</value>
+    </filters>
+    <filters>
+        <field>Submitting_Line_Unit__c</field>
+        <operation>equals</operation>
+        <value>CMF - Asia Pacific</value>
+    </filters>
+    <label>CMF-AP Credit Queue</label>
+</ListView>

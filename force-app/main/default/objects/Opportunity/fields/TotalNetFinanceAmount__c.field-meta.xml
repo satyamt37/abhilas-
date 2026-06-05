@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TotalNetFinanceAmount__c</fullName>
+    <description>Used to display the Amount for Quote App users</description>
+    <formula>Amount  +  Total_Fees_Taxes__c + VALUE(Trade_In_Payoff__c)  -IF(ISBLANK(Down_Payment__c),0,IF( CONTAINS(Down_Payment__c, &apos;%&apos;), Amount*VALUE(TRIM(LEFT(Down_Payment__c,LEN(Down_Payment__c)-1)))/100
+,VALUE(Down_Payment__c) ))  -  VALUE(Trade_In__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>TotalNetFinanceAmount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

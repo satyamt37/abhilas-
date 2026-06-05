@@ -1,0 +1,84 @@
+<aura:component controller="GC_OpenItemDetailsController" implements="forceCommunity:availableForAllPageTypes,force:hasRecordId" access="global">
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.afterScriptsLoaded}"/>
+
+    <aura:attribute name="contract" type="Object" />
+    <aura:attribute name="type" type="String" default="default" />
+	<aura:attribute name="columns" type="List" access="private"/>
+    <!-- <aura:attribute name="OpenItemsVerbage" type="string" access="private"/> Commented out as part of Story 72660 -->
+    <aura:attribute name="openItems" type="List" default="[]"/>
+    <aura:attribute name="unfilteredItems" type="List" default="[]"/>
+    <aura:attribute name="isTH" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+    <aura:attribute name="dataStartDate" type="Date" default=""/>
+    <aura:attribute name="dataEndDate" type="Date" default=""/>
+    <aura:attribute name="pdfUrl" type="String" />
+    <aura:attribute name="isOffSystem" type="boolean" />
+    <aura:attribute name="defaultSortbyColumn" type="string" default="dueDate"/>
+
+    <aura:handler name="startDate" event="c:GC_DateFilterApplied" action="{!c.setStartDate}" />
+    <aura:handler name="endDate" event="c:GC_DateFilterApplied" action="{!c.setEndDate}" />
+    <aura:handler name="UpdateData" event="c:GC_CC_DataTable_Events" action="{!c.filterData}" />
+
+    <div>
+        <c:GC_PageHeader title="{! $Label.c.GP_Open_Item_Details }" buttonTitle="{!$Label.c.GP_View_All}" buttonLink="/gc-contracts" />
+        <br/>
+    
+        <h3 class="title"><ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> - <ui:outputText class="strong" value="{!v.contract.Name}" /></h3>
+        <h4 class="company"><ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> - <ui:outputText value="{!v.contract.Account_Name__c}" /></h4>
+    
+        <div class="slds-p-vertical_small">
+    
+            <c:GC_CC_DateFilter />
+            <br/>
+            <br/>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                <!-- Exception by Architect based on relative URL and ID handling makes it secured - ALM 3198 09/17/2021 -->
+                     <!-- Detect if the user is on a phone and open the pdf in the same window instead of a new tab - US 50890 -->
+                    <aura:if isTrue="{!$Browser.isPhone}">
+                        <a href="{!v.pdfUrl}" target="_parent" class="slds-m-top_medium">
+                            <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />&nbsp;&nbsp;{!$Label.c.GP_Print_View}
+                        </a>
+                        <aura:if isTrue="{!$Browser.isAndroid}">
+                            {!$Label.c.GC_Androidpdfmessage}
+                        </aura:if>
+                        
+                        <aura:set attribute="else">
+                            <a href="{!v.pdfUrl}" target="_blank" class="slds-m-top_medium">
+                                <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />&nbsp;&nbsp;{!$Label.c.GP_Print_View}
+                            </a>
+                        </aura:set>
+                    </aura:if>
+
+                </div>
+               
+            </div>
+            
+             
+            <br/>
+            
+            <c:GC_CC_DataTableClientSide aura:id="openItemsTable"
+                    ShowSearch="true"
+                    ShowPagination="true"
+                    ShowTitle="true"
+                    Title="{!$Label.c.GP_Open_Billables}"
+                    IsLoading="{!v.IsLoading}"
+                    pagesize="10"
+                    Columns="{!v.columns}"
+                    Data="{!v.openItems}"
+                    sortedBy="{#v.defaultSortbyColumn}"
+                    sortedDirection="asc"
+            />
+        </div>
+        
+        <p>
+        <aura:if isTrue="{!equals(v.isOffSystem, true)}">
+            <br/><div><b>{!$Label.c.GP_OpenItemDetailsVerbageBrazil}</b></div>
+        </aura:if>
+        <!-- <b>{!v.OpenItemsVerbage}</b> Commented out as part of Story 72660 -->
+        <aura:if isTrue="{!v.isTH}">
+            <b>{!$Label.c.GP_OpenItemDetailsVerbage}</b>
+        </aura:if>
+        </p>
+	</div>
+</aura:component>

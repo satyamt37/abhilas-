@@ -1,0 +1,53 @@
+<template>
+    <c-gc_-c-a_-page-header title={pageTitle}  button-title={btnLabel}  cat-card-url={catCardListUrl}></c-gc_-c-a_-page-header>
+    
+    <div class="slds-m-top_medium">
+        <h4>
+            <lightning-formatted-text class="accName" value={accName} ></lightning-formatted-text> -  &nbsp;
+            <lightning-formatted-text class="accName" value={accNumber} ></lightning-formatted-text>
+           </h4>
+    </div>
+    <template if:true={isLoaded}>
+        <div class="slds-p-right_xx-large slds-m-top_medium">
+            <h4 class="mainTitleClass">
+                {labels.rewardsPromoFirstMainHeading}
+            </h4>
+        </div>
+        <div class="slds-p-bottom_medium slds-p-right_xx-large slds-m-top_medium">
+            <h5 class="slds-text-heading_small">
+                {labels.rewardsPromoCopy1}
+            </h5>
+        </div>
+        <div class="slds-p-right_xx-large slds-m-top_medium">
+            <h4 class="mainTitleClass">
+                {labels.rewardsPromoSecondMainHeading}
+            </h4>
+        </div>
+        <div class="slds-p-bottom_medium slds-p-right_xx-large slds-m-top_medium">
+            <h5 class="slds-text-heading_small">
+                {labels.rewardsPromoCopy2}
+            </h5>
+            <h5 class="slds-m-top_medium slds-text-heading_small">
+                {labels.rewardsPromoCopy3}
+            </h5>
+            <u tabindex="0" onclick={gotoContactUsPage} onkeypress={gotoContactUsPage}>
+                <a  target="_blank" class="slds-text-link imageAnchor"> {labels.contactUsAnchor}</a>
+            </u>
+            <br/>
+            <br/>
+            <div>
+                <p class="slds-text-link ">
+                    <u tabindex="0" onclick={openLink} onkeypress={openLink}>
+                        <a href={rewardsLearnMoreURL} target="_blank" class="imageAnchor"> {labels.rewardsLearnMoreAnchor}</a>
+                    </u> 
+                </p>
+            </div>
+            <h5 class="slds-m-top_medium slds-text-heading_small">
+                {labels.rewardsPromoCopy4}
+            </h5>
+        </div>
+    </template>
+    <template if:false={isLoaded} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+    </template>
+</template>

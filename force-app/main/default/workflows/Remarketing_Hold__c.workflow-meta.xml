@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Legal_Hold_Notification</fullName>
+        <ccEmails>legalremarketingGroup@cat.com</ccEmails>
+        <description>Legal Hold Notification</description>
+        <protected>false</protected>
+        <senderAddress>fpdnoreply@cat.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>CRM_Email_Templates/Legal_Hold_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Legal_Hold_Release_Notification</fullName>
+        <ccEmails>legalremarketingGroup@cat.com</ccEmails>
+        <description>Legal Hold Release Notification</description>
+        <protected>false</protected>
+        <senderAddress>fpdnoreply@cat.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>CRM_Email_Templates/Legal_Hold_Release_Notification</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Asset_Hold_Reason_Redemption</fullName>
+        <field>Inventory_On_Hold_Reason__c</field>
+        <literalValue>Redemption</literalValue>
+        <name>Asset Hold Reason Redemption</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Inventory_Contract_on_Renewal</fullName>
+        <field>Inventory_On_Hold_Reason__c</field>
+        <literalValue>Contract on Renewal</literalValue>
+        <name>Asset Inventory Contract on Renewal</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Inventory_Credit_Balance_on_Contra</fullName>
+        <field>Inventory_On_Hold_Reason__c</field>
+        <literalValue>Credit Balance on Contract</literalValue>
+        <name>Asset Inventory Credit Balance on Contra</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Inventory_Net_Investment</fullName>
+        <field>Inventory_On_Hold_Reason__c</field>
+        <literalValue>Net Investment &lt;&gt; Residual</literalValue>
+        <name>Asset Inventory Net Investment</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Inventory_On_Hold_Flag_Check</fullName>
+        <field>Inventory_On_Hold__c</field>
+        <literalValue>1</literalValue>
+        <name>Asset Inventory On Hold Flag Check</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Inventory_On_Hold_Reason_Remove</fullName>
+        <field>Inventory_On_Hold_Reason__c</field>
+        <name>Asset Inventory On Hold Reason Remove</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Inventory_On_Hold_Unchecked</fullName>
+        <field>Inventory_On_Hold__c</field>
+        <literalValue>0</literalValue>
+        <name>Asset Inventory On Hold Unchecked</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Inventory_Open_Amount</fullName>
+        <field>Inventory_On_Hold_Reason__c</field>
+        <literalValue>Open Amount on Contract</literalValue>
+        <name>Asset Inventory Open Amount</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Process_Status_Redemption</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Redeem</literalValue>
+        <name>Asset Process Status Redemption</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Process_Status_Redemption_Complete</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Redeem Completed</literalValue>
+        <name>Asset Process Status Redemption Complete</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Status_Blank</fullName>
+        <field>RM_Asset_Status__c</field>
+        <name>Asset Status Blank</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Status_Inventory_Hold</fullName>
+        <field>RM_Asset_Status__c</field>
+        <literalValue>Inventory Hold</literalValue>
+        <name>Asset Status Inventory Hold</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Blank_Out_Inventory_Onhold</fullName>
+        <field>Inventory_On_Hold__c</field>
+        <literalValue>0</literalValue>
+        <name>Blank Out Inventory Onhold</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Inventory_Hold_Status_Asset</fullName>
+        <field>RM_Asset_Status__c</field>
+        <literalValue>Inventory Hold</literalValue>
+        <name>Inventory Hold Status Asset</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Legal_Hold_Status_Asset</fullName>
+        <field>RM_Asset_Status__c</field>
+        <literalValue>Hold by Legal</literalValue>
+        <name>Legal Hold Status Asset</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_Redeem_Cancelled</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Redeem Cancelled</literalValue>
+        <name>Process Status Redeem Cancelled</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <rules>
+        <fullName>Inventory Hold</fullName>
+        <actions>
+            <name>Asset_Inventory_On_Hold_Flag_Check</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>RecordType.DeveloperName = &apos;Inventory_Hold&apos;</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Inventory Hold Asset Status</fullName>
+        <actions>
+            <name>Inventory_Hold_Status_Asset</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>RecordType.DeveloperName = &apos;Inventory_Hold&apos; &amp;&amp;   !ISPICKVAL(Asset__r.RM_Asset_Status__c, &apos;Legal Hold&apos;)</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Inventory Hold Contract on Renewal</fullName>
+        <actions>
+            <name>Asset_Inventory_Contract_on_Renewal</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Hold__c.Inventory_On_Hold_Reason__c</field>
+            <operation>equals</operation>
+            <value>Contract on Renewal</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Remarketing_Hold__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Inventory Hold</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Inventory Hold Credit Balance on Contract</fullName>
+        <actions>
+            <name>Asset_Inventory_Credit_Balance_on_Contra</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Hold__c.Inventory_On_Hold_Reason__c</field>
+            <operation>equals</operation>
+            <value>Credit Balance on Contract</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Remarketing_Hold__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Inventory Hold</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Inventory Hold Net Investment</fullName>
+        <actions>
+            <name>Asset_Inventory_Net_Investment</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Hold__c.Inventory_On_Hold_Reason__c</field>
+            <operation>equals</operation>
+            <value>Net Investment &lt;&gt; Residual</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Remarketing_Hold__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Inventory Hold</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Inventory Hold Open Amount</fullName>
+        <actions>
+            <name>Asset_Inventory_Open_Amount</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Hold__c.Inventory_On_Hold_Reason__c</field>
+            <operation>equals</operation>
+            <value>Open Amount on Contract</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Remarketing_Hold__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Inventory Hold</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Inventory Hold Release</fullName>
+        <actions>
+            <name>Asset_Inventory_On_Hold_Reason_Remove</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Asset_Inventory_On_Hold_Unchecked</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>RecordType.DeveloperName = &apos;Inventory_Hold&apos; &amp;&amp;  Release_Inventory_Hold__c = TRUE</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Inventory Hold Release Asset Status Remove</fullName>
+        <actions>
+            <name>Asset_Status_Blank</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>RecordType.DeveloperName = &apos;Inventory_Hold&apos; &amp;&amp;  Release_Inventory_Hold__c = TRUE &amp;&amp; !ISPICKVAL(Asset__r.RM_Asset_Status__c, &apos;Legal Hold&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Legal Hold Completed</fullName>
+        <actions>
+            <name>Legal_Hold_Release_Notification</name>
+            <type>Alert</type>
+        </actions>
+        <actions>
+            <name>Asset_Status_Blank</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Hold__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Hold by Legal</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Remarketing_Hold__c.Legal_End_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Legal Hold Started</fullName>
+        <actions>
+            <name>Legal_Hold_Notification</name>
+            <type>Alert</type>
+        </actions>
+        <actions>
+            <name>Legal_Hold_Status_Asset</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>RecordType.DeveloperName = &apos;Hold_by_Legal&apos; &amp;&amp; !ISPICKVAL(Legal_Status__c, &apos;&apos;) &amp;&amp; !ISPICKVAL(Asset__r.RM_Asset_Status__c, &apos;Hold by Legal&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Redemption Cancelled</fullName>
+        <actions>
+            <name>Asset_Inventory_On_Hold_Reason_Remove</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Asset_Inventory_On_Hold_Unchecked</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Process_Status_Redeem_Cancelled</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>RecordType.DeveloperName = &apos;Redemption&apos; &amp;&amp;  Redeem_Cancelled__c = TRUE</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Redemption Cancelled Asset Status Remove</fullName>
+        <actions>
+            <name>Asset_Status_Blank</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>RecordType.DeveloperName = &apos;Redemption&apos; &amp;&amp;  Redeem_Cancelled__c = TRUE  &amp;&amp; !ISPICKVAL(Asset__r.RM_Asset_Status__c, &apos;Legal Hold&apos;)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Redemption Completed</fullName>
+        <actions>
+            <name>Asset_Inventory_On_Hold_Reason_Remove</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Asset_Inventory_On_Hold_Unchecked</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Asset_Process_Status_Redemption_Complete</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Hold__c.End_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Remarketing_Hold__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Redemption</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Redemption Completed Asset Status Remove</fullName>
+        <actions>
+            <name>Asset_Status_Blank</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>RecordType.DeveloperName = &apos;Redemption&apos; &amp;&amp; !ISPICKVAL(Asset__r.RM_Asset_Status__c , &apos;Legal Hold&apos;) &amp;&amp; !ISNULL(End_Date__c)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Redemption Started</fullName>
+        <actions>
+            <name>Asset_Hold_Reason_Redemption</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Asset_Inventory_On_Hold_Flag_Check</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Asset_Process_Status_Redemption</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>RecordType.DeveloperName = &apos;Redemption&apos; &amp;&amp;  !ISNULL(Start_Date__c)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Redemption Started Asset Status Inventory</fullName>
+        <actions>
+            <name>Asset_Status_Inventory_Hold</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>RecordType.DeveloperName = &apos;Redemption&apos; &amp;&amp;  !ISNULL(Start_Date__c)  &amp;&amp; !ISPICKVAL(Asset__r.RM_Asset_Status__c, &apos;Legal Hold&apos;)</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+</Workflow>

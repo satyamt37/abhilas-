@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Strategic_Competitor_Rule</fullName>
+    <active>true</active>
+    <description>This rule ensures that the Opportunity &apos;close date&apos; is in the future before allowing the record to save - thereby preventing the strategic competitor workflow from firing. It also works for creation of any new CO&apos;s.</description>
+    <errorConditionFormula>Opportunity__r.CloseDate &lt; TODAY()</errorConditionFormula>
+    <errorMessage>Error : Associated Opportunity &apos;Close Date&apos; must be set to a date in the future.</errorMessage>
+</ValidationRule>

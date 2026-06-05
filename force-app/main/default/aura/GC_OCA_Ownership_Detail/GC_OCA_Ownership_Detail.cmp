@@ -1,0 +1,8 @@
+<aura:component >
+	<aura:attribute name="ownwer" type="Object"/>
+    <aura:attribute name="formSettings" type="GC_Credit_Application_Setting__mdt" />
+    <lightning:input aura:if="{!equals(v.formSettings.Legal_Business_Name_Display__c,true)}" required="{!v.formSettings.Legal_Business_Name_Required__c}" aura:id="ocaRegistration" name="firstName" label="First Name" value="{!v.ownwer.FirstName}" />
+    <lightning:input aura:if="{!equals(v.formSettings.Legal_Business_Name_Display__c,true)}" required="{!v.formSettings.Legal_Business_Name_Required__c}" aura:id="ocaRegistration" name="lastName" label="Last Name" value="{!v.ownwer.LastName}" />
+    <lightning:input aura:if="{!equals(v.formSettings.Legal_Business_Name_Display__c,true)}" required="{!v.formSettings.Legal_Business_Name_Required__c}" aura:id="ocaRegistration" name="title" label="Title" value="{!v.ownwer.Title}" />
+    <lightning:input aura:if="{!equals(v.formSettings.Legal_Business_Name_Display__c,true)}" required="{!v.formSettings.Legal_Business_Name_Required__c}" aura:id="ocaRegistration" name="email" label="Email" value="{!v.ownwer.Email}" />
+</aura:component>

@@ -1,0 +1,55 @@
+<div class="height35"></div>
+<div class="cat-finQuote cat-CQ">
+    <section class="cat-CQMain">
+		<div class="cat-CQHolder">
+			<div class="well">
+				<div class="navbackbutton"></div>
+				<div class="h1" id="servicecall"><%-bundle.lblNewQuote%></div>
+				<div class="create-sub-head"><%-bundle.lblfrmscratch%></div>
+				<button type="button" class="btn cat-btn-smallIcon cat-removeBorder resetMargin" id="newCustomQuote" ><%-commonbundle.btnnewquote%></button>
+			</div>
+			<div class="well-lg">
+				<div class="h3"><%-bundle.lbltempQuote%></div>
+				<div><%-bundle.lblQuote%></div>
+			</div>
+			
+			 <%_.each(model.templateList,function(item,key) { %>
+			 	<%if(key%2!==0){%>	
+			 		<div class="listItemColor">
+					<div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10 ">
+						<div class="h5"><strong><%-item.quoteTemplateName%></strong></div>
+						<div class="cat-marginleft10 cat-marginBtm10"><%-item.description%></div>
+						<div class="list-group cat-list-group resetMargin">
+						  <div class="list-group-item listItemColor" > <span class="pull-left"><%-bundle.lblequipstatus%>-</span> <strong>
+
+									<%-item.products%>
+								
+						</strong> </div>
+						</div>
+						<div class="cat-marginTop10 cat-marginBtm20">
+						  <button type="button" class="btn cat-btn-smallIcon cat-btn-usetemplate" id="<%-item.templateId%>"><span class="glyphicon glyphicon-book cat-beforeIcon"></span><%-bundle.btnusetemp%></button>
+									
+						</div>
+					</div>
+					</div>
+				<%}else{%>	
+						<div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10">
+						<div class="h5"><strong><%-item.quoteTemplateName%></strong></div>
+						<div class="cat-marginleft10 cat-marginBtm10"><%-item.description%></div>
+						<div class="list-group cat-list-group resetMargin">
+						  <div class="list-group-item"> <span class="pull-left"><%-bundle.lblequipstatus%>-</span> <strong>
+
+									<%-item.products%>
+								
+						</strong> </div>
+						</div>
+						<div class="cat-marginTop10 cat-marginBtm20">
+						  <button type="button" class="btn cat-btn-smallIcon cat-btn-usetemplate" id="<%-item.templateId%>"><span class="glyphicon glyphicon-book cat-beforeIcon"></span><%-bundle.btnusetemp%></button>
+									
+						</div>
+					</div>
+			<% }}); %>
+
+		</div>
+    </section>
+</div>

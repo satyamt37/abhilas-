@@ -1,0 +1,200 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    12 JAN 2021
+ - @group 
+ -
+ - @description
+ - This Component is used in Make a Payment page  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 12 JAN 2021     CAT FI Perficient(Amit Behere)          Initial Creation 
+ -->
+<template>
+
+  <c-gc_-c-a_-page-header title={transactionsLables.transactions} button-title={btnLabel}
+    cat-card-url={catCardListUrl}></c-gc_-c-a_-page-header>
+
+  <div class="slds-m-top_medium slds-m-bottom_small">
+    <h4>
+      <lightning-formatted-text class="accName" value={accName}></lightning-formatted-text> - &nbsp;
+      <lightning-formatted-text class="accName" value={accNumber}></lightning-formatted-text>
+    </h4>
+  </div>
+  <!-- START: Added under 31140 -->
+  <template if:true={enableAvailableCredits}>
+    <template if:true={isInvoice}>
+      <template if:true={isOpenCredits}>
+        <div>
+          <c-gc_-c-a_-available-dealer-credits account-id={accountId} account-number={accNumber}
+            open-invoices-and-credits-payments-exist={isOpenCredits}
+            processing-apply-credits-request-open-case={processingApplyCreditsRequestOpenCase}>
+          </c-gc_-c-a_-available-dealer-credits>
+        </div>
+      </template>
+    </template>
+  </template>
+  <!-- END: Added under 31140 -->
+  <!-- START: Added 29837 -->
+  <!--<div class="slds-box slds-m-bottom_medium"> -->
+    <c-gc_-c-a_-authorizations>
+      
+    </c-gc_-c-a_-authorizations>
+
+    
+
+  <!-- <div class="slds-box slds-m-bottom_medium">
+    <span style="
+        font-family: arial;
+        font-size: 12px;
+        padding-left: 0px;
+        padding-bottom: 10px;
+      " class="slds-m-bottom_medium slds-m-left_small">{transactionsLables.please_choose_date_range}
+    </span>
+    <br />
+    <div class="slds-grid slds-wrap">
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-around_small">
+
+        <lightning-input class="" type="date" name={transactionsLables.start_date} label={transactionsLables.start_date}
+          value={startDate} onchange={onStartDateChange}></lightning-input>
+
+
+      </div>
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-around_small">
+
+        <lightning-input class="" type="date" name={transactionsLables.end_date} label={transactionsLables.end_date}
+          value={endDate} onchange={onEndDateChange}></lightning-input>
+      </div>
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12  record-text-view">
+
+      </div>
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 margin-label-value">
+        <div class="slds-clearfix">
+          <div class="slds-float_right">
+
+          <lightning-button variant="brand-outline" name={transactionsLables.reset} label={transactionsLables.reset}
+            title={transactionsLables.reset} onclick={resetDates}></lightning-button>
+          <lightning-button variant="brand" name={transactionsLables.apply_filter}
+            label={transactionsLables.apply_filter} title={transactionsLables.apply_filter} class="slds-m-left_medium"
+              onclick={applyFilter}></lightning-button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div> -->
+
+  
+  
+  <div class="slds-grid slds-gutters slds-wrap slds-m-top_large slds-p-top_medium" style="margin-bottom:-25px;">
+    <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-3">
+      <span>
+        <lightning-formatted-text class="containerTitle" value={transactionsLables.postedTransactions}></lightning-formatted-text>
+      </span>
+    </div>
+    <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-3">
+      <span>
+        <div class="slds-clearfix">
+          <div class="slds-float_right mobile-margin">
+            <a href={hrefdata} target="_self" download={exportFileName} onclick={exportToExcel} onkeypress={exportToExcel}
+              tabindex="0">{transactionsLables.export_to_spreadsheet} <lightning-icon icon-name="doctype:gsheet"
+                alternative-text="Speardsheet" title="Speardsheet" size="small"
+                class="slds-m-left_x-small"></lightning-icon></a>
+          </div>
+        </div>
+      </span>
+    </div>
+  </div>
+  <template if:true={isSpinner} class="slds-is-relative ">
+    <template if:false={isInvoice}>
+      <!-- <c-gc-_-c-a-_-data-table-generic
+        onopenmodelpopup={openModelPopUp}
+        accdata={transResponse}
+        search={searchPlaceholderLabel}
+        load-spinners={loadSpinners}
+        column-list={statementColumnsList}
+        is-search={isSearch}
+        emptymessage={isBlankDataFound}>
+      </c-gc-_-c-a-_-data-table-generic> -->
+    
+
+      <!--54145 passing selected date filter value, show custom date selection, added handlers for custom date selection, cancel -->
+      <c-gc-_-data-table-generic 
+        onopenmodelpopup={openModelPopUp}
+        accdata={transResponse}
+        search={searchPlaceholderLabel}
+        load-spinners={loadSpinners}
+        column-list={statementColumnsList}
+        is-search={isSearch}
+        emptymessage={isBlankDataFound}
+        hide-datatable-header={showDatatableHeader}
+        is-big-header-required={setBigHeaderFlag}
+        is-page-size-visible={pageSizeVisibleInDataTable}
+        is-pegination-visible={peginationVisibleInDataTable}
+        show-date-filter={showDateFilter}
+        show-custom-date-selection={showCustomDateSelection}
+        start-date={startDate}
+        end-date={endDate}
+        date-filter-selected-value={dateFilterSelectedValue}
+        date-filter-event-bubbles={dateFilterEventBubbles}
+        date-filter-event-composed={dateFilterEventComposed}
+        onhtmlselect={updateDateFilter}
+        onapplycustomdateselection={handleApplyCustomDateSelection}
+        oncancelcustomdateselection={handleCancelCustomDateSelection}
+        is-displaying-transactions={isDisplayingTransactions}>
+      </c-gc-_-data-table-generic>
+    </template>
+    <template if:true={isInvoice}>
+      <!-- <c-gc-_-c-a-_-data-table-generic
+        onopenmodelpopup={openModelPopUp}
+        accdata={transResponse}
+        search={searchPlaceholderLabel}
+        load-spinners={loadSpinners}
+        column-list={invoiceColumnsList}
+        is-search={isSearch}
+        emptymessage={isBlankDataFound}
+        is-big-header-required={setFlag}>
+      </c-gc-_-c-a-_-data-table-generic> -->
+
+      <!--54145 passing selected date filter value, show custom date selection, added handlers for custom date selection, cancel -->
+      <c-gc-_-data-table-generic 
+        onopenmodelpopup={openModelPopUp}
+        accdata={transResponse}
+        search={searchPlaceholderLabel}
+        load-spinners={loadSpinners}
+        column-list={invoiceColumnsList}
+        is-search={isSearch}
+        emptymessage={isBlankDataFound}
+        hide-datatable-header={showDatatableHeader}
+        is-big-header-required={setBigHeaderFlag}
+        is-page-size-visible={pageSizeVisibleInDataTable}
+        is-pegination-visible={peginationVisibleInDataTable}
+        show-date-filter={showDateFilter}
+        show-custom-date-selection={showCustomDateSelection}
+        start-date={startDate}
+        end-date={endDate}
+        date-filter-selected-value={dateFilterSelectedValue}
+        date-filter-event-bubbles={dateFilterEventBubbles}
+        date-filter-event-composed={dateFilterEventComposed}
+        onhtmlselect={updateDateFilter}
+        onapplycustomdateselection={handleApplyCustomDateSelection}
+        oncancelcustomdateselection={handleCancelCustomDateSelection}>
+      </c-gc-_-data-table-generic>
+    </template>
+    <div class="slds-border_top"></div>
+  </template>
+  <template if:false={isSpinner} class="slds-is-relative">
+    <lightning-spinner alternative-text="Loading" size="medium" style="z-index: 1"></lightning-spinner>
+  </template>
+
+
+  <!--Model Pop up codes-->
+  <template if:true={isModelPopUpOpen}>
+    <c-gc-_-c-a-_-transaction-modal onclosemodelpopup={closeModelPopUp} modal-load-spinners={isLevel3DataLoded}
+      model-trans-table-data={popupModelTableData} model-trans-table-whole-data={popupModelTableWholeData}
+      row-details={popRowDetails} modal-rental-data={rentalData}>
+    </c-gc-_-c-a-_-transaction-modal>
+  </template>
+  <!--Model Pop up codes-->
+</template>

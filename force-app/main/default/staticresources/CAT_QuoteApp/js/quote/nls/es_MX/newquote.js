@@ -1,0 +1,1 @@
+define({lblNewQuote:"Crear nueva cotización",lblfrmscratch:"Crear nueva cotización para un cliente existente",lbltempQuote:"Crear cotización desde plantilla",lblQuote:"Crear nueva cotización o usar plantilla para una cuenta nueva o existente",lblequipstatus:"Equipo",btnusetemp:"Usar plantilla"});

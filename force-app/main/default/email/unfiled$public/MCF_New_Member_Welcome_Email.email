@@ -1,0 +1,31 @@
+<messaging:emailTemplate subject="{!$Label.GC_MCF_Welcome_Email_Subject}" recipientType="User" relatedToType="User" language="{!recipient.LocaleSidKey}">
+<messaging:htmlEmailBody >
+<img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180731-57438-38677" style="width:100%;height:Auto"/>
+
+<br/>
+
+<p>{!recipient.FirstName},</p>
+ 
+<p>{!$Label.GC_MCF_Welcome_Email_User_Name_Paragraph} <b>{!recipient.Username}</b>.</p>
+
+<!-- email content limited to AU, MX, FR, CA, GB-->      
+<apex:outputPanel layout="block" rendered="{!or(recipient.Portal_Country__c == 'AU', recipient.Portal_Country__c == 'MX', recipient.Portal_Country__c == 'FR', recipient.Portal_Country__c == 'CA', recipient.Portal_Country__c == 'GB')}"> 
+    <p>{!$Label.GC_MCF_Welcome_Email_Paragraph_2_Limited}</p>
+</apex:outputPanel>
+
+<!-- email content limited to the rest of the world-->   
+<apex:outputPanel layout="block" rendered="{!and(recipient.Portal_Country__c != 'AU', recipient.Portal_Country__c != 'MX', recipient.Portal_Country__c != 'FR', recipient.Portal_Country__c != 'CA', recipient.Portal_Country__c != 'GB')}">
+     <p>{!$Label.GC_MCF_Welcome_Email_Paragraph_2_Global}</p>
+</apex:outputPanel>
+
+<br></br>
+<div style="text-align:center">
+     <c:GC_MCF_Login_Link languageLocale="{!recipient.LocaleSidKey}"/> 
+     <!-- c:GC_MCF_Login_Link / --> 
+     {!$Label.GC_MCF_Welcome_Email_Paragraph_3_Global}
+</div>
+
+<c:GC_MCF_Email_Footer />
+
+</messaging:htmlEmailBody>
+</messaging:emailTemplate>

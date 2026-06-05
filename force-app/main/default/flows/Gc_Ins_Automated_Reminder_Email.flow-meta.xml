@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Copy_1_of_Reminder_Email_Alert</name>
+        <label>Reminder Email Alert</label>
+        <locationX>1370</locationX>
+        <locationY>600</locationY>
+        <actionName>Request__c.Gc_Ins_Automated_Reminder_Email_Alert</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Request__c.Gc_Ins_Automated_Reminder_Email_Alert</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Insurance_Welcome_Mail_Customer</name>
+        <label>Insurance Welcome Mail Customer</label>
+        <locationX>50</locationX>
+        <locationY>708</locationY>
+        <actionName>Request__c.Insurance_Welcome_Mail_Customer</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Request__c.Insurance_Welcome_Mail_Customer</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Insurance_Welcome_Mail_Dealer</name>
+        <label>Insurance Welcome Mail Dealer</label>
+        <locationX>578</locationX>
+        <locationY>600</locationY>
+        <actionName>Request__c.Insurance_Welcome_Mail_Dealer</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Request__c.Insurance_Welcome_Mail_Dealer</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>ReminderEmailAlert</name>
+        <label>Reminder Email Alert</label>
+        <locationX>1106</locationX>
+        <locationY>492</locationY>
+        <actionName>Request__c.Gc_Ins_Automated_Reminder_Email_Alert</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Request__c.Gc_Ins_Automated_Reminder_Email_Alert</nameSegment>
+    </actionCalls>
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>check_for_Request_Received</name>
+        <label>Check for Request Received</label>
+        <locationX>611</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Request_Received</name>
+            <conditionLogic>1 AND 2 AND (3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Request_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Request_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>In Progress</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Request_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Request Received</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Request_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending Underwriting</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_for_Submitted_By</targetReference>
+            </connector>
+            <label>Request Received</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_for_Submitted_By</name>
+        <label>Check for Submitted By</label>
+        <locationX>380</locationX>
+        <locationY>384</locationY>
+        <defaultConnector>
+            <targetReference>Copy_3_of_Update_Request_1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Dealer</defaultConnectorLabel>
+        <rules>
+            <name>Customer_1</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Submitted_By__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Customer</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Submitted_By__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Internal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Contact_Present</targetReference>
+            </connector>
+            <label>Customer</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Contact_Present</name>
+        <label>Contact Present</label>
+        <locationX>182</locationX>
+        <locationY>492</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Contact_Name__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_3_of_Update_Request</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Contact_Present_24</name>
+        <label>Contact Present</label>
+        <locationX>1502</locationX>
+        <locationY>384</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_24</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Contact_Name__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Request_1</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>SubmittedBy</name>
+        <label>Submitted By</label>
+        <locationX>1502</locationX>
+        <locationY>276</locationY>
+        <defaultConnectorLabel>Default</defaultConnectorLabel>
+        <rules>
+            <name>Dealer</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Submitted_By__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Dealer</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Request_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>In Progress</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Request</targetReference>
+            </connector>
+            <label>Dealer</label>
+        </rules>
+        <rules>
+            <name>Customer</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Request_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>In Progress</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Submitted_By__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Customer</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Submitted_By__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Internal</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Contact_Present_24</targetReference>
+            </connector>
+            <label>Customer</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>CustomerName</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Contact_Name__r.FirstName} + &apos; &apos; +{!$Record.Contact_Name__r.LastName}</expression>
+    </formulas>
+    <formulas>
+        <name>DealerName</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.CreatedBy.Contact.FirstName} + &apos; &apos; +{!$Record.CreatedBy.Contact.LastName}</expression>
+    </formulas>
+    <interviewLabel>Gc_ins_automated_reminder_email {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Gc_Ins Automated Reminder Email</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Copy_3_of_Update_Request</name>
+        <label>Update Request</label>
+        <locationX>50</locationX>
+        <locationY>600</locationY>
+        <connector>
+            <targetReference>Insurance_Welcome_Mail_Customer</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Customer_Dealer_Contact_Email__c</field>
+            <value>
+                <elementReference>$Record.Contact_Name__r.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer_Dealer_Contact_Name__c</field>
+            <value>
+                <elementReference>CustomerName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Copy_3_of_Update_Request_1</name>
+        <label>Update Request</label>
+        <locationX>578</locationX>
+        <locationY>492</locationY>
+        <connector>
+            <targetReference>Insurance_Welcome_Mail_Dealer</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Customer_Dealer_Contact_Email__c</field>
+            <value>
+                <elementReference>$Record.CreatedBy.Contact.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer_Dealer_Contact_Name__c</field>
+            <value>
+                <elementReference>DealerName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Request</name>
+        <label>Update Request</label>
+        <locationX>1106</locationX>
+        <locationY>384</locationY>
+        <connector>
+            <targetReference>ReminderEmailAlert</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Customer_Dealer_Contact_Email__c</field>
+            <value>
+                <elementReference>$Record.CreatedBy.Contact.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer_Dealer_Contact_Name__c</field>
+            <value>
+                <elementReference>DealerName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Request_1</name>
+        <label>Update Request</label>
+        <locationX>1370</locationX>
+        <locationY>492</locationY>
+        <connector>
+            <targetReference>Copy_1_of_Reminder_Email_Alert</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Customer_Dealer_Contact_Email__c</field>
+            <value>
+                <elementReference>$Record.Contact_Name__r.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer_Dealer_Contact_Name__c</field>
+            <value>
+                <elementReference>CustomerName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>930</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>check_for_Request_Received</targetReference>
+        </connector>
+        <object>Request__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <scheduledPaths>
+            <name>After_24_Hrs</name>
+            <connector>
+                <targetReference>SubmittedBy</targetReference>
+            </connector>
+            <label>After 24 Hrs</label>
+            <offsetNumber>1</offsetNumber>
+            <offsetUnit>Minutes</offsetUnit>
+            <recordField>CreatedDate</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+    <textTemplates>
+        <name>CustomerTemplae</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hi {!$Record.Dealer_Name__c},
+
+Thank you for contacting Caterpillar Insurance Company. This is a friendly reminder that you have a pending quote request for Physical Damage coverage for your customer. Please return to mycatfinancial.com and proceed with submitting the request form in order to continue.
+
+If you have any questions or need assistance, please call 1-800-248-4228 and select option 2 or send an email to PhysicalDamage@cat.com CatInsurance.
+
+For reference, your Request Number is {!$Record.Name}.
+
+Thank you,
+The Physical Damage Support Team</text>
+    </textTemplates>
+    <textTemplates>
+        <name>DealerEmailTemplate</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hi {!$Record.Dealer_Name__c},
+
+
+
+Thank you for contacting Caterpillar Insurance Company. This is a friendly reminder that you have a pending quote request for Physical Damage coverage for your customer. Please return to mycatfinancial.com and proceed with submitting the request form in order to continue.
+
+
+
+If you have any questions or need assistance, please call 1-800-248-4228 and select option 2 or send an email to PhysicalDamage@cat.com CatInsurance.
+
+
+
+For reference, your Request Number is {!$Record.Name}.
+
+
+
+Thank you,
+
+The Physical Damage Support Team</text>
+    </textTemplates>
+</Flow>

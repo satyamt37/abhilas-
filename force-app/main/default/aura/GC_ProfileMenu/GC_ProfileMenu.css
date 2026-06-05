@@ -1,0 +1,182 @@
+/**
+ * @author  dbacher, salesforce.com
+ * @date    8/21/18
+ * @group    
+ *
+ * @description
+ *
+ * @log
+ * -----------------------------------------------------------------------------
+ * Date        Developer        Description
+ * -----------------------------------------------------------------------------
+ * 8/21/18     dbacher          US499
+ */
+
+.THIS {
+	/*font-family: UniversLTStd-BoldCn;*/
+    /* MCF UI: princmr - Setting font to Arial standard */
+    font-family: "Soleil", Arial, sans-serif;
+	position: relative;
+    outline: 0;
+}
+
+.THIS .selfServiceProfileMenuTrigger {
+	text-align: center;
+	height: auto;
+	padding: 0;
+    
+}
+
+.THIS .selfServiceProfileMenuTrigger .profileIcon {
+	float: none;
+    align-content: center;
+    vertical-align: middle;
+}
+
+.THIS .uiMenuList {
+	height: 0;
+    top:48px;
+	display: none;
+	overflow: hidden;
+	-webkit-transition: height .5s;
+	transition: height .5s;
+}
+
+.THIS .uiMenuList.visible {
+	height: auto;
+	-webkit-transition: height .5s;
+	transition: height .5s;
+    width: fit-content;
+    right: 0;
+}
+
+.THIS li.uiMenuItem a {
+	padding: 1rem 1.5rem;
+	height: 19px;
+	text-transform: none;
+	box-sizing: content-box;
+}
+
+.THIS .uiMenuItem {
+	line-height: normal;
+	font-family: Arial;
+}
+
+.THIS .menuList {
+	border: none;
+	border-radius: 0;
+    
+	right: 0;
+	z-index: 1001;
+	text-align: left;
+}
+
+.THIS .menuList ul {
+	white-space: nowrap;
+    left: auto;
+    right: 0;
+}
+
+.THIS .uiMenuItem.selectable > a {
+	color: #333333;
+	border-radius: 0;
+	text-decoration: none;
+	outline: 0;
+}
+
+.THIS .uiMenuItem.selectable > a:hover,
+.THIS .uiMenuItem.selectable > a:focus,
+.THIS .uiMenuItem.selectable > a:active {
+	background: rgba(0, 102, 153, 0.1);
+	color: #006699;
+	font-weight: bold;
+}
+
+.THIS .login {
+	text-align: center !important;
+}
+
+.THIS .login .linkLabel {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: rgb(255, 255, 255);
+	text-transform: uppercase;
+	font-weight: 700;
+	font-size: .875em;
+    padding-bottom: 4px;
+	padding-top: 4px
+}
+
+.THIS a:active, .THIS a:hover {
+	text-decoration: none;   
+}
+
+.THIS .login .linkLabel:active, .THIS .login .linkLabel:hover  {
+	cursor: pointer;
+    text-decoration: none;
+    color: #FFCC00;
+}
+
+.THIS .login .login-link:focus {
+	text-decoration: none;
+}
+
+.THIS .profileName, .THIS .down-arrow {
+	display: none;
+}
+
+@media (max-width: 1090px) {
+    .THIS .login .linkLabel {
+		font-size: 12px;
+	}
+}
+
+@media only screen and (min-width: 48em) {
+	.THIS .login .linkLabel {
+		font-size: .75em;
+	}
+}
+
+@media only screen and (min-width: 48em) and (min-aspect-ratio: 4/3), only screen and (min-width: 64.0625em) {
+	.THIS .menuList {
+		width: auto;
+	}
+
+	.THIS .uiMenuList {
+		display: none;
+		-webkit-transition: none;
+		transition: none;
+	}
+
+	.THIS .uiMenuList.visible {
+		height: auto;
+		-webkit-transition: none;
+		transition: none;
+		min-width: 200px;
+	}
+
+	.THIS li.uiMenuItem a {
+		height: auto;
+	}
+}
+
+@media only screen and (min-width: 64.0625em) {
+	.THIS .profileName, .THIS .down-arrow {
+		display: inline-flex;
+	}
+
+	.THIS .menuList ul {
+		max-height: 32rem;
+        
+	}
+}
+
+/* MCF UI: princmr - profile menu dropdown styling */
+@media only screen and (min-device-width: 761px) and (max-device-width: 1160px) {
+    
+    .THIS .dropdownPlacement {
+        left: -40px;
+        width: fit-content;
+    }
+}

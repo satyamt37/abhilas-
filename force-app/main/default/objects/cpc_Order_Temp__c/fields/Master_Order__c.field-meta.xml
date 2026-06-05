@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Master_Order__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>CAT Prepaid Credit Order project - 09/22 - Order Creation</description>
+    <label>Master Order</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>cpc_Order_Temp__c.RecordType.DeveloperName</field>
+            <operation>equals</operation>
+            <value>Order</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>cpc_Order_Temp__c</referenceTo>
+    <relationshipLabel>Cat Prepaid Credit Order (Certificates)</relationshipLabel>
+    <relationshipName>Master_Order</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

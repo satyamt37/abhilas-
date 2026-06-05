@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Harrisburg_NABC_ContractStatus_Contracts</fullName>
+    <columns>Account__c</columns>
+    <columns>CCAN__c</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>NAME</columns>
+    <columns>Contract_Status__c</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Total_Past_Due__c</columns>
+    <columns>Last_Payment_Date__c</columns>
+    <columns>Booking_Date__c</columns>
+    <columns>Term__c</columns>
+    <columns>Payments_Made__c</columns>
+    <columns>Payments_Outstanding__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Contract_Status__c</field>
+        <operation>notEqual</operation>
+        <value>,00,39</value>
+    </filters>
+    <filters>
+        <field>Active_Assets__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Branch__c</field>
+        <operation>contains</operation>
+        <value>Harrisburg</value>
+    </filters>
+    <label>Harrisburg NABC ContractStatus Contracts</label>
+    <language>en_US</language>
+    <sharedTo>
+        <roleAndSubordinates>NABCSalesMgr</roleAndSubordinates>
+        <roleAndSubordinates>US_Harrisburg</roleAndSubordinates>
+    </sharedTo>
+</ListView>

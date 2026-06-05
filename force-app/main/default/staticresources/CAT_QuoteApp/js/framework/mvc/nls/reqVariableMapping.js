@@ -1,0 +1,1 @@
+define({root:{model:"model__c",quantity:"quantity__c",salePrice:"salePrice__c",status:"status__c",year:"year__c",family:"family__c",merchandisePrograms:"merchandisePrograms__c",productid:"productid__c",productId:"productid__c"}});

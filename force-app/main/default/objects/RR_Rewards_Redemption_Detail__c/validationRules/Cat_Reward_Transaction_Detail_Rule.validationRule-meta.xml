@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cat_Reward_Transaction_Detail_Rule</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( AND(RR_Cat_Reward_Transaction_ID__c == null , RR_Transaction_Journal_ID__c == null ), (ISPICKVAL(RR_Redemption_Bucket__c , &apos;Cat Rewards&apos;)))</errorConditionFormula>
+    <errorMessage>Rewards Transaction Number OR Transaction Journal ID is mandatory when the Redemption Bucket is Cat Rewards.</errorMessage>
+</ValidationRule>

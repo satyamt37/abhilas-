@@ -1,0 +1,557 @@
+<!-- sldsValidatorIgnore
+- @author  CAT FI Perficient
+- @date    24 NOV 2020
+- @group 
+-
+- @description
+- This Component is used as Link Contract  
+- @log
+- =======================================================================================
+- Date            Developer                               Description       
+- =======================================================================================
+- 24 NOV 2020     CAT FI Perficient(Amit Behere)          Initial Creation 
+- 09 NOV 2021     fusteeb                                 B2C Sign In
+-->
+<template>
+
+  <template if:true={requesteddate}>
+    <c-gc_-reactivate-user></c-gc_-reactivate-user>
+  </template>
+
+  <!--<form id="myform">-->
+
+    <div class="slds-grid slds-gutters_direct-large slds-grid_align-center slds-wrap slds-p-around_medium cGC_OCA">
+      <div class="slds-col slds-size_1-of-1 slds-m-top_x-small">
+
+        <template if:true={showWelcome}>
+          <b>
+            <h2 class="slds-align_absolute-center slds-text-heading_medium">{labelsArr.welcome_message}</h2>
+          </b>
+      
+          <br />
+          <h3 class="slds-align_absolute-center slds-text-heading_small">{labelsArr.welcome_prompt}</h3>
+        </template>
+
+
+        <div class="contract-desktop-menu navFieldsetClass slds-p-top_large">
+          <fieldset class="slds-form-element ">
+            <!--<legend class="slds-form-element__legend slds-form-element__label">Menu</legend>-->
+            <div class="slds-form-element__control slds-align_absolute-center" style="display: block; text-align: center;">
+
+              <template if:true={hasCatCardOCA}>
+                <div class="slds-visual-picker slds-visual-picker_medium">
+                  <input type="radio" id="visual-picker-80" value="visual-picker-80" name="example-unique-name-35"
+                    onclick={redirectOCA} />
+                  <label for="visual-picker-80">
+                    <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                      style="width: 165px; height: 165px;">
+                      <span>
+                        <img src={imagesArr.apply_catcard} style="width: 165px">
+                        <!--<span class="slds-text-heading_medium slds-m-bottom_x-small">{labelsArr.applycardcredit_title}</span>-->
+                        <!--<span class="slds-text-title">{labelsArr.applycardcredit_descr}</span>-->
+                      </span>
+                    </span>
+                    <span class="slds-icon_container slds-visual-picker__text-check">
+                      <!--<svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check"></use>
+                      </svg>-->
+                    </span>
+                  </label>
+                  <span class="slds-m-bottom_x-small"
+                    style="text-transform: uppercase; width: 165px;"><b>{labelsArr.applycardcredit_title}<br>&nbsp;</b></span>
+                </div>
+              </template>
+              <template if:true={hasOCA}>
+                <div class="slds-visual-picker slds-visual-picker_medium">
+                  <input type="radio" id="visual-picker-81" value="visual-picker-81" name="example-unique-name-35"
+                    onclick={redirectOCA} />
+                  <label for="visual-picker-81">
+                    <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                      style="width: 165px; height: 165px;">
+                      <span>
+                        <img src={imagesArr.apply_catcard} style="width: 165px">
+                        <!--<span class="slds-text-heading_medium slds-m-bottom_x-small">{labelsArr.applycredit_title}</span>-->
+                        <!--<span class="slds-text-title">{labelsArr.applycredit_descr}</span>-->
+                      </span>
+                    </span>
+                    <span class="slds-icon_container slds-visual-picker__text-check">
+                      <!--<svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check"></use>
+                      </svg>-->
+                    </span>
+                  </label>
+                  <span class="slds-m-bottom_x-small"
+                    style="text-transform: uppercase; width: 165px;"><b>{labelsArr.applycredit_title}<br>&nbsp;</b></span>
+                </div>
+              </template>
+
+              <template if:true={hascontract}>
+                <div class="slds-visual-picker slds-visual-picker_medium" style="padding-top:18px;" >
+                  <input type="radio" id="visual-picker-82" value="visual-picker-82" name="example-unique-name-35"
+                    onchange={linkContract} />
+                  <label for="visual-picker-82">
+                    <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                      style="width: 165px; height: 165px;">
+                      <span>
+                        <img src={imagesArr.link_acontract} style="width: 165px">
+                        <!--<span class="slds-text-heading_medium slds-m-bottom_x-small">{labelsArr.contract_title}</span>-->
+                        <!--<span class="slds-text-title">{labelsArr.contract_descr}</span>-->
+                      </span>
+                    </span>
+                    <span class="slds-icon_container slds-visual-picker__text-check">
+                      <!--<svg class="slds-icon slds-icon-text-check slds-icon_x-small" aria-hidden="true">
+                      <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#check"></use>
+                    </svg>-->
+                    </span>
+                  </label>
+                  <span class="slds-m-bottom_x-small"
+                    style="text-transform: uppercase; width: 165px;"><b>{labelsArr.contract_title}<br>&nbsp;</b></span>
+                </div>
+              </template>
+
+              <!-- Manage A CAT CARD-->
+
+              <template if:true={hasCatCard}>
+                <div class="slds-visual-picker slds-visual-picker_medium">
+                  <input type="radio" id="visual-picker-83" value="visual-picker-83" name="example-unique-name-35"
+                    onchange={linkCatCard} />
+                  <label for="visual-picker-83">
+                    <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center "
+                      style="width: 165px; height: 165px;">
+                      <span>
+                        <img src={imagesArr.link_catcard} style="width: 165px">
+                      </span>
+                    </span>
+                    <span class="slds-icon_container slds-visual-picker__text-check">
+                    </span>
+                  </label>
+                  <span class="slds-m-bottom_x-small"
+                    style="text-transform: uppercase; width: 165px;"><b>{labelsArr.catcard_title}<br>&nbsp;</b></span>
+                </div>
+              </template>
+
+              <!-- Enroll CAT vantage rewards tile-->
+
+              <!--    <template if:true={hasEnroll}>
+                <div class="slds-visual-picker slds-visual-picker_medium">
+                  <input type="radio" id="visual-picker-84" value="visual-picker-84" name="example-unique-name-35"
+                    onchange={ApplyRewards} />
+                  <label for="visual-picker-84">
+                    <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center "
+                    style="width: 165px; height: 165px;">
+                      <span>                        
+                        <img src={imagesArr.enroll_rewards} style="width: 165px">                       
+                      </span>
+                    </span>
+                    <span class="slds-icon_container slds-visual-picker__text-check">
+                     
+                    </span>
+                  </label>
+                  <span class="slds-m-bottom_x-small" style="text-transform: uppercase; width: 165px;"><b>{labelsArr.enroll_rewards_title}<br>{labelsArr.cvr_title}</b></span>
+                </div>
+              </template> -->
+
+              <!-- MANAGE CAT vantage rewards tile-->
+              <template if:true={hasRewards}>
+                <div class="slds-visual-picker slds-visual-picker_medium">
+                  <input type="radio" id="visual-picker-85" value="visual-picker-85" name="example-unique-name-35"
+                    onchange={ManageRewards} />
+                  <label for="visual-picker-85">
+                    <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center "
+                      style="width: 165px; height: 165px;">
+                      <span>
+                        <img src={imagesArr.manage_rewards} style="width: 165px">
+                      </span>
+                    </span>
+                    <span class="slds-icon_container slds-visual-picker__text-check">
+                    </span>
+                  </label>
+                  <span class="slds-m-bottom_x-small"
+                    style="text-transform: uppercase; width: 165px;"><b>{labelsArr.manage_rewards_title}<br>{labelsArr.cvr_title}</b></span>
+                  <!-- Manage Cat Vantage Tile-->
+                </div>
+              </template>
+
+              <!-- Manage CAT Credits Tile -->
+              <template if:true={loadINTPage}>
+                <template if:false={hasCVRAccount}>
+                  <div class="slds-visual-picker slds-visual-picker_medium">
+                    <input type="radio" id="visual-picker-87" value="visual-picker-87" name="example-unique-name-35" 
+                      onchange={ManageCatCredits} />
+                    <label for="visual-picker-87">
+                      <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center "
+                        style="width: 165px; height: 165px;">
+                        <span>
+                          <!-- Static resources with the tile's image -->
+                          <img src={imagesArr.manage_credits} style="width: 165px; height: 165px; border-radius: 10px;">
+                        </span>
+                      </span>
+                      <span class="slds-icon_container slds-visual-picker__text-check">
+                      </span>
+                    </label>
+                    <span class="slds-m-bottom_x-small"
+                      style="text-transform: uppercase; width: 165px;"><b>{labelsArr.manage_rewards_title}<br>{labelsArr.credits_title}</b></span>
+                  </div>
+                </template>
+              </template>
+
+            </div>
+          </fieldset>
+
+        </div>
+
+        <div class="contract-mobile-menu slds-p-top_large">
+          <fieldset class="slds-form-element" style="width:100%;">
+            <span style="font-family: arial; font-size: 14px; font-weight: bold;">{labelsArr.menu_header}</span>
+            <div id="navFieldset" class={navFieldsetClass}>
+
+              <div class="slds-form-element__control">
+                <template if:true={hasCatCardOCA}>
+                  <div class="slds-visual-picker slds-visual-picker_vertical" style="width: 100%;" tabindex="0">
+                    <input type="radio" id="visual-picker-90" value="visual-picker-90" name="example-unique-name-35"
+                      onclick={redirectOCA} />
+                    <label for="visual-picker-90">
+                      <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                        style="width: 100%; ">
+                        <span>
+                          <span
+                            class="slds-text-heading_medium slds-m-bottom_x-small">{labelsArr.applycardcredit_title}</span>
+                        </span>
+                      </span>
+                      <span class="slds-icon_container slds-visual-picker__text-check">
+
+                      </span>
+                    </label>
+                  </div>
+                </template>
+                <template if:true={hasOCA}>
+                  <div class="slds-visual-picker slds-visual-picker_vertical" style="width: 100%;" tabindex="0">
+                    <input type="radio" id="visual-picker-91" value="visual-picker-91" name="example-unique-name-35"
+                      onclick={redirectOCA} />
+                    <label for="visual-picker-91">
+                      <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                        style="width: 100%;">
+                        <span>
+                          <span
+                            class="slds-text-heading_medium slds-m-bottom_x-small">{labelsArr.applycredit_title}</span>
+                        </span>
+                      </span>
+                      <span class="slds-icon_container slds-visual-picker__text-check">
+
+                      </span>
+                    </label>
+                  </div>
+                </template>
+                <div class="slds-visual-picker slds-visual-picker_vertical" style="width: 100%;" tabindex="0">
+                  <input type="radio" id="visual-picker-92" value="visual-picker-92" name="example-unique-name-35"
+                    onchange={linkContract} />
+                  <label for="visual-picker-92">
+                    <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                      style="width: 100%;">
+                      <span>
+                        <span class="slds-text-heading_medium slds-m-bottom_x-small">{labelsArr.contract_title}</span>
+                      </span>
+                    </span>
+                    <span class="slds-icon_container slds-visual-picker__text-check">
+
+                    </span>
+                  </label>
+                </div>
+                <template if:true={hasCatCard}>
+                  <div class="slds-visual-picker slds-visual-picker_vertical" style="width: 100%;" tabindex="0">
+                    <input type="radio" id="visual-picker-93" value="visual-picker-93" name="example-unique-name-35"
+                      onchange={linkCatCard} />
+                    <label for="visual-picker-93">
+                      <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                        style="width: 100%;">
+                        <span>
+                          <span class="slds-text-heading_medium slds-m-bottom_x-small" style="text-align: center ">{labelsArr.catcard_title}</span>
+
+                        </span>
+                      </span>
+                      <span class="slds-icon_container slds-visual-picker__text-check">
+
+                      </span>
+                    </label>
+                  </div>
+                </template>
+
+                <!-- Enroll CAT vantage rewards tile-->
+
+                <!--<template if:true={hasRewards}>
+                  <div class="slds-visual-picker slds-visual-picker_vertical" style="width: 100%;" tabindex="0">
+                    <input type="radio" id="visual-picker-94" value="visual-picker-94" name="example-unique-name-35"
+                      onchange={ApplyRewards} />
+                    <label for="visual-picker-94">
+                      <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center" style="width: 100%;">
+                        <span>
+                          <span class="slds-text-heading_medium slds-m-bottom_x-small" style="text-align: center;">{labelsArr.enroll_rewards_title} {labelsArr.cvr_title}</span>
+
+                        </span>
+                      </span>
+                      <span class="slds-icon_container slds-visual-picker__text-check">
+                       
+                      </span>
+                    </label>
+                  </div>
+                </template>-->
+
+                <!-- MANAGE CAT vantage rewards tile-->
+
+                <template if:true={hasRewards}>
+                  <div class="slds-visual-picker slds-visual-picker_vertical" style="width: 100%;" tabindex="0">
+                    <input type="radio" id="visual-picker-95" value="visual-picker-95" name="example-unique-name-35"
+                      onchange={ManageRewards} />
+                    <label for="visual-picker-95">
+                      <span class="slds-visual-picker__figure slds-visual-picker__text slds-align_absolute-center"
+                        style="width: 100%;">
+                        <span>
+                          <span class="slds-text-heading_medium slds-m-bottom_x-small"
+                            style="text-align: center;">{labelsArr.manage_rewards_title} {labelsArr.cvr_title}</span>
+
+                        </span>
+                      </span>
+                      <span class="slds-icon_container slds-visual-picker__text-check">
+
+                      </span>
+                    </label>
+                  </div>
+                </template>
+              </div>
+
+            </div>
+          </fieldset>
+
+          <span class="slds-button" onclick={toggleCollapse} if:false={isCollapsed}>
+            {labelsArr.hideoptions}
+            <lightning-icon icon-name="utility:up" alternative-text="Hide Options"></lightning-icon>
+          </span>
+          <span class="slds-button" onclick={toggleCollapse} if:true={isCollapsed}>
+            {labelsArr.showoptions}
+            <lightning-icon icon-name="utility:down" alternative-text="Show Options"></lightning-icon>
+          </span>
+
+        </div>
+
+        <template if:true={showLinkContract}>
+          <div class="slds-col slds-grid slds-grid_align-center slds-m-top_x-large">
+            <!--<div class="stepper-list">-->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_8-of-12">
+              <div class="slds-clearfix slds-p-bottom_small slds-border_bottom borderDiv">
+                <span>
+                  <h1 class="headerh1">{linkContractHeading}</h1>
+                </span>
+              </div>
+
+              <div if:false={isLinkContractSuccess}>
+                <div class="slds-theme_default slds-p-vertical_small">
+                  <label class="slds-form-element__label slds-m-bottom_large slds-m-top_small enterYourInfo"
+                    for="effectivedate">{labelsArr.register_your_info}</label>
+                  <div class="slds-form-element">
+                    <template if:true={contractNumberHelpText} class="slds-is-relative">
+                      <lightning-helptext content={contractNumberHelpText} style="color: black"></lightning-helptext>
+                    </template>
+                    <lightning-input type="text" variant={contractVariant} required="true"
+                      class="linkcontractinput checkContractValue" value={contractNumber}
+                      name={labelsArr.contract_number_label} label={labelsArr.contract_number_label}
+                      placeholder={contract_number_label_placeholder} onchange={itemsChange} style="color:black;">
+                    </lightning-input>
+                  </div>
+
+                  <div class="slds-form-element">
+                    <template if:true={serialNumberHelpText} class="slds-is-relative">
+                      <lightning-helptext content={serialNumberHelpText} style="color: black">
+                      </lightning-helptext>
+                    </template>
+                    <lightning-input type="text" variant={serialVariant} required="true"
+                      class="linkcontractinput checkSerialValue" value={serialNumber}
+                      name={labelsArr.serial_number_label} label={labelsArr.serial_number_label}
+                      placeholder={serial_number_label_placeholder} onchange={itemsChange} style="color:black;">
+                    </lightning-input>
+                  </div>
+
+                  <div class="slds-form-element">
+                    <label class="slds-form-element__label" for="effectivedate" style="color:black;">
+                      {labelsArr.effective_date}</label>
+
+                    <c-gc-_-c-a-_-year-Month-Picker start-year={startYear} end-year={endYear}>
+                    </c-gc-_-c-a-_-year-Month-Picker>
+                  </div>
+
+                  <div class="slds-grid slds-grid_align-end slds-wrap">
+                    <div
+                      class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-text-align_right">
+                      <lightning-button variant="brand" label={labelsArr.submitButtonLabel}
+                        title={labelsArr.submitButtonLabel} onclick={handleSubmit}>
+                      </lightning-button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!--Show After Link Contract START-->
+              <template if:true={isLinkContractSuccess} class="slds-is-relative">
+                <div class="slds-m-top_xx-large">
+                  <h2 class="slds-text-heading_medium">{labelsArr.contract_link_success}</h2>
+
+                  <div class="slds-p-vertical_medium">
+                    <lightning-formatted-rich-text value={labelsArr.contract_link_success_copy}>
+                    </lightning-formatted-rich-text>
+                  </div>
+
+                  <div class="slds-grid slds-grid_align-end slds-wrap">
+                    <div
+                      class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-text-align_right">
+                      <a onclick={showContractsList} href="" role="button" variant="brand"
+                        class="slds-button slds-button_brand large slds-m-top_x-large">
+                        {labelsArr.show_contracts_button}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </template>
+              <!--Show After Link Contract END-->
+              <!--</div>-->
+            </div>
+          </div>
+
+          <template if:true={isSpinner} class="slds-is-relative">
+            <lightning-spinner alternative-text="Loading" size="medium" style="z-index: 1"></lightning-spinner>
+          </template>
+        </template>
+
+        <!-- START: Manage Cat Credits Section -->
+        <template if:true={showCatCreditsSection}>
+            <div class="slds-col slds-grid slds-grid_align-center slds-m-top_x-large">
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_8-of-12" style="width: 100%;">
+                <c-g-c-_-c-p-_-cat-credits-_-link-cat-credits></c-g-c-_-c-p-_-cat-credits-_-link-cat-credits>
+              </div>
+            </div>
+        </template>
+        <!-- END: Manage Cat Credits Section -->
+
+        <!-- Manage a CAT Card info-->
+        <template if:true={showLinkCatCard}>
+          <div class="slds-col slds-grid slds-grid_align-center slds-m-top_x-large">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_8-of-12">
+              <c-gc-_-c-a-_-link-cat-card></c-gc-_-c-a-_-link-cat-card>
+            </div>
+          </div>
+        </template>
+
+
+        <!-- Manage a CAT Vantage rewards info-->
+        <template if:true={showManageCatVanatge}>
+          <div class="slds-col slds-grid slds-grid_align-center slds-m-top_x-large">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_8-of-12">
+              <c-gc-_-r-r-_-manage-cat-vantage></c-gc-_-r-r-_-manage-cat-vantage>
+            </div>
+          </div>
+
+
+
+        </template>
+        <!-- Enroll a CAT Vantage reward info-->
+        <template if:true={showApplyRewards}>
+          <div class="slds-col slds-grid slds-grid_align-center slds-m-top_x-large">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-12 slds-large-size_6-of-12">
+              <p>{labelsArr.Enroll_description}</p>
+              <br>
+              <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">
+                <b>{labelsArr.Enroll_BusinessInfo}</b>
+              </h2>
+              <br>
+              <div class="slds-form-element">
+                <lightning-input type="text" variant={contractVariant} required="true"
+                  class="linkcontractinput checkContractValue" value={BusinessName} disabled="true">
+                </lightning-input>
+                <lightning-input type="text" variant={serialVariant} required="true"
+                  class="linkcontractinput checkSerialValue" value={addressValue} disabled="true">
+                </lightning-input>
+                <lightning-input type="text" variant={serialVariant} required="true"
+                  class="linkcontractinput checkSerialValue" value={cityNameValue} disabled="true">
+                </lightning-input>
+                <lightning-input type="text" variant={serialVariant} required="true"
+                  class="linkcontractinput checkSerialValue" value={StateName} disabled="true">
+                </lightning-input>
+                <lightning-input type="text" variant={serialVariant} required="true"
+                  class="linkcontractinput checkSerialValue" value={postalCode} disabled="true">
+                </lightning-input>
+                <lightning-input type="text" variant={serialVariant} required="true"
+                  class="linkcontractinput checkSerialValue" value={ContryCode} disabled="true">
+                </lightning-input>
+
+              </div>
+              <div class="slds-float_right">
+                <lightning-button variant="brand-outline" label={labelsArr.Enroll_Cancel}
+                  title={labelsArr.Enroll_Cancel} onclick={EnrollCancel}>
+                </lightning-button> &nbsp;
+                <lightning-button variant="brand" label={labelsArr.Enroll_Button} title={labelsArr.Enroll_Button}
+                  onclick={EnrollSubmit}>
+                </lightning-button>
+              </div>
+            </div>
+          </div>
+          <template if:true={isSpinner}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+          </template>
+        </template>
+
+
+
+        <template if:true={showError}>
+          <div class="slds-col slds-grid slds-grid_align-center slds-m-top_x-large">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-large-size_8-of-12">
+              <span>
+                {labelsArr.error_text1}
+                <br>
+                <br>
+                {labelsArr.error_text2}
+                <div class="rr-points-list">
+                  <span class="rr-large-number">1</span>
+                  <span class="rr-number-text">{labelsArr.error_point1} <a href={labelsArr.partsLink} target="_blank"
+                      style="color: #1991eb">{labelsArr.parts_cat_com}</a> {labelsArr.error_point1_2}</span>
+                </div>
+
+                <div class="rr-points-list">
+                  <span class="rr-large-number">2</span>
+                  <span class="rr-number-text">{labelsArr.error_point2}</span>
+                </div>
+
+                <div class="rr-points-list">
+                  <span class="rr-large-number">3</span>
+                  <span class="rr-number-text">{labelsArr.error_point3} <a href={labelsArr.partsLink} target="_blank"
+                      style="color: #1991eb">{labelsArr.parts_cat_com}</a>!</span>
+                </div>
+
+              </span>
+            </div>
+          </div>
+        </template>
+
+
+        <!--US 10508 policy/T&C pop up start -->
+        <div class="Modal" style="height: 640px;" if:true={showModal}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open"> 
+             <div class="slds-modal__container"> 
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">                             
+                      <div class="slds-p-vertical_medium">
+                        <lightning-formatted-rich-text value={labelsArr.modalDesc}>
+                        </lightning-formatted-rich-text>
+                      </div>
+                    </div> 
+                  <footer class="slds-modal__footer" style="display: flex;justify-content: flex-end;"> 
+                      <div >
+                      <lightning-button onclick={cancelModal} label={labelsArr.disagreebutton} style="padding-right: 10px;"></lightning-button>
+                      </div>
+                      <lightning-button onclick={confirmModal} variant="brand" label={labelsArr.agreebutton} class="my-button " ></lightning-button>
+                    </footer> 
+                </div> 
+                </section>
+                </div>
+        <!--US 10508 policy/T&C pop up end-->
+
+      </div>
+    </div>
+  <!--</form>-->
+</template>

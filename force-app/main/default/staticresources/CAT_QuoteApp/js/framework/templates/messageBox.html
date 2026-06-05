@@ -1,0 +1,34 @@
+<!-- Message box new -->
+<div class="modal show" id="myModal" tabindex="0" role="dialog"
+				aria-labelledby="myModalLabel" aria-hidden="true" style="top:0%;">
+		<div class="modal-dialog modal-sm modal-vertical-centered warningMsg">
+			<div class="modal-content bg-black">
+				<div class="modal-body errormessage">
+					<h5 id="mtitle" class="text-center yellow fontWeigthNormal fontSize15"><%- message %>
+					<a id="catfinancialurl" target="_blank" href='<%- catfinancialurl %>' ><%- urltext %></a>
+					<span style="white-space: pre-line;"><%- finalquotealert %></span>
+					</h5>
+				</div>
+				<%
+				if (options != null && options.buttons) {
+				var grid_no = 12/(options.buttons.length);
+				var border_right;
+					for (var i = 0; i < options.buttons.length; i++) {
+						var button = options.buttons[i];
+						if(options.buttons.length>1){
+						border_right = i != (options.buttons.length-1) ? 'brr':'';
+						}
+
+				%>
+				<div
+					class="option col-xs-<%- grid_no%> col-sm-<%- grid_no%> modal-footer row-fluid bg-black ptm pbm mtn <%- border_right%> modal-separator">
+					<div class="white option" data-dismiss="modal" id="<%- button.code%>"><%- button.text%></div>
+				</div>
+				<%
+					}
+				}
+			%>
+			</div>
+	</div>
+</div>
+<!-- Message box new -->

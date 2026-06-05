@@ -1,0 +1,47 @@
+/**
+ * @author  dbacher, salesforce.com
+ * @date    7/19/18
+ * @group    
+ *
+ * @description
+ *
+ * @log
+ * -----------------------------------------------------------------------------
+ * Date        Developer        Description
+ * -----------------------------------------------------------------------------
+ * 7/19/18     dbacher          
+ */
+
+.THIS .tileContent {
+	position: relative;
+}
+
+@media only screen and (max-width: 47em) {
+	.THIS .tileContent::before{
+		content: '';
+		position: absolute;
+		top: 0px;
+		bottom: 20px;
+		right: 0;
+		height: 1px;
+		width: 100%;
+		background-color: #cccccc;
+	}
+
+	.THIS .tileContent {
+		position: relative;
+    padding: 30px 0.75rem;
+	}
+}
+
+@media only screen and (min-width: 48em) {
+	.THIS .tileContent:not(:last-child)::before{
+		content: '';
+		position: absolute;
+		top: 20px;
+		bottom: 20px;
+		right: 0;
+		width: 1px;
+		background-color: #cccccc;
+	}
+}

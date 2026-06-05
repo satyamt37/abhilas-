@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loyalty_Account_Inactive_Reason_Rule_2</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(RecordType.DeveloperName = &apos;Loyalty_Account_Type&apos;, ISPICKVAL( RR_Loyalty_Account_Status__c , &quot;Active&quot;), TEXT( RR_Loyalty_Account_Inactive_Reason__c) &lt;&gt; null)</errorConditionFormula>
+    <errorMessage>Loyalty Account Inactive Reason should be blank when Loyalty Account is Active.</errorMessage>
+</ValidationRule>

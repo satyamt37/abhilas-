@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SoCo_Unison_Active_Accounts</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CCAN__c</columns>
+    <columns>SOURCE__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Total_Active_Assets__c</columns>
+    <columns>Cust_Number_of_Contracts__c</columns>
+    <columns>Account_Oldest_Reportable_Open_Billable__c</columns>
+    <columns>Account_Ship_To_Country__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>CL_CLC_OU,PE_CISPSA_OU,AR_CFSA_OU,CL_CLO_OU</value>
+    </filters>
+    <filters>
+        <field>Total_Active_Assets__c</field>
+        <operation>notEqual</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Cust_Number_of_Contracts__c</field>
+        <operation>notEqual</operation>
+        <value>0</value>
+    </filters>
+    <label>SoCo Unison Active Accounts</label>
+    <sharedTo>
+        <group>SouthernCone</group>
+    </sharedTo>
+</ListView>

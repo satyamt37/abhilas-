@@ -1,0 +1,181 @@
+<template>
+    <div class="slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-box slds-m-top_large">
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+            <p><lightning-formatted-number value={rewardsBalValue}
+                        class="rewardsFieldValue"
+                        format-style="currency"
+                        currency-code={currencyIsocodeValue}
+                        currency-display-as="code">
+            </lightning-formatted-number></p>
+            <lightning-formatted-text class="rewardsFieldLabel" value={rewards_lable.rewards_balance}></lightning-formatted-text>
+        </div>
+    </div>
+    <div>
+      <lightning-formatted-number value={}
+          class="slds-text-heading_small"
+          format-style="integer">
+      </lightning-formatted-number>
+  </div>
+
+      <div class="slds-grid slds-wrap">            
+        <div class="addon addon-before-shift slds-col slds-size_1-of-1 slds-medium-size_5-of-12">
+          <lightning-input
+          data-entry
+          type="text"
+          variant={redeemVariant}
+          required="true"
+          class="redeemrewardsinput checkRedeemAmount slds-p-right_medium" 
+          value={redeemAmount}
+          name={rewards_lable.enter_redeem_amount_placeholder}
+          label={rewards_lable.enter_redeem_amount_placeholder}
+          placeholder={redeemPlaceholder}
+          onchange={itemsChange}
+          onfocus={onRedeemInputFocusIn}
+          onfocusout={onRedeemInputFocusout}
+          onkeypress={setKeyCode}
+          style="color:black;"
+          max-length="9"
+        ></lightning-input>
+        <p class="message-label slds-m-bottom_x-small">{mimAmtRequired}</p>
+        </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-12 slds-clearfix">
+                  <div class="redeemrewardsbtnDiv slds-float_right">
+                    <lightning-button
+                    variant="brand"
+                    class="redeemrewardsbtn slds-m-left_medium"
+                    label={rewards_lable.redeem_Btn_label}
+                    title={rewards_lable.redeem_Btn_label}
+                    onclick={handleRedeemSubmit}
+                  ></lightning-button>
+                </div>
+            </div>
+       </div>
+    </div>
+    
+    <!--Redemption Confirmation Pop Up Model-->
+    <template if:true={isRedemptionModalOpen}>
+      <template if:true={isAccContactEmailAdded}>
+ <!-- Modal/Popup Box LWC starts here -->
+ <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+  <div class="slds-modal__container">
+      <!-- Modal/Popup Box LWC header here -->
+      <header class="slds-modal__header">
+          <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeEditModal}>
+              <lightning-icon icon-name="utility:close"
+                  alternative-text="close"
+                  variant="inverse"
+                  size="small" ></lightning-icon>
+              <span class="slds-assistive-text">Close</span>
+          </button>
+         <b>
+             <h2 id="modal-heading-01" class="slds-text-heading_small slds-hyphenate">{rewards_lable.redemptionConfirmation}</h2>
+         </b> 
+      </header>
+      <!-- Modal/Popup Box LWC body starts here {redeemAmountPopUp}.00-->
+      <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+        <div class="slds-m-bottom_medium">
+          <div class="slds-p-around_small">
+            <div  class="slds-grid slds-wrap">
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view record-text-bold">
+               {rewards_lable.redemptionAmount}
+              </div>
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 margin-label-model record-text-view">
+                <lightning-formatted-number value={redeemAmountPopUp} format-style="currency" currency-code={currecny_code} currency-display-as="code"></lightning-formatted-number> 
+              </div>  
+              
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view record-text-bold">
+                {rewards_lable.rewardsEmail}
+              </div>
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                {email}
+              </div>  
+              
+  
+              </div>
+        </div>
+      
+        </div>
+        <template if:true={conformModelSpinner} class="slds-is-relative">
+          <lightning-spinner alternative-text="Loading" size="medium" class="conform-redeem-reward-model" style="z-index:1;"></lightning-spinner>
+      </template>
+      </div>
+
+      
+      <footer class="slds-modal__footer">
+      
+          <lightning-button variant="brand-outline" 
+          name={rewards_lable.cancel_button}
+          label={rewards_lable.cancel_button}
+          title={rewards_lable.cancel_button}
+          onclick={closeEditModal} 
+          ></lightning-button>
+
+          <lightning-button variant="brand"
+          name={rewards_lable.confirm_button}
+          label={rewards_lable.confirm_button}
+          title={rewards_lable.confirm_button}
+          onclick={updateRewardBalance}
+          class="slds-m-left_medium"
+          ></lightning-button>
+
+          
+        </footer>
+    </div>
+  </section>
+     <div class="slds-backdrop slds-backdrop_open"></div>
+      </template>
+      <template if:false={isAccContactEmailAdded}>
+ <!-- Modal/Popup Box LWC starts here -->
+ <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+  <div class="slds-modal__container">
+      <!-- Modal/Popup Box LWC header here -->
+      <header class="slds-modal__header">
+          <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeEditModal}>
+              <lightning-icon icon-name="utility:close"
+                  alternative-text="close"
+                  variant="inverse"
+                  size="small" ></lightning-icon>
+              <span class="slds-assistive-text">Close</span>
+          </button>
+         <b>
+             <h2 id="modal-heading-02" class="slds-text-heading_small slds-hyphenate">{rewards_lable.catPrepaidCredits}</h2>
+         </b> 
+      </header>
+      <!-- Modal/Popup Box LWC body starts here {redeemAmountPopUp}.00-->
+      <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+        <div class="slds-m-bottom_medium">
+          <div class="slds-p-around_small">
+            <div  class="slds-grid slds-wrap">
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 record-text-view">
+                {rewards_lable.contactEmailBlankPopupMessage}
+              </div>
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 record-text-view">
+              </br>
+              {rewards_lable.contactEmailBlankPopupNote} {currecny_code} {rewards_lable.rewardsFixedAmount}.
+              </div>
+              <!-- <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 margin-label-model record-text-view">
+                <lightning-formatted-number value={redeemAmountPopUp} format-style="currency" currency-code={currecny_code} currency-display-as="code"></lightning-formatted-number> 
+              </div>  
+            -->
+              </div>
+        </div>
+      
+        </div>
+
+      </div>
+
+      
+      <footer class="slds-modal__footer">   
+        </footer>
+    </div>
+  </section>
+     <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+     
+  </template>
+
+      <template if:true={isSpinner} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+    </template>
+</template>

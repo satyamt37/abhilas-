@@ -1,0 +1,134 @@
+<aura:component access="global">
+	<aura:attribute name="ocaRegistration" type="Online_Credit_Application__c"/>
+	<aura:attribute name="ocaBankRef1" type="Online_Credit_Application_Bank_Reference__c" default="{ 'sobjectType': 'Online_Credit_Application_Bank_Reference__c' }" />
+	<aura:attribute name="ocaBankRef2" type="Online_Credit_Application_Bank_Reference__c" default="{ 'sobjectType': 'Online_Credit_Application_Bank_Reference__c' }" />
+	<aura:attribute name="formSettings" type="Object"/>
+	<aura:attribute name="SectionIndex" type="Integer"/>
+
+	<aura:registerEvent name="saveAndExit" type="c:GC_CC_Progress_Stepper_Events"/>
+	<aura:registerEvent name="nextSection" type="c:GC_CC_Progress_Stepper_Events"/>
+
+	<h2 class="slds-text-heading_medium">
+		{!$Label.c.GC_OCA_References_Title}
+	</h2>
+	<p class="sub-summary">
+		<lightning:formattedRichText value="{!$Label.c.GC_OCA_References_Summary}"/>
+	</p>
+
+	<aura:if isTrue="{!equals(v.formSettings.Display_Primary_Bank_Deposit_Section__c,true)}">
+		<h3 class="sub-section">
+			{!$Label.c.GC_OCA_References_Section_1_title}
+		</h3>
+		<div class="sub-body">
+			<aura:if isTrue="{!equals(v.formSettings.Primary_Bank_Deposit_Info_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Primary_Bank_Deposit_Info_Required__c}" name="facilityName"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Facility_Name}"
+				                 value="{!v.ocaBankRef1.Bank_Name__c}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Primary_Bank_Deposit_Contact_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Primary_Bank_Deposit_Contact_Required__c}" name="contactName"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Contact_Name}"
+				                 value="{!v.ocaBankRef1.Contact_First_Name__c}"/>
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Primary_Bank_Deposit_Contact_Required__c}" name="contactName"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Contact_Last_Name}"
+				                 value="{!v.ocaBankRef1.Contact_Last_Name__c}"/>
+
+			</aura:if>
+            <!--- san add for Other countries -->
+			<aura:if isTrue="{!equals(v.formSettings.Second_Last_Name_Display__c,true)}">
+			<lightning:input aura:id="ocaRegistration" required="{!v.formSettings.Second_Last_Name_Required__c}"
+			                 name="SecondLastName" label="{!$Label.c.GC_OCA_Field_Label_Second_Last_Name}"
+			                 value="{!v.ocaBankRef1.Second_Last_Name__c}"/>
+				</aura:if>
+                           
+         <!--- san end for Other countries -->
+			<aura:if isTrue="{!equals(v.formSettings.Primary_Bank_Deposit_Account_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Primary_Bank_Deposit_Account_Required__c}" name="accountNumber"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Account_Number}"
+				                 value="{!v.ocaBankRef1.Account_Number__c}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Primary_Bank_Deposit_Phone_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Primary_Bank_Deposit_Phone_Required__c}" name="phoneNumber"
+				                 type="tel"
+				                 messageWhenPatternMismatch="{!$Label.c.GC_OCA_Field_Label_Phone_Validation_PatternMismatch}"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Phone}"
+				                 value="{!v.ocaBankRef1.Contact_Number__c}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Primary_Bank_Deposit_Avg_Bal_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Primary_Bank_Deposit_Avg_Bal_Required__c}" name="averageBalance"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Average_Balance}" min="0" type="number"
+				                 formatter="currency" value="{!v.ocaBankRef1.Average_Balance__c}"/>
+			</aura:if>
+		</div>
+	</aura:if>
+
+	<aura:if isTrue="{!equals(v.formSettings.Display_Prm_Bank_Credit_Facility_Section__c,true)}">
+		<h3 class="sub-section">
+			{!$Label.c.GC_OCA_References_Section_2_title}
+		</h3>
+		<div class="sub-body">
+			<aura:if isTrue="{!equals(v.formSettings.Primary_Bank_Credit_Info_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration" required="{!v.formSettings.Primary_Bank_Credit_Info_Required__c}"
+				                 name="facilityName" label="{!$Label.c.GC_OCA_Field_Label_Facility_Name}"
+				                 value="{!v.ocaBankRef2.Bank_Name__c}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Primary_Bank_Credit_Contact_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Primary_Bank_Credit_Contact_Required__c}" name="contactName"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Contact_Name}"
+				                 value="{!v.ocaBankRef2.Contact_First_Name__c}"/>
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Primary_Bank_Credit_Contact_Required__c}" name="contactName"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Contact_Last_Name}"
+				                 value="{!v.ocaBankRef2.Contact_Last_Name__c}"/>
+			</aura:if>
+            <!--- san add for Other countries -->
+			<aura:if isTrue="{!equals(v.formSettings.Second_Last_Name_Display__c,true)}">
+			<lightning:input aura:id="ocaRegistration" required="{!v.formSettings.Second_Last_Name_Required__c}"
+			                 name="SecondLastName" label="{!$Label.c.GC_OCA_Field_Label_Second_Last_Name}"
+			                 value="{!v.ocaBankRef2.Second_Last_Name__c}"/>
+				</aura:if>
+                           
+         <!--- san end for Other countries -->
+			<aura:if isTrue="{!equals(v.formSettings.Primary_Bank_Credit_Account_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Primary_Bank_Credit_Account_Required__c}" name="accountNumber"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Account_Number}"
+				                 value="{!v.ocaBankRef2.Account_Number__c}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Primary_Bank_Credit_Phone_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Primary_Bank_Credit_Phone_Required__c}" name="phoneNumber"
+				                 type="tel"
+				                 messageWhenPatternMismatch="{!$Label.c.GC_OCA_Field_Label_Phone_Validation_PatternMismatch}"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Phone}"
+				                 value="{!v.ocaBankRef2.Contact_Number__c}"/>
+			</aura:if>
+			<aura:if isTrue="{!equals(v.formSettings.Primary_Bank_Credit_Avg_Bal_Display__c,true)}">
+				<lightning:input aura:id="ocaRegistration"
+				                 required="{!v.formSettings.Primary_Bank_Credit_Avg_Bal_Required__c}" name="averageBalance"
+				                 label="{!$Label.c.GC_OCA_Field_Label_Average_Balance}" min="0" type="number"
+				                 formatter="currency" value="{!v.ocaBankRef2.Average_Balance__c}"/>
+			</aura:if>
+		</div>
+	</aura:if>
+
+	<hr/>
+
+	<div class="slds-grid slds-wrap slds-footer-wrap">
+		<div class="slds-col slds-size_1-of-2">
+			<lightning:button label="{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}" onclick="{!c.saveAndExit}"
+			                  class="slds-m-top_medium"/>
+		</div>
+		<div class="slds-col slds-size_1-of-2 slds-text-align_right">
+			<lightning:button label="{!$Label.c.GC_OCA_Button_Label_Next_Section}" onclick="{!c.nextSection}"
+			                  variant="brand" class="slds-m-top_medium"/>
+		</div>
+	</div>
+</aura:component>

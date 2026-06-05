@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Access_Flow_Running</fullName>
+    <active>false</active>
+    <errorConditionFormula>AND(
+OR(
+ISCHANGED(Requested_Access_Expiration_Date_Time__c),
+ISCHANGED(Requested_Access_Start_Date_Time__c),
+ISCHANGED(Requested_Access_Profile_ID__c),
+ISCHANGED(Previous_Access_Profile_ID__c)),
+Access_Flow_Running__c=TRUE)</errorConditionFormula>
+    <errorMessage>Access Request fields cannot be changed while approved access flow is running. See Requested Access Expiration Date/Time for the next available time for scheduling access requests.</errorMessage>
+</ValidationRule>

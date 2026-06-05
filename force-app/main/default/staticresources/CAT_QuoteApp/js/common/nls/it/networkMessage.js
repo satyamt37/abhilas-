@@ -1,0 +1,1 @@
+define({checkInternetMsg:"Connessione rete inesistente. Collegarsi a internet per usare questa applicazione.",accessTknInvalidMsg:"Il token di accesso non é valido",msgNetworkConnectivity:"Connessione rete inesistente. Collegarsi a internet per usare questa applicazione",loginUrlMsg:"Login non andata a buon fine. Contattare il rappresentante locale Cat Financial"});

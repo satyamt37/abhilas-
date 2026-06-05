@@ -1,0 +1,49 @@
+<!-- sldsValidatorIgnore
+- @author  CAT FI Perficient
+- @date    25 JUNE 2024
+- @area    Customer Portal View
+- @group 
+-
+- @description
+- This Component is used for Cat Credits details View on Cat Credits Detail Page
+-
+- @log
+- =======================================================================================
+- Date             Developer                               Description       
+- =======================================================================================
+- 25 JUNE 2024     CAT FI Perficient(Sakshi Sayre)         Initial Creation 
+-->
+<template>
+    <template if:true={isLoaded}>
+        <c-gc_-c-a_-page-header title={pageTitle} show-button="false"></c-gc_-c-a_-page-header>
+
+        <div class="slds-m-top_medium">
+            <h4>
+                <lightning-formatted-text class="accName" value={subHeader}></lightning-formatted-text>
+                <!-- <template if:false={loadNAPage}>
+                    &nbsp;-&nbsp;
+                </template>
+                <lightning-formatted-text class="accName" value={accNumber}> </lightning-formatted-text> -->
+            </h4>
+        </div>
+        <!-- Cat Credits page: Cat Credit Balance and Find Dealer box -->
+        <c-gc-_-c-p-_-cat-credits-balance
+            cat-credits-balance={catCreditsBalance}
+            currency-iso-code={currencyIsoCode}
+            is-n-a-page={loadNAPage}
+        ></c-gc-_-c-p-_-cat-credits-balance>
+        <!-- Cat Credits Datatable -->
+        <c-gc-_-c-p-_-prepaid-cat-credits
+            account-id = {accountId}
+            cat-credits-balance={catCreditsBalanceValue}
+            currency-iso-code={currencyIsoCodeValue}
+            acc-number={accNumber}
+            is-n-a-page={loadNAPage}
+            user-portal-country={country}>
+        </c-gc-_-c-p-_-prepaid-cat-credits>
+
+    </template>
+    <template if:false={isLoaded} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+    </template>
+</template>

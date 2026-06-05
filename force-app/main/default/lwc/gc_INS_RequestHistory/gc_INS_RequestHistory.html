@@ -1,0 +1,17 @@
+<template>
+  <div class="container">
+      <div class="full-width-header">
+          <div class="headerwidth">
+              <img src={iconUrl} style="width:35px;" /> &nbsp;Request History
+          </div>
+      </div>
+      <div class="initspace">
+        <c-gc-_-data-table-generic 
+        accdata={data} search={searchPlaceholderLabel} load-spinners={loadSpinners} column-list={columns} is-search={isSearch} emptymessage={emptymessage} is-big-header-required={setFlag} is-page-size-visible={pageSizeVisibleInDataTable} is-pegination-visible={peginationVisibleInDataTable} oninsurancerowaction={handleRowClick}></c-gc-_-data-table-generic>
+
+      </div>
+      <template if:false={isLoaded} class="slds-is-relative">
+          <lightning-spinner alternative-text="Loading" size="medium" style="z-index: 1"></lightning-spinner>
+      </template>
+  </div>
+</template>

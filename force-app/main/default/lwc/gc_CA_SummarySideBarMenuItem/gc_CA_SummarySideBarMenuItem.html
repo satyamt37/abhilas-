@@ -1,0 +1,16 @@
+<template>
+    <div tabindex="0" class={menuItemContainerClasses} onclick={navigateToMenuPage} onkeypress={keySelectMenu} lwc:if={isDesktop} id={menuItem.menuApiName}>
+        <div class={labelContainerClasses}>
+            <label class={labelClasses}>
+                {menuItem.menuLabel}
+            </label>
+        </div>
+    </div>
+
+    <div class="relative" lwc:if={showNewFeatureModal}>
+        <div class="newFeatureModal">
+            <c-gc-_-c-a-_-new-feature-modal modal-api-name="viewFullAccountNumbersInfo" onmodalrendered={handleModalRendered}>
+            </c-gc-_-c-a-_-new-feature-modal>
+        </div>
+    </div>
+</template>

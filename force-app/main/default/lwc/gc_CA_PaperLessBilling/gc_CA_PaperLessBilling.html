@@ -1,0 +1,143 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    27 FEB 2025
+ - @group 
+ -
+ - @description
+ -This component is used on the cat card page under the statement tab.
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ -  27 FEB 2025     CAT FI Perficient(Sanfiya Begum)          Initial Creation(US-61167)
+ -->
+<template>
+    <!--paperless modal starts-->
+    <div class="slds-box slds-m-bottom_medium slds-m-top_small">
+      <div class="container">
+        <template if:false={afterEnroll}>
+        <h4>
+          <lightning-formatted-text
+            class="accNameClass"
+            value={customlables.PaperLess_Header}
+          >
+          </lightning-formatted-text>
+        </h4>
+        <br />
+        <div class="container2">
+          <p class="text-box">
+            {customlables.Paperless_Content1}<br/>
+            {customlables.Paperless_Content2}
+          </p>
+          <lightning-button
+            class = "actionbutton slds-float_right"
+            variant="brand"
+            name={customlables.Enroll_Header}
+            label={customlables.Enroll_Header}
+            title={customlables.Enroll_Header}
+            onclick={EnrollOpenModelPopUp}
+          >
+          </lightning-button>
+        </div>
+        <!-- <br /> -->
+        <p style="font-style: italic;margin-top:30px;">
+            {customlables.Paperless_AlreadyEnrolled} <b><a onclick={contactuspage}>{customlables.Contact_Us}</a></b>&nbsp;{customlables.Paperless_Question}</p>
+        </p>
+    </template>
+    <template if:true={afterEnroll}>
+        <h4>
+            <lightning-formatted-text
+              class="accNameClass"
+              value={customlables.Paperless_AfterEnrollStatusMsg}
+            >
+            </lightning-formatted-text>
+          </h4>
+          <br />
+          <p>
+          {customlables.Paperless_AFterEnrollConfirmationMsg}
+          <br/>
+          <br />
+         </p>
+          <p style="font-style: italic;">
+           {customlables.Paperless_HaveQuestion}  <b><a href="" onclick={contactuspage}>{customlables.Contact_Us} </a></b>{customlables.Paperless_Unenroll}
+          </p>
+    </template>
+      </div>
+    </div>
+    <!--paperless modal ends-->
+    <!--enroll popup starts-->
+    <template if:true={openModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_small">
+           <div class="slds-modal__container">
+               <!-- Modal/Popup Box LWC header here -->
+               <header class="slds-modal__header trans-info-model-header">
+                       <h2 style="font-size: 20px;font-weight: bold;padding-top:10px;padding-bottom:10px;"
+                       id="modal-heading-01" class="slds-text-heading_small slds-hyphenate close-trans-info-model-heading">{customlables.PaperlessBilling_Header}</h2>
+               </header>
+    
+               <!-- Modal/Popup Box LWC body starts here -->
+               <div class="slds-modal__content" id="modal-content-id-1">   
+                   <div class="slds-align_absolute-center">
+                    <div style ='padding-left:40px;padding-top:30px;padding-bottom:30px;padding-right:20px '> 
+                    <p style=font-weight:bold;>{customlables.Paperless_SignupContent}</p>
+                    <!-- <br/>
+                    <br />  -->
+                  <div  class="checkboxC"> 
+                            
+                     <lightning-input id="customCheckbox"
+                        type="checkbox"  value={customlables.Paperless_EnrollBilling} onchange={isCheckBoxClicked}  class="custom-checkbox"></lightning-input>
+                        <label for="customCheckbox" class="checkbox-label">{customlables.Paperless_EnrollBilling}</label>
+                  </div> 
+                    <!-- <br> -->
+                    <p ><b>{customlables.Paperless_TermsAndConditionsHeading}</b></p>
+                    <br>
+                    <!-- <br> -->
+                     <div style="font-style: italic;">
+                    {customlables.PaperLess_ConditionMsg} <b><a href=""  onclick={mangeNotificationpage}>{customlables.ManageNotifications} </a></b>{customlables.PaperLess_ConditionMsg2}
+                    <br>
+                    <br>
+                    {customlables.PaperLess_ConditionMsg3}                   
+                    <br>
+                    <br>
+                    {customlables.PaperLess_ConditionMsg4}<b> <a href="" onclick={contactuspage}>{customlables.Contact_Us} </a></b>{customlables.PaperLess_ConditionMsg5}
+                    <br>
+                    <br>
+                  </div>
+                    </div>
+               </div>
+                 
+                <template if:false={isLoaded} class="slds-is-relative">
+                  <lightning-spinner
+                    alternative-text="Loading"
+                    size="medium"
+                    style="z-index:1;">
+                  </lightning-spinner>
+                </template>
+               </div>
+    
+               <footer class="slds-modal__footer">
+                <div class="slds-float_right">
+                    <lightning-button  name={customlables.CancelLabel} label={customlables.CancelLabel} title={customlables.CancelLabel} onclick={CancelBtn}>
+                    </lightning-button>&nbsp;&nbsp;&nbsp;
+                    <lightning-button variant ="brand" name={customlables.SubmitLabel} label={customlables.SubmitLabel} title={customlables.SubmitLabel} onclick={SubmitBtn}
+                    disabled={SubmitBtnDisable}>
+                    </lightning-button>
+                </div>
+               </footer>
+    
+           </div>
+        </section>
+    
+           <div class="slds-backdrop slds-backdrop_open"></div>
+      </template>
+    <!--enroll popup ends-->
+    <!--spinner code starts here-->
+    <template if:false={isLoaded} class="slds-is-relative">
+      <lightning-spinner
+        alternative-text="Loading"
+        size="medium"
+        style="z-index:1;">
+      </lightning-spinner>
+    </template>
+    <!--spinner code ends here-->
+  </template>

@@ -1,0 +1,88 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_OCAAdditionalOwnerFormController">
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:handler name="nextSection" event="c:GC_CC_Progress_Stepper_Events" action="{!c.nextSection}" />
+    <aura:handler name="saveAndExit" event="c:GC_CC_Progress_Stepper_Events" action="{!c.saveAndExit}" />
+    <aura:handler name="jumpToSection" event="c:GC_CC_Progress_Stepper_Events" action="{!c.jumpToSection}" />
+
+    <aura:attribute name="progressTitle" type="String"/>
+    <aura:attribute name="progressStepper" type="List" default="[]"/>
+    <aura:attribute name="progressPercentage" type="Integer" default="0"/>
+    <aura:attribute name="currentStep" type="String"/>
+    <aura:attribute name="currentIndex" type="Integer" default="0"/>
+    <aura:attribute name="totalSteps" type="Integer" default="0"/>
+    <aura:attribute name="userCanEditForm" type="Boolean" default="false"/>
+    <aura:attribute name="ocaOwnerName" type="String"/>
+    <aura:attribute name="countryList" type="List" default="[]"/>
+    <aura:attribute name="stateList" type="List" default="[]"/>
+    <aura:attribute name="formSettings" type="Object" />
+    <aura:attribute name="ownershipSettings" type="GC_Credit_Application_Ownership_Setting__mdt" />
+    <aura:attribute name="referenceSettings" type="GC_Credit_Application_References_Setting__mdt"/>
+    <aura:attribute name="savingForm" type="Boolean" default="false"/>
+    <aura:attribute name="ocaRegistration" type="Online_Credit_Application__c" default="{ 'sobjectType': 'Online_Credit_Application__c'}" />
+    <aura:attribute name="ownerContactInfo" type="Online_Credit_Application_Owner__c" default="{ 'sobjectType': 'Online_Credit_Application_Owner__c'}" />
+    <aura:attribute name="closeModal" type="Boolean" default="false"/>
+    <aura:attribute name="closeModalMsg" type="String" default="{!$Label.c.GC_OCA_Additional_Owner_Save_Exit_Modal_Message}"/>
+
+    <div>
+        <h1 class="title">
+			{!$Label.c.GC_OCA_Additional_Title}
+        </h1>
+
+        <c:GC_CC_Progress_Stepper
+                progressStatus=""
+                currentStep="{!v.currentStep}"
+                progressTitle="{!v.progressTitle}"
+                progressStepper="{!v.progressStepper}"
+                progressPercentage="{!v.progressPercentage}">
+
+            <aura:iteration items="{!v.progressStepper}" var="obj" indexVar="index">
+                <aura:if isTrue="{!and(equals(index, v.currentIndex), equals(obj.component, 'GC_OCA_Additional_Owner_Intro'))}">
+                    <c:GC_OCA_Additional_Owner_Intro userCanEditForm="{!v.userCanEditForm}"
+                                                     ocaRegistration="{!v.ocaRegistration}" ocaOwnerName="{!v.ocaOwnerName}"/>
+                </aura:if>
+
+                <aura:if isTrue="{!and(equals(index, v.currentIndex), equals(obj.component, 'GC_OCA_Additional_Owner_Owner_Detail'))}">
+                    <c:GC_OCA_Additional_Owner_Owner_Detail userCanEditForm="{!v.userCanEditForm}"
+                                                            ocaRegistration="{!v.ocaRegistration}"
+                                                            ownerContactInfo="{!v.ownerContactInfo}"
+                                                            formSettings="{!v.formSettings}"
+                                                            countryList="{!v.countryList}"/>
+                </aura:if>
+                <aura:if isTrue="{!and(equals(index, v.currentIndex), equals(obj.component, 'GC_OCA_Additional_Owner_Review'))}">
+                    <c:GC_OCA_Additional_Owner_Review formSettings="{!v.formSettings}"
+                                                      ocaRegistration="{!v.ocaRegistration}"/>
+                </aura:if>
+            </aura:iteration>
+
+            <aura:if isTrue="{!v.savingForm}">
+                <lightning:spinner alternativeText="Loading" size="x-large" />
+            </aura:if>
+
+        </c:GC_CC_Progress_Stepper>
+
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="{! 'slds-modal ' + if(v.closeModal, 'slds-fade-in-open','')}">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <p>
+                        {!v.closeModalMsg}
+                    </p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick="{!c.closeModal}">{!$Label.c.GC_OCA_Button_Label_Cancel}
+                    </button>
+                    <button class="slds-button slds-button_brand" onclick="{!c.saveModal}">
+                        {!$Label.c.GC_OCA_Button_Label_Save}
+                    </button>
+                </footer>
+            </div>
+        </section>
+        <div class="{! 'slds-backdrop ' + if(v.closeModal, 'slds-backdrop_open','')}"></div>
+
+    </div>
+
+</aura:component>

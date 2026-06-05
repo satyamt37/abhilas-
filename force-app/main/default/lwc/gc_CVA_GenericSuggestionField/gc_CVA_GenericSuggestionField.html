@@ -1,0 +1,38 @@
+<template>
+	<div class="slds-is-relative gc-cva-generic-suggestion-field" onclick={bypassClick}>
+		<lightning-input 
+			type={fieldType}
+			class={inputClass}
+			value={searchString} 
+			variant={labelVariant}
+			placeholder={placeholder} 
+			label={label}
+			onchange={scheduleSearch}
+			onkeydown={handleKeyDown}
+			is-loading={isLoading}
+			name={name}
+			read-only={hasResult}
+			required={isRequired}>
+		</lightning-input>
+
+		<template if:true={hasSuggestions}>
+			<div class="listbox-suggestions slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="option">
+				<ul class="query-suggest-list slds-listbox slds-listbox_vertical" role="presentation">
+					<template for:each={suggestions} for:item="sugg">
+						<li key={sugg.Id} role="presentation" class="query-suggest-item slds-listbox__item">
+							<div aura:id="query-suggestions" id={sugg.Id} data-id={sugg.Id}
+								class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small"
+								role="option" value={sugg} onclick={handleSuggestionClick}>
+								<span class="slds-media__body">
+									<template for:each={sugg.Lines} for:item="line">
+										<span key={line} class="slds-listbox__option-text slds-listbox__option-text_entity">{line}</span>
+									</template>
+								</span>
+							</div>
+						</li>
+					</template>
+				</ul>
+			</div>
+		</template>
+	</div>
+</template>

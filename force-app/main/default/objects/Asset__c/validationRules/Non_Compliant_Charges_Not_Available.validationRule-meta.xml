@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_Compliant_Charges_Not_Available</fullName>
+    <active>true</active>
+    <description>For non-comliant Asset, either Over Hour charges or Abusive charges should be applied. Else, notify user with error message.</description>
+    <errorConditionFormula>( Non_Compliant__c == TRUE || Non_Compliant_Adjusted_Invoice__c == TRUE ) &amp;&amp;
+( ISNULL(Overhour_Charges__c) || ISBLANK(Overhour_Charges__c) )&amp;&amp; (ISNULL(N_C_Repairs__c) || ISBLANK(N_C_Repairs__c)) &amp;&amp; ( ISNULL(Abuse_Charges__c) ||  ISBLANK(Abuse_Charges__c) )</errorConditionFormula>
+    <errorDisplayField>Non_Compliant__c</errorDisplayField>
+    <errorMessage>Over Hour charges,N.C. Repairs or Abuse charges should be greater than $0.00 to make it Non-compliant</errorMessage>
+</ValidationRule>

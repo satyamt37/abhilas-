@@ -1,0 +1,54 @@
+<template>
+  <!-- Screen to Display Quote Details -->
+  <template if:true={recordId}>
+    <template if:true={showQuoteDetailsScreen}>
+      <c-gc_-c-v-a_-staging-quote-details
+        record-id={recordId}
+        onnextscreen={handleNextButton}
+      ></c-gc_-c-v-a_-staging-quote-details>
+    </template>
+
+    <template if:true={showShipToAddressScreen}>
+      <c-gc_-c-v-a_-staging-shipto-address
+        record-id={recordId}
+        show-helios-error={showHeliosError}
+        onnextscreen={handleNextButton}
+        onupdatedata={handleUpdatedData}
+        onprevscreen={displayPrevScreen}
+      ></c-gc_-c-v-a_-staging-shipto-address>
+    </template>
+
+    <template if:true={showBillToAddressScreen}>
+      <c-gc_-c-v-a_-staging-billto-address
+        record-id={recordId}
+        onnextscreen={handleNextButton}
+        onprevscreen={displayPrevScreen}
+        onupdatedata={handleUpdatedData}
+      ></c-gc_-c-v-a_-staging-billto-address>
+    </template>
+
+    <template if:true={showInstallAtAddressScreen}>
+      <c-gc_-c-v-a_-staging-installto-address
+        record-id={recordId}
+        onnextscreen={handleNextButton}
+        onprevscreen={displayPrevScreen}
+      ></c-gc_-c-v-a_-staging-installto-address>
+    </template>
+
+    <template if:true={showCVADetailsScreen}>
+      <c-gc_-c-v-a_-staging-quote-details-screen
+        record-id={recordId}
+        onnextscreen={handleNextButton}
+        onprevscreen={displayPrevScreen}
+      ></c-gc_-c-v-a_-staging-quote-details-screen>
+    </template>
+
+    <template if:true={showPriceDetailsScreen}>
+      <c-gc_-c-v-a_-staging-price-details-screen
+        record-id={recordId}
+        onnextscreen={handleNextButton}
+        onprevscreen={displayPrevScreen}
+      ></c-gc_-c-v-a_-staging-price-details-screen>
+    </template>
+  </template>
+</template>

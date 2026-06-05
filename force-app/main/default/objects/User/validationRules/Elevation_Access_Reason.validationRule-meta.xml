@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Elevation_Access_Reason</fullName>
+    <active>false</active>
+    <description>Picklist Elevated Access Reason cannot be blank if the Role field has any specified roles.</description>
+    <errorConditionFormula>(OR(UserRole.Name = &apos;Asia Pacific&apos;,
+UserRole.Name = &apos;Caterpillar Financial&apos;,  
+UserRole.Name = &apos;Caterpillar Insurance&apos;,
+UserRole.Name = &apos;EAME&apos;,
+UserRole.Name = &apos;Latin America&apos;,
+UserRole.Name = &apos;North America&apos; ))
+&amp;&amp;( ISPICKVAL(Elevated_Access_Reason__c, &quot;&quot;))</errorConditionFormula>
+    <errorMessage>Elevated Access Reason should be selected for the selected Role</errorMessage>
+</ValidationRule>

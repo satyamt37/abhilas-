@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Book_Or_Master_Edit</fullName>
+    <active>false</active>
+    <description>Prevents the &apos;Rate Book&apos; and &apos;Master Policy&apos; fields from being updated once &apos;Status&apos; is set to &quot;Issued&quot;</description>
+    <errorConditionFormula>AND(
+NOT(ISPICKVAL(Status__c, &quot;DRAFT&quot;)),
+    OR(
+       ISCHANGED(Rate_Book__c),
+       ISCHANGED(Master_Policy__c)
+      )
+)</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>&apos;Rate Book&apos; &amp; &apos;Master Policy&apos; may not be changed after the policy is &quot;Issued&quot;</errorMessage>
+</ValidationRule>

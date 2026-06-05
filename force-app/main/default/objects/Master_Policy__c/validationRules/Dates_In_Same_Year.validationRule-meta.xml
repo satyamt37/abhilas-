@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dates_In_Same_Year</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+TEXT(YEAR(Effective_Date__c)) &lt;&gt;  TEXT(Year__c),
+TEXT(YEAR(Expiration_Date__c)) &lt;&gt; TEXT(Year__c)
+)</errorConditionFormula>
+    <errorDisplayField>Effective_Date__c</errorDisplayField>
+    <errorMessage>The dates for a Master Policy must be within the same year as the Policy.</errorMessage>
+</ValidationRule>

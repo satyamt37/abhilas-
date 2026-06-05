@@ -1,0 +1,25 @@
+<apex:component controller="GP_MenuController">
+    <apex:attribute name="contractObj" type="Contract_c__c" required="true" assignTo="{!contract}" description="contract obj"/>
+    
+    <apex:componentBody >
+    
+    <ul class="menuUL">
+    <apex:repeat value="{! ContractsMenu.subMenu}" var="mf">
+    
+    
+         <apex:outputPanel rendered="{! IF(contains( LOWER(LEFT(mf.link, FIND('?',mf.link)-1 )), LOWER(LEFT(currentPage, FIND('?',currentPage)-1 ))),true,false)}">
+         
+             <div id="margin1" class="activeMenuDiv">
+                 <li class="panel-body activeMenuLI "><a href="{! mf.link}" class="activeMenuA menuhover">{! mf.label}</a></li><br></br>
+             </div>
+         </apex:outputPanel>
+         <apex:outputPanel rendered="{! IF(contains( LOWER(LEFT(mf.link, FIND('?',mf.link)-1 )) , LOWER(LEFT(currentPage, FIND('?',currentPage)-1 ))) ,false,true)}">
+             <li class="panel-body menuLI "><a href="{! mf.link}" class="menuA menuhover">{! mf.label}</a></li><br></br>   
+        </apex:outputPanel>
+        
+    </apex:repeat>
+     
+    </ul>    
+    </apex:componentBody>
+      
+</apex:component>

@@ -1,0 +1,311 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes" description="GC_OCALandingGuest_CatCard" access="global" controller="GC_OCALandingController" >
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+    <aura:attribute name="buttonLabelNew" type="String" default="{!$Label.c.GC_OCA_Landing_Section4_Button1}"/>
+    <aura:attribute name="buttonLabel" type="String" default="Create Account"/>
+    <aura:attribute name="buttonURLLOGIN" type="String" default="{!$Label.c.GC_OCA_Landing_Section4_Button2}"/>
+    <aura:attribute name="backgroundImage" type="String" default="{!$Label.c.GC_OCA_Landing_Background_Image_URL}" />
+    <aura:html tag="style">
+       :root {
+           --backgroundImage: {!v.backgroundImage};
+       }
+   </aura:html>
+
+    <aura:attribute name="locale" type="String" access="private"/>
+
+    <aura:attribute name="B2C_loginURL" type="String" default=""/>
+    <aura:attribute name="B2C_registerURL" type="String" default=""/>
+    <!--  For Desktop Version - START -->   
+    <aura:if isTrue="{!$Browser.formFactor == 'DESKTOP'}">
+        <!-- Section 1 - START -->
+
+        <div class="slds-grid slds-grid_vertical" style="margin-top: -36px; padding-top: 0px !important">
+
+            <div class="slds-col">
+                <div class="CATImage">
+                    
+                   
+                    <div class="slds-text-heading_medium">
+                        <span class="CATcardonline">
+                            {!$Label.c.GC_OCA_Landing_Header}
+                        </span></div>
+                    <div>		
+                        <span class="Applyonline">	
+                            {!$Label.c.GC_OCA_Landing_Sub_Header}
+                        </span>
+                    </div>  
+                </div>
+            </div>
+        </div>
+        <!-- Section 1 - END -->	
+        
+        <div class="slds-grid slds-gutters">
+            <!-- Section 2 - START -->
+            <div class="slds-col slds-size_1-of-2" >
+                <div class="section2 slds-grid slds-grid_vertical">
+                    <div class="slds-col">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_1-of-8">
+                                <span class="section2header1">1</span>
+                            </div>
+                            <div class="slds-col slds-size_7-of-8 slds-p-top_large">
+                                <div class="header1line1">{!$Label.c.GC_OCA_Landing_Section_1_Header}</div>
+                                <div class="header1line2">{!$Label.c.GC_OCA_Landing_Section_1_Sub_Header}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-col">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_1-of-8">
+                                <span class="section2header2">2</span>
+                            </div>
+                            <div class="slds-col slds-size_7-of-8 slds-p-top_large">
+                                <div class="header2line1">{!$Label.c.GC_OCA_Landing_Section_2_Header}</div>
+                                <div class="header2line2">{!$Label.c.GC_OCA_Landing_Section_2_Sub_Header}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-col">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_1-of-8">
+                                <span class="section2header3">3</span>
+                            </div>
+                            <div class="slds-col slds-size_7-of-8 slds-p-top_large">
+                                <div class="header3line1">{!$Label.c.GC_OCA_Landing_Section_3_Header}</div>
+                                <div class="header3line2">{!$Label.c.GC_OCA_Landing_Section_3_Sub_Header}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                &nbsp;
+                <!-- Section 4 - START -->
+                <div class="slds-p-left_medium" >
+                    <div>
+                        {!$Label.c.GC_OCA_Landing_Footer_Message}
+                    </div>
+                </div>
+                <div>          
+                    <div class="slds-p-around_medium" >
+                        <div >
+                            <lightning:button class="slds-button_brand slds-m-right_xx-small buttoncolour" label="{!v.buttonLabelNew}"  onclick="{!c.openregister}"/>
+                            <lightning:button class="slds-button_neutral" label="{!v.buttonURLLOGIN}" onclick="{!c.openlogin}"/>
+                        </div>
+                    </div>
+                </div>
+                <!-- Section 4 - END -->
+            </div>
+            <!-- Section 2 - END -->
+            
+            <!-- Section 3 - START -->
+            <div class="slds-col slds-size_1-of-2">           
+                <div class="section3">
+                    <span class="partsservice"> {!$Label.c.GC_OCA_Landing_Section3_Header}
+                        <br/>{!$Label.c.GC_OCA_Landing_Section3_HeaderLine1}</span>
+                </div>
+                
+                <div class="section3header1">
+                <!--    <ul class="slds-list_dotted">
+                       <li><b>{!$Label.c.GC_OCA_Landing_Section3_Detail1_1}</b>&nbsp;{!$Label.c.GC_OCA_Landing_Section3_Detail1}</li>
+                        <li><b>{!$Label.c.GC_OCA_Landing_Section3_Detail2_1}</b>&nbsp;{!$Label.c.GC_OCA_Landing_Section3_Detail2}</li>
+                        <li><b>{!$Label.c.GC_OCA_Landing_Section3_Detail3_1}</b>&nbsp;{!$Label.c.GC_OCA_Landing_Section3_Detail3}</li>
+                    </ul>
+                     <div class="slds-p-top_x-small">
+                        {!$Label.c.GC_OCA_Landing_Section3_Detail4}<a target="_blank" href="https://mycatfinancial.com/s/apply?language=en_US"><span class="CATcard-com">mycatfinancial.com/apply</span></a>{!$Label.c.GC_OCA_Landing_Section3_Detail5}
+                    </div>
+                    <div class="slds-p-top_x-small">
+                    <ul class="slds-list_dotted">
+                        <li>{!$Label.c.GC_OCA_Landing_Section3_Detail6}</li>
+                        <li>{!$Label.c.GC_OCA_Landing_Section3_Detail7}</li>
+                    </ul>
+                    </div> -->
+                    <div class="slds-p-top_x-small">
+                     <!--   <b><u>{!$Label.c.GC_OCA_Landing_Section3_Detail8}</u></b><br/> -->
+                        {!$Label.c.GC_OCA_Landing_Section3_Detail1}
+                    </div>
+                    <div class="slds-p-top_x-small">
+                        <span class="section3header2 slds-p-top_x-small">{!$Label.c.GC_OCA_Landing_Section3_Detail2}</span>
+                    </div>
+                    <div class="slds-p-top_x-small">
+                        <ul class="slds-list_dotted">
+                           <li>{!$Label.c.GC_OCA_Landing_Section3_Detail3}</li>
+                            <li>{!$Label.c.GC_OCA_Landing_Section3_Detail4}</li>
+                            <li>{!$Label.c.GC_OCA_Landing_Section3_Detail5}</li>
+                            <li>{!$Label.c.GC_OCA_Landing_Section3_Detail6}</li>
+                            <li>{!$Label.c.GC_OCA_Landing_Section3_Detail7}</li>
+                            <li>{!$Label.c.GC_OCA_Landing_Section3_Detail8}</li>
+                        </ul>
+                    </div>
+                    <aura:if isTrue="{!or(v.locale == 'en_CA', v.locale == 'en_US')}">
+                        <div class="slds-p-top_x-small">
+                            {!$Label.c.GC_OCA_Landing_Section3_Detail9}&nbsp;<a target="_blank" href="https://www.cat.com/commercialaccount"><span class="CAT-comrewards"><u>cat.com/commercialaccount</u>.</span></a>
+                        </div>
+                        
+                        <div class="slds-p-top_x-small">
+                            *<a target="_blank" href="https://www.cat.com/rewardsrules"><span class="CAT-comrewards"><u>{!$Label.c.GC_OCA_Landing_Section3_Detail10}</u></span></a><br/>
+                            **<a target="_blank" href=" https://www.cat.com/en_US/promotions/finance/commercial-account.html"><span class="CAT-comrewards"><u>Click here</u></span></a>&nbsp;{!$Label.c.GC_OCA_Landing_Section3_Detail11}
+                        </div>
+                        <aura:set attribute="else">
+                            <div class="slds-p-top_x-small">
+                                {!$Label.c.GC_OCA_Landing_Section3_Detail9}&nbsp;<a target="_blank" href="https://www.cat.com/comptecommercial"><span class="CAT-comrewards"><u>cat.com/comptecommercial</u>.</span></a>
+                            </div>
+                            
+                            <div class="slds-p-top_x-small">
+                                *<a target="_blank" href="https://www.cat.com/rewardsrules"><span class="CAT-comrewards"><u>{!$Label.c.GC_OCA_Landing_Section3_Detail10}</u></span></a><br/>
+                                **<a target="_blank" href="https://www.cat.com/fr_US/promotions/finance/commercial-account.html"><span class="CAT-comrewards"><u>Cliquez ici</u></span></a>&nbsp;{!$Label.c.GC_OCA_Landing_Section3_Detail11}
+                            </div>                             
+                        </aura:set>       
+                    </aura:if>
+                    
+                </div>              
+            </div>
+        </div>
+        <!-- Section 3 - END -->
+        <!--   For Desktop Version - END -->
+    </aura:if>
+    
+    <aura:if isTrue="{!$Browser.formFactor == 'PHONE' || !$Browser.formFactor == 'TABLET'}">
+        <!--   For Mobile Version - START -->
+        <!-- Section 1 - START -->
+        <div class="slds-grid slds-grid_vertical" style="margin-top: -36px; padding-top: 0px !important">
+            <div class="slds-col">
+                <div class="CATImage">
+                    <div class="slds-text-heading_medium">
+                        <span class="CATcardonline">
+                            {!$Label.c.GC_OCA_Landing_Header}
+                        </span></div>
+                    
+                    <div>		
+                        <span class="ApplyonlineMobile">	
+                            {!$Label.c.GC_OCA_Landing_Sub_Header}
+                        </span>
+                    </div>  
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 1 - END -->	
+        
+        <div class="slds-grid slds-gutters slds-grid_vertical">
+            <!-- Section 2 - START -->
+            <div class="slds-col" >
+                <div class="section2 slds-grid slds-grid_vertical">
+                    <div class="slds-col">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_2-of-12">
+                                <span class="section2header1">1</span>
+                            </div>
+                            
+                            
+                            <div class="slds-col slds-size_10-of-12 slds-p-top_large">
+                                <div class="header1line1">{!$Label.c.GC_OCA_Landing_Section_1_Header}</div>
+                                <div class="header1line2">{!$Label.c.GC_OCA_Landing_Section_1_Sub_Header}</div>
+                            </div>
+                            
+                        </div>
+                    </div>                        
+                    
+                    
+                    <div class="slds-col">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_2-of-12">
+                                <span class="section2header2">2</span>
+                            </div>
+                            <br/>
+                            
+                            <div class="slds-col slds-size_10-of-12 slds-p-top_large">
+                                <div class="header2line1">{!$Label.c.GC_OCA_Landing_Section_2_Header}</div>
+                                <div class="header2line2">{!$Label.c.GC_OCA_Landing_Section_2_Sub_Header}</div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="slds-col">
+                        <div class="slds-grid slds-gutters">
+                            <div class="slds-col slds-size_2-of-12">
+                                <span class="section2header3">3</span>
+                            </div>
+                            <br/>
+                            
+                            <div class="slds-col slds-size_10-of-12 slds-p-top_large">
+                                <div class="header3line1">{!$Label.c.GC_OCA_Landing_Section_3_Header}</div>
+                                <div class="header3line2">{!$Label.c.GC_OCA_Landing_Section_3_Sub_Header}</div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    <br/> <br/>                    
+                    <!-- Section 4 - START -->
+                    <div class="slds-col" >
+                        <div class="slds-p-top_medium">
+                        <div class="Section4Footer">
+                            {!$Label.c.GC_OCA_Landing_Footer_Message}
+                        </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slds-col slds-p-top_x-small">          
+                        
+                        <lightning:button class="buttoncolour" label="{!v.buttonLabelNew}"  onclick="{!c.openregister}"/>&nbsp;
+                        <lightning:button class="ButtonColor" label="{!v.buttonURLLOGIN}" onclick="{!c.openlogin}"/>
+
+                    </div> 
+                </div>
+                <!-- Section 4 - END -->
+            </div>
+            <!-- Section 2 - END -->
+            <!-- Section 3 - START -->
+            <div class="slds-col">
+                <div class="slds-p-top_small">
+                <div class="slds-col">
+                    <div class="section3Mobile">
+                        <span class="partsserviceMobile"> {!$Label.c.GC_OCA_Landing_Section3_Header}
+                            <br/>{!$Label.c.GC_OCA_Landing_Section3_HeaderLine1}</span>
+                    </div>
+                    <div class="section3header1">
+                         <div class="slds-p-top_x-small">
+                            {!$Label.c.GC_OCA_Landing_Section3_Detail1}
+                        </div>
+                        <div class="slds-p-top_x-small">
+                            <span class="section3header2 slds-p-top_x-small"><b>{!$Label.c.GC_OCA_Landing_Section3_Detail2}</b></span>
+                           
+                        </div>
+                        <ul class="slds-list_dotted">
+                            <li>{!$Label.c.GC_OCA_Landing_Section3_Detail3}</li>   
+                            <li>{!$Label.c.GC_OCA_Landing_Section3_Detail4}</li> 
+                            <li>{!$Label.c.GC_OCA_Landing_Section3_Detail5}</li>
+                            <li>{!$Label.c.GC_OCA_Landing_Section3_Detail6}</li>
+                            <li>{!$Label.c.GC_OCA_Landing_Section3_Detail7}</li>
+                            <li>{!$Label.c.GC_OCA_Landing_Section3_Detail8}</li>
+                        </ul>
+                        <aura:if isTrue="{!or(v.locale == 'en_CA', v.locale == 'en_US')}">
+                            <div class="slds-p-top_x-small">                          
+                                {!$Label.c.GC_OCA_Landing_Section3_Detail9}&nbsp;<a target="_blank" href="https://www.cat.com/commercialaccount"><span class="CATcard-com"><u>cat.com/commercialaccount</u>.</span></a>  
+                            </div>
+                            <div class="slds-p-top_x-small">
+                                *<a target="_blank" href="https://www.cat.com/rewardsrules"><span class="CAT-comrewards"><u>{!$Label.c.GC_OCA_Landing_Section3_Detail10}</u></span></a><br/>
+                                **<a target="_blank" href=" https://www.cat.com/en_US/promotions/finance/commercial-account.html"><span class="CAT-comrewards"><u>Click here</u></span></a>&nbsp;{!$Label.c.GC_OCA_Landing_Section3_Detail11}                               
+                            </div>
+                            <aura:set attribute="else">
+                                <div class="slds-p-top_x-small">                          
+                                    {!$Label.c.GC_OCA_Landing_Section3_Detail9}&nbsp;<a target="_blank" href="https://www.cat.com/comptecommercial"><span class="CATcard-com"><u>cat.com/comptecommercial</u>.</span></a>  
+                                </div>
+                                <div class="slds-p-top_x-small">
+                                    *<a target="_blank" href="https://www.cat.com/rewardsrules"><span class="CAT-comrewards"><u>{!$Label.c.GC_OCA_Landing_Section3_Detail10}</u></span></a><br/>
+                                    **<a target="_blank" href="https://www.cat.com/fr_US/promotions/finance/commercial-account.html"><span class="CAT-comrewards"><u>Cliquez ici</u></span></a>&nbsp;{!$Label.c.GC_OCA_Landing_Section3_Detail11}                               
+                                </div>
+                            </aura:set>       
+                        </aura:if>
+                       
+                       
+                        
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        <!-- Section 3 - END -->
+        <!--   For Mobile Version - END -->
+    </aura:if>
+    
+</aura:component>

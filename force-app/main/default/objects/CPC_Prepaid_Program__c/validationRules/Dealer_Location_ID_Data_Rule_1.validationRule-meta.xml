@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Location_ID_Data_Rule_1</fullName>
+    <active>true</active>
+    <description>Dealer_Location_ID__c is mandatory when Program_Owner__c is : Cat Dealer. It should be blank otherwise.</description>
+    <errorConditionFormula>AND(OR(
+AND(ISPICKVAL(Program_Owner__c, &quot;Cat Dealer&quot;), ISBLANK(Dealer_Location_ID__c) ),
+AND(NOT(ISPICKVAL(Program_Owner__c, &quot;Cat Dealer&quot;)), NOT(ISBLANK(Dealer_Location_ID__c)))
+),NOT($Profile.Name = &quot;System Administrator&quot;))</errorConditionFormula>
+    <errorMessage>Dealer Code is mandatory when Program Owner is Cat Dealer. It should be blank otherwise.</errorMessage>
+</ValidationRule>

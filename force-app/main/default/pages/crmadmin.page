@@ -1,0 +1,31 @@
+<apex:page controller="CRMAdminController" >
+
+This page provides admin controls for CRM Admins. Possible options:<br/>
+<ul>
+    <li>Sandbox refresh tasks: Click this button after the sandbox has been refreshed to automatically do these tasks: <br/>
+    	1.) Cancel hourly and daily scheduled jobs for VisionLink and Customer Portal <br/>
+    	2.) Set the environment custom setting to this sandbox environment <br/>
+    	3.) Set the WPS custom setting back to dev
+    </li>
+    <li>Start Hourly Scheduler: Starts the hourly schedule, currently only used for VisonLink. Should always be running in production. Should never be run in sandboxes.</li>
+    <li>Start Daily Scheduler: Starts the daily schedule, currently only used for portal to send out Commercial Account Invoice Notifications. 
+           Should always be running in production. Should never be run in sandboxes.</li>
+    <li>Send Manual CA Notifications: Immediately sends out CA notifications for any Account marked as "ready." Only used when needing to do this outside of the scheduler.</li>           
+</ul><br/>
+<apex:form id="theForm">
+    <apex:pageBlock >
+        <apex:pageBlockSection columns="1" >
+            <apex:commandButton action="{!resetSandboxRefresh}" value="Admin: Do Sandbox Refresh Tasks" 
+                rendered="{!isSandboxRefreshed}"></apex:commandButton>
+            <apex:commandButton action="{!startHourlyScheduler}" value="Admin: Start Hourly Scheduler" 
+                rendered="{!!hourlyRunning && isProd}"></apex:commandButton>
+            <apex:commandButton action="{!startDailyScheduler}" value="Admin: Start Daily Scheduler" 
+                rendered="{!!dailyRunning && isProd}"></apex:commandButton> 
+            <apex:commandButton action="{!sendCANotify}" value="Admin: Send Manual CA Notifications"
+            	rendered="{!isProd}"></apex:commandButton>  
+        </apex:pageBlockSection>
+    </apex:pageBlock> 
+    
+</apex:form>
+
+</apex:page>

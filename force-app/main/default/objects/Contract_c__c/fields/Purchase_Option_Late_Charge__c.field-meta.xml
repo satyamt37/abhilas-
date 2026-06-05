@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Purchase_Option_Late_Charge__c</fullName>
+    <formula>IF( AND(Contract_Status__c &lt;&gt; &apos;DISPOSED&apos;,Program_Type__c = &apos;03 L/P-Fixed&apos; || Program_Type__c = &apos;23 L/P-Float-Fxd Pmt&apos;, Account__r.Customer_Classification__c &lt;&gt; &apos;7 Corporate Account&apos; , FLOOR((TODAY() - Termination_Date__c)/30)&gt;= 1) ,FLOOR((TODAY() - Termination_Date__c)/30) * 5 * (Option_Balloon__c /100), 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Purchase Option Late Charges</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

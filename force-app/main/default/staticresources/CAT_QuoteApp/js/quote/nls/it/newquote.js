@@ -1,0 +1,1 @@
+define({lblNewQuote:"Creare Nuova Quotazione",lblfrmscratch:"Creare Nuova Quotazione per un cliente esistente o nuovo",lbltempQuote:"Creare Quotazione dal Template",lblQuote:"Creare Nuova Quotazioneo utulizzare un template esistente, per un cliente esistente o nuovo.",lblequipstatus:"Macchinario",btnusetemp:"Usare Template"});

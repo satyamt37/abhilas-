@@ -1,0 +1,1 @@
+define(["Messages"],function(a){var b={};return b.getErrorMessage=function(b){var c=a.NETWORK_ERROR_MESSAGE;return null!=b&&void 0!=b&&(b.errorCode===a.REQUEST_TIMEOUT_ERROR?c=a.TIMEOUT_ERROR_MESSAGE:b.errorCode===a.PROCEDURE_ERROR&&(c=a.PROCEDURE_INVOCATION_ERROR_MESSAGE)),c},b});

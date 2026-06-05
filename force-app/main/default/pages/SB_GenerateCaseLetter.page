@@ -1,0 +1,401 @@
+<apex:page standardController="SB_Case_Letter__c" extensions="SB_CaseLetterController" lightningStylesheets="true" docType="html-5.0">
+    <apex:pageMessages />
+    
+    <apex:form >
+        <apex:pageBlock title="{!$Label.Case_Letters}">
+            <apex:commandlink value="{!$Label.Back_to_Case}" action="{!GoToCase}" />
+            <apex:pageBlockSection title="" columns="1" showHeader="False">
+                <apex:pageBlockSectionItem >
+                    <apex:outputPanel >
+                        <apex:selectList value="{!selectedLetterType}" size="1" style="width:300px">
+                            <apex:actionSupport event="onchange" action="{!selectLetter}" rerender="detailPanel,activelst" />
+                            <apex:selectOptions value="{!LetterType}" />
+                        </apex:selectList> &nbsp;
+                        <apex:commandButton value="{!$Label.generate_letter}" title="" action="{!generateLetter}"></apex:commandButton>
+                        
+                        <apex:pageBlockSection title="" columns="1" showHeader="false">
+                            <apex:outputPanel >&nbsp;</apex:outputPanel>
+                        </apex:pageBlockSection>
+                        
+                        <apex:outputPanel id="detailPanel">
+                            <apex:pageBlockSection id="activelst" title="Related Assets " rendered="{!IF((refClass.Manual_Fields__c == 'CMFCPF'|| refClass.Manual_Fields__c == 'CartaPanama' || refClass.Manual_Fields__c == 'CCACARTA'|| refClass.Manual_Fields__c == 'CartaMexico'), true,false)}">
+                                <apex:pageBlockSectionItem >
+                                    <apex:outputpanel id="aList">
+                                        <apex:pageBlockTable value="{!ActiveList}" var="a" rendered="true" id="assetTable">
+                                            <apex:column id="chkbox">
+                                                <apex:facet name="header"> <apex:inputCheckbox id="chkAll" value="{!selectAllActive}" onclick="checkAllAsset(this)"/></apex:facet>
+                                                <!--    <input type="checkbox" name="sel" value="{!a.selected}">{!a.selected} </input>  -->
+                                                <apex:inputCheckbox id="checkassetactive" value="{!a.selected}" />
+                                            </apex:column> 
+                                            <apex:column value="{!a.asset.Contract_Number__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Contract Number {!IF(sortExp=='ContractName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="ContractName" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='ContractName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column value="{!a.asset.Name}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Asset Number {!IF(sortExp=='AssetName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="AssetName" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='AssetName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column headerValue="Asset Type" value="{!a.asset.Equipment_Type__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Asset Type {!IF(sortExp=='AssetType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="AssetType" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='AssetType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column headerValue="Serial Number" value="{!a.asset.SerialNumber__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Serial Number {!IF(sortExp=='SerialNumber', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="SerialNumber" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='SerialNumber',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:column value="{!a.asset.Model__c}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value="Asset Model {!IF(sortExp=='AssetModel', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="AssetModel" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='AssetModel',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            <apex:facet name="footer">
+                                                <apex:panelGrid columns="5" rendered="{!(totalPages > 0)}">Showing Page # {!pageNumber} of {!totalPages}
+                                                    <apex:commandButton action="{!Beginning}" title="Beginning" value="<<" disabled="{!disablePrevious}" reRender="assetTable" status="loadstatus"/> 
+                                                    <apex:commandButton action="{!Previous}" title="Previous" value="<" disabled="{!disablePrevious}" reRender="assetTable" status="loadstatus"/>                
+                                                    <apex:commandButton action="{!Next}" title="Next" value=">" disabled="{!disableNext}" reRender="assetTable" status="loadstatus"/>        
+                                                    <apex:commandButton action="{!End}" title="End" value=">>" disabled="{!disableNext}" reRender="assetTable" status="loadstatus"/>
+                                                </apex:panelGrid>
+                                            </apex:facet>
+                                        </apex:pageBlockTable>
+                                        <apex:actionStatus id="loadstatus" startText="Loading list, Please Wait..." />            
+                                    </apex:outputpanel>
+                                </apex:pageBlockSectionItem>    
+                            </apex:pageBlockSection>
+                            
+                            
+                            
+                            
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'CPF PIF'}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Customer_Contact__c}" />
+                                <apex:inputField value="{!SB_Case_Letter__c.Security_Document__c}" />
+                                <apex:inputField value="{!SB_Case_Letter__c.Government_Authority__c}" />
+                                <apex:inputField value="{!SB_Case_Letter__c.Created_By__c}" />
+                                <apex:inputText value="{!SB_Case_Letter__c.Official_Number__c}" />
+                                <apex:inputText value="{!SB_Case_Letter__c.Description__c}" />
+                                <apex:inputText value="{!SB_Case_Letter__c.Vessel_Name__c}" />
+                            </apex:pageBlockSection>
+                            <!--Added by Shravya Channamadhavuni for US 60452 START-->
+                         <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'ZADEMANDLTR'}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Date__c}" />
+                                <apex:inputField value="{!SB_Case_Letter__c.Address1__c}" required="true" />
+                                <apex:inputField value="{!SB_Case_Letter__c.Address2__c}" required="true" />  
+                                <apex:inputField value="{!SB_Case_Letter__c.Invoice_Amount__c}" />
+                                <apex:inputField value="{!SB_Case_Letter__c.Invoice_Number__c}"  /> 
+                                <apex:inputField value="{!SB_Case_Letter__c.Contract_Number__c}"/> 
+                                <apex:inputField value="{!SB_Case_Letter__c.Quote_Number__c}"/>  
+                                <apex:inputField value="{!SB_Case_Letter__c.Rest_Amount__c}"  />
+                                <apex:inputField value="{!SB_Case_Letter__c.CurrencyIsoCode	}"/>  
+                                <apex:inputField value="{!SB_Case_Letter__c.Due_Date__c}" required="true"/>
+                                <apex:inputField value="{!SB_Case_Letter__c.Customer_Email__c}" required="true"/>
+                            </apex:pageBlockSection>
+                             <!--Added by Shravya Channamadhavuni for US 60452 END-->
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'CPF Demand'}">
+                                <apex:pageBlockSectionItem >
+                                    <apex:outputText value="{!$Label.Close_of_Business_Date}"/>
+                                    <apex:inputField value="{!SB_Case_Letter__c.Date__c}" />
+                                </apex:pageBlockSectionItem>
+                            </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'CFAL 2' || refClass.Manual_Fields__c == 'CFCA 1' || refClass.Manual_Fields__c == 'CFSL Cat Card - Dispute in Favor of Customer' || refClass.Manual_Fields__c == 'CFSL Cat Card - Dispute in Favor of Dealer'|| refClass.Manual_Fields__c == 'MXCATCUS'|| refClass.Manual_Fields__c == 'JP - Comm Acct - Dispute Resolved in favor of Customer'), true,false)}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Customer_Contact__c}" required="true"/>
+                                <apex:inputField value="{!SB_Case_Letter__c.Date_Range__c}" required="true"/>
+                                <apex:inputField value="{!SB_Case_Letter__c.Credit_Amount__c}" required="true"/>
+                            </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'CFAL 4' || refClass.Manual_Fields__c == 'CFCA 2'|| refClass.Manual_Fields__c == 'CFSL Cat Card - Dispute Confirmation'|| refClass.Manual_Fields__c == 'MXCATDEALER'|| refClass.Manual_Fields__c == 'JP - Comm Acct - Dispute Resolved in favor of Dealer'), true,false)}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Customer_Contact__c}" required="true"/>
+                                <apex:inputField value="{!SB_Case_Letter__c.Date_Range__c}" required="true"/>
+                            </apex:pageBlockSection>
+                            
+                            <!--<apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'CFCA 3'}">-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'CFAL 1' || refClass.Manual_Fields__c == 'CFCA 3' || refClass.Manual_Fields__c == 'AUNZCName'|| refClass.Manual_Fields__c == 'DefaultFrench'|| refClass.Manual_Fields__c == 'RightsFrench'), true,false)}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Customer_Contact__c}" required="true"/>
+                            </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'AUBall'|| refClass.Manual_Fields__c == 'NZBall'), true,false)}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Customer_Contact__c}" label="{!$Label.Customer_Contact}" required="true"/>
+                            </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'CFCA 3' || refClass.Manual_Fields__c == 'AUNZCName'|| refClass.Manual_Fields__c == 'DefaultFrench'|| refClass.Manual_Fields__c == 'RightsFrench'), true,false)}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Customer_Contact__c}" required="true"/>
+                            </apex:pageBlockSection>
+
+ 							<apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'IDGUARANTOR' ), true,false)}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Customer_Contact__c}" required="true"/>
+                                <apex:selectList value="{!selectedGuarantorId}" size="1" label="Guarantor" required="true">
+                                    <apex:selectOptions value="{!guarantors}"/>
+                                </apex:selectList>
+                            </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'CSFL Cat Card - Default Letter'|| refClass.Manual_Fields__c == 'CFSL Cat Card - Reservation of Rights'|| refClass.Manual_Fields__c == 'CFCADEAFF'|| refClass.Manual_Fields__c == 'MXCATDEF' || refClass.Manual_Fields__c == 'JP - Comm Acct - Default Letter'), true,false)}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Customer_Contact__c}" required="true"/>
+                            </apex:pageBlockSection>
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'Days'}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Default_Option__c}" required="true"/>
+                            </apex:pageBlockSection>
+                            <!--anzi -->
+                            <apex:pageBlockSection columns="1" rendered="{!refClass.Manual_Fields__c == 'AUNZPAYOFF'}">
+                                    <apex:inputField value="{!SB_Case_Letter__c.Customer_Contact__c}" required="true"/>
+                                                <apex:pageBlock title="Contracts">
+                               <apex:pageBlockTable value="{!contracts}" var="c">
+                                                  <apex:column headerValue="Contract #">
+                                                   {!c.ContractNumber}
+                                                  </apex:column>
+                                     <apex:column headerValue="Expiry Date">
+                                      <apex:input type="date" value="{!c.expirydate}"/>
+                                     </apex:column>
+                                     <apex:column headerValue="Quote Number">
+                                       <apex:inputText value="{!c.quotenumber}" />
+                                     </apex:column>
+                                    <apex:column headerValue="Payout Amount">
+                                         <apex:input type="number" html-step=".01" value="{!c.payoutamount}" />
+                                    </apex:column>
+                                   <apex:column headerValue="Asset VIN Serial">
+                                         {!c.assetvinserialdes}
+                                   </apex:column>
+                   </apex:pageBlockTable>
+                 </apex:pageBlock>
+                </apex:pageBlockSection>
+
+                <apex:pageBlockSection columns="1" rendered="{!refClass.Manual_Fields__c == 'AUNZPAYOFFMULTIPLE'}">
+                                   <apex:pageBlock title="Active Contracts">
+                               <apex:pageBlockTable value="{!activeContractList}" var="c" id="dataTable1">
+                                    <apex:column id="chkbox">
+                                                <apex:facet name="header"> <apex:inputCheckbox id="chkAll" value="{!selectAllContract}" onclick="checkAll(this, 'checkActive')"/></apex:facet>
+                                                <apex:inputCheckbox value="{!c.selected}" id="checkActive"/>
+                                            </apex:column>
+                                                  <apex:column headerValue="Contract #">
+                                                   {!c.ContractNumber}
+                                                  </apex:column>
+                                     <apex:column headerValue="Expiry Date">
+                                      <apex:input type="date" value="{!c.expirydate}"/>
+                                     </apex:column>
+                                     <apex:column headerValue="Quote Number">
+                                       <apex:inputText value="{!c.quotenumber}" />
+                                     </apex:column>
+                                    <apex:column headerValue="Payoff Figure">
+                                         <apex:input type="number" html-step=".01" value="{!c.payoutamount}" />
+                                    </apex:column>
+                                   <apex:column headerValue="Asset VIN Serial">
+                                         {!c.assetvinserialdes}
+                                   </apex:column>
+                                   <apex:facet name="footer">
+                                        <apex:panelGrid columns="5" rendered="{!(TotalPagesActive > 0)}">Showing Page # {!activePageNumber} of {!TotalPagesActive}
+                                            <apex:commandButton action="{!BeginningContracts}" title="BeginningContracts" value="<<" disabled="{!disablePreviousActive}" reRender="dataTable1" status="loadstatus2">
+                                                <apex:param name="currentTable" value="activeContracts" assignTo="{!currentTable}"/>
+                                            </apex:commandButton>
+                                            <apex:commandButton action="{!PreviousContracts}" title="PreviousContracts" value="<" disabled="{!disablePreviousActive}" reRender="dataTable1" status="loadstatus2">
+                                                <apex:param name="currentTable" value="activeContracts" assignTo="{!currentTable}"/>
+                                            </apex:commandButton>                
+                                            <apex:commandButton action="{!NextContracts}" title="NextContracts" value=">" disabled="{!disableNextActive}" reRender="dataTable1" status ="loadstatus2">
+                                                <apex:param name="currentTable" value="activeContracts" assignTo="{!currentTable}"/>
+                                            </apex:commandButton>
+                                            <apex:commandButton action="{!EndContracts}" title="EndContracts" value=">>" disabled="{!disableNextActive}" reRender="dataTable1" status ="loadstatus2">
+                                                <apex:param name="currentTable" value="activeContracts" assignTo="{!currentTable}"/>
+                                            </apex:commandButton>
+                                        </apex:panelGrid>
+                                    </apex:facet>
+                   </apex:pageBlockTable>
+                 </apex:pageBlock>
+                  <apex:pageBlock title="Inactive Contracts">
+                               <apex:pageBlockTable value="{!inactiveContractList}" var="c" id="dataTable2">
+                                            <apex:column id="chkbox">
+                                                <apex:facet name="header"> <apex:inputCheckbox id="chkAll" value="{!selectAllContract}" onclick="checkAll(this, 'checkInactive')"/></apex:facet>
+                                                <apex:inputCheckbox value="{!c.selected}" id="checkInactive"/>
+                                            </apex:column>
+                                                  <apex:column headerValue="Contract #">
+                                                   {!c.ContractNumber}
+                                                  </apex:column>
+                                     <apex:column headerValue="Expiry Date">
+                                      <apex:input type="date" value="{!c.expirydate}"/>
+                                     </apex:column>
+                                     <apex:column headerValue="Quote Number">
+                                       <apex:inputText value="{!c.quotenumber}" />
+                                     </apex:column>
+                                    <apex:column headerValue="Payoff Figure">
+                                         <apex:input type="number" html-step=".01" value="{!c.payoutamount}" />
+                                    </apex:column>
+                                   <apex:column headerValue="Asset VIN Serial">
+                                         {!c.assetvinserialdes}
+                                   </apex:column>
+                                   <apex:facet name="footer">
+                                        <apex:panelGrid columns="5" rendered="{!(TotalPagesInactive > 0)}">Showing Page # {!inactivePageNumber} of {!TotalPagesInactive}
+                                            <apex:commandButton action="{!BeginningContracts}" title="Beginning" value="<<" disabled="{!disablePreviousInactive}" reRender="dataTable2" status="loadstatus2">
+                                                <apex:param name="currentTable" value="inactiveContracts" assignTo="{!currentTable}"/>
+                                            </apex:commandButton> 
+                                            <apex:commandButton action="{!PreviousContracts}" title="Previous" value="<" disabled="{!disablePreviousInactive}" reRender="dataTable2" status="loadstatus2">
+                                                <apex:param name="currentTable" value="inactiveContracts" assignTo="{!currentTable}"/>
+                                            </apex:commandButton>
+                                            <apex:commandButton action="{!NextContracts}" title="Next" value=">" disabled="{!disableNextInactive}" reRender="dataTable2" status ="loadstatus2">
+                                                <apex:param name="currentTable" value="inactiveContracts" assignTo="{!currentTable}"/>
+                                            </apex:commandButton>
+                                            <apex:commandButton action="{!EndContracts}" title="End" value=">>" disabled="{!disableNextInactive}" reRender="dataTable2" status ="loadstatus2">
+                                                <apex:param name="currentTable" value="inactiveContracts" assignTo="{!currentTable}"/>
+                                            </apex:commandButton>
+                                        </apex:panelGrid>
+                                    </apex:facet>
+                   </apex:pageBlockTable>
+                 </apex:pageBlock>
+                </apex:pageBlockSection>
+                            <apex:pageBlockSection columns="1" rendered="{!refClass.Manual_Fields__c == 'Repoagent'}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Repo_Agent__c}" required="true"/>
+                                
+                            </apex:pageBlockSection>
+                            <!--anzi -->
+                            <!--1973--> 
+                            <apex:pageBlockSection columns="1" rendered="{!refClass.Manual_Fields__c == 'RepName'}">
+                                <apex:pageBlockSectionItem >
+                                    <apex:outputText value="{!$Label.Representative_Name}"/>
+                                    <apex:inputField value="{!SB_Case_Letter__c.Created_By__c}" required="true"/>
+                                </apex:pageBlockSectionItem>
+                                
+                            </apex:pageBlockSection> 
+                            <!--1973 end-->
+                            <!--1972--> 
+                            <apex:pageBlockSection columns="1" rendered="{!refClass.Manual_Fields__c == 'comp'}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Total_Due__c}" required="true"/>
+                                <apex:inputField value="{!SB_Case_Letter__c.Due_Date__c}" required="true"/>
+                                <!--<apex:inputField value="{!SB_Case_Letter__c.Attention__c}" required="true" rendered="{!refClass.Manual_Fields_Type__c == 'Cat Name'}"/>-->
+                            </apex:pageBlockSection>
+                            <!--1972 end--> 
+                            <!--1974 and 1975-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF(( refClass.Manual_Fields__c == 'GreetingName'), true,false)}">
+                                
+                                <apex:inputField value="{!SB_Case_Letter__c.Customer_Contact__c}" required="true" label="Greeting Name"/>
+                                <apex:inputField value="{!SB_Case_Letter__c.Months_Due__c}" Required="true" label="Months Due"/>
+                                <apex:inputField value="{!SB_Case_Letter__c.Total_Due__c}" required="true" label="Total Sum Demanded"/>
+                                <apex:inputField value="{!SB_Case_Letter__c.Due_Date__c}" required="true" label="Date Demanded" />
+                                
+                            </apex:pageBlockSection>
+                            <!--1974 and 1975-->
+                            <!--<apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'Carta de No Adeudo Panama' || refClass.Manual_Fields__c == 'Carta de No Adeudo CCA'|| refClass.Manual_Fields__c == 'CartaMexico'), true,false)}">
+<apex:inputField label="Contract Number" value="{!SB_Case_Letter__c.Contract_Number__c}" required="true" />
+
+</apex:pageBlockSection>-->
+                            
+                            <!--52553 USOracle start-->
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'TP'}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Third_Party__c}" required="true" />   
+                                <apex:inputField value="{!SB_Case_Letter__c.Address1__c}" required="true" />
+                                <apex:inputField value="{!SB_Case_Letter__c.Address2__c}" required="true" />                       
+                                <apex:inputField label="Transferee Name" value="{!SB_Case_Letter__c.Attention__c}" required="true" />                      
+                                <apex:inputField label="Transferee Title" value="{!SB_Case_Letter__c.Text_Field1__c}" required="true" />
+                                <apex:inputField label="Transferee Date" value="{!SB_Case_Letter__c.Date__c}" required="true" />
+                                <apex:inputField label="Transferor Name" value="{!SB_Case_Letter__c.Customer_Contact__c}" required="true" />
+                                <apex:inputField label="Transferor Title" value="{!SB_Case_Letter__c.Text_Field2__c}" required="true" />
+                                <apex:inputField label="Transferor Date" value="{!SB_Case_Letter__c.ExpiryDate__c}" required="true" />
+                                
+                            </apex:pageBlockSection> 
+                            
+                            
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'CACMFROC'|| refClass.Manual_Fields__c == 'CAFLEASE'), true,false)}">
+                                <apex:inputField value="{!SB_Case_Letter__c.Termination_Value__c}" required="true"/>
+                            </apex:pageBlockSection>
+                            <!--52553 USOracle end-->
+                            
+                            <apex:pageBlockSection id="activelst1" title="Choose Asset to include in letter:" rendered="{!IF((refClass.Manual_Fields__c == 'CACMFROC'|| refClass.Manual_Fields__c == 'CAFLEASE'), true,false)}">
+                                <apex:pageBlockSectionItem >
+                                    <apex:outputpanel id="aList">
+                                        <apex:pageBlockTable value="{!ActiveList}" var="a" rendered="true" id="assetTable" >
+                                            <apex:column id="chkbox">
+                                                <apex:facet name=""> <apex:inputCheckbox id="chkAll" value="{!selectAllActive}" onclick="checkAllAsset(this)"/></apex:facet>
+                                                <!--    <input type="checkbox" name="sel" value="{!a.selected}">{!a.selected} </input>  -->
+                                                <apex:inputCheckbox id="checkassetactive" value="{!a.selected}" />
+                                            </apex:column> 
+                                            
+                                            <apex:column value="{!a.asset.Name}">
+                                                <apex:facet name="header">
+                                                    <apex:commandLink value=" {!IF(sortExp=='AssetName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                        <apex:param value="AssetName" name="srtColumn" />
+                                                        <apex:param value="{!IF(sortExp=='AssetName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                    </apex:commandLink>
+                                                </apex:facet>
+                                            </apex:column>
+                                            
+                                            <apex:facet name="footer">
+                                                <apex:panelGrid columns="5" rendered="{!(totalPages > 0)}">Showing Page # {!pageNumber} of {!totalPages}
+                                                    <apex:commandButton action="{!Beginning}" title="Beginning" value="<<" disabled="{!disablePrevious}" reRender="assetTable" status="loadstatus"/> 
+                                                    <apex:commandButton action="{!Previous}" title="Previous" value="<" disabled="{!disablePrevious}" reRender="assetTable" status="loadstatus"/>                
+                                                    <apex:commandButton action="{!Next}" title="Next" value=">" disabled="{!disableNext}" reRender="assetTable" status="loadstatus"/>        
+                                                    <apex:commandButton action="{!End}" title="End" value=">>" disabled="{!disableNext}" reRender="assetTable" status="loadstatus"/>
+                                                </apex:panelGrid>
+                                            </apex:facet>
+                                        </apex:pageBlockTable>
+                                        <apex:actionStatus id="loadstatus" startText="Loading list, Please Wait..." />            
+                                    </apex:outputpanel>
+                                </apex:pageBlockSectionItem>    
+                            </apex:pageBlockSection>
+                            
+                        </apex:outputPanel>
+                        
+                        <apex:pageBlockSection title="" columns="1" showHeader="false">
+                            <apex:outputPanel >&nbsp;</apex:outputPanel>
+                        </apex:pageBlockSection>
+                        
+                        <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!ContainsLetterList}">
+                            <apex:pageBlockTable value="{!LetterList}" var="ll">
+                                <apex:column headerValue="{!$Label.letter_type}">
+                                    <apex:outputLink value="javascript:void(0);"
+                                                     onClick="JavaScript:window.open('{!JSENCODE(ll.link)}','Letter','width=800,height=750,left=150,top=200,toolbar=0,status=1,');">{!ll.letter.Letter_Type__c}
+                                    </apex:outputLink>
+                                </apex:column>
+                                
+                                <apex:column headerValue="{!$Label.letter_date}">
+                                    
+                                    <apex:outputField value="{!ll.letter.createddate}"></apex:outputField>
+                                    
+                                </apex:column>
+                            </apex:pageBlockTable>
+                        </apex:pageBlockSection>
+                        
+                    </apex:outputPanel>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+        
+        
+        <script>
+        function checkAllAsset(flag)
+        {
+            var inputElem = document.getElementsByTagName("input");
+            for(var i=0; i<inputElem.length; i++)
+            {
+                if(inputElem[i].id.indexOf("checkassetactive")!=-1)
+                    inputElem[i].checked = flag.checked;
+            }
+        }
+        function checkAll(flag, id_input){
+            var inputElem = document.getElementsByTagName("input");
+            for(var i=0; i<inputElem.length; i++){
+                if(inputElem[i].id.indexOf(id_input)!=-1)
+                    inputElem[i].checked = flag.checked;
+            }
+        }
+        
+        
+        </script>
+        
+    </apex:form>
+</apex:page>

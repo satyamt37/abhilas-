@@ -1,0 +1,1 @@
+define(["require"],function(a){var b={};return b.once=function(){return function(b,c){logger.debug("dependencies= ",b),a(b,function(){c.apply(null,arguments)})}},b});

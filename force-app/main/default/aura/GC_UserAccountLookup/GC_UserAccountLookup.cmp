@@ -1,0 +1,242 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    8/15/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 8/15/18     dbacher          US307
+ -->
+<aura:component description="GC_UserAccountLookup" implements="forceCommunity:availableForAllPageTypes" controller="GC_UserAccountLookupController" access="global">
+	<aura:attribute name="searchOptions" type="List" default="[]"/>
+	<aura:attribute name="searchOption" type="String" default=""/>
+	<aura:attribute name="searchValue" type="String" default=""/>
+
+	<aura:attribute name="userSearch" type="List" default="[]"/>
+	<aura:attribute name="AEUsers" type="List" default="[]"/>
+	<aura:attribute name="primaryAcct" type="List" default="[]"/>
+    <aura:attribute name="primarycommAcct" type="List" default="[]"/>
+	<aura:attribute name="primaryvantageAcct" type="List" default="[]"/>
+	<aura:attribute name="vanAccts" type="List" default="[]"/>
+	<aura:attribute name="accts" type="List" default="[]"/>
+	<aura:attribute name="commAccts" type="List" default="[]"/>
+	<aura:attribute name="conts" type="List" default="[]"/>
+	<aura:attribute name="badConts" type="List" default="[]"/>
+	<aura:attribute name="accessUsers" type="List" default="[]"/>
+	<aura:attribute name="noUsers" type="Boolean" default="false"/>
+	<aura:attribute name="isBadBranch" type="Boolean" default="false"/>
+	<aura:attribute name="badBranch" type="String" default=""/>
+	<aura:attribute name="isLegal" type="Boolean" default="false"/>
+	<aura:attribute name="legalStatus" type="String" default=""/>
+	<aura:attribute name="isBlocked" type="Boolean" default="false"/>
+	<aura:attribute name="searchUserId" type="String" default=""/>
+
+	<aura:attribute name="userColumns" type="List" access="private"/>
+	<aura:attribute name="primaryAccountColumns" type="List" access="private"/>
+    <aura:attribute name="primaryAccountColumnsCA" type="List" access="private"/>
+
+	<aura:attribute name="aeUserColumns" type="List" access="private"/>
+	<aura:attribute name="acctsColumns" type="List" access="private"/>
+	<aura:attribute name="vntgAcctsColumns" type="List" access="private"/>
+    <aura:attribute name="othercommacctsColumns" type="List" access="private"/>
+
+    
+	<aura:attribute name="badContsColumns" type="List" access="private"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+	<aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}" />
+
+	<lightning:notificationsLibrary aura:id="notifLib"/>
+
+	<c:GC_PageHeader title="{! $Label.c.GP_User_Account_Lookup }"/>
+
+	<div class="slds-p-vertical_small slds-text-align_right">
+		<lightning:layout horizontalAlign="space" multipleRows="true">
+			<lightning:layoutItem padding="around-small" size="12" smallDeviceSize="12" mediumDeviceSize="4" largeDeviceSize="4" >
+              <!-- MCF UI: princmr - added: placeholder, id, onchange event, variant, class, removed: label -->
+               <div class="slds-col">
+                <lightning:input
+							placeholder="{!$Label.c.GP_Search_Value}"
+							id="enter-search"
+                            aura:id="enter-search"
+							name="enter-search"
+							label=""
+							type="search"
+                        	required="false"
+                            disabled ="false"
+		                    value ="{!v.searchValue}"
+                         	variant="label-hidden"
+                            onchange="{!c.itemsChange}"
+                            class="form-field slds-size_4-of-12" style="width:70%;"
+				/>
+               </div>
+			</lightning:layoutItem>
+
+			<lightning:layoutItem padding="around-small" size="12" smallDeviceSize="12" mediumDeviceSize="4" largeDeviceSize="4" class="slds-align_absolute-center">
+				<lightning:select name="select1" label="{!$Label.c.GP_Search_Type}"
+				                  value="{!v.searchOption}" class="slds-size_6-of-12">
+					<aura:iteration items="{!v.searchOptions}" var="option" indexVar="index">
+						<option value="{!option.value}">{!option.label}</option>
+					</aura:iteration>
+				</lightning:select>
+			</lightning:layoutItem>
+            <lightning:layoutItem padding="around-small" size="12" smallDeviceSize="12" mediumDeviceSize="4" largeDeviceSize="4"><lightning:button variant="brand" label="{!$Label.c.GP_Search}" title="{!$Label.c.GP_Search}" onclick="{! c.doSearch }" class="slds-m-top_small" /></lightning:layoutItem>
+		</lightning:layout>
+		
+	</div>
+
+	<div class="slds-p-vertical_small">
+		<aura:if isTrue="{!not(empty(v.userSearch))}">
+		
+			<c:GC_CC_DataTableClientSide
+					ShowSearch="true"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="{!$Label.c.GP_User_Details}"
+					pagesize="10"
+					Columns="{!v.userColumns}"
+					Data="{!v.userSearch}"
+			/>
+		</aura:if>
+
+      
+        
+		<aura:if isTrue="{!not(empty(v.primaryAcct))}">
+			
+			<c:GC_CC_DataTableClientSide
+					ShowSearch="true"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="{!$Label.c.GP_Primary_Account}"
+					pagesize="10"
+					Columns="{!v.primaryAccountColumns}"
+					Data="{!v.primaryAcct}"
+			/>
+           	</aura:if>
+
+          <aura:if isTrue="{!not(empty(v.primarycommAcct))}">
+              
+			<c:GC_CC_DataTableClientSide
+					ShowSearch="true"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="{!$Label.c.GP_Primary_Account}"
+					pagesize="10"
+					Columns="{!v.primaryAccountColumnsCA}"
+					Data="{!v.primarycommAcct}"
+			/>			    
+		</aura:if>
+
+		<aura:if isTrue="{!not(empty(v.primaryvantageAcct))}">
+              
+			<c:GC_CC_DataTableClientSide
+					ShowSearch="true"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="{!$Label.c.GP_Primary_Account}"
+					pagesize="10"
+					Columns="{!v.vntgAcctsColumns}"
+					Data="{!v.primaryvantageAcct}"
+			/>			    
+		</aura:if>
+      
+		<aura:if isTrue="{!not(empty(v.vanAccts))}">
+			
+			<c:GC_CC_DataTableClientSide
+					ShowSearch="true"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="{!$Label.c.GC_RR_catVantageAccount}"
+					pagesize="10"
+					Columns="{!v.vntgAcctsColumns}"
+					Data="{!v.vanAccts}"
+			/>
+		</aura:if>
+      
+        	<aura:if isTrue="{!not(empty(v.commAccts))}">
+			
+			<c:GC_CC_DataTableClientSide
+					ShowSearch="true"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="{!$Label.c.GC_OtherCatcardaccounts}"
+					pagesize="10"
+					Columns="{!v.othercommacctsColumns}"
+					Data="{!v.commAccts}"
+			/>
+		</aura:if>
+        
+		<aura:if isTrue="{!not(empty(v.AEUsers))}">
+
+			<c:GC_CC_DataTableClientSide
+					ShowSearch="true"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="{!$Label.c.GP_Previous_Accounts_in_AccountExpress}"
+					pagesize="10"
+					Columns="{!v.aeUserColumns}"
+					Data="{!v.AEUsers}"
+			/>
+		</aura:if>
+
+		<aura:if isTrue="{!not(empty(v.accts))}">
+			
+			<c:GC_CC_DataTableClientSide
+					ShowSearch="true"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="{!$Label.c.GP_Other_Lease_Loan_Accounts}"
+					pagesize="10"
+					Columns="{!v.acctsColumns}"
+					Data="{!v.accts}"
+			/>
+		</aura:if>
+
+		<aura:if isTrue="{!not(empty(v.badConts))}">
+		
+			<c:GC_CC_DataTableClientSide
+					ShowSearch="true"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="{!$Label.c.GP_Contracts_with_Bad_Status_Codes}"
+					pagesize="10"
+					Columns="{!v.badContsColumns}"
+					Data="{!v.badConts}"
+			/>
+		</aura:if>
+
+		<aura:if isTrue="{!v.isBadBranch}">
+			<span class="ContractHeader1">{!$Label.c.GP_This_Contracts_branch_code}({!badBranch}) {!$Label.c.GP_Branch_Code_not_enabled}</span>
+		</aura:if>
+
+		<aura:if isTrue="{!v.isLegal}">
+			<span class="ContractHeader1">{!$Label.c.GP_This_Contract_is_in_legal_status}({!legalStatus}). {!$Label.c.GP_Customers_cannot_access_it}</span>
+		</aura:if>
+
+		<aura:if isTrue="{!v.isBlocked}">
+			<span class="ContractHeader1">{!$Label.c.GP_Contract_has_been_blocked_for_portal_access}</span>
+		</aura:if>
+
+		<aura:if isTrue="{!v.noUsers}">
+			<span class="ContractHeader1">{!$Label.c.GP_Contract_Account_is_valid_but_no_customers}</span>
+		</aura:if>
+
+		<aura:if isTrue="{!not(empty(v.accessUsers)) &amp;&amp; !v.isBadBranch &amp;&amp; !v.isLegal &amp;&amp; !v.isBlocked}">
+			<c:GC_CC_DataTable
+					ShowSearch="true"
+					ShowPagination="true"
+					ShowTitle="true"
+					Title="{!$Label.c.GP_Users_with_Access}"
+					PerPageUpdate="10"
+					Total="{!v.accessUsers.length}"
+					IsLoading="false"
+					Columns="{!v.userColumns}"
+					Data="{!v.accessUsers}"/>
+		</aura:if>
+
+	</div>
+</aura:component>

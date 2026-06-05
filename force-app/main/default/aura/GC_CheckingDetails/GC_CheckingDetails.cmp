@@ -1,0 +1,148 @@
+<aura:component description="GC_CheckingDetails" controller="GC_CheckingDetailsController">
+    <aura:attribute name="checkacc" type="Boolean"/>
+    <aura:attribute name="payorName" type="String"/>
+    <aura:attribute name="payorBankName" type="String"/>
+    <aura:attribute name="payorTransitRoutingNumber" type="String"/>
+    <aura:attribute name="payorAccountNumber" type="String"/>
+    <aura:attribute name="payorConfirmAccountNumber" type="String"/>
+    <aura:attribute name="userLocale" type="String"/>
+    <aura:attribute name="payorAccountNumberEncrypted" type="String"/>
+    <aura:attribute name="isDirectDebit" type="Boolean" default="true" />
+    <aura:attribute name="payorConfirmAccountNumberEncrypted" type="String"/>
+    <aura:method name="checkValidity" action="{!c.checkValidity}" />
+    <aura:method name="ensureEncryption" action="{!c.ensureEncryption}">
+        <aura:attribute name="callback" type="Object" />
+    </aura:method>
+    <aura:registerEvent name="encryptReady" type="c:EncryptionReady"/>
+
+    <!-- MCF UI: princmr - attributes to control show/hide of labels -->
+    <aura:attribute name="labelVariantAcctNum" type="string" default="label-hidden"/>
+    <aura:attribute name="labelVariantAcctNumConfirm" type="string" default="label-hidden"/>
+
+    <div class="slds-col slds-grid slds-wrap slds-size_1-of-1 slds-gutters">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1" >
+			 <!-- MCF UI: princmr - updated all inputs on cmp with new styling/requirements -->
+            <lightning:input 
+                                    type="text"
+                                    aura:id="directdebitdata"
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.Account_Name_as_on_Check}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.Account_Name_as_on_Check}"
+                                    ariaLabel="{!$Label.c.Account_Name_as_on_Check}" 
+                                    class="form-field"
+                                    value="{!v.payorName}"
+                             		messageWhenValueMissing="{!$Label.c.Account_Name_req}"/>
+        </div>
+
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-bottom_medium checkingacc">
+            <lightning:input  type="checkbox"  
+                                aura:id="directdebitdata" 
+                                label="{!$Label.c.Checking_Account_only}" 
+                                checked="{!v.checkacc}" title="{!$Label.c.Please_Check_Box}" 
+                                required="true" 
+                                messageWhenValueMissing="{!$Label.c.Plse_slct_checking_box}"/>
+            <lightning:helptext content="{!$Label.c.Please_Check_Box}"/>
+        </div>
+    </div>
+
+    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_2-of-3">
+    </div>
+
+    <div class="slds-col slds-wrap slds-grid slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-gutters">
+        <aura:if isTrue="{!v.isDirectDebit}" >
+            <div class="slds-col slds-size_1-of-1">
+                <lightning:input 
+                                    type="text"
+                                    aura:id="directdebitdata"
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.Bank_Name}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.Bank_Name}"
+                                    ariaLabel="{!$Label.c.Bank_Name}" 
+                                    class="form-field"
+                                    value="{!v.payorBankName}"
+                             		messageWhenValueMissing="{!$Label.c.Bank_Name_Required}"
+                                    pattern="^[a-zA-Z0-9_]+( [a-zA-Z0-9_]+)*$"
+                                    messageWhenPatternMismatch="{!$Label.c.Plse_entr_valid_bank_name}"/>
+            </div>
+        </aura:if>
+        <div class="slds-col slds-size_1-of-1">
+				<lightning:input 
+                                    type="text"
+                                    aura:id="directdebitdata"
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.Transit_Routing_Number}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.Transit_Routing_Number}"
+                                    ariaLabel="{!$Label.c.Transit_Routing_Number}" 
+                                    class="form-field"
+                                    value="{!v.payorTransitRoutingNumber}"
+                             		messageWhenValueMissing="{!$Label.c.Transit_Rounting_Required}"
+                                    pattern="^[0-9]{9}$"
+                                    messageWhenPatternMismatch="{!$Label.c.Plse_entr_valid_transt_routing_num}"
+                                 	maxlength ="9"/>
+        </div>
+
+        <aura:if isTrue="{!!v.isDirectDebit}" >
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2"/>
+        </aura:if>
+
+        <div class="slds-col slds-size_1-of-1" onclick="{!c.ResetAcctNumber}" onkeyup="{!c.TabPress}">
+            	<lightning:input 
+                                    type="text"
+                                    aura:id="directdebitdata"
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.RD_Account_Number}"   
+                                    variant="{!v.labelVariantAcctNum}"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.RD_Account_Number}"
+                                    ariaLabel="{!$Label.c.RD_Account_Number}" 
+                                    class="form-field"
+                                    value="{!v.payorAccountNumber}"
+                             		messageWhenValueMissing="{!$Label.c.Acct_Num_Required}"
+                                    pattern="^[a-zA-Z0-9]*$"
+                                    messageWhenPatternMismatch="{!$Label.c.Plse_entr_valid_acct_num}"
+                                 	maxlength ="20"
+                                 	onblur="{!c.encryptAccountNumber}"/>
+        </div>
+
+        <div class="slds-col slds-size_1-of-1" onclick="{!c.ResetConfirmAcctNumber}" onkeyup="{!c.TabPressConfirm}">
+            	<lightning:input 
+                                    type="text"
+                                    aura:id="directdebitdata"
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.Confirm_Account_Number}"   
+                                    variant="{!v.labelVariantAcctNumConfirm}"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.Confirm_Account_Number}"
+                                    ariaLabel="{!$Label.c.Confirm_Account_Number}" 
+                                    class="form-field"
+                                    value="{!v.payorConfirmAccountNumber}"
+                             		messageWhenValueMissing="{!$Label.c.Acct_Num_Required}"
+                                 	maxlength ="20"
+                                 	onblur="{!c.encryptConfirmAccountNumber}"
+                                    onpaste="{!c.handlePaste }"/>
+        </div>
+
+    </div>
+
+    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-horizontal_x-small slds-m-vertical_medium align_absolute-center">
+        <aura:if isTrue="{!equals('en_US', v.userLocale)}">
+            <img src="{!$Resource.CPImages +'/Check_US.PNG'}"/>
+        </aura:if>
+        <aura:if isTrue="{!equals('es_MX', v.userLocale)}">
+            <img src="{!$Resource.CPImages +'/Check_US_Spanish.png'}"/>
+        </aura:if>
+        <aura:if isTrue="{!equals('en_CA', v.userLocale)}">
+            <img src="{!$Resource.CPImages +'/Check_Canada_AcctNum_Eng.png'}"/>
+        </aura:if>
+        <aura:if isTrue="{!equals('fr_CA', v.userLocale)}">
+            <img src="{!$Resource.CPImages +'/Check_Canada_AcctNum_French.png'}"/>
+        </aura:if>
+    </div>
+
+</aura:component>

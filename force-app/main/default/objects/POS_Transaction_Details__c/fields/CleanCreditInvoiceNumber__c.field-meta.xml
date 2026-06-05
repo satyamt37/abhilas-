@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CleanCreditInvoiceNumber__c</fullName>
+    <externalId>false</externalId>
+    <formula>TRIM(
+  SUBSTITUTE(
+    SUBSTITUTE(
+      SUBSTITUTE(
+        SUBSTITUTE(
+          SUBSTITUTE(
+            SUBSTITUTE(
+              SUBSTITUTE(
+                SUBSTITUTE(
+                  SUBSTITUTE(
+                    SUBSTITUTE(
+                      SUBSTITUTE(
+                        SUBSTITUTE(
+                          SUBSTITUTE(
+                            SUBSTITUTE(
+                              SUBSTITUTE(
+                                SUBSTITUTE( Credit_Invoice_Number__c ,
+                                  &quot;Ñ&quot;,&quot;N&quot;),
+                                &quot;Ü&quot;,&quot;U&quot;),
+                              &quot;Ú&quot;,&quot;U&quot;),
+                            &quot;Ó&quot;,&quot;O&quot;),
+                          &quot;Í&quot;,&quot;I&quot;),
+                        &quot;É&quot;,&quot;E&quot;),
+                      &quot;Á&quot;,&quot;A&quot;),
+                    &quot;ñ&quot;,&quot;n&quot;),
+                  &quot;ü&quot;,&quot;u&quot;),
+                &quot;ú&quot;,&quot;u&quot;),
+              &quot;ó&quot;,&quot;o&quot;),
+            &quot;í&quot;,&quot;i&quot;),
+          &quot;é&quot;,&quot;e&quot;),
+        &quot;á&quot;,&quot;a&quot;),
+      &quot;¡&quot;,&quot;&quot;),
+    &quot;¿&quot;,&quot;&quot;)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>CleanCreditInvoiceNumber</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

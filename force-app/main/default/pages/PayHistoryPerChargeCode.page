@@ -1,0 +1,154 @@
+<apex:page controller="PayHistoryPerChargeCode" sidebar="false" showHeader="false" showChat="false" renderAs="{!IF(renderAsPDF, 'PDF', '')}" tabStyle="Account" title="Pay History" contentType="{!IF(renderAsXls, 'application/vnd.ms-excel#SalesForceExport.xls', '')}" readOnly="true">
+    <body>
+    <apex:form >
+           <!-- Error and Warning messages display -->
+        <apex:outputPanel id="pagemessages" >
+        <apex:pageMessages ></apex:pageMessages>
+        </apex:outputPanel>
+        
+        <apex:pageBlock title="Pay History Information" id="pb"><br/>
+        <apex:outputPanel rendered="{!IF((renderAsPDF || renderAsXls), FALSE, TRUE)}" >
+        <apex:selectList id="chooseColor" value="{!chargeCode}" size="1" >
+            <apex:selectOption itemValue="LATE CHARGES" itemLabel="LATE CHARGES"/>
+            <apex:selectOption itemValue="OPEN PAYMENTS" itemLabel="OPEN PAYMENTS"/>
+            <apex:selectOption itemValue="INTEREST" itemLabel="INTEREST"/>
+            <apex:selectOption itemValue="STATE TAX" itemLabel="STATE TAX"/>
+            <apex:selectOption itemValue="COUNTY TAX" itemLabel="COUNTY TAX"/>                                 
+        </apex:selectList>   
+        <apex:commandButton action="{!PayHistorySelected}" value="Refresh From Data Warehouse" reRender="pb, pagemessages" status="statusNavigate1"/><t/>
+        <apex:outputText style="color:#0000FF" value="**Note** Open Items may show items already paid if contract was paid off early. Please check source system."></apex:outputText>
+        <apex:commandLink action="{!setRenderAsXls}" target="_blank" value="Export to Excel" style="float:right;" /><br/><br/>
+        <apex:actionStatus id="statusNavigate1" startText="Loading list, Please Wait...">
+            <apex:facet name="start">
+                <img id="img_start_mode_select" src="{!$Resource.AjaxLoader}" />
+            </apex:facet>        
+        </apex:actionStatus><br/>
+            <apex:panelGroup >   
+                <apex:outputText value="Page No: {!PageNo} of total pages {!TotalPages}   " />
+                <apex:commandButton action="{!setPageFirst}" value="<<" disabled="{!DisablePrev}" reRender="pb, pagemessages" status="statusNavigate1"/>
+                <apex:commandButton action="{!setPagePrev}" value="<" disabled="{!DisablePrev}" reRender="pb, pagemessages" status="statusNavigate1"/>
+                <apex:commandButton action="{!setPageNext}" value=">" disabled="{!DisableNext}" reRender="pb, pagemessages" status="statusNavigate1"/>
+                <apex:commandButton action="{!setPageLast}" value=">>" disabled="{!DisableNext}" reRender="pb, pagemessages" status="statusNavigate1"/>
+            </apex:panelGroup>
+        </apex:outputPanel>
+
+        <apex:pageBlockSection Title="Pay History Information for Charge Code '{!chargeCode}'" id="pbSection">
+            <!-- Table to display Pay History Information START -->
+            <apex:pageBlockTable id="pb" value="{!Display}" var="ph" >
+                <apex:column value="{!ph.ContractNumber}" style="text-align:center;">
+                    <apex:facet name="header">
+                        <apex:commandLink value="Contract Number {!IF(sortExp=='ContractNumber', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="ContractNumber" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='ContractNumber',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>
+                <apex:column value="{!ph.PaymentMemo}" >
+                    <apex:facet name="header">
+                        <apex:commandLink value="Payment Memo {!IF(sortExp=='PaymentMemo', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="PaymentMemo" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='PaymentMemo',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>  
+                <apex:column value="{!ph.DueDate}" >
+                    <apex:facet name="header">
+                        <apex:commandLink value="Due Date {!IF(sortExp=='DueDate', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="DueDate" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='DueDate',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>                
+                <apex:column value="{!ph.OutstandingBalance}">
+                    <apex:facet name="header">
+                        <apex:commandLink value="OutstandingBalance {!IF(sortExp=='OutstandingBalance', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="OutstandingBalance" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='OutstandingBalance',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>                 
+                <apex:column value="{!ph.ChargeDescription}" >
+                    <apex:facet name="header">
+                        <apex:commandLink value="ChargeDescription {!IF(sortExp=='ChargeDescription', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="ChargeDescription" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='ChargeDescription',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>                 
+                <apex:column value="{!ph.PaymentAmount}" >
+                    <apex:facet name="header">
+                        <apex:commandLink value="PaymentAmount {!IF(sortExp=='PaymentAmount', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="PaymentAmount" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='PaymentAmount',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>     
+                 <apex:column value="{!ph.PaymentAdjDes}" > <apex:facet name="header"> <apex:commandLink value="PaymentAdjDes {!IF(sortExp=='PaymentAdjDes', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                  <apex:param value="PaymentAdjDes" name="srtColumn" /> <apex:param value="{!IF(sortExp=='PaymentAdjDes', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                   </apex:commandLink> 
+                   </apex:facet> 
+                   </apex:column>
+           
+                <apex:column value="{!ph.InvoiceNumber}" >
+                    <apex:facet name="header">
+                        <apex:commandLink value="InvoiceNumber {!IF(sortExp=='InvoiceNumber', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="InvoiceNumber" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='InvoiceNumber',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>                 
+                <apex:column value="{!ph.InvoiceAmount}" >
+                    <apex:facet name="header">
+                        <apex:commandLink value="InvoiceAmount {!IF(sortExp=='InvoiceAmount', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="InvoiceAmount" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='InvoiceAmount',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>                 
+                <apex:column value="{!ph.AgingBucket}" >
+                    <apex:facet name="header">
+                        <apex:commandLink value="AgingBucket {!IF(sortExp=='AgingBucket', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="AgingBucket" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='AgingBucket',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>                 
+                <apex:column value="{!ph.BatchNumber}" >
+                    <apex:facet name="header">
+                        <apex:commandLink value="BatchNumber {!IF(sortExp=='BatchNumber', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="BatchNumber" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='BatchNumber',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>                 
+                <apex:column value="{!ph.PostingDate}" >
+                    <apex:facet name="header">
+                        <apex:commandLink value="PostingDate {!IF(sortExp=='PostingDate', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="PostingDate" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='PostingDate',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>                 
+                <apex:column value="{!ph.SystemDate}" >
+                    <apex:facet name="header">
+                        <apex:commandLink value="SystemDate {!IF(sortExp=='SystemDate', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="SystemDate" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='SystemDate',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>                 
+                <apex:column value="{!ph.PaymentMethod}" >
+                    <apex:facet name="header">
+                        <apex:commandLink value="PaymentMethod {!IF(sortExp=='PaymentMethod', IF(sortDir=='ASC','?','?'),'')}" action="{!sortByField}" reRender="pb, pagemessages" status="statusNavigate1">
+                            <apex:param value="PaymentMethod" name="srtColumn" />
+                            <apex:param value="{!IF(sortExp=='PaymentMethod',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                        </apex:commandLink>
+                    </apex:facet>
+                </apex:column>                
+            </apex:pageBlockTable>
+            <!-- Table to display Pay History Information END -->
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>    
+    </body>
+</apex:page>

@@ -1,0 +1,199 @@
+<!--
+  @description       : 
+  @author            : ChangeMeIn@UserSettingsUnder.SFDoc
+  @group             : 
+  @last modified on  : 07-12-2021
+  @last modified by  : Rohit Kumar 
+  Modifications Log 
+  Ver   Date         Author                               Modification
+  1.0   07-16-2021   ChangeMeIn@UserSettingsUnder.SFDoc   Initial Version 
+  1.1   07-12-2021   Rohit Kumar                          Second Version
+-->
+<aura:component implements="flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes" 
+                access="global" 
+                description="GC_OCA_CA_Dealer_Application_List"
+                controller="GC_OCA_CA_DealerLandingController">
+
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+    <aura:attribute name="isResendEmailLoading" type="Boolean" default="false" />
+    <aura:attribute name="tableData" type="List" default="[]"/>
+    <aura:attribute name="Data" type="List" default="[]"/>
+    <aura:attribute name="Columns" type="List"/>
+    <aura:attribute name="additionalSearchColumns" type="List"/>
+    <!-- Added as part of UserStory#88191 -->
+    <aura:attribute name="listOfDealerCode" type="List"/>
+
+    <aura:attribute name="unfilteredItems" type="List" default="[]"/>
+   	<aura:attribute name="user" type="User" access="private" default="null"/>
+    <!--Added by Rohit for modal start-->
+    <aura:attribute name="isModalOpen" type="boolean" default="false"/>
+    <aura:attribute name="isJointApp" type="boolean" default="false"/>
+
+    <aura:attribute name="rowData" type="Object"/>
+	 <!--Added by Rohit for modal end-->
+     <!-- US#41536 start -->
+     <aura:attribute name="isCoAppModalOpen" type="boolean" default="false"/>
+     <aura:attribute name="coAppTableData" type="List" default="[]"/>
+     <aura:attribute name="coAppColumns" type="List"/>
+     <!-- US#41536 end -->
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}" />
+   <!--  <aura:attribute name="onlineCreditApp" type="Online_Credit_Application__c" />-->
+   <aura:attribute name="onlineCreditApp" type="sobjectType" default="{ 'sobjectType': 'Online_Credit_Application__c' }" />
+    <!--Adding these changes as part of story #62492 Krishna Sanka-->
+   <aura:attribute name="licenseUrls" type="List" default="[]" />
+   <aura:attribute name="isLicenseModalOpen" type="Boolean" default="false"/>
+     <!--End of Changes #62492-->
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <div >
+        <!-- 41538: Update keyField and pageSize attribute -->
+        <c:GC_OCA_CA_ApplicationListDataTable aura:id="GCA_CA_OCA_Applications"
+                                     keyField="ID"
+                                     ShowSearch="true"
+                                     ShowPagination="true"
+                                     ShowTitle="false"
+                                     pageSize="10"
+                                     Title="the title"
+                                     IsLoading="{!v.IsLoading}"
+                                     Columns="{!v.Columns}"
+                                     Data="{!v.tableData}"
+                                     additionalSearchColumns="{!v.additionalSearchColumns}"
+                                     listOfDealerCode="{!v.listOfDealerCode}" 
+                                     sortedBy="submittedOn"
+                                     sortedDirection="DESC" 
+                                     showSubmittedDateFilter="true" 
+                                     childDataChange="{!c.handleChildDataChange}"
+                                     />
+		<!--Modal popup Code added for submitted date filter-->
+    </div>
+    <!--Modal popup Code Start here by Rohit-->
+     
+    <div class="slds-m-around_xx-large">
+        <!--Use aura:if tag to display/hide popup based on isModalOpen value-->  
+        <aura:if isTrue="{!v.isModalOpen}">
+             
+            <!-- Modal/Popup Box starts here-->
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box Header Starts here-->
+                    <header class="slds-modal__header trans-info-model-header">
+                        <lightning:buttonIcon iconName="utility:close"
+                                              onclick="{! c.closeModel }"
+                                              alternativeText="close"
+                                              variant="bare-inverse"
+                                              class="slds-modal__close trans-info-model"/>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{!$Label.c.GC_OCA_CA_Header}</h2>
+                    </header>
+                    <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p>{!$Label.c.GC_OCA_CA_Paragraph}
+                        </p>
+                    </div>
+                    <!--Modal/Popup Box Footer Starts here-->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand"
+                                          label="{!$Label.c.GC_OCA_CA_ModalButton}"
+                                          title="I AGREE"
+                                          value="I AGREE"
+                                          onclick="{!c.submitDetails}"/>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+    </div>
+     <!--Modal popup Code End here by Rohit-->
+
+     <!--CoApp Modal popup Code Start here  US#41536-->
+     
+    <div class="slds-m-around_xx-large">
+        <!--Use aura:if tag to display/hide popup based on isCoAppModalOpen value-->  
+        <aura:if isTrue="{!v.isCoAppModalOpen}">
+             
+            <!-- Modal/Popup Box starts here-->
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box Header Starts here-->
+                    <header class="slds-modal__header trans-info-model-header">
+                        <lightning:buttonIcon iconName="utility:close"
+                                              onclick="{! c.closeCoAppModel }"
+                                              alternativeText="close"
+                                              variant="bare-inverse"
+                                              class="slds-modal__close trans-info-model"/>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{!$Label.c.GC_OCA_Coapp_Header}</h2>
+                    </header>
+                    <!--Modal/Popup Box Body Starts here-->
+                    <div class="slds-modal__content slds-p-around_medium slds-is-relative" id="modal-content-id-2">
+
+                        <!-- Co-applicants table -->
+                          <c:GC_CC_DataTableClientSide
+                                             ShowSearch="false"
+                                             ShowPagination="false"
+                                             ShowTitle="false"
+                                             Columns="{!v.coAppColumns}"
+                                             Data="{!v.coAppTableData}"/>
+                        <!-- Scoped spinner overlay for resend email action -->
+                        <aura:if isTrue="{!v.isResendEmailLoading}">
+                            <div class="slds-is-absolute slds-align_absolute-center coapp-resend-overlay">
+                                <lightning:spinner size="small" alternativeText="Sending..." />
+                            </div>
+                        </aura:if>
+                    </div>
+                    <!--Modal/Popup Box Footer Starts here-->
+                    <footer class="slds-modal__footer">
+                        <lightning:button variant="brand"
+                                          label="{!$Label.c.GC_OCA_CoApp_Close}"
+                                          title="CLOSE"
+                                          value="Close"
+                                          onclick="{!c.closeCoAppModel}"/>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+    </div>
+     <!--CoApp Modal popup Code End here-->
+    
+    
+     <!--Adding these changes as part of story #62492 Krishna Sanka-->
+     <div class="slds-m-around_xx-large">
+    <aura:if isTrue="{!v.isLicenseModalOpen}">
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true" aria-describedby="modal-content-id-3" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Modal Header -->
+            <header class="slds-modal__header trans-info-model-header">
+                <lightning:buttonIcon iconName="utility:close"
+                                      onclick="{! c.closeLicenseModal }"
+                                      alternativeText="close"
+                                      variant="bare-inverse"
+                                      class="slds-modal__close trans-info-model"/>
+                <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">{!$Label.c.GC_OCA_Dealertable_License}</h2>
+            </header>
+
+            <!-- Modal Body -->
+            <div class="slds-modal__content slds-p-around_medium">
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <aura:iteration items="{!v.licenseUrls}" var="url">
+                        <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-p-around_small">
+                            <img src="{!url}" alt="License Image" style="max-width: 100%; max-height: 400px;" />
+                        </div>
+                    </aura:iteration>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <footer class="slds-modal__footer">
+                <lightning:button variant="brand"
+                                  label="CLOSE"
+                                  title="CLOSE"
+                                  value="Close"
+                                  onclick="{!c.closeLicenseModal}"/>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</aura:if>
+          </div>
+ <!--End of Changes #62492-->
+</aura:component>

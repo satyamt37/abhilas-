@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Clear_Scheduled_Payment</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Clear Scheduled Payment</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/19.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/19.0/apex.js&quot;)}
+var records = {!GETRECORDIDS($ObjectType.CaseContract__c)}; 
+if (records[0] == null) { 
+alert(&quot;Please select at least one record to delete&quot;); 
+} 
+else{ 
+
+var caseid = &apos;{!Case.Id}&apos;;
+var accId = &apos;{!Case.AccountId}&apos;;
+
+var retVal= sforce.apex.execute(&quot;DetachCaseConHandler&quot;,&quot;clearSchedulePayment&quot;,
+                           {CaseContracts:records,casId:caseid,accId:accId});
+
+if(retVal == &apos;success&apos;){
+alert(&apos;Scheduled Payment Cleared successfully.&apos;);
+location.reload(true);
+}
+}</url>
+</WebLink>

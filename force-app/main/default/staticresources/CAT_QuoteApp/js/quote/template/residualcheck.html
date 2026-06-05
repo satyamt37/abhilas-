@@ -1,0 +1,121 @@
+<div class="modal-dialog">
+  <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal" aria-hidden="true" id="closeResidual">&times;</button>
+      <div class="modal-title"><%-equipment.model%> - Residual Check</div>
+    </div>
+    <div class="modal-body residualcheck">
+
+          <div class="row">
+        <div class="col-md-6">
+          <label class="control-label input-group-addon modal_label">Current Hours*:</label>
+        </div>
+        <div class="col-md-6">
+
+             <input type="text" class="form-control validateInput number-textfield" maxlength="6" name="mCurrHrs" id="mCurrHrs" data-field-type="mCurrHrs">
+
+           <p id="mCurrHrsError" class="error hide"></p>
+        </div>
+      </div>
+          <div class="row">
+        <div class="col-md-6">
+          <label class="control-label input-group-addon modal_label">Yearly Hours/Usage*:</label>
+        </div>
+        <div class="col-md-6">
+           <input type="text" class="form-control validateInput number-textfield" maxlength="4" name="mUsage" id="mUsage" data-field-type="mUsage" >
+           <p id="mUsageError" class="error hide"></p>
+        </div>
+      </div>
+          <div class="row">
+            <div class="col-md-6">
+              <label class="control-label input-group-addon modal_label">Serial Number*:</label>
+            </div>
+            <div class="col-md-6">
+              <input type="text" class="form-control validateInput number-textfield" maxlength="40" name="mSlNum" id="mSlNum" data-field-type="mSlNum" >
+              <p id="mSlNumError" class="error hide"></p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <label class="control-label input-group-addon modal_label">Application*:</label>
+            </div>
+            <div class="col-md-6">
+              <select class="selectpicker show-tick" data-live-search="false" name="mApp" id="mAppOptions">
+                <option value="Standard Construction Environment" >Standard Construction Environment</option>
+                <option value="Corrosive Environment" >Corrosive Environment</option>
+                <option value="Abrasive Environment">Abrasive Environment</option>
+                <option value="High Impact Environment">High Impact Environment</option>
+                <option value="Industrial Environment">Industrial Environment</option>
+                <option value="Severe Environment">Severe Environment</option>
+                <option value="Manure Environment">Manure Environment</option>
+                <option value="Situational Environment">Situational Environment</option>
+                <option value="Other Environment">Other Environment</option>
+              </select>
+              <i><span id="mEnvDtls"></span></i>
+              <p id="mAppError" class="error hide"></p>
+            </div>
+          </div>
+          <div id="equipConfTitle">
+            <h4>Equipment configuration</h4>
+            <div id="accordion" class="panel-group">
+              <%if(vmtConfig!==null){%>
+                <div class="panel panel-default">
+                  <div class="panel-heading">
+                    <div class="panel-title">Config<a data-toggle="collapse" data-parent="#accordion" href="#collapseThree"><span class="glyphicon glyphicon-plus pull-right fontSize18"></span></a>
+                    </div>
+                  </div>
+                  <div id="collapseThree" class="panel-collapse collapse">
+                    <div class="panel-body">
+                      <%_.each(vmtConfig, function(config, index, vmtConfig) {
+                        if(index%2==0){%>
+                          <div class="row cat-marginTop10">
+                            <div class="col-md-6 text-center ">
+                              <button type="button" class="cat-residual-check-toggle config fontWeigthNormal .cat-equip-e cat-editBtn" id="opt<%-config%>"><%-config%></button>
+                            </div>
+                            <%if(index == (vmtConfig.length)-1){%></div><%}%>
+                            <%}else{%>
+                              <div class="col-md-6 text-center ">
+                                <button type="button" class="cat-residual-check-toggle config fontWeigthNormal .cat-equip-e cat-editBtn" id="opt<%-config%>"><%-config%></button>
+                              </div>
+                            </div>
+                          <%}
+                          });%>
+                        </div>
+                      </div>
+                    </div>
+              <%}%>
+              <%if(vmtAsset!==null){%>
+                <div class="panel panel-default">
+                  <div class="panel-heading">
+              <div class="panel-title">Asset Tool<a data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" ><span class="glyphicon glyphicon-plus pull-right fontSize18"></span> </a> </div>
+            </div>
+                  <div id="collapseTwo" class="panel-collapse collapse">
+                    <div class="panel-body">
+                      <%_.each(vmtAsset, function(asset, index, vmtAsset) {
+                        if(index%2==0){%>
+                          <div class="row cat-marginTop10">
+                            <div class="col-md-6 text-center ">
+                              <button type="button" class="cat-residual-check-toggle asset fontWeigthNormal .cat-equip-e cat-editBtn" id="opt<%-asset%>"><%-asset%></button>
+                            </div>
+                            <%if(index == (vmtAsset.length) -1 ){%></div><%}%>
+                            <%}else{%>
+                              <div class="col-md-6 text-center ">
+                                <button type="button" class="cat-residual-check-toggle asset fontWeigthNormal .cat-equip-e cat-editBtn" id="opt<%-asset%>"><%-asset%></button>
+                              </div>
+                            </div>
+                            <%}
+                          });%>
+                        </div>
+                      </div>
+                    </div>
+              <%}%>
+            </div>
+          </div>
+
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn closepopup" id="saveResidual" index="<%-index%>"><%-commonbundle.btnsave%></button>
+      <button type="button" class="btn" id="resetResidual" index="<%-index%>">Reset</button>
+    </div>
+  </div>
+</div>

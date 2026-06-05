@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mexico_Customers_Expiring_6_Months1</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Next_Contract_Expiring__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Last_Contract_Booked__c</columns>
+    <columns>Customer_Since__c</columns>
+    <columns>ACCOUNT.ADDRESS1_COUNTRY</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Unison_Customer_Account_Type</value>
+    </filters>
+    <filters>
+        <field>Next_Contract_Expiring__c</field>
+        <operation>lessThan</operation>
+        <value>1/6/2013</value>
+    </filters>
+    <label>Mexico Customers Expiring - 6 Months</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <group>Mexico_Panama</group>
+    </sharedTo>
+</ListView>

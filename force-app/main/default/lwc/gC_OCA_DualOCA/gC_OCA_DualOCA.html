@@ -1,0 +1,354 @@
+<template >
+    <template lwc:if={displayContinueAndSubmittedSection}>
+        <div class="slds-p-around_medium">
+            <lightning-breadcrumbs class="slds-m-bottom_small">
+                <lightning-breadcrumb label="Home"></lightning-breadcrumb>> {labels.GC_CA_CreditApplications}
+            </lightning-breadcrumbs>
+
+            <h1 class="slds-text-heading_medium slds-m-top_xx-small">
+                {labels.GC_CA_CreditApplications}
+            </h1>
+        </div>
+    </template>
+    <!-- Dynamic changes added by Ashwini K, this cmp is configurable at mdt level(Credit App Detail mdt) -->
+    <!-- Page header and sub-header display-->
+    <template for:each={screenDetails} for:item="screenDetail" for:index="index" >
+        <div key={screenDetail.recordTypeDevName}  class = "headerAlignment">
+            <lightning-layout multiple-rows="true"> 
+                <template if:true={screenDetail.displayTypeHeader}>
+                    <lightning-layout-item size="12" padding="around-large" class="header" data-target-id={screenDetail.fieldSequence}>
+                    <lightning-formatted-rich-text value={screenDetail.customLabel}></lightning-formatted-rich-text>
+                    </lightning-layout-item>
+                </template>
+
+                <lightning-layout-item size="12" class="slds-p-left--large slds-p-right--large header">
+                    <template if:true={screenDetail.displayTypeSubHeader}>
+                    <lightning-formatted-rich-text value={screenDetail.customLabel}></lightning-formatted-rich-text>
+                </template>
+    
+                <template if:true={screenDetail.displayTextLabel}>
+                        <p class="slds-m-top_medium">
+                            <lightning-formatted-rich-text
+                                value={screenDetail.customLabel}>
+                            </lightning-formatted-rich-text>
+                        </p>
+                </template>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </template>  <br /><br /> <br />
+
+    <!-- Page tiles display - Cat Card/Retail/Dual -->
+    <div class="slds-grid slds-gutters slds-align_absolute-center">
+        <template for:each={screenDetails} for:item="screenDetail" for:index="index" >
+            <div key={screenDetail.recordTypeDevName}>
+                <div class="slds-col">
+                    <span>
+                        <!-- Dual Tile double image -->
+                    <template if:true={screenDetail.isDual}>
+                        <template if:true={screenDetail.availableForDual}>
+                            <template if:true={screenDetail.hasRetailAndCatCardImages}>
+                            <div class="slds-p-left_medium slds-m-left_medium slds-p-bottom_xx-small slds-p-top_xx-small tile-head">
+                                {labels.recommendedLabel}
+                            </div>
+                            <lightning-layout-item  size="6" padding="horizontal-small"  class="section-passive slds-tabs_card tile3"
+                            onclick={serviceSelectionHandler} name="tile3" data-target-id={screenDetail.fieldSequence} >
+                            <div class="slds-align--absolute-center noHover">
+                                <img src={screenDetail.retailImageUrl} width="30" height="20" />&nbsp;&nbsp;
+                                <lightning-icon icon-name="utility:add" size="x-small"></lightning-icon>&nbsp;&nbsp;
+                                <img src={screenDetail.catCardImageUrl} width="30" height="20" />
+                            </div>
+                            <div class="slds-m-top--medium">
+                                <lightning-formatted-rich-text value={screenDetail.customLabel}></lightning-formatted-rich-text>
+                            </div>
+                        </lightning-layout-item>
+                        </template>
+                    </template>
+                    </template>
+                    </span>
+                </div>
+                <div class="slds-col">
+                    <span>
+                        <!-- Retail Tile -->
+                    <template if:true={screenDetail.isRetail}>
+                        <template if:true={screenDetail.availableForRetail}>
+                        <lightning-layout-item size="6" padding="horizontal-small" class="section-passive slds-tabs_card tile1"
+                        onclick={serviceSelectionHandler} name="tile1" data-id='tile1'> 
+                        <div class="slds-align--absolute-center noHover">
+                            <img src={screenDetail.retailImageUrl} width="30" height="20" />
+                        </div>
+                        <div class="slds-m-top--medium">
+                            <lightning-formatted-rich-text value={screenDetail.customLabel}></lightning-formatted-rich-text>
+                        </div>
+                        </lightning-layout-item>
+                        </template>
+                    </template>
+                    </span>
+                </div>
+                <div class="slds-col">
+                <span>
+                    <!-- CatCard Tile -->
+                <template if:true={screenDetail.isCatCard}>
+                    <template if:true={screenDetail.availableForCatCard}>
+                    <lightning-layout-item size="6" padding="horizontal-small" class="section-passive slds-tabs_card tile2"
+                        onclick={serviceSelectionHandler} name="tile2">
+                        <div class="slds-align--absolute-center noHover">
+                            <img src={screenDetail.catCardImageUrl} width="30" height="20" />
+                        </div>
+                        <div class="slds-m-top--medium">
+                            <lightning-formatted-rich-text value={screenDetail.customLabel}></lightning-formatted-rich-text>
+                        </div>
+                    </lightning-layout-item>
+                    </template>
+                </template>
+                </span>
+                </div>
+                <div class="slds-col">
+                    <span>
+                        <!--equipment tile -->
+                    <template if:true={screenDetail.isDual}>
+                        <template if:true={screenDetail.availableForDual}>
+                            <template if:true={screenDetail.hasequipmentLogoImage}>
+                            <lightning-layout-item  size="6" padding="horizontal-small" class={tile1Class}
+                            onclick={serviceSelectionHandlerTest} name="tile1"
+                             data-target-id={screenDetail.fieldSequence}
+                            data-financing-type={screenDetail.productTypeAU}>
+                            <div class="slds-align--absolute-center noHover">
+                                <img src={screenDetail.equipmentLogoUrl} width="60" height="50" />
+                            </div>
+                            <div class="slds-m-top--medium">
+                                <lightning-formatted-rich-text value={screenDetail.customLabel}></lightning-formatted-rich-text>
+                            </div>
+                            <br />
+                            <div class="tile-indicator-wrapper slds-align--absolute-center">
+                                <lightning-input data-type={screenDetail.productTypeAU}
+                                                 type="checkbox"
+                                                 label={screenDetail.customLabel}
+                                                 variant="label-hidden"
+                                                 checked={isEquipmentSelected}
+                                                 onchange={handleCheckboxChange} 
+                                                 class="tile-checkbox">
+                                </lightning-input>
+                            </div>
+                        </lightning-layout-item>
+                        </template>
+                    </template>
+                    </template>
+                  </span>  
+                </div>
+                <div class="slds-col">
+                    <span>
+                        <!-- parts and services  -->
+                    <template if:true={screenDetail.isDual}>
+                        <template if:true={screenDetail.availableForDual}>
+						<template if:true={screenDetail.hasPartsServicesLogoImage}>
+                        <lightning-layout-item size="6" padding="horizontal-small" class={tile2Class}
+                        onclick={serviceSelectionHandlerTest} name="tile2"
+                        data-financing-type={screenDetail.productTypeAU}> 
+                        <div class="slds-align--absolute-center noHover">
+                            <img src={screenDetail.partsServicesLogoUrl} width="60" height="50" />
+                        </div>
+                        <div class="slds-m-top--medium">
+                            <lightning-formatted-rich-text value={screenDetail.customLabel}></lightning-formatted-rich-text>
+                        </div>
+                        <br />
+                        <div class="tile-indicator-wrapper slds-align--absolute-center">
+                            <lightning-input data-type={screenDetail.productTypeAU}
+                                             type="checkbox"
+                                             label={screenDetail.customLabel}
+                                             variant="label-hidden"
+                                             checked={isPartsServiceSelected}
+                                             onchange={handleCheckboxChange} 
+                                             class="tile-checkbox">
+                            </lightning-input>
+                        </div>
+                        </lightning-layout-item>
+						 </template>
+                        </template>
+                    </template>
+                  </span>  
+                </div>
+                <div class="slds-col">
+                <span>
+                    <!-- work tools -->
+                <template if:true={screenDetail.isDual}>
+                    <template if:true={screenDetail.availableForDual}>
+					<template if:true={screenDetail.hasWorkToolsLogoImage}>
+                    <lightning-layout-item size="6" padding="horizontal-small" class={tile3Class}
+                        onclick={serviceSelectionHandlerTest} name="tile3"
+                        data-financing-type={screenDetail.productTypeAU}>
+                        <div class="slds-align--absolute-center noHover">
+                            <img src={screenDetail.workToolUrl} width="60" height="50" />
+                        </div>
+                        <div class="slds-m-top--medium">
+                            <lightning-formatted-rich-text value={screenDetail.customLabel}></lightning-formatted-rich-text>
+                        </div>
+                        <br />
+                        <div class="tile-indicator-wrapper slds-align--absolute-center">
+                            <lightning-input data-type={screenDetail.productTypeAU}
+                                             type="checkbox"
+                                             label={screenDetail.customLabel}
+                                             variant="label-hidden"
+                                             checked={isWorkToolsSelected}
+                                             onchange={handleCheckboxChange} 
+                                             class="tile-checkbox">
+                            </lightning-input>
+                        </div>
+                    </lightning-layout-item>
+                    </template>
+					</template>
+                </template>
+                </span>
+                </div>     
+
+                <div class="slds-col">
+                    <span>
+                        <!-- Rental -->
+                        <template if:true={screenDetail.isDual}>
+                            <template if:true={screenDetail.availableForDual}>
+                                <template if:true={screenDetail.hasRentalLogoImage}>
+                                    <lightning-layout-item size="6" padding="horizontal-small"
+                                       class={tile4Class}
+                                        onclick={serviceSelectionHandlerTest} name="tile4"
+                                        data-financing-type={screenDetail.productTypeAU}>
+                                        <div class="slds-align--absolute-center noHover">
+                                            <img src={screenDetail.rentalUrl} width="60" height="50" />
+                                        </div>
+                                        <div class="slds-m-top--medium">
+                                            <lightning-formatted-rich-text
+                                                value={screenDetail.customLabel}></lightning-formatted-rich-text>
+                                        </div>
+                                        <br />
+                                        <div class="tile-indicator-wrapper slds-align--absolute-center">
+                                            <lightning-input data-type={screenDetail.productTypeAU} type="checkbox"
+                                                label={screenDetail.customLabel} variant="label-hidden"
+                                                checked={isRentalSelected} onchange={handleCheckboxChange}
+                                                class="tile-checkbox">
+                                            </lightning-input>
+                                        </div>
+                                    </lightning-layout-item>
+                                </template>
+                            </template>
+                        </template>
+                    </span>
+                </div>
+                
+            
+            </div>
+            
+        </template>
+    </div>
+    <br />
+
+    <!--Select All with tooltip display-->
+    <template for:each={screenDetails} for:item="screenDetail" for:index="index" >
+        <div key={screenDetail.recordTypeDevName}>
+            <template if:true={screenDetail.isDual}>
+                <template if:true={screenDetail.availableForDual}>
+                    
+                    <template if:true={screenDetail.showSelectAll}>
+                        
+                        <div class="slds-col slds-size_12-of-12 slds-m-top_large slds-align_absolute-center">
+                            <div class="slds-form-element__control slds-grid slds-grid_align-center slds-m-bottom_medium"> 
+                                
+                                <lightning-input
+                                    class="checkbox-align" 
+                                    type="checkbox" 
+                                    label={screenDetail.customLabel} 
+                                    variant="label-hidden" 
+                                    checked={allSelected} 
+                                    onchange={handleSelectAllChange}
+                                   
+                                ></lightning-input>
+                                
+                                <div >
+                                    <span class="slds-form-element__label slds-text-color_default " 
+                                      onclick={handleSelectAllChange}>
+                                   <!-- <span class="slds-form-element__label slds-var-m-right_x-small slds-text-color_default " 
+                                      onclick={handleSelectAllChange}>-->
+                                      <lightning-formatted-rich-text value={screenDetail.customLabel}></lightning-formatted-rich-text>                                  
+                                    </span>     
+                                    <div class="tooltips ">
+                                        <div class="help-icon">
+                                            <lightning-icon icon-name="utility:info" size="xx-small" variant="base"></lightning-icon>
+                                            <span class="tooltiptext">
+                                              <lightning-formatted-rich-text value={screenDetail.selectAllTooltipText}></lightning-formatted-rich-text>
+                                          </span>
+                                        </div>
+                                    </div>
+                                </div>          
+                          </div>
+                        </div>
+                    </template>
+                    </template>
+            </template>
+        </div>
+    </template>   
+    <br /><br />
+
+    <!-- Next Button/Get Started button display -->    
+    <template if:false={displayContinueAndSubmittedSection}>
+        <template for:each={screenDetails} for:item="screenDetail" for:index="index" >
+            <div key={screenDetail.recordTypeDevName}  >
+                <template if:true={screenDetail.displayButton}>
+                    <lightning-layout horizontal-align="space">
+                        <lightning-layout-item size="12" padding="around-small" class="slds-text-align--right">
+                            <template lwc:if={isnextDisabled}>
+                                <button class="slds-button slds-button_brand disabled-nxt-btn" onclick={navigateToApplication}
+                                    disabled={isnextDisabled}>{screenDetail.customLabel}</button>
+                            </template>
+                            <template lwc:else>
+                                <button class="slds-button slds-button_brand nxt-btn" onclick={navigateToApplication}>{screenDetail.customLabel}</button>
+                            </template>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </template>
+            </div>
+        </template>
+    </template>
+
+
+    <!-- Submitted Application and Continute Application Section -->
+    <template lwc:if={displayContinueAndSubmittedSection}>
+        <div class="slds-p-around_medium">
+            <!-- Start New Application -->
+            <div class="slds-grid slds-grid_align-center slds-m-bottom_medium">
+                <!-- <button class="slds-button slds-button_brand" onclick={navigateToApplication}>{labels.GC_OCALand_NewApplicationBtn}</button> -->
+                <template lwc:if={isnextDisabled}> 
+                    <button class="slds-button slds-button_brand disabled-nxt-btn" onclick={navigateToApplication}
+                                    disabled={isnextDisabled}>{labels.GC_OCA_Button_Label_Next}</button>
+                </template>
+                <template lwc:else>
+                    <button class="slds-button slds-button_brand nxt-btn" onclick={navigateToApplication}>{labels.GC_OCA_Button_Label_Next}</button>
+                </template>
+                
+            </div>
+            <div class="slds-grid slds-wrap slds-gutters">
+            <!-- Left column: Submitted Applications -->
+            <div class="slds-size_1-of-1 slds-large-size_8-of-12">
+                <template if:true={checkInProgressOCAExist}>
+                    <c-gc_oca_active-applications oca={oca} owners={owners} user={user}></c-gc_oca_active-applications>
+                </template>
+                <template if:true={displaySubmittedApplication}>
+                    <c-gc_oca_submitted-applications></c-gc_oca_submitted-applications>
+                </template>
+            </div>
+
+            <!-- Right column: My Dealer & Cat Support -->
+            <div class="slds-size_1-of-1 slds-large-size_4-of-12">
+                <!-- My Dealer Card -->
+                <c-gc_oca_my-dealer-card></c-gc_oca_my-dealer-card>
+                <!-- Cat Support Card -->
+                <c-gc_oca_cat-support-card></c-gc_oca_cat-support-card>
+            </div>
+        </div>
+        </div>
+    </template>
+
+    <c-g-c_-o-c-a_-dual-o-c-a_-account-modal options={accOptions} if:true={isAccountModalOpen}
+        ondualocaaccmodal={handleAccountModal}></c-g-c_-o-c-a_-dual-o-c-a_-account-modal>
+
+    <div if:true={isLoading} class="spinner">
+        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+    </div>
+</template>

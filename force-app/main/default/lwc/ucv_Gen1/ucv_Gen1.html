@@ -1,0 +1,157 @@
+<template>
+    <!-- Collapsible wrapper (optional) -->
+    <template if:true={showCollapsibleHeader}>
+        <div class={sectionClass}>
+            <h3 class="slds-section__title">
+                <button 
+                    class="slds-button slds-section__title-action" 
+                    onclick={handleToggle}
+                    aria-expanded={isExpanded}
+                    aria-controls={sectionId}>
+                    <lightning-icon 
+                        icon-name="utility:chevronright" 
+                        size="x-small" 
+                        class="slds-section__title-action-icon slds-button__icon slds-button__icon_left">
+                    </lightning-icon>
+                    <span class="slds-truncate" title={cardTitle}>{cardTitle}</span>
+                </button>
+            </h3>
+            <div 
+                class="slds-section__content" 
+                id={sectionId}
+                aria-hidden={isHidden}>
+                <!-- No lightning-card wrapper when collapsible header is enabled -->
+                
+                <!-- Main card body -->
+                <div class="slds-var-pb_small">
+
+                    <!-- Ensure columns are loaded -->
+                    <template if:true={columns}>
+
+                        <!-- Spinner displayed during loading -->
+                        <template if:true={loading}>
+                            <div class="slds-is-relative slds-p-vertical_medium slds-align_absolute-center">
+                                <lightning-spinner 
+                                    alternative-text="Loading data..." 
+                                    size="small">
+                                </lightning-spinner>
+                            </div>
+                        </template>
+
+                        <!-- Data table with padding wrapper -->
+                        <template if:true={showDataTable}>
+                            <div class={containerClass}>
+                                <lightning-datatable
+                                    key-field="Id"
+                                    data={data}
+                                    columns={columns}
+                                    hide-checkbox-column
+                                    onsort={handleSort}
+                                    sorted-by={sortedBy}
+                                    sorted-direction={sortedDirection}>
+                                </lightning-datatable>
+
+                                <!-- Pagination controls -->
+                                <div class="slds-m-top_small slds-grid slds-grid_align-spread">
+                                    <lightning-button 
+                                        label="Previous" 
+                                        onclick={handlePrev} 
+                                        disabled={disablePrev}>
+                                    </lightning-button>
+
+                                    <div class="slds-align_absolute-center">
+                                        Page {currentPage} of {totalPages} | {totalCount} Accounts
+                                    </div>
+
+                                    <lightning-button 
+                                        label="Next" 
+                                        onclick={handleNext} 
+                                        disabled={disableNext}>
+                                    </lightning-button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- No records message -->
+                        <template if:true={showNoDataMessage}>
+                            <div class="slds-text-align_center slds-text-color_weak slds-p-around_medium">
+                                {noDataMessage}
+                            </div>
+                        </template>
+
+                    </template>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Non-collapsible version (default) -->
+    <template if:false={showCollapsibleHeader}>
+        <lightning-card>
+            <!-- Card title -->
+            <h2 slot="title" class="slds-text-heading_small slds-truncate slds-m-bottom_none">
+                {cardTitle}
+            </h2>
+
+            <!-- Main card body -->
+            <div class="slds-var-pb_small">
+
+                <!-- Ensure columns are loaded -->
+                <template if:true={columns}>
+
+                    <!-- Spinner displayed during loading -->
+                    <template if:true={loading}>
+                        <div class="slds-is-relative slds-p-vertical_medium slds-align_absolute-center">
+                            <lightning-spinner 
+                                alternative-text="Loading data..." 
+                                size="small">
+                            </lightning-spinner>
+                        </div>
+                    </template>
+
+                    <!-- Data table with padding wrapper -->
+                    <template if:true={showDataTable}>
+                        <div class={containerClass}>
+                            <lightning-datatable
+                                key-field="Id"
+                                data={data}
+                                columns={columns}
+                                hide-checkbox-column
+                                onsort={handleSort}
+                                sorted-by={sortedBy}
+                                sorted-direction={sortedDirection}>
+                            </lightning-datatable>
+
+                            <!-- Pagination controls -->
+                            <div class="slds-m-top_small slds-grid slds-grid_align-spread">
+                                <lightning-button 
+                                    label="Previous" 
+                                    onclick={handlePrev} 
+                                    disabled={disablePrev}>
+                                </lightning-button>
+
+                                <div class="slds-align_absolute-center">
+                                    Page {currentPage} of {totalPages} | {totalCount} Accounts
+                                </div>
+
+                                <lightning-button 
+                                    label="Next" 
+                                    onclick={handleNext} 
+                                    disabled={disableNext}>
+                                </lightning-button>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- No records message -->
+                    <template if:true={showNoDataMessage}>
+                        <div class="slds-text-align_center slds-text-color_weak slds-p-around_medium">
+                            {noDataMessage}
+                        </div>
+                    </template>
+
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+</template>

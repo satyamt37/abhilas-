@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contract_Lease_Term_Mediterraneans</fullName>
+    <booleanFilter>(1 AND 2 AND 3 AND 4) OR 5</booleanFilter>
+    <columns>LEAD.COMPANY</columns>
+    <columns>LEAD.STATUS</columns>
+    <columns>Lead_Stage__c</columns>
+    <columns>Next_Step__c</columns>
+    <columns>Syndicated__c</columns>
+    <columns>Termination_Date__c</columns>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>CORE.USERS.LAST_NAME</columns>
+    <columns>LEAD.UNREAD</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Lead.Lease_Termination_Type</value>
+    </filters>
+    <filters>
+        <field>Source_Database__c</field>
+        <operation>equals</operation>
+        <value>ES</value>
+    </filters>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Unqualified</value>
+    </filters>
+    <filters>
+        <field>Contract_Number__c</field>
+        <operation>startsWith</operation>
+        <value>586</value>
+    </filters>
+    <filters>
+        <field>Contract_Number__c</field>
+        <operation>startsWith</operation>
+        <value>587</value>
+    </filters>
+    <label>Contract/Lease Term - ELTRAK</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <group>MediterraneanArea</group>
+        <group>SystemAdmins</group>
+    </sharedTo>
+</ListView>

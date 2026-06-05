@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Check whether the case approval status is Approved.</description>
+        <name>Case_Approval_Status_Equal_To_Approved</name>
+        <label>Case Approval Status Equal To Approved</label>
+        <locationX>182</locationX>
+        <locationY>311</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>When_Approval_Status_is_Approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Approval_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CVA_Reimbursement_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>ApprovaNeeded</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_CVA_Reimbursement_Status</targetReference>
+            </connector>
+            <label>When Approval Status is Approved</label>
+        </rules>
+    </decisions>
+    <description>Update the CVA Reimbursement Status field from Approval Needed to Submitted When Case Approval Status is changed to Approved.</description>
+    <environments>Default</environments>
+    <interviewLabel>U {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>GC_CVA_Update_CVA_Reimbursement_Status_To_Submitted</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Update the value of CVA Reimbursement Status to Submitted.</description>
+        <name>Update_CVA_Reimbursement_Status</name>
+        <label>Update CVA Reimbursement Status</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CVA_Reimbursement_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>ApprovaNeeded</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>CVA_Reimbursement_Status__c</field>
+            <value>
+                <stringValue>Submitted</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Case_Approval_Status_Equal_To_Approved</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>CVA Reimbursement Status - Approval Needed</description>
+        <name>ApprovaNeeded</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>Approval Needed</stringValue>
+        </value>
+    </variables>
+</Flow>

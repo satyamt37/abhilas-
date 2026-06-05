@@ -1,0 +1,84 @@
+<aura:component description="MQA_QApp_Equipment_FMP">
+	<aura:attribute name="equipmentProductWithFMP" type="Object" />
+
+	<aura:attribute name="stackablePrograms" type="List" default="[]" access="private"/>
+	<aura:attribute name="unstackablePrograms" type="List" default="[]" access="private"/>
+	<aura:attribute name="selectedStackablePrograms" type="List" default="[]" access="private"/>
+	<aura:attribute name="selectedUnstackablePrograms" type="List" default="[]" access="private"/>
+	<!-- ALM3289-->
+	<aura:attribute
+                    name="wrapper"
+                    type="Object"
+                    description="Wrapper object for Opp or Quote Template"
+                    />
+	<aura:attribute name="selectedMerchandiseProgram" type="string"/>
+	<aura:attribute name="selectedMerchandise" type="TA_merchandisePrograms__c"/>
+
+
+	<aura:handler name="init" value="{!this}" action="{!c.init}"/>
+	<aura:method name="getSelectedMerchandise" action="{!c.getSelectedMerchandise}"/>
+
+	<lightning:notificationsLibrary aura:id="notifLib"/>
+
+	<aura:if isTrue="{!not(empty(v.equipmentProductWithFMP.merchandiseList))}">
+        
+        <div>{!$Label.c.MQA_FMP_Disclaimer}</div>
+        
+        <c:GC_CC_ExpandableSection title="{!$Label.c.MQA_FMP_ProgramsCombine}" displayBackTopLink="false">
+		<aura:if isTrue="{!not(empty(v.stackablePrograms))}">
+        	{!$Label.c.MQA_FMP_Include}
+        </aura:if>
+		<aura:iteration items="{!v.stackablePrograms}" var="option">
+			<lightning:layout multipleRows="true">
+				<lightning:layoutItem size="12">
+					<lightning:layout>
+						<lightning:layoutItem padding="horizontal-small">
+  							
+							<lightning:input type="checkbox"
+                                             class="slds-checkbox_faux"
+							                 aura:id="stackable"
+							                 label="{!option.merchandisename__c}"
+							                 value="{!option.id__c}"
+							                 checked="{!option.selected}"
+							                 onchange="{!c.handleStackableToggle}"/>
+						</lightning:layoutItem>
+                        
+						<!--<lightning:layoutItem padding="horizontal-small">
+							{!option.merchandisename__c}
+						</lightning:layoutItem>-->
+					</lightning:layout>
+				</lightning:layoutItem>
+			</lightning:layout>
+        </aura:iteration>
+        </c:GC_CC_ExpandableSection>
+
+        <c:GC_CC_ExpandableSection title="{!$Label.c.MQA_FMP_ProgramsNotCombine}" displayBackTopLink="false">
+        <aura:if isTrue="{!not(empty(v.unstackablePrograms))}">
+        	{!$Label.c.MQA_FMP_Include}
+        </aura:if>
+		<aura:iteration items="{!v.unstackablePrograms}" var="option">
+			<lightning:layoutItem size="12">
+				<lightning:layout>
+					<lightning:layoutItem padding="horizontal-small">
+						<lightning:input type="checkbox"
+						                 aura:id="unstackable"
+						                 label="{!option.merchandisename__c}"
+						                 value="{!option.id__c}"
+						                 checked="{!option.selected}"
+						                 onchange="{!c.handleUnStackableToggle}"/>
+					</lightning:layoutItem>
+					<!--<lightning:layoutItem padding="horizontal-small">
+						{!option.merchandisename__c}
+					</lightning:layoutItem> -->
+				</lightning:layout>
+			</lightning:layoutItem>
+        </aura:iteration>
+        </c:GC_CC_ExpandableSection>
+
+		<aura:set attribute="else">
+			{!$Label.c.MQA_NoFMPs}
+		</aura:set>
+	</aura:if>
+
+
+</aura:component>

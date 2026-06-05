@@ -1,0 +1,32 @@
+<template>
+        <template lwc:if={isLoading}>
+
+        </template>
+        <template lwc:else>
+            <section class="slds-p-around_medium"> 
+                <h2 class="slds-text-heading_small slds-m-bottom_small">{label.GC_OCA_My_Dealer}</h2>
+                <article class="slds-card dealer-card">
+                    <div class="slds-card__body slds-card__body_inner">
+                        <div class="slds-media">
+                            <div class="slds-media__figure">
+                                <lightning-avatar src={avatarUrl}></lightning-avatar>
+                            </div>
+                            <div class="slds-media__body">
+                                <p class="slds-text-title_bold">{acc.Name}</p>
+                                <p class="slds-truncate">{acc.BillingCountry}</p>
+                                <p class="slds-truncate">{acc.BillingStreet} </p>
+                                
+                                <p class="slds-truncate">{acc.BillingCity} {acc.BillingState} {acc.BillingPostalCode}</p>
+                                <p>
+                                    <a href={dealerPhone} class="slds-truncate">{acc.Dealer_Main_Phone__c}</a>
+                                </p>
+                                <p>
+                                    <a href={dealerEmail} class="slds-truncate">{acc.Dealer_Email__c}</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+              </section>
+        </template>
+</template>

@@ -1,0 +1,214 @@
+<!-- Component Created by harshdeep for IDV Section and popup-Model US:65928  -->
+<template>
+    <div class="full-width-header slds-p-around_medium">
+        {label.ID_VerificationHeader}
+    </div>
+    <br />
+    <div lwc:if={showInProgressIdvPopup}><!--Added to get Status of IDV Story 68927-->
+        <lightning-formatted-rich-text value={label.varificationMessage}></lightning-formatted-rich-text>
+    </div>
+    <div lwc:else>
+        <p>
+            {label.IDV_CompleteText} <a href="javascript:void(0)" onclick={handlePhoneClick}
+                name="PhoneNum">{label.Phone_Num}</a>
+        </p>
+        <br />
+        <lightning-formatted-rich-text value={label.IDV_CompleteText2}></lightning-formatted-rich-text>
+        <br /> <br />
+        <lightning-button label={label.Start_IDV} class="customidv-button slds-m-top_medium"
+            onclick={startIDVerification} variant="brand" disabled={btnIDVStarted}> </lightning-button>
+    </div>
+
+    <template if:true={showMobConfirmPopup}>
+        <div class={backdropClass}></div>
+        <section role="dialog" tabindex="-1" aria-labelledby="idvmodal-heading-01" aria-modal="true"
+            aria-describedby="idvmodal-content-id-1" class={modalClass}>
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                        {label.Confirm_MOB}
+                    </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium content-position" id="modal-content-id-3">
+                    <template if:true={showIdvCalloutSpinner}>
+                        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+                    </template>
+                    <p>{label.StartIDV_Popup1}</p> <br />
+
+                    <template if:true={showPhoneField}>
+                        <c-gc_oca_genericphonefield class="check_valid" code_label="Phone Number"
+                            passed-in-phone={phoneNumber} type="phone" value={phoneCode} onchange={handleChange}
+                            data-target-id="mobilePhone" data-id="Phone" phone_required="false" code_required="false"
+                            phone_placeholder="Enter mobile number" variant="label-stacked"
+                            ongetphoneflag={getPhoneFlag} guestuser={guestuser}
+                            default-country={defaultCountryCode}></c-gc_oca_genericphonefield>
+                    </template>
+                    <p>{label.Expire_text}</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button buttonCap slds-button_outline-brand" onclick={handleCancel}>
+                        {label.Cancel}
+                    </button>
+                    <button class="slds-button buttonCap slds-button_brand" onclick={handleConfirm}
+                        disabled={showIdvCalloutSpinner}>
+                        {label.Confirm}
+                    </button>
+                </footer>
+            </div>
+        </section>
+    </template>
+
+    <template if:true={showInProgressPopup}>
+        <div class={backdropClassInProgress}></div>
+        <section role="dialog" tabindex="-1" aria-labelledby="idvmodal-heading-02" aria-modal="true"
+            aria-describedby="idvmodal-content-id-1" class={modalClassInProgress}>
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">
+                        {label.InProgress}
+                    </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium content-position" id="modal-content-id-2">
+                    <template if:true={showInProgressSpinner}>
+                        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+                    </template>
+                    <p>{label.LinkSent}{phoneCodeToShow} {phoneNumber}<lightning-formatted-rich-text
+                            value={label.InprogressText}></lightning-formatted-rich-text></p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button buttonCap slds-button_brand" onclick={handleVerificationComplete}
+                        disabled={showInProgressSpinner}>
+                        {label.VerificationComplete}
+                    </button>
+                </footer>
+            </div>
+        </section>
+    </template>
+
+    <template if:true={ShowFirstModel}>
+        <div class={backdropClassFirstModel}></div>
+        <section role="dialog" tabindex="-1" aria-labelledby="idvmodal-heading-03" aria-modal="true"
+            aria-describedby="idvmodal-content-id-3" class={modalClassFirstModel}>
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">
+                        {label.CompleteIDVContinue}
+                    </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-4">
+                    <template if:true={showTrackerCalloutSpinner}>
+                        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+                    </template>
+                    <p>{label.FinishIDVProcess}</p> </br>
+                    <!-- First Tile: Check Icon US: 79571 -->
+                    <lightning-layout-item size="6" padding="vertical-small"
+                        class="section-passive slds-tabs_card tile1" onclick={tile1Handler} name="tile1">
+                        <div
+                            class="slds-grid slds-grid_align-start slds-grid_vertical-align-center slds-p-around_x-small">
+                            <div class="slds-m-right_xx-small" style="margin-left: -7px;">
+                                <lightning-icon icon-name="utility:check" variant="neutral" size="small"
+                                    alternative-text="Indicates approval">
+                                </lightning-icon>
+                            </div>
+                            <div class="slds-m-left_x-small">
+                                <lightning-formatted-rich-text
+                                    value={label.CompleteVerification}></lightning-formatted-rich-text><br />
+                                <lightning-formatted-rich-text value={label.UploadedID}></lightning-formatted-rich-text>
+                            </div>
+                        </div>
+                    </lightning-layout-item> </br> <br />
+                    <!-- Second Tile: Mobile Icon US: 79571-->
+                    <lightning-layout-item size="6" padding="vertical-small"
+                        class="section-passive slds-tabs_card tile2" onclick={tile2Handler} name="tile2">
+                        <div
+                            class="slds-grid slds-grid_align-start slds-grid_vertical-align-center slds-p-around_x-small">
+                            <div class="slds-m-right_xx-small" style="margin-left: -7px;">
+                                <lightning-icon icon-name="utility:phone_portrait" variant="neutral" size="small"
+                                    alternative-text="Mobile icon"></lightning-icon>
+                            </div>
+                            <div class="slds-m-left_x-small">
+                                <lightning-formatted-rich-text
+                                    value={label.NewLink}></lightning-formatted-rich-text><br />
+                                <lightning-formatted-rich-text
+                                    value={label.LinkExpired}></lightning-formatted-rich-text>
+                            </div>
+                        </div>
+                    </lightning-layout-item> </br> </br>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button buttonCap slds-button_outline-brand" onclick={handleCancelFirstModel}>
+                        {label.Cancel}
+                    </button>
+                    <button class="slds-button buttonCap slds-button_brand" onclick={triggerDocVerificationStatusTokenCallout}
+                        disabled={continueIDVbtn}>
+                        {label.VerificationComplete}
+                    </button>
+                </footer>
+            </div>
+        </section>
+    </template>
+ 
+    <template if:true={ShowSecondModel}>
+        <div class={backdropClassSecondModel}></div>
+        <section role="dialog" tabindex="-1" aria-labelledby="idvmodal-heading-04" aria-modal="true"
+            aria-describedby="idvmodal-content-id-4" class={modalClassSecondModel}>
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-04" class="slds-text-heading_medium slds-hyphenate">
+                        {label.VerfNotComplete}
+                    </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-5">
+                    <p>{label.StillNotComplete}</p> </br>
+                    <lightning-layout-item size="6" padding="vertical-small"
+                        class="section-passive slds-tabs_card tile3" name="tile3">
+                        <div
+                            class="slds-grid slds-grid_align-start slds-grid_vertical-align-center slds-p-around_x-small">
+                            <div class="slds-m-left_x-small">
+                                <lightning-formatted-rich-text
+                                    value={label.IDVCommonIssues}></lightning-formatted-rich-text>
+                            </div>
+                        </div>
+                    </lightning-layout-item> </br> </br>
+                    <lightning-formatted-rich-text value={label.NeedHelp}></lightning-formatted-rich-text><a
+                        href="javascript:void(0)" onclick={handlePhoneClick} name="NeedHelp"> {label.NeedHelpNum}</a>
+                    <br />
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button buttonCap slds-button_outline-brand" onclick={handleCancelSecondModel}>
+                        {label.Cancel}
+                    </button>
+                    <button class="slds-button buttonCap slds-button_brand" onclick={handleIDVVerfContinue}>
+                        {label.SendNewLink}
+                    </button>
+                </footer>
+            </div>
+        </section>
+    </template>
+  
+    <template if:true={ShowThirdModel}>
+        <div class={backdropClassThirdModel}></div>
+        <section role="dialog" tabindex="-1" aria-labelledby="idvmodal-heading-05" aria-modal="true"
+            aria-describedby="idvmodal-content-id-5" class={modalClassThirdModel}>
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-05" class="slds-text-heading_medium slds-hyphenate">
+                        {label.VerfLimitReach}
+                    </h2>
+                    <button class="slds-button slds-button_icon slds-modal__close" title="Close" onclick={handleClose}>
+                        <lightning-icon icon-name="utility:close" alternative-text="Close"
+                            size="small"></lightning-icon>
+                    </button>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-6">
+                    <lightning-formatted-rich-text value={label.VerfLimitReach1}></lightning-formatted-rich-text>
+                    </lightning-formatted-rich-text><a href="javascript:void(0)" onclick={handlePhoneClick}
+                        name="NeedHelp">
+                        &nbsp; {label.NeedHelpNum} </a>
+                    <lightning-formatted-rich-text value={label.VerfLimitReach2}></lightning-formatted-rich-text>
+                    </br></br>
+                </div>
+            </div>
+        </section>
+    </template>
+</template>

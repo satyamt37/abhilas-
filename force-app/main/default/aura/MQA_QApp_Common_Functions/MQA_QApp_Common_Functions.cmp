@@ -1,0 +1,24 @@
+<aura:component 
+                description="MQA_QApp_Common_Functions"
+                implements="flexipage:availableForAllPageTypes" 
+                access="global" >
+	
+    <aura:attribute name="pageComponent" type="Object" description="instance of parent which will call the method"/>   
+        
+<aura:method name="showErrorToast" action="{!c.showErrorToast}"  description="Use to show a toast message" >
+    <aura:attribute name="title"    type="String"   description="title of toast" />
+    <aura:attribute name="message"  type="String"   description="message inside of the toast"/>
+    <aura:attribute name="mode"     type="String"   description="sticky, dismissible, or pester" />
+</aura:method>
+    
+<aura:method name="showSuccessToast" action="{!c.showSuccessToast}"  description="Use to show a toast message" >
+    <aura:attribute name="title"    type="String"   description="title of toast" />
+    <aura:attribute name="message"  type="String"   description="message inside of the toast"/>
+    <aura:attribute name="mode"     type="String"   description="sticky, dismissible, or pester" />
+</aura:method>
+              
+<aura:method name="MoveLabelUpIfHasValue" action="{!c.MoveLabelUpIfHasValue}"  description="Use to move the label above the input if it has already value set" >
+    <aura:attribute name="controlArray" type="Object" description="" />
+</aura:method>
+        
+</aura:component>

@@ -1,0 +1,14 @@
+<template>
+    <div if:true={isBannerVisible} class={headCls}>
+        <div class="apply-now-label banner-text-division slds-p-horizontal_medium banner-text">{bannerLabelPartOne}&nbsp; 
+        <!-- <div class="apply-now-label banner-text-division slds-p-horizontal_medium banner-text">{label.bannerInfoHeadingText}&nbsp;  -->
+            <a href={bannerUrl} style="color:white; text-decoration:none;" target="_blank">{bannerLabelPartTwo}</a>
+            <!-- <a href={bannerUrl} style="color:white; text-decoration:none;" target="_blank">{label.bannerInfoHeadingText2}</a> -->
+        </div>
+        <div class="slds-grid alignment-class buttons">
+            <div class="button-common close-cross">
+                <Button class="slds-button slds-m-left_small" onclick={handleClose} style="color:white;font-size:22px;">X</Button>
+            </div>
+        </div>
+    </div>
+   </template>

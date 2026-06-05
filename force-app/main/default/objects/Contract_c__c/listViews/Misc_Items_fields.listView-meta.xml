@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Misc_Items_fields</fullName>
+    <booleanFilter>(1 OR 2) AND 3</booleanFilter>
+    <columns>NAME</columns>
+    <columns>Total_Adj_Misc_Past_Due__c</columns>
+    <columns>Total_Misc_Due__c</columns>
+    <columns>Total_Misc_Past_Due__c</columns>
+    <columns>Misc_Past_Due_Opening__c</columns>
+    <columns>Past_Due_Misc_Items__c</columns>
+    <columns>Total_Past_Due__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Late_Charges__c</columns>
+    <columns>Late_Charges_Due__c</columns>
+    <columns>Late_Charges_PD_Total__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Total_Misc_Past_Due__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Total_Misc_Due__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>US,FCC,CA</value>
+    </filters>
+    <label>Misc Items fields</label>
+    <language>en_US</language>
+</ListView>

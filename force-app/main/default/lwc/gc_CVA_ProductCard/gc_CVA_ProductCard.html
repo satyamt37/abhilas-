@@ -1,0 +1,228 @@
+<template>
+    <div class="slds-p-vertical_x-large">
+		<div class="slds-card-wrapper">
+			<article class="slds-card">
+				<div class="slds-grid slds-wrap card-font">
+					<div class="card-body slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-vertical_small">
+						<div class="slds-grid slds-wrap">
+							<div class="slds-col slds-size_3-of-12 slds-medium-size_1-of-1 model-number mobile-spacing"><span><b>{labels.GC_CVA_Model}: </b>{product.modelNumber}</span></div>
+							<div class="slds-col slds-size_4-of-12 slds-medium-size_1-of-1 mobile-spacing"><span><b>{labels.GC_CVA_Equipment_Status}: </b>{product.status}</span></div>
+							<div class="slds-col slds-size_5-of-12 slds-medium-size_1-of-1 slds-grid mobile-spacing">
+								<template lwc:if={editSerialNumber}>
+									<span><b>{labels.GC_CVA_Serial_Number}: &nbsp;</b></span>
+									<lightning-input type="text" 
+										name="serialNumber"
+										placeholder={labels.GC_CVA_SerialNumber}
+										pattern="^[a-zA-Z0-9]{8}$|^[a-zA-Z0-9]{17}$"
+										message-when-pattern-mismatch={labels.GC_CVA_SerialMismatch_Message}
+										value={product.serialNumber}
+										onchange={handleSerialnumberChange}
+										onblur={handleInputFocus}
+										onkeypress={handleEnter}
+										variant="label-hidden"
+										class="input-text-style serial-input">
+									</lightning-input>
+								</template>
+								<template lwc:else>
+									<template lwc:if={product.serialNumber}>
+										<div class="slds-col slds-size_5-of-6 mobile-spacing"><span><b>{labels.GC_CVA_Serial_Number}: </b>{product.serialNumber}</span></div>
+									</template>
+									<template lwc:else>
+										<div class="slds-col slds-size_5-of-6 mobile-spacing"><span><b>{labels.GC_CVA_Serial_Number}: </b>{labels.GC_CVA_No_SerialNumber}</span></div>
+									</template>
+									<div class="slds-col slds-size_1-of-6 mobile-edit-icon">
+										<lightning-button-icon
+											class="slds-float_right"
+											icon-name="utility:edit"
+											variant="bare"
+											size="medium"
+											onclick={handleSerialNumberEdit}>
+										</lightning-button-icon>
+									</div>
+								</template>
+							</div>
+							<template lwc:if={isInternalUser}>
+								<div class="slds-col slds-size_5-of-12 slds-medium-size_1-of-1 slds-grid mobile-spacing">
+									<template lwc:if={editFilterDiscountCode}>
+										<span><b>{labels.GC_CVA_FilterDiscountCode}: &nbsp;</b></span>
+										<lightning-combobox 
+											placeholder={labels.GC_CVA_FilterDiscountCode} 
+											label={labels.GC_CVA_FilterDiscountCode}
+											name="discountcodename"
+											value={product.discountcode}
+											variant="label-hidden"
+											onchange={handleDiscountCode}
+											options={filterDiscountPicklist}
+											class=" input-text-style input-border-bottom input-margin quoteOptionInfo">
+										</lightning-combobox>
+									</template>
+									<template lwc:else>	
+										<div class="slds-col slds-size_5-of-6 mobile-spacing"><span><b>{labels.GC_CVA_FilterDiscountCode}: </b>{product.discountcode}</span></div>
+										<div class="slds-col slds-size_1-of-6 mobile-edit-icon">
+											<lightning-button-icon
+												class="slds-float_right"
+												icon-name="utility:edit"
+												variant="bare"
+												size="medium"
+												onclick={handleDiscountEdit}>
+											</lightning-button-icon>
+										</div>
+									</template>
+								</div>
+								<div class="slds-col slds-size_5-of-12 slds-medium-size_1-of-1 mobile-spacing slds-grid">
+									<template lwc:if={editLaborRateCode}>
+										<span><b>{labels.GC_CVA_Labor_Rate_Code}: &nbsp;</b></span>
+										<lightning-input type="text" 
+											name="laborrate"
+											placeholder={labels.GC_CVA_Labor_Rate_Code}
+											value={product.laborrate}
+											onchange={handleLaborRateChange}
+											onblur={handleInputFocus}
+											onkeypress={handleEnter}
+											variant="label-hidden"
+											required="true"
+											class="input-text-style serial-input">
+										</lightning-input>
+									</template>
+									<template lwc:else>	
+										<div class="slds-col slds-size_5-of-6 mobile-spacing"><span><b>{labels.GC_CVA_Labor_Rate_Code}: </b>{product.laborrate}</span></div>
+										<div class="slds-col slds-size_1-of-6 mobile-edit-icon">
+											<lightning-button-icon
+												class="slds-float_right"
+												icon-name="utility:edit"
+												variant="bare"
+												size="medium"
+												onclick={handleRateEdit}>
+											</lightning-button-icon>
+										</div>
+									</template>
+								</div>
+							</template>
+						</div>
+					</div>
+					<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 selection-container">
+						<div class="slds-grid slds-wrap">
+							<template lwc:if={hasOffers}>
+								<div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-1 slds-grid slds-gutters selection-item">
+									<div class="slds-col slds-size_1-of-12 slds-medium-size_2-of-12 slds-align-middle slds-text-align_left">
+										<lightning-icon icon-name="utility:success" size="x-small" class="format-icon"></lightning-icon>
+									</div>
+									<div class="slds-col slds-size_11-of-12 slds-medium-size_8-of-12 slds-align-middle slds-text-align_left">
+										{labels.GC_CVA_CVA_Offers_Selected}
+									</div>
+								</div>
+							</template>
+							<template lwc:else>
+								<div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-1 slds-grid slds-gutters selection-item">
+									<div class="slds-col slds-size_1-of-12 slds-medium-size_2-of-12 card-font">
+										<lightning-icon icon-name="utility:info_alt" size="x-small"></lightning-icon>
+									</div>
+									<div class="slds-col slds-size_11-of-12 slds-medium-size_8-of-12">
+										{labels.GC_CVA_No_Offers_Info}
+									</div>
+								</div>
+							</template>
+							<template lwc:if={hasDiscounts}>
+								<div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-1 slds-grid slds-gutters selection-item-bottom">
+									<div class="slds-col slds-size_1-of-12 slds-medium-size_2-of-12 slds-align-middle slds-text-align_left">
+										<lightning-icon icon-name="utility:success" size="x-small" class="format-icon"></lightning-icon>
+									</div>
+									<div class="slds-col slds-size_11-of-12 slds-medium-size_8-of-12 slds-align-middle slds-text-align_left">
+										{labels.GC_CVA_Discounting_Selected}
+									</div>
+								</div>
+							</template>
+							<template lwc:else>
+								<div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-1 slds-grid slds-gutters selection-item-bottom">
+									<div class="slds-col slds-size_1-of-12 slds-medium-size_2-of-12 slds-align-middle slds-text-align_left">
+										<lightning-icon icon-name="utility:info_alt" size="x-small"></lightning-icon>
+									</div>
+									<div class="slds-col slds-size_11-of-12 slds-medium-size_8-of-12 slds-align-middle slds-text-align_left">
+										{labels.GC_CVA_Discounting_Info}
+									</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+				<!-- CVA Offers Modal -->
+				<template lwc:if={addOffersModal}>
+					<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+						<div class="slds-modal__container">
+							<!-- modal header start -->
+							<header class="slds-modal__header">
+								<h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{labels.GC_CVA_Add_CVA_Offers_Title}</h2>
+								<p>{product.modelNumber} - {product.status} - {product.serialNumber}</p>
+					  		</header>
+					  		<!-- modal body start -->
+							<div class="slds-modal__content slds-p-around_medium cva-offer-accordion" id="modal-content-id-1">
+								<lightning-accordion allow-multiple-sections-open active-section-name={activeSections} onsectiontoggle={handleSectionToggle} class="cva-offer-accordion">
+									<lightning-accordion-section name="filters" label={labels.GC_CVA_Filters}  class="slds-box slds-m-top_large">
+										<template lwc:if={filtersReady}>
+											<c-gc_-c-v-a-_-offers-filters 
+												filters-ready={filtersReady} 
+												defaults={filterDefaults} 
+												dealer-code={dealerCode}
+												labor-rate-code={product.laborrate}
+												onapply={applyFilters}
+												is-internal-user={isInternalUser}>
+											</c-gc_-c-v-a-_-offers-filters>
+										</template>
+									</lightning-accordion-section>
+									<lightning-accordion-section name="discounting" label={labels.GC_CVA_CVA_Discounting}  class="slds-box slds-m-top_large ">
+										<c-gc_-c-v-a-_-discount-table 
+											discounts-ready={discountsReady}
+											is-api-active={isApiActive} 
+											has-api-error={hasApiError}
+											api-response-message={apiResponseMessage}
+											programs-from-api={programsFromApi}
+											dealer-id={dealerid} 
+											product={product} 
+											onapply={applyDiscounts} >
+										</c-gc_-c-v-a-_-discount-table>
+									</lightning-accordion-section>
+									<lightning-accordion-section name="offers" label={labels.GC_CVA_CVA_Offers} class="slds-box slds-m-top_large scrolling-enabled">
+										<c-gc_-c-v-a-_-offers-table 
+											offers-ready={offersReady}
+											is-api-active={isApiActive} 
+											offers={cvaOffers} 
+											onapply={applyOffers} 
+											class="offers-table">
+										</c-gc_-c-v-a-_-offers-table>
+									</lightning-accordion-section>
+								</lightning-accordion>
+							</div>
+							<!-- modal footer start-->
+							<footer class="slds-modal__footer">
+								<lightning-button class="black-button" variant="brand" label="Cancel" title="Cancel" onclick={cancelOffers}></lightning-button> &nbsp;
+								<lightning-button variant="brand" label="Save" title="Save" onclick={saveCvaOffers}></lightning-button>
+							</footer>
+						</div>
+					</section>
+					<div class="slds-backdrop slds-backdrop_open"></div>
+			 	</template>
+
+				<!-- FOOTER -->
+				<footer class="slds-card__footer slds-clearfix big-screen">
+					<span class="mobile-hide">&nbsp;</span>
+					<div class="slds-clearfix slds-float_right ">
+						<lightning-button class="product-card-button" label={labels.GC_CVA_Delete} variant="destructive" onclick={deleteProduct}></lightning-button>
+						<span class="mobile-hide">&nbsp;</span>
+						<lightning-button class="black-button product-card-button" label={labels.GC_CVA_Clone} variant="Brand" onclick={cloneProduct}></lightning-button>
+						<span class="mobile-hide">&nbsp;</span>
+						<lightning-button class="product-card-button" label={labels.GC_CVA_CVA_Offers} variant="brand" onclick={editProductOffers} disabled={isCVAEnabled}></lightning-button>
+						<span class="mobile-hide">&nbsp;</span>
+					</div>
+				</footer>
+				
+				<footer class="slds-card__footer small-screen">
+						<lightning-button class="product-card-button" label={labels.GC_CVA_CVA_Offers} variant="brand" onclick={editProductOffers} disabled={isCVAEnabled}></lightning-button>
+						<lightning-button class="black-button product-card-button" label={labels.GC_CVA_Clone} variant="Brand" onclick={cloneProduct}></lightning-button>
+						<lightning-button class="product-card-button" label={labels.GC_CVA_Delete} variant="destructive" onclick={deleteProduct}></lightning-button>
+				</footer>
+			</article>
+		</div>
+	</div>
+	
+
+</template>

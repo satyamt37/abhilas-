@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Open_Inventory_Cases</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Amount_Due__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>Summary__c</columns>
+    <columns>Customer_Request_Open_Date__c</columns>
+    <columns>Country__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Inventory</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>Australia,New Zealand</value>
+    </filters>
+    <label>Australia Open Inventory Cases</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>Australia</group>
+    </sharedTo>
+</ListView>

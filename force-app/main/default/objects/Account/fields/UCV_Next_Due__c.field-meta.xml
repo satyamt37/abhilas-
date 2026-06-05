@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UCV_Next_Due__c</fullName>
+    <formula>IF (
+  RecordType.Name = &apos;Unison Customer Account Type&apos;,
+  Account_Oldest_Reportable_Open_Billable__c,
+  IF (
+    RecordType.Name = &apos;Commercial Account Type&apos;,
+    Minimum_Payment_Date__c,
+    NULL
+  )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>UCV Next Due</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Date</type>
+</CustomField>

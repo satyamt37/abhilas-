@@ -1,0 +1,1 @@
+define({en_US:"English",ar:"Arabic",fr:"Français",ja:"日本語",ru:"Русский",es:"Español",th:"ภาษาไทย",pl:"polski",zh_CN:"中文（简体）",it:"italiano",es_MX:"Español (México)",in:"Bahasa Indonesia"});

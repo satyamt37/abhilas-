@@ -1,0 +1,24 @@
+<template>
+    <h4 class="slds-text-title_caps slds-text-heading_small" style="padding-left:10px;">{getInTouchLabel}</h4>
+        <template if:true={emailVisibilityChecked}>
+            <template if:false={emailVisible}>
+                <div class="slds-m-horizontal_small slds-p-vertical_small">
+                    <a href={emailurl}>
+                        <lightning-icon icon-name="utility:email" alternative-text={sendEmailLabel} title={sendEmailLabel} size="small"></lightning-icon>
+                        <span class="slds-p-left_small">{sendEmailLabel}</span>
+                    </a>
+                </div>
+            </template>
+        </template>
+    <h4 class="slds-text-heading_small slds-m-horizontal_x-small slds-m-top_medium">{callUsLabel}</h4>
+    <div class="slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+        <div class="slds-m-vertical_medium">
+            <template for:each={phoneNumbers} for:item="number">
+               <tr key={number.Id}>
+                  <td class="slds-size_2-of-4">{number.displayLabel}</td>
+                  <td class="slds-size_2-of-4"> <a href="tel:{number.phoneNumber}" style="padding-left:10px;">{number.phoneNumber}</a></td>
+                </tr>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Start_DocuSign_CLM_Workflow_Action_1</name>
+        <label>Start_DocuSign_CLM_Workflow_Action_</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>dfsle__CLMWorkflowRequest</actionName>
+        <actionType>apex</actionType>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>workflowName</name>
+            <value>
+                <stringValue>Denial Letter</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>dfsle__CLMWorkflowRequest</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Used by Claims to generate Denial Letters via DocuSignCLM.</description>
+    <environments>Default</environments>
+    <interviewLabel>INS_PD_EN_US_DENIALLETTER {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Record-Triggered Flow: INS Generate_Denial_Letter</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Start_DocuSign_CLM_Workflow_Action_1</targetReference>
+        </connector>
+        <object>Claim</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

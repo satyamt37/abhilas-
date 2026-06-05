@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Conditional_Required__c</fullName>
+    <description>Used in OCA Dual Application. Updated formula for AU</description>
+    <formula>AND(
+OR(
+        OCA_Locale__c = &quot;en_US&quot;,
+        OCA_Locale__c = &quot;en_AU&quot;
+    ),
+OR(
+ISPICKVAL(Business_Type__c, &quot;ESOP Corporation (Employee Stock Ownership Plan)&quot;),
+ISPICKVAL(Business_Type__c, &quot;Private Corporation (No owners with 50% or more ownership interest)&quot;),
+ISPICKVAL(Business_Type__c, &quot;Privately owned company – no single owner with more than 20% ownership interest)&quot;)
+
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Conditional Required</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

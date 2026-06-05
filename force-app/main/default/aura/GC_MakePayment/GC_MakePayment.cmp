@@ -1,0 +1,233 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes,force:hasRecordId" access="global" controller="GC_MakePaymentController">
+    <aura:attribute name="contract" type="Contract_c__c" />
+    <aura:attribute name="lastPaymentAmount" type="String" default=""/>
+    <aura:attribute name="quickpaytotalamount" type="String"/>
+    <aura:attribute name="lastPaymentDateReceived" type="Date" default=""/>
+    <aura:attribute name="decimalOpenItemsList" type="List" default="[]"/>
+    <aura:attribute name="openItemsColumns" type="List" default="[]"/>
+    <aura:attribute name="scheduledPaymentsList" type="List" default="[]"/>
+    <aura:attribute name="paymentAmount" type="String"/>
+    <aura:attribute name="user_locale" type="String"/>
+    <aura:attribute name="lockboxAddress" type="Object"/>
+    <aura:attribute name="overnightAddress" type="Object"/>
+    <aura:attribute name="wireAddress" type="Object"/>
+    <aura:attribute name="ddForm" type="Object"/>
+    <aura:attribute name="serverAction" type="Boolean" default="false"/>
+    <aura:attribute name="throughDate" type="Date" access="private"/>
+    <aura:attribute name="openItems" type="Object" />
+    <aura:attribute name="currencyCode" type="String" default="" />
+    <aura:attribute name="countrySettings" type="Object" />   
+    <aura:attribute name="showAdditionalPaymentOptions" type="Boolean" default="false"/>
+    
+    <aura:attribute name="Show_MakeAPayment_Wire_Instructions" type="Boolean" default="false"/>
+    
+    <aura:attribute name="dataWrapper" type="Object" access="private"/>
+    <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}"/>
+    
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+    
+    <aura:attribute name="walletOptions" type="List" default="[]" /><!--Added by Amit Behere on 30 july 2021 -->
+    
+    <div>
+        <c:GC_PageHeader title="{! $Label.c.GP_Make_a_Payment }" buttonTitle="{! $Label.c.GP_View_All }" buttonLink="/gc-contracts" />
+        <br/>
+        
+        <h3 class="title" style="font-size: 28px">
+            <ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> - 
+            <ui:outputText class="strong" value="{!v.contract.Name}" />
+        </h3>
+        <h4 class="company" style="font-size: 18px;text-transform:capitalize">
+            <ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> - 
+            <ui:outputText value="{!v.contract.Account__r.Name}" />
+        </h4>
+        
+        <aura:if isTrue="{!v.contract.Direct_Debit__c}">
+            <p style="color:red !important; font-weight: bold !important;">{!$Label.c.CP_DirectDebitEnrolled}</p>
+        </aura:if>
+        
+        <div class="slds-grid slds-wrap slds-p-around_medium ">
+            
+            <aura:if isTrue="{! !empty(v.decimalOpenItemsList) }">
+                
+                <c:GC_CC_DataTableClientSide aura:id="openItemsTable"
+                                             tableIdentifier="openItemsTable"
+                                             keyField="paymentId"
+                                             ShowSearch="true"
+                                             ShowPagination="true"
+                                             ShowTitle="true"
+                                             HideCheckboxColumn="false"
+                                             Title="{!$Label.c.Scheduled_Payments}"
+                                             pagesize="10"
+                                             Columns="{!v.openItemsColumns}"
+                                             Data="{!v.decimalOpenItemsList}"
+                                             sortedBy="dueDate"
+                                             sortedDirection="DESC"
+                                             />
+                <aura:if isTrue="{!v.contract.Total_Contract_Future_Paid__c > 0}" >
+                    <div><span><b><u>{!$Label.c.GC_FuturePayments}</u> - </b></span>{!$Label.c.GC_FuturePaymentMsg}&nbsp;<b>{!$Label.c.GC_FuturePaymentMsg_Currency}&nbsp;<lightning:formattedNumber value="{!v.contract.Total_Contract_Future_Paid__c}" minimumFractionDigits="2" maximumFractionDigits="2"/></b>&nbsp;{!$Label.c.GC_FuturePaymentMsg1}</div>
+                </aura:if>
+                <aura:set attribute="else">
+                    <div class="slds-col slds-size_1-of-1 section">
+                        <div><b>{!$Label.c.Scheduled_Payments}</b></div><br/>
+                        {!$Label.c.No_scheduled_payments}<br/><br/>
+                        <aura:if isTrue="{!v.contract.Total_Contract_Future_Paid__c > 0}">  
+                            <span><b><u>{!$Label.c.GC_FuturePayments}</u> - </b></span>{!$Label.c.GC_FuturePaymentMsg}&nbsp;<b>{!$Label.c.GC_FuturePaymentMsg_Currency}&nbsp;<lightning:formattedNumber value="{!v.contract.Total_Contract_Future_Paid__c}" minimumFractionDigits="2" maximumFractionDigits="2"/></b>&nbsp;{!$Label.c.GC_FuturePaymentMsg1}
+                        </aura:if>      
+                    </div>
+                </aura:set>
+            </aura:if>
+            
+            <div class="slds-col slds-size_1-of-1 section">
+                <div><b>{!$Label.c.Payment_Info}</b></div>
+                <br/>
+                
+                
+                
+                
+                <aura:if isTrue="{!!empty(v.openItems)}">
+                    <p>
+                        {!v.contract.Account__r.Name}&nbsp;
+                        {!v.contract.Contract_Bill_To_Address1__c}&nbsp;
+                        {!v.contract.Contract_Bill_To_City__c}&nbsp;
+                        {!v.contract.Contract_Bill_To_State_Province__c}&nbsp;
+                        {!v.contract.Contract_Bill_To_Zip_Postal_Code__c}
+                    </p>
+                    
+                    <aura:if isTrue="{!v.contract.Account__r.BillingCountry != 'UNKNOWN'}">
+                        <ui:outputText value="{!v.contract.Account__r.BillingCountry}" />
+                    </aura:if>
+                    
+                    <!--   <aura:if isTrue="{!!empty(v.openItems)}"> -->
+                    
+                    <aura:if isTrue="{!!empty(v.contract.Last_Payment_Date__c)}">
+                        {!$Label.c.Payment_Info_1}&nbsp;{!$Label.c.Payment_Info_2}&nbsp;
+                        <b>
+                            <ui:outputDate value="{!v.contract.Last_Payment_Date__c}"/>
+                        </b><br/>
+                    </aura:if>
+                    
+                    <aura:set attribute="else">
+                        {!$Label.c.No_open_balance}<br/>
+                        
+                    </aura:set>
+                </aura:if>
+                
+                
+                <!--Added by Amit Behere START-->
+                
+                <aura:if isTrue="{!not(empty(v.walletOptions))}">                            
+                    <div>
+                        <a data-url="gc-manage-bank-accounts" onclick="{!c.openUrl}" href="javascript:void(0)">{!$Label.c.GC_Manage_Bank_Account_For_One_Time_Use}</a>
+                    </div>
+                    <aura:set attribute="else">
+                        <div>
+                            <a data-url="gc-add-bank-account" onclick="{!c.openUrl}" href="javascript:void(0)">{!$Label.c.Add_New_Bank_Account}</a>
+                        </div>
+                    </aura:set>
+                </aura:if>
+                <br/>
+                <!--Added by Amit Behere END-->
+                
+                <a data-url="gc-invoice" onclick="{!c.openUrl}" href="javascript:void(0)">{!$Label.c.CP_WU_GoToInvoiceDetails}</a>
+            </div>
+            
+            
+            <div class="slds-col slds-size_1-of-1 section">
+                <div><b>{!$Label.c.GC_DirectDebit}</b></div>
+                <br/>
+                <div>{!$Label.c.Direct_debit_promo}&nbsp;
+                    <a data-url="gc-enroll-direct-debit" onclick="{!c.openUrl}" href="javascript:void(0)">{!$Label.c.Direct_Debit_form}</a>
+                    &nbsp;{!$Label.c.Direct_debit_promo_2}<br/>
+                </div>
+                
+            </div>
+            
+            <aura:if isTrue="{!!empty(v.openItems)}">
+                
+                <div class="slds-col slds-size_1-of-1 section">
+                    <div><b>{!$Label.c.GC_Make_One_Time_Payment}</b></div>
+                    <aura:if isTrue="{! !empty(v.contract.Id) }">
+                        <c:GC_WesternUnionPayment contract="{!v.contract}"
+                                                  speedpay="true"
+                                                  currencyCode="USD"
+                                                  isBuyout="false"
+                                                  openItems="{!v.openItems}"
+                                                  totalDue="{!v.quickpaytotalamount}" 
+                                                  payHistoryItems="{!v.openItems}"
+                                                  />                  
+                    </aura:if>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!v.Show_MakeAPayment_Wire_Instructions}">
+                <div class="slds-col slds-size_1-of-1 section">
+                    <div>
+                        <div>
+                            <p><a href="javascript:void(0)" onclick="{!c.showAdditionalOptions}">{!$Label.c.CP_WU_Additional_Pment_Options}</a></p>
+                            <aura:if isTrue="{!v.showAdditionalPaymentOptions}">
+                                <br/>
+                                <div>
+                                    <div>
+                                        
+                                        <!--{!$Label.c.GC_Make_a_additional_payment}--> 
+                                        <c:gc_ContractPaymentInfo currentRecordProductName="{!v.contract.Product_Name__c}"
+                                                                  isCPFChecked="{!v.contract.SHARING_CPF__c}" 
+                                                                  paymtMthdName="{!v.contract.Payment_Method__c}"
+                                                                  isCMFChecked="{!v.contract.SHARING_CMF__c}" 
+                                                                  productName="{!v.countrySettings.Product_Name__c}"
+                                                                  recordId="{!v.contract.Id}"
+                                                                  pageName="Make a Payment"
+                                                                  contract="{!v.contract}"
+                                                                  countrySetting = "{!v.countrySettings}"
+                                                                  > </c:gc_ContractPaymentInfo> 
+                                        
+                                    </div>
+                                </div>
+                            </aura:if>
+                        </div> 
+                    </div> 
+                </div>
+                
+                <!--   <div>
+                                            <b>{!$Label.c.Please_mail_your_payment_to}:</b><br/>
+                                            {!v.openItems.lockboxAddress.addressLine1}<br/>
+                                            <aura:if isTrue="{!!empty(v.openItems.lockboxAddress.addressLine2)}">
+                                                <ui:outputText value="{!v.openItems.lockboxAddress.addressLine2}"/>
+                                                <br/>
+                                            </aura:if>
+                                            {!v.openItems.lockboxAddress.city}, {!v.openItems.lockboxAddress.state} {!v.lockboxAddress.postalCode}<br/>
+                                            <br/>
+                                        </div>
+                                        <div>
+                                            <b>{!$Label.c.Overnight_Mailing_Address}:</b><br/>
+                                            <ui:outputRichText value="{!v.openItems.overnightAddress}"/>
+                                            <br/>
+                                        </div>
+                                        <div>
+                                            <b>{!$Label.c.Or_wire_your_funds_directly_to}:</b><br/>
+                                            <ui:outputRichText value="{!v.openItems.wireAddress}"/>
+                                            <br/> 
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        {!$Label.c.Include_ContractNo}<br/>
+                                    </div>
+
+                                </aura:if>
+
+                            </div> 
+                        </div> 
+                </div>  -->
+                
+                
+                
+            </aura:if>
+        </div>
+    </div>
+    
+    <aura:if isTrue="{!v.serverAction}">
+        <lightning:spinner alternativeText="{!$Label.c.Loading}" size="x-large"/>
+    </aura:if>
+    
+</aura:component>

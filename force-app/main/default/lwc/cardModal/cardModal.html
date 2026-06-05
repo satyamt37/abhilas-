@@ -1,0 +1,147 @@
+<template>
+    <template if:true={isModalOpen}>
+    <!-- Modal/Popup Box LWC starts here -->
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Modal/Popup Box LWC header here -->
+            <header class="slds-modal__header">
+               
+              <b>  <h3 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate" style="text-align: left;">{CatCardInfo}</h3></b>
+            </header>
+
+<!-- new Design -->
+
+ 
+<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+    <div class="slds-grid ">
+        <!-- added to not show image & Expiration date for AU region US:75737 -->
+            <template if:false={isauLocale}>
+        <div class="slds-col slds-order_1  slds-col  slds-size_2-of-4">
+            <div style="display: flex;
+            justify-content: center; ">
+                <div class="container">
+                   <img class="cardImg"
+               src={imgResource} 
+               alt="User Image" 
+                />
+
+               <div class="cardNo">{cardName}</div>
+                   <div class="cardName">{applicantName}</div>
+                 </div>
+
+           </div>
+        </div>
+        <br/>
+        </template>
+        <div class="slds-col slds-order_2   slds-col slds-grid  slds-size_2-of-4"  
+        style="text-align:left">
+          <div class={divClass} style="padding-left: 12%;">
+                <div>
+                    <b>{CardNum}</b> 
+                    <br/> <div class="cardNoStyle"> {cardName}</div> 
+                    <br/>
+                      <template if:false={isauLocale}>
+                    <br/>
+               <b>{CardExpiration}</b>
+               <br/>
+              {cardExpDate}
+              <br/>
+              <br/>
+                            </template>
+              <b>{CardPostalCode}</b>
+              <br/>
+                                {postalCode}
+                                <br/><br/>
+                            </div>
+            </div>
+            <div class="slds-col slds-size_1-of-2 " style="text-align:right;">
+                <div class="copyStyle">
+                <lightning-button label={CardCopy} variant="brand-outline"  onclick={copyNumber} 
+                 ></lightning-button>
+               
+                </div>
+            </div>
+        </div>
+    </div></div>
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <!-- Modal/Popup Box LWC body starts here 
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <table class="slds-table   " style="--lwc-tableCellSpacing:20px; padding:5px;">
+                    <thead>
+                      <tr class="slds-line-height_reset">
+                        <td rowspan="3"> 
+                            
+                            
+                            <div class="container">
+                                <img style="width:auto;"
+                            src={imgResource} 
+                            alt="User Image" 
+                            height="100px" 
+                            width="100px"/>
+
+                            <div class="cardNo">{cardName}</div>
+                                <div class="cardName">{applicantName}</div>
+                              </div>
+                            
+                            
+                            
+                           </td>
+                        <td><b>Card Number:</b> 
+                            <lightning-button label="Copy" variant="brand-outline" title="copy card number" onclick={copyNumber} class="slds-m-left_x-small"></lightning-button>
+   
+                                              
+                        <br/>
+                       {cardName}
+                        </td>  
+                      </tr>
+                      <tr class="slds-line-height_reset">
+                        <td><b>Expiration:</b>
+                            <br/><br/>
+                           {cardExpDate}
+                            
+                        </td>
+                      </tr>
+                      <tr class="slds-line-height_reset">
+                        <td> <b> Zip/Postal Code:</b>
+                            <br/><br/>
+                            {postalCode}
+                        </td>
+                      </tr>
+                    </thead>
+                    </table>
+ 
+
+
+              
+                
+               
+            </div>-->
+            <!-- Modal/Popup Box LWC footer starts here -->
+            <footer class="slds-modal__footer footerborder">
+                <button class="slds-button slds-button_neutral" onclick={closeModal} title="Close">{CardClose}</button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+</template>

@@ -1,0 +1,109 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" controller="GC_DirectDebitController">
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+	<aura:attribute name="currentUser" type="User" />
+	<aura:attribute name="payorName" type="String"/>
+	<aura:attribute name="checkacc" type="Boolean"/>
+	<aura:attribute name="payorBankName" type="String"/>
+	<aura:attribute name="payorTransitRoutingNumber" type="String"/>
+	<aura:attribute name="payorAccountNumber" type="String"/>
+	<aura:attribute name="payorConfirmAccountNumber" type="String"/>
+	<aura:attribute name="specialInstructions" type="String"/>
+	<aura:attribute name="userLocale" type="String"/>
+	<aura:attribute name="payorAccountNumberEncrypted" type="String"/>
+	<aura:attribute name="payorConfirmAccountNumberEncrypted" type="String"/>
+	<aura:attribute name="authorize" type="Boolean"/>
+	<aura:attribute name="changeBank" type="Boolean" default="false"/>
+	<aura:attribute name="contractIds" type="String"/>
+	<aura:attribute name="contract" type="Contract_c__c"/>
+	<aura:attribute name="savingForm" type="boolean" default="false"/>
+	<aura:attribute name="dialogOpen" type="boolean" default="false"/>
+
+    <aura:attribute name="contractidsvalue" type="String"/>
+	<aura:attribute name="contractidslistvalue" type="String"/>
+    <aura:attribute name="changebankvalue" type="Boolean"/>
+	<aura:attribute name="contridsvalue" type="String"/>
+    
+    <aura:attribute name="contractaccname" type="String"/>
+    <aura:attribute name="contractsnameval" type="String"/>
+    <aura:attribute name="isBankPopup" type="boolean"/>
+    
+
+    <aura:registerEvent name="GC_EnrollSubmitEvent" type="c:GC_EnrollSubmitEvent"/>
+	
+	<aura:if isTrue="{!v.isBankPopup}">
+        <c:GC_PageHeader title="{!$Label.c.GC_Change_Bank_DirectPay}"/>
+        <aura:set attribute="else">
+            <c:GC_PageHeader title="{!$Label.c.Enroll_Manage_DirectPay}"/>
+        </aura:set>
+    </aura:if>
+	<h4 class="slds-text-heading_small slds-m-horizontal_x-small slds-m-top_medium">
+		{!$Label.c.Customer_Account_Name} - {!v.contractaccname}
+	</h4>
+	<br/><br/>
+
+	<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+
+		<c:GC_CheckingDetails
+				aura:id = "checkingDetails"
+				payorName = "{!v.payorName}"
+				checkacc = "{!v.checkacc}"
+				payorBankName = "{!v.payorBankName}"
+				payorTransitRoutingNumber = "{!v.payorTransitRoutingNumber}"
+				payorAccountNumber = "{!v.payorAccountNumber}"
+				payorConfirmAccountNumber = "{!v.payorConfirmAccountNumber}"
+				userLocale = "{!v.userLocale}"
+				payorAccountNumberEncrypted = "{!v.payorAccountNumberEncrypted}"
+				payorConfirmAccountNumberEncrypted = "{!v.payorConfirmAccountNumberEncrypted}" />
+
+
+		<!-- MCF UI: princmr - updated all inputs on cmp with new styling/requirements -->
+		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1">
+             <lightning:textarea 
+                    class="messagebox" 
+                    aura:id="directdebitdata" 
+                    required = "false" 
+                    placeholder="{!$Label.c.Special_Instructions}"
+                    label="{!$Label.c.Special_Instructions}"
+                    ariaLabel="{!$Label.c.Special_Instructions}" 
+                    variant="label-hidden"
+                    onchange="{!c.itemsChange}"
+                    maxlength="32000"
+	                value="{!v.specialInstructions}"/>
+            
+            </div>
+
+ 		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1"> 
+ 			 <lightning:input type="checkbox" aura:id="directdebitdata" required = "true"
+ 				label="{!$Label.c.Direct_Debit_Authorization_Confirmation_msg + ' ' + $Label.c.Direct_Debit_Authorization_Confirmation_msg2}" ariaLabel="{!$Label.c.Direct_Debit_Authorization_Confirmation_msg}" value="{!v.authorize}"
+ 				messageWhenValueMissing="{!$Label.c.Authorize_Direct_Debit}"/>
+ 		</div>
+
+ 		 <!-- Added by DP for MCF buttons -->
+ 		<!--<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-top_medium slds-text-align_right slds-show_medium">	
+            <lightning:button variant="brand-outline"
+			                  label="{!$Label.c.Reset_01}" title="{!$Label.c.Reset_01}"
+			                  onclick="{!c.resetForm}" class="slds-m-right_large"/> 
+			<lightning:button variant="brand"
+			                  label="{!if(v.changeBank, $Label.c.Change_Bank_Account, $Label.c.Enroll)}" title="{!$Label.c.Enroll}"
+			                  onclick="{!c.submitForm}" class="slds-m-right_large"/> 
+	 	</div> -->
+        
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-top_medium slds-text-align_right ">	
+             
+            <lightning:button variant="brand-outline"
+			                  label="{!$Label.c.Reset_01}" title="{!$Label.c.Reset_01}"
+			                  onclick="{!c.resetForm}" class="slds-m-right_small" /> 
+            
+            <lightning:button variant="brand"
+			                  label="{!if(v.changeBank, $Label.c.Change_Bank_Account, $Label.c.Enroll)}" title="{!$Label.c.Enroll}"
+			                  onclick="{!c.submitForm}" />
+			
+	 	</div>
+
+
+	</div>
+	<aura:if isTrue="{!v.savingForm}">
+        <lightning:spinner alternativeText="Loading" size="x-large" />
+    </aura:if>
+	
+</aura:component>

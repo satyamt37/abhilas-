@@ -1,0 +1,133 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global"
+                controller="GC_InvoiceDeliveryOptionsController">
+	<aura:attribute name="Invoice_Delivery_Options_List" type="List"/>
+	<aura:attribute name="Invoice_Delivery_Type_List" type="List"/>
+	<aura:attribute name="Invoice_Delivery" type="String" default=""/>
+	<aura:attribute name="Invoice_Delivery_Type" type="String" default=""/>
+	<aura:attribute name="Select_Account" type="String"/>
+	<aura:attribute name="accounts" type="List"/>
+	<aura:attribute name="email" type="String"/>
+	<aura:attribute name="confirmEmail" type="String"/>
+	<aura:attribute name="dataWrapper" type="Object" access="private"/>
+	<aura:attribute name="processing" type="boolean" default="false"/>
+	<aura:attribute name="accountColumns" type="List" access="private"/>
+    <aura:attribute name="selectedItems" type="List" access="private"/>
+	<aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowSelected}"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.init}"/>
+
+	<c:GC_PageHeader title="{! $Label.c.GP_Invoice_Delivery_Options }"/>
+	<br/>
+
+	<aura:if isTrue="{! v.dataWrapper }">
+		<aura:if isTrue="{! v.dataWrapper.showInvoiceDeliveryForm }">
+			{!$Label.c.GP_Please}&nbsp;<a target="_blank" href="{!v.dataWrapper.invoiceDeliveryFormLinkURL}">{!$Label.c.GP_Click_Here}</a>&nbsp;{!$Label.c.GP_Download_Address_Change_Form}
+		</aura:if>
+
+		<aura:if isTrue="{! !v.dataWrapper.showInvoiceDeliveryForm }">
+			<h3>{!$Label.c.GP_Select_Invoice_Delivery_Option}</h3>
+			<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-p-top_none">
+				<c:GC_CC_DataTableClientSide
+					aura:id="acctTable"
+					HideCheckboxColumn="false"
+                    keyField="id"
+                    ShowSearch="true"                                   
+					ShowPagination="true"                                          
+					ShowTitle="true"
+					Columns="{!v.accountColumns}"
+					Data="{!v.accounts}"
+			/>
+			</div>
+			<!--
+			<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+				<lightning:radioGroup aura:id="invoiceDeliveryOptions" name="Invoice_Delivery_Options_List"
+				                      required="true"
+				                      variant="label-hidden"
+				                      label=""
+				                      options="{! v.Invoice_Delivery_Options_List }"
+				                      value="{! v.Invoice_Delivery }"
+				                      onchange="{! c.handleChange }"
+				                      type="radio"
+				/>
+			</div>
+
+			<aura:if isTrue="{!equals(v.Invoice_Delivery, 'different')}">
+				<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+					<div class="slds-size_1-of-1">
+						<h3>{!$Label.c.GP_Select_Account}</h3><br/>
+						<lightning:select aura:id="invoiceDeliveryOptions" name="Select_Account"
+						                  required="true"
+						                  variant="label-hidden" class="hide-standard-label"
+						                  label=""
+						                  value="{!v.Select_Account}">
+							<aura:iteration items="{!v.accounts}" var="acc">
+								<option value="{!acc.value}">{!acc.label}</option>
+							</aura:iteration>
+						</lightning:select>
+					</div>
+				</div>
+			</aura:if>
+			-->
+			<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+				<lightning:radioGroup name="Invoice_Delivery_Type_List"
+									  aura:id="invoiceDeliveryOptions"
+									  variant="label-hidden"
+									  required="true"
+									  label=" "
+				                      options="{! v.Invoice_Delivery_Type_List }"
+				                      value="{! v.Invoice_Delivery_Type }"
+				                      onchange="{!c.handleTypeChange}"
+				                      type="radio"
+				/>
+			</div>
+			<aura:if isTrue="{!!or(empty(v.Invoice_Delivery_Type),equals(v.Invoice_Delivery_Type, 'Paper'))}">
+				<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+					<div class="slds-size_1-of-1">
+						{!$Label.c.GP_If_you_add_email_address}&nbsp;&nbsp;<a href="#" onclick="{!c.showSample}"
+						                                                      target="_self">{!$Label.c.GP_Sample_E_mail}</a>
+						<br/><br/>
+					</div>
+					<div class="slds-size_1-of-1">
+                        <!-- MCF UI: princmr - updated all inputs on cmp with new styling/requirements -->
+                        <lightning:input 
+                                type="email"
+                                aura:id="email" 
+                                name="email"
+                                required="true"
+                                placeholder="{! '* ' + $Label.c.GP_Enter_email}"   
+                                variant="label-hidden"
+                                onchange="{!c.itemsChange}"
+                                label="{!$Label.c.GP_Email_Addr}"
+                                ariaLabel="{!$Label.c.GP_Email_Addr}" 
+                                value="{!v.email}"/>
+						<br/>
+					</div>
+					<div class="slds-size_1-of-1">
+                        <lightning:input 
+                                type="email"
+                                aura:id="email" 
+                                name="email"
+                                required="true"
+                                placeholder="{! '* ' + $Label.c.GP_Reenter_email}"   
+                                variant="label-hidden"
+                                onchange="{!c.itemsChange}"
+                                label="{!$Label.c.GP_Re_enter_Email_Address }"
+                                ariaLabel="{!$Label.c.GP_Re_enter_Email_Address }" 
+                                value="{!v.confirmEmail}"/>
+					</div>
+				</div>
+			</aura:if>
+
+			<!--<div class="slds-grid slds-wrap">-->
+				<div class="slds-size_1-of-1 slds-text-align_right">
+					<lightning:button label="{! $Label.c.GP_Reset }" variant= "brand-outline" onclick="{!c.resetOptions}"/>
+					<lightning:button label="{! $Label.c.GP_Submit }" variant="brand"
+					                  onclick="{!c.saveOptions}"/>
+				</div>
+			<!--</div>-->
+		</aura:if>
+	</aura:if>
+	<aura:if isTrue="{!v.processing}">
+        <lightning:spinner alternativeText="Loading" size="x-large" />
+    </aura:if>
+</aura:component>

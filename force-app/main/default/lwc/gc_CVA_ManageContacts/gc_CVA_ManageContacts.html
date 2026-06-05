@@ -1,0 +1,303 @@
+<template>
+    <div class="title">
+        <div class="slds-col slds-align-bottom">
+            <lightning-formatted-rich-text class="titleClass"
+                value={headerlables.ManageContacts}></lightning-formatted-rich-text>
+        </div>
+    </div>
+    <template if:true={isLoading} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index: 100000"></lightning-spinner>
+    </template>
+    <div class="acctBar">
+        <div class=" acctName">{accountName}</div>
+    </div>
+    <div class="manageContactTitle">
+        <div class="slds-grid">
+            <div class="slds-col slds-size_3-of-5 manageContactsDesc">
+                {headerlables.cva_label}
+            </div>
+            <div class="slds-col slds-size_2-of-5 manageContactsDesc">
+                {pm}
+            </div>
+        </div>
+        <div class="slds-grid ">
+            <div class="slds-col slds-size_3-of-5 manageContactModel">
+                 <b>{labels.cva_Model}: </b>{model}
+            </div>
+            <div class="slds-col slds-size_2-of-5 manageContactModel">
+                {headerlables.GC_PreventativeMaint}
+            </div>
+        </div>
+        <div class="slds-grid ">
+            <div class="slds-col slds-size_3-of-5 manageContactSerial">
+                <b>{labels.cva_SerialNumber}: </b>{serial}
+            </div>
+        </div>
+        <template lwc:if={isActive}>
+            <div class="slds-grid ">
+                <div class="slds-col slds-size_3-of-5 manageContactModel bottom-margin">
+                    <b>{labels.cva_Status}: </b>{status}<div class="green-dot"></div>
+                </div>
+            </div>
+        </template>
+
+        <c-gc-_-c-v-a-_-time-line></c-gc-_-c-v-a-_-time-line>
+
+    </div>
+    <div class="contactTable">
+        <c-gc-_-c-v-a-_-data-table data-id="contactTable" column-list={columns} accdata={contactData}
+            emptymessage={isBlankDataFound} onrowclick={handleRowClick} load-spinners={loadSpinners}
+            is-pegination-visible={hidePagination} is-page-size-visible={hidePagination}>
+        </c-gc-_-c-v-a-_-data-table>
+    </div>
+    <div class="slds-float_right">
+        <a href="#" onclick={showAddContactModel}>{headerlables.GC_CVA_Request_to_add_a_contact}</a>
+    </div>
+    <!--Add Contact Model On click of Hyperlink START-->
+    <template if:true={addContactModel}>
+
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-04" aria-modal="true"
+            aria-describedby="modal-content-id-4" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-04" class="slds-text-heading_medium slds-hyphenate">
+                        {headerlables.GC_CVA_Add_Contact_Request}</h2>
+                </header>
+
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-5">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1">
+                            <div class="custom-card1">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1">
+                                        <span class="required-input">
+                                            <lightning-input type="text"
+                                                class="gc-cva-form-input inputfield change-address-form input-border-bottom"
+                                                label={headerlables.GC_CVA_Name} placeholder={headerlables.GC_CVA_Name}
+                                                required name="nameChange" variant="label-hidden"
+                                                onchange={handleInputChange}>
+                                            </lightning-input>
+                                        </span>
+                                        <div class="required-input-phone">
+                                            <c-gc-_-c-v-a-_-generic-phone-field ongetphoneflag={getMobileFlag}
+                                                code_class="gc-cva-form-input input-border-bottom"
+                                                phone_class="gc-cva-form-input input-border-bottom"
+                                                is-country-code-disabled={isContactCodeDisabled}
+                                                is-phone-number-disabled={isContactNumDisabled}
+                                                phone_required={mobileRequired} code_name={headerlables.GC_Code}
+                                                code_label={headerlables.GC_Code} code_required={mobileCodeRequired}>
+
+                                            </c-gc-_-c-v-a-_-generic-phone-field>
+                                        </div>
+                                        <div class="required-input-phone">
+                                            <c-gc-_-c-v-a-_-generic-phone-field ongetphoneflag={getPhoneFlag}
+                                                code_class="gc-cva-form-input input-border-bottom"
+                                                phone_class="gc-cva-form-input input-border-bottom"
+                                                is-country-code-disabled={isContactCodeDisabled}
+                                                is-phone-number-disabled={isContactNumDisabled}
+                                                phone_required={phoneRequired} code_name={headerlables.GC_Code}
+                                                code_label={headerlables.GC_Code}
+                                                phone_placeholder={headerlables.GC_CVA_Phone_Number}
+                                                code_required={codeRequired}>
+
+                                            </c-gc-_-c-v-a-_-generic-phone-field>
+                                        </div>
+                                        <span class="required-input">
+                                            <lightning-input type="email"
+                                                pattern="[A-Za-z0-9\._\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}$"
+                                                message-when-pattern-mismatch={headerlables.GC_CVA_Valid_Email_Alert}
+                                                class="gc-cva-form-input inputfield change-address-form input-border-bottom"
+                                                label={headerlables.GC_CVA_Email}
+                                                placeholder={headerlables.GC_CVA_Email} required name="emailChange"
+                                                variant="label-hidden" onchange={handleInputChange}>
+                                            </lightning-input>
+                                        </span>
+                                        <span class="required-input">
+                                            <lightning-combobox
+                                                class="gc-cva-form-input inputfield change-address-form input-border-bottom"
+                                                required name="roleChange" label={headerlables.GC_CVA_Role}
+                                                variant="label-hidden" placeholder={headerlables.GC_CVA_Role}
+                                                options={contactOptions} onchange={updateValue}>
+                                            </lightning-combobox>
+                                        </span>
+                                        <lightning-textarea type="text"
+                                            class="gc-cva-form-input change-address-form input-border-bottom"
+                                            placeholder={headerlables.relevant_notes} maxlength="200"
+                                            name="releventNotes" variant="label-hidden"></lightning-textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- modal footer start-->
+
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="brand-outline" label={headerlables.cancel} title={headerlables.cancel}
+                        onclick={hideAddContactModal}>
+                    </lightning-button> &nbsp;
+                    <lightning-button variant="brand" label={headerlables.submit} title={headerlables.submit}
+                        disabled={checkSubmit} onclick={contactChangeRequest}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!--Add Contact Model On click of Hyperlink END-->
+
+
+    <template if:true={changeContactModal}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true"
+            aria-describedby="modal-content-id-2" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">
+                        {headerlables.GC_CVA_Change_Contact_Request}</h2>
+                </header>
+                <!-- modal body start -->
+
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1">
+                            <div class="custom-card1">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1">
+                                        <h3>{headerlables.GC_CVA_Current_Contact}: </h3>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <p><b>{headerlables.GC_CVA_Name}: </b>{cvaName}</p>
+                                        <template if:true={currentUserMobileNumber}>
+                                            <p><b>{headerlables.GC_CVA_Mobile}: <lightning-formatted-phone
+                                                        value={currentUserMobileNumber}></lightning-formatted-phone>
+                                                </b></p>
+                                        </template>
+                                        <p><b>{headerlables.GC_CVA_Phone}: <lightning-formatted-phone
+                                                    value={cvaPhone}></lightning-formatted-phone> </b></p>
+                                        <p><b>{headerlables.GC_CVA_Email}: </b>{cvaEmail}</p>
+                                        <template if:true={currentRole}>
+                                            <p><b>{headerlables.GC_CVA_Role}: </b>{currentRole}</p>
+                                        </template>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-1">
+                            <div class="custom-card1">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1">
+                                        <span class="required-input">
+                                            <lightning-input type="text"
+                                                class="gc-cva-form-input inputfield change-address-form input-border-bottom"
+                                                label={headerlables.GC_CVA_Name} placeholder={headerlables.GC_CVA_Name}
+                                                required name="nameChange" variant="label-hidden"
+                                                onchange={handleInputChange}>
+                                            </lightning-input>
+                                        </span>
+                                        <div class="required-input-phone">
+                                            <c-gc-_-c-v-a-_-generic-phone-field ongetphoneflag={getMobileFlag}
+                                                code_class="gc-cva-form-input input-border-bottom"
+                                                phone_class="gc-cva-form-input input-border-bottom"
+                                                is-country-code-disabled={isContactCodeDisabled}
+                                                is-phone-number-disabled={isContactNumDisabled}
+                                                phone_required={mobileRequired} code_name={headerlables.GC_Code}
+                                                code_label={headerlables.GC_Code} code_required={mobileCodeRequired}>
+
+                                            </c-gc-_-c-v-a-_-generic-phone-field>
+                                        </div>
+                                        <div class="required-input-phone">
+                                            <c-gc-_-c-v-a-_-generic-phone-field ongetphoneflag={getPhoneFlag}
+                                                code_class="gc-cva-form-input input-border-bottom"
+                                                phone_class="gc-cva-form-input input-border-bottom"
+                                                is-country-code-disabled={isContactCodeDisabled}
+                                                is-phone-number-disabled={isContactNumDisabled}
+                                                phone_required={phoneRequired} code_name={headerlables.GC_Code}
+                                                code_label={headerlables.GC_Code}
+                                                phone_placeholder={headerlables.GC_CVA_Phone_Number}
+                                                code_required={codeRequired}>
+
+                                            </c-gc-_-c-v-a-_-generic-phone-field>
+                                        </div>
+                                        <span class="required-input">
+                                            <lightning-input type="email"
+                                                pattern="[A-Za-z0-9\._\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}$"
+                                                message-when-pattern-mismatch={headerlables.GC_CVA_Valid_Email_Alert}
+                                                class="gc-cva-form-input inputfield change-address-form input-border-bottom"
+                                                label={headerlables.GC_CVA_Email}
+                                                placeholder={headerlables.GC_CVA_Email} required name="emailChange"
+                                                variant="label-hidden" onchange={handleInputChange}>
+                                            </lightning-input>
+                                        </span>
+                                        <span class="required-input">
+                                            <lightning-combobox
+                                                class="gc-cva-form-input inputfield change-address-form input-border-bottom"
+                                                required name="roleChange" label={headerlables.GC_CVA_Role}
+                                                variant="label-hidden" placeholder={headerlables.GC_CVA_Role}
+                                                options={contactOptions} onchange={updateValue}>
+                                            </lightning-combobox>
+                                        </span>
+                                        <lightning-textarea type="text"
+                                            class="gc-cva-form-input change-address-form input-border-bottom"
+                                            placeholder={headerlables.relevant_notes} maxlength="200"
+                                            name="releventNotes" variant="label-hidden"></lightning-textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- modal footer start-->
+
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="brand-outline" label={headerlables.GC_CVA_Delete_Contact}
+                        title={headerlables.GC_CVA_Delete_Contact} onclick={showDeleteContactModel}>
+                    </lightning-button> &nbsp;
+                    <lightning-button variant="brand-outline" label={headerlables.cancel} title={headerlables.cancel}
+                        onclick={hideChangeContactModal}>
+                    </lightning-button> &nbsp;
+                    <lightning-button variant="brand" label={headerlables.submit} title={headerlables.submit}
+                        onclick={contactChangeRequest} disabled={checkSubmit}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!--Model for Delete Contact Start-->
+    <template if:true={deleteContactModel}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-03" aria-modal="true"
+            aria-describedby="modal-content-id-3" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container slds-modal__content_headless slds-backdrop slds-backdrop_open">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">
+                        {headerlables.GC_Delete_My_Account_Title}</h2>
+                    <lightning-textarea type="text" class="gc-cva-form-input change-address-form input-border-bottom"
+                        placeholder={headerlables.relevant_notes} maxlength="200" name="releventNotes"
+                        variant="label-hidden"></lightning-textarea>
+                    <div class="action_container">
+                        <lightning-button class="product-card-button" variant="destructive"
+                            label={headerlables.GC_CVA_Yes_Request_to_Delete_Contact}
+                            title={headerlables.GC_CVA_Yes_Request_to_Delete_Contact} onclick={contactDeleteRequest}>
+                        </lightning-button> &nbsp;
+                        <lightning-button class="cancelButton slds-button" stretch variant="brand-outline"
+                            label={headerlables.GC_CVA_No_Cancel} title={headerlables.GC_CVA_No_Cancel}
+                            onclick={hideDeleteContactModal}>
+                        </lightning-button>
+                    </div>
+                </header>
+            </div>
+        </section>
+    </template>
+
+</template>

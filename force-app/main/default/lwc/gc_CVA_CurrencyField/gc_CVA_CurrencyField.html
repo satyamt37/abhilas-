@@ -1,0 +1,33 @@
+<template>
+	<div onclick={focusInput} class={labelClass}>
+		<label onclick={handleLabelClick}>{inputLabel}</label>
+		<span class={formattedCurrencyClass}>
+			<template if:true={currencyCode}>
+				<lightning-formatted-number value={inputValue} currency-code={currencyCode}
+					format-style="currency" currency-display-as="code">
+				</lightning-formatted-number>
+			</template>
+			<template if:false={currencyCode}>
+				<lightning-formatted-number value={inputValue} 
+					format-style="currency" currency-display-as="code">
+				</lightning-formatted-number>
+			</template>
+		</span>
+		<lightning-input 
+			name={inputName}
+			type="number"
+			data-type="static"
+			formatter="currency"
+			step=".01" 
+			label={inputLabel}
+			placeholder={inputLabel}
+			value={inputValue}
+			oncommit={handleCommit}
+			variant="label-hidden"
+			onchange={handleChange}
+			class={lightningInputClass}
+			onfocus={handleFocus}
+			onblur={handleBlur}>
+		</lightning-input>
+	</div>
+</template>

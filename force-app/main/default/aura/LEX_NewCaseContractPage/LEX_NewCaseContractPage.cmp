@@ -1,0 +1,41 @@
+<aura:component implements="force:lightningQuickAction,force:hasRecordId" controller="LEX_NewCaseContractController">
+	<aura:attribute name="recordId" type="string"/>
+    <aura:attribute name="contractColumns" type="List" access="private"/>
+    <aura:attribute name="activeCaseContracts" type="List" access="private"/>
+    <aura:attribute name="inactiveCaseContracts" type="List" access="private"/>
+    <aura:attribute name="selectedItems" type="List" access="private"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+	<aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowSelected}"/>
+    
+    <lightning:button aura:id="save" variant="brand"
+                          label="Save" title="Save"
+                          onclick="{!c.buttonHandler}"/>
+    <div style="overflow:scroll">
+        <div style="width:1800px">
+            <c:GC_CC_DataTableClientSide aura:id="active"
+                            HideCheckboxColumn="false"
+                            keyField="Id"
+                            ShowSearch="false"
+                            ShowPagination="true"
+                            ShowTitle="true"
+                            Title="Related Contracts - Active"
+                            pagesize="10"
+                            Columns="{!v.contractColumns}"
+                            Data="{!v.activeCaseContracts}"
+                    />
+            
+            <c:GC_CC_DataTableClientSide aura:id="inactive"
+                            HideCheckboxColumn="false"
+                            keyField="Id"
+                            ShowSearch="false"
+                            ShowPagination="true"
+                            ShowTitle="true"
+                            Title="Related Contracts - Inactive"
+                            pagesize="10"
+                            Columns="{!v.contractColumns}"
+                            Data="{!v.inactiveCaseContracts}"
+                    />
+        </div>
+    </div>
+</aura:component>

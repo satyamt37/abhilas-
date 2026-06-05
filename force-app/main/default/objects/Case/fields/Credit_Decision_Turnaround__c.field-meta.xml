@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Credit_Decision_Turnaround__c</fullName>
+    <externalId>false</externalId>
+    <formula>if(OR(ISPICKVAL(Type, &apos;Credit Application&apos;),ISPICKVAL(Type, &apos;LOC Credit App&apos;)), Customer_Request_Close_Date__c - KCP_Actual_Start_Date__c , null)*24</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Measuring the time between the date Customer Request Close Date and the KCP Activity: Analyst Activity Actual Start Date</inlineHelpText>
+    <label>Credit Decision Turnaround</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

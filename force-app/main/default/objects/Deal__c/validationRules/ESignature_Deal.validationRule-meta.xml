@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ESignature_Deal</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( 
+TEXT(Deal_Status__c) = &quot;Funded&quot;, 
+ISBLANK(E_Signature_opportunity__c))</errorConditionFormula>
+    <errorDisplayField>E_SignatureDeal__c</errorDisplayField>
+    <errorMessage>Must select a value for E-Signature</errorMessage>
+</ValidationRule>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INS_Require_Comment_Before_Closing_Task</fullName>
+    <active>true</active>
+    <description>This rule prevents users from closing a task associated with an EPP Claim unless a comment is provided in the Comments (Description) field.</description>
+    <errorConditionFormula>AND(     
+   !$Setup.INS_Application_Settings__c.INS_Disable_Comment_Requirement_VR__c,
+   OR(
+      RecordType.DeveloperName = 
+      TRIM($CustomMetadata.INS_Application_Defaults__mdt.INS_EPP_CLM_Rec_Type_Dev_Name.INS_Short_Text_Value__c),
+      RecordType.DeveloperName = 
+      TRIM($CustomMetadata.INS_Application_Defaults__mdt.INS_CE_CLM_Rec_Type_Dev_Name.INS_Short_Text_Value__c)
+   ),
+   ISCHANGED(Status),
+   ISPICKVAL(Status, &quot;Completed&quot;),
+   ISBLANK(Description)
+)</errorConditionFormula>
+    <errorDisplayField>Description</errorDisplayField>
+    <errorMessage>You must add a comment before closing this task.</errorMessage>
+</ValidationRule>

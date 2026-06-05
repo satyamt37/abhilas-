@@ -1,0 +1,18 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes,force:hasRecordId" access="global">
+    <!-- components -->               
+      
+    	<aura:attribute name="isIE" type="boolean" />
+
+    	<aura:handler name="init" value="{!this}" action="{!c.init}"/>
+
+  <aura:if isTrue="{!v.isIE}">    
+    
+    
+    <div>            
+                <div>   
+    <h3 class="title"><ui:outputText class="strong" value="{!$Label.c.GC_Maintanence_Message}" /> </h3>
+
+           </div>
+        </div>
+  </aura:if>
+</aura:component>

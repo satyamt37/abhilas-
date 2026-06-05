@@ -1,0 +1,66 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    21 JAN 2021
+ - @group 
+ -
+ - @description
+ - This Component is used as  Summary Side Bar Menu
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 21 JAN 2021    CAT FI Perficient(Amit Behere)          Initial Creation 
+ - 
+ -->
+
+<template>
+    <template if:true={isMenuAvailable}>
+        <div class={menuContainerClasses}>
+            <div class="slds-p-vertical_medium sub-summary contract-desktop-menu">
+                <span style="font-family: arial;
+                             font-size: 1rem;
+                             font-weight: bold;
+                             padding-left: 0rem;
+                             padding-bottom: 0.625rem;"
+                class="slds-m-bottom_medium">
+                    {labels.menu_header}
+                </span>
+
+                <template for:each={menuItems} for:item="menuItem">
+                    <c-gc-_-c-a-_-summary-side-bar-menu-item key={menuItem.menuApiName} data-id={menuItem.menuApiName}
+                        menu-item={menuItem} is-desktop="true" onnavigatetomenuitem={navigateToMenuPage}>
+                    </c-gc-_-c-a-_-summary-side-bar-menu-item>
+                </template>
+            </div>
+
+            <div class="contract-mobile-menu" style="margin-top: 1%">
+                <span style="font-family: arial; font-size: 0.875rem; font-weight: bold">{labels.menu_header}</span>
+                <div class="slds-form-element data-table-search per-page">
+                    <div class="slds-form-element__control slds-grow">
+                        <div class="slds-select_container">
+                            <select class="slds-select mobileMenuSelect hide_border-bottom" onchange={selectMenu}
+                                id="dropMenuTab" data-item="dropMenuTab">
+                                <template for:each={menuItems} for:item="menuItem">
+                                    <option key={menuItem.pageRedirect} value={menuItem.menuApiName}
+                                        data-key={menuItem.pageRedirect}>
+                                        {menuItem.menuLabel}
+                                    </option>
+                                </template>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newFeatureModal" data-id="newFeatureModal" lwc:if={showNewFeatureModal}>
+                <c-gc-_-c-a-_-new-feature-modal modal-api-name="viewFullAccountNumbersInfo"
+                    onmodalrendered={handleModalRendered}>
+                </c-gc-_-c-a-_-new-feature-modal>
+            </div>
+        </div>
+    </template>
+
+    <template if:false={isLoaded} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+    </template>
+</template>

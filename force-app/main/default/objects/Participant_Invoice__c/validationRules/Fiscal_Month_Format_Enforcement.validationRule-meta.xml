@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fiscal_Month_Format_Enforcement</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+   NOT(ISNUMBER(Fiscal_Month__c)),
+   VALUE(Fiscal_Month__c)&lt;1,
+   VALUE(Fiscal_Month__c)&gt;12
+)</errorConditionFormula>
+    <errorDisplayField>Fiscal_Month__c</errorDisplayField>
+    <errorMessage>Fiscal Month must be a value from 1 to 12.</errorMessage>
+</ValidationRule>

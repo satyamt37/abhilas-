@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Net_Retained_Premium__c</fullName>
+    <formula>IF(
+ISPICKVAL(Invoice_Type__c,&quot;Deposit Premium&quot;),
+Deposit_Premium__c - Local_Fees__c - Local_Retention__c - Local_Tax__c,
+IF(
+ISPICKVAL(Invoice_Type__c,&quot;EOY True Up&quot;),
+Total_Invoiced_greater_than_0__c - Local_Fees__c - Local_Retention__c - Local_Tax__c,
+IF(
+(Gross_Premium_Written__c - Local_Fees__c - Local_Retention__c - Local_Tax__c) &lt;= Original_Deposit_Premium__c,
+Original_Deposit_Premium__c,
+Gross_Premium_Written__c - Local_Fees__c - Local_Retention__c - Local_Tax__c
+)
+)
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Net Retained Premium</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

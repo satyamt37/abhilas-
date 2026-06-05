@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Call_Back_Date_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND ( 
+ISPICKVAL(Collection_Status__c, &quot;Call Back Date&quot;), 
+ISBLANK(Call_Back_Date__c) 
+)</errorConditionFormula>
+    <errorDisplayField>Call_Back_Date__c</errorDisplayField>
+    <errorMessage>Please enter a Call Back Date.</errorMessage>
+</ValidationRule>

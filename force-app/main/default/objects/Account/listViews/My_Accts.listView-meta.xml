@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Accts</fullName>
+    <columns>Customer_Classification__c</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CCAN__c</columns>
+    <columns>ACCOUNT.ADDRESS1_CITY</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>Cust_Number_of_Contracts__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Total_Original_Financed_Amt__c</columns>
+    <columns>Customer_Since__c</columns>
+    <columns>Fiscal_Year_End__c</columns>
+    <columns>SOURCE__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Aftermarket_Customer_Account_Type,Account.Customer_Account_Type,Account.OffSystem_Customer_Account_Type,Account.Unison_Customer_Account_Type</value>
+    </filters>
+    <label>My Accounts</label>
+    <sharedTo>
+        <group>USFCC</group>
+        <group>USFCCAreaManagers</group>
+        <role>NABCSalesMgr</role>
+        <role>NABC_East_SSM</role>
+        <role>NABC_East_SSR</role>
+        <role>NABC_West_SSM</role>
+        <role>NABC_West_SSR</role>
+        <role>NA_Corporate_Accts_TM</role>
+    </sharedTo>
+</ListView>

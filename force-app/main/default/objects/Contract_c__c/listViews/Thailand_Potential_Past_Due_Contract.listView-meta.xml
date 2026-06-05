@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Thailand_Potential_Past_Due_Contract</fullName>
+    <booleanFilter>1 AND 2 AND 8 AND (3 OR 4 OR 5 OR 6 OR 7)</booleanFilter>
+    <columns>CCAN__c</columns>
+    <columns>Account__c</columns>
+    <columns>NAME</columns>
+    <columns>Active_Assets__c</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Past_Due_1_30__c</columns>
+    <columns>Past_Due_31_60__c</columns>
+    <columns>Past_Due_61_90__c</columns>
+    <columns>Past_Due_91_120__c</columns>
+    <columns>Past_Due_120__c</columns>
+    <columns>Collection_Case_Open__c</columns>
+    <columns>Legal_Case_Open__c</columns>
+    <columns>Repo_Case_Open__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>startsWith</operation>
+        <value>TH</value>
+    </filters>
+    <filters>
+        <field>SHARING_CPF__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Past_Due_1_30__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Past_Due_31_60__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Past_Due_61_90__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Past_Due_91_120__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Past_Due_120__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Active_Assets__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>1</value>
+    </filters>
+    <label>Thailand Past Due Contracts</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>Thailand_Public_Group</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,506 @@
+/*
+Yellow color: #FFCC00
+Black color: #000000
+Grey color: #707271
+
+Font Sizes 
+Any amount fields - ARIAL BOLD, 24px, #FFFFFF
+Statement/Invoice on top right - ARIAL, 24px, #FFFFFF
+Label (Current balance and Payment Due, Past Due, Auto-pay enrolled), Account name with last 4 digits of the card - Arial, 18 px, #FFFFFF
+Date -  Arial, 18 px, #FFFFFF, Bold
+*/
+/*CSS for Text on Card START*/
+/* Start : US 50289 */
+.action-button{
+  padding-bottom: 10px;
+  margin-top: 17px; /* DR US 53992 */
+  margin-bottom: 15px; /* DR US 53992 */
+}
+.outer-box{
+  box-shadow: 4px 4px 4px 4px #EFEFEF;
+  border-radius: 8px;
+  border: none;
+}
+/* End : US 50289 */
+
+.card-subtitle-grey-size{
+  font-size: 14px;
+} /* US 53992*/
+
+.past-due-banner {
+  background:#b00e0e;
+  color:#f4e0e0;
+  margin:auto;
+  border-radius: 8px 8px 0px 0px;
+}
+.card-title_large {
+  font-weight: bold; 
+  /* font-size: large; */
+  font-size: 18px;  /* US 53992*/
+}
+.card-title_small {
+  font-weight: bold; 
+  font-size: small;
+}
+.past-due-date {
+  color:#b00e0e;
+  font-weight: bold;
+  /* font-size: large; */
+  font-size: 24px; /* US 53992*/
+}
+/*Kevin 36849*/
+.auto-pay-text {
+  font-weight: bold;
+  font-size: .95rem;
+  margin-top: 5px;
+  
+}
+.on-time-date {
+  color:#2c9860;
+  font-weight: bold;
+  /* font-size: large; */
+  font-size: 24px; /* US 53992*/
+}
+.card-subtitle-grey{
+  color:#888888;
+}
+.amount-field{
+  font-family:Arial;
+  font-size: 0.938rem;
+  font-weight: bold;
+}
+.amount-field-col{
+  margin-bottom: 18px !important;
+  text-align: left;
+  margin-left: 33%;/*24/FEB/2021*/
+}
+.statment-invoice{
+  font-family:Arial;
+  font-size: 0.938rem;
+  font-weight: 500;
+}
+.other-lables{
+  font-family: Arial;
+  padding-top: 18px;
+  vertical-align: middle;
+  
+}
+.date-value{
+font-family:Arial;
+font-size: 0.625rem;
+font-weight: bold;
+}
+.date-formate{
+  font-family:Arial;
+  font-size: 0.625rem;
+}
+.container {
+  position: relative;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.bottom-left {
+  position: absolute;
+  bottom:  2.5%;
+  left:  2.5%;
+}
+
+.top-left {
+  position: absolute;
+  top: 2%;
+  left: 2.5%;
+}
+
+.top-right {
+  position: absolute;
+  top: 1.5%;
+  right: 2.5%;
+}
+
+.bottom-right {
+  position: absolute;
+  bottom: 2.5%;
+  right: 2.5%;
+}
+
+.centered {
+  position: absolute;
+  top: 30%;
+  left: 60%;
+  height: 50%;
+  width: 100%;
+  margin-left: 39%;
+  transform: translate(-50%, -50%);
+}
+.middleleft {
+  position: absolute;
+  top: 37%;
+  left: 16.5%;
+  width:70%;/*24/FEB/2021*/
+  transform: translate(-50%, -50%);
+}
+
+.nick-name {
+  position: absolute;
+  top: 66%;
+  left: 24%;
+  transform: translate(-50%, -50%);
+}
+.account-name {
+  position: absolute;
+  top: 62%;
+  left: 3%;
+  width: 100%;
+  transform: none;
+  text-align: left;
+  /*line-height: 0.75rem;*/
+}
+.borderdiv {
+  border-left: solid 2px #ccc;
+}
+
+.yellow-line {
+  position: absolute;
+  top: 43%;
+  width:100%;
+  left:0%;
+  
+}
+.yellow-border{
+  height: 6px; 
+  background-color: #FFCC00;
+  margin-bottom: 0px;
+}
+.make-payment-button .slds-button{
+  font-size: 0.688rem;
+  height: 20px !important;
+}
+/*CSS for Text on Card END*/
+
+
+.cardTileContent {
+position: relative;
+}
+
+.margin_set-div{
+margin-top:-3%;
+}
+
+.view-accounts-popup{
+  padding: 0px;
+}
+.view-account-shadow{
+	background:transparent;
+	box-shadow: 0px 6px 10px #000000;
+	cursor: pointer;
+	outline: none !important;
+}
+.make-uppercase{
+  text-transform: uppercase;
+}
+.slds-display-none{
+  display: none;
+}
+.slds-display-block{
+  display: block;
+}
+.img-icon-red{
+  margin-left: -53%;
+}
+.img-icon-green{
+  margin-left: -41%;
+}
+/* START: Dimpy's Changes */
+.slds-box{
+  border: none;
+  padding: 0px;
+  min-height: 36px;
+}
+/* END: Dimpy's Changes */
+/* START: Flex Layout */
+.flex-container{
+  width: -webkit-fill-available;
+  height: 155px;
+}
+/* END: Flex Layout */
+
+@media only screen and (min-width: 360px) and (max-width: 640px){
+.nick-name {
+  position: absolute;
+    top: 66%;
+    left: 26.3%;
+  transform: translate(-50%, -50%);
+}
+.flex-container{
+  height: auto;
+}
+  }
+  @media only screen and (min-width: 375px) and (max-width: 667px){
+    .nick-name {
+      position: absolute;
+        top: 66%;
+        left: 25.3%;
+      transform: translate(-50%, -50%);
+    }
+    .flex-container{
+  height: auto;
+}
+      }
+@media only screen and (min-width: 411px) and (max-width: 823px){
+
+.nick-name {
+  position: absolute;
+  top: 65%;
+  left: 22.5%;
+  transform: translate(-50%, -50%);
+}
+.account-name {
+  position: absolute;
+  top: 69.5%;
+  left: 3%;
+  transform: none;
+}
+.flex-container{
+  height: auto;
+}
+}
+
+
+@media only screen and (max-width: 767px) {
+.amount-field{
+  font-family:Arial;
+  font-size: 0.813rem;
+  font-weight: bold;
+}
+.statment-invoice{
+  font-family:Arial;
+  font-size: 0.813rem;
+  font-weight: 500;
+}
+.other-lables{
+  font-family:Arial;
+  /* font-size: 0.563rem;
+  font-size: 0.7rem; */
+}
+.date-formate{
+  font-family:Arial;
+  font-size: 0.563rem;
+}
+.account-name {
+position: absolute;
+top: 56%;
+left: 3%;
+transform: none;
+}
+.amount-field-col{
+margin-bottom: 14px !important;
+/*margin-left: 8px;*/
+margin-left: 32%;/*24 FEB 2021*/
+}
+
+}
+.infoIcon1{
+  position: absolute;
+  --slds-c-icon-color-foreground-default: black;
+}
+.infoIconPositioning{
+    top: 67%;
+    right: 37%; 
+}
+
+@media only screen 
+  and (device-width : 414px) 
+  and (device-height : 736px) 
+  and (-webkit-device-pixel-ratio : 3) {
+    .account-name {
+      position: absolute;
+      top: 58%;
+      left: 3%;
+      transform: none;
+    }
+    .amount-field-col{
+      margin-bottom: 14px !important;
+      margin-left: 33%;/*24 FEB 2021*/
+      }
+   }
+
+@media only screen and (max-width: 47em) {
+  .cardTileContent::before{
+     content: '';
+     position: absolute;
+     top: 0px;
+     bottom: 20px;
+     right: 0;
+     height: 1px;
+     width: 100%;
+ }
+
+ .cardTileContent {
+     position: relative;
+     padding: 30px 0.75rem;
+ }
+}
+
+
+@media only screen and (min-width: 48em) {
+  .cardTileContent:not(:last-child)::before{
+     content: '';
+     position: absolute;
+     top: 20px;
+     bottom: 20px;
+     right: 0;
+     width: 1px;
+ }
+
+}
+
+/*Ipad*/
+@media only screen and (device-width: 768px) {
+/* For general iPad layouts */
+
+.amount-field{
+  font-family:Arial;
+  font-size: 1.5rem;
+  font-weight: bold;
+
+}
+.account-name {
+position: absolute;
+top: 60%;
+left: 3.5%;
+transform: none;
+line-height: 1.75rem;
+}
+.statment-invoice{
+  font-family:Arial;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.other-lables{
+  font-family:Arial;
+  font-size: 1.125rem;
+}
+.date-value{
+font-family:Arial;
+font-size: 1.5rem;
+font-weight: bold;
+}
+.date-formate{
+  font-family:Arial;
+  font-size: 1.125rem;
+}
+
+.yellow-line {
+position: absolute;
+top: 50%;
+width:100%;
+left:0%;
+}
+
+.current-amount{
+/*margin-left: 23px !important;*/
+margin-left: 10% !important;;
+}
+.amount-field-col{
+margin-bottom: 32px!important;
+text-align: left;
+/*margin-left: 25px;*/ /*25 FEB 2021 Commmented*/
+}
+.img-icon-red{
+  margin-left: -35%;
+}
+.img-icon-green{
+  margin-left: -25%;
+}
+}
+
+@media only screen and (max-width: 990px){
+        
+  .nick-name {
+   position: absolute;
+   top: 54%;
+   left: 3% !important;
+   transform: none;
+   width: 45%;
+ }
+ .nick-name .slds-input {
+  width: 100%;
+  min-height: 7%;
+  height: 7%;
+  padding-left: 5px !important;
+  padding: 0px;
+  }
+  .yellow-border{
+    margin-top: 0px;
+  }
+  .yellow-line{
+    top: 53%;
+  }
+  .centered{
+    transform: translate(-50%, 0);
+    top: 0;
+    height: 54%;
+  }
+  .container{
+    max-width: 400px;
+  }
+  .view-account-shadow{
+    max-width: 550px;
+    }
+ }
+ @media only screen and (max-width: 990px) and (orientation: landscape){
+  .amount-field-col{
+    margin-left: 38%;
+ }
+ .view-account-shadow{
+  max-width: 400px;
+  }
+}
+
+
+@media only screen and (min-device-width: 481px) and (max-device-width: 1024px) and (orientation:portrait) {
+/* For portrait layouts only */
+
+}
+
+@media only screen and (min-device-width: 481px) and (max-device-width: 1024px) and (orientation:landscape) {
+/* For landscape layouts only */
+
+}
+
+@media only screen and (min-width: 768px) {
+  .scrollPage {
+    overflow-y: scroll;
+    height: 725px;
+  }
+}
+.label-container {
+    display: inline-flex;
+    align-items: center;
+}
+
+.label-text {
+    margin-right: 6px;
+}
+
+.icon-container {
+    position: relative;
+    display: inline-block;
+    bottom: 10px;
+    left: 13px;
+}
+
+.custom-tooltip1 {
+  position: absolute;
+  left:-20px !important;
+  background-color: #575757; 
+  width:12rem;
+  bottom: 0.8rem; 
+}
+
+.carousel{
+  width: 101.5%;
+  margin-left: -0.3rem;
+  margin-top: 1rem;
+}

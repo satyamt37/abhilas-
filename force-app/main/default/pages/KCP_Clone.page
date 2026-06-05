@@ -1,0 +1,17 @@
+<apex:page standardController="KCP_Activity_Plan__c" extensions="KCP_SuperCloneController">
+	<apex:pageMessages />
+		<apex:form >
+			<apex:pageBlock title="Clone KCP with Activities">
+				<apex:pageBlockButtons >
+					<apex:commandButton value="Clone" title="" action="{!SuperCloneKCP}"/>
+					<apex:commandButton value="Back" title="" action="{!GoToKCP}"/>
+				</apex:pageBlockButtons>
+				<apex:pageBlockSection title="" columns="1" showHeader="False">
+					<apex:outputtext value="Select a new Case Type to Clone to: " />
+					<apex:selectList value="{!newKCPName}" size="1" style="width:300px">                            
+						<apex:selectOptions value="{!CaseType}" />
+					</apex:selectList>
+				</apex:pageBlockSection>
+			</apex:pageBlock>
+		</apex:form>
+</apex:page>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Calendar_Days__c</fullName>
+    <defaultValue>IF( OR( 
+  MOD( YEAR( TODAY() ), 400 ) = 0, 
+  AND( 
+   MOD( YEAR( TODAY()), 4 ) = 0,
+    MOD( YEAR( TODAY()), 100 ) != 0
+  )
+), 366, 365)</defaultValue>
+    <externalId>false</externalId>
+    <label>Calendar Days</label>
+    <precision>3</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

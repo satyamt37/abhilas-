@@ -1,0 +1,51 @@
+<apex:component controller="GP_MenuController">
+    <apex:attribute name="contractObj" type="Contract_c__c" required="true" assignTo="{!contract}" description="contract obj"/>
+    <!--<button type="button" class="form-control dropdown-toggle" data-toggle="dropdown" style="background-color: #eaeaea;border-left: 5px solid #fcb627;width:auto;padding-left:20px;padding-right:80px;">
+        <a href="#" class="menuA">Contract Menu</a> <span class="caret"></span>
+    </button>-->
+    <!-- <Span
+                        class="contractSummary">
+                        <span  class="contractSummarySpan" >Contract Menu</span>
+                    </span>
+                       <button type="button" id="dropdownMenu1" data-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="true"
+                            style="padding:0;border: none;background: none; ">
+                            <span class="glyphicon glyphicon-chevron-down"></span>
+                        </button>
+    <ul  class="dropdown-menu" aria-labelledby="dropdownMenu1" style="margin-left:10px;width:40%;">
+    <apex:repeat value="{! ContractsMenu.subMenu}" var="mf">
+    
+         <apex:outputPanel rendered="{! IF(contains(mf.link,currentPage),true,false)}">
+             <div id="margin1" style="background-color:yellow;"  class="activeMenuDiv">
+                 <li class="active" style="padding-bottom:5px;"><a href="{! mf.link}" class="yellowbardrop"><span  class="dropDownMenu">{! mf.label}</span></a></li>
+             </div>
+         </apex:outputPanel>
+         <apex:outputPanel rendered="{! IF(contains(mf.link,currentPage),false,true)}">
+             <li style="padding-bottom:5px;" ><a href="{! mf.link}" class="yellowbardrop"><span  class="dropDownMenu">{! mf.label}</span></a></li>   
+        </apex:outputPanel>
+    </apex:repeat>
+    </ul>  -->  
+       
+       <apex:repeat value="{! ContractsMenu.subMenu}" var="mf">
+           <!--<apex:outputPanel rendered="{! IF(contains(mf.link,currentPage),true,false)}">-->
+           <apex:outputPanel rendered="{! IF(contains( LOWER(LEFT(mf.link, FIND('?',mf.link)-1 )), LOWER(LEFT(currentPage, FIND('?',currentPage)-1 ))),true,false)}" >
+               <Span class="contractSummary">
+                        <span  class="contractSummarySpan" >{!mf.label}</span>
+                    </span>
+                    
+           </apex:outputPanel>
+       </apex:repeat>
+       <button type="button" id="dropdownMenu1" data-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="true"
+                            style="padding:0;border: none;background: none; ">
+                            <span class="glyphicon glyphicon-chevron-down"></span>
+                        </button>
+    <ul  class="dropdown-menu" aria-labelledby="dropdownMenu1" style="margin-left:10px;min-width:180px;width:225px;">
+        <apex:repeat value="{! ContractsMenu.subMenu}" var="mf">
+           <!-- <apex:outputPanel rendered="{! IF(contains(mf.link,currentPage),false,true)}">-->
+            <apex:outputPanel > <!-- rendered="{! IF(contains( LOWER(LEFT(mf.link, FIND('?',mf.link)-1 )) , LOWER(LEFT(currentPage, FIND('?',currentPage)-1 ))) ,false,true)}"-->
+             <li style="padding-bottom:5px;" ><a href="{! mf.link}" class="yellowbardrop" ><span  class="dropDownMenu">{! mf.label}</span></a></li>   
+            </apex:outputPanel>
+        </apex:repeat>
+    </ul>
+</apex:component>

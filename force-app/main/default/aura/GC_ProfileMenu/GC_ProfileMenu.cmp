@@ -1,0 +1,148 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    8/21/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 8/21/18     dbacher          US499
+ -->
+<aura:component description="GC_ProfileMenu" controller="GC_ProfileMenuController" implements="forceCommunity:profileMenuInterface" access="global">
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.doInit}"/>
+    
+    <aura:attribute name="currentUser" type="User" />
+    <aura:attribute name="currentSettings" type="Object" />
+    <aura:attribute name="menuData" type="Object" />
+    <aura:attribute name="catURL" type="String" />
+    <aura:attribute name="dealerSecurityURL" type="String" />
+
+    <aura:attribute name="disableNotifications" type="Boolean" default="false"/>
+   
+    <div class="slds-m-right_x-small">
+        
+        <aura:if isTrue="{! not(v.menuData.isGuestUser)}">
+            <ui:menu>
+                <ui:menuTriggerLink aura:id="trigger" class="selfServiceProfileMenuTrigger">
+                    <!-- MCF UI: princmr - removing styling and display of user name -->
+                    <!--<span class="profileIcon slds-no-flex slds-avatar slds-avatar_circle">-->
+                       <!--<img alt="{!v.currentUser.Name}" src="{!v.currentUser.SmallPhotoUrl}" title="{!v.currentUser.Name}" />-->
+                         <!--<lightning:icon iconName="utility:user" variant="bare" alternativeText="{!v.currentUser.Name}" title="{!v.currentUser.Name}" />-->
+                         <div class="icon-hover">
+                                <!-- MCF UI: princmr - the first img is white user icon, second is the hover (yellow) img -->
+                                <img class="icon-size" src="{!$Resource.GC_Person_Icon}" alternativeText="{!v.currentUser.Name}" title="{!v.currentUser.Name}"/>
+                                <img class="icon-size img-top" src="{!$Resource.GC_Person_Icon_Hover}" alternativeText="{!v.currentUser.Name}" title="{!v.currentUser.Name}"/>
+                         </div>
+                    <!--</span>-->
+                    <!-- MCF UI:   princmr - removing styling and display of user name -->
+                    <!-- <div class="profileName slds-truncate_container_75">
+                        <span class="slds-truncate slds-text-body_small slds-p-left_x-small slds-text-color_inverse">{!v.currentUser.Name}</span>
+                    </div>-->
+                </ui:menuTriggerLink>
+                
+                <ui:menuList class="menuList dropdownPlacement" aura:id="actionMenu">
+
+                    <aura:if isTrue="{!not(v.menuData.isDealerUser)}">
+                        <ui:actionMenuItem class="selectable" aura:id="/gc-usermaintenance" 
+                                        label="{!$Label.c.GP_User_Settings}" click="{!c.handleSelect}"/>
+                    </aura:if>
+
+                    <!-- 12871 MCF - Dealer Access Only - Unavailable Page -->
+                    <!-- 07/15/2022 - Sean Begna - If true, it will pretty much omit everything except User Settings (above) and Logout (below) -->
+                    <aura:if isTrue="{!not(v.currentSettings.GC_Disable_Customer_Access__c)}">
+
+                        <aura:if isTrue="{!not(v.disableNotifications)}">
+                            <aura:if isTrue="{!and(v.currentSettings.Manage_preferences__c, not(v.menuData.isInternalUser))}">
+                                <ui:actionMenuItem class="selectable" aura:id="/gc-preferencescenter" 
+                                        label="{!$Label.c.PC_ManageAlerts}" click="{!c.handleSelect}"/>                        
+                            </aura:if>
+                        </aura:if>
+        
+                        <aura:if isTrue="{!and(not(v.menuData.isDealerUser), not(v.menuData.isInternalUser))}">
+                            <aura:if isTrue="{!v.currentSettings.GP_InvoiceDelivery__c}">
+                                <ui:actionMenuItem class="selectable" aura:id="/gc-invoice-delivery-options" 
+                                                label="{!$Label.c.GP_Invoice_Delivery_Options}" click="{!c.handleSelect}"/>
+                            </aura:if>
+                            
+                            
+                            <ui:actionMenuItem class="selectable" aura:id="/gc-changeaddresscontract" 
+                                            label="{!$Label.c.GP_Change_Address}" click="{!c.handleSelect}"/>
+                            
+                            <ui:actionMenuItem class="selectable" aura:id="/gc-validate-contract" 
+                                            label="{!$Label.c.GC_Add_Contract}" click="{!c.handleSelect}"/>
+                            <!--Added Following for INDIA to Show Manage Mandates menu by Amit Amol START-->
+                            <aura:if isTrue="{!v.currentSettings.Enable_Manage_Mandate__c}">
+                            <ui:actionMenuItem class="selectable" aura:id="/gc-ca-managepaymentmandates" 
+                                            label="{!$Label.c.GC_CA_ManageMandates}" click="{!c.handleSelect}"/>
+                            </aura:if>
+                            <!--Added Following for INDIA to Show Manage Mandates menu by Amit Amol END-->
+                            <aura:if isTrue="{!and(v.currentSettings.GC_Enroll_Direct_Debit_Pay_Enabled__c, not(v.menuData.isInternalUser))}">
+                                <ui:actionMenuItem class="selectable" aura:id="/gc-manage-auto-pay" 
+                                                label="{!$Label.c.Enroll_Manage_DirectPay}" click="{!c.handleSelect}"/>
+                            </aura:if>
+
+                            <!-- Added by Krishna on Nov 11 to show messages menu -->
+                            <aura:if isTrue="{!and(v.currentSettings.GC_Enable_Direct_Message__c, not(v.menuData.isInternalUser))}">
+                                <ui:actionMenuItem class="selectable" aura:id="/messages/Home" 
+                                                label="{!$Label.c.GC_MyMessages}" click="{!c.handleSelect}"/>
+                            </aura:if>
+                            
+                         
+
+                            <!-- Adding the link to my.cat.com-->
+                            
+                            <aura:if isTrue="{!and(not(v.menuData.isDealerUser), not(v.menuData.isInternalUser))}">
+                                <ui:actionMenuItem class="selectable"  
+                                                label="{!$Label.c.GC_My_cat_com}" click="{!c.caturl}"/>
+                            </aura:if>
+                        </aura:if>
+                        
+                        
+                       
+
+                    </aura:if>
+
+                       <!-- Added by Kevin on 5/4/23  -->
+                    <aura:if isTrue="{!(v.menuData.isDealerUser)}">
+                        <ui:actionMenuItem class="selectable" label="{!$Label.c.GC_SecuritySettings}" click="{!c.dealerSecurityURL}" />
+                    </aura:if>
+
+                    <aura:if isTrue="{!(not(v.menuData.isInternalUser))}">
+                         <aura:if isTrue="{!v.currentSettings.GC_FAQ_Enabled__c}">
+                        	 <ui:actionMenuItem class="selectable" aura:id="/gc-faq" label="{!$Label.c.GC_FAQ}" click="{!c.handleSelect}"/>
+                         </aura:if>
+                        <ui:actionMenuItem class="selectable" label="{!$Label.c.GP_Logout}" click="{!c.logoutSelect}"/>
+                    </aura:if>
+
+                    <aura:if isTrue="{!(v.menuData.isInternalUser)}">
+ 						<aura:if isTrue="{!v.currentSettings.GC_FAQ_Enabled__c}">
+                        	 <ui:actionMenuItem class="selectable" aura:id="/gc-faq" label="{!$Label.c.GC_FAQ}" click="{!c.handleSelect}"/>
+                         </aura:if>                        <ui:actionMenuItem class="selectable" label="{!$Label.c.GP_Logout}" click="{!c.internallogoutSelect}"/>
+                    </aura:if>
+
+                      <!-- Adding the link to security setting only for dealer-->
+
+                      
+
+                
+                </ui:menuList>
+            </ui:menu>
+            <!-- removing the login will highlight a yellow icon in user icon -->
+            <aura:set attribute="else">
+                <div class="login-wrapper">
+                    <div class="login">
+                        <a class="login-link" title="{!$Label.c.GP_Login}"
+                           onclick="{!c.loginSelect}">
+                            <span class="linkLabel">{!$Label.c.GP_Login}</span>
+                        </a>
+                    </div>
+                </div>
+            </aura:set> 
+            
+            
+        </aura:if>
+    </div>
+</aura:component>

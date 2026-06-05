@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cat_Credit_Loyalty_Account_SourceDB_Rule</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(RecordType.DeveloperName = &apos;Prepaid_Credit_Account_Type&apos;, RR_Loyalty_Account_ID__c  &lt;&gt; null, LEFT( SOURCE__c , 2)+ &quot;_LTY&quot;  &lt;&gt; RR_Loyalty_Account_ID__r.SOURCE__c )</errorConditionFormula>
+    <errorMessage>You can link Loyalty Account that belongs to same source database country as the Cat Credit source Database country. Example: For Cat Credit source database MX_CPC you can only link loyalty account with source database MX_LTY.</errorMessage>
+</ValidationRule>

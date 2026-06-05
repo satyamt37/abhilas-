@@ -1,0 +1,60 @@
+<template>
+    <lightning-card if:true={isLoaded}>    
+		<div class="slds-grid _small slds-m-left--x-large slds-m-top--xx-small accordion-header">
+			<div class="slds-m-left--medium">
+				<b>{labels.GC_CVA_Contract_Document_Recipients}</b>
+			</div>
+		</div>
+		<lightning-accordion allow-multiple-sections-open active-section-name={activeSections} onsectiontoggle={handleSectionToggle} class="cva-offer-accordion block-title">
+			<lightning-accordion-section name="recipients">
+				<div class="slds-m-left--medium slds-p-left_medium slds-gutters">
+					<div class="slds-grid _x-large">
+						<div class="slds-col slds-size_1-of-1">
+							<b>{labels.GC_CVA_Signor}</b> 
+							<span if:true={hasSignor}> {signor.name} <span class="email-parentheses">{signor.email}</span></span>
+						</div>
+					</div>
+					<hr>
+					<div class="slds-grid _x-large">
+						<div class="slds-col slds-size_1-of-1">
+							<p class="subtext">{labels.GC_CVA_Maximum_of_4}</p>
+							<b>{labels.GC_CVA_CCd_Recipients}</b>
+						</div>
+					</div>
+					<div class="slds-grid _x-large slds-wrap slds-m-top--medium">
+						<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-is-relative">
+							<!--<span class="faux-label">{labels.GC_CVA_Name}</span>-->
+							<lightning-input type="text" disabled={deactivateForm} 
+								placeholder="" name="name" label={labels.GC_CVA_Name} required={fieldsRequired}
+								class="input-text-style slds-border_bottom docusign-recipient-form nameField" onchange={updateValue}>
+							</lightning-input>
+						</div>
+						<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-is-relative">
+							<!--<span class="faux-label">{labels.GC_CVA_Email}</span>-->
+							<lightning-input type="email" disabled={deactivateForm} 
+								placeholder="" name="email" label={labels.GC_CVA_Email} required={fieldsRequired} 
+								pattern="[A-Za-z0-9\._\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}$" message-when-pattern-mismatch={labels.GC_CVA_Valid_Email_Alert} 
+								class="input-text-style slds-border_bottom docusign-recipient-form emailField" onchange={updateValue}>
+							</lightning-input>
+							<span if:false={deactivateForm} onclick={addRecipient} class="add-recipient-button">+</span>
+						</div>
+					</div>
+					<div class="slds-grid _x-large slds-wrap slds-is-relative">
+						<template for:each={recipients} for:item="recipient">
+							<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-m-top--small" key={recipient.key}>
+								<div class="slds-pill">
+									<span class="slds-pill__label">{recipient.name} <span class="email-parentheses">{recipient.email}</span></span>
+									<template if:false={isExpired}>
+										<lightning-button-icon class="slds-pill__remove" icon-name="utility:close" variant="bare" type="submit"
+											alternative-text="Remove" title="Remove" onclick={removeRecipient} value={recipient.key}>
+										</lightning-button-icon>
+									</template>
+								</div>
+							</div>
+						</template>
+					</div>
+				</div>
+			</lightning-accordion-section>
+		</lightning-accordion>              
+	</lightning-card>
+</template>

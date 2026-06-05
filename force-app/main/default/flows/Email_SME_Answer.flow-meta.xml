@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>SME_Email_Answer</name>
+        <label>Subject_Matter_Expert__c.SME_Email_Answer</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>Subject_Matter_Expert__c.SME_Email_Answer</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Subject_Matter_Expert__c.SME_Email_Answer</nameSegment>
+        <offset>0</offset>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the: Email SME Answer workflow rule
+Workflow rule description: &quot;</description>
+    <environments>Default</environments>
+    <interviewLabel>Email SME Answer {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Email SME Answer</label>
+    <migratedFromWorkflowRuleName>Email SME Answer</migratedFromWorkflowRuleName>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>SME_Email_Answer</targetReference>
+        </connector>
+        <filterFormula>AND(ISNULL(PRIORVALUE({!$Record.Answered_By__c})), ISPICKVAL({!$Record.Status__c}, &apos;Answered&apos;))</filterFormula>
+        <object>Subject_Matter_Expert__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,129 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_CC_FooterController">
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <!--<ltng:require styles="{!$Resource.GC_TW_Twilio_Webchat + '/styles/TwilioWebchatStyles.css'}" scripts="{!join(',', $Resource.GC_TW_Twilio_Webchat + '/scripts/TwilioFlexWebchatCdn.js', $Resource.GC_TW_Twilio_Webchat + '/scripts/TwilioDropdown.js' )}" afterScriptsLoaded="{!c.initializeTwilioWebchat}"/>-->
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" />    
+    <ltng:require scripts="https://media.twiliocdn.com/sdk/js/webchat-v3/releases/3.1.0/webchat.min.js" afterScriptsLoaded="{!c.initializeTwilioWebchat}"/>
+    <ltng:require styles="{!$Resource.twilio_css}"/>
+    <aura:attribute access="private" name="privacyStatementLink" type="String" default=""/>
+    <aura:attribute access="private" name="privacyLink" type="String" default=""/>
+    <aura:attribute access="private" name="dataPrivacyURL" type="String" default=""/>
+    <aura:attribute access="private" name="marketingPreferenceLink" type="String" default=""/>
+    <aura:attribute name="isGuestUser" type="String" default="false"/>
+    <aura:attribute name="country" type="String" default=""/>
+    <aura:attribute name="webchatData" type="object" default="[]"/>
+    <aura:attribute name="managePersonalInfo" type="Boolean" default="false" access="private"/>
+    <aura:attribute access="private" name="managePersonalInfoLink" type="String" default=""/>
+    <aura:attribute name="feedbackWrapper" type="Object" access="private"/>
+    <aura:attribute name="portalCountry" type="String" default=""/> <!--ALM 3341 - Keith Baker 01/22 Release-->
+    <!--<aura:attribute name="cookieStatementLink" type="String" default=""/>-->
+    <!-- Added todayyear by DP for MCF project. user story 3577 -->
+    <aura:attribute name="todayYear" type="String" default=""/>
+    <aura:attribute name="showCookieBanner" type = "Boolean" default="false"/>
+    <aura:attribute name="isSandbox" type="Boolean" default="true"/>    
+    <aura:attribute name="isIOS" type="Boolean" default="false"/>
+    <aura:attribute name="trackingToolTip"  type="Boolean" default="true"/>
+
+    <aura:handler name="init" value="this" action="{!c.sanitizeUrl}" />
+    <div id='ZN_9B3Sev8DXK7k6R8'><!--DO NOT REMOVE-CONTENTS PLACED HERE for Qualtrics--></div>    
+    <div id="twilio-webchat-widget-root"></div> 
+    <div class="slds-align_absolute-center">
+        <div class="slds-grid slds-wrap footer">
+            <!--<aura:if isTrue="{!v.showCookieBanner}">
+                <c:ModalPopup /> 
+            </aura:if>-->
+            <div class="slds-col slds-size_10-of-10  slds-medium-size_10-of-10 slds-large-size_10-of-10 slds-grid slds-wrap">
+                
+                <div class=" slds-col slds-size_1-of-1 slds-medium-size_7-of-7 slds-large-size_4-of-4 slds-p-left_small slds-hide_large slds-text-align_center slds-p-vertical_small">
+                    <a class="ot-sdk-show-settings" role="button" tabindex="0" >{!$Label.c.GC_CookieNotice}</a> 
+                    <aura:if isTrue="{!!v.trackingToolTip}">
+                        <lightning:helptext
+                            content="{!$Label.c.GC_iOS_Notice}"
+                        />
+                    </aura:if> 
+                    <span>&nbsp;|&nbsp;</span>
+                    <aura:if isTrue="{!v.managePersonalInfo}">
+                        <a href="{!v.managePersonalInfoLink}" target="_blank" class="privacystatement">{!$Label.c.GC_Footer_Personal_Information}  </a> 
+                        <span>&nbsp;|&nbsp;</span>
+                    </aura:if>                    
+                    <a href="{!v.privacyStatementLink}" 
+                       target="_blank" class="privacystatement ">{!$Label.c.GC_LegalTerms}</a>
+                        <span>&nbsp;|&nbsp;</span>
+                    <a href="{!v.marketingPreferenceLink}" target="_blank" class="privacystatement">{!$Label.c.GC_My_Marketing_Preferences}  </a>
+                        <span>&nbsp;|&nbsp;</span>
+                    <a href="{!v.privacyLink}" target="_blank" class="privacystatement">{!$Label.c.GC_Privacy}  </a> <span>&nbsp;|&nbsp;</span>
+                    <a href="{!v.dataPrivacyURL}" 
+                       target="_blank" class="privacystatement ">{!$Label.c.GC_LocalPrivacy}</a>
+                        <span>&nbsp;|&nbsp;</span>                                                           
+                    <aura:if isTrue="{!v.feedbackWrapper.isfeedbackEnabled}">
+                        <a href="{!v.feedbackWrapper.giveFeedbackURL}" target="_blank" class="privacystatement">{!$Label.c.GC_Give_Feedback}  </a><span>&nbsp;|&nbsp;</span>
+                    </aura:if>
+                    {!$Label.c.GC_Caterpillar} &copy; {!v.todayYear} {!$Label.c.GP_Copy_Right}
+                </div>
+                
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_7-of-7 slds-large-size_4-of-4 slds-p-left_small slds-show_large slds-p-vertical_small" style="white-space: nowrap;">
+                    <a class="ot-sdk-show-settings" role="button" tabindex="0" >{!$Label.c.GC_CookieNotice}</a>
+                    <aura:if isTrue="{!!v.trackingToolTip}">
+                        <lightning:helptext
+                            content="{!$Label.c.GC_iOS_Notice}"
+                        />
+                    </aura:if>
+                    <span>&nbsp;|&nbsp;</span>
+                    <aura:if isTrue="{!v.managePersonalInfo}">
+                        <a href="{!v.managePersonalInfoLink}" target="_blank" class="privacystatement">{!$Label.c.GC_Footer_Personal_Information}  </a> <span>&nbsp;|&nbsp;</span>
+                    </aura:if>
+                    <a href="{!v.privacyStatementLink}" 
+                       target="_blank" class="privacystatement ">{!$Label.c.GC_LegalTerms}</a>
+                        <span>&nbsp;|&nbsp;</span>
+                    <a href="{!v.marketingPreferenceLink}" target="_blank" class="privacystatement">{!$Label.c.GC_My_Marketing_Preferences}  </a>
+                        <span>&nbsp;|&nbsp;</span>
+                    <a href="{!v.privacyLink}" target="_blank" class="privacystatement">{!$Label.c.GC_Privacy}  </a><span>&nbsp;|&nbsp;</span>                    
+                    <a href="{!v.dataPrivacyURL}" 
+                       target="_blank" class="privacystatement ">{!$Label.c.GC_LocalPrivacy}</a><span>&nbsp;|&nbsp;</span>
+                    
+                    <aura:if isTrue="{!v.feedbackWrapper.isfeedbackEnabled}">
+                        <a href="{!v.feedbackWrapper.giveFeedbackURL}" target="_blank" class="privacystatement">{!$Label.c.GC_Give_Feedback}  </a><span>&nbsp;|&nbsp;</span>
+                    </aura:if>
+                    
+                    {!$Label.c.GC_Caterpillar} &copy; {!v.todayYear} {!$Label.c.GP_Copy_Right}
+                    <aura:if isTrue="{!v.portalCountry == 'CN'}"> 
+                    <div class="slds-col slds-size_1-of-1 slds-text-align_center slds-medium-size_3-of-3 slds-large-size_3-of-3 footericons slds-hide_large">
+                        
+                        <a href="https://weixin.qq.com/r/rnW3uAHEPD9DhxDbnyCK" target="_blank" >
+                            <img src="{!$Resource.QRCode}" style="height:75px;width:75px"/>
+                        </a>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-text-align_right slds-medium-size_3-of-3 slds-large-size_3-of-3 footericons slds-show_large">
+                        <a href="https://weixin.qq.com/r/rnW3uAHEPD9DhxDbnyCK" target="_blank" >
+                            <img src="{!$Resource.QRCode}" style="height:75px;width:75px"/>
+                        </a>
+                    </div>
+            	    </aura:if>
+                </div>
+            </div>
+           
+            <!--<div class="slds-col slds-size_4-of-10 slds-medium-size_4-of-10 slds-large-size_4-of-10 slds-float_right">
+                <div class="slds-col slds-size_1-of-1 slds-text-align_center slds-medium-size_3-of-3 slds-large-size_3-of-3">                  
+                    <!Added year for copyright by DP for MCF project. user story 3577 --> 
+                <!--    <p class="copyright slds-hide_large">{!$Label.c.GC_Caterpillar} &copy; {!v.todayYear} {!$Label.c.GP_Copy_Right}</p> 
+                    <p class="copyright slds-text-align_right slds-show_large slds-p-vertical_small">{!$Label.c.GC_Caterpillar} &copy; {!v.todayYear} {!$Label.c.GP_Copy_Right}</p> 
+            
+                </div>
+                <!ALM 3341 - Keith Baker 01/22 Release - Check for Portal Country instead of Locale - Will only show WeChat Icon with Users with the China Portal Country           
+               <aura:if isTrue="{!v.portalCountry == 'CN'}"> 
+                    <div class="slds-col slds-size_1-of-1 slds-text-align_center slds-medium-size_3-of-3 slds-large-size_3-of-3 footericons slds-hide_large">
+                        
+                        <a href="https://weixin.qq.com/r/rnW3uAHEPD9DhxDbnyCK" target="_blank" >
+                            <img src="{!$Resource.QRCode}" style="height:75px;width:75px"/>
+                        </a>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-text-align_right slds-medium-size_3-of-3 slds-large-size_3-of-3 footericons slds-show_large">
+                        <a href="https://weixin.qq.com/r/rnW3uAHEPD9DhxDbnyCK" target="_blank" >
+                            <img src="{!$Resource.QRCode}" style="height:75px;width:75px"/>
+                        </a>
+                    </div>
+            	</aura:if>
+                
+            </div>-->
+        </div>
+    </div>
+</aura:component>

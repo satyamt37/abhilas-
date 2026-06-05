@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Case_Age__c</fullName>
+    <description>Depends on the Customer_Request_Close_Date__c and Customer_Request_Open_Date__c</description>
+    <externalId>false</externalId>
+    <formula>IF(!ISBLANK(Customer_Request_Close_Date__c), (Text(Floor((Customer_Request_Close_Date__c -  Customer_Request_Open_Date__c)))+&quot; Days - &quot;+ 
+Text(Floor(Mod(((Customer_Request_Close_Date__c -  Customer_Request_Open_Date__c)*24),24)))+ &quot; Hours -  &quot;
++Text(Floor((Mod((Mod(((Customer_Request_Close_Date__c -  Customer_Request_Open_Date__c)*24),24)*60),60))))+&quot; Mins&quot;), NULL)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>KCP Time</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

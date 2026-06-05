@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the: Update Commencement Date Text workflow rule
+Workflow rule description: &quot;</description>
+    <formulas>
+        <name>Update_Commencement_Date_TextFormula</name>
+        <dataType>String</dataType>
+        <expression>TEXT(Month( $Record.Commencement_Date__c ))+ &quot;/&quot;+ TEXT(Day( $Record.Commencement_Date__c ))+ &quot;/&quot;+ TEXT(Year( $Record.Commencement_Date__c)) + &quot;,&quot; + TEXT(Day( $Record.Commencement_Date__c ))+ &quot;/&quot;+ TEXT(Month( $Record.Commencement_Date__c ))+ &quot;/&quot;+ TEXT(Year( $Record.Commencement_Date__c)) + &quot;,&quot; + TEXT(Year( $Record.Commencement_Date__c ))+ &quot;-&quot;+ TEXT(Month( $Record.Commencement_Date__c ))+ &quot;-&quot;+ TEXT(Day( $Record.Commencement_Date__c))</expression>
+    </formulas>
+    <label>Update Commencement Date Text</label>
+    <migratedFromWorkflowRuleName>Update Commencement Date Text</migratedFromWorkflowRuleName>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>mainUpdate</name>
+        <label>mainUpdate</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Commencement_Date_Text__c</field>
+            <value>
+                <elementReference>Update_Commencement_Date_TextFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>mainUpdate</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Commencement_Date__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Contract_c__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

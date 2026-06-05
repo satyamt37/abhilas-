@@ -1,0 +1,441 @@
+<!--
+ - @author  Santhosh Saravanan, 
+ - @date    8/23/19
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        			Description
+ - =============================================================================
+ - 8/15/18     Santhosh Saravanan          Preferences center Project
+ - 1/20/21     fusteeb                     Commercial Account
+ -->
+<aura:component implements="forceCommunity:availableForAllPageTypes,lightning:isUrlAddressable" controller="GC_PreferencesCenter">
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+    
+    <aura:attribute name="savingForm" type="boolean" default="false"/>
+    <!--<aura:attribute dep name="navigateToContactUs" type="string"/>-->
+    <aura:attribute name="navigateToLinkAcct" type="string"/>
+    <aura:attribute name="user" type="User"/>
+    <aura:attribute name="Email" type="string"/>
+    <aura:attribute name="phone" type="string"/>
+    <aura:attribute name="Unsubscribe" type="boolean"/>
+    <aura:attribute name="isDealerUser" type="boolean"/>
+    <aura:attribute name="isInternalUser" type="boolean" default="false"/>
+    <aura:attribute name="hasSMS" type="boolean" default="false"/>
+    <aura:attribute name="hasCatCard" type="boolean" default="false"/>
+    <aura:attribute name="hasContract" type="boolean" default="false"/>
+    
+    <!-- MCF UI: *princmr* - attributes to control show/hide of labels -->
+    <aura:attribute name="labelVariantPhone" type="string"/>
+    <aura:attribute name="labelVariantEmail" type="string"/>
+    
+    <aura:attribute name="AlertsEmail1" type="boolean" default="false" />
+    <aura:attribute name="AlertsEmail2" type="boolean" default="false"/>
+    <aura:attribute name="AlertsEmail3" type="boolean" default="false"/>
+    <aura:attribute name="AlertsEmail4" type="boolean" default="false"/>
+    <aura:attribute name="AlertsEmail5" type="boolean" default="false"/>
+    <aura:attribute name="AlertsEmail6" type="boolean" default="false"/>
+    <aura:attribute name="AlertsEmail7" type="boolean" default="false"/>
+    <aura:attribute name="AlertsEmail8" type="boolean" default="false"/>
+    <aura:attribute name="AlertsEmail9" type="boolean" default="false"/>
+    <aura:attribute name="AlertsEmail10" type="boolean" default="false"/>
+    <aura:attribute name="AlertsEmail11" type="boolean" default="false"/>
+    <aura:attribute name="AlertsEmail12" type="boolean" default="false"/>
+    <aura:attribute name="AlertsEmail13" type="boolean" default="false"/>
+    
+    <aura:attribute name="AlertsText1" type="boolean" default="false"/>
+    <aura:attribute name="AlertsText2" type="boolean" default="false"/>
+    <aura:attribute name="AlertsText3" type="boolean" default="false"/>
+    <aura:attribute name="AlertsText4" type="boolean" default="false"/>
+    <aura:attribute name="AlertsText5" type="boolean" default="false"/>
+    <aura:attribute name="AlertsText6" type="boolean" default="false"/>
+    <aura:attribute name="AlertsText7" type="boolean" default="false"/>
+    <aura:attribute name="AlertsText8" type="boolean" default="false"/>
+    <aura:attribute name="AlertsText9" type="boolean" default="false"/>
+    <aura:attribute name="AlertsText10" type="boolean" default="false"/>
+    <aura:attribute name="AlertsText11" type="boolean" default="false"/>
+    <aura:attribute name="AlertsText12" type="boolean" default="false"/>
+    <aura:attribute name="AlertsText13" type="boolean" default="false"/>
+    
+    <!-- country condition -->    
+    <aura:attribute name="AlertCondition1" type="boolean" default="false" />
+    <aura:attribute name="AlertCondition2" type="boolean" default="false" />
+    <aura:attribute name="AlertCondition3" type="boolean" default="false" />
+    <aura:attribute name="AlertCondition4" type="boolean" default="false" />
+    <aura:attribute name="AlertCondition5" type="boolean" default="false" />
+    <aura:attribute name="AlertCondition6" type="boolean" default="false"/>
+    <aura:attribute name="AlertCondition7" type="boolean" default="false" />
+    <aura:attribute name="AlertCondition8" type="boolean" default="false" />
+    <aura:attribute name="AlertCondition9" type="boolean" default="false"/>
+    <aura:attribute name="AlertCondition10" type="boolean" default="false"/>
+    <aura:attribute name="AlertCondition11" type="boolean" default="false"/>
+    <aura:attribute name="AlertCondition12" type="boolean" default="false"/>
+    <aura:attribute name="AlertCondition13" type="boolean" default="false"/>
+    
+    <aura:attribute name="DisabledAlertCondition1" type="boolean" default="false"/>
+    <aura:attribute name="DisabledAlertCondition2" type="boolean" default="false"/>
+    <aura:attribute name="DisabledAlertCondition3" type="boolean" default="false"/>
+    <aura:attribute name="DisabledAlertCondition4" type="boolean" default="false"/>
+    <aura:attribute name="DisabledAlertCondition5" type="boolean" default="false"/>
+    <aura:attribute name="DisabledAlertCondition6" type="boolean" default="false"/>
+    <aura:attribute name="DisabledAlertCondition7" type="boolean" default="false"/>
+    <aura:attribute name="DisabledAlertCondition11" type="boolean" default="false"/>
+    <aura:attribute name="DisabledAlertCondition12" type="boolean" default="false"/>
+    <aura:attribute name="DisabledAlertCondition13" type="boolean" default="false"/>
+    
+    <aura:attribute name="isNoPreferenceAvailable" type="boolean" default="false"/>
+    <aura:attribute name="disableEmail" type="boolean" default="false"/>
+    
+    <!--<aura:attribute name="DealerAlertCondition1" type="boolean" default="false"/>
+    <aura:attribute name="DealerAlertCondition2" type="boolean" default="false"/>
+    <aura:attribute name="DealerAlertCondition3" type="boolean" default="false"/>-->
+    
+    <aura:attribute name="Data" type="List" default="[]"/>
+    
+    <aura:attribute name="Columns" type="List" default="[
+                                                        {label:'Notification Type', fieldName:'pc_notificationType', type:'text'},
+                                                        {label:'Email', fieldName:'', type:'text'},
+                                                        {label:'Text', fieldName:'', type:'date'}
+                                                        ]" />
+    
+    <aura:attribute name="isRoleFieldEnable" type="boolean"/>
+    <aura:attribute name="options" type="List" />
+    <aura:attribute name="selectedValue" type="String"/>
+    <aura:attribute name="isValidMobileNumber" type="boolean"/>
+    <aura:attribute name="portalCountry" type="string"/>
+    <c:GC_PageHeader title="{!$Label.c.GC_TileTitle_PreferenceCenter}"/>
+    <br/>
+    <h4 class="slds-text-title_caps slds-text-heading_small">{!$Label.c.GC_Alerts_will_be_sent_to}</h4>
+    
+    <div class="slds-box_small slds-theme_default slds-p-around_x-small 
+                slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+        <!-- Start to add new role field for US-9590 BY Amol on 18 sep 2021 -->
+        <aura:if isTrue="{!v.isRoleFieldEnable}">
+            <div class="slds-col">   
+                <lightning:select name="role" label="{!$Label.c.GC_Company_Role}" aura:id="contactRoledata" required="true" onchange="{! c.onChange }" class="custom_font">
+                    <aura:iteration items="{!v.options}" var="option">
+                        <!-- <aura:if isTrue="{!option != 'Stakeholder'}"> -->
+                        <option text="{!option.label}" value="{!option.value}" selected="{!option.value == v.selectedValue}"/>
+                        <!-- </aura:if> -->
+                    </aura:iteration>
+                </lightning:select>
+            </div>
+        </aura:if>
+        <!--  End to add new role field for US-9590 BY Amol on 18 sep 2021 -->
+        <!-- MCF UI: princmr - updating inputs to UI design -->
+        <div class="slds-col">
+            <lightning:input 
+                             type="text"
+                             aura:id="contactdata"
+                             required="true"
+                             pattern="[a-z0-9!#$%'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])"
+                             messageWhenPatternMismatch="{!$Label.c.PC_EmailPatternMismatch}"
+                             messageWhenValueMissing="{!$Label.c.GP_Email_is_required}"
+                             placeholder="{! '* ' + $Label.c.GP_Email_Addr}"   
+                             variant="{!v.labelVariantEmail}"
+                             onchange="{!c.itemsChange}"
+                             label="{!$Label.c.GP_Email_Addr}"
+                             ariaLabel="{!$Label.c.GP_Email_Addr}" 
+                             class="form-field"
+                             value="{!v.Email}"/>
+        </div>
+        <aura:if isTrue="{! v.isDealerUser || !v.hasSMS}">
+            <!--nothing-->
+            <aura:set attribute="else">
+                <!-- should only render if NOT a dealer user -->
+                <div class="slds-col">
+                    
+                    <lightning:input 
+                                     type="phone"
+                                     id="contactPhone"
+                                     aura:id="contactPhone"
+                                     messageWhenPatternMismatch="{!$Label.c.PC_MobilePhonePatternMismatch}"
+                                     messageWhenValueMissing="{!$Label.c.GP_Phone_Number_Required}"
+                                     placeholder="{!$Label.c.GC_MobilePhone}"   
+                                     variant="{!v.labelVariantPhone}"
+                                     onchange="{!c.itemsChange}"
+                                     label="{!$Label.c.GC_MobilePhone}"
+                                     ariaLabel="{!$Label.c.GC_MobilePhone}" 
+                                     class="form-field phone"
+                                     value="{!v.phone}"
+                                     maxlength="25"
+                                     minlength="3"
+                                     onblur="{!c.checkValidity}"
+                                     />
+                    
+                </div>
+                <!--added if condition to show mobile number message for US-9699 by Amol on 26 oct 2021 -->
+                <aura:if isTrue="{!v.isValidMobileNumber}"> 
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+                        <lightning:icon iconName="utility:warning" alternativeText="Warning!" variant="warning"/>
+                        {!$Label.c.GC_Add_mobile_Number}
+                        <br/>
+                    </div> 
+                </aura:if>
+            </aura:set>	
+        </aura:if>
+        
+    </div>
+    <br/>
+    <div class="slds-col slds-size_1-of-1 ">
+        <h4 class="slds-text-title_caps slds-text-heading_small">{!$Label.c.GC_ManagePreferenceLabel}</h4>
+    </div>
+    
+    <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default 
+                slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium  slds-p-around_x-large">
+        <div class="slds-scrollable_y" style="height:100%;width:100%;">
+            <div class="">
+                <ui:scrollerWrapper class="slds-grow slds-wrap">
+                    <!-- START Added by Amit Amol on AUG 25 2021-->
+                    <table class="slds-table slds-table_bordered">
+                        <thead >
+                            <tr class="slds-line-height_reset ">
+                                <th class="slds-cell-wrap" scope="col"><div  title="{!$Label.c.PC_Field_Label_NotificationType}">{!$Label.c.PC_Field_Label_NotificationType}</div></th>
+                                <th class="slds-cell-wrap" scope="col"><div  title="{!$Label.c.GC_OCA_Field_Label_Email}">{!$Label.c.GC_OCA_Field_Label_Email}</div></th>
+                                <aura:if isTrue="{!v.isDealerUser}"><aura:set attribute="else">
+                                    <th class="slds-cell-wrap" scope="col"><div  title="{!$Label.c.PC_Field_Label_Text}">{!$Label.c.PC_Field_Label_Text}</div></th>
+                                    </aura:set></aura:if>
+                            </tr>
+                        </thead>
+                        <tbody>                
+                                        
+                            <aura:if isTrue="{!v.isNoPreferenceAvailable &amp;&amp; v.hasContract &amp;&amp; !v.hasCatCard}">
+                                <tr class="slds-hint-parent">
+                                    <td colspan="3" class="slds-text-align_center"><p>{!$Label.c.GC_No_Preference_Available_Message}</p></td>
+                                </tr>
+                                <aura:set attribute="else">
+                                    <aura:if isTrue="{!not(v.isNoPreferenceAvailable)}">
+                                        <!--depends on Customer Contract accounts-->  
+                                        <aura:if isTrue="{!v.AlertCondition1 &amp;&amp; !v.isDealerUser &amp;&amp; v.hasContract}">
+                                            <tr class="slds-hint-parent">
+                                                <th data-label="Payment Alert" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub">
+                                                        <b><ui:outputText aura:id="Alerts1" value="{!$Label.c.GC_PaymentNotificationsLabel}"/></b>
+                                                        <br/><lightning:formattedText aura:id="AlertsDesc1" value="{!$Label.c.GC_PaymentNotificationsDescription}"/>
+                                                    </div>
+                                                </th>
+                                                <th data-label="Email" scope="row">                            
+                                                    <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsEmail1cbx" value="{!v.AlertsEmail1}" change="{!c.onCheck}"/></div>
+                                                </th>
+                                                <th data-label="Text" scope="row">
+                                                    <!--Updated disabled  condition to disabled="{!or(v.DisabledAlertCondition1, v.isValidMobileNumber)}" from disabled="{!equals(v.DisabledAlertCondition1, true)}" to show mobile number message for US-9699 by Amol on 26 oct 2021 -->
+                                                    <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsText1cbx" value="{!v.AlertsText1}" 
+                                                                                                                  disabled="{! v.isValidMobileNumber? true:equals(v.DisabledAlertCondition1, true)}" change="{!c.onCheck}"/></div>
+                                                </th>
+                                            </tr>
+                                        </aura:if>
+                                        
+                                         <!-- depends Customer Contract account -->
+                                        <aura:if isTrue="{!v.AlertCondition4 &amp;&amp; !v.isDealerUser &amp;&amp; v.hasContract}">
+                                            <tr class="slds-hint-parent">
+                                                <th data-label="Cat Card Program" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub">
+                                                        <b><ui:outputText aura:id="Alerts4" value="{!$Label.c.GC_PastDueNotificationsLabel}"/></b>
+                                                        <br/>
+                                                        <lightning:formattedText aura:id="AlertsDesc4" value="{!$Label.c.GC_PastDueNotificationsDescription}"  />
+                                                    </div>
+                                                </th>
+                                                <th data-label="Email" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsEmail4cbx" disabled="{!v.disableEmail}" value="{!v.AlertsEmail4}" change="{!c.onCheck}"/></div>
+                                                </th>
+                                                <th data-label="Text" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsText4cbx" value="{!v.AlertsText4}" 
+                                                                                                                  disabled="{! v.isValidMobileNumber? true:equals(v.DisabledAlertCondition4, true)}" change="{!c.onCheck}"/></div>
+                                                </th>
+                                            </tr>
+                                        </aura:if>
+                                        
+                                        <aura:if isTrue="{!v.AlertCondition2 &amp;&amp; !v.isDealerUser &amp;&amp; v.hasContract}">
+                                            <tr class="slds-hint-parent">
+                                                <th data-label="Contract Alerts" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub">
+                                                        <b> <ui:outputText aura:id="Alerts2" value="{!$Label.c.GC_ContractNotificationsLabel}"/></b>
+                                                        <br/>
+                                                        <lightning:formattedText aura:id="AlertsDesc2" value="{!$Label.c.GC_ContractNotificationsDescription}"/>
+                                                    </div>
+                                                </th>
+                                                <th data-label="Email" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsEmail2cbx" value="{!v.AlertsEmail2}" change="{!c.onCheck}"/></div>
+                                                </th>
+                                                <th data-label="Text" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsText2cbx" 
+                                                                                                                  disabled="{! v.isValidMobileNumber? true:equals(v.DisabledAlertCondition2, true) }" value="{!v.AlertsText2}" change="{!c.onCheck}"/></div>
+                                                </th>
+                                            </tr>
+                                        </aura:if>
+                                        
+                                        <aura:if isTrue="{!v.AlertCondition3 &amp;&amp; !v.isDealerUser }">
+                                            <!--does not depend on any accounts-->
+                                            <tr class="slds-hint-parent">
+                                                <th data-label="Used Equipments Alerts" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub">
+                                                        <b><ui:outputText aura:id="Alerts3" value="{!$Label.c.GC_UsedEquipmentNotificationsLabel}" /></b>
+                                                        <br/>
+                                                        <lightning:formattedText aura:id="AlertsDesc3" value="{!$Label.c.GC_UsedEquipmentNotificationsDescription}" />
+                                                    </div>
+                                                </th>
+                                                <th data-label="Email" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsEmail3cbx"  value="{!v.AlertsEmail3}" change="{!c.onCheck}"/></div>
+                                                </th>
+                                                <th data-label="Text" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsText3cbx" value="{!v.AlertsText3}" 
+                                                                                                                  disabled="{! v.isValidMobileNumber? true: equals(v.DisabledAlertCondition3, true)}"  change="{!c.onCheck}"/></div>
+                                                </th>
+                                            </tr>
+                                        </aura:if><!--does not depend on any accounts-->
+                                        
+                                        <aura:if isTrue="{!v.AlertCondition5 &amp;&amp; !v.isDealerUser &amp;&amp; v.hasCatCard}">
+                                            <tr class="slds-hint-parent">
+                                                <th data-label="Prepaid" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub">
+                                                        <b><ui:outputText aura:id="Alerts5" value="{!$Label.c.PC_Alerts5Name}"/></b>
+                                                    <br/>
+                                                    <lightning:formattedText aura:id="AlertsDesc5" value="{!$Label.c.GC_CCPrepaidNotificationsDescription}"/>
+                                                </div>
+                                                </th>
+                                                <th data-label="Email" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsEmail5cbx" value="{!v.AlertsEmail5}" change="{!c.onCheck}"/></div>
+                                                </th>
+                                                <th data-label="Text" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsText5cbx" value="{!v.AlertsText5}" 
+                                                                                                                  disabled="{! v.isValidMobileNumber? true:equals(v.DisabledAlertCondition5, true)}" change="{!c.onCheck}"/></div>
+                                                </th>
+                                            </tr>
+                                        </aura:if>                
+                                        
+                                    </aura:if>
+                                    <aura:if isTrue="{!v.AlertCondition7 &amp;&amp; !v.isDealerUser &amp;&amp; v.hasCatCard}">
+                                        <tr class="slds-hint-parent">
+                                            <th data-label="Cat Card Invoice" scope="row">
+                                                <div class="slds-truncate" title="Cloudhub">
+                                                    <b><ui:outputText aura:id="Alerts7" value="{!$Label.c.GC_CatCardInvoiceNotificationsLabel}"/></b>
+                                                    <br/>
+                                                    <lightning:formattedText aura:id="AlertsDesc7" value="{!$Label.c.GC_CatCardInvoiceNotificationsDescription}"/>
+                                                </div>
+                                            </th>
+                                            <th data-label="Email" scope="row">
+                                                <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsEmail7cbx" value="{!v.AlertsEmail7}" change="{!c.onCheck}"/></div>
+                                            </th>
+                                            <th data-label="Text" scope="row">
+                                                <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsText7cbx" value="{!v.AlertsText7}" 
+                                                                                                              disabled="{! v.isValidMobileNumber? true:equals(v.DisabledAlertCondition7, true)}" change="{!c.onCheck}"/></div>
+                                            </th>
+                                        </tr>
+                                    </aura:if>
+                                     <aura:if isTrue="{!v.AlertCondition6}">
+                                            <tr class="slds-hint-parent">
+                                                <th data-label="Cat Card Rewards" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub">
+                                                        <b><ui:outputText aura:id="Alerts6" value="{!$Label.c.GC_CatVantageRewardNotificationsLabel}"/></b>
+                                                        <br/>
+                                                        <lightning:formattedText aura:id="AlertsDesc6" value="{!$Label.c.GC_CatVantageRewardNotificationsDescription}"/>
+                                                    </div>
+                                                </th>
+                                                <th data-label="Email" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsEmail6cbx" value="{!v.AlertsEmail6}" change="{!c.onCheck}"/></div>
+                                                </th>
+                                                <th data-label="Text" scope="row">
+                                                    <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsText6cbx" value="{!v.AlertsText6}" 
+                                                                                                                  disabled="{! v.isValidMobileNumber? true:equals(v.DisabledAlertCondition6, true)}" change="{!c.onCheck}"/></div>
+                                                </th>
+                                            </tr>
+                                        </aura:if>
+                                  
+                                    <aura:if isTrue="{!v.AlertCondition13 &amp;&amp; (v.isDealerUser || !v.isInternalUser)}">
+                                        <tr class="slds-hint-parent">
+                                            <th data-label="Cat Card Invoice" scope="row">
+                                                <div class="slds-truncate" title="Cloudhub">
+                                                    <b><ui:outputText aura:id="Alerts13" value="{!$Label.c.GC_Secure_Message_Emails_Notification_Text}"/></b>
+                                                    <br/>
+                                                    <lightning:formattedText aura:id="AlertsDesc13" value="{!$Label.c.GC_Secure_Message_Emails_NotificationDescription}"/>
+                                                </div>
+                                            </th>
+                                            <th data-label="Email" scope="row" >
+                                                <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsEmail13cbx" value="{!v.AlertsEmail13}" change="{!c.onCheck}"/></div>
+                                            </th>
+                                            <th data-label="Text" scope="row">
+                                                <aura:if isTrue="{!!v.isDealerUser}">
+                                                    <div class="slds-truncate" title="Cloudhub">
+                                                        <ui:inputCheckbox aura:id="alertsText13cbx" value="false" disabled="true"/>
+                                                    </div>
+                                                </aura:if>
+                                            </th>
+                                        </tr>
+                                    </aura:if>
+                                </aura:set>
+                            </aura:if>
+                            <!-- dealer preferences starts -->                
+                            <aura:if isTrue="{!v.AlertCondition8 &amp;&amp; v.isDealerUser}">
+                                <tr class="slds-hint-parent">
+                                    <th data-label="AlertsEmail8" scope="row">
+                                        <div class="slds-truncate" title="Cloudhub">
+                                            <b><ui:outputText aura:id="Alerts8" value="{!$Label.c.GC_DealerNewsletterLabel}"/></b>
+                                            <br/>
+                                            <lightning:formattedText aura:id="Alerts8" value="{!$Label.c.GC_DealerNewsletterDescription}"/>
+                                        </div>
+                                    </th>
+                                    <th data-label="Email" scope="row">
+                                        <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsEmail8cbx" value="{!v.AlertsEmail8}" change="{!c.onCheck}"/></div>
+                                    </th>
+                                </tr>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.AlertCondition9 &amp;&amp; v.isDealerUser}">
+                                <tr class="slds-hint-parent">
+                                    <th data-label="AlertsEmail9" scope="row">
+                                        <div class="slds-truncate" title="Cloudhub"><ui:outputText aura:id="Alerts9" value="{!$Label.c.PC_Alerts9Name}"/></div>
+                                    </th>
+                                    <th data-label="Email" scope="row">
+                                        <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsEmail9cbx" value="{!v.AlertsEmail9}" change="{!c.onCheck}"/></div>
+                                    </th>
+                                </tr>
+                            </aura:if>                
+                            
+                            <aura:if isTrue="{!v.AlertCondition10 &amp;&amp; v.isDealerUser}">
+                                <tr class="slds-hint-parent">
+                                    <th data-label="AlertsEmail10" scope="row">
+                                        <div class="slds-truncate" title="Cloudhub"><ui:outputText aura:id="Alerts10" value="{!$Label.c.PC_Alerts10Name}"/></div>
+                                    </th>
+                                    <th data-label="Email" scope="row">
+                                        <div class="slds-truncate" title="Cloudhub"><ui:inputCheckbox aura:id="alertsEmail10cbx" value="{!v.AlertsEmail10}" change="{!c.onCheck}"/></div>
+                                    </th>                    
+                                </tr>
+                            </aura:if><!-- dealer preferences ends -->
+                            
+                        </tbody>                        
+                    </table>
+                    <!-- END Added by Amit Amol on AUG 25 2021-->
+                </ui:scrollerWrapper>
+            </div>  
+        </div>        
+    </div>
+    <br/>
+    <div style="text-align:right"  class="slds-m-top_large">	
+        <lightning:button aura:id="submit" variant="brand"
+                          label="{!$Label.c.PC_SaveChanges}" title="{!$Label.c.PC_SaveChanges}"
+                          onclick="{!c.onSubmit}" class="slds-m-right_large "/>         
+    </div>
+    <br/>
+    <br/>
+    <!-- Start Added aura if condition to hide the message and add account link when user have cat catd account and Retail Account by Amol US:8993-->
+    <aura:if  isTrue="{!not(and(v.hasCatCard, v.hasContract))}" >
+        <ui:outputText aura:id="" value="{!$Label.c.GC_AddAccountMessage +'&nbsp;'}"/> 
+        <lightning:formattedText class="slds-grow slds-wrap slds-text-link" linkify="true" label="{!$Label.c.GC_Add_Contract}"
+                                 title="Add Account" onclick="{!c.navigateToLinkAcct}" value="{!$Label.c.GC_Add_Contract}">
+        </lightning:formattedText>    
+    </aura:if>
+    <!-- End Added aura if condition to hide the message and add account link when user have cat catd account and Retail Account by Amol US:8993-->
+    <br/>
+    <br/>
+    <lightning:formattedText class="slds-grow slds-wrap slds-text-link" linkify="true" label="{!$Label.c.PC_ContactUs}"
+                             title="{!$Label.c.PC_ContactUs}" onclick="{!c.navigateToContactUs}" value="{!$Label.c.PC_ContactUs}">
+    </lightning:formattedText>	
+    <br/>
+    <aura:if isTrue="{!v.savingForm}">
+        <lightning:spinner alternativeText="Loading" size="x-large" />
+    </aura:if>
+    
+</aura:component>

@@ -1,0 +1,161 @@
+<aura:component controller="ADMIN_TOOLS_Adm_Act_Controller" implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    <aura:attribute name="releaseItemId" type="String" />
+    <aura:attribute name="recUserId" type="String" />
+    <aura:attribute name="recCanRes" type="String" />
+    <aura:attribute name="msgType" type="String" />
+    
+    <aura:attribute name="showAnswerDialog" type="boolean" default="false"/>
+    <aura:attribute name="showRelateDialog" type="boolean" default="false"/>
+    <aura:attribute name="showAccessDenied" type="boolean" default="false"/>
+    <aura:attribute name="showConfirmDialog" type="boolean" default="false"/>
+    
+   <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <!-- Loading Spinner while field values load -->
+    <aura:attribute name="NotLoaded" type="boolean" default="True"/>    
+    
+    <!--<aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+ 
+   <aura:handler event="force:refreshView" action="{!c.doInit}" />
+    -->
+    <lightning:card	title="Subject Matter Expert Actions" iconName="standard:contact">
+        <div class="slds-m-around_small">
+            <lightning:button label="Answer" name="Answer" onclick="{!c.showAnswerModal}" variant="brand"/>
+            <lightning:button label="Relate" name="Relate" onclick="{!c.showRelateModal}" variant="brand"/>            
+        </div>
+        <div class="slds-m-around_small">
+            <lightning:button label="Resolve" name="Resolve" onclick="{!c.showCanResModal}" variant="brand"/>
+            <lightning:button label="Cancel" name="Cancel" onclick="{!c.showCanResModal}" variant="brand"/>            
+        </div>
+    </lightning:card>
+    
+    <aura:if isTrue="{!v.showAnswerDialog}">
+        <!--Modal Box Start-->
+        <div role="dialog" class="slds-modal slds-fade-in-open ">
+            <div class="slds-modal__container">
+                <!--Modal Box Header Start-->
+                <header class="slds-modal__header">
+                    <h1 class="slds-text-heading--medium">Answer Question</h1>
+                </header>
+                <!--Modal Box Header End-->
+                
+                <!--Modal Box Content Start-->
+                <div class="slds-modal__content slds-p-around--medium">
+                    <lightning:recordEditForm aura:id="SME_Record_Answer"  
+                                              objectApiName="Subject_Matter_Expert__c"
+                                              recordId="{!v.recordId}"
+                                              onsubmit="{!c.handleSubmit}"
+                                              onsuccess="{!c.handleSuccess}"
+                                              onerror="{!c.handleErrors}">
+                        
+                        <lightning:inputField aura:id="Field_SME_Answered_By" fieldName="Answered_By__c" value="{!v.recUserId}" disabled='true'/>
+                        <lightning:inputField aura:id="Field_SME_Answer" fieldName="Answer__c" required='true'/>
+                        <lightning:inputField aura:id="Field_SME_Related_Question" fieldName="Related_Question__c"/>
+                        <lightning:layoutItem padding="around-small">
+                            <lightning:button aura:id="submitSave" type="submit"
+                                              label="Submit Answer" title="Submit Answer" variant="brand"
+                                              class="slds-m-right_large" /> <!--onclick="{!c.clickSave}"-->
+                        	<lightning:button aura:id="Cancel" type="button"
+                                              label="Cancel" title="Cancel" variant="brand"
+                                              class="slds-m-right_large" onclick="{!c.handleCancel}" />
+                        </lightning:layoutItem>
+                    </lightning:recordEditForm>
+                </div>
+                <!--Modal Box Content End-->
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop--open"></div>            
+    </aura:if>
+    
+    <aura:if isTrue="{!v.showRelateDialog}">
+        <!--Modal Box Start-->
+        <div role="dialog" class="slds-modal slds-fade-in-open ">
+            <div class="slds-modal__container">
+                <!--Modal Box Header Start-->
+                <header class="slds-modal__header">
+                    <h1 class="slds-text-heading--medium">Relate Question</h1>
+                </header>
+                <!--Modal Box Header End-->
+                
+                <!--Modal Box Content Start-->
+                <div class="slds-modal__content slds-p-around--medium">
+                    <lightning:recordEditForm aura:id="SME_Record_Relate"  
+                                              objectApiName="Subject_Matter_Expert__c"
+                                              recordId="{!v.recordId}"
+                                              onsubmit="{!c.handleSubmit}"
+                                              onsuccess="{!c.handleSuccess}"
+                                              onerror="{!c.handleErrors}">
+                        
+                        <lightning:inputField aura:id="Field_SME_Answered_By" fieldName="Answered_By__c" value="{!v.recUserId}" disabled='true'/>
+                        <lightning:inputField aura:id="Field_SME_Answer" fieldName="Answer__c" required='true' value='Please refer to the Related Question Record.'/>
+                        <lightning:inputField aura:id="Field_SME_Related_Question" fieldName="Related_Question__c" required='true'/>
+                        <lightning:layoutItem padding="around-small">
+                            <lightning:button aura:id="submitSave" type="submit"
+                                              label="Submit Answer" title="Submit Answer" variant="brand"
+                                              class="slds-m-right_large" /> <!--onclick="{!c.clickSave}"-->
+                        	<lightning:button aura:id="Cancel" type="button"
+                                              label="Cancel" title="Cancel" variant="brand"
+                                              class="slds-m-right_large" onclick="{!c.handleCancel}" />
+                        </lightning:layoutItem>
+                    </lightning:recordEditForm>
+                </div>
+                <!--Modal Box Content End-->
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop--open"></div>            
+    </aura:if>
+    
+    <aura:if isTrue="{!v.showAccessDenied}">
+        <!--Modal Box Start-->
+        <div role="dialog" class="slds-modal slds-fade-in-open ">
+            <div class="slds-modal__container">
+                <!--Modal Box Header Start-->
+                <header class="slds-modal__header">
+                    <h1 class="slds-text-heading--medium">Access Denied</h1>
+                </header>
+                <!--Modal Box Header End-->
+                
+                <!--Modal Box Content Start-->
+                <div class="slds-modal__content slds-p-around--medium">
+                    <center><b>You do not have permission to perform that action!</b></center>
+                </div>
+                <!--Modal Box Content End-->
+                
+                <!--Modal Box Button Start-->
+                <footer class="slds-modal__footer">
+                    <lightning:button name='Okay' label='Okay' onclick='{!c.handleCancel}'/>
+                </footer>
+                <!--Modal Box Button End-->
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop--open"></div>            
+    </aura:if>
+    
+    <aura:if isTrue="{!v.showConfirmDialog}">
+        <!--Modal Box Start-->
+        <div role="dialog" class="slds-modal slds-fade-in-open ">
+            <div class="slds-modal__container">
+                <!--Modal Box Header Start-->
+                <header class="slds-modal__header">
+                    <h1 class="slds-text-heading--medium">Confirmation</h1>
+                </header>
+                <!--Modal Box Header End-->
+                
+                <!--Modal Box Content Start-->
+                <div class="slds-modal__content slds-p-around--medium">
+                    <center><b>Are you sure you want to {!v.msgType} this Question?</b></center>
+                </div>
+                <!--Modal Box Content End-->
+                
+                <!--Modal Box Button Start-->
+                <footer class="slds-modal__footer">
+                    <lightning:button name='No' label='No' onclick='{!c.handleCancel}'/>
+                    <lightning:button variant="brand" name='Yes' label='Yes' onclick='{!c.handleConfirmDialogYes}'/>
+                </footer>
+                <!--Modal Box Button End-->
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop--open"></div>            
+    </aura:if>
+    
+</aura:component>

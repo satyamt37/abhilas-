@@ -1,0 +1,34 @@
+<template>
+    <div class="slds-grid slds-gutters title">
+        <div class="slds-col slds-align-middle slds-size_1-of-2 slds-medium-size_2-of-3">
+            <h1 class="pageTitleClass" >{labels.FORMS}</h1>
+        </div>
+           <div class="slds-col slds-align-middle slds-size_1-of-2 slds-medium-size_2-of-3">
+            <h1 class="pageTitleClass" >{b2c}</h1>
+        </div>
+        <div class="slds-col slds-align-bottom slds-size_1-of-2 slds-medium-size_1-of-3">
+           
+            <lightning-combobox 
+            name="Select" 
+            label="" 
+            value={currentLang} 
+            options={docOptions}
+            placeholder={labels.GP_Select_Language}
+            onchange={handleLanguageChange}
+            ></lightning-combobox>
+                
+        </div>
+    </div>
+    <br/>
+    <br/>
+    <template for:each={attachments} for:item="attachment" for:index="index">
+        <div key={attachment.Id} data-id={attachment.Id} class="slds-box">
+            <a href={attachment.hrefLink} target={linkTarget}>
+                <img src={RD_PDFicon} style="height:25px" alt="PDF Icon" />
+            </a>&nbsp;
+            <a href={attachment.hrefLink} target={linkTarget}>
+                <span>{attachment.Title}</span>
+            </a><br/>
+        </div>
+    </template>
+</template>

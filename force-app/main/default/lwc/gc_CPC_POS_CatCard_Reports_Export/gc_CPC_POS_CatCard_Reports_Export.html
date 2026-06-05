@@ -1,0 +1,103 @@
+<!--
+  @description       : 
+  @author            : Clay Phillips
+  @group             : 
+  @last modified on  : 09-09-2024
+  @last modified by  : Clay Phillips
+-->
+<template>
+    <!--Us:76406 Starts-->
+    <template if:true={isLoading}>
+        <div class="spinner-container">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+    </template>
+     <!--Us:76406 Ends-->
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+        class="slds-modal slds-fade-in-open modalContainer">
+        <div class="slds-modal__container">
+           
+            <div class="slds-modal__content slds-p-around_medium">
+                <h1>{title}</h1>
+                <div class="seperator"></div>
+                <h2>{subtitle}</h2>
+
+                <!-- Date range for Funding Report -->
+                <div lwc:if={showDateRange}>
+                    <lightning-input
+                        data-id="startDate"
+                        label={labels.Start_Date_Label}
+                        type="date"
+                        name="startDate"
+                        value={startDate}
+                        onchange={setStartDate}
+                        class="slds-align_absolute-center customInput"
+                        required>
+                    </lightning-input>
+                    <lightning-input
+                        data-id="endDate"
+                        label={labels.End_Date_Label}
+                        type="date"
+                        name="endDate"
+                        value={endDate}
+                        onchange={setEndDate}
+                        class="slds-align_absolute-center customInput"
+                        required>
+                    </lightning-input>
+                </div>
+
+                <!-- Month and and year picker for the other reports -->
+                <div lwc:else>
+                    <div>
+                        <lightning-combobox
+                            label={labels.Month_Label}
+                            name="month"
+                            value={month}
+                            placeholder={labels.Select_Month_Label}
+                            options={monthOptions}
+                            onchange={setMonth}
+                            variant="label-stacked"
+                            class="slds-align_absolute-center customInput"
+                            required>
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-p-bottom_large">
+                        <lightning-combobox
+                            label={labels.Year_Label}
+                            name="year"
+                            value={year}
+                            placeholder={labels.Select_Year_Label}
+                            options={yearOptions}
+                            onchange={setYear}
+                            variant="label-stacked"
+                            class="slds-align_absolute-center customInput"
+                            required>
+                        </lightning-combobox>
+                    </div>
+                </div>
+
+                <!-- Action buttons -->
+                <div class="slds-clearfix">
+                    <lightning-button
+                        variant="brand-outline"
+                        label={labels.Close_Label}
+                        title={labels.Close_Label}
+                        class="slds-float_left slds-m-left_large button"
+                        stretch
+                        onclick={closeModal}>
+                    </lightning-button>
+                    <lightning-button
+                        variant="brand"
+                        label={labels.Export_Label}
+                        title={labels.Export_Label}
+                        class="slds-float_right slds-m-right_large button"
+                        stretch
+                        onclick={exportReport}>
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>

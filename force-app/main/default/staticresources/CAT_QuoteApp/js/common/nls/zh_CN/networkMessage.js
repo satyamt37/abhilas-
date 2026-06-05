@@ -1,0 +1,1 @@
+define({checkInternetMsg:"无网络连接。请连接网络以使用本App。.",accessTknInvalidMsg:"登陆无效。",msgNetworkConnectivity:"无网络连接。请连接网络以使用本App。",loginUrlMsg:"登陆失败，请稍后再试或联系您本地的Cat融资办公室。"});

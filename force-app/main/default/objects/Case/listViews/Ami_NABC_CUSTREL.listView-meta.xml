@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ami_NABC_CUSTREL</fullName>
+    <columns>Source_Database__c</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>NAME</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>Sub_Type__c</columns>
+    <columns>ACH_Details__c</columns>
+    <columns>Bank_Account_Number__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE_DATE_ONLY</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Queue</filterScope>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Account Info Change,Cash Apps Instructions</value>
+    </filters>
+    <filters>
+        <field>Sub_Type__c</field>
+        <operation>startsWith</operation>
+        <value>Direct Debit/WU – Direct Lending,Direct Debit/WU – US,Direct Debit – Canada,Direct Debit - Comm Acct</value>
+    </filters>
+    <filters>
+        <field>CASES.ORIGIN</field>
+        <operation>equals</operation>
+        <value>Portal</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed - First Call,Closed,Rejected,Cancelled</value>
+    </filters>
+    <label>(Ami)  INC1017886 - DD Case Bank Info</label>
+    <queue>CBC_CUSTREL</queue>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+    </sharedTo>
+</ListView>

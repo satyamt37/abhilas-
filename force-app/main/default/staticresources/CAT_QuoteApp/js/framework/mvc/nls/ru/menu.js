@@ -1,0 +1,1 @@
+define({homeMenu:"Главная",createQuoteMenu:"Создать лизинговое предложение",existingAccountsMenu:"Существующие учетные записи клиентов",createTemplateMenu:"Шаблоны",userSettingsMenu:"Настройки пользователя",faqMenu:"Часто задаваемые вопросы",logoutMenu:"Выход из системы",welcomeMenu:"Добро пожаловать",btnDone:"Done"});

@@ -1,0 +1,120 @@
+<template>
+    <div>
+        <lightning-quick-action-panel header={label.securemessagereply}>
+        <template if:true={isExpired}>
+            <div class="slds-text-heading_small slds-truncate  slds-p-bottom_medium" style="font-weight:700">{label.GC_MessageExpired}</div>
+            <button class="slds-button slds-button_neutral slds-align_absolute-center" aria-label="Cancel and close" onclick={handlecloseModal}>Ok</button>
+        </template>
+        
+        <template if:false={isExpired}>
+            <lightning-layout multiple-rows="true">
+                <lightning-layout-item class="slds-p-around_xx-small" size="12">
+                    <lightning-layout multiple-rows>
+                        <div class="slds-text-heading_small slds-truncate " style="font-weight:700">{accountName} </div>
+
+                        <lightning-layout-item size="12" class="slds-p-top_xxx-small slds-p-bottom_xx-small">
+                            <div class="slds-text-heading_small slds-truncate slds-p-bottom_medium" style="font-weight:normal">{contactName} </div>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="12" class="slds-align_absolute-center">
+                            <div class="slds-text-heading_small slds-truncate slds-p-bottom_medium" style="font-weight:700">{subject}</div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <lightning-layout>
+    
+                        <lightning-layout-item class="slds-p-around_xx-small" size=6>
+                            <div class="slds-m-around_small slds-box" style="min-height: 400px">
+                                <lightning-formatted-rich-text value={previousMessageBody}></lightning-formatted-rich-text>
+                            </div>                          
+                        </lightning-layout-item>
+    
+                        <lightning-layout-item class="slds-p-around_xx-small" size=6>
+                            <div class="slds-m-around_small">
+                                <label class="required"></label><legend class="ab">{label.message}</legend>
+                                <lightning-input-rich-text  label={label.message} value={messageBody} onchange={handleTextAreaChange} placeholder={label.messageBodyPlaceholder}
+                                    label-hidden required>
+                                </lightning-input-rich-text>
+                                
+    
+                                <lightning-file-upload name="fileUploader" accept={acceptedFormats} 
+                                    onuploadfinished={handleUploadFinished} multiple={multipleUpload}>
+                                </lightning-file-upload>
+                                
+                                <div>
+                                    <template for:each={files} for:item="file">
+                                        <div class="racheach" key={file.documentId}>•&nbsp;&nbsp;{file.name}:<lightning-button-icon onclick={handleDeleteFileAction} variant="bare" data-doc-id={file.documentId} icon-name="utility:delete" alternative-text="Remove" class="slds-m-left_xx-small"></lightning-button-icon></div>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <div class="slds-p-around_medium">
+                                <div class="slds-form-element">
+                                    <div class="slds-checkbox">
+                                        <input
+                                        type="checkbox"
+                                        id="customCheckbox"
+                                        onchange={handleConsentValue}
+                                        required
+                                        />
+                                        <label class="slds-checkbox__label" for="customCheckbox">
+                                            <span class="slds-checkbox_faux"></span>
+                                        </label>
+                                        <span lwc:dom="manual" class="custom-label"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </lightning-layout-item>
+                 
+                    </lightning-layout>
+    
+                </lightning-layout-item>
+    
+            </lightning-layout>
+            <div class="slds-m-top_medium slds slds-text-align_right">
+                <lightning-button label="Cancel" title="Non-primary action" onclick={handlecloseModal}
+                    class="slds-m-left_x-small"></lightning-button>
+                <lightning-button variant="brand" label="Send" title="Primary action" onclick={handleSendSecureMessage}
+                    class="slds-m-left_x-small" disabled={disableSendButton}></lightning-button>
+            </div>
+        </template>
+        </lightning-quick-action-panel>
+        
+        <div if:true={confirmPopup}>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Meaningful description of the modal content" class="slds-modal slds-fade-in-open wide-modal">
+        <div class="slds-modal__container">
+            <div style="background:white; display: flex; flex-direction: column; max-height: 80vh;"> <!-- container with max height -->
+                
+               <!-- Scrollable Content -->
+    <div class="modal-content-scrollable">
+    <div class="subject-style">{subject}</div>
+    
+    <div class="message-body">
+        <lightning-formatted-rich-text value={messageBody}></lightning-formatted-rich-text>
+    </div>
+
+    <br />
+    <ul class="slds-list_dotted fileList">
+        <template for:each={files} for:item="file">
+            <li key={file.documentId}>{file.name}</li>
+        </template>
+    </ul>
+    <br />
+    <div class="confirmation-text">Are you sure you want to send this message?</div>
+</div>
+
+
+                <!-- Footer -->
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={handleCancel}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handleFinalSend}>Send</button>
+                    <template if:true={isLoading} class="slds-is-relative">
+                        <lightning-spinner alternative-text="Loading" size="medium" style="z-index: 100000"></lightning-spinner>
+                    </template>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</div>
+    </div>
+    </template>

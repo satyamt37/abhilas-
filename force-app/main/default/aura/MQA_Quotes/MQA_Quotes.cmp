@@ -1,0 +1,120 @@
+<aura:component description="MQA_Quotes" controller="TA_MQA_QuotesController" implements="forceCommunity:availableForAllPageTypes,force:hasRecordId" access="global">
+
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+    <aura:attribute name="activeTableData" type="List" default="[]"/>
+    <aura:attribute name="inactiveTableData" type="List" default="[]"/>
+    <aura:attribute name="Data" type="List" default="[]"/>
+    <aura:attribute name="activeLink" type="string" default="active" />
+    <aura:attribute name="isActive" type="Boolean" default="true" />
+    <aura:attribute name="Columns" type="List"/>
+    
+    <aura:attribute name="showState" type="Boolean" default="true" />
+    <aura:attribute name="showcsFunc" type="Boolean" default="false" />
+	<aura:attribute name="showSendQuoteModal" type="Boolean" default="false" />
+    <aura:attribute name="showAddressModal" type="Boolean" default="false" />
+	<aura:attribute name="showEditAccountModal" type="Boolean" default="false" />
+    <aura:attribute name="accountRecord" type="Account" default="{ 'sobjectType' : 'Account' }"/>
+    <aura:attribute name="oppId" type="string" />
+    <aura:attribute name="accountId" type="string" />
+    <aura:attribute name="isAddressed" type="string" />
+
+
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}" />
+    <aura:handler name="change" value="{!v.showEditAccountModal}" action="{!c.refreshAccount}"/>
+
+    <aura:handler name="addressModalClose" event="c:MQA_AddressModal_CloseEvent" action="{!c.handleAddressModalClose}"/>
+
+    
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <aura:if isTrue="{!not(empty(v.recordId))}">
+        <force:recordData aura:id="forceRecord"
+                          recordId="{!v.recordId}"
+                          targetFields="{!v.accountRecord}"
+                          fields="Id, Name"
+                          mode="VIEW" />
+    </aura:if>
+
+    <div>
+        <aura:if isTrue="{!not(empty(v.recordId))}">
+            <h1>
+                <ui:outputText value="{!$Label.c.GP_Account_Name}" /> - <ui:outputText class="strong slds-m-right--small" value="{!v.accountRecord.Name}" />
+                <!-- Removed by Michael B for #8003 
+                <lightning:buttonIcon iconName="utility:edit"
+                                      variant="bare"
+                                      iconClass="dark"
+                                      size="medium"
+                                      onclick="{! c.openEditAccountModal }"
+                                      alternativeText="Edit" />
+				-->
+            </h1>
+            
+            <br/>
+            <lightning:button variant="neutral"
+                              label="{!$Label.c.GC_MQA_CreateNewQuote}"
+                              onclick="{!c.newQuote}"
+                              class="slds-float_right" />
+        </aura:if>
+
+        <br/>
+
+
+        <div class="tabs-mobile">
+            <lightning:select label="" variant="label-hidden" onchange="{! c.setSection }" value="{!v.activeLink}">
+                <option text="{!$Label.c.MQA_Active_Quotes}" value="active" selected="{!equals('active', v.activeLink)}"/>
+                <option text="{!$Label.c.MQA_Closed_Quotes}" value="inactive" selected="{!equals('inactive', v.activeLink)}"/>
+            </lightning:select>
+        </div>
+
+
+        <div class="tabs-desktop contract-header slds-grid slds-wrap">
+            <a onclick="{!c.loadData}" data-section="active" class="{!v.activeLink == 'active' ? 'ContractHeader activeLink slds-size--1-of-1 slds-medium-size_1-of-3' : 'ContractHeader slds-size--1-of-1 slds-medium-size_1-of-3'}" id="activelink" ><div class="link-content">{!$Label.c.MQA_Active_Quotes}</div></a>
+            <a onclick="{!c.loadData}" data-section="inactive" class="{!v.activeLink == 'inactive' ? 'ContractHeader activeLink slds-size--1-of-1 slds-medium-size_1-of-3' : 'ContractHeader slds-size--1-of-1 slds-medium-size_1-of-3'}" id="inactivelink"><div class="link-content">{!$Label.c.MQA_Closed_Quotes}</div></a>
+        </div>
+
+        <c:GC_CC_DataTableClientSide aura:id="quotesTable"
+                                     tableIdentifier="quotesTable"
+                                     keyField="quoteId"
+                                     ShowSearch="true"
+                                     ShowPagination="true"
+                                     ShowTitle="false"
+                                     pagesize="10"
+                                     Title="{!$Label.c.GP_Contracts}"
+                                     IsLoading="{!v.IsLoading}"
+                                     Columns="{!v.Columns}"
+                                     Data="{!v.Data}"
+                                     sortedBy="createdDate"
+                                     sortedDirection="ASC" />
+    </div>
+
+    <!-- Changes by Michael Bradshaw for #7591 
+    <c:MQA_SendPricingQuoteModal showModal="{!v.showSendQuoteModal}" opportunityId="{!v.oppId}"/>
+	-->
+	<!-- Send Quote Modal -->
+	<c:MQA_SendQuoteModal
+      showModal="{!v.showSendQuoteModal}"
+      opportunityId="{!v.oppId}"
+      link="{!v.thelink}"
+      navrequired="false" 
+                         aura:id="sendquotecmp"
+    />
+    
+    <!-- Changes by Michael Bradshaw for #7105 -->
+    <!-- New Address Modal -->
+    <aura:if isTrue="{!v.showAddressModal}">
+        <c:MQA_EditAddressModal
+                                Show_State= "{!v.showState}"
+                                showModal="{!v.showAddressModal}"
+                                accountId="{!v.accountId}"
+                                opportunityId="{!v.oppId}"/>
+    </aura:if>
+
+    <!-- Edit Account Modal -->
+    <aura:if isTrue="{!not(empty(v.recordId))}">
+        <c:MQA_EditAccountModal showModal="{!v.showEditAccountModal}" accountId="{!v.recordId}"/>
+    </aura:if>
+    <lightning:spinner aura:id="mySpinner" alternativeText="Processing.." title="Processing.." variant="brand" size="large" class="slds-hide"/>
+     <!--US12852 -->
+</aura:component>

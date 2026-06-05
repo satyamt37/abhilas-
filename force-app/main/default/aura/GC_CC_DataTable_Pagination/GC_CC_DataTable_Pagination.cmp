@@ -1,0 +1,50 @@
+<aura:component access="global" >
+  <aura:attribute name="PaginationList" type="String[]" default="[]"/>
+  <aura:attribute name="ShowPagination" type="Boolean" default="true"/>
+  <aura:attribute name="Dots" type="Boolean" default="false"/>
+  <aura:attribute name="Page" type="Integer" default="1"/>
+  <aura:attribute name="Pages" type="Integer" default="1"/>
+  <aura:attribute name="MidSize" type="Integer" default="2"/>
+  <aura:attribute name="EndSize" type="Integer" default="1"/>
+  <aura:attribute name="Total" type="Integer" default="0"/>
+  <aura:attribute name="ClassName" type="String"/>
+
+  <aura:registerEvent name="CurrentPage" type="c:GC_CC_DataTable_Events"/>
+  <aura:registerEvent name="UpdateData" type="c:GC_CC_DataTable_Events"/>
+
+  <aura:if isTrue="{!v.ShowPagination}">
+    <div class="slds-grid">
+      <div class="{! 'slds-col slds-size_1-of-1 '  + v.ClassName }">
+        <lightning:buttonGroup class="data-table-pagination">
+          <lightning:button class="pagination-left" label=""
+            disabled="{!or(equals(v.Page, 1), equals(0, v.Total))}"  
+            onclick="{!c.goToPrevPage}" 
+            iconName='utility:chevronleft'/>
+
+          
+          <aura:iteration items="{!v.PaginationList}" var="obj" indexVar="index">
+            <aura:if isTrue="{!equals(obj.status, 'current')}">
+              <lightning:button label="{!obj.page}" variant="brand"/>
+             
+              <aura:set attribute="else">
+                <aura:if isTrue="{!equals(obj.status, 'goto-page')}">
+                  <lightning:button label="{!obj.page}" onclick="{!c.goToPage}" name="{!obj.page}"/>
+                  <aura:set attribute="else">
+                    <aura:if isTrue="{!equals(obj.status, 'dots')}">
+                      <lightning:button label="{!obj.page}"/>
+                    </aura:if>
+                  </aura:set>
+                </aura:if>
+              </aura:set>
+            </aura:if>            
+          </aura:iteration>
+
+          <lightning:button class="pagination-right" label="" 
+            disabled="{!or(equals(v.Page, v.Pages), equals(0, v.Total))}" 
+            onclick="{!c.goToNextPage}" 
+            iconName='utility:chevronright'/>
+        </lightning:buttonGroup>
+      </div>
+    </div>
+  </aura:if> 
+</aura:component>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UCV_Account_Number__c</fullName>
+    <externalId>false</externalId>
+    <formula>CASE(
+  RecordType.Name,
+  &quot;Commercial Account Type&quot;,
+  CCAN__c,
+  &quot;Unison Customer Account Type&quot;,
+  CCAN__c,
+  &quot;Loyalty Account Type&quot;,
+  AccountNumber,
+  &quot;Virtual Account Type&quot;,
+  VAN__c,
+&quot;&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>UCV Account Number</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,44 @@
+<!-- 
+10/10/2023-  Santoshi added logic to upload and filed and attach to OCA. Also toast messages.
+-->
+
+<template>
+    
+    <lightning-file-upload
+        label={fileUploadLabel}
+        name="fileUploader"
+        accept={acceptedFormats}
+        record-id={recordId} 
+        onuploadfinished={handleUploadFinished}
+        file-field-name="OCA_Record_fileupload__c"
+        file-field-value={ocaId}
+        multiple 
+        class="fileuploadui">
+        <!-- ondrop={handleDrag}> -->
+    <!-- Record Id of OCA --> 
+    </lightning-file-upload>
+
+    <!-- 66479: Overwrite default Custom Label -->
+    <template lwc:if={overwriteFileFormat}> 
+        <span> {label.GBL_FileUpload_SupportedFileTypes_Notice } </span> 
+        <span> {acceptedFormats} </span>
+    </template>
+    <template lwc:else>  {label.GBL_FileUpload_FileTypes_Notice} </template>
+    <br/>
+    {label.GBL_FileUpload_FileSize_Notice}<br/>
+
+    <!-- Displaying Uploaded files -->
+        <template if:true={displayfiles}>   
+        <div id="fileUpload" class="fileupload">
+        <lightning-datatable
+            key-field="documentId"
+            data={files}
+            columns={columns}
+            hide-checkbox-column
+            onrowaction={handleRowAction}
+            hide-table-border="true"
+        ></lightning-datatable>
+    </div>
+        </template>
+        &nbsp;       
+</template>

@@ -1,0 +1,51 @@
+<aura:component description="GC_CC_CountryAddressinfo" controller="GC_CC_ContactUsController"
+                implements="forceCommunity:availableForAllPageTypes" access="global">
+    
+    	<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.doInit}"/>
+    
+    <aura:attribute name="isGuestUser" type="Boolean" access="private" default="true"
+	                description="Is the current user a guest user" />
+    
+    <aura:attribute name="Officename" type="String" access="private" default=""
+	                description="Support phone number displayed"/>	
+    <aura:attribute name="CompanyRegNumber" type="String" access="private" default=""
+	                description="Company registration Number"/>	
+    <aura:attribute name="FPDOfficeAddress1" type="String" access="private" default=""
+	                description="FPD Office address line 1"/>	
+    <aura:attribute name="FPDOfficeAddress2" type="String" access="private" default=""
+	                description="FPD Office address line 2"/>	
+    <aura:attribute name="FPDOfficeAddress3" type="String" access="private" default=""
+	                description="FPD Office address line 3"/>	
+	<aura:attribute name="isValidInput" type="Boolean" default="false" />
+    
+    
+    <div>
+		<aura:if isTrue="{! !v.isGuestUser}">
+			<aura:if isTrue="{! v.isValidInput}">
+				
+                </aura:if>
+            <b>  <div class="slds-m-horizontal_small slds-p-vertical_small">				
+				<span>{! format(v.Officename)}</span>
+                 <br> </br>
+				<span>{! format(v.FPDOfficeAddress1)}</span>
+                <br> </br>
+				<span>{! format(v.FPDOfficeAddress2)}</span>
+                 <br> </br>
+				<span>{! format(v.FPDOfficeAddress3)}</span>
+                 <br> </br>
+				<span>{!$Label.c.GC_CompanyRegistrationNumber} &nbsp; {! format(v.CompanyRegNumber)}</span>
+                 <br> </br>
+				<span>{!$Label.c.GC_OCA_Email}</span>
+                 
+			</div> </b>
+            
+            <div class="slds-m-horizontal_small slds-p-vertical_small">
+                
+               <h1>  <span>   {!$Label.c.GC_AddressVerbiage}  </span>  </h1> 
+
+            </div>
+            
+            
+			</aura:if>
+    </div>
+</aura:component>

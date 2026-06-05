@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Record_read_only_for_non_admin</fullName>
+    <active>true</active>
+    <description>Making record read only for non-admin users.</description>
+    <errorConditionFormula>($Profile.Name != &quot;System Administrator&quot;)</errorConditionFormula>
+    <errorMessage>No updates allowed. Application records have been frozen for the Orbus transition.</errorMessage>
+</ValidationRule>

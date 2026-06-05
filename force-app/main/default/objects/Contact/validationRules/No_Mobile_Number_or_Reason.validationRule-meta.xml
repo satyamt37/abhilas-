@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Mobile_Number_or_Reason</fullName>
+    <active>false</active>
+    <description>The Mobile Number is not populated, AND Reason for No Mobile Number is not selected</description>
+    <errorConditionFormula>AND( ISBLANK(  MobilePhone ) ,  ISPICKVAL(  Reason_for_No_Mobile_Number__c , &quot;&quot;) )</errorConditionFormula>
+    <errorDisplayField>Reason_for_No_Mobile_Number__c</errorDisplayField>
+    <errorMessage>Please enter a Mobile Number or select a Reason for No Mobile Number.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,91 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    27 NOV 2020
+ - @group 
+ -
+ - @description
+ - This Component is used as Link Contract  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 27 NOV 2020     SANTHOSH SARAVANAN        Initial Creation 
+ -->
+
+ <template>
+  <div if:false={ismanagecatvantage}>
+    
+    <div class="slds-clearfix slds-p-bottom_small slds-border_bottom borderDiv">
+        <span>
+        <h1 class="headerh1">{Managecatvantagelabels.manage_catvanatage}</h1>
+      </span>
+    </div>
+
+    <div>
+      <div class="slds-theme_default slds-p-vertical_small">
+        <label class="slds-form-element__label slds-m-bottom_large slds-m-top_small enterYourInfo" for="effectivedate">{Managecatvantagelabels.enteryourcatvantagenumber}</label>
+       
+       
+        <div class="slds-form-element">
+          <template if:true={digitCardHelpText} class="slds-is-relative">
+            <lightning-helptext content={digitCardHelpText} style="color: black"></lightning-helptext>
+          </template>
+          <lightning-input data-entry type="text" variant={digitCardVariant} required="true" class="linkcontractinput checkDigitCardValue" value={digitCardvalue} 
+          name={Managecatvantagelabels.digit_cat_vanatge_number} label={Managecatvantagelabels.digit_cat_vanatge_number} 
+          placeholder={digit_cat_vantage_number_label_placeholder} onchange={itemsValueChange} maxlength=9></lightning-input>
+        </div>
+
+
+        <div class="slds-form-element">
+          <lightning-input type="checkbox" label={Managecatvantagelabels.manage_cat_vantage_checkbox} value={isCheckboxChecked} class="checkAuthorizedValue" onchange={isCheckBoxClicked}></lightning-input>
+        </div>
+
+        <div class="slds-grid slds-grid_align-end slds-wrap">
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-text-align_right">
+            <lightning-button variant="brand" label={Managecatvantagelabels.submitButtonLabel} title={Managecatvantagelabels.submitButtonLabel} onclick={handleSubmit}></lightning-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!--Show After Manage Cat Vantage START-->
+  <template if:true={isLinkCatCardSuccess} class="slds-is-relative">
+
+    <h2 class="slds-text-heading_medium"> {Managecatvantagelabels.success_cat_vanatage} </h2>
+
+    <div class="slds-p-vertical_medium">
+      <lightning-formatted-rich-text value={Managecatvantagelabels.success_cat_vanatage_copy}></lightning-formatted-rich-text>
+    </div>
+
+
+    <div class="slds-grid slds-grid_align-end slds-wrap">
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-text-align_right">
+        <a onclick={showCatVantage} role="button" variant="brand" class="slds-button slds-button_brand large">{Managecatvantagelabels.showCatvanatageButtonLabel}</a>
+      </div>
+    </div>
+
+  </template>
+
+
+  <!--Show After Manage Cat Vantage END-->
+  <template if:true={isSpinnerLoad} class="slds-is-relative">
+
+    <lightning-spinner alternative-text="Loading" size="medium" style="
+          z-index: 1;
+          width: 161%;
+          margin-left: -56%;
+          height: 140%;" class="slds-align_absolute-center spinner-desktop"></lightning-spinner>
+
+    <lightning-spinner alternative-text="Loading" size="medium" style="   
+          z-index: 1;
+           width: 110%;
+          height: 161%;
+          margin-left: -6%;" class="slds-align_absolute-center spinner-mobile"></lightning-spinner>
+          
+  </template>
+
+
+</template>

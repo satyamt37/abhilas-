@@ -1,0 +1,323 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    8/20/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 8/20/18     dbacher          US274
+ -->
+<aura:component description="GC_ChangeAddress" controller="GC_ChangeAddressController" implements="forceCommunity:availableForAllPageTypes">
+    <aura:attribute name="dataWrapper" type="Object" access="private"/>
+    <aura:attribute name="contractColumns" type="List" access="private"/>
+    
+    <aura:attribute name="addressOption" type="List" default="" access="private"/>
+    <aura:attribute name="firstName" type="String" default="" access="private"/>
+    <aura:attribute name="lastName" type="String" default="" access="private"/>
+    <aura:attribute name="emailAddr" type="String" default="" access="private"/>
+    <aura:attribute name="emailAddrConfirm" type="String" default="" access="private"/>
+    <aura:attribute name="phone" type="String" default="" access="private"/>
+    <aura:attribute name="street1" type="String" default="" access="private"/>
+    <aura:attribute name="street2" type="String" default="" access="private"/>
+    <aura:attribute name="city" type="String" default="" access="private"/>
+    <aura:attribute name="state" type="String" default="" access="private"/>
+    <aura:attribute name="postalCode" type="String" default=""/>
+    <aura:attribute name="allContracts" type="Boolean" default="true" access="private"/>
+     
+    <aura:attribute name="selectedActiveContract" type="List" default="[]" access="private"/>
+    <aura:attribute name="selectedInActiveContract" type="list" default="[]" access="private"/>
+    
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowSelection}" />
+    
+    <aura:attribute name="isSandbox" type="Boolean" access="private"/>
+    <aura:attribute name="showAddressErrorMessage" type="Boolean" />
+    
+    <aura:attribute name="showActiveContracts" type="Boolean" default="false"/>
+    <aura:attribute name="showActiveAccounts" type="Boolean" default="false"/>
+    <aura:attribute name="allAccounts" type="Boolean" default="true" access="private"/>
+    <aura:attribute name="accountColumns" type="List" access="private"/>
+    <aura:attribute name="selectedAccounts" type="list" default="[]" access="private"/>
+    <aura:attribute name="isSpinner" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="reloadOnSuccess" type="Boolean" default="false" access="private"/>
+    <aura:if isTrue="{!v.isSpinner}">
+        <lightning:spinner variant="brand" size="large" />
+    </aura:if>
+    
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    
+    <c:GC_PageHeader title="{! $Label.c.GP_Change_Address }"/>
+    
+    <aura:if isTrue="{! v.dataWrapper }">
+        
+        <aura:if isTrue="{! v.dataWrapper.showAddressChangeForm }">
+            {!$Label.c.GP_Please}&nbsp;<a target="_blank" href="{!v.dataWrapper.changeAddressFormLinkURL}">{!$Label.c.GP_Click_Here}</a>&nbsp;{!$Label.c.GP_Download_Address_Change_Form}
+        </aura:if>
+        
+        <aura:if isTrue="{! !v.dataWrapper.showAddressChangeForm }">
+            <lightning:checkboxGroup name="addressTypes"
+                                     class="slds-p-horizontal_small"
+                                     label="{!$Label.c.GP_AddrType}"
+                                     options="{! v.dataWrapper.addressType }"
+                                     value="{! v.addressOption }"
+                                     required="true"
+                                     onchange="{!c.addressTypeOnchange}"/>                
+            <div id="addressForm" class="slds-form slds-form_compound">
+                <fieldset class="slds-form-element">
+                    <legend class="slds-form-element__label slds-form-element__legend slds-text-heading_small">{!$Label.c.GP_Enter_New_Address}</legend>
+                    <div class="slds-form-element__control">
+                        <!--<div class="slds-form-element__group">-->
+                            <div class="slds-col slds-size_1-of-1">
+                                <!-- MCF UI: princmr - updated all inputs on cmp with new styling/requirements -->
+                                <lightning:input 
+                                    aura:id="newAddress" 
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.GP_First_Name}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.GP_First_Name}"
+                                    ariaLabel="{!$Label.c.GP_First_Name}" 
+                                    class="form-field" 
+                                    value="{!v.firstName}"
+                                    />
+                    		</div>
+                            <div class="slds-col slds-size_1-of-1">
+                                <lightning:input 
+                                    aura:id="newAddress" 
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.GP_Last_Name}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.GP_Last_Name}"
+                                    ariaLabel="{!$Label.c.GP_Last_Name}" 
+                                    class="form-field" 
+                                    value="{!v.lastName}"
+                                    />
+                             </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning:input 
+                                    type="email"
+                                    aura:id="newAddress" 
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.GP_Email_Addr}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.GP_Email_Addr}"
+                                    ariaLabel="{!$Label.c.GP_Email_Addr}" 
+                                    class="form-field" 
+                                    value="{!v.emailAddr}"
+                                    />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            	<lightning:input 
+                                    type="email"
+                                    aura:id="newAddress" 
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.GP_Re_enter_Email_Address}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    onblur="{!c.confirmEmailCheck}"
+                                    label="{!$Label.c.GP_Re_enter_Email_Address}"
+                                    ariaLabel="{!$Label.c.GP_Re_enter_Email_Address}" 
+                                    class="form-field" 
+                                    value="{!v.emailAddrConfirm}"
+                                    />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning:input 
+                                    type="tel"
+                                    aura:id="newAddress" 
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.GP_Phone}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.GP_Phone}"
+                                    ariaLabel="{!$Label.c.GP_Phone}" 
+                                    class="form-field" 
+                                    value="{!v.phone}"
+                                    />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning:input 
+                                    aura:id="newAddress" 
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.GP_Street}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.GP_Street}"
+                                    ariaLabel="{!$Label.c.GP_Street}" 
+                                    class="form-field" 
+                                    value="{!v.street1}"
+                                    />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning:input 
+                                    aura:id="newAddress" 
+                                    placeholder="{!$Label.c.GP_Street2}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.GP_Street2}"
+                                    ariaLabel="{!$Label.c.GP_Street2}" 
+                                    class="form-field" 
+                                    value="{!v.street2}"
+                                    />
+                            
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning:input 
+                                    aura:id="newAddress" 
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.GP_City}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.GP_City}"
+                                    ariaLabel="{!$Label.c.GP_City}" 
+                                    class="form-field" 
+                                    value="{!v.city}"
+                                    />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning:input 
+                                    aura:id="newAddress" 
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.GP_State}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.GP_State}"
+                                    ariaLabel="{!$Label.c.GP_State}" 
+                                    class="form-field" 
+                                    value="{!v.state}"
+                                    />
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning:input 
+                                    aura:id="newAddress" 
+                                    required="true"
+                                    placeholder="{! '* ' + $Label.c.GP_Zip}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.GP_Zip}"
+                                    ariaLabel="{!$Label.c.GP_Zip}" 
+                                    class="form-field" 
+                                    value="{!v.postalCode}"
+                                    />
+                        </div>
+                    </div>
+               </fieldset>
+           </div>
+            <aura:if isTrue="{! v.showActiveContracts}">
+                <aura:if isTrue="{! v.dataWrapper.enableAddressChangeSelectContract}">
+                     <div id="addressForm" class="slds-form slds-form_compound">
+                        <fieldset class="slds-form-element removePadding">
+                            <legend class="slds-form-element__label slds-form-element__legend slds-text-heading_small">{!$Label.c.GP_All_Contracts}</legend>
+                            <div class="slds-form-element__control">
+                                <div class="slds-form-element__group">
+                                    <p>{!$Label.c.GP_Addr_Change_applies_to_all}</p>
+                                    <!--<div class="slds-form-element__row slds-wrap">-->
+                                        <lightning:input type="radio" label="{!$Label.c.GP_Yes}" name="options" value="true"
+                                                         onchange="{! c.allContractsChange }" checked="{!v.allContracts}"
+                                                         class="slds-col slds-size_1-of-2 slds-p-horizontal_small removePadding"/>
+                                        <lightning:input type="radio" label="{!$Label.c.GP_No}" name="options" value="false"
+                                                         onchange="{! c.allContractsChange }" checked="{! !v.allContracts}"
+                                                         class="slds-col slds-size_1-of-2 slds-p-horizontal_small removePadding"/>
+                                    <!--</div>-->
+                               </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    
+                    <aura:if isTrue="{! !v.allContracts}">
+                        <c:GC_CC_DataTableClientSide
+                                                     ShowSearch="true"
+                                                     ShowPagination="true"
+                                                     ShowTitle="true"
+                                                     HideCheckboxColumn="false"
+                                                     Title="{!$Label.c.GP_Active_Contracts}"
+                                                     NoDataAvailableMessage="{!$Label.c.GP_There_are_no_active + ' ' + $Label.c.GP_Active_Contracts + ' ' + $Label.c.GP_There_are_no2}"
+                                                     pageSize="5"
+                                                     keyField="Id"
+                                                     tableIdentifier="activeContractTable"
+                                                     sortedBy="Commencement_Date__c"
+                                                     sortedDirection="DESC"
+                                                     Columns="{!v.contractColumns}"
+                                                     Data="{!v.dataWrapper.activeContracts}"
+                                                     />
+                        
+                        <c:GC_CC_DataTableClientSide
+                                                     ShowSearch="true"
+                                                     ShowPagination="true"
+                                                     ShowTitle="true"
+                                                     HideCheckboxColumn="false"
+                                                     Title="{!$Label.c.GP_Inactive_Contracts}"
+                                                     NoDataAvailableMessage="{!$Label.c.GP_There_are_no_active + ' ' + $Label.c.GP_Inactive_Contracts + ' ' + $Label.c.GP_There_are_no2}"
+                                                     pageSize="5"
+                                                     keyField="Id"
+                                                     tableIdentifier="inactiveContractTable"
+                                                     sortedBy="Commencement_Date__c"
+                                                     sortedDirection="DESC"
+                                                     Columns="{!v.contractColumns}"
+                                                     Data="{!v.dataWrapper.inactiveContracts}"
+                                                     />
+                    </aura:if>
+            	</aura:if>
+            </aura:if>
+            <aura:if isTrue="{!v.showActiveAccounts}">
+                <div id="addressForm" class="slds-form slds-form_compound">
+                    <fieldset class="slds-form-element removePadding">
+                        <legend class="slds-form-element__label slds-form-element__legend slds-text-heading_small">{!$Label.c.GP_Addr_Change_All_Cat_Card_Accounts}</legend>
+                        <div class="slds-form-element__control">
+                            <div class="slds-form-element__group">
+                                <p>{!$Label.c.GP_Addr_Change_applies_to_all}</p>
+                                <!--<div class="slds-form-element__row slds-wrap">-->
+                                <lightning:input type="radio" label="{!$Label.c.GP_Yes}" name="options1" value="true"
+                                                 onchange="{! c.allAccountsChange }" checked="{!v.allAccounts}"
+                                                 class="slds-col slds-size_1-of-2 slds-p-horizontal_small removePadding"/>
+                                <lightning:input type="radio" label="{!$Label.c.GP_No}" name="options1" value="false"
+                                                 onchange="{! c.allAccountsChange }" checked="{! !v.allAccounts}"
+                                                 class="slds-col slds-size_1-of-2 slds-p-horizontal_small removePadding"/>
+                                <!--</div>-->
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                
+                <aura:if isTrue="{! !v.allAccounts}">
+                    
+                    <c:GC_CC_DataTableClientSide
+                                                 ShowSearch="true"
+                                                 ShowPagination="true"
+                                                 ShowTitle="true"
+                                                 HideCheckboxColumn="false"
+                                                 Title="{!$Label.c.GP_Active_Accounts}"
+                                                 NoDataAvailableMessage="{!$Label.c.GP_There_are_no_active_Accounts}"
+                                                 pageSize="5"
+                                                 keyField="id"
+                                                 tableIdentifier="activeAccountTable"
+                                                 sortedBy="Name"
+                                                 sortedDirection="DESC"
+                                                 Columns="{!v.accountColumns}"
+                                                 Data="{!v.dataWrapper.statmentAccountWrapper}"
+                                                 />
+                    
+                   
+                </aura:if>
+            </aura:if>
+            <div class = "slds-text-align_right">
+               <!--  <lightning:button label="{!$Label.c.GP_Submit}" variant="brand" onclick="{!c.saveChangeAddress}"/> -->
+            <aura:if isTrue="{!v.isSandbox}">
+                <a href="/mycatfinancial/s/gc-changeaddress" class="slds-button slds-button_outline-brand ">{!$Label.c.GP_Cancel}</a>
+                <aura:set attribute="else">
+                    <a href="/s/gc-changeaddress" class="slds-button slds-button_outline-brand ">{!$Label.c.GP_Cancel}</a>
+                </aura:set>
+            </aura:if>
+                <lightning:button label="{!$Label.c.GP_Submit}" variant="brand" onclick="{!c.saveChangeAddress}"/>
+                </div>
+        </aura:if>
+        
+    </aura:if>
+</aura:component>

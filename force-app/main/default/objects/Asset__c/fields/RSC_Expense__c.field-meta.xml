@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RSC_Expense__c</fullName>
+    <description>Represents the sales classification in expense</description>
+    <formula>IF( ISPICKVAL(Sales_Classification__c, &apos;Funding Deal- RSC Commission&apos;)  || ISPICKVAL(Sales_Classification__c, &apos;Full Term/RSC Commission&apos;) || ISPICKVAL(Sales_Classification__c, &apos;Repo/RSC Commission&apos;) , 0.02 *  Sales_Price__c, 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>RSC Expense</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

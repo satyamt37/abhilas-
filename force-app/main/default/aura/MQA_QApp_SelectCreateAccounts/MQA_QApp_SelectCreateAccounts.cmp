@@ -1,0 +1,215 @@
+<!--
+ - @author  unknown
+ - @date    unknown
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =================================================================================================================
+ - Date        	Developer        Description
+ - =================================================================================================================
+ - 12/16/2020	khamed			User story:#5814, Changes:Changed alignment of footer buttons to right align     
+ -->
+
+<aura:component description="MQA_QApp_SelectCreateAccounts" controller="TA_MQA_QApp_CreateAccsController" access="global">
+    <aura:attribute name="dealerAccountId" type="Id"/>
+    <aura:attribute name="existingAccountId" type="Id"/>
+    <aura:attribute name="savingForm" type="Boolean"/>
+
+	<aura:attribute name="hasAccount" type="Boolean" default="false"/>
+    <aura:attribute name="accountFormOptions" type="List" default="[]"/>
+    <aura:attribute name="selectedAccountForm" type="String" default="existing"/>
+    <aura:attribute name="searchIsUnderway" type="Boolean" default="false"/>
+    <aura:attribute name="accountTableColumns" type="List" default="[]"/>
+    <aura:attribute name="searchAccounts" type="List" default="[]"/>
+    <aura:attribute name="recentAccounts" type="List" default="[]"/>
+    <aura:attribute name="dealerAccountName" type="String"/>
+    <aura:attribute name="existingAccount" type="Account"/>
+    <aura:attribute name="newAccount" type="Account" default="{ 'sobjectType' : 'Account' }"/>
+    <aura:attribute name="countryOptions" type="List" default="[]"/>
+    <aura:attribute name="stateOptions" type="List" default="[]"/>
+    <aura:attribute name="isDealer" type="Boolean" default="true"/>
+    <aura:attribute name="showTemplateModal" type="Boolean"/>
+    <aura:attribute name="templateDetails" type="Object"/>
+    <aura:attribute name="todaysDate" type="String"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.accountRowSelected}"/>
+    <aura:registerEvent name="getAccountId" type="c:GC_CC_AccountSaveEvent"/>
+    <aura:registerEvent name="cancelSection" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:registerEvent name="nextSection" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:registerEvent name="saveToTemplate" type="c:GC_CC_TemplateSaveEvent"/>
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <lightning:layout multipleRows="true">
+        <aura:if isTrue="{! !v.hasAccount}">
+            <lightning:layoutItem size="12">
+                <lightning:radioGroup name="accountFormRBG"
+                                      options="{!v.accountFormOptions}"
+                                      value="{!v.selectedAccountForm}"
+                                      type="button"/>
+            </lightning:layoutItem>
+
+            <aura:if isTrue="{!equals(v.selectedAccountForm, 'new')}">
+                <lightning:layoutItem size="12">
+                    <c:MQA_AccountCreateEditForm acc="{!v.newAccount}"
+                                                 dealerAccountName="{!v.dealerAccountName}"
+                                                 mode="create"/>
+                </lightning:layoutItem>
+
+                <aura:set attribute="else">
+                    <lightning:layoutItem size="12"
+                                          class="existingSelectForm">
+                        <div onkeyup="{!c.detectSearchBegin}">
+                            <lightning:input aura:id="existingSearch"
+                                             type="search"
+                                             label="{!$Label.c.Search}"
+                                             onchange="{!c.detectSearchClear}"/>
+                        </div>
+
+                        <aura:if isTrue="{!not(empty(v.searchAccounts))}">
+                            <c:GC_CC_DataTableClientSide aura:id="searchAccountTable"
+                                                         ShowSearch="false"
+                                                         ShowPagination="true"
+                                                         ShowTitle="true"
+                                                         Title="{!$Label.c.MQA_QApp_Matching_Accounts}"
+                                                         IsLoading="{!v.searchIsUnderway}"
+                                                         pageSize="10"
+                                                         Columns="{!v.accountTableColumns}"
+                                                         Data="{!v.searchAccounts}"
+                                                         sortedBy="Name"
+                                                         sortedDirection="asc"
+                                                         keyField="Id"
+                                                         tableIdentifier="searchAccountTable"
+                                                         HideCheckboxColumn="false"
+                                                         maxRowSelection="1"/>
+                        </aura:if>
+
+                        <c:GC_CC_DataTableClientSide aura:id="recentAccountTable"
+                                                     ShowSearch="false"
+                                                     ShowPagination="false"
+                                                     ShowTitle="true"
+                                                     Title="{!$Label.c.MQA_QApp_Recent_Accounts}"
+                                                     Columns="{!v.accountTableColumns}"
+                                                     Data="{!v.recentAccounts}"
+                                                     sortedBy="Name"
+                                                     sortedDirection="asc"
+                                                     keyField="Id"
+                                                     tableIdentifier="recentAccountTable"
+                                                     HideCheckboxColumn="false"
+                                                     maxRowSelection="1"/>
+                    </lightning:layoutItem>
+                </aura:set>
+            </aura:if>
+
+            <aura:set attribute="else">
+                <lightning:layoutItem size="12">
+                    <h2>{!$Label.c.MQA_QApp_Existing_Account_Message}</h2>
+                </lightning:layoutItem>
+                <lightning:layoutItem size="12" class="slds-m-vertical--medium">
+                    <lightning:recordViewForm recordId="{!v.existingAccount.Id}" objectApiName="Account">
+                        <lightning:layout>
+                            <lightning:layoutItem size="6">
+                                <lightning:outputField fieldName="Name"/>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6">
+                                <lightning:outputField fieldName="BillingAddress"/>
+                            </lightning:layoutItem>
+                        </lightning:layout>
+                    </lightning:recordViewForm>
+                </lightning:layoutItem>
+            </aura:set>
+        </aura:if>
+    </lightning:layout>
+        
+ <lightning:layout horizontalAlign="end">
+      <lightning:layoutItem>
+      <aura:if isTrue="{! !v.isDealer}"> 
+<!--        <div class="{!'slds-col slds-size_1-of-1 slds-small-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-5'}"></div>        -->
+      </aura:if>
+            <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+                              onclick="{!c.cancelSection}"
+                              variant="Brand-outline"/>
+
+           <aura:if isTrue="{!v.isDealer}"> 
+                <lightning:button label="{!$Label.c.MQA_QApp_Save_As_Template}"
+                                  onclick="{!c.showTemplateModal}"
+                                  variant="brand"/>
+          </aura:if> 
+            <lightning:button label="{!$Label.c.MQA_QApp_Save_Quote}"
+                              onclick="{!c.nextSection}"
+                              variant="brand"/>
+      </lightning:layoutItem>
+    </lightning:layout>
+
+    <aura:if isTrue="{!v.showTemplateModal}">
+        <section role="dialog"
+                 tabindex="-1"
+                 aria-labelledby="modal-heading-01"
+                 aria-modal="true"
+                 aria-describedby="modal-content-id-1"
+                 class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+						{!$Label.c.MQA_QApp_Save_As_Template}
+                    </h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning:layout multipleRows="true">
+                        <lightning:layoutItem size="6">
+                            <lightning:input type="date"
+                                             label="{!$Label.c.MQA_Start_Date}"
+                                             value="{!v.templateDetails.startDate}"
+                                             class="slds-m-right--medium"
+                                             disabled="true"/>
+                        </lightning:layoutItem>
+                        <lightning:layoutItem size="6">
+                            <lightning:input type="date"
+                                             label="{!$Label.c.MQA_ExpirationDate}"
+                                             value="{!v.templateDetails.expirationDate}"
+                                             class="slds-m-right--medium"
+                                             required="true"
+                                             min="{!v.todaysDate}"/>
+                        </lightning:layoutItem>
+                        <lightning:layoutItem size="12">
+                            <lightning:input aura:id="templateNameInput"
+                                             type="text"
+                                             label="{!$Label.c.MQA_QApp_Template_Name}"
+                                             value="{!v.templateDetails.name}"
+                                             required="true"/>
+                        </lightning:layoutItem>
+                        <lightning:layoutItem size="12">
+                            <lightning:input type="text"
+                                             label="{!$Label.c.MQA_QApp_Template_Description}"
+                                             value="{!v.templateDetails.description}"/>
+                        </lightning:layoutItem>
+                    </lightning:layout>
+                </div>
+            <!--    <footer class="slds-modal__footer"> --> 
+        <lightning:layout horizontalAlign="end">
+            <lightning:layoutItem>      
+		<!-- === Changes done by Dinesh Khamele against user story #5814 on 12/16/2020 ===  -->  
+             <lightning:button 
+             variant="Brand-outline" 
+             label="{!$Label.c.cancel}" 
+             title="{!$Label.c.cancel}"
+             onclick="{!c.saveTemplateCanceled}"/>
+		<lightning:button 
+          variant="brand" 
+          label="{!$Label.c.save}" 
+          title="{!$Label.c.save}"
+                                    
+          onclick="{!c.saveTemplateConfirmed}"/>
+          </lightning:layoutItem>
+          </lightning:layout>
+                <!--   </footer> -->
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </aura:if>
+
+</aura:component>

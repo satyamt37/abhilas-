@@ -1,0 +1,192 @@
+<aura:component description="CVA_AccountCreatedEditForm"  access="global">
+
+    <aura:attribute name="accountId" type="Id"/>
+    <aura:attribute name="acc" type="Account" default="{ 'sobjectType' : 'Account' }"/>
+    <aura:attribute name="mode" type="String" default="edit"/>
+    <aura:attribute name="accountTypeOptions" type="List" default="[]"/>
+    <aura:attribute name="dealerAccountName" type="String"/>
+    <aura:attribute name="countryOptions" type="List" default="[]"/>
+    <aura:attribute name="stateOptions" type="List" default="[]"/>
+    <aura:attribute name="quoteWrapper" type="Object"/>
+    <aura:attribute name="CVAWrapper" type="Object" description="Wrapper object for Opp or Quote Template"/>
+    <!--the isRequired attribute is used to solve the required fields issue -->
+    <aura:attribute name="isRequired" type="Boolean" default="true" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    
+    <lightning:layout multipleRows="true"> 
+        <lightning:layoutItem size="12">
+            <!-- MCF UI: princmr - updated all inputs on cmp with new styling/requirements -->
+            <aura:if isTrue="{!equals('create', v.mode)}">  
+             
+                <aura:if isTrue="{!not(equals(null, v.dealerAccountName))}">
+                    <lightning:input 
+                                    type="text"
+                                    required="true"
+                                    placeholder="{!v.dealerAccountName}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{$Label.c.Dealer}"
+                                    ariaLabel="{$Label.c.Dealer}" 
+                                    class="form-field" 
+                                    readonly="true"
+                                    value="{!v.dealerAccountName}"
+                                    />
+                </aura:if>
+			</aura:if>
+            <aura:if isTrue="{!equals(v.acc.Business_Type__c, 'Business')}">
+                <lightning:input 
+                                 	type="text"
+                                    required="{!v.isRequired}"
+                                    placeholder="{! '* ' + $Label.c.MQA_Business_Name}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.MQA_Business_Name}"
+                                    ariaLabel="{!$Label.c.MQA_Business_Name}" 
+                                    class="form-field" 
+                                    value="{!v.acc.Name}"
+                                    />
+                <aura:set attribute="else">
+                    <lightning:input 
+                                    type="text"
+                                    required="{!v.isRequired}"
+                                    placeholder="{! '* ' + $Label.c.MQA_Customer_Name}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.MQA_Customer_Name}"
+                                    ariaLabel="{!$Label.c.MQA_Customer_Name}" 
+                                    class="form-field" 
+                                    value="{!v.CVAWrapper.Name}"
+                                    />
+                </aura:set>
+            </aura:if>
+            
+            <aura:if isTrue="{!equals('create', v.mode)}">
+                <lightning:input 
+                                    type="text"
+                                    required="{!v.isRequired}"
+                                    placeholder="{! '* ' + $Label.c.MQA_First_Name}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.MQA_First_Name}"
+                                    ariaLabel="{!$Label.c.MQA_First_Name}" 
+                                    class="form-field" 
+                                    value="{!v.CVAWrapper.FirstName}"
+                                    />
+                
+			<lightning:input 
+                                    type="text"
+                                    required="{!v.isRequired}"
+                                    placeholder="{! '* ' + $Label.c.MQA_Last_Name}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.MQA_Last_Name}"
+                                    ariaLabel="{!$Label.c.MQA_Last_Name}" 
+                                    class="form-field" 
+                                    value="{!v.CVAWrapper.LastName}"
+                                    />
+            </aura:if>
+            
+            <h3 class="sub-section">
+                {!$Label.c.CVA_Customer_Tax_Information} 
+            </h3>
+            
+            <lightning:input 
+                                    type="number"
+                             		formatter ="percent-fixed" 
+                             		step="0.001"
+                                    required="{!v.isRequired}"
+                                    placeholder="{! '* ' + $Label.c.CVA_State_Tax}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.CVA_State_Tax}"
+                                    ariaLabel="{!$Label.c.CVA_State_Tax}" 
+                                    class="form-field" 
+                                    value="{!v.acc.CVA_State_Tax__c}"
+                                    />
+           
+            <lightning:input 
+                                    type="number"
+                             		formatter ="percent-fixed" 
+                             		step="0.001"
+                                    required="{!v.isRequired}"
+                                    placeholder="{! '* ' + $Label.c.CVA_County_Tax}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.CVA_County_Tax}"
+                                    ariaLabel="{!$Label.c.CVA_County_Tax}" 
+                                    class="form-field" 
+                                    value="{!v.acc.CVA_County_Tax__c}"
+                                    />
+            
+            <lightning:input 
+                                    type="number"
+                             		formatter ="percent-fixed" 
+                             		step="0.001"
+                                    required="{!v.isRequired}"
+                                    placeholder="{! '* ' + $Label.c.CVA_City_Tax}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.CVA_City_Tax}"
+                                    ariaLabel="{!$Label.c.CVA_City_Tax}" 
+                                    class="form-field" 
+                                    value="{!v.acc.CVA_City_Tax__c}"
+                                    />
+            
+            
+            <h3 class="sub-section">
+                {!$Label.c.MQA_Contact_Info} 
+            </h3>
+            
+            <lightning:input 
+                                    type="email"
+                                    required="{!v.isRequired}"
+                                    placeholder="{! '* ' + $Label.c.MQA_Email_Address}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.MQA_Email_Address}"
+                                    ariaLabel="{!$Label.c.MQA_Email_Address}" 
+                                    class="form-field" 
+                                    value="{!v.acc.Contact_Email__c}"
+                                    />
+
+            <lightning:input 
+                                    type="tel"
+                                    required="{!v.isRequired}"
+                                    placeholder="{! '* ' + $Label.c.MQA_MobilePhone}"   
+                                    variant="label-hidden"
+                                    onchange="{!c.itemsChange}"
+                                    label="{!$Label.c.MQA_MobilePhone}"
+                                    ariaLabel="{!$Label.c.MQA_MobilePhone}" 
+                                    class="form-field" 
+                                    value="{!v.acc.Phone}"
+                                    />
+            
+            
+            <h3 class="sub-section">
+                {!$Label.c.MQA_Address} 
+            </h3>
+        	  <lightning:inputAddress class="addressInput"
+                                    aura:id="addressFields"
+                                    countryLabel="{!$Label.c.MQA_Country}"
+                                    streetLabel="{!$Label.c.MQA_Address}"
+                                	cityLabel="{!$Label.c.MQA_City}"
+                                    provinceLabel="{!$Label.c.MQA_State}"
+                                    postalCodeLabel="{!$Label.c.MQA_Postal_Code}"
+                                   	                                  
+                                    country="{!v.acc.BillingCountry}"
+                                    street="{!v.acc.BillingStreet}"
+                                    city="{!v.acc.BillingCity}"
+                                    province="{!v.acc.BillingState}"
+                                    postalCode="{!v.acc.BillingPostalCode}"
+                                    countryOptions="{!v.countryOptions}"
+                                    provinceOptions="{!v.stateOptions}"
+                                   	required="{!v.isRequired}"
+                                    variant="label-hidden"
+            />
+     
+        </lightning:layoutItem>   
+    </lightning:layout>
+</aura:component>

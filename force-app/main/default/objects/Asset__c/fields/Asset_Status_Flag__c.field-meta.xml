@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Asset_Status_Flag__c</fullName>
+    <description>Reflects current status of asset: able to sell, on inventory hold or sold.</description>
+    <externalId>false</externalId>
+    <formula>IF( (ISPICKVAL(RM_Asset_Status__c, &quot;Hold by Legal&quot;)
+|| ISPICKVAL(RM_Asset_Status__c, &quot;Redeem&quot;)
+|| ISPICKVAL(RM_Asset_Status__c, &quot;Inventory Hold&quot;)
+|| ISPICKVAL(RM_Asset_Status__c, &quot;Sales Hold&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pending Invoice sent&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pending Paper&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Completed&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pend Pymt&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pending Payment&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Consigned to Auction&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Consigned to Dealer&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Completed – CCU&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Completed – Rebuild&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Completed – Select&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pending Invoice Sent – CCU&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pending Invoice Sent – Rebuild&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pending Invoice Sent – Select&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pending Paper – CCU&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pending Paper – Rebuild&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pending Paper – Select&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pending Payment – CCU&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pending Payment – Rebuild&quot;)
+|| ISPICKVAL(Sold_Status__c, &quot;Sold Pending Payment – Select&quot;)),
+IMAGE(&quot;/img/samples/color_red.gif&quot;, &quot;red&quot;, 15, 75),
+IMAGE(&quot;/img/samples/color_green.gif&quot;, &quot;green&quot;, 15, 75) ) &amp;
+IF( ISNULL(TEXT(RM_Asset_Status__c)), &quot; &quot;, &quot; &quot; &amp; TEXT(RM_Asset_Status__c) &amp; &quot; / &quot;) &amp;
+IF( ISNULL(TEXT(Sold_Status__c)), &quot; &quot;, &quot; &quot; &amp; TEXT(Sold_Status__c))</formula>
+    <inlineHelpText>If the flag is green, asset is available to sell from inventory.  If the flag is red, the asset is sold or on inventory/legal hold.</inlineHelpText>
+    <label>Asset Status Flag</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

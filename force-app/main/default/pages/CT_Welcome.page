@@ -1,0 +1,42 @@
+<apex:page controller="CT_WelcomeController" showHeader="false" standardStylesheets="true" language="{!$CurrentPage.parameters.lang}">
+<style>
+    #welcome {
+      margin: 10px;
+    }
+    #intro {
+      margin: 10px;
+    }
+    .noFloatBlueButton {
+        width:50px;
+    }
+    div.formIntDiv ul.basicForm li {
+        display: inline-block;
+        margin: 0 8px 8px 0;
+        width: 280px;
+    }
+</style>
+<!--apex:composition template="CustomerToolsTemplate"-->
+<apex:define name="body">
+    <!-- FIXME - change controller -->
+
+    <div class="formDiv" id="theDiv">
+        <div >
+            <div id="welcome" class="centered title"> {!$Label.Welcome} </div>
+            <div id="intro" class="centered"> {!$Label.selectCountryLanguage} </div>
+        </div>
+        <apex:form id="theForm" forceSSL="true">
+            <div class="centered">
+                <apex:selectList value="{!CountryLanguage}" size="1">
+                    <apex:actionsupport event="onchange" action="{!updateLocale}"/>
+                    <apex:selectOptions value="{!CountryLanguageList}"/>
+                </apex:selectList><br/>
+                  <br />
+                <div class="fillerDiv10">&nbsp;</div>
+                <!--  <apex:commandButton value="Go" action="{!updateLocale}" styleClass="noFloatBlueButton"/>-->
+            </div>
+        </apex:form>
+    </div> <!-- formDiv -->
+</apex:define>
+<!--/apex:composition-->
+<c:TLS_NiceWarningJquery />
+</apex:page>

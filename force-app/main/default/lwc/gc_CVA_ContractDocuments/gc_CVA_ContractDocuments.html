@@ -1,0 +1,633 @@
+<template>
+  <template if:true={isLoading} class="slds-is-relative">
+    <lightning-spinner
+      alternative-text={labels.GC_CVA_Loading}
+      size="medium"
+      style="z-index: 100000"
+    ></lightning-spinner>
+  </template>
+  <c-gc_-c-a_-page-header
+    title={labels.GC_CVA_Contract_Documents}
+    show-button={showHeaderButton}
+  ></c-gc_-c-a_-page-header>
+  <br />
+  
+  <div class="slds-col slds-size_1-of-2">
+    <h3 class="documentprocessing">
+      <span class="slds-p-right_small">{labels.GC_CVA_ReviewDetails} </span>
+    </h3>
+  </div>
+  <div class="slds-p-vertical_x-small">
+    <!--Card for Quote & Customer Details-->
+    <lightning-card>
+      <div
+        class="slds-grid _small slds-m-left--x-large slds-m-top--xx-small accordion-header"
+      >
+        <div class="slds-m-left--medium">
+          <b>{labels.GC_CVA_Quote_Customer_Details}</b>
+        </div>
+      </div>
+
+      
+      <div class="slds-form-element edit-icon">
+        <template if:false={isExpired}>
+          <lightning-button-icon
+            icon-name="utility:edit"
+            variant="bare"
+            alternative-text={labels.GC_CVA_Edit}
+            class="slds-m-right_small slds-float_right"
+            title={labels.GC_CVA_Edit}
+            onclick={editQuoteDetails}
+          >
+          </lightning-button-icon>
+        </template>
+      </div>
+
+      <lightning-accordion
+        allow-multiple-sections-open
+        active-section-name={activeSections}
+        onsectiontoggle={handleSectionToggle}
+        class="cva-offer-accordion block-title"
+      >
+        <lightning-accordion-section name="quote_Details">
+          <div
+            class="slds-m-left--medium slds-p-left_medium slds-gutters customerDetails"
+          >
+            <div class="slds-grid _x-large">
+              <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                <b>{labels.GC_CVA_Quote_Details}</b>
+                <p><b>{labels.GC_CVA_Name}:</b> {opportunityName}</p>
+                <p><b>{labels.GC_CVA_Account}:</b> {account}</p>
+                <p><b>{labels.GC_CVA_Expiration}:</b> {quoteExpiration}</p>
+              </div>
+              
+              <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                <b>{labels.GC_CVA_Contact_Details_1}</b>
+                <div>
+                  <template if:true={showContact}>
+                    <p>
+                      <b>{labels.GC_CVA_Name}:</b> {contactFirstName}
+                      {contactLastName}
+                    </p>
+                  </template>
+                  <template if:false={showContact}>
+                    <p>
+                      <b>{labels.GC_CVA_Name}:</b>
+                      <a onclick={handleContactHyperlink}
+                        >{labels.GC_CVA_Required_Msg}</a
+                      >
+                    </p>
+                  </template>
+
+                  <template if:true={showContactEmail}>
+                    <p><b>{labels.GC_CVA_Email}:</b> {contactEmail}</p>
+                  </template>
+                  <template if:false={showContactEmail}>
+                    <p>
+                      <b>{labels.GC_CVA_Email}:</b>
+                      <a onclick={handleContactHyperlink}
+                        >{labels.GC_CVA_Required_Msg_Docusign}</a
+                      >
+                    </p>
+                  </template>
+                  <template if:true={showContactMobile}>
+                    <p><b>{labels.GC_CVA_Phone}:</b> {contactMobile}</p>
+                  </template>
+                  <template if:false={showContactMobile}>
+                    <p>
+                      <b>{labels.GC_CVA_Phone}:</b>
+                      <a onclick={handleContactHyperlink}
+                        >{labels.GC_CVA_Required_Msg_Docusign}</a
+                      >
+                    </p>
+                  </template>
+                </div>
+              </div>
+              
+            </div>
+            <div class="envelope-msg slds-size_3-of-3">
+              <div if:true={showEnvSentDate}>
+                <br>
+                <p class="envDtClass">{labels.gc_CVA_EnvelopeSentDateMessage} {quote.quoteDetail.envelopeSentDate}</p>
+              </div>
+            </div>
+          </div>
+          
+        </lightning-accordion-section>
+      </lightning-accordion>
+    </lightning-card>
+  </div>
+
+  <!-- Card for Additional Recipients -->
+  <c-gc-_-c-v-a-_-contract-document-recipients
+    quote={quote}
+    is-expired={isExpired}
+  ></c-gc-_-c-v-a-_-contract-document-recipients>
+
+  <div class="slds-p-vertical_x-small">
+    <!--Card for Asset Details-->
+    <lightning-card>
+      <div
+        class="slds-grid _small slds-m-left--x-large slds-m-top--xx-small accordion-header"
+      >
+        <div class="slds-m-left--medium">
+          <b>{labels.GC_CVA_Address_Details_Button}</b>
+        </div>
+      </div>
+      <div class="slds-form-element edit-icon">
+        <template if:false={isExpired}>
+          <lightning-button-icon
+            icon-name="utility:edit"
+            variant="bare"
+            alternative-text={labels.GC_CVA_Edit}
+            class="slds-m-right_small slds-float_right"
+            title={labels.GC_CVA_Edit}
+            onclick={editAddressDetails}
+          >
+          </lightning-button-icon>
+        </template>
+      </div>
+
+      <lightning-accordion
+        allow-multiple-sections-open
+        active-section-name={activeSections}
+        onsectiontoggle={handleSectionToggle}
+        class="cva-offer-accordion block-title"
+      >
+        <lightning-accordion-section name="address_Details">
+          <div class="slds-m-left--medium slds-gutters addressdetails">
+            <div class="slds-grid _x-medium slds-p-left_small">
+              <div class="slds-col slds-size_1-of-3">
+                <b>{labels.GC_CVA_Ship_To_Address}</b>
+                <div>
+                  <template if:true={showShippingAddress}>
+                    <p>{shipToAddress_street1}</p>
+                    <p>{shipToAddress_street2}</p>
+                    <p>
+                      {shipToAddress_city} {shipToAddress_state}
+                      {shipToAddress_postalCode}
+                    </p>
+                  </template>
+                  <template if:false={showShippingAddress}>
+                    <p>
+                      <a onclick={handleAddressHyperlink}
+                        >{labels.GC_CVA_Required_Msg}</a
+                      >
+                    </p>
+                  </template>
+                </div>
+              </div>
+              <div class="slds-col slds-size_1-of-3">
+                <b>{labels.GC_CVA_Equipment_Location}</b>
+                <div>
+                  <template if:true={showEquipmentAddress}>
+                    <p>{equipmentAddress_street1}</p>
+                    <p>{equipmentAddress_street2}</p>
+                    <p>
+                      {equipmentAddress_city} {equipmentAddress_state}
+                      {equipmentAddress_postalCode}
+                    </p>
+                  </template>
+                  <template if:false={showEquipmentAddress}>
+                    <p>
+                      <a onclick={handleAddressHyperlink}
+                        >{labels.GC_CVA_Required_Msg}</a
+                      >
+                    </p>
+                  </template>
+                </div>
+              </div>
+              <div class="slds-col slds-size_1-of-3">
+                <b>{labels.GC_CVA_Billing_Address}</b>
+                <div>
+                  <template if:true={showBillingAddress}>
+                    <p>{billToAddress_street1}</p>
+                    <p>{billToAddress_street2}</p>
+                    <p>
+                      {billToAddress_city} {billToAddress_state}
+                      {billToAddress_postalCode}
+                    </p>
+                  </template>
+                  <template if:false={showBillingAddress}>
+                    <p>
+                      <a onclick={handleAddressHyperlink}
+                        >{labels.GC_CVA_Required_Msg}</a
+                      >
+                    </p>
+                  </template>
+                </div>
+              </div>
+            </div>
+          </div>
+        </lightning-accordion-section>
+      </lightning-accordion>
+    </lightning-card>
+  </div>
+  <div class="slds-p-vertical_x-small">
+    <lightning-card>
+      <div class="scrolling-container">
+        <div
+          class="slds-grid _small slds-m-left--x-large slds-m-top--xx-small accordion-header"
+        >
+          <div class="slds-m-left--medium">
+            <b>{labels.GC_CVA_CVA_Details}</b>
+          </div>
+        </div>
+        <lightning-accordion
+          allow-multiple-sections-open
+          active-section-name={activeSections}
+          onsectiontoggle={handleSectionToggle}
+          class="cva-offer-accordion block-title"
+        >
+          <lightning-accordion-section name="cva_Details">
+            <!-- CVA Details table - Desktop view -->
+            <div class="offers-table big-screen">
+              <div class="slds-grid slds-wrap table-header addressdetails">
+                <div class="slds-col slds-size_12-of-12"><span> </span></div>
+                <div class="slds-col slds-size_1-of-12 model">
+                  {labels.GC_CVA_Model}
+                </div>
+                <div class="slds-col slds-size_1-of-12 serial">
+                  {labels.GC_CVA_Serial_Number}
+                </div>
+                <div class="slds-col slds-size_1-of-12 description">
+                  {labels.GC_CVA_Description}
+                </div>
+                <div class="slds-col slds-size_1-of-12 cva-cost">
+                  {labels.GC_CVA_CVA_Cost}
+                </div>
+                <div class="slds-col slds-size_1-of-12 discount-cost">
+                  {labels.GC_CVA_Discounted_Cost}
+                </div>
+                <div class="slds-col slds-size_1-of-12 tax">
+                  {labels.GC_CVA_Tax}
+                </div>
+                <div class="slds-col slds-size_1-of-12 net-cost">
+                  {labels.GC_CVA_Net_Cost}
+                </div>
+                <div if:true={isInternal} class="slds-col slds-size_1-of-12">
+                  {labels.GC_CVA_FilterDiscount}
+                </div>
+                <div class="slds-col slds-size_1-of-12 edit"></div>
+              </div>
+              <template for:each={cvaProducts} for:item="cvaProduct">
+                <template for:each={cvaProduct.cvaOffers} for:item="offer">
+                  <div
+                    key={cvaProduct.des}
+                    class="slds-grid slds-wrap table-row addressdetails"
+                  >
+                    <div class="slds-col slds-size_1-of-12 model">
+                      {cvaProduct.modelNumber}
+                    </div>
+                    <div class="slds-col slds-size_1-of-12 serial">
+                      {cvaProduct.serialNumber}
+                    </div>
+                    <div class="slds-col slds-size_1-of-12 description">
+                      {offer.description}
+                    </div>
+                    <div class="slds-col slds-size_1-of-12 cva-cost">
+                      <lightning-formatted-number
+                        value={offer.totalPrice}
+                        format-style="currency"
+                        currency-code={cvaProduct.CurrencyIsoCode}
+                      ></lightning-formatted-number>
+                    </div>
+                    <div class="slds-col slds-size_1-of-12 discount-cost">
+                      <lightning-formatted-number
+                        value={offer.customerPrice}
+                        format-style="currency"
+                        currency-code={cvaProduct.CurrencyIsoCode}
+                      ></lightning-formatted-number>
+                    </div>
+                    <div class="slds-col slds-size_1-of-12 tax">
+                      <lightning-formatted-number
+                        value={offer.customerSalesTax}
+                        format-style="currency"
+                        currency-code={cvaProduct.CurrencyIsoCode}
+                      ></lightning-formatted-number>
+                    </div>
+                    <div class="slds-col slds-size_1-of-12 net-cost">
+                      <lightning-formatted-number
+                        value={offer.netCost}
+                        format-style="currency"
+                        currency-code={cvaProduct.CurrencyIsoCode}
+                      ></lightning-formatted-number>
+                    </div>
+                    <div if:true={isInternal} class="slds-col slds-size_1-of-12">
+                      <lightning-formatted-number
+                        value={offer.filterDiscount}
+                        format-style="currency"
+                        currency-code={cvaProduct.CurrencyIsoCode}
+                      ></lightning-formatted-number>
+                    </div>
+                    
+                    <div class="slds-col slds-size_1-of-12 edit">
+                      <div class="slds-form-element">
+                        <template if:false={isExpired}>
+                          <lightning-button-icon
+                            icon-name="utility:edit"
+                            variant="bare"
+                            alternative-text={labels.GC_CVA_Edit}
+                            class="slds-m-right_small slds-float_right"
+                            title={labels.GC_CVA_Edit}
+                            onclick={editAssetDetails}
+                          >
+                          </lightning-button-icon>
+                        </template>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+              </template>
+              <div class="slds-grid slds-wrap table-row-totals addressdetails">
+                <div
+                  class="slds-col slds-size_10-of-12 slds-text-align_right slds-p-right_small"
+                >
+                  <h3 class="cva-details-total">{labels.GC_CVA_Net_Total}</h3>
+                </div>
+                <div class="slds-col slds-size_2-of-12 slds-p-left_xx-small">
+                  <h3 class="cva-details-total">
+                    <lightning-formatted-number
+                      value={sumtotalnetCost}
+                      format-style="currency"
+                      currency-code={cvaProducts.CurrencyIsoCode}
+                    ></lightning-formatted-number>
+                  </h3>
+                </div>
+              </div>
+            </div>
+            <!-- CVA Details table - Mobile view -->
+            <div class="scrolling-enabled small-screen">
+              <div class="offers-table">
+                <div
+                  class="slds-grid slds-gutters slds-wrap table-header addressdetails"
+                >
+                  <div class="slds-col slds-size_12-of-12"><span> </span></div>
+                  <div class="slds-col slds-size_1-of-12 model">
+                    {labels.GC_CVA_Model}
+                  </div>
+                  <div class="slds-col slds-size_2-of-12 serial">
+                    {labels.GC_CVA_Serial_Number}
+                  </div>
+                  <div class="slds-col slds-size_3-of-12 description">
+                    {labels.GC_CVA_Description}
+                  </div>
+                  <div class="slds-col slds-size_1-of-12 cva-cost">
+                    {labels.GC_CVA_CVA_Cost}
+                  </div>
+                  <div class="slds-col slds-size_1-of-12 discount-cost">
+                    {labels.GC_CVA_Discounted_Cost_Mobile}
+                  </div>
+                  <div class="slds-col slds-size_1-of-12 tax">
+                    {labels.GC_CVA_Tax}
+                  </div>
+                  <div class="slds-col slds-size_1-of-12 net-cost">
+                    {labels.GC_CVA_Net_Cost}
+                  </div>
+                  <div if:true={isInternal} class="slds-col slds-size_1-of-12 ">
+                    {labels.GC_CVA_FilterDiscount}
+                  </div>
+                  <div class="slds-col slds-size_1-of-12 edit"></div>
+                </div>
+                <template for:each={cvaProducts} for:item="cvaProduct">
+                  <template for:each={cvaProduct.cvaOffers} for:item="offer">
+                    <div
+                      key={cvaProduct.des}
+                      class="slds-grid slds-gutters slds-wrap table-row addressdetails"
+                    >
+                      <div class="slds-col slds-size_1-of-12 model">
+                        {cvaProduct.modelNumber}
+                      </div>
+                      <div class="slds-col slds-size_2-of-12 serial">
+                        {cvaProduct.serialNumber}
+                      </div>
+                      <div class="slds-col slds-size_3-of-12 description">
+                        {offer.description}
+                      </div>
+                      <div class="slds-col slds-size_1-of-12 cva-cost">
+                        <lightning-formatted-number
+                          value={offer.totalPrice}
+                          format-style="currency"
+                          currency-code={cvaProduct.CurrencyIsoCode}
+                        ></lightning-formatted-number>
+                      </div>
+                      <div class="slds-col slds-size_1-of-12 discount-cost">
+                        <lightning-formatted-number
+                          value={offer.customerPrice}
+                          format-style="currency"
+                          currency-code={cvaProduct.CurrencyIsoCode}
+                        ></lightning-formatted-number>
+                      </div>
+                      <div class="slds-col slds-size_1-of-12 tax">
+                        <lightning-formatted-number
+                          value={offer.customerSalesTax}
+                          format-style="currency"
+                          currency-code={cvaProduct.CurrencyIsoCode}
+                        ></lightning-formatted-number>
+                      </div>
+                      <div class="slds-col slds-size_1-of-12 net-cost">
+                        <lightning-formatted-number
+                          value={offer.netCost}
+                          format-style="currency"
+                          currency-code={cvaProduct.CurrencyIsoCode}
+                        ></lightning-formatted-number>
+                      </div>
+                      <div if:true={isInternal} class="slds-col slds-size_1-of-12">
+                        <lightning-formatted-number
+                          value={offer.filterDiscount}
+                          format-style="currency"
+                          currency-code={cvaProduct.CurrencyIsoCode}
+                        ></lightning-formatted-number>
+                      </div>
+                      <div class="slds-col slds-size_1-of-12 edit">
+                        <div class="slds-form-element">
+                          <template if:false={isExpired}>
+                            <lightning-button-icon
+                              icon-name="utility:edit"
+                              variant="bare"
+                              alternative-text={labels.GC_CVA_Edit}
+                              class="slds-m-right_small slds-float_right"
+                              title={labels.GC_CVA_Edit}
+                              onclick={editAssetDetails}
+                            >
+                            </lightning-button-icon>
+                          </template>
+                        </div>
+                      </div>
+                    </div>
+                  </template>
+                </template>
+              </div>
+            </div>
+            <div
+              class="slds-grid slds-gutters table-row-totals mobile-row-totals addressdetails small-screen"
+            >
+              <div class="slds-col slds-size_12-of-12 slds-text-align_right">
+                <h3 class="cva-details-total">
+                  <span class="slds-p-right_small"
+                    >{labels.GC_CVA_Net_Total}</span
+                  >
+                  <lightning-formatted-number
+                    value={sumtotalnetCost}
+                    format-style="currency"
+                    currency-code={cvaProducts.CurrencyIsoCode}
+                  ></lightning-formatted-number>
+                </h3>
+              </div>
+            </div>
+          </lightning-accordion-section>
+        </lightning-accordion>
+      </div>
+    </lightning-card>
+  </div>
+
+ 
+  <br />
+  <div class="slds-p-vertical_x-small slds-p-left_xx-small">
+    <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+      <h3 class="documentprocessing">
+        <span class="slds-p-right_small">{labels.GC_CVA_View_Contract} </span>
+      </h3>
+      <div class="slds-col slds-p-bottom_xx-large slds-p-top_medium ">
+        <lightning-button class="black-button slds-float_left"
+         variant="brand" label={labels.GC_CVA_Generate_Documents} disabled={disableBtn}
+          onclick={handleGenerateContract}></lightning-button>
+      </div>
+      <br />
+      <h3 class="documentprocessing">
+        <span class="slds-p-right_small">{labels.GC_CVA_Customer_Signature}</span>
+      </h3>
+      <div class="sub-body2">
+        <div class="radioGroupClass">
+          <lightning-input type="radio" name="radioGroup" value="docusign" onchange={handleChange} class="radiocss" 
+            label={labels.GC_CVA_Send_Via_Docusign} disabled={isFinishOptionDisabled}>
+          </lightning-input>
+          <lightning-input type="radio" name="radioGroup" value="upload" onchange={handleChange} class="radiocss"
+            label={labels.GC_CVA_Upload} disabled={isFinishOptionDisabledUpload}>
+          </lightning-input>        
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!--Footer Button -->
+  <div class="slds-p-vertical_x-medium">
+    <div class="slds-float_left slds-p-left_xx-small">
+      <lightning-button class="return-result-button" variant="brand-outline" label={labels.GC_CVA_Previous} 
+      onclick={handlePrevious} disabled={isExpired}></lightning-button>
+    </div>
+    <div class="slds-float_right slds-p-right_xx-small">
+      <lightning-button class="document-button" variant="brand" label={labels.GC_CVA_Finish} 
+      disabled={isFinishDisabled} onclick={handleFinish}></lightning-button>
+    </div>
+    
+  </div>
+  
+  <c-gc-_-c-v-a-_-popup-blocked link-href={vfURL} link-text={labels.GC_CVA_PopupBlockedContractDocsLink} body-text={labels.GC_CVA_PopupBlockedContractDocsBody} show-popup-blocked={showPopupBlocked} onhide={hidePopupBlocked}></c-gc-_-c-v-a-_-popup-blocked>
+  <c-gc-_-c-v-a-_-fileupload show-popup-blocked=true onsaveexitfunc={handleFileUploadDone} record-id={opprecId}></c-gc-_-c-v-a-_-fileupload>
+  <!-- Model to Select Customer Documents -->
+  <template if:true={showModel}>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+        <!-- modal header start -->
+        <header class="slds-modal__header">
+          <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse custom-close-button" title={labels.GC_CVA_Close} onclick={hideModalBox}>
+            <lightning-icon icon-name="utility:close" alternative-text={labels.GC_CVA_Close} variant="inverse" size="small"></lightning-icon>
+            <span class="slds-assistive-text">Close</span>
+          </button>
+          <h3 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Choose Documents</h3>
+        </header>
+        <!-- modal body start -->
+        <div class="slds-modal__content slds-p-around_medium myTable slds-p-left_xx-large" style="padding-left : 35px;" id="modal-content-id-1">
+          <p>Select the documents you wish to include in the customer's doc package, then click 'Next'.</p>
+          <br />
+          <template if:true={showtabel}>
+            <div style="width: 70%;height:60% !important ;padding-left : 30px;">
+              <table class="slds-table slds-table_cell-buffer  ">
+                <thead class="slds-border_bottom">
+                  <tr class="slds-line-height_reset">
+                    <th class="" scope="col" style="width:3.25rem">
+                      <div class="slds-truncate">
+                        <div class=" slds-float_left " title={labels.GC_CVA_Select}>
+                          <b style="color: black;">Select</b>
+                        </div>
+                      </div>
+                    </th>
+                    <th class="" scope="col" style="padding-left : 10px;">
+                      <div class="slds-truncate " title={labels.GC_CVA_Name}>
+                        <b style="color: black;">Name</b>
+                      </div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="slds-p-top_medium">
+                  <template for:each={records} for:item="doc">
+                    <template if:false={doc.required}>
+                    <tr key={doc.id} class="slds-p-around_none slds-hint-parent ">
+                      <th scope="col" class="slds-align_absolute-center" style="margin-bottom: 0px !important;">
+                        <!-- slds-p-top_medium slds-p-left_x-large -->
+                        <lightning-input style="margin-bottom: 0px !important;" class="slds-align_absolute-center" onchange={onRowSelection} type="checkbox" checked={doc.selected} value={doc.index} name={doc.index} data-id="checkbox"></lightning-input>
+                      </th>
+                      <th scope="col" style="padding-left : 10px;">
+                        <div style="color: black;">{doc.label}</div>
+                      </th>
+                    </tr>
+                    </template>
+                  </template>
+                </tbody>
+              </table>
+              <br/>
+              <b style="color: black;">Required Documents</b>
+               <table class="slds-table slds-table_cell-buffer  ">
+                <thead class="slds-border_bottom">
+                  <tr class="slds-line-height_reset">
+                    <th class="" scope="col" style="width:3.25rem">
+                      <div class="slds-truncate">
+                        <div class=" slds-float_left " title="Required Documents">
+                          
+                        </div>
+                      </div>
+                    </th>
+                    <th class="" scope="col" style="padding-left : 10px;">
+                      <div class="slds-truncate " title={labels.GC_CVA_Name}>
+                        <b style="color: black;"></b>
+                      </div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="slds-p-top_medium">
+                  <template for:each={records} for:item="doc">
+                    <template if:true={doc.required}>
+                    <tr key={doc.id} class="slds-p-around_none slds-hint-parent ">
+                      <th scope="col" class="slds-align_absolute-center" style="margin-bottom: 0px !important;">
+                        <!-- slds-p-top_medium slds-p-left_x-large
+                        <lightning-input style="margin-bottom: 0px !important;" class="slds-align_absolute-center" onchange={onRowSelection} type="checkbox" checked={doc.selected} value={doc.index} name={doc.index} data-id="checkbox"></lightning-input>
+                    -->   </th>
+                      <th scope="col" style="padding-left : 10px;">
+                        <div style="color: black;">{doc.label}</div>
+                      </th>
+                    </tr>
+                    </template>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </template>
+        </div>
+        <!-- modal footer start-->
+        <footer class="slds-modal__footer">
+          <div class="slds-grid  slds-grid_align-end slds-wrap ">
+            <div class="slds-col slds-p-around_x-small">
+              <lightning-button class="black-button document-button" variant="brand" label="Cancel" onclick={hideModalBox}></lightning-button>
+            </div>
+            <div class="slds-col slds-p-around_x-small">
+              <lightning-button variant="brand" label="Next" class="next-button document-button" onclick={handleNextButton}></lightning-button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+  <!-- modal end -->
+</template>

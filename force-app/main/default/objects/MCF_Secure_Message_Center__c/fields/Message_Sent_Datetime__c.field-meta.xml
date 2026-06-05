@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Message_Sent_Datetime__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF( ROUND((NOW()- Date_and_Time_Sent_to_Inbox__c  ) * 24 * 60,0) &lt; 60 ,  $Label.GC_Min_Before + &apos; &apos; + TEXT(ROUND((NOW()- Date_and_Time_Sent_to_Inbox__c ) * 24 * 60,0)) + &apos; &apos;+ $Label.GC_Min_Ago ,
+	IF ( ROUND((NOW()- Date_and_Time_Sent_to_Inbox__c ) * 24 ,0) &lt; 24 ,  $Label.GC_Hour_Before  + &apos; &apos; + TEXT(ROUND((NOW()- Date_and_Time_Sent_to_Inbox__c ) * 24 ,0)) + &apos; &apos;+ $Label.GC_Hour_Ago  ,
+		IF( ROUND(NOW()- Date_and_Time_Sent_to_Inbox__c ,0 ) &lt; 7  , 
+			CASE( WEEKDAY(DATEVALUE(Date_and_Time_Sent_to_Inbox__c )) ,
+				1,    $Label.GC_Sunday  ,
+				2,   $Label.GC_Monday  ,
+				3,   $Label.GC_Tuesday  , 
+				4,   $Label.GC_Wednesday  , 
+				5,   $Label.GC_Thursday  , 
+				6,   $Label.GC_Friday  ,
+				7,   $Label.GC_Saturday  ,
+				 $Label.GC_None 
+			),  
+			IF(DAY(DATEVALUE(Date_and_Time_Sent_to_Inbox__c )) &lt; 10 ,&apos;0&apos;+TEXT(DAY(DATEVALUE(Date_and_Time_Sent_to_Inbox__c ))), 
+			TEXT(DAY(DATEVALUE(Date_and_Time_Sent_to_Inbox__c )))  ) +&apos; &apos;+ 
+			CASE(MONTH(DATEVALUE(Date_and_Time_Sent_to_Inbox__c )),
+				1,  $Label.GC_January  ,
+				2,  $Label.GC_February ,
+				3,  $Label.GC_March , 
+				4,  $Label.GC_April , 
+				5,  $Label.GC_May , 
+				6,  $Label.GC_June ,
+				7,  $Label.GC_July ,
+				8,  $Label.GC_August ,
+				9,  $Label.GC_September ,
+				10, $Label.GC_October ,
+				11,  $Label.GC_November ,
+				12,  $Label.GC_December ,
+				 $Label.GC_None 
+			)  
+		) 
+	)
+)</formula>
+    <label>Message Sent Datetime</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

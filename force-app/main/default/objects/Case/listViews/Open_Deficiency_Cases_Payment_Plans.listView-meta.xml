@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Open_Deficiency_Cases_Payment_Plans</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>Summary__c</columns>
+    <columns>Promise_To_Pay_Date__c</columns>
+    <columns>Call_Back_Date__c</columns>
+    <columns>RM_Transaction_Decision_Type__c</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>Sub_Type__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>notEqual</operation>
+        <value>Closed - First Call,Closed,Cancelled</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Deficiency Collection</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>Australia,New Zealand</value>
+    </filters>
+    <filters>
+        <field>Sub_Type__c</field>
+        <operation>equals</operation>
+        <value>Payment Plan,Payment Plan - INHOUSE,Payment Plan - OCA</value>
+    </filters>
+    <label>Open Deficiency Cases - Payment Plans</label>
+</ListView>

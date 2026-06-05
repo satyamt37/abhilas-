@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>US_Pre_Approved_Formula__c</fullName>
+    <formula>IF(
+	AND(
+		IF(
+			AND(
+				Account__r.Account_Ship_To_Country__c = &apos;US&apos;,
+				Account__r.Legal_Action_Case_Open__c = FALSE, 
+				Account__r.Legal_Flag__c = FALSE,
+				Account__r.SHARING_CMF__c = FALSE,
+				Account__r.SHARING_CPF__c = FALSE 
+			), TRUE, FALSE 
+		),
+		IF(
+			ISBLANK(Actual_Expired_Termination_Date__c), 
+			IF(
+				Termination_Date__c - 90 &lt; TODAY(), TRUE, FALSE 
+			), 
+			IF(
+				(OR((Actual_Expired_Termination_Date__c - 90) &lt; TODAY(), Termination_Date__c &gt; (TODAY()- 60) ) ), TRUE, FALSE 
+			) 
+		),	
+		IF(
+			AND(
+				((Account__r.Total_Contracts_Financed__c * 5) &gt;= Account__r.Account_PD_Aging_31_60__c), 
+				((Account__r.Total_Contracts_Financed__c * 1) &gt;= Account__r.Account_PD_Aging_61_90__c), 
+				( Account__r.Account_PD_Aging_91_120__c == 0 ),
+				( Account__r.Account_PD_Aging_121__c == 0 )
+			), TRUE, FALSE 
+		), 
+
+		IF(
+			(Gross_Equipment_Cost__c - MOD(Gross_Equipment_Cost__c, 25000) + IF(Gross_Equipment_Cost__c &lt; 0, 0, 25000)) 
+			&lt;= ( 350000 - ( Account__r.Total_Net_Investment__c - Net_Investment__c)), TRUE, FALSE
+		) 
+
+	), 
+	(Gross_Equipment_Cost__c - MOD(Gross_Equipment_Cost__c, 25000) + IF(Gross_Equipment_Cost__c &lt; 0, 0, 25000)), 0 
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>US Pre-Approved Formula</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

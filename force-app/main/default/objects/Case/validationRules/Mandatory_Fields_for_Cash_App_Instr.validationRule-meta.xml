@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mandatory_Fields_for_Cash_App_Instr</fullName>
+    <active>false</active>
+    <description>Fields Sub type , Sub Type 1 and Due Date to be mandatory for Type Cash App Instruction.</description>
+    <errorConditionFormula>AND(
+  Enforce_Validation_Rules__c,
+  ISPICKVAL( Type, &apos;Cash Apps Instructions&apos;),
+  OR( 
+    ISPICKVAL(Sub_Type__c, &apos;&apos;),
+    ISNULL(Date_Due__c),
+    AND(
+      NOT(ISPICKVAL(Sub_Type__c, &apos;Check Posting Instructions&apos;)),
+      NOT(ISPICKVAL(Sub_Type__c, &apos;Wires&apos;)),
+      NOT(ISPICKVAL(Sub_Type__c, &apos;Direct Debit - Comm Acct&apos;)),
+      ISPICKVAL(Sub_Type_1__c, &apos;&apos;)
+    )
+  )
+)</errorConditionFormula>
+    <errorMessage>Sub Type, Sub Type 1 and Due Date Fields are mandatory for Type Cash App Instructions</errorMessage>
+</ValidationRule>

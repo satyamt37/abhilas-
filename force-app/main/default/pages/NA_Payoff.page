@@ -1,0 +1,201 @@
+<apex:page Controller="NA_PayoffController" docType="html-5.0">
+
+
+    <apex:outputPanel id="disclaimerBlock" >
+        <apex:pageMessages />
+    </apex:outputPanel>
+    <apex:form >
+    <br/>
+       <apex:pageBlock title="Payoff Letters" rendered="{!!isValidSource}">
+            <apex:pageBlockButtons >
+                <apex:commandButton value="Back" action="{!GoToContract}" />
+            </apex:pageBlockButtons>
+            {!$Label.Payoff_Not_Available}
+        </apex:pageBlock>
+        <apex:pageBlock title="Payoff Letters" rendered="{!isValidSource}">
+            <apex:pageBlockButtons >
+                <apex:commandButton value="{!$Label.generate_letter}" title="" action="{!generateLetter}" ></apex:commandButton>
+                <apex:commandButton value="Back" action="{!GoToContract}" />
+                <apex:commandbutton value="Continue" action="{!toredirect}" rendered="{!recButton}"/>
+        
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection title="" columns="1" showHeader="False">
+                <apex:pageBlockSectionItem >
+                    <apex:outputPanel id="inputPanel">              
+                        <apex:outputpanel >                         
+                            <apex:pageBlockSection title="" columns="1" showHeader="false">
+                                <apex:pageBlockSectionItem >
+                                    <apex:outputLabel value="Select Letter"/>
+                                    <apex:selectList value="{!selectedLetterType}" size="1">
+                                        <apex:actionSupport event="onchange" action="{!selectLetter}" rerender="detailPanel, disclaimerBlock, inputPanel" />
+                                        <apex:selectOptions value="{!LetterType}" />
+                                    </apex:selectList>
+                                </apex:pageBlockSectionItem>
+                                <apex:pageBlockSectionItem >
+                                    <apex:outputLabel value="Payoff Reason"/>
+                                    <apex:selectList value="{!payoffReason}" multiselect="false" size="1">
+                                        <apex:selectOptions value="{!ReasonList}"/>
+                                    </apex:selectList>
+                                </apex:pageBlockSectionItem>
+                                <apex:pageBlockSectionItem >
+                                    <apex:outputLabel value="Goodthrough Date"/>
+                                    <apex:inputField value="{!payoffDate.Date__c}"/>
+                                </apex:pageBlockSectionItem>
+                            </apex:pageBlockSection>
+                        </apex:outputpanel>
+                        
+                        <apex:pageBlockSection id="partialFields" columns="1" rendered="{!IsMedLetter}"> <!-- MED Changes -->
+                            <apex:pageBlockSectionItem >
+                                <apex:outputLabel value="Late Charges"/>
+                                <apex:inputfield value="{!payoffDate.Total_Past_Due__c}"/>
+   
+                            </apex:pageBlockSectionItem>
+                            <apex:pageBlockSectionItem >
+                                <apex:outputLabel value="Processing Fee"/>
+                                <apex:inputfield value="{!payoffDate.Total_Past_Due_Unpaid__c}"/>
+                            </apex:pageBlockSectionItem>
+                        </apex:pageBlockSection>
+                        <apex:pageBlockSection id="beFields" columns="1" rendered="{!IsBeLetter}"> <!-- BE Letter Pro Forma Changes -->
+                           <!-- <apex:pageBlockSectionItem >
+                                <apex:outputLabel value="Late Charges"/>
+                                <apex:inputfield value="{!payoffDate.Total_Past_Due__c}"/>
+                            </apex:pageBlockSectionItem>
+                            <apex:pageBlockSectionItem >
+                                <apex:outputLabel value="Processing Fee"/>
+                                <apex:inputfield value="{!payoffDate.Total_Past_Due_Unpaid__c}"/>
+                            </apex:pageBlockSectionItem> -->
+                            <apex:pageBlockSectionItem >
+                                <apex:outputLabel value="Discount"/>
+                                <apex:inputfield value="{!payoffDate.Discount__c}"/>
+                            </apex:pageBlockSectionItem>
+                            <apex:pageBlockSectionItem >
+                                <apex:outputLabel value="Termination Penalty"/>
+                                <apex:inputfield value="{!payoffDate.Termination_Penalty__c}"/>
+                            </apex:pageBlockSectionItem>
+                        </apex:pageBlockSection>
+                        
+                        <apex:pageBlockSection id="italianPayoffFields" columns="1" rendered="{!ItalianPayoffLetter}"> <!-- MED Italian PayOff Changes -->
+                            <apex:pageBlockSectionItem >
+                                <apex:outputLabel value="Date Buyout is Requested"/>
+                                <apex:inputfield value="{!payoffDate.Date_Buyout_is_Requested__c}"/>
+                            </apex:pageBlockSectionItem>
+                            <apex:pageBlockSectionItem >
+                                <apex:outputLabel value="Installment Fee Amount"/>
+                                <apex:inputfield value="{!payoffDate.Installment_Fee_Amount__c}"/>
+                            </apex:pageBlockSectionItem>
+                            <apex:pageBlockSectionItem >
+                                <apex:outputLabel value="Insurance Fee Amount"/>
+                                <apex:inputfield value="{!payoffDate.Insurance_Fee_Amount__c}"/>
+                            </apex:pageBlockSectionItem>
+                        </apex:pageBlockSection>
+                        <apex:pageBlockSection id="BillableFields" columns="1" rendered="{!IsBillableDate}"> <!-- MED Changes -->
+                            <apex:pageBlockSectionItem >
+                                <apex:outputLabel value="Billable Date"/>
+                                <apex:inputfield value="{!payoffDate.Billable_Date__c}"/>
+                            </apex:pageBlockSectionItem>
+                        </apex:pageBlockSection> 
+                        <apex:pageBlockSection id="assetlst"  title="Related Active Assets" rendered="{!ContainsAsset}"> 
+                            <apex:pageBlockSectionItem >
+                                <apex:outputpanel id="aList">
+                                    <apex:pageBlockTable value="{!AssetList}" var="a" rendered="true" id="assetTable">
+                                        <apex:column id="chkbox">
+                                            <apex:facet name="header"> <apex:inputCheckbox id="chkAll" value="{!selectAllAsset}" onclick="checkAllAsset(this)"/></apex:facet>
+                                            <!--    <input type="checkbox" name="sel" value="{!a.selected}">{!a.selected} </input>  -->
+                                            <apex:inputCheckbox id="checkasset" value="{!a.selected}" />
+                                        </apex:column>
+                                        
+                                        <apex:column >
+                                            <apex:outputLink value="/{!a.asset.Id}" target="_Blank">{!a.asset.Name}</apex:outputLink>
+                                            <apex:facet name="header">                  
+                                                <apex:commandLink value="Asset Number {!IF(sortExp=='AssetName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                    <apex:param value="AssetName" name="srtColumn" />
+                                                    <apex:param value="{!IF(sortExp=='AssetName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                </apex:commandLink>
+                                            </apex:facet>
+                                        </apex:column>
+                                        
+                                        <apex:column headerValue="Asset Type" value="{!a.asset.Equipment_Type__c}">
+                                            <apex:facet name="header">
+                                                <apex:commandLink value="Asset Type {!IF(sortExp=='AssetType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                    <apex:param value="AssetType" name="srtColumn" />
+                                                    <apex:param value="{!IF(sortExp=='AssetType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                </apex:commandLink>
+                                            </apex:facet>
+                                        </apex:column>
+                                        
+                                        <apex:column headerValue="Serial Number" value="{!a.asset.SerialNumber__c}">
+                                            <apex:facet name="header">
+                                                <apex:commandLink value="Serial Number {!IF(sortExp=='SerialNumber', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                    <apex:param value="SerialNumber" name="srtColumn" />
+                                                    <apex:param value="{!IF(sortExp=='SerialNumber',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                </apex:commandLink>
+                                            </apex:facet>
+                                        </apex:column>
+                                        
+                                        <apex:column value="{!a.asset.Model__c}">
+                                            <apex:facet name="header">
+                                                <apex:commandLink value="Asset Model {!IF(sortExp=='AssetModel', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                    <apex:param value="AssetModel" name="srtColumn" />
+                                                    <apex:param value="{!IF(sortExp=='AssetModel',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                </apex:commandLink>
+                                            </apex:facet>
+                                        </apex:column>
+                                        
+                                        
+                                        <apex:column value="{!a.asset.Disposition_Date__c}">
+                                            <apex:facet name="header">
+                                                <apex:commandLink value="Disposition date {!IF(sortExp=='Dispositiondate', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                    <apex:param value="Dispositiondate" name="srtColumn" />
+                                                    <apex:param value="{!IF(sortExp=='Dispositiondate',IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                </apex:commandLink>
+                                            </apex:facet>
+                                        </apex:column>
+                                        
+                                        <apex:column value="{!a.asset.Inventory_Date__c}">
+                                            <apex:facet name="header">
+                                                <apex:commandLink value="Inventory date {!IF(sortExp=='Inventorydate', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortAssetByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                                    <apex:param value="Inventorydate" name="srtColumn" />
+                                                    <apex:param value="{!IF(sortExp=='Inventorydate',IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                                </apex:commandLink>
+                                            </apex:facet>
+                                        </apex:column>
+                                        
+                                        <apex:facet name="footer">
+                                            <apex:panelGrid columns="5" rendered="{!(TotalPagesAsset > 0)}">Showing Page # {!PageNumberAsset} of {!TotalPagesAsset}
+                                                <apex:commandButton action="{!BeginningAsset}" title="Beginning" value="<<" disabled="{!disablePreviousAsset}" reRender="assetTable" status="loadstatus"/> 
+                                                <apex:commandButton action="{!PreviousAsset}" title="Previous" value="<" disabled="{!disablePreviousAsset}" reRender="assetTable" status="loadstatus"/>                
+                                                <apex:commandButton action="{!NextAsset}" title="Next" value=">" disabled="{!disableNextAsset}" reRender="assetTable" status="loadstatus"/>        
+                                                <apex:commandButton action="{!EndAsset}" title="End" value=">>" disabled="{!disableNextAsset}" reRender="assetTable" status="loadstatus"/>
+                                            </apex:panelGrid>
+                                        </apex:facet>
+                                    </apex:pageBlockTable>
+                                    <apex:actionStatus id="loadstatus" startText="Loading list, Please Wait..." />            
+                                </apex:outputpanel>
+                            </apex:pageBlockSectionItem>  
+                        </apex:pageBlockSection>
+                        
+                        <apex:outputpanel id="detailPanel" rendered="{!ContainsLetterList}">
+                            <apex:pageBlockSection title="" columns="1" showHeader="false">
+                                <apex:outputPanel >&nbsp;</apex:outputPanel>
+                            </apex:pageBlockSection>
+                            <apex:pageBlockSection title="" columns="1" showHeader="false" >
+                                <apex:pageBlockTable value="{!LetterList}" var="ll">
+                                    <apex:column headerValue="{!$Label.letter_type}">
+                                        <apex:outputLink value="javascript:void(0);" 
+                                            onClick="JavaScript:window.open('{!ll.link}','Letter','width=800,height=750,left=150,top=200,toolbar=0,status=1,');">{!ll.letter.Letter_Type__c}
+                                        </apex:outputLink>
+                                    </apex:column>       
+                                    <apex:column headerValue="{!$Label.letter_date}">            
+                                        <apex:outputField value="{!ll.letter.createddate}"></apex:outputField>            
+                                    </apex:column>
+                                </apex:pageBlockTable>
+                            </apex:pageBlockSection>
+                        </apex:outputpanel>
+                    </apex:outputPanel>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+
+</apex:page>

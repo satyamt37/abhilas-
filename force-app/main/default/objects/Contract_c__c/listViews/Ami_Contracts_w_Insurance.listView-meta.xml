@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ami_Contracts_w_Insurance</fullName>
+    <columns>SOURCE__c</columns>
+    <columns>NAME</columns>
+    <columns>Total_Insurance_Due__c</columns>
+    <columns>Buyout_Description__c</columns>
+    <columns>Active_Assets__c</columns>
+    <columns>Contract_Type__c</columns>
+    <columns>Reportable_Collection_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Total_Insurance_Due__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>FCC</value>
+    </filters>
+    <label>(Ami) Contracts w/ Insurance - US</label>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+    </sharedTo>
+</ListView>

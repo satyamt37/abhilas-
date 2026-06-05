@@ -1,0 +1,49 @@
+<aura:component description="MQA_FinalQuote" controller="TA_MQA_QuotesController" implements="forceCommunity:availableForAllPageTypes,force:hasRecordId" access="global">
+    <aura:attribute name="recordId" type="String" />
+
+    <aura:attribute name="opportunity" type="Opportunity" access="private"/>
+    <aura:attribute name="selectedPricingQuoteId" type="String" access="private"/>
+    <aura:attribute name="showConfirmationModal" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="isLoading" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="pqColumns" type="List" access="private"/>
+    <aura:attribute name="pqData" type="List" default="[]" access="private"/>
+
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+    <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}" />
+
+    <force:recordData aura:id="forceRecord"
+                      recordId="{!v.recordId}"
+                      targetFields="{!v.opportunity}"
+                      fields="Id, Name, CurrencyIsoCode"
+                      mode="VIEW" 
+                      recordUpdated="{!c.doInit}"/>
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <aura:if isTrue="{!v.isLoading}">
+        <lightning:spinner tabindex="-2" alternativeText="Loading" size="large"/>
+    </aura:if>
+
+    <div>
+        <h1>
+            {! $Label.c.MQA_Final_Quote + ' - ' + v.opportunity.Name}
+        </h1>
+
+        <c:GC_CC_DataTableClientSide aura:id="fqTable"
+                                     tableIdentifier="fqTable"
+                                     keyField="Id"
+                                     ShowSearch="true"
+                                     ShowPagination="false"
+                                     ShowTitle="false"
+                                     pagesize="10"
+                                     Title="{!$Label.c.MQA_Final_Quote}"
+                                     Columns="{!v.pqColumns}"
+                                     Data="{!v.pqData}"
+                                     sortedBy="IST__Term__c"
+                                     sortedDirection="DESC"
+        />
+
+        <c:MQA_ConfirmationModal showModal="{!v.showConfirmationModal}" selectedFQ="{!v.selectedPricingQuoteId}" IsLoading="{!v.isLoading}"/>
+    </div>
+
+</aura:component>

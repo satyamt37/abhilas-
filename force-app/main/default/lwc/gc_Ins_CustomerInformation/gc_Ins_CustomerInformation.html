@@ -1,0 +1,190 @@
+<!--
+  @description       : Parent component for the Customer Information page of the Insurance quote
+  @author            : 
+  @group             : 
+  @last modified on  : 6-4-2024
+  @last modified by  : 
+-->
+<template>
+  <template lwc:if={isLoading} class="slds-is-relative">
+    <lightning-spinner
+      alternative-text="Loading"
+      size="medium"
+      style="z-index: 100000"
+    ></lightning-spinner>
+  </template>
+  
+  <template lwc:if={hasRequestDetails}>
+    <c-gc-_-i-n-s-_-customer-details
+      account-id={requestDetail.accountInfo.accountId}
+      selected-dealer={requestDetail.dealerId}
+      selected-dealer-name={requestDetail.dealerName}
+      policyholder-type={requestDetail.accountInfo.policyholderType}
+      policyholder-name={requestDetail.accountInfo.accountName}
+      first-name={requestDetail.contactDetails.firstName}
+      last-name={requestDetail.contactDetails.lastName}
+      doing-business-as={requestDetail.accountInfo.doingBusAs}
+      contact-id={requestDetail.contactDetails.contactId}
+      email={requestDetail.contactDetails.email}
+      phone={requestDetail.contactDetails.phone}
+      industry={requestDetail.primaryOperations}
+      ind-description={requestDetail.industryDescription}
+      business-start-yr={requestDetail.businessStartYr}
+      oncustinfoupdate={handleCustomerUpdate}
+      onaccountselected={handleAccountSelection}
+      onchange={handleOnChange}
+      oninsuranceaccountselected={handleInsProspectAccSelection}
+    ></c-gc-_-i-n-s-_-customer-details>
+    <c-gc-_-i-n-s-_-customer-address
+      ba-st-addr={requestDetail.accountInfo.billingAddress.street}
+      ba-city={requestDetail.accountInfo.billingAddress.city}
+      ba-zipcode={requestDetail.accountInfo.billingAddress.postalCode}
+      ba-state-selected-value={requestDetail.accountInfo.billingAddress.state}
+      ba-country-selected-value={requestDetail.accountInfo.billingAddress.country}
+      pa-st-addr={requestDetail.accountInfo.shipToAddress.street}
+      pa-city={requestDetail.accountInfo.shipToAddress.city}
+      pa-zipcode={requestDetail.accountInfo.shipToAddress.postalCode}
+      pa-state-selected-value={requestDetail.accountInfo.shipToAddress.state}
+      pa-country-selected-value={requestDetail.accountInfo.shipToAddress.country}
+      req-id={reqId}
+      onaddressevent={addressSelected}
+      request-detail={requestDetail}
+      lock-fields={lockAddressFields}
+      palock-fields={palockAddressFields}
+      onchange={handleOnChange}
+      is-insurance-acc-selected={isInsProspectAccSelected}
+    ></c-gc-_-i-n-s-_-customer-address>
+    <c-gc-_-i-n-s-_-customer-business-operation 
+      setjobsite={requestDetail.jobSites}
+      setjobsiteradius={requestDetail.jobSiteRadius}
+      equipmentdamage={requestDetail.sustainedDamage}
+      lendequipment={requestDetail.lendequipment}
+      safetydirector={requestDetail.safetyDirectorForeman}
+      siteforeman={requestDetail.siteForeman}
+      demo={requestDetail.demo}
+      mulch={requestDetail.mulch}
+      forestry={requestDetail.forestry}
+      nonelisted={requestDetail.noneListed}
+      loss-year={requestDetail.lossYear}
+      loss-amount={requestDetail.lossAmount}
+      loss-prevention={requestDetail.lossPrevention}
+      onboevent={handleBOSelected}
+      onchange={handleOnChange}
+    ></c-gc-_-i-n-s-_-customer-business-operation> 
+    <c-gc-_-i-n-s-_-loss-history loss-data={requestDetail.lossHistoryDetails} sustain-damage={requestDetail.sustainedDamage}></c-gc-_-i-n-s-_-loss-history>
+  </template>
+  
+  <template lwc:else>
+    <c-gc-_-i-n-s-_-customer-details
+      oncustinfoupdate={handleCustomerUpdate}
+      onaccountselected={handleAccountSelection}
+      onchange={handleOnChange}
+      oninsuranceaccountselected={handleInsProspectAccSelection}
+    ></c-gc-_-i-n-s-_-customer-details>
+    <c-gc-_-i-n-s-_-customer-address
+      onaddressevent={addressSelected}
+      onchange={handleOnChange}
+      is-insurance-acc-selected={isInsProspectAccSelected}
+    ></c-gc-_-i-n-s-_-customer-address>
+    <c-gc-_-i-n-s-_-customer-business-operation onboevent={handleBOSelected} onchange={handleOnChange}></c-gc-_-i-n-s-_-customer-business-operation>
+    <!--In Dev-->
+    <c-gc-_-i-n-s-_-loss-history></c-gc-_-i-n-s-_-loss-history>
+  </template>
+  
+  <div class="container">
+    <div class="slds-grid slds-wrap slds-m-top_medium">
+      <div lwc:if={hasError} class="slds-col slds-size_1-of-1 slds-text-align_right">
+        <p class="errorMessageDisplay">Please complete required missing fields</p>
+      </div>
+      <div class="slds-col slds-size_1-of-1 slds-text-align_right" style="padding-bottom: 20px;">
+        <lightning-button
+          label={label.saveAndExit}
+          class="custom-button slds-m-top_medium"
+          onclick={saveFunction}
+          variant="brand-outline"
+        ></lightning-button>
+        <lightning-button
+          label="Back"
+          onclick={handlePrevScreen}
+          class="custom-button slds-m-top_medium"
+          variant="neutral"
+        ></lightning-button>
+        <lightning-button
+          label="Next"
+          onclick={handleNext}
+          class="custom-button slds-m-top_medium"
+          variant="brand"
+        ></lightning-button>
+       <!-- <lightning-button
+          label="Go Next"
+          onclick={goNext}
+          class="custom-button slds-m-top_medium"
+          variant="brand"
+        ></lightning-button> -->
+      </div>
+    </div>
+  </div>
+  <!-- modal to complete needed fields before save & exiting -->
+	<template lwc:if={showSaveExitModal}>  
+    <div class="slds-modal slds-fade-in-open slds-backdrop slds-modal_small"> 
+      <div class="slds-modal__container cancel-modal">  
+        <div class="slds-modal__header">
+          <div class="slds-grid">
+            <div class="slds-col slds-size_1-of-2">
+              <h1 class="modal-header">{label.saveProgress}</h1>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+              <lightning-icon icon-name="utility:close" alternative-text="Close" title="Close" onclick={closeModal} size="small" class="slds-float_right slds-m-right_medium"></lightning-icon>
+            </div>
+          </div>
+        </div>
+        <div class="slds-modal__content slds-p-around_medium">
+          <p>{label.modalMessage}</p>
+          <template lwc:if={show.policyholderName}>
+            <lightning-input 
+              name="policyholderName" 
+              placeholder={label.holderName} 
+              label={label.holderName}  
+              value={policyholderName} 
+              onchange={handleModalInput}
+              required
+              class="addressInfo required-data modal-input"
+            ></lightning-input>
+          </template>
+          <template lwc:if={show.firstName}>
+            <lightning-input 
+              name="firstName" 
+              placeholder={label.contactFirstName} 
+              label={label.contactFirstName}  
+              value={firstName} 
+              onchange={handleModalInput} 
+              required 
+              class="addressInfo required-data modal-input"
+            ></lightning-input>
+          </template>
+          <template lwc:if={show.lastName}>
+            <lightning-input 
+              name="lastName" 
+              placeholder={label.contactLastName} 
+              label={label.contactLastName}  
+              value={lastName} 
+              onchange={handleModalInput}
+              required 
+              class="addressInfo required-data modal-input"
+            ></lightning-input>
+          </template>
+        </div>
+        <div class="slds-modal__footer">
+          <lightning-button 
+              label={label.discard} variant="neutral" onclick={handlePrevScreen}
+              class="custom-button slds-m-around_xx-small">
+          </lightning-button> 
+          <lightning-button 
+              label={label.saveAndExit} variant="brand" onclick={saveFunction} disabled={disableModalSave}
+              class="custom-button slds-m-around_xx-small slds-p-left_x-small">
+          </lightning-button>  
+        </div>	
+      </div>
+    </div>  
+  </template>
+</template>

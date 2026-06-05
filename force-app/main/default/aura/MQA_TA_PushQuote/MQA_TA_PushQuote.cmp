@@ -1,0 +1,33 @@
+<aura:component controller="TA_Cls_PushQuote" implements="force:lightningQuickActionWithoutHeader,force:hasRecordId">
+	<aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="notificationMessage" type="String"  default=""/>
+     <aura:attribute name="conList" type="IST__SuperTRUMP_Pricing_Quote__c[]"/>
+     <aura:attribute name="mycolumns" type="List"/>
+      <aura:attribute name="Spinner" type="boolean" default="false"/>
+ 	  <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    	<div>
+        <b>
+        <lightning:formattedText name="notificationBox" value="{!v.notificationMessage}" />
+            </b>
+             </div>
+        <br/>
+        <aura:if isTrue="{!not(empty(v.conList))}">
+	<aura:if isTrue="{!v.Spinner}">
+           <lightning:spinner alternativeText="Loading"/>
+    
+ </aura:if>
+     	<lightning:datatable style="height: 90% !important;display: block;" data="{! v.conList }"
+                             columns="{! v.mycolumns }"
+                             keyField="fields.Id"
+                             hideCheckboxColumn="true"
+                             resizeColumnDisabled="true"
+                             onrowaction="{! c.handleRowAction }"/>
+  		</aura:if>
+    	<aura:if isTrue="{!(empty(v.conList))}">
+            No Quotes to Push
+		</aura:if>
+    	<br></br><br></br>
+    	<center>
+			<lightning:button label="Close" title="Close Window" onclick="{! c.closeWindow }"/>
+        </center>
+</aura:component>

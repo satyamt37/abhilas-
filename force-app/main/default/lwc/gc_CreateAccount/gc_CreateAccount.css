@@ -1,0 +1,185 @@
+.gc-ca-wrapper {
+    background-color: #ffffff;
+}
+
+.gc-ca-card {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+    align-self: flex-start;
+}
+
+.gc-ca-title {
+    font-weight: 600;
+    text-align: center;
+}
+
+.gc-ca-input-container {
+    position: relative;
+}
+
+.gc-ca-label {
+    position: absolute;
+    left: 0.1rem;
+    top: 0.9rem;
+    font-size: 0.875rem;
+    color: #706e6b;
+    pointer-events: none;
+    transition: all 0.15s ease;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.gc-ca-label--active {
+    opacity: 1;
+    visibility: visible;
+    top: -1.2rem;
+    font-size: 0.75rem;
+    color: #3e3e3c;
+}
+
+.gc-ca-input {
+    --slds-c-input-radius-border: 0.375rem;
+    --slds-c-input-color-border: #d8dde6;
+    --slds-c-input-border-width: 1px;
+}
+
+.gc-ca-error-text {
+    color: #da1d17;
+    font-size: 0.75rem;
+    margin-top: -0.8rem;
+    text-align: left;
+}
+
+.gc-ca-privacy {
+    font-size: 0.75rem;
+    color: #3e3e3c;
+}
+
+.gc-ca-legal-text {
+    font-size: 0.75rem;
+    color: #3e3e3c;
+}
+
+.gc-ca-legal-text a {
+    color: #0b5cab;
+    text-decoration: underline;
+}
+
+.gc-ca-legal-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.gc-ca-legal-container .slds-form-element__control {
+    margin-right: 0.5rem;
+}
+
+.gc-ca-button-row {
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+}
+
+.gc-ca-action-btn {
+    padding: 0.25rem 0.75rem;
+    min-height: 1.75rem;
+    line-height: 1.2;
+}
+
+/* Use flex centering so label stays centered even when SLDS .slds-button applies inline-flex.
+   Avoid width: % on shrink-wrapped flex columns — it can cycle with the parent and misalign text vs .slds-button. */
+.btn-secondary-cancel, .btn-primary-continue{
+    margin-bottom: 0px;
+    font-family: "Noto Sans", sans-serif;
+    box-sizing: border-box;
+    width: auto;
+    margin-left: 0;
+    margin-right: 0;
+    min-height: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.8125rem;
+    font-weight: bold;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-transform: none;
+    padding:0 1.75rem;
+}
+
+.btn-secondary-cancel{
+   
+    background-color: rgb(255, 255, 255) ;
+    color: rgb(0, 0, 0);
+    border-width: 1px;
+    border-style: solid ;
+    border-color: rgb(0, 0, 0) ;
+    border-image: initial ;
+}
+
+.btn-primary-continue{
+    background-color: #FFCD11;
+    border: 1px solid #FFCD11;
+    color: #000;
+}
+
+.btn-primary-continue:disabled{
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.links{
+    font-family: 'Noto Sans', sans-serif;
+    color: #4095ebfa;
+    text-decoration: none !important;
+    font-weight: bold;
+    font-size: 0.8rem;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.main-title{
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+@media (max-width: 480px) {
+    .gc-ca-card {
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .gc-ca-button-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .gc-ca-button-cell {
+        width: 100%;
+    }
+
+    .gc-ca-button-cell--continue {
+        order: 1;
+    }
+
+    .gc-ca-button-cell--cancel {
+        order: 2;
+    }
+
+    .gc-ca-action-btn {
+        width: 100%;
+    }
+
+    .gc-ca-wrapper {
+        background-color: #ffffff;
+        padding: 0;
+    }
+}

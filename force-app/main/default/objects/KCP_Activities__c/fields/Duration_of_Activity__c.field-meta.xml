@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Duration_of_Activity__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(!ISNULL(Actual_Completion__c) , 
+(Text(Floor(( Actual_Completion__c - Actual_Start__c )))+&quot; Days - &quot;
++Text(Floor(Mod(((Actual_Completion__c - Actual_Start__c)*24),24)))+ &quot; Hours -  &quot;
++Text(Floor((Mod((Mod(((Actual_Completion__c - Actual_Start__c)*24),24)*60),60))))+&quot; Mins&quot;), NULL)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Duration of Activity</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

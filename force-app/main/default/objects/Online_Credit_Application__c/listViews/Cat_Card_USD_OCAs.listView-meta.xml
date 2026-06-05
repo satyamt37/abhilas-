@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cat_Card_USD_OCAs</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Account_Name__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Status__c</columns>
+    <columns>Application_ID__c</columns>
+    <columns>Dealer__c</columns>
+    <columns>RECORDTYPE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CURRENCY_ISO_CODE</field>
+        <operation>equals</operation>
+        <value>CAD</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Approved with Conditions,Approved</value>
+    </filters>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Online_Credit_Application__c.Cat_Card_Record_Type,Online_Credit_Application__c.OCA_Dual_Record_Type</value>
+    </filters>
+    <filters>
+        <field>Application_ID__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <label>Cat Card USD OCAs</label>
+</ListView>

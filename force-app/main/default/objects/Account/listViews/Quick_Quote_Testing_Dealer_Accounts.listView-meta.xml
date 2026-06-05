@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quick_Quote_Testing_Dealer_Accounts</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Dealer_Code_del__c</columns>
+    <columns>SOURCE__c</columns>
+    <columns>Account_Country__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Unison_Dealer_Account_Type</value>
+    </filters>
+    <filters>
+        <field>Account_Country__c</field>
+        <operation>equals</operation>
+        <value>AU,CA,ID,IN,JP,NL,PH,TH</value>
+    </filters>
+    <filters>
+        <field>Dealer_Code_del__c</field>
+        <operation>equals</operation>
+        <value>N030,J250,J090,00J0400000,00J3700000,T010,L110,W611</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>notEqual</operation>
+        <value>MANUAL IMPORT</value>
+    </filters>
+    <label>Quick Quote Testing Dealer List</label>
+</ListView>

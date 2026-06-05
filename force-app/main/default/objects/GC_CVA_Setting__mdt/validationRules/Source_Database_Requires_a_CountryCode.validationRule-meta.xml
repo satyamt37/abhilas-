@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Database_Requires_a_CountryCode</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( ISPICKVAL( Type2__c , &apos;Source Database&apos;) ,  ISBLANK( CountryCode__c ) )</errorConditionFormula>
+    <errorDisplayField>CountryCode__c</errorDisplayField>
+    <errorMessage>Please include a CountryCode for this source database.</errorMessage>
+</ValidationRule>

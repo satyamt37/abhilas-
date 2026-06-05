@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RR_Cat_Card_Corp_Account__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>The Related Cat Card from where the redemption happened. Applicable only for bucket Cat Card Rewards.</description>
+    <label>Cat Card Corp Account</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>You can associate only Commercial Corporate Account.</errorMessage>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Commercial Account Type</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.Account_Classification_TSYS__c</field>
+            <operation>equals</operation>
+            <value>Corporate</value>
+        </filterItems>
+        <infoMessage>Search results show only Commercial Corporate Account</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Rewards Redemption Detail(CAT CARD)</relationshipLabel>
+    <relationshipName>Rewards_Redemption_Detail</relationshipName>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,131 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    12 JUlY 2021
+ - @group 
+ -
+ - @description
+ - This Component  is used for Manage Payment Mandates components 
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 12 JUlY 2021     CAT FI Perficient(Amit Behere)          Initial Creation 
+ -->
+ <template>
+    <div class="slds-p-left_medium slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-grid slds-wrap slds-m-top_large set-perpage-in-top custom-checbox-dummy custom-checbox-logic-grey">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+            <lightning-formatted-text class="enrolledContractsLabel" value={mandatePaymentLabels.enrolled_contracts}></lightning-formatted-text>
+        </div>
+
+
+<template if:true={isSpinner} >
+   <c-gc-_-c-a-_-data-table-generic  onrowselection={performRowSeletionAction}
+   accdata={managePaymentsMandatesData}  search={mandatePaymentLabels.search_value_placeholder} load-spinners={loadSpinners} 
+   column-list={columnList} is-search={isSearch} emptymessage={emptymessage} is-big-header-required={setBigHeaderFlag} is-page-size-visible={pageSizeVisibleInDataTable} 
+   is-pegination-visible={peginationVisibleInDataTable} hide-checkbox-column={hideCheckboxColumn} 
+   for-which-row-selection={rowSelectionFor} is-mobile-num-set={isMobileNumSet}>
+</c-gc-_-c-a-_-data-table-generic>
+      
+<div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12">
+      <p class="slds-m-left_small"><b>{mandatePaymentLabels.mandate_cancel_info_message}</b></p>
+     </div>
+      <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+        <div class="slds-clearfix">
+          <div class="slds-float_right">
+             <lightning-button 
+                name={mandatePaymentLabels.reset_button_label}
+                label={mandatePaymentLabels.reset_button_label}
+                title={mandatePaymentLabels.reset_button_label}
+                onclick={resetSelection}
+                ></lightning-button>
+             <lightning-button variant="brand"
+                name={mandatePaymentLabels.submit_button_label}
+                label={mandatePaymentLabels.submit_button_label}
+                title={mandatePaymentLabels.submit_button_label}
+                class="slds-m-left_medium"
+                onclick={openSubmitModel}
+                ></lightning-button>
+          </div>
+       </div>
+      </div>
+</template>
+
+<!--Submit Button Model START-->
+<template if:true={isSubmitModalOpen}>
+  <!-- Modal/Popup Box LWC starts here -->
+  <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+      <div class="slds-modal__container">
+          <!-- Modal/Popup Box LWC header here -->
+          <header class="slds-modal__header more-info-model-header">
+              <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse more-info-model" title="Close" onclick={closeSubmitModel}>
+                  <lightning-icon icon-name="utility:close"
+                      alternative-text="close"
+                      variant="inverse"
+                      size="small"></lightning-icon>
+                  <span class="slds-assistive-text">Close</span>
+              </button>
+             <b>
+                 <h2 id="modal-heading-02" class="slds-text-heading_small slds-hyphenate submit-mandate-model-contracts-heading">{mandatePaymentLabels.confirm_payment_mandate}</h2>
+             </b> 
+          </header>
+          <!-- Modal/Popup Box LWC body starts here -->
+          <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+              <div class="slds-m-bottom_medium">
+                <div class="slds-p-around_small">
+                  <lightning-formatted-text class="mandate-model-info slds-m-bottom_small" value={mandatePaymentLabels.mandate_model_cancel_message}></lightning-formatted-text>
+             <br/>
+             <lightning-formatted-text class="mandate-model-contracts slds-m-bottom_x-small" value={mandatePaymentLabels.contract_numbers}></lightning-formatted-text>
+             <br/>
+             <template for:each={selectedContractsData} for:item="selectedContract">
+              <lightning-formatted-text key={selectedContract.Id} class="mandate-model-contracts slds-m-bottom_x-small slds-m-left_x-small" value={selectedContract.Name}></lightning-formatted-text>
+              <br key={selectedContract.Id}/>
+             </template>
+             
+             
+                </div>
+            
+              </div>
+              <template if:false={isSpinner} class="slds-is-relative">
+                <lightning-spinner
+                  alternative-text="Loading"
+                  size="medium"
+                  style="z-index: 1"
+                  class="model-submit"
+                ></lightning-spinner>
+              </template>
+            </div>
+          
+          <!-- Modal/Popup Box LWC footer starts here -->
+          <footer class="slds-modal__footer">
+          
+              <lightning-button
+              name={mandatePaymentLabels.cancel_button_label}
+              label={mandatePaymentLabels.cancel_button_label}
+              title={mandatePaymentLabels.cancel_button_label}
+              onclick={closeSubmitModel}
+              ></lightning-button>
+
+              <lightning-button variant="brand" 
+              name={mandatePaymentLabels.confirm_button_label}
+              label={mandatePaymentLabels.confirm_button_label}
+              title={mandatePaymentLabels.confirm_button_label}
+              class="slds-m-left_medium"
+              onclick={submitCancellationMandates}
+              ></lightning-button>
+
+          </footer> 
+      </div>
+  </section>
+  <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+<!--Submit Button Model END-->
+
+<template if:false={isSpinner} class="slds-is-relative">
+    <lightning-spinner
+      alternative-text="Loading"
+      size="medium"
+      style="z-index: 1"
+    ></lightning-spinner>
+  </template>
+    </div>
+</template>

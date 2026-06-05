@@ -1,0 +1,29 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_CC_HomeController">
+	<ltng:require styles="{!$Resource.GP_CSS}" />
+
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+    <aura:attribute name="tableData" type="List" default="[]"/>
+    <aura:attribute name="Data" type="List" default="[]"/>
+    <aura:attribute name="Columns" type="List"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+   <!-- MCF UI: princmr removing front-end as not needed -->
+   <!-- THIS CMP MUST STAY ON HOME PAGE TO ENSURE CONTRACTS ARE SHARED TO THE USER -->
+   <!-- <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}" />
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <c:GC_CC_DataTableClientSide aura:id="contractsTable"
+                                 ShowSearch="false"
+                                 ShowPagination="false"
+                                 ShowTitle="true"
+                                 Title="{!$Label.c.GP_Contract}"
+                                 pagesize="5"
+                                 IsLoading="{!v.IsLoading}"
+                                 Columns="{!v.Columns}"
+                                 Data="{!v.tableData}"
+                                 sortedBy="Commencement_Date"
+                                 sortedDirection="desc"
+                                 ViewAllLink="/gc-contracts"/> -->
+
+</aura:component>

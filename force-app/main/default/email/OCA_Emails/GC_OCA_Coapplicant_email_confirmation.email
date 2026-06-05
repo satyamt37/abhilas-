@@ -1,0 +1,186 @@
+<messaging:emailTemplate renderUsingSystemContextWithoutSharing="True"
+ subject="{!$Label.GC_Email_Subject_1} {!relatedTo.Online_Credit_Application__r.Name} {!$Label.GC_Email_Subject_2}" 
+    language="{!recipient.Portal_Locale__c}" 
+    recipientType="Contact" 
+    relatedToType="Online_Credit_Application_Owner__c"
+>
+    <messaging:HtmlEmailBody >
+        
+        <style>
+        .Rightaligned{
+         padding-left:50px;
+        }
+        </style>
+        
+        <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180801-53400-21045"/>
+     
+        <!--     <p>{!$Label.GC_OCA_Greeting} {!JSINHTMLENCODE(relatedTo.First_Name__c)},</p> -->
+
+       <apex:outputPanel rendered="{!(relatedTo.Co_Applicant_Type__c !='Business')}">
+            <p>{!$Label.GC_OCA_Greeting} {!JSINHTMLENCODE(relatedTo.First_Name__c)},</p>
+        </apex:outputPanel>
+        <apex:outputPanel rendered="{!(relatedTo.Co_Applicant_Type__c =='Business')}">
+            <p>{!$Label.GC_OCA_Greeting} {!JSINHTMLENCODE(relatedTo.Business_Name__c)},</p>
+        </apex:outputPanel> 
+        
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_Coapplicant_Confimration_Email_1}" escape="false">
+                <apex:param value="{!JSINHTMLENCODE(relatedTo.Online_Credit_Application__r.Account__r.Name)}"/>
+                <apex:param value="{!JSINHTMLENCODE(relatedTo.Online_Credit_Application__r.Business_Contact__r.Name)}"/>                
+            </apex:outputText>
+        </p>
+
+            
+        <p><b>{!$Label.GC_OCA_Coapplicant_Confimration_Email_2}</b></p>
+        
+        
+        <div style="margin-left:50px">
+        
+        <p> 
+         <apex:outputText value="{!$Label.GC_Email_First_Name}" escape="false"
+                             rendered="{!(relatedTo.Co_Applicant_Type__c !='Business')}">
+                <apex:param value="{!relatedTo.Contact__r.FirstName}"/>              
+         </apex:outputText> </p>      
+        <p>  <apex:outputText value="{!$Label.GC_Email_middle_name}" escape="false" 
+                              rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='AU')}">
+                <apex:param value="{!relatedTo.Contact__r.Middle_Name__c}"/>                 
+         </apex:outputText> </p>     
+         <p> <apex:outputText value="{!$Label.GC_Email_last_name}" escape="false"
+                              rendered="{!(relatedTo.Co_Applicant_Type__c !='Business')}">
+                <apex:param value="{!relatedTo.Contact__r.LastName}"/>               
+         </apex:outputText> </p>      
+         <p> <apex:outputText value="{!$Label.GC_Email_Business_Name}" escape="false" 
+                               rendered="{!(relatedTo.Co_Applicant_Type__c =='Business')}">
+                <apex:param value="{!relatedTo.Business_Name__c}"/>               
+         </apex:outputText> </p>           
+         <p> <apex:outputText value="{!$Label.GC_Email_Business_Ownership}" escape="false"
+                                 rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', 
+                                                 (relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='AU'
+                                                  || relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='CA' ))}">
+                <apex:param value="{!relatedTo.of_Ownership__c}"/>                
+         </apex:outputText>  </p>          
+         <p> <apex:outputText value="{!$Label.GC_Email_Email_Address}" escape="false">
+                <apex:param value="{!relatedTo.Business_Email__c}"/>
+         </apex:outputText></p>    
+         <p> <apex:outputText value="{!$Label.GC_Email_Mobile_phone}" escape="false">
+                <apex:param value="{!relatedTo.Contact__r.Phone}"/>                
+         </apex:outputText></p>
+         
+         <p> <apex:outputText value="{!$Label.GC_Email_IsThis_Mobile_phone}" escape="false"
+                              rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='CA')}">
+                <apex:param value="{!relatedTo.Is_this_a_mobile_phone__c}"/>
+         </apex:outputText></p>         
+         
+         <p> <apex:outputText value="{!$Label.GC_Email_Driver_license}" escape="false"
+                              rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='AU')}">
+                <apex:param value="{!relatedTo.Drivers_Licence_Number__c}"/>
+         </apex:outputText></p>
+         
+         <p> <apex:outputText value="{!$Label.GC_Email_Drivers_License_State}" escape="false"
+                              rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='AU')}">
+                <apex:param value="{!relatedTo.Drivers_License_State__c}"/>
+         </apex:outputText></p>
+         
+         <p> <apex:outputText value="{!$Label.GC_Email_Social_Number}" escape="false"
+                              rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='CA')}">
+                <apex:param value="{!relatedTo.Social_Security_Number__c}"/>
+         </apex:outputText></p>
+         
+         <p> <apex:outputText value="{!$Label.GC_Email_Date_of_Birth}" escape="false"
+                              rendered="{!(relatedTo.Co_Applicant_Type__c !='Business')}">
+                <apex:param value="{!relatedTo.Date_of_Birth__c}"/>
+         </apex:outputText></p>
+         
+         <p> <apex:outputText value="{!$Label.GC_Email_Homeowner}" escape="false"
+                          rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='GB')}">
+                <apex:param value="{!relatedTo.Are_you_a_Homeowner__c}"/>
+         </apex:outputText></p>
+         
+         <p> <apex:outputText value="{!$Label.GC_Email_Street_Address}" escape="false">
+                <apex:param value="{!relatedTo.Contact__r.MailingStreet}"/>
+         </apex:outputText></p>
+         
+         <p> <apex:outputText value="{!$Label.GC_Email_City}" escape="false">
+                <apex:param value="{!relatedTo.Contact__r.MailingCity}"/>
+         </apex:outputText></p>
+         
+         <p> <apex:outputText value="{!$Label.GC_Email_County}" escape="false">
+                <apex:param value="{!relatedTo.Contact__r.MailingState}"/>
+         </apex:outputText></p>
+         
+         <p> <apex:outputText value="{!$Label.GC_Email_Postcode}" escape="false">
+                <apex:param value="{!relatedTo.Contact__r.MailingPostalCode}"/>
+         </apex:outputText></p>
+         
+         <p> <apex:outputText value="{!$Label.GC_Email_Country}" escape="false">
+                <apex:param value="{!relatedTo.Contact__r.MailingCountry}"/>
+         </apex:outputText></p>
+         
+         <p> <apex:outputText value="{!$Label.GC_Email_Resided_3Years}" escape="false"
+                          rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', 
+                                          (relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='GB'
+                                          || relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='CA' ))}">
+                <apex:param value="{!relatedTo.Have_you_resided_at_this_address_for_3__c}"/>
+         </apex:outputText></p>    
+         
+     <p> <apex:outputText value="{!$Label.GC_Email_Pre_Street_Address}" escape="false"
+                          rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', 
+                                          (relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='GB'
+                                          || relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='CA' ))}">
+                <apex:param value="{!relatedTo.Previous_Home_Street__c}"/>
+         </apex:outputText></p>
+         
+     <p> <apex:outputText value="{!$Label.GC_Email_Pre_City}" escape="false"
+                          rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', 
+                                          (relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='GB'
+                                          || relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='CA' ))}">
+                <apex:param value="{!relatedTo.Previous_Home_City__c}"/>
+         </apex:outputText></p>
+         
+     <p> <apex:outputText value="{!$Label.GC_Email_Pre_County}" escape="false"
+                          rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', 
+                                          (relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='GB'
+                                          || relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='CA' ))}">
+                <apex:param value="{!relatedTo.Previous_Home_State__c}"/>
+         </apex:outputText></p>
+         
+     <p> <apex:outputText value="{!$Label.GC_Email_Pre_Postcode}" escape="false"
+                          rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', 
+                                          (relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='GB'
+                                          || relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='CA' ))}">
+                <apex:param value="{!relatedTo.Previous_Home_Postal_Code__c}"/>
+         </apex:outputText></p>
+         
+     <p> <apex:outputText value="{!$Label.GC_Email_Pre_Country}" escape="false"
+                          rendered="{!AND(relatedTo.Co_Applicant_Type__c !='Business', 
+                                          (relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='GB'
+                                          || relatedTo.Online_Credit_Application__r.Account__r.Billing_Country_OCA__c =='CA' ))}">
+                <apex:param value="{!relatedTo.Previous_Home_Country__c}"/>
+         </apex:outputText></p>
+    </div>
+    
+         
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_Coapplicant_Confimration_Email_3}" escape="false">
+                <apex:param value="{!relatedTo.Online_Credit_Application__r.Name}"/>
+            </apex:outputText>
+        </p>
+        
+           <p>
+            <apex:outputText value="{!$Label.GC_OCA_Coapplicant_Confimration_Email_4}" escape="false">
+                <apex:param value="{!relatedTo.Online_Credit_Application__r.Business_Contact__r.Name}"/>
+            </apex:outputText>
+        </p>
+        
+          <p>
+            <apex:outputText value="{!$Label.GC_OCA_Coapplicant_Confimration_Email_5}" escape="false">
+            </apex:outputText>
+        </p>
+
+      <!--  <c:GC_OCA_RelatedPartyButton buttonLabel="{!$Label.GC_Button_Label_Complete_My_Application}" linkString="{!relatedTo.Encrypted_String__c}" 
+                                        language="{!relatedTo.Online_Credit_Application__r.Contact_Language__c}"/> -->
+
+        <c:GC_MCF_Email_Footer />
+
+    </messaging:HtmlEmailBody>
+</messaging:emailTemplate>

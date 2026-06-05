@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_Group_Inspection_Validation</fullName>
+    <active>true</active>
+    <description>Restricting Type of Inspection values based on selected Product Group</description>
+    <errorConditionFormula>OR(
+   
+   AND(
+       ISPICKVAL(Product_Group__c, &quot;BCP Core&quot;),
+       OR(
+           ISPICKVAL(Type_of_Inspection__c, &quot;Small Genset Inspection with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Small Genset Inspection without TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Medium Genset Inspection with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Medium Genset Inspection without TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Large Genset Inspection with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Large Genset Inspection without TT&amp;M&quot;)
+       )
+   ),
+   
+   AND(
+       ISPICKVAL(Product_Group__c, &quot;CCE&quot;),
+       OR(
+           ISPICKVAL(Type_of_Inspection__c, &quot;Small Genset Inspection with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Small Genset Inspection without TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Medium Genset Inspection with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Medium Genset Inspection without TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Large Genset Inspection with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Large Genset Inspection without TT&amp;M&quot;)
+       )
+   ),
+   
+   AND(
+       ISPICKVAL(Product_Group__c, &quot;GCI&quot;),
+       OR(
+           ISPICKVAL(Type_of_Inspection__c, &quot;Small Genset Inspection with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Small Genset Inspection without TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Medium Genset Inspection with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Medium Genset Inspection without TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Large Genset Inspection with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Large Genset Inspection without TT&amp;M&quot;)
+       )
+   ),
+   
+   AND(
+       ISPICKVAL(Product_Group__c, &quot;RI&quot;),
+       OR(
+           ISPICKVAL(Type_of_Inspection__c, &quot;Small Genset Inspection with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Small Genset Inspection without TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Medium Genset Inspection with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Medium Genset Inspection without TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Large Genset Inspection with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;Large Genset Inspection without TT&amp;M&quot;)
+       )
+   ),
+   
+   AND(
+       ISPICKVAL(Product_Group__c, &quot;EP&quot;),
+       OR(
+           ISPICKVAL(Type_of_Inspection__c, &quot;CI Inspections with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;CI Inspections without TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;UC Inspections with TT&amp;M&quot;),
+           ISPICKVAL(Type_of_Inspection__c, &quot;UC Inspections without TT&amp;M&quot;)
+           
+       )
+   )
+)</errorConditionFormula>
+    <errorMessage>Please select valid Type of Inspection for the selected Product Group</errorMessage>
+</ValidationRule>

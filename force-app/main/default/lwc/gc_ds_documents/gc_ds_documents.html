@@ -1,0 +1,23 @@
+<template>
+    <div>
+		<template if:true={hasDocuments}> 
+			<div class="slds-grid slds-wrap slds-tabs_card data-table-custom cGC_CC_DataTable slds-m-top_large">
+				<div class="slds-col slds-size_1-of-1 data-table-body">
+					<template if:true={isLoading}>
+                            <div class="slds-is-relative slds-p-vertical_medium slds-align_absolute-center">
+                                <lightning-spinner 
+                                    alternative-text="Loading data..." 
+                                    size="small">
+                                </lightning-spinner>
+                            </div>
+                    </template>
+					<lightning-datatable data={documentsList} columns={documentColumnsList}
+						class="slds-max-medium-table_stacked-horizontal" key-field="Id" hide-checkbox-column="true"
+						onrowaction={handleRowAction} >
+					</lightning-datatable>
+					
+				</div>
+			</div>
+		</template>
+    </div>
+</template>

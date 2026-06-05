@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>Search for and select the relevant supplying dealer who we will be funding for the equipment or services</inlineHelpText>
+    <label>Selling Dealer</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>You cannot create a new dealer, please contact your superuser if your dealer is not listed</errorMessage>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Dealer Account Type, Unison Dealer Account Type</value>
+        </filterItems>
+        <filterItems>
+            <field>Account.SOURCE__c</field>
+            <operation>notEqual</operation>
+            <value>ASI, ASI_N,GMHDQ</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Opportunities</relationshipLabel>
+    <relationshipName>Opportunities1</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

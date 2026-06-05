@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Brazil_Customers</fullName>
+    <columns>SOURCE__c</columns>
+    <columns>CCAN__c</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>Next_Contract_Expiring__c</columns>
+    <columns>Total_Contracts_Financed__c</columns>
+    <columns>Cust_Number_of_Contracts__c</columns>
+    <columns>Contracts_Expiring__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Unison_Dealer_Account_Type</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>BR</value>
+    </filters>
+    <filters>
+        <field>Total_Active_Assets__c</field>
+        <operation>greaterThan</operation>
+    </filters>
+    <label>Brazil Dealers</label>
+    <language>en_US</language>
+    <sharedTo>
+        <roleAndSubordinatesInternal>Brazil_Managing_Director</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

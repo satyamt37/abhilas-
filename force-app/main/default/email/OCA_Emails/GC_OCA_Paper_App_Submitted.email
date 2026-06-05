@@ -1,0 +1,29 @@
+<messaging:emailTemplate subject="{!$Label.GC_OCA_Submitted_Email_Subject_Part_1} {!relatedTo.Name} {!$Label.GC_OCA_Submitted_Email_Subject_Part_2}" language="{!relatedTo.OCA_Locale__c}" recipientType="User" relatedToType="Online_Credit_Application__c">
+    <messaging:HtmlEmailBody >
+
+        <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180801-53400-21045 " style="width:100%;height:Auto"/>
+        <p>{!$Label.GC_OCA_Greeting} <b>{!relatedTo.Business_Contact__r.FirstName}</b>,</p>
+
+        <p>
+            {!$Label.GC_OCA_Submitted_Paper_app_Email_Paragraph_1_Part_1 } <b>{!relatedTo.Account_Name__c}</b> {!$Label.GC_OCA_Submitted_Email_Paper_App_Paragraph_1_Part_2}
+        </p>
+        
+        <p>
+            {!$Label.GC_OCA_Submitted_Email_Paper_App_Paragraph_2}
+        </p>
+        
+      
+        
+        <p>
+         <apex:outputText value="{!$Label.GC_OCA_Submitted_Email_Paper_App_Paragraph_3}" escape="false"> </apex:outputText>
+        </p>
+        
+        <p>
+            {!$Label.GC_OCA_Submitted_Email_Thankyou}
+        </p>
+
+        
+        <c:GC_MCF_Email_Footer />
+
+    </messaging:HtmlEmailBody>
+</messaging:emailTemplate>

@@ -1,0 +1,149 @@
+<template>
+    <!-- Modal/Popup Box LWC starts here -->
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_small">
+        <div class="slds-modal__container">
+            <!-- Modal/Popup Box LWC header here -->
+            <header class="slds-modal__header trans-info-model-header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse trans-info-model" title="Close" style="fill:black;" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text={modalLabels.CLOSE}
+                        variant="inverse"
+                        size="small">
+                    </lightning-icon>
+                    <span class="slds-assistive-text">{modalLabels.CLOSE}</span>
+                </button>
+                <b>
+                    <h2 id="modal-heading-01" class="slds-text-heading_small slds-hyphenate close-trans-info-model-heading">{modalLabels.ORDER_DETAILS}</h2>
+                </b>
+            </header>
+
+            <!-- Modal/Popup Box LWC body starts here -->
+            <div class="slds-modal__content" id="modal-content-id-1">
+
+                <div class="slds-p-left_medium slds-p-right_medium slds-grid slds-p-top_small slds-wrap order-detail-main-div">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_12-of-12 slds-m-bottom_medium">
+                        <div class="slds-m-bottom_medium">
+                            <div class="slds-p-around_small">
+                                <div class="slds-grid slds-wrap">
+
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                        {modalLabels.ORDER_TOTAL}:
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 margin-label-model record-text-view">
+                                        {orderTotal}
+                                    </div>
+
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                        {modalLabels.ORDER_NUMBER}:
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                                        {orderNumber}
+                                    </div>
+
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                        {modalLabels.TRANSACTING_ACCT_NAME}:
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                                        {accountName}
+                                    </div>
+
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                        {modalLabels.DEALER_INVOICE_NUMBER}:
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                                        {dealerInvoiceNumber}
+                                    </div>
+
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                        {modalLabels.DEALER_INVOICE_TYPE}:
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                                        {dealerInvoiceType}
+                                    </div>
+
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                        {modalLabels.DEALER_INVOICE_AMOUNT}:
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                                        {dealerInvoiceAmount}
+                                    </div>
+
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                        {modalLabels.DEALER_WORK_ORDER_NUMBER}:
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                                        {dealerWorkOrderNumber}
+                                    </div>
+
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 record-text-view record-text-bold">
+                                        {modalLabels.ORIGINATION_SYSTEM}:
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 record-text-view margin-label-model">
+                                        {originationSystem}
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <br>
+
+                <div class="slds-clearfix slds-m-top_x-large slds-p-right_small">
+                    <div class="slds-float_right">
+                        <a href={hrefdata}
+                            target="_self"
+                            download={exportFileName}
+                            onclick={exportToExcel}
+                            onkeypress={exportToExcel}
+                            tabindex="0">
+                                {modalLabels.EXPORT_TO_SPREADSHEET}
+                                <lightning-icon icon-name="doctype:gsheet"
+                                    alternative-text="Speardsheet"
+                                    title="Speardsheet"
+                                    size="small"
+                                    class="slds-m-left_x-small">
+                                </lightning-icon>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="slds-p-left_small slds-p-right_small">
+                    <c-gc-_-c-a-_-data-table-generic
+                        accdata={transactionsData}
+                        column-list={columnList}
+                        emptymessage={isBlankDataFound}
+                        load-spinners={loadSpinners}
+                        show-title={showTitle}
+                        main-title={modalLabels.TRANSACTION_DETAILS}
+                        is-page-size-visible={isPageSizeVisible}
+                        perpage={perPage}>
+                    </c-gc-_-c-a-_-data-table-generic>
+                </div>
+
+            </div>
+
+            <footer class="slds-modal__footer">
+                <lightning-button variant="brand-outline"
+                    name={modalLabels.CLOSE}
+                    label={modalLabels.CLOSE}
+                    title={modalLabels.CLOSE}
+                    onclick={closeModal}
+                    class="slds-m-left_medium">
+                </lightning-button>
+                    <lightning-button
+                        name={modalLabels.RETURN}
+                        label={modalLabels.RETURN}
+                        title={modalLabels.RETURN}
+                        onclick={returnModal}
+                        disabled={disableReturnbtn}
+                        class="slds-m-left_medium">
+                    </lightning-button>
+            </footer>
+
+        </div>
+    </section>
+
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

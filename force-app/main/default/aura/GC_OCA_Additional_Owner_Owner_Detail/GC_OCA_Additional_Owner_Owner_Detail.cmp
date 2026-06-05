@@ -1,0 +1,42 @@
+<aura:component controller="GC_OnlineCreditAppController">
+	<aura:attribute name="userCanEditForm" type="Boolean" default="false"/>
+	<aura:attribute name="ocaRegistration" type="Online_Credit_Application__c" default="{ 'sobjectType': 'Online_Credit_Application__c'}" />
+	<aura:attribute name="ownerContactInfo" type="Online_Credit_Application_Owner__c" default="{ 'sobjectType': 'Online_Credit_Application_Owner__c'}" />
+
+	<aura:attribute name="countryList" type="List" default="[]"/>
+	<aura:attribute name="formSettings" type="Object" />
+
+	<aura:handler name="init" value="{!this}" action="{!c.init}" />
+	<aura:registerEvent name="nextSection" type="c:GC_CC_Progress_Stepper_Events"/>
+	<aura:registerEvent name="saveAndExit" type="c:GC_CC_Progress_Stepper_Events"/>
+
+	<div class="cGC_OCA">
+		<h2 class="slds-text-heading_medium">
+			{!$Label.c.GC_OCA_Additional_Owner_Details_Title}
+		</h2>
+
+		<p class="sub-summary">
+			{!$Label.c.GC_OCA_Additional_Owner_Detail_Paragraph_1_Content}
+		</p>
+
+		<aura:if isTrue="{!equals(v.formSettings.Display_Owner_Section__c,true)}">
+			<c:GC_OCA_OwnerForm aura:id="ownerForm"
+					CountryList="{!v.countryList}"
+					ocaOwner="{!v.ownerContactInfo}"
+					isRunningUserOwner="true"
+					formSettings="{!v.formSettings}"
+			/>
+		</aura:if>
+
+		<hr/>
+
+		<div class="slds-grid slds-wrap">
+			<div class="slds-col slds-size_1-of-2">
+				<lightning:button label="{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}" onclick="{!c.saveAndExit}" class="slds-m-top_medium large"/>
+			</div>
+			<div class="slds-col slds-size_1-of-2 slds-text-align_right">
+				<lightning:button label="{!$Label.c.GC_OCA_Button_Label_Next_Section}" onclick="{!c.nextSection}" variant="brand" class="slds-m-top_medium large"/>
+			</div>
+		</div>
+	</div>
+</aura:component>

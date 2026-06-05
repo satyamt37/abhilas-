@@ -1,0 +1,33 @@
+<template>
+    <section 
+        role="dialog" 
+        tabindex="-1" 
+        class="slds-modal slds-fade-in-open" 
+        aria-labelledby="modal-heading-ocaaccountmodal" 
+        aria-modal="true"
+        aria-describedby="modal-content-ocaaccountmodal"
+    >
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_small">{labels.headerContent}</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+                <strong>{labels.subheaderContentOne}</strong> <br>
+                <i>{labels.subheaderContentTwo}</i>
+                <lightning-radio-group name="accRadioGroup"
+                          label=""
+                          options={options}
+                          value={selectedAccValue}
+                          type="radio"
+                          onchange={handleRadioChange}
+                ></lightning-radio-group>
+            </div>
+            <footer class="slds-modal__footer">
+                <lightning-button variant="neutral" label={labels.cancelContent} onclick={cancelAccModal}></lightning-button>
+                <lightning-button variant="brand" label={labels.continueContent} onclick={continueAccModal} class="slds-m-left_x-small"></lightning-button>
+            </footer>
+        </div>
+    </section>
+    <!-- Modal Backdrop -->
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

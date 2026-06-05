@@ -1,0 +1,46 @@
+<template>
+    <lightning-card title="Cover-Note" icon-name="custom:custom63">
+        <lightning-record-view-form record-id={recordid} object-api-name="Account">
+		<template if:false={isLoaded} >
+            <div  class="slds-p-around_x-large">
+			<lightning-spinner
+				alternative-text="Loading"
+				size="large"
+				style="z-index: 1"
+                variant="brand"
+			></lightning-spinner>
+        </div>
+		</template>
+        <div class="slds-m-around_medium">
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text" 
+                    data-id="overview"
+                    label="Contact Information" 
+                    value={Contact_Information}                     
+                    onchange={handle_Contact_Information_Change}>
+                </lightning-input>
+            </div>
+            <div class="slds-p-around_medium lgc-bg">
+                <lightning-input type="text" 
+                    label="Cargo Description" 
+                    value={Cargo_Description} 
+                    onchange={handle_Cargo_Description_Change}>
+                </lightning-input>
+            </div>
+            <div class="slds-p-around_medium lgc-bg">   
+                <lightning-input type="date"
+                value={myDate} 
+                 name="input1" 
+                 label="Date"  
+                 onchange={handle_Date_Change}> 
+                </lightning-input>
+            </div>
+            
+            <div class="slds-p-around_medium lgc-bg">            
+                <lightning-button label="Create CoverNote" onclick={handleLoad}></lightning-button>
+            </div>
+        </div>
+    </lightning-record-view-form>
+    </lightning-card>
+
+</template>

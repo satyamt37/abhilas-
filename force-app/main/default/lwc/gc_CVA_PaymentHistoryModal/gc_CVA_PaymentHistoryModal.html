@@ -1,0 +1,101 @@
+<template>
+    <lightning-modal-header label={labels.view_payments}></lightning-modal-header>
+    <lightning-modal-body>
+        <div class="title">
+            <div class="slds-col slds-align-bottom">
+                <h1 class="title-class">
+                    <lightning-formatted-rich-text value={labels.GC_CVA_PaymentHistory_Title}></lightning-formatted-rich-text>
+                </h1>
+            </div>
+        </div>
+        <template if:true={isLoading} class="slds-is-relative">
+            <lightning-spinner
+            alternative-text="Loading"
+            size="medium"
+            style="z-index: 100000"
+            ></lightning-spinner>
+        </template>
+        <div class="acct-bar">
+            <div class=" acct-name">{accountName}</div>
+        </div>
+        <div class="payment-header-container">
+            <div class = "slds-grid">
+                <div class="slds-col slds-size_3-of-5 header-titles">
+                    {labels.cva}
+                </div>
+                <div class="slds-col slds-size_2-of-5 header-titles">
+                    {labels.preventative_maint}
+                </div>
+            </div>
+            <div class = "slds-grid ">
+                <div class="slds-col slds-size_3-of-5 header-values">
+                    <b>{labels.cva_Model}: </b>{model}
+                </div>
+                <div class="slds-col slds-size_2-of-5 header-values">
+                    {pm}
+                </div>
+            </div>
+            <div class = "slds-grid ">
+                <div class="slds-col slds-size_3-of-5 header-values">
+                    <b>{labels.cva_SerialNumber}: </b>{serial}
+                </div>
+            </div>
+            <template lwc:if={isActive}>
+                <div class = "slds-grid ">
+                    <div class="slds-col slds-size_3-of-5 header-values bottom-margin">
+                        <b>{labels.cva_Status}: </b>{status}<div class="green-dot"></div>
+                    </div>
+                </div>
+            </template>
+
+            <c-gc-_-c-v-a-_-time-line></c-gc-_-c-v-a-_-time-line>
+        </div>
+        <div class="filter-container">
+            <p>{labels.GC_CVA_PaymentHistory_DateRange}</p>
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-size_1-of-2"> 
+                    <lightning-input class="filter-input" name="startDate" placeholder={labels.GC_CVA_Start_Date} type="date" value={startDate} onchange={updateValue}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2">  
+                    <lightning-input class="filter-input" name="endDate" placeholder={labels.GC_CVA_End_Date} type="date" value={endDate} onchange={updateValue}></lightning-input>
+                </div>
+            </div>
+            <div class="slds-clearfix">
+                <div class="slds-float_right">
+                    <lightning-button class="reset-button" variant="brand-outline" label={labels.GC_CVA_Reset} onclick={resetSearch}></lightning-button>
+                        <div class="space"></div>
+                    <lightning-button class="return-result-button" variant="brand" label={labels.GC_CVA_Apply} onclick={getResults}></lightning-button>
+                </div>
+            </div>
+        </div>
+        <div class="table-container">
+            <div class="slds-clearfix slds-p-top_medium slds-p-bottom_medium">
+                <div class="slds-float_right">
+                    <a href={hrefdata} target="_self" onclick={exportData} onkeypress={exportData} tabindex="0">
+                        <lightning-icon icon-name="doctype:pdf" alternative-text={labels.GC_CVA_Print_View} title={labels.GC_CVA_Print_View} size="small" class="slds-m-right_x-small"></lightning-icon>
+                        {labels.GC_CVA_Print_View}
+                    </a>
+                </div>
+            </div>
+            <h1 class="header-values">{labels.GC_CVA_PaymentHistory}</h1>
+            <template if:true={isLoaded}>
+                <c-gc-_-c-v-a-_-data-table 
+                    data-id="paymentHistoryTable"
+                    column-list={columns} 
+                    is-search={isSearch} 
+                    search={labels.search_value}
+                    accdata={filteredData} 
+                    emptymessage={isBlankDataFound} 
+                    is-big-header-required={setFlag} 
+                    load-spinners={loadSpinners}
+                    perpage={itemsToDisplayPerPage}
+                    default-page={itemsToDisplayPerPage}
+                    bypass-mobile={bypassMobile}
+                ></c-gc-_-c-v-a-_-data-table>
+            </template>
+        </div> 
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button variant="brand" label={labels.cancel} onclick={closeModal}></lightning-button>
+    </lightning-modal-footer>
+</template>

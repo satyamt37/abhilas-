@@ -1,0 +1,687 @@
+/* ========================================
+   HEADER SECTION
+   ======================================== */
+
+.pos-header {
+    background-color: #ffffff;
+    border: none;
+    margin-bottom: 0;
+}
+
+.pos-header h1 {
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 36px;
+    color: #181818;
+}
+
+.pos-header p {
+    font-size: 14px;
+    line-height: 20px;
+    color: #706e6b;
+}
+
+.quick-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dealer-location-container {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.dealer-location-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dealer-location-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Custom Yellow Button (Existing Transactions) */
+.custom-yellow-btn {
+    background-color: #FFCD11;
+    border: 1px solid #FFCD11;
+    color: #000000;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.875rem;
+    padding: 0 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.custom-yellow-btn:hover {
+    background-color: #E6B800;
+    border-color: #E6B800;
+}
+
+.custom-yellow-btn:focus {
+    outline: 0;
+    box-shadow: 0 0 3px #FFCD11;
+}
+
+.custom-yellow-btn:active {
+    background-color: #CCAA00;
+    border-color: #CCAA00;
+}
+
+/* Custom Neutral Button (Same Day Sale) */
+.custom-neutral-btn {
+    background-color: #ffffff;
+    border: 1px solid #c9c9c9;
+    color: #014486;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.875rem;
+    padding: 0 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.custom-neutral-btn:hover {
+    background-color: #f3f3f3;
+    border-color: #c9c9c9;
+}
+
+.custom-neutral-btn:focus {
+    outline: 0;
+    box-shadow: 0 0 3px #0070d2;
+}
+
+.custom-neutral-btn:active {
+    background-color: #eeeeee;
+    border-color: #c9c9c9;
+}
+
+/* Custom Black Add Button (Add Another Transaction) */
+.custom-black-add-btn {
+    background-color: #000000;
+    border: 1px solid #000000;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 2.5rem;
+    padding: 0 1.5rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.custom-black-add-btn:hover {
+    background-color: #1a1a1a;
+    border-color: #1a1a1a;
+}
+
+.custom-black-add-btn:focus {
+    outline: 0;
+    box-shadow: 0 0 3px #000000;
+}
+
+.custom-black-add-btn:active {
+    background-color: #333333;
+    border-color: #333333;
+}
+
+.custom-black-add-btn:disabled {
+    background-color: #706e6b;
+    border-color: #706e6b;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.add-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.dealer-location-input {
+    margin-bottom: 0;
+}
+
+/* ========================================
+   LAYOUT & STRUCTURE
+   ======================================== */
+
+:host {
+    display: block;
+}
+
+.main-title h1 {
+    font-family: 'Roboto Condensed', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 40px;
+    color: #000000;
+    margin-bottom: 8px;
+}
+
+.main-title p {
+    font-size: 16px;
+    line-height: 24px;
+    color: #3F3F3F;
+}
+
+/* Account Details Section */
+.account-details-section {
+    background: #FFFFFF;
+    border: none;
+    border-radius: 0;
+    padding: 20px;
+}
+
+.account-details-heading {
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 28px;
+    color: #181818;
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+/* Account Name Label */
+.account-name-label {
+    font-size: 13px;
+    font-weight: 400;
+    color: #3e3e3c;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+/* Account Info Card */
+.account-info-card {
+    background: #FFFFFF;
+    border: 1px solid #C9C9C9;
+    border-radius: 4px;
+    padding: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.account-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E5E5E5;
+    margin-bottom: 16px;
+}
+
+.account-name-display {
+    font-size: 14px;
+    font-weight: 400;
+    color: #181818;
+}
+
+.clear-account-btn {
+    color: #706E6B;
+}
+
+.account-details-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.detail-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.detail-label {
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 18px;
+    color: #3E3E3C;
+}
+
+.detail-value {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: #3E3E3C;
+}
+
+.balance-section {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #E5E5E5;
+    margin-top: 12px;
+}
+
+.balance-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.balance-currency {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    color: #706E6B;
+    margin-top: 4px;
+}
+
+.view-details-section {
+    margin-top: 12px;
+}
+
+.view-details-btn {
+    font-size: 12px;
+    padding: 0;
+}
+
+@media (max-width: 768px) {
+    .balance-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Transactions Section */
+.transactions-section {
+    background: #FFFFFF;
+    border: 1px solid #CCCCCC;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.transactions-section h2 {
+    font-family: 'Roboto Condensed', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 32px;
+    color: #3F3F3F;
+}
+
+/* Transaction Form Fields */
+.transaction-form .slds-form-element__label {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    color: #3F3F3F;
+}
+
+.transaction-form input,
+.transaction-form lightning-combobox,
+.transaction-form lightning-textarea {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+/* ========================================
+   SALE SUMMARY PANEL (RIGHT SIDE)
+   ======================================== */
+
+.sale-summary-panel {
+    background: #FFFFFF;
+    border: 1px solid #CCCCCC;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0px 15px 40px rgba(31, 31, 31, 0.2);
+}
+
+.sale-summary-panel h2 {
+    font-family: 'Roboto Condensed', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 28px;
+    color: #000000;
+}
+
+.summary-metrics .slds-text-body_small {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    color: #3F3F3F;
+}
+
+.summary-metrics .slds-text-heading_small {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: #000000;
+}
+
+.summary-metrics .slds-text-heading_small.slds-text-color_success {
+    color: #2E844A;
+}
+
+/* Remaining Balance - Green Text */
+.remaining-balance-value {
+    color: #2E844A !important;
+    font-weight: 600;
+}
+
+/* Sale Summary Action Buttons */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.custom-yellow-sale-btn {
+    background-color: #FFCD11;
+    border: 1px solid #FFCD11;
+    color: #000000;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    width: 100%;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.custom-yellow-sale-btn:hover {
+    background-color: #E6B800;
+    border-color: #E6B800;
+}
+
+.custom-yellow-sale-btn:focus {
+    outline: 0;
+    box-shadow: 0 0 3px #FFCD11;
+}
+
+.custom-yellow-sale-btn:active {
+    background-color: #CCAA00;
+    border-color: #CCAA00;
+}
+
+.custom-red-clear-btn {
+    background-color: #D32F2F;
+    border: 1px solid #D32F2F;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap;
+    width: 100%;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.custom-red-clear-btn:hover {
+    background-color: #B71C1C;
+    border-color: #B71C1C;
+}
+
+.custom-red-clear-btn:focus {
+    outline: 0;
+    box-shadow: 0 0 3px #D32F2F;
+}
+
+.custom-red-clear-btn:active {
+    background-color: #9A0007;
+    border-color: #9A0007;
+}
+
+/* Sale Summary Buttons */
+.sale-summary-panel lightning-button[label="Sale"] {
+    width: 100%;
+}
+
+.sale-summary-panel lightning-button[label="Sale"]::part(button) {
+    background: #FFCD11;
+    border: 1px solid #B18D00;
+    color: #000000;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 16px;
+}
+
+.sale-summary-panel lightning-button[label="Authorize"] {
+    width: 100%;
+}
+
+.sale-summary-panel lightning-button[label="Authorize"]::part(button) {
+    background: #FFFFFF;
+    border: 1px solid #000000;
+    color: #000000;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 16px;
+}
+
+/* ========================================
+   FORM INPUTS
+   ======================================== */
+
+.inputsearchstyle1,
+input.slds-input {
+    border: 1px solid #777777;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #3F3F3F;
+}
+
+.inputsearchstyle1:focus,
+input.slds-input:focus {
+    border: 1px solid #000000;
+    outline: none;
+    box-shadow: 0 0 0 2px #0066FF;
+}
+
+.slds-form-element__label {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    color: #3F3F3F;
+}
+
+abbr.slds-required {
+    color: #C52320;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+lightning-button[label="Add Transaction"]::part(button) {
+    background: #000000;
+    border: 1px solid #000000;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 4px;
+}
+
+/* ========================================
+   VALIDATION & ERRORS
+   ======================================== */
+
+.input-field-error {
+    border: 1px solid #C52320 !important;
+}
+
+.input-label-error {
+    color: #C52320;
+    font-size: 12px;
+    line-height: 16px;
+    margin-top: 4px;
+}
+
+/* ========================================
+   LEGACY STYLES (KEPT FOR COMPATIBILITY)
+   ======================================== */
+
+.sectionHeader {
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: arial;
+}
+
+.negativeMargin {
+    margin-bottom: -0.8rem;
+}
+
+.selectBoxItype,
+.selectBoxCustomerContact {
+    border: 1px solid #777777;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 16px;
+    line-height: 24px;
+    width: 100%;
+}
+
+.selectBoxItype:focus,
+.selectBoxCustomerContact:focus {
+    border: 1px solid #000000;
+    outline: none;
+    box-shadow: 0 0 0 2px #0066FF;
+}
+
+.main-table-title {
+    font-family: arial;
+    font-size: 16px;
+    font-weight: bold;
+    padding-left: 0px;
+    padding-bottom: 10px;
+}
+
+.dynamic-label {
+    font-family: arial;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Account Balance Section */
+.balance-label {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 20px;
+    color: #3E3E3C;
+    margin-bottom: 4px;
+}
+
+.balance-value {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #3E3E3C;
+}
+
+/* ========================================
+   SEARCH RESULTS DROPDOWN OVERLAY
+   ======================================== */
+
+/* Search Results Container - Dropdown Style */
+.slds-is-relative > c-gc-_-c-p-c-_-search-data-table {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    max-height: 350px;
+    overflow-y: auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid #c9c9c9;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-top: 4px;
+}
+
+/* Smooth scrolling for search results */
+.slds-is-relative > c-gc-_-c-p-c-_-search-data-table::-webkit-scrollbar {
+    width: 8px;
+}
+
+.slds-is-relative > c-gc-_-c-p-c-_-search-data-table::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.slds-is-relative > c-gc-_-c-p-c-_-search-data-table::-webkit-scrollbar-thumb {
+    background: #c9c9c9;
+    border-radius: 4px;
+}
+
+.slds-is-relative > c-gc-_-c-p-c-_-search-data-table::-webkit-scrollbar-thumb:hover {
+    background: #b0b0b0;
+}
+
+.balance-success {
+    color: #2E844A;
+    font-weight: 600;
+}
+
+/* Responsive Accordion */
+lightning-accordion {
+    border: none;
+}
+
+/* Contact Information Section in Sale Summary */
+.sale-summary-panel .slds-form-element__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #3F3F3F;
+}
+
+.sale-summary-panel input {
+    font-size: 16px;
+}
+
+.slds-form-element__label {
+    font-size: 13px;
+    color: #000000;
+}
+
+.accordionSection {
+    cursor: pointer;
+}
+
+.sectionTitle {
+    text-transform: none;
+}
+
+.applyCreditsButton {
+    border-radius: 0.15rem !important;
+    font-family: "Soleil", Arial, sans-serif;
+    text-transform: none !important;
+    height: 2.5rem;
+    line-height: 2.125rem;
+    text-align: center !important;
+    vertical-align: middle;
+    color: black;
+    display: flex;
+    align-items: center;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}

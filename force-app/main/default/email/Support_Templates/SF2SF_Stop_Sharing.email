@@ -1,0 +1,33 @@
+<messaging:emailTemplate subject="Your Account is No Longer Being Shared" recipientType="User" relatedToType="Account">
+    <messaging:htmlEmailBody >
+    <STYLE type="text/css">
+          TH {font-size: 15px; font-face: arial;background: #CCCCCC; border-width: 1;  text-align: center }
+          TD  {font-size: 15px; font-face: arial }
+          TABLE {border: solid #CCCCCC; border-width: 1}
+          TR {border: solid #CCCCCC; border-width: 1}
+    </STYLE>
+        <font face="arial" size="3">  
+        <p>Dear {!relatedTo.Account_Manager__r.Name}, </p>
+        The following Account is no longer being shared with Cat, Inc.  <br/><br/>
+        <table border="0" >
+            <tr>
+                <th>Account Name</th>
+                <th>Account Manager</th>
+                <th>CCAN</th>
+                <th>Active Contracts</th>
+                <th>Total Net Investment</th>
+            </tr>
+            <tr>
+                <td><apex:outputLink value="https://my.salesforce.com//{!relatedTo.Id}">{!relatedTo.Name}</apex:outputLink></td>
+                <td>{!relatedTo.Account_Manager__r.Name}</td>
+                <td>{!relatedTo.CCAN__c}</td>
+                <td><apex:outputfield value="{!relatedTo.Cust_Number_of_Contracts__c}"/></td>
+                <td><apex:outputfield value="{!relatedTo.Total_Net_Investment__c}"/></td>
+            </tr>
+        </table>
+        <p/>
+        
+        
+        </font>
+    </messaging:htmlEmailBody>
+</messaging:emailTemplate>

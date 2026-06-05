@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>My_Open_Pending_Cases10</fullName>
+    <columns>FE_Credit_App_Number__c</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>UPDATEDBY_USER.ALIAS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>Case_Age_Hours__c</columns>
+    <columns>CASES.LAST_UPDATE</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>Prospect__c</columns>
+    <columns>Credit_Potential_Credit_Loss__c</columns>
+    <columns>CASES.TYPE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open,Pending</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.LAST_NAME</field>
+        <operation>contains</operation>
+        <value>Horton,Qureshi,Garrett,Worstell,Davis</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>contains</operation>
+        <value>Credit</value>
+    </filters>
+    <label>CSM Open/Pending Cases</label>
+    <language>en_US</language>
+</ListView>

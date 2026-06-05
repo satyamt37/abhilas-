@@ -1,0 +1,56 @@
+<aura:component controller="ADMIN_TOOLS_Release_Controller" implements="flexipage:availableForRecordHome,force:hasRecordId" access="global">
+    <aura:attribute name="releaseItemId" type="String" />
+    <aura:attribute name="actionName" type="String" />
+    <aura:attribute name="saveAction" type="String" />
+    <aura:attribute name="listDefault" type="String" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <aura:attribute name="stringRel" type="string"/>
+    
+    <aura:attribute name="boolRelSelected" type="Boolean" default="false" />
+    <aura:attribute name="boolRelReason" type="Boolean" default="false" />
+    <aura:attribute name="boolRelSelectedTransfered" type="Boolean" default="false" />
+    
+    <aura:attribute name="listReleases" type="list"/>
+    
+    
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    
+    
+    <div class="slds-m-around_small">
+        <lightning:layout verticalAlign="space">
+            <lightning:layoutItem padding="horizontal-small">
+                <div class="slds-m-around_small">
+                <lightning:select aura:id="relName" label="Select Future Release to Transfer Item to" onchange="{!c.relSelected}">       
+                    <option value="">{!v.listDefault}</option>
+                    <aura:iteration items="{!v.listReleases}" var="item">
+                        <option text="{!item.label}" value="{!item.value}"/>
+                    </aura:iteration>
+                    </lightning:select>
+                </div>
+                <div class="slds-m-around_small">
+                    <lightning:textarea name="transferReason" aura:id='tReas'
+                                        label="Reason For Transfer" onchange="{!c.relReasoned}"                               
+                                        />
+                </div>
+                <div class="slds-m-around_small">
+                    <aura:if isTrue="{!v.boolRelSelected}">
+                        <aura:if isTrue="{!v.boolRelReason}">
+                            <lightning:button aura:id="sendRelSelect" variant="brand"
+                                              label="Transfer" title="Transfer" onclick='{!c.transferRelItem}'
+                                              class="slds-m-right_large"/>
+                        </aura:if>
+                    </aura:if>
+                </div>
+            </lightning:layoutItem>
+            <lightning:layoutItem padding="around-medium">               
+                <aura:if isTrue="{!v.boolRelSelectedTransfered}">                      
+                    <div class="slds-p-around--medium" style="position:relative">
+                        <lightning:spinner alternativeText="Transfering" size="medium" variant="brand" />
+                    </div>
+                </aura:if>
+            </lightning:layoutItem>
+        </lightning:layout>
+    </div>
+</aura:component>

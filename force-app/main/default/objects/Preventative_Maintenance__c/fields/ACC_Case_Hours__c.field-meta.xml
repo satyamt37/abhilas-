@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ACC_Case_Hours__c</fullName>
+    <description>Indicates whether the asset&apos;s current operating hours fall within a specific threshold range of the defined interval for preventative maintenance</description>
+    <externalId>false</externalId>
+    <formula>IF(
+OR(
+AND(
+OR(
+Asset__r.GC_CVA_100_Hour_Interval_Notification__c,
+CONTAINS(Asset__r.Preventative_Maintenance__c, &quot;Labor&quot;)
+),
+ROUND(Asset__r.Current_Hours__c, 0) &lt;= (Interval_Sequence__c) + 105,
+ROUND(Asset__r.Current_Hours__c, 0) &gt;= (Interval_Sequence__c) - 105
+),
+AND(
+ROUND(Asset__r.Current_Hours__c, 0) &lt;= (Interval_Sequence__c) + 55,
+ROUND(Asset__r.Current_Hours__c, 0) &gt;= (Interval_Sequence__c) - 55
+)
+),
+&quot;Within Hours&quot;,
+&quot;Not Within Hours&quot;
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>ACC Case Hours</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

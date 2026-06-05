@@ -1,0 +1,70 @@
+<template>
+    
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open gc-login-modal">
+            <div class="slds-modal__container modal-backdrop">
+                <!-- Modal Body -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="slds-grid slds-wrap pageStyle">
+                        <div class="slds-col slds-size_3-of-6 slds-align_absolute-center"> 
+                            <img class="mobileImg" src={catLogo} />                              
+                        </div>
+
+                        <div class="slds-col slds-size_6-of-6 slds-text-align_center headerStyle slds-m-top_medium">
+                            <h1>{labels.GC_GlobalGateway_Header}</h1>
+                        </div>
+                        <div class="slds-col slds-size_6-of-6 slds-p-horizontal_x-large">       
+                            <!-- Combobox1 -->
+                            <div class="combobox slds-p-top_large">
+                                <lightning-combobox name="region" 
+                                    label={labels.Region}
+                                    value={selectedRegion}
+                                    options={regionOptions}
+                                    placeholder={labels.GC_Select_Region}
+                                    required
+                                    onchange={handleChange}
+                                    data-id="regionCombo">
+                                </lightning-combobox> 
+                            </div><br>
+
+                            <!-- Combobox2 -->
+                            <div class="combobox slds-p-top_large">
+                                <lightning-combobox name="country" 
+                                    label={labels.GP_Country}
+                                    value={selectedCountry}
+                                    options={countryOptions}
+                                    placeholder={labels.GC_Select_a_Country}
+                                    required
+                                    onchange={handleChange}
+                                    disabled={isCountryDisabled}
+                                    data-id="countryCombo">     
+                                </lightning-combobox> 
+                            </div><br>
+
+                            <!-- Combobox3 -->
+                            <div class="combobox slds-p-top_large">
+                                <lightning-combobox name="language" 
+                                    label={labels.GP_Language}
+                                    value={selectedLanguage}
+                                    options={languageOptions}
+                                    placeholder={labels.GP_Select_Language}
+                                    required
+                                    onchange={handleChange}
+                                    disabled={isLanguageDisabled}
+                                    data-id="languageCombo">
+                                </lightning-combobox> 
+                            </div><br>
+
+                            <div class="slds-p-top_medium wrap-text">
+                                <lightning-button variant="brand" name={labels.GC_GlobalGateway_Button} label={labels.GC_GlobalGateway_Button}
+                                    title={labels.GC_GlobalGateway_Button} onclick={handleSubmit} disabled={isButtonDisabled} stretch>
+                                </lightning-button>
+                            </div>
+                        </div>    
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

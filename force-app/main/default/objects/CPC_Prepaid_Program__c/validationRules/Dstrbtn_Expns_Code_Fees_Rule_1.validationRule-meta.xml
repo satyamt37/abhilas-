@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dstrbtn_Expns_Code_Fees_Rule_1</fullName>
+    <active>true</active>
+    <description>Distribution_Expense_Code_Fees__c field is mandatory when Program_Owner__c is : Cat Inc. It should be blank otherwise.</description>
+    <errorConditionFormula>AND(OR(
+AND(ISPICKVAL(Program_Owner__c, &quot;Cat Inc.&quot;), ISBLANK(Distribution_Expense_Code_Fees__c) ),
+AND(NOT(ISPICKVAL(Program_Owner__c, &quot;Cat Inc.&quot;)), NOT(ISBLANK(Distribution_Expense_Code_Fees__c)))
+),NOT($Profile.Name = &quot;System Administrator&quot;)
+, NOT( $Profile.Name = &quot;FPD-Integration User&quot;))</errorConditionFormula>
+    <errorMessage>Program Fees Distribution # &amp; Expense Co is mandatory when Program Owner is Cat Inc. It should be blank otherwise.</errorMessage>
+</ValidationRule>

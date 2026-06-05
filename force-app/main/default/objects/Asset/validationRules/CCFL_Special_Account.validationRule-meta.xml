@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CCFL_Special_Account</fullName>
+    <active>true</active>
+    <description>Validation rule to only allow special accounts users to change the CCFL control flag</description>
+    <errorConditionFormula>ISCHANGED(Control_Flag__c) &amp;&amp; 
+NOT(CONTAINS($UserRole.Name, &quot;Special Accounts&quot;) || $Profile.Name == &quot;System Administrator&quot; || 
+ $Profile.Name == &quot;FPD-Integration User&quot;)</errorConditionFormula>
+    <errorMessage>Only Special Accounts role and System Administrators can change the Asset Control flag.</errorMessage>
+</ValidationRule>

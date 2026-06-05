@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Financial_Disclosure_label__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    Account__r.BillingState = &quot;CA&quot;,
+    $Label.GC_OCA_Open_End_Commercial_Financing_Disclosure,
+    IF(
+        Account__r.BillingState = &quot;NY&quot;,
+        $Label.GC_OCA_Open_End_Commercial_Financing_Disclosure_NewYork,
+        &quot;&quot;
+    )
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Financial Disclosure label</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

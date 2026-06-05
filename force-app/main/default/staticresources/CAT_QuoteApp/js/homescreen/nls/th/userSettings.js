@@ -1,0 +1,1 @@
+define({lblDealerName:"ชื่อตัวแทนจำหน่าย",lblTerritory:"ภูมิภาค",lblLanguage:"ภาษา",lblEnglish:"อังกฤษ",lblSpanish:"สเปน",lblJapanese:"ญี่ปุ่น",lblRussian:"รัสเซีย",lblFrench:"ฝรั่งเศส",lblPortuguese:"โปรตุเกส (บราซิล)",lblCatBusinessUnit:"กลุ่มธุรกิจ",presstoedit:"กดเพื่อแก้ไข"});

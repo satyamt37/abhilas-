@@ -1,0 +1,224 @@
+<template>
+    <div class="slds-p-vertical_x-large">
+		<div class="slds-card-wrapper">
+			<article class="slds-card">
+				<div class="slds-grid slds-wrap">
+					<div class="card-body slds-col slds-size_1-of-2 slds-p-right_small slds-p-horizontal_small slds-p-topbottom_small ">
+						<div>{product.modelNumber}</div>
+						<div>{product.status}</div>
+						<div class="slds-grid slds-gutters">
+							<template if:false={editSerialNumber}>
+								<template if:true={product.serialNumber}>
+									<div class="slds-col">{product.serialNumber}</div>
+								</template>
+								<template if:false={product.serialNumber}>
+									<div class="slds-col">{labels.GC_CVA_No_SerialNumber}</div>
+								</template>
+								<div class="slds-col">
+									<lightning-button-icon
+										class="slds-float_right"
+										icon-name="utility:edit"
+										variant="bare"
+										size="medium"
+										onclick={handleSerialNumberEdit}>
+									</lightning-button-icon>
+								</div>
+							</template>
+							<template if:true={editSerialNumber}>
+								<lightning-input type="text" 
+									name="serialNumber"
+									placeholder={labels.GC_CVA_SerialNumber}
+									pattern="^[a-zA-Z0-9]{8,17}$"
+									message-when-pattern-mismatch={labels.GC_CVA_SerialMismatch_Message}
+									value={product.serialNumber}
+									onchange={handleSerialnumberChange}
+									onblur={handleInputFocus}
+									onkeypress={handleEnter}
+									variant="label-hidden"
+									class="input-text-style">
+								</lightning-input>
+							</template>
+						</div>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_small slds-p-horizontal_small slds-p-topbottom_small ">
+						<div class="slds-grid slds-gutters">
+							<div class="slds-col slds-size_2-of-12">
+								<lightning-icon icon-name="utility:info_alt" size="x-small"></lightning-icon>
+							</div>
+							<div class="slds-col slds-size_8-of-12">
+								{labels.GC_CVA_No_Offers_Info}
+							</div>
+						</div>
+						&nbsp;
+						<div class="slds-grid slds-gutters">
+							<div class="slds-col slds-size_2-of-12">
+								<lightning-icon icon-name="utility:info_alt" size="x-small"></lightning-icon>
+							</div>
+							<div class="slds-col slds-size_8-of-12">
+								{labels.GC_CVA_Discounting_Info}
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- FOOTER -->
+				<footer class="slds-card__footer">
+				&nbsp;
+					<div class="slds-clearfix slds-float_right">
+						<lightning-button label={labels.GC_CVA_Delete} variant="destructive" onclick={deleteProduct}></lightning-button>
+						&nbsp;
+						<lightning-button class="black-button" label={labels.GC_CVA_Clone} variant="Brand" onclick={cloneProduct}></lightning-button>
+						&nbsp;
+						<lightning-button label={labels.GC_CVA_CVA_Offers} variant="brand" onclick={editProductOffers}></lightning-button>
+						&nbsp;
+					</div>
+					<br><br>
+				</footer>
+			</article>
+		</div>
+	</div>
+
+
+    <!--Accordian for CVA_Discounting-->
+    <lightning-card>
+        <div class="slds-p-top_medium">
+            <lightning-accordion onsectiontoggle={accordionToggleSection} allow-multiple-sections-open>
+                <lightning-accordion-section name="cvaDiscounting" label={labels.GC_CVA_CVA_Discounting}>
+                    <div class="format-input-label">
+                   	 <div class="slds-grid slds-gutters">
+                        <lightning-input name="fpdDiscount" class="slds-col slds-size_1-of-3  input-border-bottom input-text-style font-weight:bold" type="text" label={labels.GC_CVA_FPD_Discount}>
+                        </lightning-input>
+                        <lightning-input name="cfasDiscount" class="slds-col input-text-style input-border-bottom font-weight:bold" type="text" label={labels.GC_CVA_CFAS_Discount}>
+                        </lightning-input>
+                        <lightning-input name="dealerDiscount" class="slds-col  input-border-bottom input-text-style font-weight:bold" type="text" label={labels.GC_CVA_Dealer_Discount}>
+                        </lightning-input>
+                   	 </div>
+					</div>
+                    <!--Testing 1-->
+                    <div style="padding: 10px">
+                        <div style="padding: 10px">
+                          <table class="slds-table slds-table_bordered"> 
+                            <thead class="slds-format-Header">
+                              <tr class="slds-line-height_reset">
+                                <td style="font-weight: bold">{labels.GC_CVA_Selected}</td>
+                                <td style="font-weight: bold">{labels.GC_CVA_Downloaded}</td>
+                                <td style="font-weight: bold" >{labels.GC_CVA_Program_Code}</td>
+                                <td style="font-weight: bold">{labels.GC_CVA_Amount}</td>
+                              </tr>
+                            </thead>
+                          
+                            <tbody>
+                              <template if:true={discountlist}>
+                                  <template for:each={discountlist} for:item="dis">
+                                    <tr key={dis.Id}>
+                                      <td>
+                                        <lightning-input
+                                          type="checkbox"
+                                          checked={isSelected}
+										  data-id="checkbox"
+                                          onchange={handleCheckBoxChange}                                         
+                                        ></lightning-input>
+                                      </td>
+                                      <td>
+										<lightning-input
+                                          type="checkbox"
+										  checked={dis.Downloaded__c}
+										  onchange={handleChange}	
+										  disabled="true"							   
+                                        ></lightning-input>
+									  </td>
+                                      <td>{dis.Program_Code__c}</td>
+                                      <td>{dis.Discount_Amount__c}</td>
+                                    </tr>                                  
+                                  </template>
+                                </template>
+                                </tbody>
+                                </table>
+                            </div>
+                          </div>                      
+                </lightning-accordion-section>
+            </lightning-accordion>
+        </div>  
+    </lightning-card>
+	<!-- Show Updated Summary Card-->
+	<template if:true={showSummaryCard}>
+		<div class="slds-p-vertical_x-large">
+		<div class="slds-card-wrapper">
+			<article class="slds-card">
+				<div class="slds-grid slds-wrap">
+					<div class="card-body slds-col slds-size_1-of-2 slds-p-right_small slds-p-horizontal_small slds-p-topbottom_small ">
+						<div>{product.modelNumber}</div>
+						<div>{product.status}</div>
+						<div class="slds-grid slds-gutters">
+							<template if:false={editSerialNumber}>
+								<template if:true={product.serialNumber}>
+									<div class="slds-col">{product.serialNumber}</div>
+								</template>
+								<template if:false={product.serialNumber}>
+									<div class="slds-col">{labels.GC_CVA_No_SerialNumber}</div>
+								</template>
+								<div class="slds-col">
+									<lightning-button-icon
+										class="slds-float_right"
+										icon-name="utility:edit"
+										variant="bare"
+										size="medium"
+										onclick={handleSerialNumberEdit}>
+									</lightning-button-icon>
+								</div>
+							</template>
+							<template if:true={editSerialNumber}>
+								<lightning-input type="text" 
+									name="serialNumber"
+									placeholder={labels.GC_CVA_SerialNumber}
+									pattern="^[a-zA-Z0-9]{8,17}$"
+									message-when-pattern-mismatch={labels.GC_CVA_SerialMismatch_Message}
+									value={product.serialNumber}
+									onchange={handleSerialnumberChange}
+									onblur={handleInputFocus}
+									onkeypress={handleEnter}
+									variant="label-hidden"
+									class="input-text-style">
+								</lightning-input>
+							</template>
+						</div>
+					</div>
+					<div class="slds-col slds-size_1-of-2 slds-p-left_small slds-p-horizontal_small slds-p-topbottom_small ">
+						<div class="slds-grid slds-gutters">
+							<div class="slds-col slds-size_2-of-12">
+								<lightning-icon icon-name="utility:info_alt" size="x-small"></lightning-icon>
+							</div>
+							<div class="slds-col slds-size_8-of-12">
+								{labels.GC_CVA_No_Offers_Info}
+							</div>
+						</div>
+						&nbsp;
+						<div class="slds-grid slds-gutters">
+							<div class="slds-col slds-size_2-of-12">
+								<lightning-icon icon-name="utility:success" size="x-small" class="format-icon"></lightning-icon>
+							</div>
+							<div class="slds-col slds-size_8-of-12">
+								{labels.GC_CVA_Discounting_Selected}
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- FOOTER -->
+				<footer class="slds-card__footer">
+				&nbsp;
+					<div class="slds-clearfix slds-float_right">
+						<lightning-button label={labels.GC_CVA_Delete} variant="destructive" onclick={deleteProduct}></lightning-button>
+						&nbsp;
+						<lightning-button class="black-button" label={labels.GC_CVA_Clone} variant="Brand" onclick={cloneProduct}></lightning-button>
+						&nbsp;
+						<lightning-button label={labels.GC_CVA_CVA_Offers} variant="brand" onclick={editProductOffers}></lightning-button>
+						&nbsp;
+					</div>
+					<br><br>
+				</footer>
+			</article>
+		</div>
+	</div>
+
+	</template>
+
+</template>

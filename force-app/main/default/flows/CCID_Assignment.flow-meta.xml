@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_Account_Record_Type</name>
+        <label>Check Account Record Type</label>
+        <locationX>578</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>If_Unison_Customer_Account_Type</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Unison Customer Account Type</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Retail_CCID_Assignment</targetReference>
+            </connector>
+            <label>If Unison Customer Account Type</label>
+        </rules>
+        <rules>
+            <name>If_Aftermarket_Customer_Account_Type</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Aftermarket Customer Account Type</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Aftermarket_CCID_Assignment</targetReference>
+            </connector>
+            <label>If Aftermarket Customer Account Type</label>
+        </rules>
+        <rules>
+            <name>If_Cat_Credit_Account_Type</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Cat Credit Account Type</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Virtual Account Type</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Cat_Credit_CCID_Assignment</targetReference>
+            </connector>
+            <label>If Cat Credit Account Type</label>
+        </rules>
+        <rules>
+            <name>If_Loyalty_Account</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Loyalty Account Type</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>GC_RR_Updating_the_Account_Recommended_CCID_Autolaunched</targetReference>
+            </connector>
+            <label>If Loyalty Account</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <interviewLabel>CCID Assignment {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CCID Assignment</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>452</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Account_Record_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RR_Recommended_CCID__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RR_Recommended_CCID__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Aftermarket_CCID_Assignment</name>
+        <label>Aftermarket CCID Assignment</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <flowName>Aftermarket_CCID_Assignment</flowName>
+        <inputAssignments>
+            <name>Account</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>Cat_Credit_CCID_Assignment</name>
+        <label>Cat Credit CCID Assignment</label>
+        <locationX>578</locationX>
+        <locationY>431</locationY>
+        <flowName>Cat_Credit_CCID_Assignment</flowName>
+        <inputAssignments>
+            <name>Account</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <subflows>
+        <name>GC_RR_Updating_the_Account_Recommended_CCID_Autolaunched</name>
+        <label>GC_RR_Updating the Account Recommended CCID Autolaunched</label>
+        <locationX>842</locationX>
+        <locationY>431</locationY>
+        <flowName>GC_RR_Updating_the_Account_Recommended_CCID_Autolaunched</flowName>
+        <inputAssignments>
+            <name>AccountRecordInputVariable</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+    <subflows>
+        <name>Retail_CCID_Assignment</name>
+        <label>Retail CCID Assignment</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <flowName>Retail_CCID_Assignment</flowName>
+        <inputAssignments>
+            <name>Account</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+    <triggerOrder>500</triggerOrder>
+</Flow>

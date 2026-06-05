@@ -1,0 +1,8 @@
+<aura:component description="MQA_DealerLogo" controller="TA_MQA_DealerLogoController" implements="forceCommunity:availableForAllPageTypes">
+    <aura:attribute name="dealerLogo" type="String" default="" />
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+
+    <aura:if isTrue="{! not(empty(v.dealerLogo))}">
+        <span class="slds-truncate slds-text-body_small slds-p-left_x-small" ><img src="{!'data:image/png;base64, ' + v.dealerLogo}" alt="" /></span>
+    </aura:if>
+</aura:component>

@@ -1,0 +1,34 @@
+<template>
+    <lightning-card>
+        <!-- Show error if tabs fail to load -->
+        <template if:true={error}>
+            <div class="slds-text-color_error slds-p-around_medium">
+                Error loading tabs. Please contact your administrator.
+            </div>
+        </template>
+        
+        <!-- Render tabs dynamically from metadata -->
+        <template if:true={hasTabs}>
+            <lightning-tabset>
+                <template for:each={tabs} for:item="tab">
+                    <lightning-tab key={tab.value} label={tab.label} value={tab.value}>
+                        <c-ucv-gen2-data-table
+                            record-id={recordId}
+                            ucv-gen2-config={tab.configName}
+                            page-size={pageSize}>
+                        </c-ucv-gen2-data-table>
+                    </lightning-tab>
+                </template>
+            </lightning-tabset>
+        </template>
+        
+        <!-- Show message if no tabs configured -->
+        <template if:false={hasTabs}>
+            <template if:false={error}>
+                <div class="slds-text-align_center slds-p-around_medium slds-text-color_weak">
+                    No tabs configured. Please contact your administrator.
+                </div>
+            </template>
+        </template>
+    </lightning-card>
+</template>

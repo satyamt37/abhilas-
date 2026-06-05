@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ANZ_Balloon_End_of_Term</fullName>
+    <columns>Source_Database__c</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Date_Due__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>Months_Due__c</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Amount_Due__c</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.Customer_Services</value>
+    </filters>
+    <filters>
+        <field>Source_Database__c</field>
+        <operation>startsWith</operation>
+        <value>AU_C,NZ_C</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>End of Term</value>
+    </filters>
+    <filters>
+        <field>Sub_Type__c</field>
+        <operation>equals</operation>
+        <value>Balloon Notification</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open,On Hold,Escalated,Approved,Pending</value>
+    </filters>
+    <filters>
+        <field>FPD_Division__c</field>
+        <operation>equals</operation>
+        <value>AP</value>
+    </filters>
+    <label>ANZ Balloon End of Term</label>
+</ListView>

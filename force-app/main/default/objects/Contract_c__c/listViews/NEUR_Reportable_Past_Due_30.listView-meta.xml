@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NEUR_Reportable_Past_Due_30</fullName>
+    <columns>NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Past_Due_61_90__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>contains</operation>
+        <value>CN_</value>
+    </filters>
+    <label>CHINA Reportable Past Due 30+</label>
+    <sharedTo>
+        <group>CCFLChina</group>
+    </sharedTo>
+</ListView>

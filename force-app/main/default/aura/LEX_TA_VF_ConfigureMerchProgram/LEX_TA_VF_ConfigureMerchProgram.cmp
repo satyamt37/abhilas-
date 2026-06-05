@@ -1,0 +1,91 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" controller="LEX_TA_VF_ConfigureMerchProgramControler">
+	<aura:attribute name="recordId" type="String"/>
+	<aura:attribute name="processing" type="boolean" default="false"/>
+	<aura:attribute name="merchStngsList" type = "List" default="[]"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+	<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_medium slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+		<lightning:button  variant="neutral"
+					                  label="+ ADD SETTING" title="+ ADD SETTING"
+					                  onclick="{!c.addMerchSettings}" class="slds-m-bottom_small"/>
+		<table class="slds-table slds-table_bordered slds-table_cell-buffer">			
+			<thead>
+				<tr class="slds-text-title_caps">
+					<th scope="col">
+						<div class="slds-truncate" title="Action">Action</div>
+					</th>
+					<th scope="col">
+						<div class="slds-truncate" title="Term">Term</div>
+					</th>
+					<th scope="col">
+						<div class="slds-truncate" title="Variance Amount,% or Rate">Variance Amount,% or Rate</div>
+					</th>
+					<th scope="col">
+						<div class="slds-truncate" title="Down Payment">Down Payment</div>
+					</th>
+					<th scope="col">
+						<div class="slds-truncate" title="Rate">Rate</div>
+					</th>
+					<th scope="col">
+						<div class="slds-truncate" title="Financial Product">Financial Product</div>
+					</th>
+					<th scope="col">
+						<div class="slds-truncate" title="Currency">Currency</div>
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				<aura:iteration items="{!v.merchStngsList}" var="ms" indexVar="index">	
+					<tr scope="row">
+						<td  data-label="Action">
+							<aura:if isTrue="{!notequals(ms.merchSet.Id, null)}">
+								<a onclick="{!c.deleteRow}" data-recordid="{!ms.merchSet.Id}">del</a>
+							</aura:if>
+						</td>
+						<td data-label="Term">
+							<div class="slds-truncate">
+								<lightning:input  label="Min" value="{!ms.merchSet.Min_Term__c}" type="text"/> 
+								<lightning:input  label="Max" value="{!ms.merchSet.Max_Term__c}" type="text"/>
+							</div>
+						</td>
+						<td data-label="Variance Amount,% or Rate">
+							<div class="slds-truncate">
+								<lightning:input  label="" value="{!ms.merchSet.Variance_Amount_or_Rate__c}" type="text"/>			
+							</div>
+						</td>
+						<td data-label="Down Payment">
+							<div class="slds-truncate">
+								<lightning:input  label="Min" value="{!ms.merchSet.Min_Down_Payment__c}" type="text"/>
+								<lightning:input  label="Max" value="{!ms.merchSet.Max_Down_Payment__c}" type="text"/>
+							</div>
+						</td>
+						<td data-label="Rate">
+							<aura:iteration items="{!ms.rskRatings}" var="r" indexVar="index">
+								<lightning:input  type="checkbox" label="{!r.value}"   checked="{!r.selected}"/>
+							</aura:iteration>	
+						</td>
+						<td data-label="Financial Product">
+							<aura:iteration items="{!ms.finPrdcts}" var="f" indexVar="index">
+								<lightning:input  type="checkbox" label="{!f.value}"   checked="{!f.selected}"/>
+							</aura:iteration>	
+						</td>
+						<td data-label="Currency">
+							<aura:iteration items="{!ms.crncyList}" var="cur" indexVar="index">
+								<lightning:input  type="checkbox" label="{!cur.value}"   checked="{!cur.selected}"/>
+							</aura:iteration>	
+						</td>
+					</tr>
+				</aura:iteration>
+			</tbody>
+		</table>
+		<lightning:button  variant="brand"
+					                  label="Save Settings" title="Click to save the settings"
+					                  onclick="{!c.updateSettings}" class="slds-m-top_small slds-align_absolute-center"/>
+	</div>
+
+	<aura:if isTrue="{!v.processing}">
+        <lightning:spinner alternativeText="Loading" size="x-large" />
+    </aura:if>
+	
+</aura:component>

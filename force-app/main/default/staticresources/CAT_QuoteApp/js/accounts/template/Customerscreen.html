@@ -1,0 +1,280 @@
+<div class="height35"></div>
+<div class="cat-finQuote cat-cusDetails">
+	<div class="cat-selectAccount">
+		<div class="cat-cusData well-lg">
+			<div class="navbackbutton"></i></div>
+			<%if(model != ""){%>
+			<h1><%-model.Company%></h1>
+
+			<%	if(model.isEditable==true){%>
+			<a href="#" data-toggle="modal" data-target=".data-model2"><button type="button" class="btn cat-btn-smallIcon pull-right" id="prgrms">
+				<span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%-commonbundle.lbledit%>
+			</button></a>
+			<%}%>
+			<div class="well">
+				<%-model.firstName%> <%-model.lastName%><br>
+				<%if(model.BillingAddress!=null ){%><%-model.BillingAddress%>,<%}%>
+				<%if(model.billingCity!=null ){%><%-model.billingCity%>,<%}%>
+				<%if(model.billingState!=null ){%><%-model.billingState%>,<%}%>
+				<%if(model.Country!=null ){%><%-userCountry%><%}%> <%if(model.Country!=null &&  model.PostalCode!=null){%>,<%}%>
+				<%if(model.PostalCode!=null ){%><%-model.PostalCode%><%}%>
+			</div>
+			<%if(model.phone!=null  || model.mobilePhone!=null ){%>
+				<div class="btn-block">
+					<%if(model.phone!=null ){%><a href="tel:+<%-model.phone%>"><button class="btn"><span class="cat-PhoneIcon"></span>
+						<%var isAlpha=isNaN(model.phone);if(isAlpha){%><%-model.phone%>
+						<%}else{%><%-model.phone.phoneFormat(phoneFormat)%><%}%>
+						</button></a><%}%>
+					<%if(model.mobilePhone!=null ){%><a href="tel:+<%-model.mobilePhone%>"><button class="btn"><span class="cat-MobileIcon"></span>
+						<%var isAlpha=isNaN(model.mobilePhone);if(isAlpha){%><%-model.mobilePhone%>
+						<%}else{%><%-model.mobilePhone.phoneFormat(phoneFormat)%><%}%></button></a><%}%>
+				</div>
+			<%}%>
+			<%if(model.email!=null ){%>
+			<div class="well">
+				<%-bundle.lblemail%><a href="mailto:<%-model.email%>" class="colorBlack"><%-model.email%></a>
+			</div>
+			<% }} %>
+		</div>
+
+		<section>
+			<div class="quoteSection">
+			<div class="cat-cusQuoteTitle">
+				<span class="pull-left"><%-bundle.lblQuotes%></span><span class="pull-right">
+					<button class="btn" id="cat-NewQuoteBtn">
+						<span class="cat-NewQuoteIcon"></span><%-commonbundle.btnnewquote%>
+					</button></span>
+			</div>
+			<ul class="nav nav-tabs nav-justified clearFloat" id="selectQuoteTab">
+				<li class="active">
+					<a data-toggle="tab" href="#activeQuote" class="quoteTabHeightChange">
+						<%-bundle.lblActiveQuotes%><%if(model.activieQuoteList==null || model.activieQuoteList.length==0 ){%>(0)<%}else{%>(<%-model.activieQuoteList.length%>)<%}%> <span class="quoteCount"></span></a>
+				</li>
+				<li>
+					<a data-toggle="tab" href="#closedQuote" class="quoteTabHeightChange"><%-bundle.lblclosed%><%if(model.closedQuoteList==null || model.closedQuoteList.length==0 ){%>(0)<%}else{%>(<%-model.closedQuoteList.length%>)<%}%></a>
+				</li>
+			</ul>
+			<div class="tab-content">
+				<div id="activeQuote" class="tab-pane fade in active">
+
+					<%_.each(model.activieQuoteList,function(item,key) { %>
+					<%if(key%2!==0){%>
+					<div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10 listItemColor"id="<%-item.actid%>">
+						<div class="list-group cat-list-group resetMargin">
+							<%if(item.actQuoteName!=null ){%>
+							<div class="list-group-item listItemColor">
+								<span ><b><%-item.actQuoteName%></b></span>
+							</div>
+							<%}%>
+							<%if(item.createdDate!=null ){%>
+							<div class="list-group-item listItemColor">
+								<span class="pull-left"><strong><%-bundle.lblCreationDate%></strong></span><span><%-moment(item.createdDate).format(dateformat)%></span>
+							</div>
+							<%}%>
+							<%if(item.createdBy!=null ){%>
+							<div class="list-group-item listItemColor">
+								<span class="pull-left"><strong><%-bundle.lblCreationBy%></strong></span>
+								<span><%-item.createdBy%></span>
+							</div>
+							<%}%>
+							<%if(item.products.length>=1){%>
+							<div class="list-group-item listItemColor">
+								<span class="pull-left"><strong><%-bundle.lblequipment%></strong></span>
+								<span><%-item.products%></span>
+							</div>
+							<%}%>
+							<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" && item.Term_in_Months__c!=null){%>
+							<div class="list-group-item listItemColor">
+								<span class="pull-left"><strong><%-bundle.lblTerm%></strong></span>
+								<span><%-item.Term_in_Months__c%></span>
+							</div>
+							<%}%>
+							<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" && item.Amount__c!=null){%>
+							<div class="list-group-item listItemColor">
+								<span class="pull-left"><strong><%-bundle.lblPayment%></strong></span>
+							<span><%-item.Amount__c%></span>
+							</div>
+							<%}%>
+							<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" && item.Financial_Product__c!=null){%>
+							<div class="list-group-item listItemColor">
+								<span class="pull-left"><strong><%-bundle.lblFinancialProduct%></strong></span>
+							<span><%-item.Financial_Product__c%></span>
+							</div>
+							<%}%>
+							<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" &&  item.Transaction_ID__c!=null){%>
+							<div class="list-group-item listItemColor">
+								<span class="pull-left"><strong><%-bundle.lblCapitalStreamTrxNum%></strong></span>
+							<span><%-item.Transaction_ID__c%></span>
+							</div>
+							<%}%>
+							<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" && item.Transaction_Status__c!=null){%>
+							<div class="list-group-item listItemColor">
+								<span class="pull-left"><strong><%-bundle.lblCapitalStreamStatus%></strong></span>
+								<span><%-item.Transaction_Status__c%></span>
+							</div>
+							<%}%>
+						</div>
+						<div class="cat-marginTop10 cat-marginBtm20 listItemColor">
+							<%if(item.Quote_Type__c==null || item.Quote_Type__c==""){%>
+								<button type="button" class="btn cat-btn-smallIcon pull-left cat-marginBtm10" param="<%-item.actid%>-<%-model.id%>" id="cat-editQuoteBtn">
+									<span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%-bundle.lbleditQuote%>
+								</button>
+								<%if(showViewDetails == true){%>
+								<button type="button" class="btn cat-btn-smallIcon cat-marginBtm10" param="<%-item.actid%>|<%-item.createdDate%>|<%-item.createdBy%>|<%-model.id%>" id="cat-viewDetailsBtn">
+									<span class="glyphicon"></span><%-bundle.lblviewDetails%>
+								</button>
+								<%}%>
+							<%}else{%>
+								<button type="button" class="btn cat-btn-smallIcon pull-left cat-marginBtm10 disabled" param="<%-item.actid%>-<%-model.id%>" id="cat-editQuoteBtn">
+									<span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%-bundle.lbleditQuote%>
+								</button>
+							<%}%>
+
+					</div>
+				</div>
+					<%}else{%>
+						<div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10 "id="<%-item.actid%>">
+						<div class="list-group cat-list-group resetMargin">
+							<%if(item.actQuoteName!=null ){%>
+							<div class="list-group-item ">
+								<span ><b><%-item.actQuoteName%></b></span>
+							</div>
+							<%}%>
+							<%if(item.createdDate!=null ){%>
+							<div class="list-group-item ">
+								<span class="pull-left"><strong><%-bundle.lblCreationDate%></strong></span><span><%-moment(item.createdDate).format(dateformat)%></span>
+							</div>
+							<%}%>
+							<%if(item.createdBy!=null ){%>
+							<div class="list-group-item ">
+								<span class="pull-left"><strong><%-bundle.lblCreationBy%></strong></span><span><%-item.createdBy%></span>
+							</div>
+							<%}%>
+							<%if(item.products.length>=1){%>
+							<div class="list-group-item ">
+								<span class="pull-left"><strong><%-bundle.lblequipment%></strong></span><span><%-item.products%></span>
+							</div>
+							<%}%>
+							<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" && item.Term_in_Months__c!=null){%>
+								<div class="list-group-item">
+									<span class="pull-left"><strong><%-bundle.lblTerm%></strong></span>
+									<span><%-item.Term_in_Months__c%></span>
+								</div>
+							<%}%>
+						<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" && item.Amount__c!=null){%>
+						<div class="list-group-item">
+							<span class="pull-left"><strong><%-bundle.lblPayment%></strong></span>
+							<span><%-item.Amount__c%></span>
+						</div>
+						<%}%>
+						<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" && item.Financial_Product__c!=null){%>
+						<div class="list-group-item">
+							<span class="pull-left"><strong><%-bundle.lblFinancialProduct%></strong></span>
+							<span><%-item.Financial_Product__c%></span>
+						</div>
+						<%}%>
+						<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" && item.Transaction_ID__c!=null){%>
+						<div class="list-group-item">
+							<span class="pull-left"><strong><%-bundle.lblCapitalStreamTrxNum%></strong></span>
+						<span><%-item.Transaction_ID__c%></span>
+						</div>
+						<%}%>
+						<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" && item.Transaction_Status__c!=null){%>
+						<div class="list-group-item">
+							<span class="pull-left"><strong><%-bundle.lblCapitalStreamStatus%></strong></span>
+						<span><%-item.Transaction_Status__c%></span>
+						</div>
+						<%}%>
+					</div>
+						<div class="cat-marginTop10 cat-marginBtm20 ">
+							<%if(item.Quote_Type__c==null || item.Quote_Type__c==""){%>
+								<button type="button" class="btn cat-btn-smallIcon pull-left cat-marginBtm10" param="<%-item.actid%>-<%-model.id%>" id="cat-editQuoteBtn">
+									<span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%-bundle.lbleditQuote%>
+								</button>
+								<%if(showViewDetails == true){%>
+								<button type="button" class="btn cat-btn-smallIcon cat-marginBtm10" param="<%-item.actid%>|<%-item.createdDate%>|<%-item.createdBy%>|<%-model.id%>" id="cat-viewDetailsBtn">
+									<span class="glyphicon"></span><%-bundle.lblviewDetails%>
+								</button>
+								<%}%>
+							<%}else{%>
+								<button type="button" class="btn cat-btn-smallIcon pull-left cat-marginBtm10 disabled" param="<%-item.actid%>-<%-model.id%>" id="cat-editQuoteBtn">
+									<span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%-bundle.lbleditQuote%>
+								</button>
+							<%}%>
+						</div>
+					</div>
+					<% }}); %>
+
+				</div>
+				<div id="closedQuote" class="tab-pane fade cat-marginBtm43">
+
+					<%_.each(model.closedQuoteList,function(item,key) { %>
+					<%if(key%2!==0){%>
+					<div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10 listItemColor">
+						<div class="list-group cat-list-group resetMargin">
+							<div class="list-group-item listItemColor">
+								<span ><b><%-item.QuoteName%></b></span>
+							</div>
+							<div class="list-group-item listItemColor">
+								<span class="pull-left"><%-bundle.lblCreationDate%></span><strong><%-item.createdDate%></strong>
+							</div>
+							<div class="list-group-item listItemColor">
+								<span class="pull-left"><%-bundle.lblCreationBy%></span><strong><%-item.createdBy%></strong>
+							</div>
+							<%if(item.products.length>=1){%>
+							<div class="list-group-item listItemColor">
+								<span class="pull-left"><%-bundle.lblequipment%></span><strong><%-item.products%></strong>
+							</div>
+							<%}%>
+
+							<% if(item.Quotestage=="Dealer Closed" ||item.Quotestage=="Dealer Quote"){%>
+							<div class="cat-marginTop10 cat-marginBtm20">
+								<button type="button" class="btn cat-btn-smallIcon" param="<%-item.id%>-<%-model.id%>" id="cat-reopenQuoteBtn">
+									<span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%-bundle.lblreopenQuote%>
+								</button>
+							</div>
+							<%}%>
+						</div>
+					</div>
+					<%}else{%>
+						<div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10 ">
+						<div class="list-group cat-list-group resetMargin">
+							<div class="list-group-item ">
+								<span ><b><%-item.QuoteName%></b></span>
+							</div>
+							<div class="list-group-item ">
+								<span class="pull-left"><%-bundle.lblCreationDate%></span><strong><%-item.createdDate%></strong>
+							</div>
+							<div class="list-group-item ">
+								<span class="pull-left"><%-bundle.lblCreationBy%></span><strong><%-item.createdBy%></strong>
+							</div>
+							<%if(item.products.length>=1){%>
+							<div class="list-group-item ">
+								<span class="pull-left"><%-bundle.lblequipment%></span><strong><%-item.products%></strong>
+							</div>
+							<%}%>
+
+							<% if(item.Quotestage=="Dealer Closed" ||item.Quotestage=="Dealer Quote"){%>
+							<div class="cat-marginTop10 cat-marginBtm20">
+								<button type="button" class="btn cat-btn-smallIcon" param="<%-item.id%>-<%-model.id%>" id="cat-reopenQuoteBtn">
+									<span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%-bundle.lblreopenQuote%>
+								</button>
+							</div>
+							<%}%>
+						</div>
+					</div>
+					<% }}); %>
+
+				</div>
+			</div>
+			</div>
+		</section>
+	</div>
+</div>
+
+<div class="modal fade cat-ModalFMPrograms data-model2 editAccountPopup" id="editPopup">
+	<div id="editAccountScreen"></div>
+</div>
+<div class="modal fade cat-ModalFMPrograms data-model3" id="editPopup">
+	<div id="confirmRemove"></div>
+</div>

@@ -1,0 +1,249 @@
+<aura:component access="global" controller="LDS_CallCenterConsole_AppController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction">
+    <lightning:utilityBarAPI aura:id="utilitybar" />
+    <lightning:navigation aura:id="navService"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="TaskId" type="String" access="private"/>
+    <aura:attribute name="AccountId" type="String" />
+    <aura:attribute name="objectName" type="string" default="Task"/>
+    
+    <aura:attribute name="TaskType" type="String" default="Customer Service Call Wrap Up"/>
+   	<aura:attribute name='saveButtonLabel' type='String' default='{!$Label.c.FPD_CallCenterCon_SaveButton}' />  
+    <aura:attribute name='accCheckAlert' type='String' default='{!$Label.c.FPD_CallCenterCon_Account_Object_Error}' />
+    
+    <!-- Added by Avinash Starts -->
+    <aura:attribute name= "allowedProfile" type="boolean" default = "true" />
+    <aura:attribute name='QuickTextMap1' type="Map" default="{}" />
+    <aura:attribute name='QuickTextMap' type="Map" default="{}" />
+    <aura:attribute name= "allowQuickText" type="boolean" default = "false" />
+    <!-- Added by Avinash Ends -->
+    
+    <!-- Loading Spinner while field values load -->
+    <aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+    <aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    <aura:attribute name="Spinner" type="boolean" default="false"/>
+    <aura:attribute name="NotLoaded" type="boolean" default="True"/>
+    
+    <!-- Picklist Values aura attributes -->
+    <aura:attribute name="pickListMap" type="map"/> <!-- Holds the value keys for Parent/Child picklists -->
+    
+    <aura:attribute name="taskWrapUpStartField" type="map"
+                    default="{
+                             'API': 'Wrap_Up_Start__c',
+                             'CMT': 'Field_CSWrapUpTask_Wrap_Up_Start',
+                             'Label': '',
+                             'Default': '',
+                             'Value': '',
+                             'Max':'',
+                             'List': '',
+                             'Disabled': 0,
+                             'Required': 0}" />
+    
+    <aura:attribute name="taskSubjectList" type="map"/>
+    <aura:attribute name="taskSubjectField" type="map"
+                    default="{
+                             'API': 'Subject',
+                             'CMT': 'Field_CSWrapUpTask_Subject',
+                             'Label': '',
+                             'Default': '',
+                             'Value': '',
+                             'List': 'v.taskSubjectList',
+                             'Disabled': 0,
+                             'Required': 0}" />
+    
+    <aura:attribute name="taskReqByList" type="map"/>
+    <aura:attribute name="taskReqByField" type="map"
+                    default="{
+                             'API': 'Requested_By__c',
+                             'CMT': 'Field_CSWrapUpTask_Requested_By',
+                             'Label': '',
+                             'Default': '',
+                             'Value': '',
+                             'List': 'v.taskReqByList',
+                             'Disabled': 0,
+                             'Required': 0}" />
+    
+    <aura:attribute name="taskCallWrapUpTypeList" type="map"/>
+    <aura:attribute name="taskCallWrapUpTypeField" type="map"
+                    default="{
+                             'API': 'Call_Wrap_up_Type__c',
+                             'CMT': 'Field_CSWrapUpTask_Call_Wrap_up_Type',
+                             'Label': '',
+                             'Default': '',
+                             'Value': '',
+                             'List': 'v.taskCallWrapUpTypeList',
+                             'Disabled': 0,
+                             'Required': 0}" />
+    
+    <aura:attribute name="taskFirstCategoryList" type="map"/>
+    <aura:attribute name="taskFirstCategoryField" type="map"
+                    default="{
+                             'API': 'Primary_Category__c',
+                             'CMT': 'Field_CSWrapUpTask_Primary_Category',
+                             'Label': '',
+                             'Default': '',
+                             'Value': '',
+                             'List': 'v.taskFirstCategoryList',
+                             'Disabled': 0,
+                             'Required': 0,
+                             'DepField': 'v.taskFirstReasonField',
+                             'DepPickMap':''}" />
+    
+    
+    <aura:attribute name="taskFirstReasonList" type="map"/>
+    <aura:attribute name="taskFirstReasonField" type="map"
+                    default="{
+                             'API': 'Primary_Reason__c',
+                             'CMT': 'Field_CSWrapUpTask_Primary_Reason',
+                             'Label': '',
+                             'Default': '',
+                             'Value': '',
+                             'List': 'v.taskFirstReasonList',
+                             'Disabled': 0,
+                             'Required': 0}" />
+    
+    <aura:attribute name="taskCommentField" type="map"
+                    default="{
+                             'API': 'Description',
+                             'CMT': 'Field_CSWrapUpTask_Description',
+                             'Label': '',
+                             'Default': '',
+                             'Value': '',
+                             'List': '',
+                             'Disabled': 0,
+                             'Required': 0}" />
+    
+    <!-- Loading Spinner -->
+    <aura:if isTrue="{!v.NotLoaded}">
+        <div aura:id="spinnerId" class="slds-spinner_container">
+            <div class="slds-spinner--brand  slds-spinner slds-spinner--large slds-is-relative" role="alert">
+                <span class="slds-assistive-text">Loading</span>
+                <div class="slds-spinner__dot-a"></div>
+                <div class="slds-spinner__dot-b"></div>
+            </div>
+        </div>
+    </aura:if>
+    
+    <!-- Component Fields -->
+    <aura:if isTrue="{!v.allowedProfile}">
+        
+        
+        <lightning:layoutItem size="12" padding="around-small">    
+            <lightning:input  type="datetime" name="taskWrapUpStart" aura:id="v.taskWrapUpStartField"
+                              value="{!v.taskWrapUpStartField.Value}"
+                              label="{!v.taskWrapUpStartField.Label}"
+                              onchange="{!c.onPicklistChange}"
+                              disabled="{!v.taskWrapUpStartField.Disabled}"
+                              required="{!v.taskWrapUpStartField.Required}"
+                              max="{!v.taskWrapUpStartField.Max}">
+            </lightning:input>
+        </lightning:layoutItem>
+        
+        <lightning:layoutItem size="12" padding="around-small">    
+            <lightning:select name="taskSubject" aura:id="v.taskSubjectField"
+                              value="{!v.taskSubjectField.Value}"
+                              label="{!v.taskSubjectField.Label}"
+                              onchange="{!c.onPicklistChange}"
+                              disabled="{!v.taskSubjectField.Disabled}"
+                              required="{!v.taskSubjectField.Required}">
+                <aura:iteration items="{!v.taskSubjectList}" var="ind" indexVar="key">
+                    <option text="{!ind.value}" value="{!ind.key}" selected="{!ind.selected}"  />
+                </aura:iteration>
+            </lightning:select>
+        </lightning:layoutItem>
+
+        <lightning:layoutItem size="12" padding="around-small">    
+            <lightning:select name="taskRequestedBy" aura:id="v.taskReqByField"
+                              value="{!v.taskReqByField.Value}"
+                              label="{!v.taskReqByField.Label}"
+                              onchange="{!c.onPicklistChange}"
+                              disabled="{!v.taskReqByField.Disabled}"
+                              required="{!v.taskReqByField.Required}">
+                <aura:iteration items="{!v.taskReqByList}" var="ind" indexVar="key">
+                    <option text="{!ind.value}" value="{!ind.key}" selected="{!ind.selected}"  />
+                </aura:iteration>
+            </lightning:select>
+        </lightning:layoutItem>
+        
+        <lightning:layoutItem size="12" padding="around-small">    
+            <lightning:select name="taskCallWrapUpType" aura:id="v.taskCallWrapUpTypeField"
+                              value="{!v.taskCallWrapUpTypeField.Value}"
+                              label="{!v.taskCallWrapUpTypeField.Label}"
+                              onchange="{!c.onPicklistChange}"
+                              disabled="{!v.taskCallWrapUpTypeField.Disabled}"
+                              required="{!v.taskCallWrapUpTypeField.Required}">
+                <aura:iteration items="{!v.taskCallWrapUpTypeList}" var="ind" indexVar="key">
+                    <option text="{!ind.value}" value="{!ind.key}" selected="{!ind.selected}"  />
+                </aura:iteration>
+            </lightning:select>
+        </lightning:layoutItem>
+                
+        <!-- Controller Field: Type -->
+        <lightning:layoutItem size="12" padding="around-small">    
+            <lightning:select name="taskFirstCategory" aura:id="v.taskFirstCategoryField" 
+                              value="{!v.taskFirstCategoryField.Value}"
+                              label="{!v.taskFirstCategoryField.Label}"
+                              onchange="{!c.parentFieldChange}"
+                              disabled="{!v.taskFirstCategoryField.Disabled}"
+                              required="{!v.taskFirstCategoryField.Required}">
+                <aura:iteration items="{!v.taskFirstCategoryList}" var="ind" indexVar="key">
+                    <option text="{!ind.value}" value="{!ind.key}" selected="{!ind.selected}"  />
+                </aura:iteration>
+            </lightning:select>
+        </lightning:layoutItem>
+        
+        <!--Dependent Field: Sub Type-->        
+        <lightning:layoutItem size="12" padding="around-small">
+            <lightning:select name="taskFirstReason" aura:id="v.taskFirstReasonField"
+                              value="{!v.taskFirstReasonField.Value}"
+                              label="{!v.taskFirstReasonField.Label}"
+                              onchange="{!c.onPicklistChange}"
+                              disabled="{!v.taskFirstReasonField.Disabled}"
+                              required="{!v.taskFirstReasonField.Required}">
+                <aura:iteration  items="{!v.taskFirstReasonList}" var="ind" indexVar="key">
+                    <option text="{!ind.value}" value="{!ind.key}" selected="{!ind.selected}"  />
+                </aura:iteration>
+            </lightning:select>
+        </lightning:layoutItem>
+        
+        
+        
+        <!-- Added by Avinash for Quick Text -->
+        
+        <lightning:layoutItem flexibility="auto" padding="around-small" size ='12'>
+            <lightning:textarea name="taskCommentReason" aura:id='v.taskCommentField'
+                                label="Comments"
+                                disabled="{!v.taskCommentField.Disabled}"
+                                required="{!v.taskCommentField.Required}"                                
+                                />
+            <lightning:layout >
+            <lightning:layoutItem>
+            	<lightning:icon iconName="standard:quip" size="small" onclick="{!c.showQuickText}" title="Quick Text"/>
+            </lightning:layoutItem>
+            <aura:if isTrue="{!v.allowQuickText}" >
+                <lightning:layoutItem padding="horizontal-small">
+                    <lightning:select value="Quick Text" onchange="{!c.fillComment}">       
+                        <option value="">Choose one...</option>
+                        <aura:iteration items="{!v.QuickTextMap}" var="ind" indexVar="key">
+                            <option value="{!ind.value}">
+                                {!ind.key}
+                            </option>
+                        </aura:iteration>
+                    </lightning:select>
+                </lightning:layoutItem>
+            </aura:if>
+        </lightning:layout>
+        </lightning:layoutItem>        
+        <!-- Added by Avinash for Quick Text ends -->
+
+        <lightning:layoutItem flexibility="auto" padding="around-medium">
+            <lightning:button aura:id="submitConfirm" variant="brand"
+                              label="{!v.saveButtonLabel}" title="{!v.saveButtonLabel}"
+                              onclick="{!c.clickSave}" class="slds-m-right_large" />
+        </lightning:layoutItem>
+        <aura:set attribute="else">
+            {!$Label.c.Fpd_CallCenterCon_Cust_Rel_Profile_Error}
+        </aura:set>
+    </aura:if>
+    
+    
+</aura:component>

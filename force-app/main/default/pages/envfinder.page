@@ -1,0 +1,115 @@
+<apex:page controller="EnvFinderController" sidebar="false">
+    <html>
+        <head>
+            <style>
+                body {
+                font-family: Arial, sans-serif;
+                
+                background-color: #f4f4f9;
+                margin: 0;
+                padding: 0;
+                }
+                
+                .page-title {
+                text-align: center;
+                color: #333;
+                margin: 20px 0;
+                font-size: 25px;
+                }
+                
+                .custom-pageBlock {
+                max-width: 800px;
+                margin: 20px auto;
+                padding: 20px;
+                
+                background-color: #ffffff;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                border-radius: 8px;
+                border: 1px solid #ddd;
+                }
+                
+                table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 20px;
+                }
+                
+                th, td {
+                padding: 10px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+                }
+                
+                th {
+                background-color: #f2f2f2;
+                color: #333;
+                }
+                
+                tr:hover {
+                background-color: #f9f9f9;
+                }
+                
+                .footer {
+                text-align: center;
+                margin: 20px 0 0;
+                font-size: 0.9em;
+                color: #777;
+                }
+                .evenRow {
+                background-color: #f9f9f9;
+                }
+                .oddRow {
+                background-color: #ffffff;
+                }
+            </style>
+        </head>
+    </html>
+    <body>
+        <apex:pageBlock title="CVA Settings in SIT">
+ 
+
+            <apex:pageBlockTable value="{!metadataList}" var="s" style="border:1px solid grey" rowClasses="oddRow,evenRow">
+                <apex:column value="{!s.name}" headerValue="API Name" />
+                
+                <apex:column headerValue="Environment">
+                    
+                    
+                    
+                    
+                    <apex:outputText value="{!s.value}" />
+                    
+                    
+                    
+                    
+                    
+                    <apex:outputPanel rendered="{!IF(s.helper == '', false, true)}">
+                        
+                        
+                        <div class="mouseOverInfoOuter" id="searchInvoiceHelper" onfocus="addMouseOver(this)" onmouseover="addMouseOver(this)" tabindex="0">
+                            
+                            <img src="/s.gif" alt="" class="infoIcon" title="" />
+                            
+                            <div class="mouseOverInfo" id="searchInvoiceHelperText" style="display: none; opacity: -0.19999999999999996; left: 16px;">
+                                
+                                <div class="body">{!s.helper}</div>
+                                
+                            </div>
+                            
+                        </div> 
+                        
+                        
+                        
+                        
+                    </apex:outputPanel>
+                    
+                    
+                    
+                    
+                </apex:column>
+                
+                
+            </apex:pageBlockTable>
+        </apex:pageBlock> 
+         
+    </body>
+</apex:page>

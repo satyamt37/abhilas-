@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Cargo_Rejection_Notification</fullName>
+        <description>Cargo Rejection Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>abigail.ratliff@cat.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Cargo_Insurance_Mail_Template/Cargo_Rejection_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Shipment_Approval_Notification</fullName>
+        <description>Shipment Approval Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>abigail.ratliff@cat.com</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Cargo_Insurance_Mail_Template/Cargo_Approval_Notification</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Aged_Vessel_Rate_Override</fullName>
+        <field>Aged_Vessel_Rate_Override__c</field>
+        <formula>Proposed_Aged_Vessel_Rate_Override__c</formula>
+        <name>Aged Vessel Rate Override</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Commission_Override_Update</fullName>
+        <description>Sets the &apos;Proposed Commission&apos; value into the &apos;Commission Override&apos; field</description>
+        <field>Commission_Override__c</field>
+        <formula>Proposed_Commission__c</formula>
+        <name>Commission Override Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Coverage_Override_Update</fullName>
+        <description>Sets the &apos;Proposed Coverage&apos; value into the &apos;Coverage Override&apos; field</description>
+        <field>Coverage_Override__c</field>
+        <formula>Proposed_Coverage__c</formula>
+        <name>Coverage Override Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>War_Override_Update</fullName>
+        <description>Sets the &apos;Proposed War&apos; value into the &apos;War Override&apos; field</description>
+        <field>War_Override__c</field>
+        <formula>Proposed_War__c</formula>
+        <name>War Override Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

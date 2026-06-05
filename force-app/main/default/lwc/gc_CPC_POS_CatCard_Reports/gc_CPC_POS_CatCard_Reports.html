@@ -1,0 +1,74 @@
+<template>
+    <!-- Funding Total card -->
+    <div lwc:if={showFundingTotal} class="slds-m-bottom_medium">
+        <c-gc-_-c-p-c-_-p-o-s-_-cat-card-_-report-section
+            report-id="fundingTotal"
+            img-s-r-c={fundingTotalImg}
+            img-alt="Funding Image"
+            title={labels.CPC_POS_FundingTotal}
+            sub-title={labels.GC_POS_FundingTotal_SubHeading}
+            button-label={labels.GC_CA_GetReport}
+            button-icon="utility:new_window"
+            error={dailyFundingError}
+            amount={fundingTotalAmount}
+            failure={dailyFundingFail}
+            transaction-currency={transactionCurrency}
+            no-data-label={labels.gc_CPC_FileUploadNO_DATA_TITLE}
+            label-for-current-data={labels.GC_CA_DataCurrent}
+            date={fundingTotalDate}
+            onexportreport={exportReport}>
+        </c-gc-_-c-p-c-_-p-o-s-_-cat-card-_-report-section>
+    </div>
+
+    <!-- Financing Offer Fee Total Card-->
+    <div lwc:if={showFinancingOfferFeeTotal} class="slds-m-bottom_medium">
+        <c-gc-_-c-p-c-_-p-o-s-_-cat-card-_-report-section
+            report-id="financingOffer"
+            img-s-r-c={financingOfferImg}
+            img-alt="Financing Offer Image"
+            title={labels.CPC_POS_Financing_Offer_FeeTotal}
+            sub-title={labels.GC_POS_FinancingOffer_SubHeading}
+            button-label={labels.GC_CA_GetReport}
+            button-icon="utility:new_window"
+            error={financingFundingError}
+            amount={financingOfferTotalAmount}
+            failure={financingFundingFail}
+            transaction-currency={transactionCurrency}
+            no-data-label={labels.gc_CPC_FileUploadNO_DATA_TITLE}
+            label-for-current-data={labels.GC_CA_DataCurrent}
+            date={financingOfferDate}
+            onexportreport={exportReport}>
+        </c-gc-_-c-p-c-_-p-o-s-_-cat-card-_-report-section>
+    </div>
+
+    <!-- Transaction Fee Total Card-->
+    <div lwc:if={showTransactionFeeTotal}>
+        <c-gc-_-c-p-c-_-p-o-s-_-cat-card-_-report-section
+            report-id="transactionFeeTotal"
+            img-s-r-c={transactionFeeImg}
+            img-alt="Transaction Fee Image"
+            title={labels.CPC_POS_Transaction_FeeTotal}
+            sub-title={labels.GC_POS_TransactionFee_SubHeading}
+            button-label={labels.GC_CA_GetReport}
+            button-icon="utility:new_window"
+            error={transFundingError}
+            amount={transactionFeeTotalAmount}
+            failure={transFundingFail}
+            transaction-currency={transactionCurrency}
+            no-data-label={labels.gc_CPC_FileUploadNO_DATA_TITLE}
+            label-for-current-data={labels.GC_CA_DataCurrent}
+            date={transactionFeeDate}
+            onexportreport={exportReport}>
+        </c-gc-_-c-p-c-_-p-o-s-_-cat-card-_-report-section>
+    </div>
+
+    <template lwc:if={showExportModal}> 
+        <c-gc_-c-p-c-_-p-o-s-_-cat-card-_-reports-_-export
+            modal-id={modalId}
+            title={modalTitle}
+            subtitle={modalSubtitle}
+            show-date-range={modalShowDateRange}
+            onclosemodal={closeExportModal}>
+        </c-gc_-c-p-c-_-p-o-s-_-cat-card-_-reports-_-export>
+    </template>
+</template>

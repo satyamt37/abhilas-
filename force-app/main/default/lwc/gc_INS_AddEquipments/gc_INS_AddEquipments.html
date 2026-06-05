@@ -1,0 +1,92 @@
+<template>
+  <div class="container">
+    <p class="slds-m-top_small">{label.GC_INS_ListEquipment}</p>
+    <p class="italic-text slds-m-top_xxx-small">
+      <abbr class="slds-required" title="required">*</abbr
+      >{label.GC_INS_RequiredDetails}
+    </p>
+
+    <div class="slds-size_1-of-1 slds-m-top_medium">
+      <lightning-radio-group
+        name="insurancePolicy"
+        label={label.GC_INS_CIC}
+        options={hasCurrentPolicyOptions}
+        value={hasCurrentPolicy}
+        onchange={handleInputChange}
+        class="addressInfo"
+        required
+      ></lightning-radio-group>
+    </div>
+    <div>
+      <div if:true={isRequired}>
+        <div class="slds-col slds-size_1-of-3">
+          <lightning-input
+            data-id="policyNumber"
+            value={policyNumber}
+            name="policyNumber"
+            type="text"
+            label={label.GC_INS_Policy_Number}
+            placeholder={label.GC_INS_Policy_Number}
+            class="addressInfo"
+            variant="label-hidden"
+            onchange={handleInputChange}
+          >
+          </lightning-input>
+        </div>
+      </div>
+      <div class="slds-size_1-of-3">
+       <!-- <lightning-combobox
+          type="text"
+          label={label.GC_INS_Requested_Policy_Term}
+          placeholder={label.GC_INS_Requested_Policy_Term}
+          data-id="policyTerm"
+          name="policyTerm"
+          onchange={handleInputChange}
+          value={policyTerm}
+          class="addressOptionInfo required-data"
+          options={policyTermsOptions}
+          required
+        >
+        </lightning-combobox>>-->
+      </div>
+    </div>
+
+    <!-- <div class="section slds-m-top_large">
+      <p class="section-text"></p>
+    </div> -->
+
+    <div class="full-width-header slds-p-around_medium">
+      <p>{label.GC_INS_Equipment}</p>
+    </div>
+
+    <p class="slds-m-top_medium">{label.GC_INS_AllListEquipment}</p>
+    <template if:true={equipments}>
+      <template for:each={equipments} for:item="card" for:index="index">
+        <c-gc-_-i-n-s-_-add-equipment-card
+          show-optional-coverage={showOptionalCoverage}
+          key={card.key}
+          data-id={card.equipData.cardId}
+          equip-no={card.equipData.cardId}
+          card-id={card.equipData.cardId}
+          equip-data={card.equipData}
+          ondelete={handleDelete}
+          onaddequip={handleAddCard}
+          onequipindexing={changeEquipNo}
+          onverifyerros={handleVerifyErros}
+          request={request}
+          single-equipment={singleEquipment}
+          onsingleequip={handleSingleEquipment}
+          onattachforestry={handleIsForestryEvent}
+          onvalidatecard={validateEquipmentCards}
+          onsaveandexit={savePartialData}
+        ></c-gc-_-i-n-s-_-add-equipment-card>
+      </template>
+      <div class="slds-m-top_large">
+        <p>
+          <span onclick={handleAddCard} class="add-contact-button">+</span>
+          <span class="equip-heading">{label.GC_INS_AddEquipment}</span>
+        </p>
+      </div>
+    </template>
+  </div>
+</template>

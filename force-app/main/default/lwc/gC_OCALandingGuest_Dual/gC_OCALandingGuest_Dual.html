@@ -1,0 +1,128 @@
+<template>
+
+    <div class={sldsHeaderSpacing}>
+        <div class="slds-text-heading_medium slds-text-title_bold">
+            <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Header}></lightning-formatted-rich-text>
+        </div>
+        <div class="slds-text-heading_small subheader">
+            <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Subheader}></lightning-formatted-rich-text> 
+        </div>
+    </div>
+
+    <div class={sldsSectionMargin}>
+        <div class="slds-grid slds-wrap">
+            <div class={sldsSizeDivClass1}>
+                <div class={sldsColumnMargin}>
+                    <div class="slds-grid">
+                        <div class={sldsColumnMargin}>
+                            <div class={sldsPaddingDivClass}>
+                                <p class={numberFormat}>{label.GC_OCA_One}</p>
+                            </div>
+                        </div>
+                        <div class={sldsColumnMargin2}>
+                            <div>
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Header1} class="slds-text-title_bold slds-text-heading_small"></lightning-formatted-rich-text>
+                            </div>
+                            <template lwc:if={showIdvVerificationBanner}>
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Text1idv}></lightning-formatted-rich-text>
+                                <div>
+                                    <br/>
+                                    <lightning-formatted-rich-text value={label.GC_OCA_IDv_Verification_Banner} class="slds-text-heading_small slds-text-title_bold"></lightning-formatted-rich-text>
+                                </div>
+                            </template>
+                            <template lwc:else>
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Text1}></lightning-formatted-rich-text>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class={sldsSizeDivClass1}>
+                <div class={sldsColumnMargin}>
+                    <div class="slds-grid">
+                        <div class={sldsColumnMargin}>
+                            <div class={sldsPaddingDivClass}>
+                                <p class={numberFormat}>{label.GC_OCA_Two}</p>
+                            </div>
+                        </div>
+                        <div class={sldsColumnMargin2}>
+                            <div>
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Header2} class="slds-text-title_bold slds-text-heading_small"></lightning-formatted-rich-text>
+                            </div>
+                            <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Text2}></lightning-formatted-rich-text>            
+                        </div>
+                    </div>    
+                </div>
+            </div>
+            <div class={sldsSizeDivClass1}>
+                <div class={sldsColumnMargin}>
+                    <div class="slds-grid">
+                        <div class={sldsColumnMargin}>
+                            <div class={sldsPaddingDivClass}>
+                                <p class={numberFormat}>{label.GC_OCA_Three}</p>
+                            </div>
+                        </div>
+                        <div class={sldsColumnMargin2}>
+                            <div>
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Header3} class="slds-text-title_bold slds-text-heading_small"></lightning-formatted-rich-text>
+                            </div>
+                            <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_Text3}></lightning-formatted-rich-text>            
+                        </div>
+                    </div>    
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class={sldsSectionMargin2}>
+        <div class={sldsSectionMargin3}>
+            <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_AccountText}></lightning-formatted-rich-text>   
+        </div>
+        <div class={sldsSectionMargin4}>
+            <lightning-button label={label.GC_OCA_Landing_Section4_Button1} title={label.GC_OCA_Landing_Section4_Button1} onclick={handleRegister} class={buttonSpacing} variant="brand"></lightning-button>
+            <lightning-button label={label.GC_OCA_Landing_Section4_Button2} title={label.GC_OCA_Landing_Section4_Button2} onclick={handleLogin} class="slds-m-left_x-small"></lightning-button>
+        </div>
+    </div>
+
+    <!--
+    <div class={sldsSectionMargin2}>
+            <div class={sldsSectionMargin5}>
+                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_SectionHeader}></lightning-formatted-rich-text>
+            </div>
+            <div class="slds-grid slds-wrap">
+                <div class={sldsSizeDivClass2}>
+                    <div class={sldsSectionMargin6}>
+                        <div class={sldsGridFormat}>
+                            <div class="slds-col full-width-header slds-p-around_small noHover">
+                                <img src={serviceImageResourceTile1} width="30" height="20" /> &nbsp;
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_SectionSubheader1}></lightning-formatted-rich-text>
+                            </div>
+                            <div class="slds-col slds-p-around_medium">
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_SectionText1}></lightning-formatted-rich-text>
+                            </div>
+                            <div class="slds-p-around_medium">
+                                <a class="slds-button slds-button_outline-brand" href={label.GC_OCA_LandingGuest_Dual_LearnMore_CC}>{label.GC_OCA_Learn_More}</a>
+                            </div>
+                        </div>            
+                    </div>
+                </div>
+                <div class={sldsSizeDivClass2}>
+                    <div class={sldsSectionMargin6}>
+                        <div class={sldsGridFormat}>            
+                            <div class="slds-col full-width-header slds-p-around_small noHover">
+                                <img src={serviceImageResourceTile2} width="30" height="20" /> &nbsp;
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_SectionSubheader2}></lightning-formatted-rich-text>
+                            </div>
+                            <div class="slds-col slds-p-around_medium noHover">
+                                <lightning-formatted-rich-text value={label.GC_OCA_LandingGuest_Dual_SectionText2}></lightning-formatted-rich-text>
+                            </div>
+                            <div class="slds-p-around_medium">
+                                <a class="slds-button slds-button_outline-brand" href={label.GC_OCA_LandingGuest_Dual_LearnMore_EF}>{label.GC_OCA_Learn_More}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+    -->
+</template>

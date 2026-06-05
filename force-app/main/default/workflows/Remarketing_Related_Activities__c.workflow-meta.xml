@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Inspection_Received_Email_Alert</fullName>
+        <description>Inspection Received Email Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Sales_Rep_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/Inspection_Received_Template</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Transport Cancelled</literalValue>
+        <name>Process Status - RMKT Transport Cancel</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_Freight_Requested</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Transport Requested</literalValue>
+        <name>Process Status - RMKT Freight Requested</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_In_Transit</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>In Transit</literalValue>
+        <name>Process Status - RMKT In Transit</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_Inspec_Cancelled</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Inspection Cancelled</literalValue>
+        <name>Process Status - RMKT Inspec Cancelled</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_Inspec_Received</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Inspection Received</literalValue>
+        <name>Process Status - RMKT Inspec Received</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_Inspection_Request</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Inspection Requested</literalValue>
+        <name>Process Status - RMKT Inspection Request</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_Repair_Cancelled</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Repairs Cancelled</literalValue>
+        <name>Process Status - RMKT Repair Cancelled</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_Repair_Completed</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Repairs Completed</literalValue>
+        <name>Process Status - RMKT Repair Completed</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_Repair_Requested</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Repairs Requested</literalValue>
+        <name>Process Status - RMKT Repair Requested</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_Transport_Complete</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>Transport Complete</literalValue>
+        <name>Process Status - RMKT Transport Complete</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Uncheck_In_Transit</fullName>
+        <description>This will uncheck the In Transit Checkbox</description>
+        <field>In_Transit__c</field>
+        <literalValue>0</literalValue>
+        <name>Uncheck In Transit</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Uncheck_In_Transit_Freight_Cancelled</fullName>
+        <field>In_Transit__c</field>
+        <literalValue>0</literalValue>
+        <name>Uncheck In Transit</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Remarketing_Sales_Rep</fullName>
+        <field>Sales_Rep__c</field>
+        <name>Update Remarketing Sales Rep</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>LookupValue</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Remarketing_Sales_Rep_email</fullName>
+        <field>Sales_Rep_Email__c</field>
+        <formula>Asset__r.Sales_Rep_Lookup__r.Email</formula>
+        <name>Update Remarketing Sales Rep</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>RMAC Requested By</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Requested_By__c</field>
+            <operation>equals</operation>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remarketing Freight Cancelled</fullName>
+        <actions>
+            <name>Uncheck_In_Transit_Freight_Cancelled</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Freight_Cancelled__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remarketing Freight Requested</fullName>
+        <actions>
+            <name>Process_Status_RMKT_Freight_Requested</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Freight_Requested__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remarketing In Transit</fullName>
+        <actions>
+            <name>Process_Status_RMKT_In_Transit</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.In_Transit__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remarketing Inspection Cancelled</fullName>
+        <actions>
+            <name>Process_Status_RMKT_Inspec_Cancelled</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Inspection_Cancelled__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remarketing Inspection Completed</fullName>
+        <actions>
+            <name>Process_Status_RMKT_Inspec_Received</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Inspected_Received__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remarketing Inspection Requested</fullName>
+        <actions>
+            <name>Process_Status_RMKT_Inspection_Request</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Inspection_Requested__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remarketing Repairs Cancelled</fullName>
+        <actions>
+            <name>Process_Status_RMKT_Repair_Cancelled</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Repairs_Cancelled__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remarketing Repairs Completed</fullName>
+        <actions>
+            <name>Process_Status_RMKT_Repair_Completed</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Repairs_Completed__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Date_Requested__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remarketing Repairs Requested</fullName>
+        <actions>
+            <name>Process_Status_RMKT_Repair_Requested</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Date_Requested__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Repairs_Completed__c</field>
+            <operation>equals</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remarketing Transport Cancelled</fullName>
+        <actions>
+            <name>Process_Status_RMKT</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Freight_Cancelled__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Remarketing Transport Complete</fullName>
+        <actions>
+            <name>Process_Status_RMKT_Transport_Complete</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Uncheck_In_Transit</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Remarketing_Related_Activities__c.Date_of_Arrival__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Send Inspection Received Email</fullName>
+        <actions>
+            <name>Inspection_Received_Email_Alert</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <formula>OR(AND( NOT( ISNULL( Inspected_Received__c ) ),  NOT( ISBLANK( Sales_Rep_Email__c)), ISNEW() ) , AND( NOT( ISNULL( Inspected_Received__c ) ),  NOT( ISBLANK( Sales_Rep_Email__c)),ISCHANGED( Inspected_Received__c )))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update SalesRep from Asset</fullName>
+        <actions>
+            <name>Update_Remarketing_Sales_Rep_email</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>NOT(ISNULL( Asset__r.Sales_Rep_Lookup__c))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

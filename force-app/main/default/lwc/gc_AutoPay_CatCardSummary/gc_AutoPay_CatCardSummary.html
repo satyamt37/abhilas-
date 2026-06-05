@@ -1,0 +1,195 @@
+<template>
+    <h1 style="font-size: 24px;font-weight: 700;text-transform:
+        uppercase;font-family: arial;border-bottom:solid 2px #FFCC00;margin-bottom: 10px;">{headerlables.Enroll_Header}</h1>
+        <p style="font-size: 20px;">{headerlables.catcard_AutoPay}</p>
+        <p class="slds-m-vertical_medium">{headerlables.Enroll_Content}</p> 
+        <!-- <template if:true={australiaView}> -->
+        <template if:true={displayTable}>
+            <c-gc-_-c-a-_-data-table-generic 
+            key-field={accountId}
+            accdata ={notenrolledlist} 
+            column-list={columnsList} 
+            load-spinners={loadSpinners}
+            is-search={isSearch}
+            show-title={showTitle}
+            main-title={headerlables.NotEnrolled}
+            data-title={headerlables.NotEnrolled}
+            is-page-size-visible={isPageSizeVisible} 
+            is-pegination-visible={peginationVisibleInDataTable}
+            perpage={perpageNotEnrolled}
+            hide-checkbox-column={hideCheckboxColumn}
+            for-which-row-selection={rowSelectionFornotenrolled}
+            onrowselection={handleRowSelectNotenrolled}>
+        </c-gc-_-c-a-_-data-table-generic>
+
+        </template>
+        
+    <table>
+        <tr>
+          <td>
+             <template if:true={amountPassDueChecking}>
+                <label class="input-label-error">
+                    <span class="other-lables slds-m-left_x-small slds-float_left slds-p-top_xx-small"><img src={passDueicon} class="img-icon-red slds-p-right_x-small " style="width: 7%;"/>{headerlables.AccountPassDueMessage}</span>              
+                </label>
+             </template>
+            </td>
+            <td>
+             <div class="slds-float_right">
+                <lightning-button variant ="brand" name={headerlables.Enroll} label={headerlables.Enroll} title={headerlables.Enroll} onclick={EnrollOpenModelPopUp}>
+                </lightning-button>
+              </div>
+            </td>
+        </tr>
+ </table>
+   <br>
+   <!-- <template if:true={australiaView}> -->
+    <template if:true={displayTable}>
+    <c-gc-_-c-a-_-data-table-generic load-spinners={loadSpinners}
+    accdata={enrolledlist} column-list={columnsList} is-search={isSearch}
+    for-which-row-selection={rowSelectionForenrolled}
+    is-page-size-visible={isPageSizeVisible} 
+    is-pegination-visible={peginationVisibleInDataTable}
+    perpage={perpageEnrolled}
+    show-title={showTitle}
+    main-title={headerlables.Enrolled}
+    data-title={headerlables.Enrolled}
+    hide-checkbox-column={hideCheckboxColumn}
+    onrowselection={handleRowSelectenrolled}>
+    </c-gc-_-c-a-_-data-table-generic>
+   </template>
+    
+    <template if:false={australiaView}>
+        <div class="slds-float_right">
+            <lightning-button  name={headerlables.Cancel} label={headerlables.Cancel} title={headerlables.Cancel} onclick={CancelOpenModel}>
+            </lightning-button>&nbsp;&nbsp;&nbsp;
+            <lightning-button variant ="brand" name={headerlables.CBA_SubHeader} label={headerlables.CBA_SubHeader} title={headerlables.CBA_SubHeader} onclick={CBAopenModal}>
+            </lightning-button> 
+       </div>
+    </template>
+   
+   <br>
+   <template if:true={australiaView}>
+    <div class="slds-float_right">
+        <lightning-button variant ="brand-outline"  name={headerlables.Cancel} label="Cancel" title={headerlables.Cancel} onclick={CancelOpenModel}>
+        </lightning-button>&nbsp;&nbsp;&nbsp;
+        <lightning-button name="Manage" label="Manage"  title="Manage" onclick={CBAopenModal}>
+        </lightning-button> 
+    </div>
+   </template>
+   
+<br>
+<br>
+  <br>
+  <div class="slds-m-top_medium">
+    <a onclick={navigateToContactSupportPage} >{headerlables.Needtodo}</a>
+    </div>
+  <!-- Cancel auto pay code starts here - US - 18605-->
+   <!-- Cancel button Modal/Popup Box LWC starts here -->
+   <template if:true={cancelModelPopUpOpen}>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_small">
+       <div class="slds-modal__container">
+           <!-- Modal/Popup Box LWC header here -->
+           <header class="slds-modal__header trans-info-model-header">
+                   <h2 id="modal-heading-011" class="slds-text-heading_small slds-hyphenate close-trans-info-model-heading">{headerlables.popupHeader}</h2>
+           </header>
+
+           <!-- Modal/Popup Box LWC body starts here -->
+           <div class="slds-modal__content" id="modal-content-id-11">   
+               <div class="slds-align_absolute-center"> 
+               <p class = "prim-msg">{headerlables.PopupPrimaryMessage}</p><br>
+           </div> 
+           <div class="slds-grid slds-wrap  slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+               <!-- <div class="slds-m-vertical_medium"> -->
+           <div class="slds-align_absolute-center"> 
+               <table>
+               <template for:each={cancelmodalPopUpData} for:item="number">
+                 
+                   <tr key={number.accountId}>
+                       <td class="account-data">{number.accName}</td>
+                       <td class="account-data" style="padding-left:10px;"> - </td>
+                       <td class="account-data" style="padding-left:10px;">{number.accNumber1}</td>
+                     </tr>
+                   
+               </template>
+               </table>
+               </div>
+           </div>
+           <div class="slds-align_absolute-center"> 
+               <p class="secondary-msg">{headerlables.PopupSecondaryMessage}</p>
+           </div>
+             
+           </div>
+
+           <footer class="slds-modal__footer">
+            <div class="slds-float_right">
+                <lightning-button  name={headerlables.No} label={headerlables.No} title={headerlables.No} onclick={CancelOpenModelno}>
+                </lightning-button>&nbsp;&nbsp;&nbsp;
+                <lightning-button variant ="brand" name={headerlables.Yes} label={headerlables.Yes} title={headerlables.Yes} onclick={CancelOpenModelyes}>
+                </lightning-button>
+            </div>
+           </footer>
+
+       </div>
+    </section>
+
+       <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+   <!--Cancel  button modal popup close here-->
+   <!--Cancel button - yes button popup code starts-->
+   <template if:true={cancelYesModelPopUpOpen}>
+    <c-gc-_-c-a-_-autopay-_-account-list-modal
+        acdata={cancelmodalPopUpData}
+        account-header={headerlables.Cancel}
+        oncancelevent={cancelevent}
+        primmsg={PrimaryMessage}
+        secondmsg={SecondaryMessage}>
+        </c-gc-_-c-a-_-autopay-_-account-list-modal>
+   </template>
+   <!--Cancel button - yes button popup code ends-->
+   <!-- Cancel auto pay code ends here - US - 18605-->
+   <!--Change Bank Account code starts here - US - 18411 -->
+   <!--Change Bank Account code ends here - US - 18411 -->
+   <!--User story - 22104 - Add bank INfo code starts here-->
+    <template if:true={LogInUserCountryCheckingUS}> 
+        <c-gc-_-c-a-_-Autopay-_-add-bank-info-modal
+        enroll-header={enrolltitle}
+        enroll-selected-data={selectedRowDetailsNotEnrolled}
+        oncancelevent={cancelevent}
+        primmsg={PrimaryMessage}
+        secondmsg={SecondaryMessage}
+        authorize-cat-financial={authorizeCatFinancialField}
+        >
+        </c-gc-_-c-a-_-Autopay-_-add-bank-info-modal>
+    </template>
+    <template if:true={LogInUserCountryCheckingCA}>
+        <!-- <p>canada test</p>
+        {LogInUserCountryCheckingCA} -->
+        <c-gc-_-c-a-_-Autopay-_-enroll-user-info-modal
+        enroll-header={enrolltitle}
+        enroll-selected-data={selectedRowDetailsNotEnrolled}
+        oncancelevent={cancelevent}
+        primmsg={PrimaryMessage}
+        secondmsg={SecondaryMessage}
+       >
+        </c-gc-_-c-a-_-Autopay-_-enroll-user-info-modal>
+    </template>
+  <!--User story - 22104 - Add bank INfo code Ends here-->
+  <template if:false={isLoaded} class="slds-is-relative">
+    <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+  </template>
+
+  <template if:true={LogInUserCountryCheckingAU}>
+    <c-gc-_-c-a-_-auto-pay-_-enroll-_-a-u
+    oncancelevent={cancelevent}
+    acdata={ModalAccountData}
+    cbadata={CBAData}
+    managetitle={manageTitle}
+    enroll-selected-data={selectedRowDetailsNotEnrolled}
+   >
+    </c-gc-_-c-a-_-auto-pay-_-enroll-_-a-u>
+   
+   
+</template>
+
+
+</template>

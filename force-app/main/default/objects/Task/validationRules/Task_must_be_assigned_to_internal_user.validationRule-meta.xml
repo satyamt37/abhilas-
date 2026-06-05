@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Task_must_be_assigned_to_internal_user</fullName>
+    <active>true</active>
+    <description>Prevents user from assigning a task to an external user.</description>
+    <errorConditionFormula>Owner:User.Profile.Name  = &apos;FPD Dealer Partner&apos;  ||  Owner:User.Profile.Name = &apos;FPD-Global Portal Manager Overage&apos;</errorConditionFormula>
+    <errorMessage>Tasks cannot be assigned to external users.</errorMessage>
+</ValidationRule>

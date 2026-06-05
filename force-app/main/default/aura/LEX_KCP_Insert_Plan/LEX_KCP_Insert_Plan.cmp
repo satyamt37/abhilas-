@@ -1,0 +1,31 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" access="global" controller="LEX_KCP_Insert_Plan_Controller">
+
+	<aura:attribute name="fieldLabels" type="Object"/>
+	<aura:attribute name="activityNameTypes" type = "List" default="[]"/>
+	<aura:attribute name="activityName" type="string"/>
+	<aura:attribute name="activitySequence" type="string"/>
+	<aura:attribute name="processing" type="boolean" default="false"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+
+	<h3 class="slds-section-title--divider slds-m-bottom_medium">Insert new KCP Activity</h3>
+
+	<lightning:select aura:id="kcpactivitydata" label="{!v.fieldLabels.activityName}" value="{!v.activityName}" required="true">
+    		<option value="">--None--</option>
+			<aura:iteration items="{!v.activityNameTypes}" var="activityNameType" indexVar="index">
+    			<option value="{!activityNameType.value}">{!activityNameType.label}</option>
+			</aura:iteration>
+	</lightning:select>	
+   
+    <lightning:input aura:id="kcpactivitydata" value="{!v.activitySequence}"  label="{!v.fieldLabels.activitySequence}" required="true" type="number" min="1"/>
+
+    <div class="slds-m-top_medium slds-align_absolute-center">
+	    <lightning:button class="slds-m-top_small"  label="Save" variant="brand" onclick="{!c.saveRecord}"/>
+	    <lightning:button class="slds-m-top_small"  label="Save and New" onclick="{!c.saveRecordAndNew}" variant="brand"/>
+	    <lightning:button class="slds-m-top_small"  label="Back" onclick="{!c.closeDialog}"/>
+	</div>
+	<aura:if isTrue="{!v.processing}">
+        <lightning:spinner alternativeText="Loading" size="x-large" />
+    </aura:if>
+</aura:component>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Accounts_BJ_China</fullName>
+    <booleanFilter>(1 or 2 or 3 or 4 or 5) and 6 and 7</booleanFilter>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>ACCOUNT.PHONE1</columns>
+    <columns>SOURCE__c</columns>
+    <columns>ACCOUNT.RECORDTYPE</columns>
+    <columns>CCAN__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Total__c</field>
+        <operation>equals</operation>
+        <value>CNY 0</value>
+    </filters>
+    <filters>
+        <field>Total_Past_Due_31_60__c</field>
+        <operation>greaterThan</operation>
+        <value>CNY 0</value>
+    </filters>
+    <filters>
+        <field>Total_Past_Due_61_90__c</field>
+        <operation>greaterThan</operation>
+        <value>CNY 0</value>
+    </filters>
+    <filters>
+        <field>Total_Past_Due_91_120__c</field>
+        <operation>greaterThan</operation>
+        <value>CNY 0</value>
+    </filters>
+    <filters>
+        <field>Total_Past_Due_121__c</field>
+        <operation>greaterThan</operation>
+        <value>CNY 0</value>
+    </filters>
+    <filters>
+        <field>Past_Due_Total__c</field>
+        <operation>greaterThan</operation>
+        <value>CNY 0</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>startsWith</operation>
+        <value>CN</value>
+    </filters>
+    <label>All Accounts - China PD&gt;30 Days</label>
+</ListView>

@@ -1,0 +1,558 @@
+<template>
+    <div class="slds-p-around_medium">
+        <h2 class="slds-text-heading_medium">
+            <b>{labels.GC_OCA_Coapplicant_Summary_Title_Dual}</b>
+        </h2>
+    </div>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3"> 
+            <div class="slds-p-around_medium">
+                <c-g-c_-o-c-a_-contact-us></c-g-c_-o-c-a_-contact-us>
+            </div>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3 ">
+            <template lwc:if={hasValidId}>
+                <div class="slds-border_left">                           
+                        <div class="slds-p-around_medium">
+                            <h2 class="slds-text-heading_medium">
+                                {labels.GC_OCA_CoApp_Subheader_Title}
+                            </h2>&nbsp;
+                            <p class="sub-summary">
+                                <template lwc:if={displayIndividualCoApp}>
+                                    <lightning-formatted-rich-text value={labels.GC_OCA_Coapplicant_Summary_Owner_Dual}></lightning-formatted-rich-text>
+                                </template>
+                                <template lwc:else>
+                                    <lightning-formatted-rich-text value={labels.GC_OCA_Coapplicant_Summary_Business}></lightning-formatted-rich-text>
+                                </template>
+                            </p>
+                            <span style="color:rgb(194, 57, 52);">*</span>
+                            <lightning-formatted-rich-text value={labels.GC_OCA_Required_Fields}></lightning-formatted-rich-text><br/><br/>
+                            <template lwc:if={displayIndividualCoApp}>
+                                <h3 class="full-width-header-CoApp slds-p-around_medium">
+                                    {labels.GC_OCA_CoApp_Subheader_Title}
+                                </h3>&nbsp;
+                            </template>
+                            <template lwc:else>
+                                <h3 class="full-width-header-CoApp slds-p-around_medium">
+                                    {labels.GC_OCA_Coapplicant_Info_CoSigner}
+                                </h3>&nbsp;
+                            </template>
+
+                        <lightning-layout vertical-align="start" class="slds-grid slds-wrap">
+                            <template for:each={sectionDetail.fieldDisplayList} for:item="fieldName">
+
+                            <!-- Co- Applicant type Business Elements  -->
+                            
+                            <template if:true={displayBusinessCoApp}>
+                                <template if:true={fieldName.isBusinessCoApp}>
+                                    <template if:true={fieldName.isFullLengthField}>
+                                        <lightning-layout-item key={fieldName.fieldApiName} size="12" class="slds-p-around_medium"
+                                            style="padding: 0px 16px;">
+                                            <template if:true={fieldName.type}>
+                                                <!-- Added this condition for - when type is blank then will not display lightning input OR header -->
+                                                <template if:true={fieldName.displayTypeHeader}>
+                                                    <div class="full-width-header slds-p-around_medium" name={fieldName.sectionHeader}>
+                                                        <p>{fieldName.fieldLabel}</p>
+                                                    </div>&nbsp;
+                                                </template>
+                                            <template if:true={fieldName.displayTypeInputField}>
+                                                <template if:true={fieldName.isOther}>
+                                                    <!-- 61675: Added Max Length attribute -->
+                                                    <lightning-input type={fieldName.type} label={fieldName.fieldLabel}
+                                                        key={fieldName.fieldApiName} value={fieldName.fieldValue}
+                                                        required={fieldName.isRequired} name={fieldName.fieldApiName}
+                                                        onchange={handleChange} data-target-id={fieldName.fieldSequence}
+                                                        placeholder={fieldName.placeholderLabel} variant={fieldName.variant}
+                                                        pattern="^[A-Za-z0-9.,'&amp;\- ]*$"
+                                                        data-id={fieldName.type} max-length={fieldName.maxLengthField} ></lightning-input>
+                                                    </template>
+                                                </template>
+                                            </template>
+                                        </lightning-layout-item>
+                                    </template> 
+                                    <!-- full lenght end -->
+                                </template>
+                            </template>
+
+
+                            <!-- Co- Applicant type Individual Elements  -->
+                            <template if:true={displayIndividualCoApp}>
+                                <template if:true={fieldName.isIndividualCoApp}>
+                                    <template if:false={fieldName.isFullLengthField}>
+                                        <template if:false={fieldName.displayTripleInputLayout}>
+                                            <lightning-layout-item key={fieldName.fieldApiName} size="6">
+                                                <div class="slds-p-around_medium lgc-bg" style="padding: 0px 16px;"
+                                                    key={fieldName.fieldApiName}>
+                    
+                                                    <template if:true={fieldName.type}>
+                                                        <!-- Added this condition for - when type is blank then will not display lightning input OR header -->
+                                                        <template if:true={fieldName.displayTypeHeader}>
+                                                            <div class="full-width-header slds-p-around_medium" name={fieldName.sectionHeader}>
+                                                                <p>{fieldName.sectionHeader}</p>
+                                                            </div>&nbsp;
+                                                        </template>
+                    
+                                                        <template if:true={fieldName.displayTypeInputField}>
+                                                            <template if:true={fieldName.isPicklist}>
+                                                                <!-- Render a lightning-combobox for picklist fields -->
+                                                                <lightning-combobox label={fieldName.fieldLabel}
+                                                                    name={fieldName.fieldApiName} 
+                                                                    value={fieldName.fieldValue} required={fieldName.isRequired}
+                                                                    options={fieldName.picklistOptions} onchange={handleChange}
+                                                                    data-target-id={fieldName.fieldSequence} class=""
+                                                                    placeholder={fieldName.placeholderLabel} variant={fieldName.variant}
+                                                                    data-id={fieldName.fieldApiName}></lightning-combobox>
+                                                            </template>
+                    
+                                                            <template if:true={fieldName.isradio}>
+                                                                <!-- Render a lightning-radio-group for radio fields -->
+                                                                <lightning-radio-group label={fieldName.fieldLabel}
+                                                                    name={fieldName.fieldApiName} 
+                                                                    value={fieldName.fieldValue} required={fieldName.isRequired}
+                                                                    options={fieldName.picklistOptions} onchange={handleChange} type="radio"
+                                                                    data-target-id={fieldName.fieldSequence} class="slds-radio_faux"
+                                                                    data-id={fieldName.type}></lightning-radio-group>
+                                                            </template>
+                                                             <template if:true={fieldName.isphone}>
+
+                                                                <c-gc_oca_genericphonefield code_label={fieldName.fieldLabel}
+                                                                    passed-in-phone={fieldName.fieldValue} onchange={handleChange}
+                                                                    data-target-id={fieldName.fieldSequence} data-id={fieldName.type}
+                                                                    phone_required={fieldName.isRequired}
+                                                                    code_required={fieldName.isRequired} guestuser=true
+                                                                    phone_placeholder={fieldName.placeholderLabel}
+                                                                    variant={fieldName.variant}
+                                                                    default-country={fieldName.defaultCountryCode> <!--Added as part of story 62285 to make country code dynamic-->
+                                                                    </c-gc_oca_genericphonefield>
+                                                            </template>
+
+                                                            <template if:true={fieldName.isOther}>
+                                                                <lightning-input type={fieldName.type} data-entry={fieldName.fieldApiName} label={fieldName.fieldLabel}
+                                                                    key={fieldName.fieldApiName} value={fieldName.fieldValue}
+                                                                    required={fieldName.isRequired} name={fieldName.fieldApiName}
+                                                                    onchange={handleChange} data-target-id={fieldName.fieldSequence} class=""
+                                                                    placeholder={fieldName.placeholderLabel} variant={fieldName.variant} max-length={fieldName.maxLengthField} 
+                                                                    data-id={fieldName.type}></lightning-input>
+                                                            </template>
+                                                        </template>
+                                                    </template>
+                                                </div>
+                                            </lightning-layout-item>
+                                        </template>
+                                    </template> <!--two field layout end -->
+
+                                    <template if:true={fieldName.isFullLengthField}>
+                                        <lightning-layout-item key={fieldName.fieldApiName} size="12" class="slds-p-around_medium"
+                                            style="padding: 0px 16px;">
+                                            <template if:true={fieldName.displayTypeInputField}>
+                                                <template if:true={fieldName.isPicklist}>
+                                                    <!-- Render a lightning-combobox for picklist fields -->
+                                                    <lightning-combobox label={fieldName.fieldLabel} value={fieldName.fieldValue}
+                                                        required={fieldName.isRequired} options={fieldName.picklistOptions}
+                                                        onchange={handleChange} data-target-id={fieldName.fieldSequence}
+                                                        placeholder={fieldName.placeholderLabel} variant={fieldName.variant}
+                                                        data-id={fieldName.type}></lightning-combobox>
+                                                </template>
+                                                
+                    
+                                                <template if:true={fieldName.isradio}>
+                                                    <!-- Render a lightning-radio-group for radio fields -->
+                                                    <lightning-radio-group label={fieldName.fieldLabel} value={fieldName.fieldValue}
+                                                        name={fieldName.fieldApiName}
+                                                        required={fieldName.isRequired} options={fieldName.picklistOptions}
+                                                        onchange={handleChange} type="radio" data-target-id={fieldName.fieldSequence}
+                                                        data-id={fieldName.fieldApiName}></lightning-radio-group>
+                                                </template>
+                                                <template if:true={fieldName.isphone}>
+                                                    <c-gc_oca_genericphonefield code_label={fieldName.fieldLabel}
+                                                        passed-in-phone={fieldName.fieldValue} onchange={handleChange}
+                                                        data-target-id={fieldName.fieldSequence} data-id={fieldName.type}
+                                                        phone_required={fieldName.isRequired} code_required={fieldName.isRequired}
+                                                        phone_placeholder={fieldName.placeholderLabel}  guestuser=true
+                                                        variant={fieldName.variant}
+                                                        default-country={fieldName.defaultCountryCode>  <!--Added as part of story 62285 to make country code dynamic-->
+                                                        </c-gc_oca_genericphonefield>
+                                                </template>
+
+                                                <template if:true={fieldName.isOther}>
+                                                    <lightning-input type={fieldName.type} label={fieldName.fieldLabel}
+                                                        key={fieldName.fieldApiName} value={fieldName.fieldValue}
+                                                        required={fieldName.isRequired} name={fieldName.fieldApiName}
+                                                        onchange={handleChange} data-target-id={fieldName.fieldSequence}
+                                                        placeholder={fieldName.placeholderLabel} variant={fieldName.variant}
+                                                        data-id={fieldName.type}></lightning-input>
+                                                </template>
+                                            </template>
+                    
+                                            <template if:true={fieldName.displayTypeHeader}>
+                                                <div class="full-width-header slds-p-around_medium" data-id={fieldName.fieldLabel}>
+                                                    <p>{fieldName.fieldLabel}</p>
+                                                </div>&nbsp;
+                                            </template>
+                    
+                                        </lightning-layout-item>
+                                    </template> 
+                                    <!-- full lenght end -->
+
+                                    <template if:true={fieldName.displayTripleInputLayout}>
+                                        <lightning-layout-item key={fieldName.fieldApiName} size="4" class="slds-p-around_medium mobContainer"
+                                            style="padding: 0px 16px;font-size: 14px;">
+                                            <template if:true={fieldName.displayTypeInputField}>
+                                                <template if:true={fieldName.isPicklist}>
+                                                    <!-- Render a lightning-combobox for picklist fields -->
+                                                    <lightning-combobox label={fieldName.fieldLabel} value={fieldName.fieldValue} class=""
+                                                        required={fieldName.isRequired} options={fieldName.picklistOptions}
+                                                        onchange={handleChange} data-target-id={fieldName.fieldSequence}
+                                                        placeholder={fieldName.placeholderLabel} variant={fieldName.variant}
+                                                        data-id={fieldName.fieldApiName} name={fieldName.fieldApiName}></lightning-combobox>
+                                                </template>
+                                            </template>
+                                            <template if:true={fieldName.isOther}>
+                                                <lightning-input type={fieldName.type} label={fieldName.fieldLabel} class=""
+                                                    key={fieldName.fieldApiName} value={fieldName.fieldValue}
+                                                    required={fieldName.isRequired} name={fieldName.fieldApiName} onchange={handleChange}
+                                                    data-target-id={fieldName.fieldSequence} placeholder={fieldName.placeholderLabel} max-length={fieldName.maxLengthField}
+                                                    pattern={fieldName.regexPattern}
+                                                    variant={fieldName.variant} data-id={fieldName.fieldApiName}></lightning-input>
+                                            </template>
+                                        </lightning-layout-item>
+                                    </template>
+                                    <!-- triple input layout end -->
+                                </template>
+                            </template>
+                            <!-- Individual End -->
+
+
+                            <!-- Common elements in Business & Individual start from here  -->
+                            <template if:false={fieldName.isIndividualCoApp}>
+                            <template if:false={fieldName.isBusinessCoApp}>
+                                <template if:false={fieldName.isFullLengthField}>
+                                    <template if:false={fieldName.displayTripleInputLayout}>
+                                        <lightning-layout-item key={fieldName.fieldApiName} size="6">
+                                            <div class="slds-p-around_medium lgc-bg" style="padding: 0px 16px;"
+                                                key={fieldName.fieldApiName}>
+                
+                                                <template if:true={fieldName.type}>
+                                                    <!-- Added this condition for - when type is blank then will not display lightning input OR header -->
+                                                    <!-- test - {fieldName.displayTypeHeader} -->
+                                                    <template if:true={fieldName.displayTypeHeader}>
+                                                        <div class="full-width-header slds-p-around_medium" name={fieldName.sectionHeader}>
+                                                            <p>{fieldName.sectionHeader}</p>
+                                                        </div>&nbsp;
+                                                    </template>
+                
+                                                    <template if:true={fieldName.displayTypeInputField}>
+                                                        <template if:true={fieldName.isPicklist}>
+                                                            <!-- Render a lightning-combobox for picklist fields -->
+                                                            <lightning-combobox label={fieldName.fieldLabel}
+                                                                name={fieldName.fieldApiName} 
+                                                                value={fieldName.fieldValue} required={fieldName.isRequired}
+                                                                options={fieldName.picklistOptions} onchange={handleChange}
+                                                                data-target-id={fieldName.fieldSequence} class=""
+                                                                placeholder={fieldName.placeholderLabel} variant={fieldName.variant}
+                                                                data-id={fieldName.fieldApiName}></lightning-combobox>
+                                                        </template>
+                
+                                                        <template if:true={fieldName.isradio}>
+                                                            <!-- Render a lightning-radio-group for radio fields -->
+                                                            <lightning-radio-group label={fieldName.fieldLabel}
+                                                                name={fieldName.fieldApiName} 
+                                                                value={fieldName.fieldValue} required={fieldName.isRequired}
+                                                                options={fieldName.picklistOptions} onchange={handleChange} type="radio"
+                                                                data-target-id={fieldName.fieldSequence} class="slds-radio_faux"
+                                                                data-id={fieldName.type}></lightning-radio-group>
+                                                        </template>
+                                                        <template if:true={fieldName.isphone}>
+
+                                                            <c-gc_oca_genericphonefield code_label={fieldName.fieldLabel}
+                                                                passed-in-phone={fieldName.fieldValue} onchange={handleChange}
+                                                                data-target-id={fieldName.fieldSequence} data-id={fieldName.type}
+                                                                phone_required={fieldName.isRequired}
+                                                                code_required={fieldName.isRequired} guestuser=true
+                                                                phone_placeholder={fieldName.placeholderLabel}
+                                                                variant={fieldName.variant}
+                                                                default-country={fieldName.defaultCountryCode}>    <!--Added as part of story 62285 to make country code dynamic-->
+                                                            </c-gc_oca_genericphonefield>
+                                                        </template>
+                                                        <template if:true={fieldName.isOther}>
+                                                            <lightning-input type={fieldName.type} data-entry={fieldName.fieldApiName} label={fieldName.fieldLabel}
+                                                                key={fieldName.fieldApiName} value={fieldName.fieldValue}
+                                                                required={fieldName.isRequired} name={fieldName.fieldApiName}
+                                                                onchange={handleChange} data-target-id={fieldName.fieldSequence} class=""
+                                                                placeholder={fieldName.placeholderLabel} variant={fieldName.variant} max-length={fieldName.maxLengthField} 
+                                                                data-id={fieldName.type}></lightning-input>
+                                                        </template>
+                                                    </template>
+                                                </template>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </template>
+                                 </template> <!--two field layout end -->
+
+                                
+                
+                                <template if:true={fieldName.isFullLengthField}>
+                                    <lightning-layout-item key={fieldName.fieldApiName} size="12" class="slds-p-around_medium"
+                                        style="padding: 0px 16px;">
+                                        <template if:true={fieldName.displayTypeInputField}>
+                                            <template if:true={fieldName.isPicklist}>
+                                                <!-- Render a lightning-combobox for picklist fields -->
+                                                <lightning-combobox label={fieldName.fieldLabel} value={fieldName.fieldValue}
+                                                    required={fieldName.isRequired} options={fieldName.picklistOptions}
+                                                    onchange={handleChange} data-target-id={fieldName.fieldSequence}
+                                                    placeholder={fieldName.placeholderLabel} variant={fieldName.variant}
+                                                    data-id={fieldName.type}></lightning-combobox>
+                                            </template>
+                
+                                            <template if:true={fieldName.isradio}>
+                                                <!-- Render a lightning-radio-group for radio fields -->
+                                                <lightning-radio-group label={fieldName.fieldLabel} value={fieldName.fieldValue}
+                                                    name={fieldName.fieldApiName}
+                                                    required={fieldName.isRequired} options={fieldName.picklistOptions}
+                                                    onchange={handleChange} type="radio" data-target-id={fieldName.fieldSequence}
+                                                    data-id={fieldName.fieldApiName}></lightning-radio-group>
+                                            </template>
+                                            <template if:true={fieldName.isphone}>
+                                                <c-gc_oca_genericphonefield code_label={fieldName.fieldLabel}
+                                                    passed-in-phone={fieldName.fieldValue} onchange={handleChange}
+                                                    data-target-id={fieldName.fieldSequence} data-id={fieldName.type}
+                                                    phone_required={fieldName.isRequired} code_required={fieldName.isRequired}
+                                                    phone_placeholder={fieldName.placeholderLabel}  guestuser=true
+                                                    variant={fieldName.variant}
+                                                    default-country={fieldName.defaultCountryCode}>   <!--Added as part of story 62285 to make country code dynamic-->
+                                                </c-gc_oca_genericphonefield>
+                                            </template>
+                                            <template if:true={fieldName.isOther}>
+                                                <lightning-input type={fieldName.type} label={fieldName.fieldLabel}
+                                                    key={fieldName.fieldApiName} value={fieldName.fieldValue}
+                                                    required={fieldName.isRequired} name={fieldName.fieldApiName}
+                                                    onchange={handleChange} data-target-id={fieldName.fieldSequence}
+                                                    placeholder={fieldName.placeholderLabel} variant={fieldName.variant}
+                                                    data-id={fieldName.type}></lightning-input>
+                                            </template>
+                                        </template>
+                
+                                        <template if:true={fieldName.displayTypeHeader}>
+                                           <!--<div class="full-width-header slds-p-around_medium" data-id={fieldName.fieldLabel}>
+                                                <p>{fieldName.fieldLabel}</p>
+                                            </div>&nbsp;-->
+                                            <!-- Cat Commercial Acccount Section Start-->
+                            <!-- Cat Commercial Account Label div tag US 81391-->
+                            <template if:true={isAULocale}>
+                                <div class="full-width-header slds-p-around_medium">
+                                    <p>{labels.GC_OCA_Customer_Agreement_Header}</p>
+                                </div>&nbsp;
+                                <div class="slds-scrollable" style="height:300px;width:100%">
+                                    <lightning-formatted-rich-text value={catCardTcs}></lightning-formatted-rich-text>
+                                </div> &nbsp;
+                                <lightning-input class="slds-size_1-of-1" type="checkbox" label={labels.GC_OCA_Agree_To_CatCard_CustomerAgreement}
+                                    value={signFormCheck} name="catCardCustAgree" onchange={handleChange} required></lightning-input><br />
+                                <div class="business-declaration-checkbox">
+                                    <lightning-input class = "margin-bottom" type="checkbox" label={labels.GC_OCA_Business_Purpose_Declaration} value={signFormCheck}
+                                        name="busPurpose" onchange={handleChange} required></lightning-input>
+                                    <lightning-formatted-rich-text class = "display-underline" value={labels.GC_OCA_Business_Purpose_Declaration_Hyperlink}>
+                                    </lightning-formatted-rich-text>
+                                </div>
+                            </template>
+                            <!-- Cat Commercial Acccount Section END US 81391--> 
+<!-- GVN Beginning of Application Notices-->
+                                            <template if:true={isAULocale}>
+                                            <template if:true={fieldName.displayApplicationNotice}>
+                                                <div class="full-width-header slds-p-around_medium">
+                                                    <p>{fieldName.fieldLabel}</p>
+                                                </div>&nbsp;
+                                                <div class="slds-scrollable" style="height:300px;width:100%">
+                                                    <lightning-formatted-rich-text value={tcs}></lightning-formatted-rich-text>
+                                                </div> &nbsp;
+                                            </template>
+                                             </template>
+<!-- GVN END of Application Notices-->
+                                            
+
+                                            
+
+                                            
+                                        </template>
+                
+                                    </lightning-layout-item>
+                                </template> 
+                                <!-- full lenght end -->
+
+                                <template if:true={fieldName.displayTripleInputLayout}>
+                                    <lightning-layout-item key={fieldName.fieldApiName} size="4" class="slds-p-around_medium mobContainer"
+                                        style="padding: 0px 16px;font-size: 14px;">
+                                        <template if:true={fieldName.displayTypeInputField}>
+                                            <template if:true={fieldName.isPicklist}>
+                                                <!-- Render a lightning-combobox for picklist fields -->
+                                                <lightning-combobox label={fieldName.fieldLabel} value={fieldName.fieldValue} class=""
+                                                    required={fieldName.isRequired} options={fieldName.picklistOptions}
+                                                    onchange={handleChange} data-target-id={fieldName.fieldSequence}
+                                                    placeholder={fieldName.placeholderLabel} variant={fieldName.variant}
+                                                    data-id={fieldName.fieldApiName} name={fieldName.fieldApiName}></lightning-combobox>
+                                            </template>
+                                        </template>
+                                        <template if:true={fieldName.isOther}>
+                                            <lightning-input type={fieldName.type} label={fieldName.fieldLabel} class=""
+                                                key={fieldName.fieldApiName} value={fieldName.fieldValue}
+                                                required={fieldName.isRequired} name={fieldName.fieldApiName} onchange={handleChange}
+                                                data-target-id={fieldName.fieldSequence} placeholder={fieldName.placeholderLabel} max-length={fieldName.maxLengthField} pattern={fieldName.regexPattern} message-when-pattern-mismatch={fieldName.regexPatternError}
+                                                variant={fieldName.variant} data-id={fieldName.fieldApiName}></lightning-input>
+                                        </template>
+                                    </lightning-layout-item>
+                                </template>
+                                <!-- triple input layout end -->
+
+                            </template>
+                            </template>
+                            <!-- Common elements in Business & Individual END here  -->
+                                    
+                            </template> 
+
+                            <template if:true={idVerificationEnabled}>
+                                
+                                <template if:true={callIDVComponent}> <!-- 69811-->
+                                  
+                                <div class="idv-Section">
+                                    <c-gc_oca_idv_verification currentoca={ocaDataObj} 
+                                                               primaryowneroca={primaryOwner} 
+                                                               onidvverificationstarted={handleIDV_Verification} 
+                                                               showinprogressstatuscoapp={showinprogressidv} 
+                                                               guestuser=true
+                                                               isprimaryowner=false
+                                                               ></c-gc_oca_idv_verification>	
+                                </div>
+                            </template>
+                            <lightning-layout-item size="12" class="slds-p-around_medium">
+                                <div class="full-width-header slds-p-around_medium">
+                                    <p>{labels.GC_OCA_Cat_Terms_Of_Use_Title}</p>
+                                </div>&nbsp;
+                            </lightning-layout-item>
+                            </template> 	
+                        <template if:false={isAULocale}>
+                        <template if:false={idVerificationEnabled}>
+                            <!-- When ID Verification is NOT Enabled -->
+                            <lightning-layout-item size="12" class="slds-p-around_medium">
+                                <div class="full-width-header slds-p-around_medium">
+                                    <p>{labels.GC_OCA_Cat_Terms_Of_Use_Title}</p>
+                                </div>&nbsp;
+                            </lightning-layout-item>
+                        </template>	
+                           
+                        <lightning-layout-item>
+                                    <div class="slds-scrollable slds-m-bottom_medium slds-p-left_medium" style="height:300px;width:100% ">
+                                        <lightning-formatted-rich-text value={tcs}></lightning-formatted-rich-text> 
+                                    </div>
+                                </lightning-layout-item>
+                                </template>
+                                <template if:true={ocaOwner.Online_Credit_Application__r.isJointApp__c}>
+                                    <!-- AU-80037: Hide Dealer checkbox/text -->
+                                    <template if:false={isAULocale}>
+                                        <lightning-input type="checkbox"  value={jointAppCheck} onchange={handleJointAppChange}
+                                        label={labels.GC_OCA_IsJointApp} class="slds-m-top_medium">
+                                        </lightning-input>
+                                        <ul class="slds-list_dotted">
+                                            <li>
+                                                <lightning-formatted-rich-text value={labels.GC_OCA_IsJoint_App_Part_1}></lightning-formatted-rich-text>&nbsp; {ocaOwner.Online_Credit_Application__r.Dealer_Name__r.Name}&nbsp;({dealerInfo})&nbsp;  
+                                                <lightning-formatted-rich-text value={labels.GC_OCA_IsJoint_App_Part_3}></lightning-formatted-rich-text>
+                                            </li>
+                                            <li>
+                                                {labels.GC_OCA_IsJointApp_Part_2}
+                                            </li>
+                                        </ul>
+                                    </template>
+                                </template><br/>
+                                <lightning-input  type="checkbox" label={labels.GC_OCA_Label_Dual_Agree_to_Terms} value={signFormCheck}
+                                name="signFormCheck" required></lightning-input>
+                                <!-- AU-US 81391: Hide part of the section due to swap -->
+                                <template if:false={isAULocale}>
+                                <div class="full-width-header slds-p-around_medium">
+                                    <p>{labels.GC_OCA_Customer_Agreement_Header}</p>
+                                </div>&nbsp;
+                                <div class="slds-scrollable" style="height:300px;width:100%">
+                                    <lightning-formatted-rich-text value={catCardTcs}></lightning-formatted-rich-text>
+                                </div> &nbsp;
+                                </template>
+                                <!-- <template if:true={isAULocale}>
+                                 <lightning-input class="slds-size_1-of-1" type="checkbox" label={labels.GC_OCA_Agree_To_CatCard_CustomerAgreement} value={signFormCheck}
+                                name="catCardCustAgree" onchange={handleChange} required></lightning-input><br/><br/>
+
+                                <lightning-input class="slds-size_1-of-1" type="checkbox" label={labels.GC_OCA_Business_Purpose_Declaration} value={signFormCheck}
+                                name="busPurpose" onchange={handleChange} required></lightning-input>
+                            </template> -->
+
+                                <lightning-input class="slds-size_1-of-1" name="SignName" label={labels.GC_OCA_Dual_Label_Signature}  
+                                                    required onchange={handleChange} variant="">
+                                </lightning-input>
+
+                            </lightning-layout>
+                            <div class="slds-grid slds-wrap slds-m-top_medium">
+                                <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                                    <lightning-button label="Submit" disabled={receivedIDVValue} onclick={submitCoAppForm} class="custom-button slds-m-top_medium"
+                                        variant="brand">
+                                    </lightning-button>
+                    
+                                </div>
+                            </div>
+                    
+                            <template if:true={isLoading}>
+                                <div class="spinner-wrapper">
+                                    <lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+                                </div>
+                            </template>
+                        </div>
+                </div>
+            </template>
+            <template lwc:else>
+                <template lwc:if={alreadySigned}>
+                    <div class="slds-p-around_medium" variant="brand">
+                        <h2 class="slds-text-heading_medium">
+                            {labels.GC_OCA_CoApp_Confirm_Title}
+                        </h2>
+                        <p class="sub-summary slds-m-top_medium">
+                            <lightning-formatted-rich-text value={labels.GC_OCA_CoApp_Confirm_Tagline}></lightning-formatted-rich-text>
+                        </p>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <p class="sub-summary slds-m-top_medium">
+                        {invalidReason}
+                    </p>
+                </template>
+            </template>
+        </div>
+    </div>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class={modalClass}>
+        <div class="slds-modal__container">
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <lightning-formatted-rich-text value={labels.GC_GC_OCA_Privacy_Disclaimer_CoApp}></lightning-formatted-rich-text>
+                <lightning-button label={labels.GC_GC_OCA_Privacy_Agree} variant="brand" class="large fullwidth" onclick={closeModal}></lightning-button>
+            </div>
+        </div>
+    </section>
+    <div class={modalBackDropClass}></div>
+
+    <template lwc:if={showMaxAttemptPopup}>
+			<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+					 aria-describedby="modal-content-id-132"
+					 class="slds-modal slds-fade-in-open">
+				<div class="slds-modal__container">
+					<header class="slds-modal__header">
+						<h2 id="modal-heading-0132" class="slds-text-heading_medium slds-hyphenate">
+							{labels.ID_Verification_Limit_Reached}
+						</h2>
+					</header>
+					<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-132">
+						<p>
+							<lightning-formatted-rich-text value={labels.ID_Verification_Limit_Reached_Message}></lightning-formatted-rich-text> 
+						</p>
+					</div>
+					<footer class="slds-modal__footer">
+						<button class="slds-button slds-button_outline-brand" onclick={closeIdvmodalpopup}>
+							{labels.GC_NewCreditApplication_Cancel}
+						</button>
+					</footer>
+				</div>
+			</section>
+			<div class="slds-backdrop slds-backdrop_open"></div>
+			</template>
+</template>

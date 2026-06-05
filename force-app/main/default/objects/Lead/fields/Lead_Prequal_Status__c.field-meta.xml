@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Prequal_Status__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+	OR(ISPICKVAL(CAT_Fi_PSE_Processed__c, &apos;Not Processed&apos;) ,ISPICKVAL(CAT_Fi_PSE_Processed__c, &apos;Error&apos;)),
+		&apos;Not Submitted&apos;,
+	IF(DnB_Error__c == &apos;Country not eligible for D&amp;B Call&apos;, &apos;Not Submitted&apos;,
+	IF(Pre_Qualification_Amount__c &gt;0 &amp;&amp; Retry_Flag__c == false, 
+		&apos;Yes&apos;, 
+	IF(OR(ISPICKVAL(CAT_Fi_PSE_Processed__c, &apos;Processed by CAT Fi&apos;),ISPICKVAL(CAT_Fi_PSE_Processed__c, &apos;Processed by CRMI&apos;)) &amp;&amp; Retry_Flag__c == false, 
+		&apos;No&apos;, 
+	 &apos;&apos; ))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Lead Prequal Status</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

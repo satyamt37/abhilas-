@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Subordination_should_have_Parent</fullName>
+    <active>false</active>
+    <description>Subordination should have Parent either Contract or Credit app</description>
+    <errorConditionFormula>AND(ISBLANK(Contract__c),ISBLANK(Credit_App__c))</errorConditionFormula>
+    <errorDisplayField>First_Attempt__c</errorDisplayField>
+    <errorMessage>Subordination must be related to a Credit App or a Contract</errorMessage>
+</ValidationRule>

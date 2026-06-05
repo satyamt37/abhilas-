@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Sales_Tax_Adjustment</fullName>
+    <active>true</active>
+    <description>If Sales_Tax_Adjustment__c has a value, then make Sales_Tax_Adjustment_Reason__c required.</description>
+    <errorConditionFormula>AND(Sales_Tax_Adjustment__c &lt;&gt; 0, 
+OR(
+ISPICKVAL(Sales_Tax_Adjustment_Reason__c , &apos;&apos; ),
+ISPICKVAL(Sales_Tax_Adjustment_Reason__c , &apos;None&apos; )))</errorConditionFormula>
+    <errorDisplayField>Sales_Tax_Adjustment_Reason__c</errorDisplayField>
+    <errorMessage>Please enter an adjustment reason message under the field.</errorMessage>
+</ValidationRule>

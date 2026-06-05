@@ -1,0 +1,61 @@
+<aura:component controller="GC_NA_PaymentHistoryController" implements="forceCommunity:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId" access="global" >
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+    
+	<aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="contract" type="object" />
+    <aura:attribute name="contractId" type="String" />
+    <aura:attribute name="contractFields" type="String[]" default="['Name', 'Term__c', 'Next_Due_Date__c', 'Booking_Date__c', 'Last_Cash_Applied_Date__c', 'Balance_Remaining__c', 'Termination_Date__c', 'Final_Payment_Date__c']" />
+    <aura:attribute name="pdfURL" type="string"/>
+    <aura:attribute name="isOffSystem" type="boolean" />
+    <aura:attribute name="countrySetting" type="Object" />
+    <aura:attribute name="currency" type="string" />
+
+    <aura:attribute name="IsLoading" type="Boolean" default="false" />
+	<aura:attribute name="tableData" type="List" default="[]"/>  
+    <aura:attribute name="unfilteredItems" type="List" default="[]"/>  
+    <aura:attribute name="Data" type="List" default="[]"/>   
+    <aura:attribute name="Columns" type="List"/>
+    <aura:attribute name="searchQuery" type="String"/>
+    <aura:attribute name="dataStartDate" type="Date" default=""/>
+    <aura:attribute name="dataEndDate" type="Date" default=""/>
+    <aura:attribute name="defaultSortbyColumn" type="string"/>
+
+    <aura:handler name="startDate" event="c:GC_DateFilterApplied" action="{!c.setStartDate}" />
+    <aura:handler name="endDate" event="c:GC_DateFilterApplied" action="{!c.setEndDate}" />
+    <aura:handler name="UpdateData" event="c:GC_CC_DataTable_Events" action="{!c.filterData}" />
+    <aura:registerEvent name="Refreshing" type="c:GC_CC_DataTable_Events"/>
+    
+    <div>
+    	<c:GC_PageHeader title="{! $Label.c.GP_Payment_History }" buttonTitle="{!$Label.c.GP_View_All}" buttonLink="/gc-contracts" />
+        <br/>
+        <h3 class="title"><ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> - <ui:outputText class="strong" value="{!v.contract.Name}" /></h3>
+        <h4 class="company"><ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> - <ui:outputText value="{!v.contract.Account__r.Name}" /></h4>
+        
+        <c:GC_CC_DateFilter />
+        <br/>
+        <br/>
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                <a href="{!v.pdfURL}" class="slds-m-top_medium" target="_blank">
+                    <lightning:icon iconName="doctype:pdf" size="small" alternativeText="Doc image" />&nbsp;&nbsp;{!$Label.c.GP_Print_View}
+                </a>
+            </div>
+        </div>
+        <br/>
+        <!-- do not load table until sorting column is set -->
+        <aura:if isTrue="{!notequals(v.defaultSortbyColumn, null)}">
+            <c:GC_CC_DataTableClientSide aura:id="payhistorytable"
+                ShowSearch="true"     
+                ShowPagination="true"
+                ShowTitle="true"
+                pagesize="10"
+                Title="{!$Label.c.GP_Payment_History}"
+                IsLoading="{!v.IsLoading}"
+                Columns="{!v.Columns}"
+                Data="{!v.tableData}"
+                sortedBy="{#v.defaultSortbyColumn}"
+                sortedDirection="DESC" />
+        </aura:if>
+        
+    </div>
+</aura:component>

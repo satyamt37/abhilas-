@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Corporate_Accounts2</fullName>
+    <columns>Account_Manager__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CCAN__c</columns>
+    <columns>ACCOUNT.ADDRESS1_CITY</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>Cust_Number_of_Contracts__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Customer_Since__c</columns>
+    <columns>Fiscal_Year_End__c</columns>
+    <columns>Financials_Received__c</columns>
+    <columns>Next_Contract_Expiring__c</columns>
+    <columns>Lease_Loan_Mix__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Customer_Account_Type</value>
+    </filters>
+    <filters>
+        <field>Customer_Classification__c</field>
+        <operation>contains</operation>
+        <value>corporate,7</value>
+    </filters>
+    <filters>
+        <field>Total_Original_Financed_Amt__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <label>1) Corporate Accts</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>USFCC</group>
+        <group>USFCCAreaManagers</group>
+        <role>NABCSalesMgr</role>
+        <role>NABC_East_SSM</role>
+        <role>NABC_East_SSR</role>
+        <role>NABC_West_SSM</role>
+        <role>NABC_West_SSR</role>
+        <role>NA_Corporate_Accts_TM</role>
+    </sharedTo>
+</ListView>

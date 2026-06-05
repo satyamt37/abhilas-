@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pending_Reasons_Pre_Funded__c</fullName>
+    <label>Pending Reasons Pre Funded</label>
+    <summaryFilterItems>
+        <field>Pending_Reason__c.Pending_Reason_Type__c</field>
+        <operation>equals</operation>
+        <value>Pre-Funding</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Pending_Reason__c.IsClosed__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Pending_Reason__c.Deal__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

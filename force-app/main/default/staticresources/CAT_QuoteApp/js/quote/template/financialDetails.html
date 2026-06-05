@@ -1,0 +1,269 @@
+<div>
+          <form class="form-horizontal cat-formControl" role="form" novalidate>
+            <div class="panel panel-primary">
+              <p><%-bundle.lblFinancialDetails%></p>
+              <div class="cat-totalPrice"><span class="pull-left"><%-bundle.lblttlprice%></span><span class="pull-right"><strong><%-numeral(totalAmount).format()%></strong></span></div>
+              <div class="panel-heading clearfix clearFloat">
+                <div class="panel-title pull-left"><%-bundle.lblbasicinp%></div>
+              </div>
+			   <%_.each(basicInputs,function(item,key) { %>
+              <div class="form-group form-group-borderbottom">
+                <div class="controls">
+                  <div class="input-group input-group-borderRemove">
+				  	<label class="control-label input-group-addon"><%-item.fieldLabel%></label>
+                     <% if(item.fieldType == "Free Form – Percent"){%>
+                    <input type="text" class="form-control validateInput number-textfield" maxlength="12" name="<%-item.databaseField%>" id="<%-item.databaseField%>" data-field-type="<%-item.databaseField%>Percent" data-error-field="<%-item.databaseField%>Error" <%if(item.dealerOverride== false && (userRole=="DealerAdmin" || userRole=="DealerUser")){%>readonly<%}%>>
+					 <label class="control-label input-group-addon">%</label>
+					<% }else if(item.fieldType == "Free Form – Amount"){%>	
+						<input type="text" class="form-control validateInput number-textfield" maxlength="12" name="<%-item.databaseField%>" id="<%-item.databaseField%>" data-field-type="<%-item.databaseField%>" data-error-field="<%-item.databaseField%>Error" <%if(item.dealerOverride== false && (userRole=="DealerAdmin" || userRole=="DealerUser")){%>readonly<%}%>>				
+						<label class="control-label input-group-addon fontWeigthNormal" style="padding-right:26px"> <%-currency%></label>
+					<%}
+					else if(item.fieldType == "Free Form – Amount or Percent"){%>
+						<input type="text" class="form-control validateInput number-textfield" maxlength="12" name="<%-item.databaseField%>" id="<%-item.databaseField%>" data-error-field="<%-item.databaseField%>Error" <%if(item.dealerOverride== false && (userRole=="DealerAdmin" || userRole=="DealerUser")){%>readonly<%}%>>
+					 <select class="selectpicker show-tick selectAmountOrPercent " data-live-search="false" name="val-Per-Dropdown" id="<%-item.databaseField%>Options" <%if(item.dealerOverride== false && (userRole=="DealerAdmin" || userRole=="DealerUser")){%>disabled="disabled"<%}%>>
+					 	 <option value="percent" > % </option>
+                      	<option value="amount" ><%-currency%></option>
+                    </select>
+						
+					<%}else if(item.fieldType == "Choice"){%>
+						
+                    <select class="selectpicker show-tick" data-live-search="false" name="<%-item.databaseField%>" id="<%-item.databaseField%>">
+					<%if(item.defaultValue.match(",")){ %>
+					 	<option value="DEFAULT" selected><%-bundle.lblDefault%><%- "( "+item.defaultValue+" )" %></option> 
+					<%}%>
+					 <%_.each(item.choices,function(item1,key1) { %>	
+					 	
+							   <%if(item.defaultValue==item1){ %>	
+		                     		 <option value="<%-item1%>" selected><%-item1 %></option>
+		                       <%}else{%>                        
+		                       <option value="<%-item1%>" ><%-item1 %></option><%}%>
+                      <% }); %>
+                    </select>
+					<%}%> 
+                  </div>
+				<p id="<%-item.databaseField%>Error" class="error hide"></p>
+                </div>
+              </div>
+			   <% }); %>
+			   
+				  
+            </div>
+            
+            
+            <div class="panel-group" id="accordion">
+              <div class="panel panel-primary">
+                <div class="panel-heading">
+                  <div class="panel-title"> <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne" id="calButtonToggle"><%-bundle.lbladvnsip%><span class="glyphicon glyphicon-plus pull-right fontSize18"></span> </a> </div>
+                </div>
+                <div id="collapseOne" class="panel-collapse collapse">
+                  <div class="panel panel-primary">
+                  	
+               <%_.each(advancedInputSettings,function(item,key) { %>
+              <div class="form-group form-group-borderbottom">
+                <div class="controls">
+                  <div class="input-group input-group-borderRemove">
+				  	
+                     <% if(item.fieldType == "Free Form – Percent"){%>
+                     <label class="control-label input-group-addon"><%-item.fieldLabel%></label>
+                     <input type="text" class="form-control validateInput number-textfield" maxlength="12" name="<%-item.databaseField%>" id="<%-item.databaseField%>" data-field-type="<%-item.databaseField%>Percent" data-error-field="<%-item.databaseField%>Error" <%if(item.dealerOverride== false && (userRole=="DealerAdmin" || userRole=="DealerUser")){%>readonly<%}%>>
+					 <label class="control-label input-group-addon">%</label>
+					<% }else if(item.fieldType == "Free Form – Amount"){%>
+						<label class="control-label input-group-addon"><%-item.fieldLabel%></label>	
+						<input type="text" class="form-control formatNumber validateInput number-textfield" maxlength="12" name="<%-item.databaseField%>" id="<%-item.databaseField%>" data-field-type="<%-item.databaseField%>" data-error-field="<%-item.databaseField%>Error" <%if(item.dealerOverride== false && (userRole=="DealerAdmin" || userRole=="DealerUser")){%>readonly<%}%>>				
+						<label class="control-label input-group-addon fontWeigthNormal" style="padding-right:26px"> <%-currency%></label>
+					<%}
+					else if(item.fieldType == "Free Form – Amount or Percent"){%>
+						<label class="control-label input-group-addon"><%-item.fieldLabel%></label>
+						<input type="text" class="form-control validateInput number-textfield" maxlength="12" name="<%-item.databaseField%>" id="<%-item.databaseField%>" data-error-field="<%-item.databaseField%>Error" <%if(item.dealerOverride== false && (userRole=="DealerAdmin" || userRole=="DealerUser")){%>readonly<%}%>>
+					 <select class="selectpicker show-tick selectAmountOrPercent" data-live-search="false" name="val-Per-Dropdown" id="<%-item.databaseField%>Options" <%if(item.dealerOverride== false && (userRole=="DealerAdmin" || userRole=="DealerUser")){%>disabled="disabled"<%}%>>
+					 	 <option value="percent" > % </option>
+                      	<option value="amount" ><%-currency%></option>  
+                    </select>
+					
+					<%}else if(item.fieldType == "Choice"){%>	
+						<label class="control-label input-group-addon"><%-item.fieldLabel%></label>				
+                    <select class="selectpicker show-tick" data-live-search="false" name="<%-item.databaseField%>" id="<%-item.databaseField%>">
+					 <%_.each(item.choices,function(item1,key1) { %>
+                      <option value="<%-item1%>"><%-item1 %></option>
+                      <% }); %>
+                    </select>
+					<%}%>
+                  </div>
+				  <p id="<%-item.databaseField%>Error" class="error hide"></p>
+                </div>
+              </div>
+             <% if(item.databaseField=="SkipPayment"){%>
+              	
+              	<%_.each(skipmonths,function(item1,key) { 
+                  		if(item1.databaseField== "SkipPayment"){%>
+                    <div class="form-group">
+                      <div class="controls">
+                        <div class="input-group">
+                          <label class="control-label input-group-addon"><%-item1.fieldLabel%></label>
+                          <div class="pull-right cat-margin5 cat-skipPay">
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonth" id="January">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnjan%> </label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonth" id="February">
+                                <input type="checkbox" checked>
+                                 <%-bundle.btnFeb%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonth" id="March">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnMar%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonth" id="April">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnApr%> </label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonth" id="May">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnMay%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonth" id="June">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnJun%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonth" id="July">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnJul%> </label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonth" id="August">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnAug%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonth" id="September">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnSep%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonth" id="October">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnOct%> </label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonth" id="November">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnNov%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonth" id="December">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnDec%></label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <%}});}%>
+                    
+                      <% if(item.databaseField=="SkipPaymentInterestOnly"){%>
+                    	<%_.each(skipmonths,function(item1,key) { 
+                  		if(item1.databaseField== "SkipPaymentInterestOnly"){%>
+                    <div class="form-group">
+                      <div class="controls">
+                        <div class="input-group">
+                          <label class="control-label input-group-addon"><%-item1.fieldLabel%></label>
+                          <div class="pull-right cat-margin5 cat-skipPay">
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonthInterest" id="January">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnjan%> </label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonthInterest" id="February">
+                                <input type="checkbox" checked>
+                                 <%-bundle.btnFeb%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonthInterest" id="March">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnMar%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonthInterest" id="April">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnApr%> </label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonthInterest" id="May">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnMay%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonthInterest" id="June">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnJun%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonthInterest" id="July">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnJul%> </label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonthInterest" id="August">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnAug%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonthInterest" id="September">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnSep%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonthInterest" id="October">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnOct%> </label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonthInterest" id="November">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnNov%></label>
+                            </div>
+                            <div class="btn-group" data-toggle="buttons">
+                              <label class="btn btn-default skipMonthInterest" id="December">
+                                <input type="checkbox" checked>
+                                <%-bundle.btnDec%></label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <%}});%>
+              	
+              	
+             <% }%>
+              
+			   <% }); %>
+
+                    
+                 
+                  </div>
+                </div>
+              </div>
+            </div>
+                <div class="footerdiv"></div>
+          </form>
+          <div class="panel-footer navbar-fixed-bottom">
+              <div class="btn-toolbar" role="toolbar">
+              	<button class="btn cat-btn-cancel" id="cat-cancelBtn"><%-commonbundle.btncancel%></button>
+              	 <button type="button" id="cat-cals" class="btn cat-btn-success pull-right"><%-bundle.btncalculate%></button>	 
+			  </div>
+            </div>
+        </div>
+        
+
+
+
+
+

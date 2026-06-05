@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valid_PL_Bulk_Email_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>(E_Mail_Warning_Time__c &lt;  NOW()  || E_Mail_Warning_Time__c &gt;=  Shutdown_Time__c)
+&amp;&amp;
+NOT ($Profile.Name == &apos;System Administrator&apos;)
+&amp;&amp;
+$RecordType.Name == &apos;Master_Schedule&apos;</errorConditionFormula>
+    <errorDisplayField>E_Mail_Warning_Time__c</errorDisplayField>
+    <errorMessage>Please select a valid date and time for warning e-mail</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CBD_equals_Commercial_Account</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL(Type, &apos;Credit Application&apos;) &amp;&amp; 
+(Credit_Business_Division__c == &apos;NABC - Commercial Account&apos;) &amp;&amp;
+ISPICKVAL(Retail_Initiative__c, &quot;&quot;) &amp;&amp;  
+RecordTypeId == &quot;012F0000000rlHp&quot; &amp;&amp;  
+ISPICKVAL(Status , &apos;Closed&apos;)</errorConditionFormula>
+    <errorDisplayField>Retail_Initiative__c</errorDisplayField>
+    <errorMessage>Please choose an option before closing the case</errorMessage>
+</ValidationRule>

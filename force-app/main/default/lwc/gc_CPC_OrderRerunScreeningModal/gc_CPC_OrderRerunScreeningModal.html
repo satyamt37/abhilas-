@@ -1,0 +1,21 @@
+<template>
+    <template if:true={trackSpinner}>
+        <lightning-spinner size="medium"></lightning-spinner>
+    </template>
+    <lightning-modal-header label={GC_CPC_BridgerRerunScreeningTitleLbl}></lightning-modal-header>
+    <div class="slds-text-align--center">
+        <lightning-modal-body>
+            <div>
+                <div>
+                    <div style="margin-left:1cm;margin-right:1cm">
+                        <span style="font-size:15px;">{content}</span>
+                    </div>
+                </div>
+            </div>
+        </lightning-modal-body>
+    </div>    
+    <lightning-modal-footer>
+        <lightning-button label={GC_CA_CancelBtnLbl} onclick={handleCloseClick} class="slds-m-left_x-small"></lightning-button>
+        <lightning-button label={GC_CPC_BridgerRerunScreeningButtonLbl} variant="brand" onclick={handleRerunScreening} class="slds-m-left_x-small"></lightning-button>
+    </lightning-modal-footer>
+</template>

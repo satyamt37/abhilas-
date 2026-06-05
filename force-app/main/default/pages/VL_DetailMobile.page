@@ -1,0 +1,33 @@
+<apex:page standardController="Asset__c" cache="false"
+    extensions="VL_DetailController" showHeader="false"
+    standardStylesheets="false" applyHtmlTag="false">
+
+{!Asset__c.SerialNumber__c}<br />
+    <br />
+
+    <!-- Start Mode button disabled if user is not VL Access Level 1, 2, 4, or 5 -->
+    <apex:form >
+        <apex:commandButton value="{!$Label.vl_disable}"
+            action="{!disableMachine}"
+            disabled="{!NOT(ISPICKVAL($User.VisionLink_Access__c, '1') || ISPICKVAL($User.VisionLink_Access__c, '2') ||
+                                    ISPICKVAL($User.VisionLink_Access__c, '4') || ISPICKVAL($User.VisionLink_Access__c, '5'))}"
+             />
+        <br />
+        <br />
+        <apex:commandButton value="{!$Label.vl_derate}"
+            action="{!derateMachine}"
+            disabled="{!NOT(ISPICKVAL($User.VisionLink_Access__c, '1') || ISPICKVAL($User.VisionLink_Access__c, '2') ||
+                                    ISPICKVAL($User.VisionLink_Access__c, '4') || ISPICKVAL($User.VisionLink_Access__c, '5'))}"
+             />
+        <br />
+        <br />
+        <apex:commandButton value="{!$Label.vl_enable}"
+            action="{!enableMachine}"
+            disabled="{!NOT(ISPICKVAL($User.VisionLink_Access__c, '1') || ISPICKVAL($User.VisionLink_Access__c, '2') ||
+                                    ISPICKVAL($User.VisionLink_Access__c, '4') || ISPICKVAL($User.VisionLink_Access__c, '5'))}"
+             />
+        <br />
+        <br />
+    </apex:form>
+
+</apex:page>

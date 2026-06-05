@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPF_PCL_Negative_Amount</fullName>
+    <columns>Branch_Code_Short__c</columns>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Contract_Status_Code__c</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Past_Due_31_60__c</columns>
+    <columns>Past_Due_61_90__c</columns>
+    <columns>Past_Due_91__c</columns>
+    <columns>PCL_Last_Reviewed_Date__c</columns>
+    <columns>PCL_Amount__c</columns>
+    <columns>Loss_Expectation__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Contract_c__c.Contract_Record_Type</value>
+    </filters>
+    <filters>
+        <field>PCL_Amount__c</field>
+        <operation>lessThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Branch_Code_Short__c</field>
+        <operation>equals</operation>
+        <value>90,930,7215,370,72,950</value>
+    </filters>
+    <filters>
+        <field>Loss_Expectation__c</field>
+        <operation>equals</operation>
+        <value>Certain,Likely,Uncertain</value>
+    </filters>
+    <label>CPF PCL Negative Amount</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>CatPowerFinance</group>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Philippines_Customers_Past_Due</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Total_Past_Due_Contracts__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Total_Rental_Past_Due__c</columns>
+    <columns>Total__c</columns>
+    <columns>Total_Past_Due_31_60__c</columns>
+    <columns>Total_Past_Due_61_90__c</columns>
+    <columns>Total_Past_Due_91_120__c</columns>
+    <columns>Total_Past_Due_121__c</columns>
+    <columns>Total_PD_Receivable_Balance__c</columns>
+    <columns>CCAN__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Unison_Customer_Account_Type</value>
+    </filters>
+    <filters>
+        <field>Total_Past_Due_Contracts__c</field>
+        <operation>greaterThan</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>contains</operation>
+        <value>PH_</value>
+    </filters>
+    <filters>
+        <field>Total_Rental_Past_Due__c</field>
+        <operation>notEqual</operation>
+        <value>USD 0</value>
+    </filters>
+    <label>Philippines Customers - Past Due</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>SMP_Credit_OPs</group>
+    </sharedTo>
+</ListView>

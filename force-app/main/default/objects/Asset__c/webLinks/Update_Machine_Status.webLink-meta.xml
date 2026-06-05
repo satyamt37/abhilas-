@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Update_Machine_Status</fullName>
+    <availability>online</availability>
+    <description>Refreshes the machine data from Visionlink.</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Update Machine Status</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!requireScript(&quot;/soap/ajax/14.0/connection.js&quot;)}
+{!requireScript(&quot;/soap/ajax/14.0/apex.js&quot;)}
+
+var asst = new sforce.SObject(&quot;Asset&quot;);
+
+//Get the assetID of the page
+var asstId = &apos;{!Asset.Id}&apos;;
+
+
+//Call the status update webservice, which returns the updated asset object
+var asst = sforce.apex.execute(
+&quot;VisionLinkApi&quot;,
+&quot;updateAssetService&quot;,
+{asstId: asstId} );
+
+
+//Update fields on the page
+//document.getElementById(&quot;00NK0000000Flp7_ileinner&quot;).childNodes[0].replaceWholeText(asst[0].Current_Status__c);
+//document.getElementById(&quot;00NK0000000Fm8O_ileinner&quot;).childNodes[0].replaceWholeText(asst[0].Current_Hours__c);
+//document.getElementById(&quot;00NK0000000FmdI_ileinner&quot;).childNodes[0].replaceWholeText(asst[0].Current_Start_Mode__c);
+//document.getElementById(&quot;00NK0000000Fmdq_ileinner&quot;).childNodes[0].replaceWholeText(asst[0].Current_Tamper_Level__c);</url>
+</WebLink>

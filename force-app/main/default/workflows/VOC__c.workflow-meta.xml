@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Send_Email_to_Survey_Owner_on_Assignment</fullName>
+        <description>Send Email to Survey Owner on Assignment</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Survey_Email_templates/Survey_Assignment</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_First_Email_Alert_on_Survey</fullName>
+        <description>Send First Email Alert on Survey</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Survey_Email_templates/Survey_1st_Reminder</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Second_Alert_on_Survey</fullName>
+        <description>Send Second Alert on Survey</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Survey_Email_templates/Survey_2nd_Reminder</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Update_Survey_Status</fullName>
+        <field>Status__c</field>
+        <literalValue>Closed</literalValue>
+        <name>Update Survey Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Survey_Status_to_Open</fullName>
+        <field>Status__c</field>
+        <literalValue>Open</literalValue>
+        <name>Update Survey Status to Open</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Customer Survey Closed Date</fullName>
+        <actions>
+            <name>Update_Survey_Status</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>VOC__c.Closed_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>When closed date is entered, change the status to Closed</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Send Survey Email on Owner Change</fullName>
+        <actions>
+            <name>Send_Email_to_Survey_Owner_on_Assignment</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(ISCHANGED(OwnerId),PRIORVALUE(OwnerId)&lt;&gt; OwnerId)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Survey Emails</fullName>
+        <actions>
+            <name>Send_Email_to_Survey_Owner_on_Assignment</name>
+            <type>Alert</type>
+        </actions>
+        <actions>
+            <name>Update_Survey_Status_to_Open</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>VOC__c.Due_Date__c</field>
+            <operation>greaterThan</operation>
+            <value>TODAY</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>VOC__c.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Customer Survey</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>VOC__c.Closed_Date__c</field>
+            <operation>equals</operation>
+        </criteriaItems>
+        <description>Email goes to owner</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+        <workflowTimeTriggers>
+            <actions>
+                <name>Send_Second_Alert_on_Survey</name>
+                <type>Alert</type>
+            </actions>
+            <offsetFromField>VOC__c.Due_Date__c</offsetFromField>
+            <timeLength>-2</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+        <workflowTimeTriggers>
+            <actions>
+                <name>Send_First_Email_Alert_on_Survey</name>
+                <type>Alert</type>
+            </actions>
+            <offsetFromField>VOC__c.Due_Date__c</offsetFromField>
+            <timeLength>-8</timeLength>
+            <workflowTimeTriggerUnit>Days</workflowTimeTriggerUnit>
+        </workflowTimeTriggers>
+    </rules>
+</Workflow>

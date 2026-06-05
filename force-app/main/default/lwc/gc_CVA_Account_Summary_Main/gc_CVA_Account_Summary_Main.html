@@ -1,0 +1,46 @@
+<template>
+   <div class="title">
+      <div class="slds-col slds-align-bottom">
+         <lightning-formatted-rich-text class="titleClass" value={CVAHeader}></lightning-formatted-rich-text>
+      </div>
+   </div>
+    <template if:true={noAccount}>
+      <!-- <div class="slds-text-heading_small">{CVAAccountNF}</div> -->
+      <div class="slds-p-top_x-large">
+         <p class="cvaaccountnfttxt">{CVAAccountNFT}</p>
+         <div class="slds-p-vertical_large">
+            <img src={CVAPrevImg}/>
+         </div>
+         <div class="slds-p-around_small bordercls slds-grid slds-wrap slds-align_absolute-center">
+            <div class="wanttolearncls">
+               {CVAAWantToLearn}
+            </div>
+            <a href={CVAClickHereURL} target="_blank" class="clickherebtn slds-m-left_large">{CVAClickHere}</a>
+         </div>
+      </div>
+   </template>
+   <template if:false={noAccount}> 
+   <template if:true={singleAccount}>
+      <div class="slds-size_1-of-1 margincls">
+         <div class="slds-text-heading_small acctName">{accountName}</div>
+         <br/>
+      </div>
+   </template>
+   <template if:false={singleAccount}>
+      <div class="slds-form-element margincls">
+         <div class="slds-form-element__control slds-grow">
+            <div class="slds-select_container">
+               <select class="slds-select" onchange={getSelectedAccount} >
+                  <template for:each={accountName} for:item="item">
+                     <option key={item.accountname} value={item.accountid} label={item.accountname} data-id={item.accountid}>{item.accountname}</option>
+                  </template>
+               </select>
+            </div>
+         </div>
+      </div>
+   </template>
+   </template >
+   <template if:true={accid}>
+   <c-gc-_-c-v-a-_-Account-_-Summary-_-View account={accid}></c-gc-_-c-v-a-_-Account-_-Summary-_-View>
+   </template >
+</template>

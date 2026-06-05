@@ -1,0 +1,86 @@
+<template>
+    <section class="slds-p-around_medium">
+        <template lwc:if={isLoading}>
+           
+        </template>
+        <template lwc:else>
+            <h2 class="slds-text-heading_small slds-m-bottom_medium">{label.GC_OCA_Submitted_Applications}</h2>
+            <template for:each={applications} for:item="oca">
+                <article class="slds-card app-card" key={oca.id} style="margin-top: 0px;">
+                    <div class="slds-card__body slds-card__body_inner">
+                        <div class="slds-grid slds-wrap slds-grid_align-spread">
+                            <div class="slds-size_1-of-1 slds-large-size_3-of-4">
+                                <p class="slds-text-title_bold">
+                                    <a href="#" class="slds-truncate" style="pointer-events: none;">{label.GC_INS_Reference}:&nbsp;{oca.referenceLabel}</a>
+                                </p>
+                                <p>
+                                    <span class="label">{label.GC_INS_DateSubmitted}:&nbsp;</span>
+                                    <span>{oca.dateSubmitted}</span>
+                                </p>
+                                <p>
+                                    <span class="label">{label.GC_OCA_Application_Type}:&nbsp;</span>
+                                    <span>{oca.applicationType}</span>
+                                </p>
+                                <p>
+                                    <span class="label">{label.GC_INS_Status}:&nbsp;</span>
+                                    <span>{oca.status}</span>
+                                </p>
+                                <template if:true={oca.showViewCardInfoBtn}>
+                                    <button class="btn slds-p-horizontal_medium slds-m-top_xx-small radius-border" title={label.GC_OCA_View_Card_Info_Button} data-id={oca.id} onclick={loadCardInfo}>
+                                        {label.GC_OCA_View_Card_Info_Button}
+                                    </button> 
+                                    <c-card-modal
+                                        card-name={cardNameParam}
+                                        card-exp-date={cardExpDateParam}
+                                        postal-code={postalCodeParam}
+                                        applicant-name={applicantNameParam}
+                                        locale-name={localName}
+                                    ></c-card-modal>
+                                    <!-- <c-card-modal card-name={cardInfoObj.cardNameValue} card-exp-date={cardInfoObj.cardExpDateValue} postal-code={cardInfoObj.postalCodeValue} applicant-name={cardInfoObj.applicantNameValue} locale-name ={cardInfoObj.ocaLocale}></c-card-modal> -->
+                                </template>
+                            </div>
+
+                            <div class="slds-size_1-of-1 slds-large-size_1-of-4 slds-text-align_right">
+                                <template lwc:if={oca.displayPrintAppButton}>
+                                    <button class="slds-button slds-m-left_x-small slds-m-right_x-small" onclick={printApp} data-id={oca.id}>
+                                        <img src={pdfIconUrl}  class="pdf" />
+                                    </button> <br />
+                                </template>
+                                <template lwc:else>
+                                    <button class="slds-button slds-m-left_x-small slds-m-right_x-small" disabled >
+                                        <img src={pdfIconUrl}  class="pdf" />
+                                    </button> <br />
+                                </template>
+                                <template if:true={oca.isDealerSharingFormSubmitted}>
+                                    <button class="disabled-btn slds-p-horizontal_medium radius-border" title={label.GC_OCA_Share_with_Dealer} disabled  data-id="" >
+                                        {label.GC_OCA_Share_with_Dealer}
+                                    </button> 
+                                    <p class="slds-text-color_weak slds-m-top_xx-small">
+                                        {label.GC_OCA_Shared}:&nbsp;{oca.sharedDate}
+                                    </p>
+                                    <!-- <template if:true={oca.sharedWithDealer}>
+                                        <p class="slds-text-color_weak slds-m-top_xx-small">
+                                            {label.GC_OCA_Shared}:&nbsp;{oca.sharedDate}
+                                        </p>
+                                    </template> -->
+                                </template>
+                                <template if:true={oca.showSharedWithDealerBtn}>
+                                    <button class="btn slds-p-horizontal_medium radius-border" title={label.GC_OCA_Share_with_Dealer} value={oca.id} data-id={oca.id} onclick={shareWithDealer}>
+                                        {label.GC_OCA_Share_with_Dealer}
+                                    </button> 
+                                </template>
+                                <br />
+
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </template>
+
+            <template lwc:if={displaydealertncmodel}>
+		        <c-gc_oca_dealertermsandcondition ocarec ={ocaRec} ></c-gc_oca_dealertermsandcondition>
+            </template>
+
+        </template>
+    </section>
+</template>

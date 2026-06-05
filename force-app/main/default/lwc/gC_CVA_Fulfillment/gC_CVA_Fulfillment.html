@@ -1,0 +1,160 @@
+<template>
+    <div class="title">
+        <div class="slds-col slds-align-bottom">
+            <h1 class="titleClass" ><lightning-formatted-rich-text
+                value={headerlables.GC_Fulfillment}></lightning-formatted-rich-text></h1>
+        </div>
+        
+    </div>
+    <template if:true={isLoading} class="slds-is-relative">
+        <lightning-spinner
+          alternative-text="Loading"
+          size="medium"
+          style="z-index: 100000"
+        ></lightning-spinner>
+    </template>
+    <div class="acctBar">
+        <div class=" acctName">{accountName}</div>
+     </div>
+    <div class="fulfillmentTitle">
+        <div class = "slds-grid">
+            <div class="slds-col slds-size_3-of-5 fulfillmentDesc">
+                {headerlables.cva_label}
+            </div>
+            <div class="slds-col slds-size_2-of-5 fulfillmentDesc">
+                {pm}
+            </div>
+        </div>
+        <div class = "slds-grid ">
+            <div class="slds-col slds-size_3-of-5 fulfillmentModel">
+                <b>{labels.cva_Model}: </b>{model}
+            </div>
+            <div class="slds-col slds-size_2-of-5 fulfillmentModel">
+                {headerlables.GC_PreventativeMaint}
+            </div>
+        </div>
+        <div class = "slds-grid ">
+            <div class="slds-col slds-size_3-of-5 fulfillmentSerial">
+                <b>{labels.cva_SerialNumber}: </b>{serial}
+            </div>
+        </div>
+        
+        <template lwc:if={isActive}>
+            <div class = "slds-grid ">
+                <div class="slds-col slds-size_3-of-5 fulfillmentModel bottom-margin">
+                    <b>{labels.cva_Status}: </b>{status}<div class="green-dot"></div>
+                </div>
+            </div>
+        </template>
+
+        <c-gc-_-c-v-a-_-time-line></c-gc-_-c-v-a-_-time-line>
+            
+     </div>
+        <!--<div class="partsTable">
+            <div class="nextFulfillmentTitle">{headerlables.Next_Fulfillment}</div>
+            <c-gc-_-c-v-a-_-data-table
+                data-id="partsTable"
+                column-list={partsTableColumns} 
+                is-search={isSearch}
+                search={searchPlaceholderLabel} 
+                accdata={partsData}
+                is-big-header-required={setFlag} 
+                load-spinners={loadSpinners}
+                is-pegination-visible={hidePagination}
+                is-page-size-visible={hidePageSize}
+                no-data-custom-message={pastPMBlankMessage}
+            ></c-gc-_-c-v-a-_-data-table>
+        </div>-->
+       
+            <div>
+                <p><b>Please refer to your coverage details that can be found on the <a href={labels.fulFillmentURL} target="_blank">Caterpillar</a> website</b></p>
+            </div>
+        
+    <!-- Mobile View -->
+    <template lwc:if={isMobileView}>
+        <div class="fulfillmentTitle fulfilmentTable">
+            <div class="nextFulfillmentTitle">{headerlables.Future_Fulfillment}</div>
+            <c-gc-_-c-v-a-_-data-table
+                data-id="futureTable"
+                column-list={fulfilmentTableColumns}
+                is-search={isSearch}
+                search={searchPlaceholderLabel}
+                accdata={futurePmData}
+                is-big-header-required={setFlag}
+                load-spinners={loadSpinners}
+                is-pegination-visible={hidePagination}
+                is-page-size-visible={hideFulfillmentPageSize}
+                no-data-custom-message={futurePMBlankMessage}
+            ></c-gc-_-c-v-a-_-data-table>
+        </div>
+
+        <div class="fulfillmentTitle fulfilmentTable">
+            <div class="nextFulfillmentTitle">{headerlables.Past_Fulfillment}</div>
+            <c-gc-_-c-v-a-_-data-table
+                data-id="pastTable"
+                column-list={fulfilmentTableColumns}
+                is-search={isSearch}
+                search={searchPlaceholderLabel}
+                accdata={pastPmData}
+                is-big-header-required={setFlag}
+                load-spinners={loadSpinners}
+                is-pegination-visible={hidePagination}
+                is-page-size-visible={hideFulfillmentPageSize}
+                no-data-custom-message={pastServiceIntervalBlankMessage}
+            ></c-gc-_-c-v-a-_-data-table>
+        </div>
+    </template>
+
+    <!-- Desktop View -->
+    <template lwc:else>
+        <div class="slds-grid contract-header">
+            <!-- Left Column (Future Tab + Table) -->
+            <div class="slds-col slds-size_1-of-2">
+                <a id="future" onclick={handleFutureTab} class={divClass} role="button" variant="brand">
+                    {headerlables.Future_Fulfillment} ({futureListSize})
+                </a>
+
+                <template if:true={isFutureTab}>
+                    <div class="fulfillmentTitle fulfilmentTable">
+                        <c-gc-_-c-v-a-_-data-table
+                            data-id="futureTable"
+                            column-list={fulfilmentTableColumns}
+                            is-search={isSearch}
+                            search={searchPlaceholderLabel}
+                            accdata={futurePmData}
+                            is-big-header-required={setFlag}
+                            load-spinners={loadSpinners}
+                            is-pegination-visible={hidePagination}
+                            is-page-size-visible={hideFulfillmentPageSize}
+                            no-data-custom-message={futurePMBlankMessage}
+                        ></c-gc-_-c-v-a-_-data-table>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Right Column (Past Tab + Table) -->
+            <div class="slds-col slds-size_1-of-2">
+                <a id="past" onclick={handlePastTab} class={divClass1} role="button" variant="brand">
+                    {headerlables.Past_Fulfillment} ({pastListSize})
+                </a>
+
+                <template if:true={isPastTab}>
+                    <div class="fulfillmentTitle fulfilmentTable">
+                        <c-gc-_-c-v-a-_-data-table
+                            data-id="pastTable"
+                            column-list={fulfilmentTableColumns}
+                            is-search={isSearch}
+                            search={searchPlaceholderLabel}
+                            accdata={pastPmData}
+                            is-big-header-required={setFlag}
+                            load-spinners={loadSpinners}
+                            is-pegination-visible={hidePagination}
+                            is-page-size-visible={hideFulfillmentPageSize}
+                            no-data-custom-message={pastServiceIntervalBlankMessage}
+                        ></c-gc-_-c-v-a-_-data-table>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </template>
+</template>

@@ -1,0 +1,40 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    7/13/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 7/13/18     dbacher          
+ -->
+<aura:component description="GC_Home_WelcomeMessage" implements="forceCommunity:availableForAllPageTypes" access="global" controller= "GC_Home_WelcomeMessage_Controller">
+	<aura:attribute name="userId" type="Id" description="Id of the current user"/>
+	<aura:attribute name="userRecord" type="Object"/>
+	<aura:attribute name="userSimpleRecord" type="Object"/>
+	<aura:attribute name="recordError" type="String" />
+    <aura:attribute name="ReactivateAccount" type="Boolean" default="false"/>
+
+	<aura:handler name="init" value="this" action="{!c.doInit}"/>
+
+	<force:recordData aura:id="userRecordLoader"
+	                  recordId="{!v.userId}"
+	                  targetRecord="{!v.userRecord}"
+	                  targetFields="{!v.userSimpleRecord}"
+	                  targetError="{!v.recordError}"
+	                  layoutType="FULL"
+	                  mode="VIEW"/>
+	<h1 class="slds-text-heading_medium slds-text-align_center">
+		{!format($Label.c.GC_WelcomeHeader, v.userRecord.fields.FirstName.value, v.userRecord.fields.LastName.value)}
+	</h1><br/>
+    <!-- Added by kevin END-->
+            <aura:if isTrue="{!v.ReactivateAccount}">
+            <div class="slds-modal__content">
+                <c:gc_ReactivateUser recordId="{!v.userId}"/>
+            </div>
+         </aura:if>
+            <!-- Added by kevin END-->
+</aura:component>

@@ -1,0 +1,1 @@
+define(["underscore","toolbox"],function(a,b){return{validators:{},registerValidator:function(a){var b=a.name;null!=b&&b.trim().length>0&&null==this.validators[b]&&(this.validators[b]=a)},getValidator:function(a){return this.validators[a]}}});

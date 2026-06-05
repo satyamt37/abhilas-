@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X4_Governmental_Accts</fullName>
+    <booleanFilter>1 AND (2 OR 3) and 4 and 5</booleanFilter>
+    <columns>Customer_Classification__c</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CCAN__c</columns>
+    <columns>ACCOUNT.ADDRESS1_CITY</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>Cust_Number_of_Contracts__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>SOURCE__c</columns>
+    <columns>Total_Original_Financed_Amt__c</columns>
+    <columns>Customer_Since__c</columns>
+    <columns>CIC_Code__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Customer_Account_Type,Account.Prospect_Account_Type</value>
+    </filters>
+    <filters>
+        <field>Cust_Type_of_Business__c</field>
+        <operation>contains</operation>
+        <value>govern,municipal,city</value>
+    </filters>
+    <filters>
+        <field>CIC_Code__c</field>
+        <operation>equals</operation>
+        <value>GOVERNMENT (PUBLIC SERVICES)</value>
+    </filters>
+    <filters>
+        <field>Customer_Classification__c</field>
+        <operation>notContain</operation>
+        <value>GPF,GMF</value>
+    </filters>
+    <filters>
+        <field>Customer_Classification__c</field>
+        <operation>contains</operation>
+        <value>8</value>
+    </filters>
+    <label>3) Governmental Accts</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>USFCC</group>
+        <group>USFCCAreaManagers</group>
+        <role>NABCSalesMgr</role>
+        <role>NABC_East_SSM</role>
+        <role>NABC_East_SSR</role>
+        <role>NABC_West_SSM</role>
+        <role>NABC_West_SSR</role>
+        <role>NA_Corporate_Accts_TM</role>
+    </sharedTo>
+</ListView>

@@ -1,0 +1,67 @@
+<!-- sldsValidatorIgnore
+- @author  CAT FI Perficient
+- @date    26 JUNE 2024
+- @area    Customer Portal View
+- @group
+-
+- @description
+- This Component is used for displaying Cat Credits Balance and Find Dealer Box view 
+-
+- @log
+- =======================================================================================================
+- Date             Developer                               Description       
+- ========================================================================================================
+- 26 JUNE 2024     CAT FI Perficient(Sakshi Sayre)         Initial Creation 
+-->
+<template>
+    <template if:false={isSpinner}>
+        <div class ="slds-grid slds-gutters slds-wrap">
+            <!-- Cat Credits Balance box -->
+            <div class ="slds-col slds-large-size_1-of-2 slds-medium-size_1-of-2 slds-small-size_1-of-1">
+                <div class="slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-box slds-m-top_large slds-text-align_center cat-credits-box">                    
+                    <div>
+                        <span class="summary-text">
+                            <lightning-formatted-rich-text value={label.catCreditsBalanceLabel}></lightning-formatted-rich-text>
+                        </span>
+                        <span class="helptext" style="height: 18px;">
+                            <lightning-helptext content={label.activeCatCreditsInfoLabel}></lightning-helptext>
+                        </span> 
+                    </div>
+                    <div class="slds-m-top_large inner-box slds-box slds-p-around_medium slds-text-align_center">
+                        <span class="amount-text">{getBalance}</span>
+                        <div style="margin-top: -6px; text-transform:uppercase; font-weight: bold;" class="font">{currencyIsoCode}</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Find Dealer/Buy Parts Box -->
+            <div class ="slds-col slds-large-size_1-of-2 slds-medium-size_1-of-2 slds-small-size_1-of-1">
+                <div class="slds-p-top_medium slds-p-bottom_medium slds-p-left_medium slds-box slds-m-top_large slds-text-align_center governing-rule-box">                    
+                    <div class="summary-text">
+                        <lightning-formatted-rich-text value={label.gotCatCreditsLabel}></lightning-formatted-rich-text>
+                    </div>
+                    <div class="font slds-m-top_small inner-box slds-box slds-p-around_medium slds-text-align_center">
+                        <lightning-formatted-rich-text value={label.catCreditsUnderLabel}></lightning-formatted-rich-text>
+                        <!-- Find Dealer Button - International -->
+                        <template if:false={isNAPage}>
+                            <div class="findDealer">
+                                <button class="slds-button slds-button_brand button_stl" title={label.findDealerBtnLabel} onclick={fd_button_link}>{label.findDealerBtnLabel}</button>
+                            </div>
+                        </template>
+                        <!-- Buy Parts Button - NA -->
+                        <template if:true={isNAPage}>
+                            <div class="buyParts">
+                                <button class="slds-button slds-button_brand button_stl" title={label.buyPartsBtnLabel} onclick={bp_button_link}>{label.buyPartsBtnLabel}</button>
+                            </div>
+                        </template>
+                    </div>
+                    <div class="governing-rule">
+                        <span>
+                            <lightning-formatted-rich-text value={label.governingRule}></lightning-formatted-rich-text>
+                        </span>
+                        <span> {label.catCreditsGoverningRule}</span>
+                    </div>        
+                </div>
+            </div>
+        </div>
+    </template>
+</template>

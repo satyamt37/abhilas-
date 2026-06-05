@@ -1,0 +1,111 @@
+<!--
+  @description       : 
+  @author            : 
+  @last modified on  : 03-28-2024
+  @last modified by  : ChangeMeIn@UserSettingsUnder.SFDoc
+-->
+<template>
+    
+    <div class="container">
+      <div class="full-width-header slds-p-around_medium">
+        <p>{label.GC_INS_BusinessOperation}</p>
+      </div>
+      <br />
+      <div class="slds-grid slds-wrap slds-gutters">
+        <div class="slds-col slds-size_1-of-1">
+                <lightning-radio-group 
+                    name="jobsite" 
+                    label={label.GC_INS_SITES}
+                    options={jobsiteOption} 
+                    value={setjobsite}
+                    onchange={handleBOinput}
+                    class="addressInfo"
+                    required
+                ></lightning-radio-group>
+           
+        </div>
+
+        <div class="slds-col slds-size_1-of-1">
+           
+            <lightning-radio-group 
+                name="jobsiteradius" 
+                label={label.GC_INS_SITES_OFFICE}
+                options={jobsiteRadiusOption} 
+                value ={setjobsiteradius} 
+                onchange={handleBOinput}
+                class="addressInfo"
+                required
+            ></lightning-radio-group>
+       
+    </div>
+ 
+    <div class="slds-col slds-size_1-of-1 faux-checkbox-group business-involved-checkbox-group">
+        <template lwc:if={showCheckboxes}>
+            <legend class="slds-form-element__legend slds-form-element__label">
+                <abbr class="slds-required" title="required">*</abbr>
+                 {label.GC_INS_BusinessInvolved}
+            </legend>
+            <template for:each={businessinvolvedOptions} for:item="box">
+                <div class="slds-form-element__control" key={box.value}>
+                    <lightning-input 
+                        type="checkbox"
+                        name="businessinvolved"
+                        label={box.label}
+                        value={box.value}
+                        onchange={handleBOinput}
+                        class="business-involved-checkbox"
+                        onblur={handleBusinessInvolvedBlur}
+                        onfocus={handleBusinessInvolvedFocus}
+                    ></lightning-input>
+                </div>
+            </template>
+            <div class="slds-form-element__help" data-help-message role="alert">{label.GC_INS_Faux_Checkbox_Group_Error}</div>
+        </template>
+    </div>
+
+<div class="slds-col slds-size_1-of-1">
+           
+    <lightning-radio-group 
+        name="lendequipment" 
+        label={label.GC_INS_LendEquipment}
+        options={yesornoOption} 
+        value={lendequipmentval}
+        onchange={handleBOinput}
+        class="addressInfo"
+        required
+    ></lightning-radio-group>
+
+</div>
+
+
+<div class="slds-col slds-size_1-of-1">
+  
+    <lightning-radio-group 
+        name="safetydirector" 
+        label={label.GC_INS_SafetyDirector}
+        options={yesornoOption} 
+        value={safetydirectorval}
+        onchange={handleBOinput}
+        class="addressInfo"
+        required
+    ></lightning-radio-group>
+
+</div>  
+
+<div class="slds-col slds-size_1-of-1">
+  
+    <lightning-radio-group 
+        name="siteforeman" 
+        label={label.GC_INS_SiteForeman}
+        options={yesornoOption} 
+        value={siteforemanval}
+        onchange={handleBOinput}
+        class="addressInfo"
+        required
+    ></lightning-radio-group>
+
+</div>  
+      </div>
+      
+    </div>
+  </template>

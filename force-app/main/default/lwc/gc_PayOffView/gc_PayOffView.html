@@ -1,0 +1,248 @@
+<!--
+ - @author  MCF Perficient
+ - @date    20/09/2022
+ - @group 
+ -
+ - @description
+ - This Component is used for Payment Options page  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 20 SEP 2022     MCF Perficient          Initial Creation 
+ --><template>
+  <template if:true={isView2}>
+    <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+        <div class="slds-col slds-size_1-of-1 slds-m-vertical_medium">
+                <p>{labels.payoffquoteView}</p>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-m-vertical_medium">
+                <p>{labels.enterBuyoutDat}&nbsp;{labels.reasonForRequest}</p>
+            </div>
+    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-p-horizontal_x-small">
+      <label class="labelForDate labelVisibility"><span style="color:red">* </span>{labels.payoffgoodthroughdate}</label>
+      <lightning-input type="date" 
+          aria-label={labels.payoffgoodthroughdate}
+          name={labels.payoffgoodthroughdate}
+          label={}
+          class="form-field payOffViewCss"
+          placeholder={payoffdate_placeholder}
+          required="true"
+          variant={payoffgoodthroughdateVariant}
+          value={goodThroughDate}
+          onchange={onDateChange}
+          min={minDate} 
+          max={maxDate}
+          message-when-range-overflow={labels.buyoutDateMustBeGrater}
+          > </lightning-input>
+             </div> 
+  
+    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-p-horizontal_x-small">
+      <label class="labelForReason labelVisibility"><span style="color:red">* </span>{labels.payoffreason}</label>
+      <lightning-combobox
+            name={labels.payoffreason}
+            label={}
+            required="true"
+            variant={payoffreasonVariant}
+            value={payOffReason}
+            placeholder={payoffreason_placeholder}
+            options={payoffreasonoptions}
+            class="form-field payOffViewCss"
+            onchange={payOffReasonChange} ></lightning-combobox>
+            </div>
+    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-medium-size_1-of-2 slds-p-horizontal_x-small" >
+                <lightning-input 
+                                    type="text"
+                                    label={labels.contactName_label}
+                                    name={labels.contactName_label}
+                                    class="form-field payOffViewCss"
+                                    value={contactNameValue}
+                                    required="true"
+                                    onchange={contactNameChange}>
+                                     </lightning-input>
+            </div>        
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-medium-size_1-of-2 slds-p-horizontal_x-small">
+      <lightning-input type="email"
+                       label={labels.email_label}
+                       required="true"
+                       value={contEmail}
+                       class="slds-m-right_medium"
+                       onchange={handleEmailChange}
+                       placeholder={labels.email_label}>
+      </lightning-input>
+      </div>      
+       <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-horizontal_x-small">
+      
+  <lightning-combobox
+      label={code_label}
+      name={labels.code}
+      value={selectedCountryCode}
+      onchange={itemsValueChange}
+      options={options}
+      required="true"
+      class="form-field codecss pay_from_custom margin_top_custom managePayment slds-m-right_medium"
+      placeholder={code_placeholder}
+      variant={chooseCountryCodeVariant}
+      >
+      
+  </lightning-combobox>
+</div>
+<div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3 slds-p-horizontal_x-small slds-p-top_x-small">
+  <!-- <span> -->
+      <br>
+  <lightning-input 
+                    type="tel"
+                    data-entry
+                    name="phone"
+                    variant={mobileNumberVariant}
+                    onchange={itemsPhoneValueChange}
+                    placeholder={mobileNumber_placeholder}
+                    label="Mobile Number"
+                    class="form-field pay_from_custom margin_top_input_custom managePayment check_valid slds-m-right_medium"
+                    value={completeMobileNumber}
+                    required="true"
+                    maxlength="25"
+                    minlength="3"
+                    onblur={checkValidity}
+                    onfocus={handleOnfocus}
+                    onfocusout={handleOnFcusOut}
+                    >
+                  </lightning-input>
+                <!-- </span> -->
+                  </div>   
+  
+  
+  
+  
+  
+  
+  <div class="slds-p-right_x-large slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-text-align_right">
+         <lightning-button    variant="brand" 
+                              label={labels.submitButtonLabel} 
+                              title={labels.submitButtonLabel}
+                              onclick={handleClick}
+                              disabled={submitButtonDisabled}>
+                              </lightning-button>
+        </div>
+   </div>
+   </template>
+    <template if:true={isView3}>
+   <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+         <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-p-horizontal_x-small">
+      <label class="labelForReason labelVisibility"><span style="color:red">* </span>{labels.payoffreason}</label>
+      <lightning-combobox
+            name={labels.payoffreason}
+            label={}
+            required="true"
+            variant={payoffreasonVariant}
+            value={payOffReason}
+            placeholder={payoffreason_placeholder}
+            options={payoffreasonoptions}
+            class="form-field payOffViewCss"
+            onchange={payOffReasonChange} ></lightning-combobox>
+            </div>
+         <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-p-horizontal_x-small">
+      <label class="labelForDate labelVisibility"><span style="color:red">* </span>{labels.preferedDateforQuotation}</label>
+      <lightning-input type="date" 
+          aria-label={labels.preferedDateforQuotation}
+          name={labels.preferedDateforQuotation}
+          label={}
+          class="form-field payOffViewCss"
+          placeholder={preferedDateforQuotation_placeholder}
+          required="true"
+          variant={payoffgoodthroughdateVariant}
+          value={goodThroughDate}
+          onchange={onDateChange}
+          min={minDate} 
+          max={maxDate}
+          message-when-range-overflow={labels.buyoutDateMustBeGrater}
+          > </lightning-input>
+             </div> 
+         <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-p-horizontal_x-small">
+      <label class="labelForTerminationDate labelVisibility"><span style="color:red">* </span>{labels.estimatedDateForTerminationFee}</label>
+      <lightning-input type="date" 
+          aria-label={labels.estimatedDateForTerminationFee}
+          name={labels.estimatedDateForTerminationFee}
+          label={}
+          class="form-field payOffViewCss"
+          placeholder={estimatedDateForTerminationFee_placeholder}
+          required="true"
+          variant={terminationFeeDateVariant}
+          value={dateForTerminationFee}
+          onchange={onTerminationFeeDateChange}
+          min={minDate} 
+          max={maxDate}
+          message-when-range-overflow={labels.buyoutDateMustBeGrater}
+          > </lightning-input>
+             </div>    
+              <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-medium-size_1-of-2 slds-p-horizontal_x-small" >
+                <lightning-input 
+                                    type="text"
+                                    label={labels.contactName_label}
+                                    name={labels.contactName_label}
+                                    class="form-field payOffViewCss"
+                                    value={contactNameValue}
+                                    required="true"
+                                    onchange={contactNameChange}>
+                                     </lightning-input>
+            </div>        
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-medium-size_1-of-2 slds-p-horizontal_x-small">
+      <lightning-input type="email"
+                       label={labels.email_label}
+                       required="true"
+                       value={contEmail}
+                       class="slds-m-right_medium"
+                       onchange={handleEmailChange}
+                       placeholder={labels.email_label}>
+      </lightning-input>
+      </div> 
+             <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-horizontal_x-small">
+      
+  <lightning-combobox
+      label={code_label}
+      name={labels.code}
+      value={selectedCountryCode}
+      onchange={itemsValueChange}
+      options={options}
+      required="true"
+      class="form-field codecss pay_from_custom margin_top_custom managePayment slds-m-right_medium"
+      placeholder={code_placeholder}
+      variant={chooseCountryCodeVariant}
+      >
+      
+  </lightning-combobox>
+</div>
+<div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3 slds-p-horizontal_x-small slds-p-top_x-small">
+  <!-- <span> -->
+      <br>
+  <lightning-input 
+                    type="tel"
+                    data-entry
+                    name="phone"
+                    variant={mobileNumberVariant}
+                    onchange={itemsPhoneValueChange}
+                    placeholder={mobileNumber_placeholder}
+                    label="Mobile Number"
+                    class="form-field pay_from_custom margin_top_input_custom managePayment check_valid slds-m-right_medium"
+                    value={completeMobileNumber}
+                    required="true"
+                    maxlength="25"
+                    minlength="3"
+                    onblur={checkValidity}
+                    onfocus={handleOnfocus}
+                    onfocusout={handleOnFcusOut}
+                    >
+                  </lightning-input>
+                <!-- </span> -->
+                  </div>     
+                  <div class="slds-p-right_x-large slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-text-align_right">
+         <lightning-button    variant="brand" 
+                              label={labels.submitButtonLabel} 
+                              title={labels.submitButtonLabel}
+                              onclick={handleClick}
+                              disabled={submitButtonDisabled}>
+                              </lightning-button>
+        </div>   
+    </div>
+  </template>
+</template>

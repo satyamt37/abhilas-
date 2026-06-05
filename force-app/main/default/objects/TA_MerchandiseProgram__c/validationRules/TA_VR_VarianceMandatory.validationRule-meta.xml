@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TA_VR_VarianceMandatory</fullName>
+    <active>true</active>
+    <description>Either Variance Percent Or Variance Amount is Mandatory</description>
+    <errorConditionFormula>IF(OR(AND(ISPICKVAL(Variance_Type__c, &apos;Amount&apos;),ISNULL(VarianceAmount__c)), AND(ISPICKVAL(Variance_Type__c, &apos;Percent&apos;),ISNULL(VariancePercent__c))),TRUE,FALSE)</errorConditionFormula>
+    <errorMessage>If variance type selected is Amount, enter Variance Amount else if percent, enter Variance Percent</errorMessage>
+</ValidationRule>

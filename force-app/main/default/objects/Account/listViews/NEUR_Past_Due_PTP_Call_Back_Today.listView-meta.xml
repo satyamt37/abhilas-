@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>NEUR_Past_Due_PTP_Call_Back_Today</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6</booleanFilter>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Collection_Status_Date__c</columns>
+    <columns>Collection_Status__c</columns>
+    <columns>Last_Collection_Call_Date__c</columns>
+    <columns>Total_Rental_Past_Due__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Total__c</columns>
+    <columns>Total_Past_Due_31_60__c</columns>
+    <columns>Total_Past_Due_61_90__c</columns>
+    <columns>Total_Past_Due_91_120__c</columns>
+    <columns>Total_Past_Due_121__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Cust_Number_of_Contracts__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Total_Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Past_Due_Total__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Collection_Status__c</field>
+        <operation>equals</operation>
+        <value>Promise To Pay,Call Back,Broken Promise,Left Message,No Answer,See Comments</value>
+    </filters>
+    <filters>
+        <field>Collection_Status_Date__c</field>
+        <operation>lessOrEqual</operation>
+        <value>TODAY</value>
+    </filters>
+    <filters>
+        <field>Total__c</field>
+        <operation>equals</operation>
+        <value>USD 0</value>
+    </filters>
+    <label>NEUR PD 30 + days Follow up &lt;=Today</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>NorthernEurope</group>
+        <roleAndSubordinates>NEBC_MD_Managing_Director</roleAndSubordinates>
+        <roleAndSubordinates>NEURCustomerServiceManager</roleAndSubordinates>
+    </sharedTo>
+</ListView>

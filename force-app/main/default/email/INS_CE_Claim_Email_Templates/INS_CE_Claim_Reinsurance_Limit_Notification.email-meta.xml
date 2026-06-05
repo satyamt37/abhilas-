@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email to be sent to the Accounting team when a large loss CE Claim is approved and is either approaching or has exceeded the reinsurance limit.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>INS_CAT_Insurance</letterhead>
+    <name>PD Claim Reinsurance Limit Notification</name>
+    <style>formalLetter</style>
+    <subject>Reinsurance Limit Notification: Claim {!Claim.Name}</subject>
+    <textOnly>Dear Accounting Team,
+
+This is an automated message to inform you that a claim is nearing or has exceeded the reinsurance limit.
+
+Claim Details:
+
+Claim #: {!Claim.Name}
+Claim Amount: {!Claim.ActualAmount}
+
+Please review and take appropriate action.
+
+Best Regards,
+Physical Damage Claims Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

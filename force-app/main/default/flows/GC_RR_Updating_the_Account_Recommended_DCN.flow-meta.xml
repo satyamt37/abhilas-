@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Validate the current value in the DCN field on the triggering Account compared to the DCN loaded by ETL</description>
+        <name>Check_Value_of_the_Current_DCN_Field</name>
+        <label>Check Value of the Current DCN Field</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Put_the_Recommended_DCN_into_the_DCN_Field</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Account DCN is Empty</defaultConnectorLabel>
+        <rules>
+            <name>Equals_the_Recommended_DCN</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.DCN__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.RR_Recommended_DCN__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.DCN__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Equals the Recommended DCN</label>
+        </rules>
+        <rules>
+            <name>Does_Not_Equal_the_Recommended_DCN</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.DCN__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.RR_Recommended_DCN__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.DCN__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Validate_if_an_Existing_DCN_Record_is_on_the_Object</targetReference>
+            </connector>
+            <label>Does Not Equal the Recommended DCN</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>If a DCN Record already exists for this Account, make a new ADCN record to link the two. Otherwise, make a new DCN and ADCN for this Account instead.</description>
+        <name>Validate_if_an_Existing_DCN_Record_is_on_the_Object</name>
+        <label>Validate if an Existing DCN Record is on the Object</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Create_a_New_DCN_Record_for_the_Account</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Create a new ADCN &amp; DCN for Account</defaultConnectorLabel>
+        <rules>
+            <name>Associated_DCN_Record_Exists</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>TheDuplicateDCNid</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_a_New_ADCN_Record_for_the_Account</targetReference>
+            </connector>
+            <label>Associated DCN Record Exists</label>
+        </rules>
+    </decisions>
+    <description>This is a Record-Triggered-Flow for whenever a Recommended DCN on an Account is changed. Depending on the Recommended DCN loaded from ETL, this flow will make either a ADCN record or both a DCN and ADCN record, or do nothing if the DCN loaded from ETL is the same as the current DCN on the associated Account.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>This variable takes the Recommended CCID of the Account that triggered the Flow and grabs whatever value is after the pipe symbol (|) to be used as the DCN Name or the Dealer Customer Number (DCN) when making a new entry into the DCN object. This formula below will grab the entire number or value after the pipe symbol regardless of its length.</description>
+        <name>NameForDCN</name>
+        <dataType>String</dataType>
+        <expression>MID({!$Record.RR_Recommended_DCN__c}, FIND(&quot;|&quot;, {!$Record.RR_Recommended_DCN__c}) + 1, LEN({!$Record.RR_Recommended_DCN__c}) )</expression>
+    </formulas>
+    <formulas>
+        <description>This variable is a formula that takes the Recommended DCN of the Account that triggered the Flow and grabs the first three numbers. This is the Dealer Code and is used to update the Dealer Code on the DCN object.</description>
+        <name>NameForDealerCode</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Record.RR_Recommended_DCN__c}, FIND(&quot;|&quot;, {!$Record.RR_Recommended_DCN__c}) - 1)</expression>
+    </formulas>
+    <interviewLabel>GC_RR_ {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>GC_RR_Updating the Account Recommended DCN</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>Since the DCN already exists for this Account, we will make a new ADCN and link the two of them.</description>
+        <name>Create_a_New_ADCN_Record_for_the_Account</name>
+        <label>Create a New ADCN Record for the Account</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <inputAssignments>
+            <field>RR_Account_ID__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RR_Dealer_Customer_ID__c</field>
+            <value>
+                <elementReference>TheDuplicateDCNid</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account_Dealer_Customer__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <description>When no existing DCN record exists for the Triggering Account, we will need to make one based on the Recommended DCN received from ETL.</description>
+        <name>Create_a_New_DCN_Record_for_the_Account</name>
+        <label>Create a New DCN Record for the Account</label>
+        <locationX>314</locationX>
+        <locationY>647</locationY>
+        <assignRecordIdToReference>NewlyCreatedDCNid</assignRecordIdToReference>
+        <connector>
+            <targetReference>Create_New_ADCN_for_the_Newly_Created_DCN_Record</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>NameForDCN</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RR_DCN_External_ID__c</field>
+            <value>
+                <elementReference>$Record.RR_Recommended_DCN__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RR_Dealer_Code__c</field>
+            <value>
+                <elementReference>NameForDealerCode</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Dealer_Customer__c</object>
+    </recordCreates>
+    <recordCreates>
+        <description>With the creation of a new DCN in the prior step for the Triggering Account, we will need to also make a new ADCN Record linking the DCN to it.</description>
+        <name>Create_New_ADCN_for_the_Newly_Created_DCN_Record</name>
+        <label>Create New ADCN for the Newly Created DCN Record</label>
+        <locationX>314</locationX>
+        <locationY>755</locationY>
+        <inputAssignments>
+            <field>RR_Account_ID__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RR_Dealer_Customer_ID__c</field>
+            <value>
+                <elementReference>NewlyCreatedDCNid</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Account_Dealer_Customer__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <description>On the Dealer Customer Number (DCN) object, filter for records where the DCN External ID equals the recommended DCN from ETL. If we find one, store its Record ID in a variable for refence later.</description>
+        <name>Check_for_Existing_DCNs_on_Object</name>
+        <label>Check for Existing DCNs on Object</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Value_of_the_Current_DCN_Field</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RR_DCN_External_ID__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.RR_Recommended_DCN__c</elementReference>
+            </value>
+        </filters>
+        <object>Dealer_Customer__c</object>
+        <outputAssignments>
+            <assignToReference>TheDuplicateDCNid</assignToReference>
+            <field>Id</field>
+        </outputAssignments>
+    </recordLookups>
+    <recordUpdates>
+        <description>If the Triggering Account&apos;s DCN field is empty, fill it with the DCN loaded from ETL</description>
+        <name>Put_the_Recommended_DCN_into_the_DCN_Field</name>
+        <label>Put the Recommended DCN into the DCN Field</label>
+        <locationX>578</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>DCN__c</field>
+            <value>
+                <elementReference>$Record.RR_Recommended_DCN__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_for_Existing_DCNs_on_Object</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RR_Recommended_DCN__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>RR_Recommended_DCN__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>NewlyCreatedDCNid</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <elementReference>Create_a_New_DCN_Record_for_the_Account</elementReference>
+        </value>
+    </variables>
+    <variables>
+        <name>TheDuplicateDCNid</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>This record stores the record that will be fed into this flow and used throughout it</description>
+        <name>TriggeringRecordVariable</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+</Flow>

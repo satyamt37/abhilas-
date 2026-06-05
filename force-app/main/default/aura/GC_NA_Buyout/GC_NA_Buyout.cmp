@@ -1,0 +1,152 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    8/20/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 8/20/18     dbacher          US273
+ -->
+<aura:component description="GC_NA_Buyout" controller="GC_NA_BuyoutController" implements="forceCommunity:availableForAllPageTypes,force:lightningQuickAction,force:hasRecordId">
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+	<aura:attribute name="recordId" type="String"/>
+	<aura:attribute name="contractId" type="String" />
+	<aura:attribute name="contractSimpleRecord" type="Object" />
+	<aura:attribute name="pdfUrlEnglish" type="String" />
+	<aura:attribute name="pdfUrlSpanish" type="String" />
+
+	<aura:attribute name="isSpinner" type="Boolean" default="false" access="private"/>
+	<aura:attribute name="throughDate" type="Date" access="private"/>
+	<aura:attribute name="payoffReason" type="String" access="private"/>
+	<aura:attribute name="dataWrapper" type="Object" access="private"/>
+	
+    <!-- rmeda ALM 2592 commented to remove payoff screen flicker issue.-->
+	<!--aura:handler event="aura:waiting" action="{!c.showSpinner}"/>
+	<aura:handler event="aura:doneWaiting" action="{!c.hideSpinner}"/>
+    
+	
+	<aura:if isTrue="{!v.isSpinner}">
+		<lightning:spinner variant="brand" size="large"/>
+	</aura:if-->
+    
+    <!-- rmeda ALM 2592 added spinner to show the loading symbol in page.-->
+    <aura:attribute name="serverAction" type="Boolean" default="false"/>
+	<aura:if isTrue="{!v.serverAction}">
+        <lightning:spinner alternativeText="{!$Label.c.Loading}" size="x-large"/>
+    </aura:if>
+    
+    
+	<lightning:notificationsLibrary aura:id="notifLib"/>
+
+	<div> 
+		<c:GC_PageHeader title="{! $Label.c.Buyout }" buttonTitle="{! $Label.c.GP_View_All }" buttonLink="/gc-contracts" />
+		<br/>
+		<h3 class="title"><ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> - <ui:outputText class="strong" value="{!v.contractSimpleRecord.Name}" /></h3>
+		<h4 class="company"><ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> - <ui:outputText value="{!v.contractSimpleRecord.Account__r.Name}" /></h4>
+
+		<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+			<div class="slds-col slds-size_1-of-1 slds-m-vertical_medium">
+				<p>{!$Label.c.GP_EnterBuyoutDat + ' ' + $Label.c.GP_ReasonForRequest}</p>
+			</div>
+
+			<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+				<lightning:input type="date" label="{!$Label.c.GP_Payoffgoodthroughdate}" required="true"
+				                 aura:id="requiredInput"
+				                 ariaLabel="{!$Label.c.GP_Payoffgoodthroughdate}"
+				                 value="{!v.throughDate}"/>
+			</div>
+			<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+				<lightning:select name="select1" label="{!$Label.c.GP_Payoffreason}" required="true"
+				                  aura:id="requiredInput"
+				                  value="{!v.payoffReason}">
+					<option value="" text="- -" />
+					<option value="{!$Label.c.Trading_In}" text="{!$Label.c.Trading_In}"/>
+					<option value="{!$Label.c.Alternate_Financing}" text="{!$Label.c.Alternate_Financing}"/>
+					<option value="{!$Label.c.Selling_the_Equipment}" text="{!$Label.c.Selling_the_Equipment}"/>
+					<option value="{!$Label.c.Insurance_Claim}" text="{!$Label.c.Insurance_Claim}"/>
+					<option value="{!$Label.c.Other}" text="{!$Label.c.Other}"/>
+				</lightning:select>
+			</div>
+
+			
+
+			<div class="slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-vertical_small slds-text-align_right ">
+				<aura:if isTrue="{! and(v.dataWrapper, v.dataWrapper.displayLetter) }">
+					
+						<a href="{!v.pdfUrlEnglish}" target="_blank"
+						   role="button"
+						   class="slds-button slds-button_outline-brand ">
+							{!$Label.c.Print_Version}
+						</a>
+
+						<aura:if isTrue="{! or(v.dataWrapper.isDealerUser, v.dataWrapper.isInternalUser) }">
+							<a href="{!v.pdfUrlSpanish}" target="_blank"
+							   role="button"
+							   class="slds-button slds-button_outline-brand">
+								{!$Label.c.Print_Version}  ({!$Label.c.SPANISH})
+							</a>
+						</aura:if>
+					
+				</aura:if>
+                <lightning:button aura:id="submitRequest" variant="brand"
+				                  label="{!$Label.c.Send_Request}" title="{!$Label.c.Send_Request}"
+				                  onclick="{!c.submitRequest}" />
+			</div>
+		</div>
+	</div>
+
+	<aura:if isTrue="{! v.dataWrapper.displayLetter &amp;&amp; !v.dataWrapper.isDealerUser &amp;&amp; !v.dataWrapper.isInternalUser }">
+		<c:GC_NA_Buyout_InlineQuote contract="{!v.contractSimpleRecord}" detailedResult="{!v.dataWrapper.detailedResult}" assets="{!v.dataWrapper.assets}" dataWrapper="{!v.dataWrapper}"/>
+	</aura:if>
+
+	<!-- only show pay section if speed pay is enabled, and the user isn't a dealer -->
+	<aura:if isTrue="{! v.dataWrapper.displayLetter &amp;&amp; v.dataWrapper.speedpay &amp;&amp; !v.dataWrapper.isDealerUser}">
+		<div class="slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+			<!-- display help label for internal users -->
+			<aura:if isTrue="{!v.dataWrapper.isInternalUser}">
+				<div>{!$Label.c.Click_Print_Version_PDF}</div>
+			</aura:if>
+
+			<c:GC_WesternUnionPayment contract="{!v.contractSimpleRecord}"
+			                          speedpay="{!v.dataWrapper.speedpay}"
+			                          throughDate="{#v.throughDate}"
+			                          payoffReason="{#v.payoffReason}"
+			                          amountToPay="{#v.dataWrapper.detailedResult.contractPayoff}"
+			                          currencyCode="{#v.dataWrapper.detailedResult.currencyCode}"
+			                          isBuyout="true"
+			/>
+		</div>
+	</aura:if>
+
+	<!-- show this for dealers only -->
+	<aura:if isTrue="{! v.dataWrapper.displayLetter &amp;&amp; v.dataWrapper.isDealerUser}">
+		<div class="slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+			<lightning:layout multipleRows="true">
+				<lightning:layoutItem padding="around-small" size="12">
+					<div>{!$Label.c.Click_Print_Version_PDF}</div>
+				</lightning:layoutItem>
+
+				<lightning:layoutItem padding="around-small" size="12">
+					<div class="slds-form-element">
+						<span class="slds-form-element__label">
+							{!$Label.c.CP_WU_Total_Amount_Pay}
+						</span>
+						<div class="slds-form-element__control">
+							<div class="slds-form-element__static">
+								<lightning:formattedNumber value="{!v.dataWrapper.detailedResult.contractPayoff}"
+								                           style="currency"
+								                           currencyCode="{!v.dataWrapper.detailedResult.currencyCode}"
+								                           currencyDisplayAs="code"/>
+							</div>
+						</div>
+					</div>
+				</lightning:layoutItem>
+			</lightning:layout>
+		</div>
+	</aura:if>
+
+</aura:component>

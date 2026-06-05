@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contract_Active_Flags__c</fullName>
+    <description>GREEN CHECK = No Customer Service restrictions - YELLOW ALARM = Modification in Progress, CMF, CPF, National, Corporate, Past Due, Deficiency, or Syndicated customer - RED LOCK = Default, Repo, or Legal contract</description>
+    <externalId>false</externalId>
+    <formula>IF(Contract_Number__r.Default_Flag__c || Contract_Number__r.Repossession__c|| Contract_Number__r.Legal_Case_Open__c || Contract_Number__r.Legal__c , IMAGE(&quot;/logos/Custom/Lock_Red/logo.png&quot;, &quot;red&quot;, 25, 25), IF( Contract_Number__r.SHARING_CMF__c || Contract_Number__r.SHARING_CPF__c ||  Contract_Number__r.Syndicated__c  || (CONTAINS( Contract_Number__r.Profit_Center_Code__c ,&quot;040 US - Corporate Accounts&quot;)),IMAGE(&quot;/logos/Custom/Handshake_Primary/logo.png&quot;, &quot;blue&quot;, 25, 25), IF( Contract_Number__r.Mod_Flag__c ||Deficiency_Case_Open_on_Contract__c ||(CONTAINS(Contract_Number__r.OEBS_Past_Due_Months__c,&quot;Current Month&quot;)) || (CONTAINS(Contract_Number__r.OEBS_Past_Due_Months__c,&quot;Multiple Months&quot;)) || (CONTAINS(Contract_Number__r.OEBS_Past_Due_Months__c,&quot;Last Month&quot;)), IMAGE(&quot;/logos/Custom/Alarm_Yellow/logo.png&quot;, &quot;yellow&quot;, 25, 25), IMAGE(&quot;/logos/Standard/task/logo.svg&quot;, &quot;green&quot;, 25, 25))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>GREEN CHECK = No Customer Service restrictions - YELLOW ALARM = Modification in Progress, CMF, CPF, National, Corporate, Past Due, Deficiency, or Syndicated customer - RED LOCK = Default, Repo, or Legal contract</inlineHelpText>
+    <label>Contract Active Flags</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,69 @@
+<template>  
+    <c-gc_-c-a_-page-header title={openIntervalsLabel} show-button={showHeaderButton}></c-gc_-c-a_-page-header>
+	<template if:true={isDealer}>
+		<div class="slds-grid title">
+			<div class="slds-col slds-align-bottom">
+				<h1 class="titleClass">{dealerName}</h1>
+			</div>
+		</div>
+	</template>
+    <!-- <template if:true={showDealerPicker}> 
+		<div class="slds-m-vertical_x-large slds-p-around_medium slds-col slds-size_1-of-1" style="border:1px solid lightgray">
+			<c-gc-_-c-v-a-_-generic-suggestion-field  
+				data-context="dealer"
+				onsearch={handleSearch}  
+				onsuggestionclick={handleSuggestion}  
+				onclear={handleClear}
+				onrendered={handleDealerRendered}
+				suggestions={suggestionData} 
+				placeholder={placeholder} 
+				input-class="searchInputClass slds-form-element slds-col slds-size_1-of-1 slds-medium-size_2-of-3"
+			></c-gc-_-c-v-a-_-generic-suggestion-field>
+		</div>
+	</template> -->
+	<div class=" ">
+		<template if:true={showIntervals}>
+			<c-gc-_-c-v-a_-open-interval-filters 
+				dealer-id={dealerId} 
+				is-dealer={isDealer}
+				is-internal={isInternal}
+				onupdate={loadIntervals}
+				prelim-filters={prelimFilters}
+			></c-gc-_-c-v-a_-open-interval-filters>
+			<div class="service-interval-list">
+				<c-gc-_-c-v-a-_-export columns={csvColumns} table-data={data} filename={exportFilename}></c-gc-_-c-v-a-_-export>
+				<template if:true={isLoaded} class="slds-is-relative ">
+					<c-gc-_-c-v-a-_-data-table 
+						column-list={columns} 
+						is-search={isSearch} 
+						search={searchPlaceholderLabel} 
+						accdata={data} 
+						emptymessage={isBlankDataFound} 
+						is-big-header-required={setFlag} 
+						load-spinners={loadSpinners}
+						onrowclick={handleRowClick}
+						onrowselection={handleRowSelection}
+                        perpage={itemsToDisplayPerPage}
+                        default-page={itemsToDisplayPerPage}
+					></c-gc-_-c-v-a-_-data-table>
+				</template>
+				<template if:false={isLoaded} class="slds-is-relative">
+					<lightning-spinner
+					  alternative-text="Loading"
+					  size="medium"
+					  style="z-index: 1"
+					></lightning-spinner>
+				</template>
+			</div>
+		<br>
+		<div class="slds-clearfix slds-float_right slds-p-right_xx-small">
+			<lightning-button variant="brand" label={batchReimbursement} onclick={openBatchReimbursement}></lightning-button>
+		</div><br><br>
+			<c-gc-_-c-v-a-_-batch-reimbursement  
+			dealer-id={dealerId}  
+			show-batch-reimbursement-modal={showBatchReimbursementModal}
+			onclose={closeBatchReimbursement}
+			></c-gc-_-c-v-a-_-batch-reimbursement>
+		</template>
+	</div>
+</template>

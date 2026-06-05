@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_the_Reversed_Lines_greater_than_or_equal_to_the_Invoice_Installments</name>
+        <label>Check the Reversed Lines greater than or equal to the Invoice Installments</label>
+        <locationX>446</locationX>
+        <locationY>1439</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Reversed_Lines__c</leftValueReference>
+                <operator>GreaterThanOrEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Invoice_Installments__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordTypeId</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>0124v0000022gDIAAY</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Reversal_Completed_Date</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisionClose_Shipment</name>
+        <label>Close Shipment?</label>
+        <locationX>248</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>decisionManual_True_Up_Completed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>outcomeShipment_Should_Be_Closed</name>
+            <conditionLogic>(1 AND 2) OR (2 AND 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Completed_Local_Policy__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Closed_Shipment</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Voided__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>getRecord_Type_ID</targetReference>
+            </connector>
+            <label>Shipment Should Be Closed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisionManual_True_Up_Completed</name>
+        <label>Manual True-Up Completed</label>
+        <locationX>248</locationX>
+        <locationY>1031</locationY>
+        <defaultConnector>
+            <targetReference>If_GPW_GRATER_THEN_10</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>outcomeTrue_Up_Completed_Without_Date</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.True_Up_Completed__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.True_Up_Date__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>updateSet_True_Up_Values</targetReference>
+            </connector>
+            <label>True-Up Completed Without Date</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisionMinimum_Premium_Selected</name>
+        <label>Minimum Premium Selected</label>
+        <locationX>248</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>updateSet_Shipment_Values</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>outcomeApply_Minimum_TRUE</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Apply_Minimum_Premium__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>updateSet_Minimum_Prem_Values</targetReference>
+            </connector>
+            <label>Apply Minimum TRUE</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>If_GPW_GRATER_THEN_10</name>
+        <label>If GPW GRATER THEN 10%</label>
+        <locationX>446</locationX>
+        <locationY>1139</locationY>
+        <defaultConnector>
+            <targetReference>No</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>frmGPWCalculation</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>10.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Invoice_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>EOY True Up</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_True_UP</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>formulaDepositPrem</name>
+        <dataType>Currency</dataType>
+        <expression>IF(
+ISPICKVAL({!$Record.Invoice_Type__c}, &quot;Reported Premium&quot;),
+0,
+   IF(
+       AND(
+                ISPICKVAL({!$Record.Invoice_Type__c}, &quot;EOY True Up&quot;),
+                {!$Record.Original_Deposit_Premium__c}&gt; ({!formulaGPW}*({!$Record.Participant_Policy_Coverage__r.Rates__r.Rate_Book__r.CTIP_Minimum_Deposit_Premium_Factor__c}/100))
+                ),
+        {!$Record.Original_Deposit_Premium__c},
+        {!formulaGPW}*({!$Record.Participant_Policy_Coverage__r.Rates__r.Rate_Book__r.CTIP_Minimum_Deposit_Premium_Factor__c}/100)
+))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>formulaGPW</name>
+        <dataType>Currency</dataType>
+        <expression>IF(
+    AND(
+            {!$Record.Insured_Value_Limit__c}&lt; {!$Record.Insured_Value__c},
+            {!$Record.Insured_Value_Limit__c} &gt; 0
+            ),
+({!$Record.Insured_Value_Limit__c} * ({!$Record.Coverage_Rate_Formula__c}/100))+ {!$Record.DAP_Premium__c}+ {!$Record.FOB_Premium__c},
+({!$Record.Insured_Value__c}* ({!$Record.Coverage_Rate_Formula__c}/100))+ {!$Record.DAP_Premium__c}+ {!$Record.FOB_Premium__c}
+)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>formulaMinimumPremiumCheck</name>
+        <dataType>Currency</dataType>
+        <expression>IF(
+    {!formulaGPW} &gt; {!$Record.Participant_Policy_Coverage__r.Rates__r.Rate_Book__r.Minimum_Premium__c},
+    {!formulaGPW},
+    {!$Record.Participant_Policy_Coverage__r.Rates__r.Rate_Book__r.Minimum_Premium__c}
+)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>formulaMinimumPremiumDeposit</name>
+        <dataType>Currency</dataType>
+        <expression>IF(
+ISPICKVAL({!$Record.Invoice_Type__c}, &quot;Reported Premium&quot;),
+0,
+   IF(
+       AND(
+                ISPICKVAL({!$Record.Invoice_Type__c}, &quot;EOY True Up&quot;),
+                {!$Record.Original_Deposit_Premium__c}&gt; ({!formulaMinimumPremiumCheck}*({!$Record.Participant_Policy_Coverage__r.Rates__r.Rate_Book__r.CTIP_Minimum_Deposit_Premium_Factor__c}/100))
+                ),
+        {!$Record.Original_Deposit_Premium__c},
+        {!formulaMinimumPremiumCheck}*({!$Record.Participant_Policy_Coverage__r.Rates__r.Rate_Book__r.CTIP_Minimum_Deposit_Premium_Factor__c}/100)
+))</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>frmGPWAMT</name>
+        <dataType>Number</dataType>
+        <expression>{!$Record.Gross_Premium_Written__c} - {!$Record.Original_Deposit_Premium__c}</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>frmGPWCalculation</name>
+        <dataType>Number</dataType>
+        <expression>IF({!$Record.Gross_Premium_Written__c} &gt;= {!$Record.Deposit_Premium__c},
+ROUND((((ROUND({!$Record.Gross_Premium_Written__c},0) - ROUND({!$Record.Deposit_Premium__c},0))
+/ROUND({!$Record.Deposit_Premium__c},0))
+*100),0),0)</expression>
+        <scale>0</scale>
+    </formulas>
+    <interviewLabel>Participant Shipment Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Participant Shipment Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>getRecord_Type_ID</name>
+        <label>Record Type ID</label>
+        <locationX>116</locationX>
+        <locationY>731</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>updateSet_Record_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Closed_Shipment</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>No</name>
+        <label>No</label>
+        <locationX>578</locationX>
+        <locationY>1247</locationY>
+        <connector>
+            <targetReference>Check_the_Reversed_Lines_greater_than_or_equal_to_the_Invoice_Installments</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>True_Up_Premium__c</field>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Reversal_Completed_Date</name>
+        <label>Update Reversal Completed Date</label>
+        <locationX>314</locationX>
+        <locationY>1547</locationY>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <stringValue>0124v0000022gDIAAY</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Reversal_Completed_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_True_UP</name>
+        <label>Update True UP</label>
+        <locationX>314</locationX>
+        <locationY>1247</locationY>
+        <connector>
+            <targetReference>Check_the_Reversed_Lines_greater_than_or_equal_to_the_Invoice_Installments</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>True_Up_Premium__c</field>
+            <value>
+                <elementReference>frmGPWAMT</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>updateSet_Minimum_Prem_Values</name>
+        <label>Set Minimum Prem Values</label>
+        <locationX>116</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>decisionClose_Shipment</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Deposit_Calculated__c</field>
+            <value>
+                <elementReference>formulaMinimumPremiumDeposit</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>GPW_Calculated__c</field>
+            <value>
+                <elementReference>formulaMinimumPremiumCheck</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>updateSet_Record_Type</name>
+        <label>Set Record Type</label>
+        <locationX>116</locationX>
+        <locationY>839</locationY>
+        <connector>
+            <targetReference>decisionManual_True_Up_Completed</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <elementReference>getRecord_Type_ID.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>updateSet_Shipment_Values</name>
+        <label>Set Shipment Values</label>
+        <locationX>380</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>decisionClose_Shipment</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Deposit_Calculated__c</field>
+            <value>
+                <elementReference>formulaDepositPrem</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>GPW_Calculated__c</field>
+            <value>
+                <elementReference>formulaGPW</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>updateSet_True_Up_Values</name>
+        <label>Set True Up Values</label>
+        <locationX>50</locationX>
+        <locationY>1139</locationY>
+        <inputAssignments>
+            <field>True_Up_Date__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDate</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>True_Up_Premium__c</field>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>122</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>decisionMinimum_Premium_Selected</targetReference>
+        </connector>
+        <object>Participant_Shipment__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

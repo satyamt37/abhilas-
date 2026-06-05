@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CONTACT_FIRST_NAME_NO_SPECIAL_CHARACTERS</fullName>
+    <active>false</active>
+    <description>Contact First Name Cannot have special characters.</description>
+    <errorConditionFormula>OR(
+AND(
+NOT(ISBLANK(FirstName)),
+OR(
+CONTAINS(FirstName, &quot;&lt;&quot;),
+CONTAINS(FirstName, &quot;&gt;&quot;),
+CONTAINS(UPPER(FirstName), &quot;&lt;SCRIPT&quot;),
+CONTAINS(UPPER(FirstName), &quot;&lt;/SCRIPT&quot;),
+CONTAINS(UPPER(FirstName), &quot;JAVASCRIPT:&quot;),
+CONTAINS(FirstName, &quot;&amp;lt;&quot;),
+CONTAINS(FirstName, &quot;&amp;gt;&quot;),
+CONTAINS(FirstName, &quot;onclick&quot;),
+CONTAINS(FirstName, &quot;onload&quot;),
+CONTAINS(FirstName, &quot;onerror&quot;),
+REGEX(FirstName, &quot;.*[0-9@#$%&amp;*()+={}\\[\\]|\\\\:;\&quot;&lt;&gt;,?/~`!]+.*&quot;)
+)
+),
+AND(
+NOT(ISBLANK(Middle_Name__c)),
+OR(
+CONTAINS(Middle_Name__c, &quot;&lt;&quot;),
+CONTAINS(Middle_Name__c, &quot;&gt;&quot;),
+CONTAINS(UPPER(Middle_Name__c), &quot;&lt;SCRIPT&quot;),
+CONTAINS(UPPER(Middle_Name__c), &quot;&lt;/SCRIPT&quot;),
+CONTAINS(UPPER(Middle_Name__c), &quot;JAVASCRIPT:&quot;),
+CONTAINS(Middle_Name__c, &quot;&amp;lt;&quot;),
+CONTAINS(Middle_Name__c, &quot;&amp;gt;&quot;),
+CONTAINS(Middle_Name__c, &quot;onclick&quot;),
+CONTAINS(Middle_Name__c, &quot;onload&quot;),
+CONTAINS(Middle_Name__c, &quot;onerror&quot;),
+REGEX(Middle_Name__c, &quot;.*[0-9@#$%&amp;*()+={}\\[\\]|\\\\:;\&quot;&lt;&gt;,?/~`!]+.*&quot;)
+)
+),
+AND(
+NOT(ISBLANK(LastName)),
+OR(
+CONTAINS(LastName, &quot;&lt;&quot;),
+CONTAINS(LastName, &quot;&gt;&quot;),
+CONTAINS(UPPER(LastName), &quot;&lt;SCRIPT&quot;),
+CONTAINS(UPPER(LastName), &quot;&lt;/SCRIPT&quot;),
+CONTAINS(UPPER(LastName), &quot;JAVASCRIPT:&quot;),
+CONTAINS(LastName, &quot;&amp;lt;&quot;),
+CONTAINS(LastName, &quot;&amp;gt;&quot;),
+CONTAINS(LastName, &quot;onclick&quot;),
+CONTAINS(LastName, &quot;onload&quot;),
+CONTAINS(LastName, &quot;onerror&quot;),
+REGEX(LastName, &quot;.*[0-9@#$%&amp;*()+={}\\[\\]|\\\\:;\&quot;&lt;&gt;,?/~`!]+.*&quot;)
+)
+)
+)</errorConditionFormula>
+    <errorMessage>First Name Cannot have special characters.</errorMessage>
+</ValidationRule>

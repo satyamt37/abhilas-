@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <propertyType extends="SObject" name="T" label="Select SObject" />
+            <property name="orderRecords" type="{T[]}" label="Records"/>
+            <property name="flowName" label="Flow Name" type="String" role="inputOnly" />
+            <property name="createNewMeetCriteria" label="is Create new meet criteria" type="Boolean"/>
+            <property name="addExistingMeetCriteria" label="is Add Existing meet criteria" type="Boolean"/>
+            <property name="amountOfSelectedRecords" label="Number of selected records" type="Integer"/>
+            <property name="isApprove" label="send the selected option isApproved" type="Boolean"/>
+            <property name="isRejected" label="send the selected option isRejected" type="Boolean"/>
+            <property name="isCreate" label="send the selected option isCreate" type="Boolean"/>
+            <property name="isAddExisting" label="send the selected option isAddExisting" type="Boolean"/>
+            <property name="isApproveRejectOutcome" label="send the selected option isApproveRejectOutcome" type="Boolean"/>
+            <property name="approvalAmountOfSelectedRecords" label="Number of selected records for approval" type="Integer"/>
+            <property name="parentLookupId" label="The Id of parent lookup on bundle" type="Integer"/>
+            <property name="parentLookupIBundle" label="The Id of parent lookup on bundle" type="String"/>
+            <property name="parentDoesnotSelected" label="The Parent was not selected" type="Boolean"/>
+            <property name="displayErrorMessage" label="Tells the component to display error message" type="Boolean"/>
+            <property name="isCancelOutcome" label="Tells the flow to cancel all actions and return to the listview" type="Boolean" />
+            <property name="isApproveDefaultOutcome" label="Tells the flow that all is correct and show the toast is needed" type="Boolean" />
+            <property name="showCancelButton" label="Tells the flow that we are on a screen that needs to show the cancel button" type="Boolean" />
+            <property name="hideFinalToast" label="Tells the flow that we need to hide the successfull final toast" type="Boolean" />
+            <property name="isSameMasterOrder" label="Check if same orders are selected" type="Boolean" />
+            <property name="masterOrderNumber" label="Check if same orders are selected" type="String" />
+            <property name="masterOrder" label="Check if same orders are selected" type="String" />
+            <property name="screenLanguage" label="Screen language required field" type="String" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

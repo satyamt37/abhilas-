@@ -1,0 +1,117 @@
+<div class="height35"></div>
+<div class="cat-finQuote">
+  <div class="cat-alert-congrats">
+    <h2><%-bundle.lblcongratulation%>!</h2>
+    <p>
+      <%if(accountType=="New"){%><%-bundle.lblnewcust%><strong>"<%-customerDetails.companyName%>"</strong><%-bundle.lblsuccess%> <%}%>
+      <%-bundle.lblnewquote%><strong>"<%-QuoteDetails.quoteName%>"</strong><%-bundle.lblsaved%>
+    </p>
+    <p>
+      <%-bundle.lbltoedit%>
+    </p>
+    <button id="gotoaccount" type="button" class="btn btn-default">
+      <%-customerDetails.companyName%>
+    </button>
+  </div>
+  <div class="cat-selectAccount">
+    <section>
+      <div class="h1"><%-bundle.lblEmailQuote%></div>
+            <form class="form-horizontal cat-formControl" role="form" novalidate>
+            <div class="panel panel-primary">
+
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-commonbundle.lblcustomername%></label>
+                    <span class="pull-right padding12" ><strong><%-customerDetails.companyName%></strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-bundle.lblcustfirstname%></label>
+                   <span class="pull-right padding12" ><strong><%-customerDetails.customerFirstName%></strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-bundle.lblcustlastname%></label>
+                    <span class="pull-right padding12"><strong><%-customerDetails.customerLastName%></strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-bundle.lblcustemail%></label>
+					<input type="email" class="form-control topMargin1 custEmail" value="<%-customerDetails.custEmail%>" id="custEmail">
+					<p id="custEmailAddressError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-bundle.lbldealeremail%></label>
+					 <input type="email" class="form-control topMargin1 dealerEmail" value="<%-dealerEmail%>" id="dealerEmail">
+					 <p id="dealerEmailAddressError" class="error hide"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-bundle.lbladditionalemail%></label>
+                    <input type="email" class="form-control topMargin1 additionalEmail1" value="" id="additionalEmail1">
+                    <p id="emailAddressError1" class="error hide"></p>
+					<input type="email" class="form-control topMargin additionalEmail2" value="" id="additionalEmail2">
+					<p id="emailAddressError2" class="error hide"></p>
+					<input type="email" class="form-control topMargin additionalEmail3" value="" id="additionalEmail3">
+					<p id="emailAddressError3" class="error hide"></p>
+					</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                    <label class="control-label input-group-addon"><%-bundle.lblLanguage%></label>
+                    <select class="selectpicker show-tick" data-live-search="false" name="language" id="languagePicker">
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="form-group">
+                <div class="controls">
+                  <div class="input-group">
+                   <label class="control-label input-group-addon noPadding"><%-bundle.lblAdditionalNotes%></label>
+					<textarea class="form-control" rows="4" cols="5" name="additionalNotes" id="additionalNotes" ></textarea>
+				  </div>
+                </div>
+              </div>
+
+             </div>
+            <div class="panel-footer navbar-fixed-bottom">
+              <div class="btn-toolbar" role="toolbar">
+                <button id="cat-cancelBtn" class="btn cat-btn-cancel"><%-commonbundle.btnclose%></button>
+                <a href="#"  data-target=".data-model3"><button type="button" id="cat-emailQuote" class="btn cat-btn-success pull-right"><%-bundle.btnSendEmail%></button></a>
+              </div>
+            </div>
+          </form>
+    </section>
+  </div>
+</div>
+
+<div class="modal fade cat-ModalFMPrograms data-model3 sendemailpopup" id="">
+	<div id="emailsentpopup"></div>
+</div>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPC_POS_Order_Spent_Amount__c</fullName>
+    <label>POS Order Spent Amount</label>
+    <summarizedField>CPC_Prepaid_Credit_Transaction__c.CPC_Transaction_Amount__c</summarizedField>
+    <summaryFilterItems>
+        <field>CPC_Prepaid_Credit_Transaction__c.CPC_Transaction_Type__c</field>
+        <operation>contains</operation>
+        <value>PURCHASE, RETURN</value>
+    </summaryFilterItems>
+    <summaryForeignKey>CPC_Prepaid_Credit_Transaction__c.CPC_Prepaid_Credit_POS_Order__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

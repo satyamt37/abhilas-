@@ -1,0 +1,12 @@
+<aura:component controller="VL_ClaimAssetLEX_Controller" implements="force:lightningQuickActionWithoutHeader,force:hasRecordId">
+	<aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="notificationMessage" type="String"  default="Going to call the API"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+    <p>
+        <lightning:formattedText name="notificationBox" value="{!v.notificationMessage}" />
+        <br/>
+    </p>    
+	<lightning:button label="Close" title="Close Window" onclick="{! c.closeWindow }"/>
+</aura:component>

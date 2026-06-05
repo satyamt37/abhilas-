@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Australia_SMS_List1</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CCAN__c</columns>
+    <columns>Account_Oldest_Reportable_Open_Billable__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Contact_Email__c</columns>
+    <columns>Customer_Contact_Phone__c</columns>
+    <columns>Account_Ship_To_State_Province__c</columns>
+    <columns>Contact_Phone_1__c</columns>
+    <columns>Contact_Phone_2__c</columns>
+    <columns>Contact_Phone_3__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>AU_CFAL_OU</value>
+    </filters>
+    <filters>
+        <field>Total_Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>AUD 1</value>
+    </filters>
+    <filters>
+        <field>Past_Due_Total__c</field>
+        <operation>greaterThan</operation>
+        <value>AUD 1</value>
+    </filters>
+    <filters>
+        <field>CCAN__c</field>
+        <operation>notEqual</operation>
+        <value>683198,683193,681343,684579,683592,681384,681957,682801,679495,683271,682631</value>
+    </filters>
+    <filters>
+        <field>CCAN__c</field>
+        <operation>notEqual</operation>
+        <value>682270,682872,379415,683014,681937,684050,681064</value>
+    </filters>
+    <label>Australia - SMS List</label>
+</ListView>

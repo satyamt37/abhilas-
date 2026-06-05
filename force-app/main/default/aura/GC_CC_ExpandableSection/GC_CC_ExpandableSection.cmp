@@ -1,0 +1,40 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    6/26/18
+ - @group 
+ -
+ - @description Expandable Section component, starts collapsed, can be expanded to display content
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 6/26/18     dbacher          Initial Creation (US285)
+ -->
+<aura:component description="GC_CC_ExpandableSection">
+
+	<aura:attribute name="title" type="String"/>
+	<aura:attribute name="isExpanded" type="Boolean" default="false"/>
+	<aura:attribute name="displayBackTopLink" type="Boolean" default="true"/>
+
+	<div class="{! 'slds-section' + (v.isExpanded ? ' slds-is-open' : '')}">
+		<h3 class="slds-section__title">
+			<button aria-controls="divContent" aria-expanded="{!v.isExpanded}" onclick="{!c.changeState}" class="slds-button slds-section__title-action slds-theme_shade">
+				<lightning:icon aura:id="articleOne" iconName="utility:switch" size="xx-small" alternativeText="switch" class="expandIcon"/>
+				<span class="slds-truncate" title="{!v.title}">&nbsp;{!v.title}</span>
+			</button>
+		</h3>
+		<div aria-hidden="{!!v.isExpanded}" class="slds-section__content" id="divContent" aura:id="divContent">
+			<div class="slds-p-horizontal_small">
+				{!v.body}
+				<aura:if isTrue="{!v.displayBackTopLink}">
+					<div class="slds-p-top_small">
+						<span class="slds-text-link_faux" onclick="{!c.scrollTop}">{!$Label.c.GP_Back_to_Top}</span>
+						<span class="slds-assistive-text">{!$Label.c.GP_Back_to_Top}</span>
+					</div>
+				</aura:if>
+			</div>
+		</div>
+	</div>
+
+</aura:component>

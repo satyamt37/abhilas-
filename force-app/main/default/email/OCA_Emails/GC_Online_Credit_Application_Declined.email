@@ -1,0 +1,31 @@
+<messaging:emailTemplate subject="{!$Label.GC_OCA_Declined_Email_Subject_Part_1} {!relatedTo.Name} {!$Label.GC_OCA_Declined_Email_Subject_Part_2}" language="{!relatedTo.Business_Contact__r.Portal_Locale__c}" recipientType="User" relatedToType="Online_Credit_Application__c">
+    <messaging:HtmlEmailBody >
+
+        <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180801-53400-21045 " style="width:100%;height:Auto"/>
+
+        <p>{!$Label.GC_OCA_Greeting} <b> {!JSINHTMLENCODE(relatedTo.Owner.FirstName)}, </b> </p>
+
+        <p>
+            {!$Label.GC_OCA_Declined_Email_Paragraph_new_1} <b>{!JSINHTMLENCODE(relatedTo.Account__r.Name)}</b> {!$Label.GC_OCA_Declined_Email_Paragraph_new_2} 
+        </p>
+
+      <!--  <p>
+            {!$Label.GC_OCA_Declined_Email_Paragraph_2_part_1}<c:GC_MCF_Dealer_Locator_Link /> {!$Label.GC_OCA_Declined_Email_Paragraph_2_part_2}
+        </p> -->
+        
+        
+
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_Declined_Email_Paragraph_3_Part_1}" escape="false">
+                <apex:param value="{!relatedTo.Name}"/>
+            </apex:outputText>
+           {!$Label.GC_OCA_Approved_Email_Paragraph_new_4}&nbsp; <c:GC_MCF_Login_Link languageLocale="{!recipient.LocaleSidKey}"/> {!$Label.GC_OCA_Approved_Email_Paragraph_3_Part_2_new}
+        </p>
+        <p>
+        {!$Label.GC_OCA_Approved_Email_Paragraph_3_Thankyou}
+        </p>
+        <c:GC_MCF_OCA_TAB_Button buttonLabel="{!$Label.GC_Button_Label_View_Application}" languageLocale="{!recipient.LocaleSidKey}"/>
+        <c:GC_MCF_Email_Footer />
+
+    </messaging:HtmlEmailBody>
+</messaging:emailTemplate>

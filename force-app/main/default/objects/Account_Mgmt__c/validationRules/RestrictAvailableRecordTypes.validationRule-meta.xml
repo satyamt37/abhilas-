@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RestrictAvailableRecordTypes</fullName>
+    <active>true</active>
+    <description>Don&apos;t allow creation of Customer Account Plans under Dealer Account Types and TAPP or CFIS Plans under Customer or Prospect Accounts.</description>
+    <errorConditionFormula>OR( 
+AND( 
+AND(Account__r.RecordType.DeveloperName = &apos;Dealer_Account_Type&apos;,RecordType.DeveloperName&lt;&gt;&apos;Dealer_TAPP_Document&apos;), 
+AND(Account__r.RecordType.DeveloperName = &apos;Dealer_Account_Type&apos;,RecordType.DeveloperName&lt;&gt;&apos;CFIS_Dealer_Account_Plan&apos;),
+AND(Account__r.RecordType.DeveloperName = &apos;Dealer_Account_Type&apos;,RecordType.DeveloperName&lt;&gt;&apos;CFCA_Dealer_Account_Plan&apos;) 
+),	
+AND( 
+AND(Account__r.RecordType.DeveloperName = &apos;Unison_Dealer_Account_Type&apos;,RecordType.DeveloperName&lt;&gt;&apos;Dealer_TAPP_Document&apos;), 
+AND(Account__r.RecordType.DeveloperName = &apos;Unison_Dealer_Account_Type&apos;,RecordType.DeveloperName&lt;&gt;&apos;CFIS_Dealer_Account_Plan&apos;), 
+AND(Account__r.RecordType.DeveloperName = &apos;Unison_Dealer_Account_Type&apos;,RecordType.DeveloperName&lt;&gt;&apos;CFCA_Dealer_Account_Plan&apos;)
+),	
+AND(Account__r.RecordType.DeveloperName= &apos;Customer_Account_Type&apos;,RecordType.DeveloperName&lt;&gt;&apos;CFSC_Customer_Account_Plan&apos;), 
+AND(Account__r.RecordType.DeveloperName= &apos;Prospect_Account_Type&apos;,RecordType.DeveloperName&lt;&gt;&apos;CFSC_Customer_Account_Plan&apos;), 
+AND(Account__r.RecordType.DeveloperName= &apos;Unison_Customer_Account_Type&apos;,RecordType.DeveloperName&lt;&gt;&apos;CFSC_Customer_Account_Plan&apos;)
+)</errorConditionFormula>
+    <errorMessage>You can only create Customer Account Plans for Customer or Prospect Type Accounts.
+Dealer TAPP, CFIS Dealer Account Plans and CFCA Dealer Account Plans can only be created for Dealer Type Accounts.</errorMessage>
+</ValidationRule>

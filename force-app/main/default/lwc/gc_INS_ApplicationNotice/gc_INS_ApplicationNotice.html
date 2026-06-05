@@ -1,0 +1,64 @@
+<template>
+  <div class="full-width-header slds-p-around_medium">
+    <p>{label.ApplicationNotices}</p>
+  </div>
+  &nbsp;
+  <!-- Displaying Terms & Agreement here -->
+  <div class="slds-scrollable" style="height: 300px; width: 100%">
+    <lightning-formatted-rich-text
+      value={agreementBody}
+    ></lightning-formatted-rich-text>
+  </div>
+  <div>
+    <p class="slds-m-top_large slds-text-color_weak">
+      {label.AppNoticeDisclaimer}
+    </p>
+  </div>
+  &nbsp;
+  <template if:false={isDirectCEPhase2Active}>
+    <div>
+      <lightning-input
+        type="checkbox"
+        name="acknowledge"
+        label={label.AcknowledgeNote}
+        value={acknowledge}
+        checked={acknowledge}
+        onchange={handleInputChange}
+        required
+      ></lightning-input>
+    </div>
+    <div class="slds-grid slds-gutters">
+      <div class="slds-col slds-size_2-of-3">
+        <lightning-input
+          type="text"
+          name="signature"
+          label="Signature"
+          placeholder="Signature"
+          class="addressInfo required-data"
+          value={sign}
+          onchange={handleInputChange}
+        ></lightning-input>
+      </div>
+      <div class="slds-col slds-size_1-of-3">
+        <lightning-input
+          type="date"
+          name="signedDate"
+          label="Signed Date"
+          placeholder="Select Date"
+          class="addressInfo required-data"
+          value={signedDate}
+          onchange={handleInputChange}
+        ></lightning-input>
+      </div>
+    </div>
+  </template>
+  <template if:true={isDirectCEPhase2Active}>
+    <div>
+      <p class="slds-m-top_large slds-text-color_weak">
+        {label.AcknowledgeNoteV2}
+      </p>
+    </div>
+  </template>
+  <!-- <template if:true={fieldName.displayTypeInputField} -->
+  <!-- Added this condition for - Display UI Input fields -->
+</template>

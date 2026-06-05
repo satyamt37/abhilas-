@@ -1,0 +1,70 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    15 NOV 2022
+ - @group 
+ -
+ - @description
+ - This Component is used for New Credit Application  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 15 NOV 2022     CAT FI Perficient(Niraj Baghele)          Initial Creation 
+ -->
+
+ <template>
+    <div class="slds-progress slds-progress_vertical">
+        <h2 style="display:none;">You are on step: <b>{stepIndexToJumpTo}</b> !</h2> 
+        <div class="slds-p-left_large">
+            <ol class="slds-progress__list">
+                <template for:each={steps} for:item="step">
+                    <li class={step.isActive} key={step.label} >
+                        <!-- <span class="slds-icon_container slds-icon-utility-success slds-progress__marker slds-progress__marker_icon" title="Complete">
+                        <svg class="slds-icon slds-icon_xx-small" aria-hidden="true">
+                            <lightning-icon icon-name="utility:success" alternative-text="Success!" variant="success" title="success variant x-small" size="xx-small"></lightning-icon>
+                        </svg> -->
+                        <div class="slds-progress__marker" >
+                            <span class="slds-assistive-text" ></span>
+                        </div>
+                        <!-- </span> -->
+                        <div class="slds-progress__item_content slds-grid slds-grid_align-spread"><span
+                            data-index={step.index} onclick={jumpToStep} style={step.isLink}>{step.label}</span></div>
+                    </li>
+                </template>
+            </ol>
+        </div>
+        <lightning-button variant="brand" label="Back" title="Back" onclick={handleBack} class="slds-m-left_x-small"></lightning-button>
+        <lightning-button variant="brand" label="Next" title="Next" onclick={handleNext} class="slds-m-left_x-small"></lightning-button>
+        
+        <!-- <ol class="slds-progress__list">
+                <template for:each={steps} for:item="step">
+                        <li class="slds-progress__item" key={step.label}>
+                            <span class="slds-icon_container slds-icon-utility-success slds-progress__marker slds-progress__marker_icon" title="Complete">
+                                <svg class="slds-icon slds-icon_xx-small" aria-hidden="false">
+                                    <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#success"></use>
+                                </svg>
+                                <div class="slds-progress__marker">
+                                    <span class="slds-assistive-text">Complete</span>
+                                </div>
+                            </span>
+                            <div class="slds-progress__item_content slds-grid slds-grid_align-spread"><span data-index={step.index} onclick={jumpToStep}>{step.label}</span></div>
+                        </li>
+                <li class="slds-progress__item slds-is-active" key={step.label}>
+                    <div class="slds-progress__marker">
+                        <span class="slds-assistive-text">Active</span>
+                    </div>
+                    <div class="slds-progress__item_content slds-grid slds-grid_align-spread">{step.label}</div>
+                </li>
+                <li class="slds-progress__item" key={step.label}>
+                    <div class="slds-progress__marker">
+                        <span class="slds-assistive-text">Active</span>
+                    </div>
+                    <div class="slds-progress__item_content slds-grid slds-grid_align-spread">{step.label}</div>
+                </li>
+        </template>
+        </ol> -->
+        <div aria-valuemin="0" aria-valuemax="100" aria-valuenow="" role="progressbar">
+            <span class="slds-assistive-text">Progress: 25%</span>
+        </div>
+        </div>
+</template>

@@ -1,0 +1,77 @@
+<!--
+ - @author  MCF Perficient
+ - @date    16/01/2025
+ - @group 
+ -
+ - @description
+ - This Component is used for Contract Summary page view 12. (Used for CEA Countries) 
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 16 JAN 2025     MCF Perficient(Dipeeka)          Initial Creation 
+ -->
+
+ <template>
+    <template if:true={isDesktopView}>
+    
+        <c-gc_contract-balance-info
+        is-operating-lease={isOperatingLease}
+        if:true={isContractAndSettingLoaded}
+        contract={currentContract}
+        country-setting={countrySettings}
+    ></c-gc_contract-balance-info>
+    
+    <c-gc_payment-info
+        contract={currentContract}
+        country-setting={countrySettings}
+    ></c-gc_payment-info>
+
+    <br />
+
+    <div class="slds-border_top slds-border_right slds-border_bottom slds-border_left">
+        <lightning-accordion allow-multiple-sections-open active-section-name="ContractDetails" class="accordian">
+            <lightning-accordion-section name="ContractDetails" label={contractDetailsLabel}>
+
+                <div class= "slds-p-left_medium slds-p-top_small slds-p-bottom_small slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                        
+                        <template if:true={contractRec.CCAN__c}>
+                            <lightning-formatted-text value={contractRec.CCAN__c} class="contractDetails"></lightning-formatted-text>
+                            <br>
+                            <lightning-formatted-text value={custNumLabel}></lightning-formatted-text>
+                            <br></br>
+                        </template>
+                        <template if:true={contractRec.Commencement_Date__c}>
+                            <b>
+                                <lightning-formatted-date-time value={contractRec.Commencement_Date__c} year="numeric"
+                                    month="numeric" day="numeric" time-zone="UTC" class="contractDetails"></lightning-formatted-date-time>
+                            </b><br />
+                            <lightning-formatted-text value={commencementDateLabel}></lightning-formatted-text>
+                        </template>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 slds-m-bottom_medium">
+                        <template if:true={contractRec.Term__c}>
+                            <p class="strong">
+                                <lightning-formatted-number value={contractRec.Term__c} class="contractDetails">
+                                </lightning-formatted-number>
+                            </p>
+                            <lightning-formatted-text value={termInMonthsLabel}></lightning-formatted-text>
+                            <br/><br/>
+                        </template>
+                        <template if:true={contractRec.Termination_Date__c}><b>
+                                <lightning-formatted-date-time value={view12TerminationDate} time-zone="UTC"
+                                    year="numeric" month="numeric" day="numeric" class="contractDetails"></lightning-formatted-date-time>
+                            </b>
+                            <b><lightning-helptext content={TerminationTooltipLabel}></lightning-helptext></b>
+                            </br>
+                            <lightning-formatted-text value={gpTerminationDateLabel}>
+                            </lightning-formatted-text>
+                        </template>
+                    </div>
+                </div>
+            </lightning-accordion-section>
+        </lightning-accordion>
+    </div>
+</template>
+</template>

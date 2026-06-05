@@ -1,0 +1,1 @@
+define(function(){return{ERROR_CODE_INVALID_CREDENTIALS:"INVALID CREDENTIALS",NETWORK_ERROR_MESSAGE:"Cannot connect to network. Check you have network connection and retry or contact IT helpdesk for support.",REQUEST_TIMEOUT_ERROR:"Request timeout"}});

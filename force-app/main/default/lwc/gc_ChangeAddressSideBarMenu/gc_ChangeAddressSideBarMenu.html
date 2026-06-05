@@ -1,0 +1,67 @@
+<template>
+    <!--<div class="slds-grid slds-gutters slds-wrap slds-p-around_medium">-->
+    <template if:true={isMenuAvailabel}>
+        <div class="slds-container--fluid">
+            <div class="slds-p-vertical_medium sub-summary
+                contract-desktop-menu">
+                <span
+                    style="
+                    font-family: arial;
+                    font-size: 16px;
+                    font-weight: bold;
+                    padding-left: 0px;
+                    padding-bottom: 10px;
+                    "
+                    class="slds-m-bottom_medium">{labels.menu_header}</span>
+                <template for:each={menuBar} for:item="menu">
+                    <div
+                        tabindex="0"
+                        class="menu-container linkcontract"
+                        onclick={onSelectedMenu}
+                        onkeypress={keySelectMenu}
+                        key={menu.menuApiName}
+                        data-item={menu.menuApiName}
+                        data-redirect={menu.pageRedirect}
+                        id={menu.menuLabel}>
+                        <label class="label-side-menu" style="cursor: pointer">
+                            {menu.menuLabel}</label>
+                    </div>
+                </template>
+            </div>
+
+            <div class="contract-mobile-menu" style="margin-top: 1%">
+                <span style="font-family: arial; font-size: 14px; font-weight:
+                    bold">{labels.menu_header}</span>
+                <!--<div class="slds-col slds-size_1-of-1 slds-text-align_right" style="margin-bottom: 4px;">-->
+                <div class="slds-form-element data-table-search per-page">
+                    <div class="slds-form-element__control slds-grow">
+                        <div class="slds-select_container">
+                            <select class="slds-select mobileMenuSelect
+                                hide_border-bottom" onchange={selectMenu}
+                                id="dropMenuTab" data-item="dropMenuTab"><!--selected="selected"-->
+                                <template for:each={menuBar} for:item="menu">
+                                    <option key={menu.pageRedirect}
+                                        value={menu.menuApiName}
+                                        data-key={menu.pageRedirect}>
+                                        {menu.menuLabel}
+                                    </option>
+                                </template>
+
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!--</div>-->
+            </div>
+        </div>
+        <!--</div>-->
+    </template>
+
+    <template if:false={isLoaded} class="slds-is-relative">
+        <lightning-spinner
+            alternative-text="Loading"
+            size="medium"
+            style="z-index:1;"></lightning-spinner>
+    </template>
+</template>

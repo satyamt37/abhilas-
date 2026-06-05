@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email to be sent to the CFIS Senior Claim Account Manager and CFIS Claim Manager when a claim item denial request is submitted and requires approval.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>INS_CAT_Insurance</letterhead>
+    <name>PD Asset Denial Approval Request Email</name>
+    <style>formalLetter</style>
+    <subject>Asset Denial Approval Required: Claim Item {!ClaimItem.Name}</subject>
+    <textOnly>Dear Approver,
+
+A denial request has been submitted for the following claim item and requires your approval:
+
+Claim Item: {!ClaimItem.Name}
+Claim Item Link: {!ClaimItem.Link}
+
+Please review all details and provide your approval at your earliest convenience. Your prompt attention to this matter is greatly appreciated.</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

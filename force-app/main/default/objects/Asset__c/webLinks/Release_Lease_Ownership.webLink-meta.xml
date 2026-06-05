@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Release_Lease_Ownership</fullName>
+    <availability>online</availability>
+    <description>This button clears the Asset Control Flag.</description>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Release Lease Ownership</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/15.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/15.0/apex.js&quot;)} 
+
+var sFlag = &quot;{!User.VisionLink_Access__c}&quot;; 
+
+
+var asst = new sforce.SObject(&quot;Asset__c&quot;); 
+asst.id = &quot;{!Asset__c.Id}&quot;; 
+if (sFlag == 1){ 
+asst.Control_Flag__c = &apos;Released&apos;; 
+} 
+else { 
+alert(&quot;You don&apos;t have access to Release lease ownership&quot;); 
+
+} 
+sforce.apex.execute(&quot;VL_AssetHelper&quot;,&quot;createVisionHistory&quot;,{id:&quot;{!Asset__c.Id}&quot;}); 
+
+location.reload(true);</url>
+</WebLink>

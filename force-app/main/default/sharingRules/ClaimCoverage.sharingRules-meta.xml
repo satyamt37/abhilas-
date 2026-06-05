@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>INS_EPP_Claim_Coverage_Sharing_Rule</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Grants access to Claim Coverage records related to EPP Claims.</description>
+        <label>INS EPP Claim Coverage Sharing Rule</label>
+        <sharedTo>
+            <group>EPP_Claim_Adjuster_Team_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>EPP Claim</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>INS_PD_Claim_Coverage_Sharing_Rule</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Grants access to Claim Coverage records related to PD Claims.</description>
+        <label>INS PD Claim Coverage Sharing Rule</label>
+        <sharedTo>
+            <group>INS_CE_Claim_Internal_Team_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>PD Claim</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>INS_PD_Claim_Coverage_Sharing_Rule_for_Admins</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Grants access to Claim Coverage records related to PD Claims for Admins, ensuring they have the necessary visibility and permissions to manage these records effectively.</description>
+        <label>INS PD Claim Coverage Sharing Rule for Admins</label>
+        <sharedTo>
+            <group>INS_PD_Claim_Admin_Team_Group</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>RecordTypeId</field>
+            <operation>equals</operation>
+            <value>PD Claim</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

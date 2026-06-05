@@ -1,0 +1,1 @@
+define({root:{homeMenu:"Home",createQuoteMenu:"Create Quote",existingAccountsMenu:"Existing Accounts",existingQuotesMenu:"Existing Quotes",createTemplateMenu:"Templates",userSettingsMenu:"User Settings",faqMenu:"FAQ",logoutMenu:"Logout",welcomeMenu:"Welcome",cookieMenu:"Cookies"},ar:!0,fr:!0,ja:!0,ru:!0,es:!0,th:!0,pl:!0,zh_CN:!0,it:!0,es_MX:!0,in:!0});

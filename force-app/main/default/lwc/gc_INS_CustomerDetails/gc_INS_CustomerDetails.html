@@ -1,0 +1,281 @@
+<template>
+  <div class="container">
+    <h2 class="bold-title">{label.customerInformation}</h2>
+    <p>{label.customerInfoExplanation}</p>
+    <br />
+    <p>
+      <template lwc:if={isCustomer}> {label.getStartedCust} </template>
+      <template lwc:else> {label.getStartedDealer} </template>
+      <br />
+     <!-- <span class="required-item">*</span>-->
+      <span class="italic-text">{label.requiredFields}</span>
+    </p>
+    <br /> 
+    <!--US 42808 added line break-->
+    <template lwc:if={isInternalUser}>
+      <div>
+        <lightning-radio-group
+          name="workedWithDealerDecision"
+          label={label.workedWithDealer}
+          options={dealerDecOptions}
+          value={workedWithDealerSelection}
+          onchange={handleDealerDecision}
+          required
+        ></lightning-radio-group>
+      </div>
+    </template>
+    <template lwc:if={isCustomer}>
+      <div>
+        <lightning-radio-group
+          name="workedWithDealerDecision"
+          label={label.workedWithDealer}
+          options={dealerDecOptions}
+          value={workedWithDealerSelection}
+          onchange={handleDealerDecision}
+          required
+        ></lightning-radio-group>
+      </div>
+    </template>
+    <template lwc:if={isDealerUser}>
+      <div>
+        <lightning-radio-group
+          name="workedWithCustomerDecisionDealer"
+          label={label.workedWithCustomer}
+          options={dealerDecOptions}
+          value={workedWithCustomerSelection}
+          onchange={handleCustomerDecision}
+          required
+        ></lightning-radio-group>
+      </div>
+    </template>
+    <div class="slds-grid slds-wrap">
+      <template lwc:if={hasDealer}>
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-2">
+          <c-gc-_-c-v-a-_-generic-suggestion-field
+            data-context="selectedDealer"
+            onsearch={handleDealerSearch}
+            onsuggestionclick={handleDealerSuggestion}
+            onclear={handleDealerClear}
+            label={label.dealerName}
+            label-variant="standard"
+            suggestions={dealerSearchData}
+            input-class={suggestionFieldClasses}
+            placeholder={label.dealerName}
+            is-required="true"
+            class="suggestion-field dealer-suggestion"
+          ></c-gc-_-c-v-a-_-generic-suggestion-field>
+          <p class="sub-text">{label.frequentDealer}</p>
+        </div>
+      </template>
+      <template  lwc:if={isInternalUser}>
+        <div class="slds-col slds-size_2-of-2">
+            <lightning-radio-group
+            name="workedWithCustomerDecision"
+            label={label.workedWithCustomer}
+            options={dealerDecOptions}
+            value={workedWithCustomerSelection}
+            onchange={handleCustomerDecision}
+            required
+          ></lightning-radio-group>
+        </div>
+      </template>
+
+      <!-- Account information section -->
+    <div class="slds-grid slds-gutters slds-wrap  customerForm">
+      <template lwc:if={isCustomer}> <!-- If a customer, show the named insured selection first -->
+        <div class="slds-col slds-size_1-of-1">
+          <lightning-combobox
+            name="accountSelection"
+            label={label.selectNamedInsured}
+            value={selectedAccountOption}
+            options={customerRelatedAccounts}
+            placeholder={label.selectNamedInsured}
+            onchange={handleCustomerAccSelection}
+            class="top-combobox addressOptionInfo required-data"
+            required
+          ></lightning-combobox>
+        </div>
+      </template>
+      <template lwc:if={showDetailsFields}> <!-- If a customer, show the details fields after something is selected from the combobox above. For interal/dealer this will show after the Is this an Exisiting Customer question has been answered -->
+        <div class="slds-col slds-size_1-of-2 custom-grid-column">
+          <template lwc:if={isCustomer}> <!-- If a customer, show an input box with named insured's name -->
+            <lightning-input
+              name="policyholderName"
+              placeholder={label.holderName}
+              label={label.holderName}
+              value={policyholderName}
+              onchange={handleInput}
+              disabled={customerSelected}
+              required
+              class="left-col addressInfo required-data"
+            ></lightning-input>
+          </template>
+          <template lwc:else> <!-- Dealer/Internal users will instead get a search box if they selected an existing customer option -->
+            <template lwc:if={hasCustomer}>
+              <div class="custom-grid-column">
+                <c-gc-_-c-v-a-_-generic-suggestion-field
+                  data-context="customer"
+                  onsearch={handleCustomerSearch}
+                  onsuggestionclick={handleCustomerSuggestion}
+                  onclear={handleCustomerClear}
+                  label={label.holderName}
+                  label-variant="standard"
+                  suggestions={customerSearchData}
+                  input-class={suggestionFieldClasses}
+                  placeholder={label.holderName}
+                  is-required="true"
+                  class="suggestion-field"
+                ></c-gc-_-c-v-a-_-generic-suggestion-field>
+              </div>
+            </template>
+            <template lwc:else>
+                <lightning-input
+                  name="policyholderName"
+                  placeholder={label.holderName}
+                  label={label.holderName}
+                  value={policyholderName}
+                  onchange={handleInput}
+                  required
+                  class="left-col addressInfo required-data"
+                ></lightning-input>
+            </template>
+          </template>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+          <lightning-input
+            name="doingBusinessAs"
+            placeholder={label.doingBusiAs}
+            label={label.doingBusiAs}
+            value={doingBusinessAs}
+            onchange={handleInput}
+            class="right-col addressInfo not-required-data"
+            disabled={isDBAReadOnly}
+          ></lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-4 custom-grid-column">
+          <lightning-input
+            pattern="^(0|[1-9][0-9]*)$"
+            message-when-pattern-mismatch="Please enter a numeric value only"
+            formatter="decimal"
+            name="businessStartYr"
+            placeholder={label.busStartYr}
+            label={label.busStartYr}
+            value={businessStartYr}
+            onchange={handleInput}
+            required
+            class="addressInfo required-data year-entry left-col"
+          ></lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-4 custom-grid-column">
+          <lightning-combobox
+            name="policyholderType"
+            label={label.holderType}
+            value={policyholderType}
+            options={policyholderTypeOptions}
+            placeholder={label.holderType}
+            onchange={handleInput}
+            required
+            class="addressOptionInfo required-data left-col"
+            disabled={isBusTypeReadOnly}
+          >
+          </lightning-combobox>
+        </div>
+        <div class="slds-col slds-size_2-of-4 custom-grid-column">
+          <lightning-combobox
+            name="industry"
+            label={label.businessInd}
+            value={industry}
+            options={businessTypeOptions}
+            placeholder={label.businessInd}
+            onchange={handleInput}
+            required
+            class="right-col addressOptionInfo required-data"
+          >
+          </lightning-combobox>
+        </div>
+        <template lwc:if={showIndDesc}>
+          <div class="slds-col slds-size_1-of-1">
+            <lightning-input
+              name="indDescription"
+              onchange={handleInput}
+              placeholder={label.indDesc}
+              label={label.indDesc}
+              value={indDescription}
+              required
+              class="addressInfo required-data"
+            ></lightning-input>
+          </div>
+        </template>
+      </template>
+    </div>
+      <!-- Contact information section -->
+
+      <template lwc:if={showContacts}>
+        <div class="slds-col slds-size_1-of-1 custom-grid-column">
+          <lightning-combobox
+            name="contactSelection"
+            label="Select a Contact"
+            value={selectedContactOption}
+            options={contactPicklistValues}
+            placeholder="Select a Contact"
+            onchange={handleContactSelect}
+            class="addressOptionInfo required-data"
+            required
+          ></lightning-combobox>
+        </div>
+        <template lwc:if={contactSelected}>
+          <div class="slds-col slds-size_1-of-2 custom-grid-column firstname-col">
+            <lightning-input
+              name="firstName"
+              placeholder={label.contactFirstName}
+              label={label.contactFirstName}
+              value={firstName}
+              onchange={handleInput}
+              required
+              class="left-col addressInfo required-data"
+            ></lightning-input>
+          </div>
+          <div class="slds-col slds-size_1-of-2 custom-grid-column lastname-col">
+            <lightning-input
+              name="lastName"
+              placeholder={label.contactLastName}
+              label={label.contactLastName}
+              value={lastName}
+              onchange={handleInput}
+              required
+              class="right-col addressInfo required-data"
+            ></lightning-input>
+          </div>
+          <div class="phone-wrapper slds-col slds-size_1-of-2">
+            <c-gc-_-ins-_-generic-phone-field
+              name="phone"
+              phone_placeholder={label.contactPhone}
+              code_label="Code"
+              phone_class={phoneFieldClasses}
+              is-phone-number-disabled={isPhoneNumberDisabled}
+              is-country-code-disabled={isCountryCodeDisabled}
+              phone_required={isPhoneRequired}
+              ongetphoneflag={getPhoneFlag}
+              passed-in-phone={phone}
+              disable-user-number={disableUserPhone}
+              class="phone-field"
+            >
+            </c-gc-_-ins-_-generic-phone-field>
+          </div>
+          <div class="slds-col slds-size_1-of-2 custom-grid-column">
+            <lightning-input
+              type="email"
+              name="email"
+              placeholder={label.contactEmail}
+              label={label.contactEmail}
+              value={email}
+              onchange={handleInput}
+              required
+              class="right-col addressInfo required-data"
+            ></lightning-input>
+          </div>
+        </template>
+      </template>
+    </div>
+  </div>
+</template>

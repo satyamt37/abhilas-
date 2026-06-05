@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata" fqn="ucv_Gen1_RelatedAccounts">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+                <object>Account</object>
+            </objects>
+            <property name="ucvGen1Config" type="String" label="UCV Gen1 Config Name" description="Enter the UCV Gen1 configuration name found in custom metadata."/>
+            <property name="pageSize" type="Integer" label="Page Size" default="5"/>
+            <property name="includeCurrentAccount" type="Boolean" label="Include Current Account" default="false" description="When true, includes the current account in results. When false, excludes it from the list."/>
+            <property name="addHorizontalPadding" type="Boolean" label="Add Horizontal Padding" default="false"/>
+            <property name="showCollapsibleHeader" type="Boolean" label="Show Collapsible Header" default="false" description="Enable to wrap the component in a collapsible Record Detail style header (uses title from metadata)"/>
+            <property name="collapsibleTitle" type="String" label="Collapsible Header Title (DEPRECATED - uses metadata title)" default="Related Account Details" description="DEPRECATED: This property is no longer used. The title comes from custom metadata."/>
+            <property name="startExpanded" type="Boolean" label="Start Expanded" default="true" description="Whether the collapsible section starts in expanded state (only used if Show Collapsible Header is enabled)"/>
+        </targetConfig>
+        <targetConfig targets="lightning__AppPage,lightning__HomePage">
+            <property name="ucvGen1Config" type="String" label="UCV Gen1 Config Name" description="Enter the UCV Gen1 configuration name found in custom metadata."/>
+            <property name="includeCurrentAccount" type="Boolean" label="Include Current Account" default="false" description="When true, includes the current account in results. When false, excludes it from the list."/>
+            <property name="showCollapsibleHeader" type="Boolean" label="Show Collapsible Header" default="false" description="Enable to wrap the component in a collapsible Record Detail style header (uses title from metadata)"/>
+            <property name="collapsibleTitle" type="String" label="Collapsible Header Title (DEPRECATED - uses metadata title)" default="Related Account Details" description="DEPRECATED: This property is no longer used. The title comes from custom metadata."/>
+            <property name="startExpanded" type="Boolean" label="Start Expanded" default="true" description="Whether the collapsible section starts in expanded state (only used if Show Collapsible Header is enabled)"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

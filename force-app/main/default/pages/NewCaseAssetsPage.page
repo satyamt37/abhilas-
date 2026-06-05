@@ -1,0 +1,182 @@
+<apex:page standardController="CaseAssets__c" extensions="CaseAssetController" action="{!init}"> 
+    <apex:sectionHeader title="{!$Label.Case}"  subtitle="{!$Label.Add_Assets}" description="" />
+    
+    <apex:form >
+        <!-- Error message display -->
+        <apex:outputPanel id="pagemessages" >
+        <apex:pageMessages ></apex:pageMessages>
+        </apex:outputPanel>
+
+    <apex:pageBlock >
+        
+        <!-- Save and Cancel buttons -->
+        <apex:pageBlockButtons location="top">
+            <apex:commandButton value="{!$Label.save}" action="{!SaveCaseAsset}" rendered="{!NOT(error<>null)}" reRender="pagemessages" status="savestatus"/>
+            <apex:commandButton value="{!$Label.cancel}" action="{!Cancel}" reRender="pagemessages"/>
+            <apex:actionStatus id="savestatus" startText="Saving selected records, Please Wait..." />
+        </apex:pageBlockButtons> 
+        
+    <!-- Case number display and change -->
+    <apex:pageBlockSection title="{!$Label.Information}" columns="2" rendered="{!NOT(error<>null)}"> 
+        <apex:pageBlockSectionItem >
+            <apex:actionRegion >
+                <apex:outputText value="{!$Label.Case}"/>
+                <apex:inputField value="{!newCaseAsset.Case__c}">
+                    <apex:actionSupport event="onchange" rerender="aList"/>
+                </apex:inputField>
+            </apex:actionRegion>
+        </apex:pageBlockSectionItem>
+        </apex:pageBlockSection>
+        
+        <!-- Active Asset display section -->
+        <apex:pageBlockSection id="activelst" title="Related Assets - Active" rendered="{!NOT(error<>null)}"> 
+        <apex:pageBlockSectionItem >
+            <apex:outputpanel id="aList">
+            <apex:pageBlockTable value="{!ActiveList}" var="a" rendered="true" id="assetTable">
+                <apex:column id="chkbox">
+                <apex:facet name="header"> <apex:inputCheckbox id="chkAll" value="{!selectAllActive}" onclick="checkAll(this)"/></apex:facet>
+                <!--    <input type="checkbox" name="sel" value="{!a.selected}">{!a.selected} </input>  -->
+                <apex:inputCheckbox id="checkactive" value="{!a.selected}" />
+                </apex:column> 
+                <apex:column value="{!a.asset.Contract_Number__c}">
+                <apex:facet name="header">
+                   <apex:commandLink value="Contract Number {!IF(sortExp=='ContractName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                       <apex:param value="ContractName" name="srtColumn" />
+                         <apex:param value="{!IF(sortExp=='ContractName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                    </apex:commandLink>
+                </apex:facet>
+                </apex:column>
+                <apex:column value="{!a.asset.Name}">
+                <apex:facet name="header">
+                   <apex:commandLink value="Asset Number {!IF(sortExp=='AssetName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                       <apex:param value="AssetName" name="srtColumn" />
+                         <apex:param value="{!IF(sortExp=='AssetName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                    </apex:commandLink>
+                </apex:facet>
+                </apex:column>
+                <apex:column headerValue="Asset Type" value="{!a.asset.Equipment_Type__c}">
+                <apex:facet name="header">
+                   <apex:commandLink value="Asset Type {!IF(sortExp=='AssetType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                       <apex:param value="AssetType" name="srtColumn" />
+                         <apex:param value="{!IF(sortExp=='AssetType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                    </apex:commandLink>
+                </apex:facet>
+                </apex:column>
+                <apex:column headerValue="Serial Number" value="{!a.asset.SerialNumber__c}">
+                 <apex:facet name="header">
+                   <apex:commandLink value="Serial Number {!IF(sortExp=='SerialNumber', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                       <apex:param value="SerialNumber" name="srtColumn" />
+                        <apex:param value="{!IF(sortExp=='SerialNumber',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                    </apex:commandLink>
+                </apex:facet>
+                </apex:column>
+                <apex:column value="{!a.asset.Model__c}">
+                <apex:facet name="header">
+                   <apex:commandLink value="Asset Model {!IF(sortExp=='AssetModel', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                       <apex:param value="AssetModel" name="srtColumn" />
+                        <apex:param value="{!IF(sortExp=='AssetModel',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                    </apex:commandLink>
+                </apex:facet>
+                </apex:column>
+                <apex:facet name="footer">
+                <apex:panelGrid columns="5" rendered="{!(totalPages > 0)}">Showing Page # {!pageNumber} of {!totalPages}
+                    <apex:commandButton action="{!Beginning}" title="Beginning" value="<<" disabled="{!disablePrevious}" reRender="assetTable" status="loadstatus"/> 
+                    <apex:commandButton action="{!Previous}" title="Previous" value="<" disabled="{!disablePrevious}" reRender="assetTable" status="loadstatus"/>                
+                    <apex:commandButton action="{!Next}" title="Next" value=">" disabled="{!disableNext}" reRender="assetTable" status="loadstatus"/>        
+                    <apex:commandButton action="{!End}" title="End" value=">>" disabled="{!disableNext}" reRender="assetTable" status="loadstatus"/>
+                </apex:panelGrid>
+            </apex:facet>
+            </apex:pageBlockTable>
+            <apex:actionStatus id="loadstatus" startText="Loading list, Please Wait..." />            
+            </apex:outputpanel>
+        </apex:pageBlockSectionItem>    
+      </apex:pageBlockSection>
+
+        <!-- Inactive Asset display section -->
+        <apex:pageBlockSection title="Related Assets - Inactive" rendered="{!NOT(error<>null)}"> 
+        <apex:pageBlockSectionItem >
+            <apex:outputpanel id="aListInactive">
+            <apex:pageBlockTable value="{!InactiveList}" var="a" rendered="true" id="assetTableIactive">
+                <apex:column id="chkboxia">
+                  <apex:facet name="header"> <apex:inputCheckbox id="chkAllia" value="{!selectAllInactive}" onclick="checkAllInactive(this)"/></apex:facet>
+                <apex:inputCheckbox id="checkinactive" value="{!a.selected}" />
+                </apex:column> 
+                <apex:column value="{!a.asset.Contract_Number__c}">
+                <apex:facet name="header">
+                   <apex:commandLink value="Contract Number {!IF(sortExp=='ContractName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTableIactive, pagemessages" status="statusNavigate1">
+                       <apex:param value="ContractName" name="srtColumn" />
+                        <apex:param value="{!IF(sortExp=='ContractName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                    </apex:commandLink>
+                </apex:facet>
+                </apex:column>
+                <apex:column value="{!a.asset.Name}">
+                <apex:facet name="header">
+                   <apex:commandLink value="Asset Number {!IF(sortExp=='AssetName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTableIactive, pagemessages" status="statusNavigate1">
+                       <apex:param value="AssetName" name="srtColumn" />
+                        <apex:param value="{!IF(sortExp=='AssetName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                    </apex:commandLink>
+                </apex:facet>
+                </apex:column>
+                <apex:column value="{!a.asset.Equipment_Type__c}">
+                <apex:facet name="header">
+                   <apex:commandLink value="Asset Type {!IF(sortExp=='AssetType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTableIactive, pagemessages" status="statusNavigate1">
+                       <apex:param value="AssetType" name="srtColumn" />
+                        <apex:param value="{!IF(sortExp=='AssetType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                    </apex:commandLink>
+                </apex:facet>
+                </apex:column>
+                <apex:column value="{!a.asset.SerialNumber__c}">
+                <apex:facet name="header">
+                   <apex:commandLink value="Serial Number {!IF(sortExp=='SerialNumber', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTableIactive, pagemessages" status="statusNavigate1">
+                       <apex:param value="SerialNumber" name="srtColumn" />
+                        <apex:param value="{!IF(sortExp=='SerialNumber',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                    </apex:commandLink>
+                </apex:facet>
+                </apex:column>
+                <apex:column value="{!a.asset.Model__c}">
+                <apex:facet name="header">
+                   <apex:commandLink value="Asset Model {!IF(sortExp=='AssetModel', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTableIactive, pagemessages" status="statusNavigate1">
+                       <apex:param value="AssetModel" name="srtColumn" />
+                        <apex:param value="{!IF(sortExp=='AssetModel',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                    </apex:commandLink>
+                </apex:facet>
+                </apex:column>
+                <apex:facet name="footer">
+                <apex:panelGrid columns="5" rendered="{!(totalPagesIn > 0)}">Showing Page # {!pageNumberIn} of {!totalPagesIn}
+                    <apex:commandButton action="{!BeginningIn}" title="Beginning" value="<<" disabled="{!disablePreviousIn}" reRender="assetTableIactive" status="loadstatusia"/> 
+                    <apex:commandButton action="{!PreviousIn}" title="Previous" value="<" disabled="{!disablePreviousIn}" reRender="assetTableIactive" status="loadstatusia"/>                
+                    <apex:commandButton action="{!NextIn}" title="Next" value=">" disabled="{!disableNextIn}" reRender="assetTableIactive" status="loadstatusia"/>        
+                    <apex:commandButton action="{!EndIn}" title="End" value=">>" disabled="{!disableNextIn}" reRender="assetTableIactive" status="loadstatusia"/>
+                </apex:panelGrid>
+            </apex:facet>
+            </apex:pageBlockTable>
+            <apex:actionStatus id="loadstatusia" startText="Loading list, Please Wait..." />            
+            </apex:outputpanel>
+        </apex:pageBlockSectionItem>    
+      </apex:pageBlockSection>      
+    </apex:pageBlock>
+
+<!-- java script to check all asset on click of all checkbox -->
+<script>
+function checkAll(flag)
+{
+    var inputElem = document.getElementsByTagName("input");
+    for(var i=0; i<inputElem.length; i++)
+    {
+    if(inputElem[i].id.indexOf("checkactive")!=-1)
+    inputElem[i].checked = flag.checked;
+    }
+}
+
+function checkAllInactive(flag)
+{
+    var inputElem = document.getElementsByTagName("input");
+    for(var i=0; i<inputElem.length; i++)
+    {
+    if(inputElem[i].id.indexOf("checkinactive")!=-1)
+    inputElem[i].checked = flag.checked;
+    }
+}
+</script>
+ </apex:form>
+</apex:page>

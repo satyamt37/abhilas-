@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Leads</fullName>
+    <columns>LEAD.CREATED_DATE</columns>
+    <columns>FULL_NAME</columns>
+    <columns>LEAD.COMPANY</columns>
+    <columns>Eloqua_Dealer_Name__c</columns>
+    <columns>Eloqua_Dealer_Code__c</columns>
+    <columns>LEAD.COUNTRY</columns>
+    <columns>Campaign__c</columns>
+    <columns>Pre_Qualification_Amount__c</columns>
+    <columns>Global_Business_Ranking_GBR__c</columns>
+    <columns>DUNS_Number__c</columns>
+    <columns>Level_of_Interest__c</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>Additional_Information__c</columns>
+    <columns>Eloqua_Campaign__c</columns>
+    <columns>Eloqua_Lead_Source__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Lead.Marketing_Automation_Lead</value>
+    </filters>
+    <filters>
+        <field>LEAD.LEAD_SOURCE</field>
+        <operation>contains</operation>
+        <value>Dealer Events,Marketing Campaigns,Marketing Hub</value>
+    </filters>
+    <label>Prequalified Leads</label>
+</ListView>

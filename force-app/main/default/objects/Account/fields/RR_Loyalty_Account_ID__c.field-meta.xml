@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RR_Loyalty_Account_ID__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Lookup  (Account)
+Add Lookup filter Criteria to show only record types of &quot;Loyalty Account Type&quot;</description>
+    <label>Loyalty Account</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>You can associate only Loyalty Account.</errorMessage>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Loyalty Account Type</value>
+        </filterItems>
+        <infoMessage>Search results show only Loyalty Accounts.</infoMessage>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Accounts</relationshipLabel>
+    <relationshipName>Accounts3</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

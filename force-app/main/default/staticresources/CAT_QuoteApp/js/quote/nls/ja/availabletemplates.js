@@ -1,0 +1,1 @@
+define({createtemplateheader:"テンプレートの新規作成",createtemplatetext:"ディーラー用テンプレートの新規作成",createtemplatebutton:"テンプレートの新規作成",quotetemplate:"見積りテンプレート",quotetemplatetext:"ディーラーが使用できる既存見積テンプレート",equipstatus:"物件 -",btnedittemp:"テンプレートの編集 ",btndeletetemp:"テンプレートを削除 ",lblconfirm:"テンプレートを削除してもよろしいですか？",lblconfirmremove:"削除を確定",lblremove:"削除",lblcancel:"キャンセル"});

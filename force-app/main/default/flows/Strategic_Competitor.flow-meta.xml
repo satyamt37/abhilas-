@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Strategic_Competitor_Alert</name>
+        <label>Competing_Opportunities__c.Strategic_Competitor_Alert</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <actionName>Competing_Opportunities__c.Strategic_Competitor_Alert</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Competing_Opportunities__c.Strategic_Competitor_Alert</nameSegment>
+    </actionCalls>
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the: Strategic Competitor workflow rule
+Workflow rule description: &quot;</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Update_Last_Triggered_DateFormula</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW()</expression>
+    </formulas>
+    <interviewLabel>Strategic Competitor_Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Strategic Competitor_Flow</label>
+    <migratedFromWorkflowRuleName>Strategic Competitor</migratedFromWorkflowRuleName>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Resets the strategic competitor flag so that a user can trigger the email again.
+Updated the last triggered date field to signify when the alert was last triggered for a specific Competing Opportunity.</description>
+        <name>UpdatUpdateLastAlertTriggeredandStrategicCompetitor</name>
+        <label>Update Last Alert Triggered and Strategic Competitor</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <connector>
+            <targetReference>Strategic_Competitor_Alert</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Last_Alert_Triggered__c</field>
+            <value>
+                <elementReference>Update_Last_Triggered_DateFormula</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Strategic_Competitor__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>UpdatUpdateLastAlertTriggeredandStrategicCompetitor</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Strategic_Competitor__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Competing_Opportunities__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

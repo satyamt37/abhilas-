@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Insurance_Welcome_Mail_Customer</name>
+        <label>Insurance Welcome Mail Customer</label>
+        <locationX>314</locationX>
+        <locationY>566</locationY>
+        <actionName>Request__c.Insurance_Welcome_Mail_Customer</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>Get_request.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Request__c.Insurance_Welcome_Mail_Customer</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Insurance_Welcome_Mail_Dealer</name>
+        <label>Insurance Welcome Mail Dealer</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <actionName>Request__c.Insurance_Welcome_Mail_Dealer</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>Get_request.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Request__c.Insurance_Welcome_Mail_Dealer</nameSegment>
+    </actionCalls>
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_for_Dealer_Customer</name>
+        <label>Check for Dealer/Customer</label>
+        <locationX>314</locationX>
+        <locationY>242</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Dealer</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsCustomerRequest</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Records_1</targetReference>
+            </connector>
+            <label>Dealer</label>
+        </rules>
+        <rules>
+            <name>Customer</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsCustomerRequest</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_contact</targetReference>
+            </connector>
+            <label>Customer</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>CustomerName</name>
+        <dataType>String</dataType>
+        <expression>{!Get_contact.FirstName} + &apos; &apos; +{!Get_contact.LastName}</expression>
+    </formulas>
+    <formulas>
+        <name>DealerName</name>
+        <dataType>String</dataType>
+        <expression>{!Get_request.CreatedBy.Contact.FirstName} + &apos; &apos; +{!Get_request.CreatedBy.Contact.LastName}</expression>
+    </formulas>
+    <interviewLabel>Welcome {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Gc_ins_automated_email_confirmation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_contact</name>
+        <label>Get contact</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Copy_1_of_Update_Request</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>customerId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_request</name>
+        <label>Get request</label>
+        <locationX>314</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_for_Dealer_Customer</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>requestId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Request__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Copy_1_of_Update_Request</name>
+        <label>Update Request</label>
+        <locationX>314</locationX>
+        <locationY>458</locationY>
+        <connector>
+            <targetReference>Insurance_Welcome_Mail_Customer</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_request.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Customer_Dealer_Contact_Email__c</field>
+            <value>
+                <elementReference>Get_contact.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer_Dealer_Contact_Name__c</field>
+            <value>
+                <elementReference>CustomerName</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Request__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Records_1</name>
+        <label>Update Request</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <connector>
+            <targetReference>Insurance_Welcome_Mail_Dealer</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_request.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Customer_Dealer_Contact_Email__c</field>
+            <value>
+                <elementReference>Get_request.CreatedBy.Contact.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Customer_Dealer_Contact_Name__c</field>
+            <value>
+                <elementReference>DealerName</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Request__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_request</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>EmailTemplateforCustomer</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hi {!Get_request.Owner:User.Contact.FirstName} {!Get_request.Owner:User.Contact.LastName},
+Thank you for your interest in Caterpillar Insurance Company. We have received your request for Physical Damage coverage. We will process it as soon as possible and provide a response via email.
+
+If you have any questions or need assistance, please call 1-800-248-4228 and select option 2 or send an email to PhysicalDamage@cat.com.
+
+For reference, your Request Number is {!Get_request.Name}.
+
+Thank you,
+The Physical Damage Support Team</text>
+    </textTemplates>
+    <textTemplates>
+        <name>EmailTemplateforDelear</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Hi {!Get_request.Owner:User.Contact.FirstName} {!Get_request.Owner:User.Contact.LastName},
+
+Thank you for contacting Caterpillar Insurance Company. We have received your request for Physical Damage coverage for your customer. We will process it as soon as possible and provide a response via email.
+
+If your customer wishes to see what you submitted on their behalf, you may visit mycatfinancial.com to generate a PDF copy of the completed request form.
+
+If you have any questions or need assistance, please call 1-800-248-4228 and select option 2 or send an email to PhysicalDamage@cat.com.
+
+For reference, your Request Number is {!Get_request.Name}.
+Thank you for your continued partnership.
+
+Sincerely,
+The Physical Damage Support Team</text>
+    </textTemplates>
+    <variables>
+        <name>customerId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>IsCustomerRequest</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <name>requestId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

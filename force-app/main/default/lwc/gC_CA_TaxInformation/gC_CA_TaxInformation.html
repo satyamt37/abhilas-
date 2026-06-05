@@ -1,0 +1,30 @@
+<template>
+    <c-gc_-c-a_-page-header title={pageTitle} button-title={btnLabel} cat-card-url={catCardListUrl} class="taxLetterButton">
+    </c-gc_-c-a_-page-header>
+    <div class="slds-m-top_medium">
+      <h4>
+        <lightning-formatted-text class="accName" value={accName}></lightning-formatted-text> - &nbsp;
+        <lightning-formatted-text class="accName" value={accNumber}></lightning-formatted-text>
+      </h4>
+    </div>
+    <template if:true={isSpinner}>
+      <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+  </template>
+    <div class="slds-box slds-p-around_medium divShadow slds-m-top_small" style="display: flow-root;">
+      <div class="btext">{taxinfo_lables.GC_CA_TaxInfo_InterestPaid}<br></br></div>
+      <div>{taxinfo_lables.GC_CA_TaxInfo_Text}</div><br></br>
+  
+      <div class="slds-grid button-container">
+          <div class="slds-col slds-align-middle">
+              <p>{taxinfo_lables.GC_CA_TaxInfo_Questions}&nbsp;<a onclick={navigateToContactSupportPage}>{taxinfo_lables.GC_CA_TaxInfo_ReqAssistance}</a>&nbsp;{taxinfo_lables.GC_CA_TaxInfo_CatCard}</p>
+          </div>
+          <div class="slds-col slds-text-align--right view-all slds-m-bottom_x-small button">
+                  <lightning-button variant="brand" class="taxButton taxLetterButton" label={taxinfo_lables.GC_CA_TaxInfo_GenerateLetter}
+              title={taxinfo_lables.GC_CA_TaxInfo_GenerateLetter}
+              onclick={handleSubmit}
+              ></lightning-button>
+          </div>
+      </div>
+  
+    </div>
+  </template>

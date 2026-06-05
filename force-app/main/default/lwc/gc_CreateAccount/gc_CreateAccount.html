@@ -1,0 +1,187 @@
+<template>
+    <section class={wrapperClass}>
+        <div class={cardClass}>
+            <div class="slds-p-horizontal_medium slds-p-top_medium slds-p-bottom_small">
+                <h1 class="gc-ca-title main-title slds-m-bottom_large">
+                    {labels.GC_CreateAccount}
+                </h1>
+
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <div class="gc-ca-input-container">
+                        <label class={ui.firstName.labelClass} for="firstName">
+                            {labels.GP_First_Name}*
+                        </label>
+                        <lightning-input
+                            id="firstName"
+                            type="text"
+                            variant="label-hidden"
+                            placeholder={labels.placeholderFirstName}
+                            value={form.firstName}
+                            data-field="firstName"
+                            class={ui.firstName.inputClass}
+                            onchange={handleInputChange}
+                            onblur={handleBlur}>
+                        </lightning-input>
+                    </div>
+                    <template if:true={errors.firstName}>
+                        <div class="gc-ca-error-text">{errors.firstName}</div>
+                    </template>
+                </div>
+
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <div class="gc-ca-input-container">
+                        <label class={ui.lastName.labelClass} for="lastName">
+                            {labels.GP_Last_Name}*
+                        </label>
+                        <lightning-input
+                            id="lastName"
+                            type="text"
+                            variant="label-hidden"
+                            placeholder={labels.placeholderLastName}
+                            value={form.lastName}
+                            data-field="lastName"
+                            class={ui.lastName.inputClass}
+                            onchange={handleInputChange}
+                            onblur={handleBlur}>
+                        </lightning-input>
+                    </div>
+                    <template if:true={errors.lastName}>
+                        <div class="gc-ca-error-text">{errors.lastName}</div>
+                    </template>
+                </div>
+
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <div class="gc-ca-input-container">
+                        <label class={ui.businessName.labelClass} for="businessName">
+                            {labels.GC_BusinessName}*
+                        </label>
+                        <lightning-input
+                            id="businessName"
+                            type="text"
+                            variant="label-hidden"
+                            placeholder={labels.placeholderBusinessName}
+                            value={form.businessName}
+                            data-field="businessName"
+                            class={ui.businessName.inputClass}
+                            onchange={handleInputChange}
+                            onblur={handleBlur}>
+                        </lightning-input>
+                    </div>
+                    <template if:true={errors.businessName}>
+                        <div class="gc-ca-error-text">{errors.businessName}</div>
+                    </template>
+                </div>
+
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <div class="gc-ca-input-container">
+                        <label class={ui.email.labelClass} for="email">
+                            {labels.GP_Email_Addr}*
+                        </label>
+                        <lightning-input
+                            id="email"
+                            type="text"
+                            inputmode="email"
+                            variant="label-hidden"
+                            placeholder={labels.placeholderEmail}
+                            value={form.email}
+                            data-field="email"
+                            class={ui.email.inputClass}
+                            onchange={handleInputChange}
+                            onblur={handleBlur}>
+                        </lightning-input>
+                    </div>
+                    <template if:true={errors.email}>
+                        <div class="gc-ca-error-text">{errors.email}</div>
+                    </template>
+                    <template if:true={backendEmailError}>
+                        <div class="gc-ca-error-text">{backendEmailError}</div>
+                    </template>
+                </div>
+
+                <div class="slds-form-element slds-m-bottom_medium">
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col slds-size_3-of-12">
+                            <lightning-combobox
+                                name="countryCode"
+                                label={labels.GC_Code}
+                                variant="label-hidden"
+                                placeholder={labels.placeholderCountryCode}
+                                value={form.phoneCode}
+                                options={countryCodeOptions}
+                                data-field="phoneCode"
+                                class="gc-ca-input gc-ca-input-select"
+                                onchange={handleComboboxChange}>
+                            </lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_9-of-12">
+                            <div class="gc-ca-input-container">
+                                <label class={ui.mobile.labelClass} for="mobile">
+                                    {labels.GC_MobilePhone}
+                                </label>
+                                <lightning-input
+                                    id="mobile"
+                                    type="tel"
+                                    variant="label-hidden"
+                                    placeholder={labels.GC_MobilePhone}
+                                    value={form.mobile}
+                                    data-field="mobile"
+                                    class={ui.mobile.inputClass}
+                                    onchange={handleInputChange}
+                                    onblur={handleBlur}>
+                                </lightning-input>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="gc-ca-privacy slds-m-bottom_medium">
+                    {labels.GC_LegalStmt1}{labels.GC_LegalStmt2}
+                </p>
+
+                <div class="slds-form-element slds-m-bottom_large gc-ca-legal-container">
+                    <lightning-input type="checkbox" checked={form.termsAccepted} onchange={handleTermsChange}>
+                    </lightning-input>
+                    <p class="gc-ca-legal-text">
+                        {labels.GC_LegalAgree1}&nbsp; 
+                        <a class="links" href="#" target="_blank" rel="noopener">{labels.GC_LegalAgree2}</a>
+                        &nbsp;{labels.GC_LegalAgree3}&nbsp;
+                        <a class="links" href="#" target="_blank" rel="noopener">{labels.GC_LegalAgree4}</a>
+                        &nbsp;{labels.GC_LegalAgree5}&nbsp;
+                        <a class="links" href="#" target="_blank" rel="noopener">{labels.GC_LegalAgree6}</a>
+                    </p>
+                </div>
+
+                <div class="slds-grid slds-grid_align-end slds-grid_vertical-align-center gc-ca-button-row">
+                    <div class="slds-col slds-shrink-none gc-ca-button-cell gc-ca-button-cell--cancel">
+                        <button
+                            type="button"
+                            class="btn-secondary-cancel slds-button gc-ca-action-btn"
+                            aria-label={labels.GP_Cancel}
+                            title={labels.GP_Cancel}
+                            onclick={handleCancel}
+                            disabled={isSubmitting}>
+                            {labels.GP_Cancel}
+                        </button>
+                    </div>
+                    <div class="slds-col slds-shrink-none gc-ca-button-cell gc-ca-button-cell--continue">
+                        <button
+                            type="button"
+                            class="btn-primary-continue slds-button gc-ca-action-btn"
+                            aria-label={labels.GC_Continue}
+                            title={labels.GC_Continue}
+                            onclick={handleContinue}
+                            disabled={disableContinue}>
+                            {labels.GC_Continue}
+                        </button>
+                    </div>
+                </div>
+
+                <template if:true={isSubmitting}>
+                    <div class="slds-m-top_medium slds-text-align_center">
+                        <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+</template>

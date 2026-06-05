@@ -1,0 +1,158 @@
+<template>
+    <template if:false={isSpinner}>
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index: 1"></lightning-spinner>
+    </template>
+
+    <template if:true={isSpinner}>
+        <template if:true={checkIsInvoiceAndInOpenStatusAndPaymentsOrCreditsExist}>
+          <!--<c-gc-_-c-a-_-data-table-generic onopenmodelpopup={openModelPopUp} accdata={openItemsInitialData}
+            search={searchPlaceholderLabel} load-spinners={loadSpinners} column-list={invoiceColumnsList} is-search={isSearch}
+            emptymessage={isBlankDataFound} is-big-header-required={setFlag}>
+          </c-gc-_-c-a-_-data-table-generic>-->
+
+            <c-gc_-c-a_-page-header title={labels.pageTitle} show-button="false"></c-gc_-c-a_-page-header>
+        
+            <div class="slds-m-top_medium">
+                <h4>
+                    <lightning-formatted-text class="accName" value={accountName}></lightning-formatted-text> - &nbsp;
+                    <lightning-formatted-text class="accName" value={accountNumber}></lightning-formatted-text>
+                </h4>
+            </div>
+        
+            <div class="slds-text-color_weak slds-m-top_medium warningWidth">
+                <p>{labels.applyCreditsWarning}</p>
+            </div>
+        
+            <div class="slds-box containerBox slds-m-top_x-large">
+                <h3 class="stepLabel">1. {labels.applyCreditsStepOne}</h3>
+        
+                <div>
+                    <span class="asterisk">*</span> 
+                    <select class="selectBox" onchange={handlePickListSelection} required>
+                        <option value="" disabled selected>{labels.selectOne}</option>
+                        <template for:each={availableCreditsAndPayments} for:item="item">
+                            <option key={item.key} value={item.key}>{item.Name}</option>
+                        </template>
+                    </select>
+                </div>
+            </div>
+        
+            <div class="slds-box slds-m-top_medium containerBox">
+                <h3 class="stepLabel">2. {labels.applyCreditsStepTwo}</h3>
+                <div class={divClass}>
+                    <!--36989 added current page number and event handler notify to keep update the data table current page number in parent component. So that it wont jump back to page 1 when datatable is reloaded.-->
+                    <c-gc-_-c-a-_-data-table-generic 
+                        accdata ={openItems} 
+                        column-list={columnList}
+                        is-search={isSearch}
+                        skip-gutters={skipGutters}
+                        load-spinners={loadSpinners}
+                        hide-checkbox-column={hideCheckboxColumn}
+                        is-page-size-visible={isPageSizeVisible}
+                        use-custom-data-types={useCustomDataTypes}
+                        page={currentPageNumber}
+                        onnotify={updateCurrentPageNumber}
+                        oncellcheck={handleRowSelection}>
+                    </c-gc-_-c-a-_-data-table-generic>
+                </div>
+        
+                <div class="slds-float_right slds-m-bottom_x-large">
+                    <div class="container">
+                        <lightning-layout horizontal-align="space">
+                            <lightning-layout-item
+                                class="slds-text-align_right boldLabel slds-p-around_small slds-align_absolute-center">
+                                {labels.totalCreditsToApply}:
+                            </lightning-layout-item>
+                            <lightning-layout-item class="slds-p-around_small slds-align_absolute-center">
+                                {currencyIsoCode} {totalCreditsApplied}
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+                    <div class="slds-float_right">
+                        <lightning-button variant="bare-inverse"
+                            name={labels.applyButton}
+                            label={labels.applyButton}
+                            title={labels.applyButton}
+                            disabled={applyCreditsDisabled}
+                            onclick={applyCredits}
+                            class="slds-m-left_medium"
+                        ></lightning-button>
+                    </div>
+                </div>
+        
+            </div>
+        
+            <div class="slds-box containerBox slds-m-top_x-large">
+                <div class="slds-box emptyBox">
+                </div>
+        
+                <div>
+                    <h3 class="stepLabel">3. {labels.applyCreditsStepThree}</h3>
+                </div>
+        
+                <div class="slds-box repeatHeader">
+        
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-4 slds-medium-size_3-of-12">
+                            {labels.gcType}
+                        </div>
+                        <div class="slds-col slds-size_1-of-4 slds-medium-size_3-of-12">
+                            {labels.totalCredit}
+                        </div>
+                        <div class="slds-col slds-size_1-of-4 slds-medium-size_3-of-12">
+                            {labels.invoiceNumber}
+                        </div>
+                        <div class="slds-col slds-size_1-of-4 slds-medium-size_3-of-12">
+                            {labels.amountToApply}
+                        </div>
+                    </div>
+        
+                </div>
+        
+                <template if:false={submitRequestDisabled}>
+                    <template for:each={transactions} for:item="transaction">
+                        <div class={transaction.Class} key={transaction.Id}>
+                            <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-4 slds-medium-size_3-of-12">
+                                    {transaction.Type}
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-medium-size_3-of-12">
+                                    {transaction.TotalAmount}
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-medium-size_3-of-12">
+                                    {transaction.InvoiceNumber}
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-medium-size_3-of-12">
+                                    {transaction.AmountApplied}
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+        
+                <template if:true={submitRequestDisabled}>
+                    <div class="slds-box repeatBox">
+                    </div>
+                </template>
+        
+                <div class="slds-float_right slds-m-top_medium">
+                    <lightning-button variant="brand-outline"
+                        name={labels.cancelButton}
+                        label={labels.cancelButton}
+                        title={labels.cancelButton}
+                        onclick={cancelRequest}
+                    ></lightning-button>
+                    <lightning-button variant="brand"
+                        name={labels.finishButton}
+                        label={labels.finishButton}
+                        title={labels.finishButton}
+                        class="slds-m-left_medium"
+                        disabled={submitRequestDisabled}
+                        onclick={submitRequest}
+                    ></lightning-button>
+                </div>
+            </div>
+        </template>
+    </template>
+    
+</template>

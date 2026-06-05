@@ -1,0 +1,66 @@
+/* ============================================================
+   Account Flags LWC — Styles
+   ============================================================
+   Responsive CSS-grid layout for checkbox flags inside each
+   accordion section.  Two columns on narrow placements (e.g.
+   sidebar), three columns when wider, four on full-width.
+   ============================================================ */
+
+/* ── Grid container ─────────────────────────────────────── */
+.flag-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.35rem 1.25rem;
+    padding-top: 0.25rem;
+}
+
+@media (min-width: 600px) {
+    .flag-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .flag-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ── Each flag: checkbox + helptext side-by-side ────────── */
+.flag-item {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    min-height: 1.75rem;
+}
+
+/* Keep the checkbox label from growing too wide and
+   push the helptext icon to sit snugly beside it. */
+.flag-item .flag-checkbox {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+/* ── Disabled checkbox visibility fix ───────────────────── 
+   Default SLDS disabled checkboxes are very faded.  Override
+   so checked boxes are clearly visible (brand blue) while
+   still appearing non-interactive. */
+.flag-item lightning-input input[type="checkbox"]:disabled + .slds-checkbox_faux,
+.flag-item lightning-input .slds-checkbox [type="checkbox"]:disabled + .slds-checkbox_faux {
+    opacity: 1;
+}
+
+.flag-item lightning-input .slds-form-element__label {
+    color: var(--slds-g-color-neutral-base-10, #181818);
+}
+
+/* Tighten label font for density */
+.flag-item lightning-input .slds-form-element__label {
+    font-size: 0.8125rem;
+    line-height: 1.25;
+}
+
+/* Helptext icon alignment — sit inline, don't push to next row */
+.flag-item lightning-helptext {
+    flex-shrink: 0;
+}

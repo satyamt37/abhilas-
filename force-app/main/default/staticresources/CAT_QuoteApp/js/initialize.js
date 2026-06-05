@@ -1,0 +1,1 @@
+require(["app"],function(a){var b=window.location.search.substring(1).split("%"),c=b[0];if(c&&(localStorage.setItem("CAT_QuoteApp_sessionId",c),window.isIOSNative=!0),window.isIOSNative&&(window.shouldHideHeader=!0),window.shouldHideHeader){$("body").addClass("noHeader")}a.initialize()});

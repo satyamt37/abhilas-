@@ -1,0 +1,105 @@
+/* ============================================================
+   UCV Gen2 Flags FlexCard — Custom Styles
+   Static Resource: UCVGen2FlagsCSS
+   ============================================================
+   DOM structure (from inspection):
+   <div class="slds-col my-toggle slds-size_2-of-12">
+     <runtime_omnistudio_flexcards-flex-toggle>
+       <div class="slds-form-element">
+         <label class="slds-checkbox_toggle slds-grid">
+           <span class="slds-form-element__label">Label</span>
+           <input type="checkbox" disabled>
+           <span class="slds-checkbox_faux_container">
+             <span class="slds-checkbox_faux"></span>    ← track
+             <span class="slds-checkbox_on"></span>
+             <span class="slds-checkbox_off"></span>
+           </span>
+           <runtime_omnistudio_common-tooltip>...</>
+         </label>
+       </div>
+     </runtime_omnistudio_flexcards-flex-toggle>
+   </div>
+
+   Header: <span class="slds-text-heading_small blockLabel">Retail</span>
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. TOGGLE TRACK COLORS
+   Apply "my-toggle" as the Custom Class on each toggle's
+   column wrapper in the FlexCard Designer.
+   ---------------------------------------------------------- */
+
+/* Checked — the <input> is followed by .slds-checkbox_faux_container,
+   and the visible track is .slds-checkbox_faux inside it.
+   Salesforce brand blue. */
+.my-toggle .slds-checkbox_toggle input:checked + .slds-checkbox_faux_container .slds-checkbox_faux {
+    background-color: #0176d3 !important;
+    border-color: #0176d3 !important;
+}
+
+/* Also color the container border for checked state */
+.my-toggle .slds-checkbox_toggle input:checked + .slds-checkbox_faux_container {
+    border-color: #0176d3 !important;
+}
+
+/* Unchecked — neutral gray */
+.my-toggle .slds-checkbox_toggle input + .slds-checkbox_faux_container .slds-checkbox_faux {
+    background-color: #c9c9c9 !important;
+    border-color: #c9c9c9 !important;
+}
+
+/* Fallback: target .slds-checkbox_faux directly in case
+   the toggle renders without the container wrapper */
+.my-toggle input[type="checkbox"]:checked ~ .slds-checkbox_faux_container .slds-checkbox_faux,
+.my-toggle input[type="checkbox"]:checked ~ .slds-checkbox_faux {
+    background-color: #0176d3 !important;
+    border-color: #0176d3 !important;
+}
+
+/* ----------------------------------------------------------
+   2. COLLAPSIBLE BLOCK SECTION HEADERS
+   Target the actual class: .blockLabel.slds-text-heading_small
+   Restyle to match LWC card headers (dark text, gray bar).
+   ---------------------------------------------------------- */
+
+/* The header label text — remove blue, make dark + uppercase */
+.blockLabel,
+.blockLabel.slds-text-heading_small,
+span.slds-text-heading_small.blockLabel {
+    color: #181818 !important;
+    font-size: 0.875rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.025rem !important;
+}
+
+/* The block's expandable slot area — reduce top padding
+   to close the gap between header and toggles */
+.blockSlot {
+    padding-top: 0.25rem !important;
+}
+
+/* ----------------------------------------------------------
+   3. HELP TEXT — prevent tooltip button from wrapping
+   The tooltip is inside the <label class="slds-checkbox_toggle slds-grid">,
+   so we ensure the label stays single-line with no wrap.
+   ---------------------------------------------------------- */
+
+/* Keep toggle label contents in one row */
+.my-toggle .slds-checkbox_toggle.slds-grid {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+}
+
+/* Prevent the tooltip from pushing to a new line */
+.my-toggle runtime_omnistudio_common-tooltip {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+/* Shrink the info icon button slightly so it fits better */
+.my-toggle runtime_omnistudio_common-tooltip .vlocity-btn.slds-button_icon {
+    padding: 0 !important;
+    margin-left: 2px !important;
+}

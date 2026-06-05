@@ -1,0 +1,127 @@
+<apex:page controller="RPT_PendingFunding" showHeader="false" showChat="false" contentType="{!IF($CurrentPage.Parameters.RenderType=='xls','application/x-excel#PendingFunding.xls','')}"  renderAs="{!IF($CurrentPage.Parameters.RenderType=='pdf','pdf','')}">    
+<apex:stylesheet value="{!URLFOR($Resource.CRM_Styles)}"/>
+<head>
+<style>
+@page{size: A4 landscape;}
+</style>
+</head>
+  <body >
+        <!-- Error and Warning messages display -->
+        <apex:outputPanel id="pagemessages" >
+        <apex:pageMessages ></apex:pageMessages>
+        </apex:outputPanel>
+      <apex:pageBlock >  
+          <apex:pageBlockTable value="{!listRW}" var="r" style="{!IF($CurrentPage.Parameters.RenderType=='pdf', 'font-size:8px;', '')}" >   
+              <apex:column headerValue="App Number" value="{!r.capp.Credit_App_Number__c}" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;"/>
+              <!-- apex:column headerValue="App ID" value="{!r.capp.Name}" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;"/-->
+              <apex:column headerValue="Customer Name" value="{!r.custName}" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;"/> 
+              <apex:column headerValue="Docs Received Date" value="{!r.deals.Deal_Received_Date__c}" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;"/>
+              <apex:column headerValue="Decision Amount" value="{!r.convertedDecisionAmount}" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;" />
+              <apex:column headerValue="Currency" value="{!r.CurrencyIsoCode}" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;" />
+              
+              <apex:column headerValue="Serial Number(s)" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.ca}" var="ca" >
+                      <apex:outputText value="{!ca.Serial_Number__c}" ></apex:outputText><br/>     
+                  </apex:repeat> 
+              </apex:column>
+              <apex:column headerValue="VIN" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.ca}" var="ca" >
+                      <apex:outputText value="{!ca.VIN__c}" ></apex:outputText><br/>     
+                  </apex:repeat> 
+              </apex:column>
+              <apex:column headerValue="CO Number" value="{!r.deals.CO_Number__c}" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;" />
+              <apex:column headerValue="Days Pending" value="{!r.daysPending}" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;" />
+              <apex:column headerValue="Delivery Date" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.deals}" var="d" >
+                      <apex:repeat value="{!d.Pending_Reasons__r}" var="pr" >
+                            <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                                <apex:param value="{!pr.Delivery_Date__c}" /> 
+                            </apex:outputText>  <br/> 
+                      </apex:repeat>    
+                  </apex:repeat> 
+              </apex:column>              
+              <apex:column headerValue="CFSC or Dealer" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.deals}" var="d" >
+                      <apex:repeat value="{!d.Pending_Reasons__r}" var="pr" >
+                            <apex:outputText value="{!pr.Responsible_Party__c}" ></apex:outputText><br/>
+                      </apex:repeat>    
+                  </apex:repeat> 
+              </apex:column>
+              <apex:column headerValue="Pending Reasons" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.deals}" var="d" >
+                      <apex:repeat value="{!d.Pending_Reasons__r}" var="pr" >
+                            <apex:outputText value="{!pr.Pending_Reason__c}" ></apex:outputText><br/>
+                      </apex:repeat>    
+                  </apex:repeat> 
+              </apex:column>
+              <apex:column headerValue="Pending Comments" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.deals}" var="d" >
+                      <apex:repeat value="{!d.Pending_Reasons__r}" var="pr" >
+                            <apex:outputText value="{!pr.Comments__c}" ></apex:outputText><br/>
+                      </apex:repeat>    
+                  </apex:repeat> 
+              </apex:column>                                                   
+              <apex:column headerValue="Reason for Lien Search" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.ls}" var="ls" >
+                      <apex:outputText value="{!ls.Credit_Condition_Project__c}" ></apex:outputText><br/>     
+                  </apex:repeat> 
+              </apex:column>
+              <apex:column headerValue="Lien Search Order Date" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.ls}" var="ls" >
+                    <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                        <apex:param value="{!ls.Ordered_Date__c}" /> 
+                    </apex:outputText>      
+                  </apex:repeat>              
+              </apex:column>              
+              <apex:column headerValue="Lien Search Status" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.ls}" var="ls" >
+                    <apex:outputText value="{!ls.Lien_Search_Status__c}" ></apex:outputText><br/>   
+                  </apex:repeat>
+              </apex:column>
+              <apex:column headerValue="Credit Decision Date" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                    <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                        <apex:param value="{!r.cd.Decision_Date__c}" /> 
+                    </apex:outputText>                    
+              </apex:column>
+              <apex:column headerValue="Subordination Comments" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.sub}" var="sub" >
+                      <apex:outputText value="{!sub.Comments__c}" ></apex:outputText><br/>     
+                  </apex:repeat> 
+              </apex:column>
+              <apex:column headerValue="Subordination Secured Party" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.sub}" var="sub" >
+                      <apex:outputText value="{!sub.Secured_Party__c}" ></apex:outputText><br/>     
+                  </apex:repeat> 
+              </apex:column>
+              <!-- apex:column headerValue="Date Requested" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.deals}" var="d" >
+                      <apex:repeat value="{!d.Pending_Reasons__r}" var="pr" >
+                            <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                                <apex:param value="{!pr.Date_Requested__c}" /> 
+                            </apex:outputText>  <br/> 
+                      </apex:repeat>    
+                  </apex:repeat> 
+              </apex:column-->
+              
+              <apex:column headerValue="Date Requested" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.sub}" var="sub" >
+                  			<apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                            		<apex:param value="{!sub.Date_Subord_Sent__c}" />
+                            </apex:outputText>  <br/> 
+                  </apex:repeat> 
+              </apex:column>
+              
+              
+              <!-- apex:column headerValue="Date Received" headerClass="pbHeader" style="border:solid 1px #000000;height:auto;">
+                  <apex:repeat value="{!r.deals}" var="d" >
+                      <apex:repeat value="{!d.Pending_Reasons__r}" var="pr" >
+                            <apex:outputText value="{0,date,MM'/'dd'/'yyyy}">
+                                <apex:param value="{!pr.Date_Received__c}" /> 
+                            </apex:outputText>  <br/> 
+                      </apex:repeat>    
+                  </apex:repeat> 
+              </apex:column-->                                   
+          </apex:pageBlockTable>
+      </apex:pageBlock>
+  </body>
+</apex:page>

@@ -1,0 +1,43 @@
+<template>
+    <div class="slds-card">
+        <div class="slds-grid slds-p-vertical_medium upperDiv">
+            <div class="slds-col slds-size_7-of-12">
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_2-of-12 marginauto textcenter">
+                        <img src={imgSRC} alt={imgAlt} style="max-width: 60%;" />
+                    </div>
+                    <div class="slds-col slds-size_10-of-12 marginauto">
+                        <span class="HeadingBold">{title}</span>
+                        <div class="subHeading">{subTitle}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-col slds-size_5-of-12">
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_6-of-12 marginauto">
+                        <button class="slds-button slds-button_outline-brand getReportbtn" onclick={exportReport} data-id="fundingTotal">{buttonLabel}
+                            <lightning-icon icon-name={buttonIcon} class="iconColor" size="small"></lightning-icon>
+                        </button>
+                    </div>
+                    <div class="slds-col slds-size_6-of-12 borderLeft ">
+                        <div class="HeadingBold paddingleft" if:true={error}>
+                            {amount}
+                        </div>
+                        <div if:false={failure} class="marginauto paddingleft">
+                            <span class="HeadingBold">
+                                <lightning-formatted-number value={amount} minimum-fraction-digits="2"></lightning-formatted-number>
+                            </span>
+                            <div if:false={error}>
+                                <div class="subHeading">{transactionCurrency}</div>
+                            </div>
+                        </div>
+                        <div if:true={failure} class="marginauto textcenter">
+                            <div class="noData HeadingBold">{noDataLabel}</div>      
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bottomdiv">{labelForCurrentData} <strong>{date} </strong> </div>
+    </div>
+</template>

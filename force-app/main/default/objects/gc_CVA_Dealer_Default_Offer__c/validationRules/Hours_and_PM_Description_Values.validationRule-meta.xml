@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Hours_and_PM_Description_Values</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+
+    AND(
+         VALUE(TEXT(Hours__c)) &lt;= 1000,
+
+         OR(
+
+              ISPICKVAL (PM_Description__c, &quot;Parts Kits, Oil Sampling, Labor*, Fluids*/ *included solely with the first two scheduled Product Support interval for each Covered Equipment&quot;),
+
+              ISPICKVAL (PM_Description__c, &quot;Parts Kits, Oil Sampling, Labor*, Fluids*, TT&amp;M*/ *included solely with the first two scheduled Product Support interval for each Covered Equipment&quot;)
+
+)
+
+),
+   AND(
+       ISPICKVAL(Hours__c, &quot;500&quot;),
+
+       NOT (
+            CONTAINS( 
+                TEXT(PM_Description__c),
+                &quot;Labor&quot;
+             )
+        )
+   )
+
+)</errorConditionFormula>
+    <errorMessage>Please enter valid PM Description and Hours</errorMessage>
+</ValidationRule>

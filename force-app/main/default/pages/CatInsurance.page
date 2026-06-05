@@ -1,0 +1,159 @@
+<apex:page controller="CalcController" sidebar="false" showHeader="false" action="{!init}"> 
+<!--apex:composition template="CustomerToolsTemplate"-->
+<apex:define name="body">
+<apex:form >
+    <apex:pageMessages ></apex:pageMessages>
+        <div id="inputPanel" class="">
+            <div class="formDiv"><div class="formIntDiv">
+            <div id="sectionHeader">Enter Your Information</div>
+            <ul class="basicForm">
+                <li>
+                    <font color="red">*</font> &nbsp;
+                    <apex:variable var="pfColor" value="color:#808080;" rendered="{!productFamily=='None'}"/>
+                    <apex:selectList value="{!productFamily}" size="1" style="{!pfColor}" 
+                        onmousedown="this.style.color='#000';" styleClass="mediumFormDropdown">
+                        <apex:selectOptions value="{!productFamilyList}" />
+                        <apex:actionSupport event="onchange"  onsubmit="changeFont(this);" action="{!getBaseModels}" rerender="bm" />
+                    </apex:selectList>
+                    <img height="12px" width="11px" src="{!$Resource.testicon}"
+                                    title="A PRECONFIGURED CATERPILLAR MACHINE TYPE (MAY NOT INCLUDE ATTACHMENTS AND WORK TOOLS)" />
+                </li>
+                <li>
+                    <font color="red">*</font> &nbsp;
+                    <apex:variable var="bmColor" value="color:#808080;" rendered="{!baseModel=='None'}"/>
+                    <apex:outputpanel id="bm">
+                        <apex:selectList value="{!baseModel}" size="1" style="{!bmColor}" onchange="changeFont(this);" 
+                            onmousedown="this.style.color='#000';" styleClass="mediumFormDropdown">
+                            <apex:selectOptions value="{!baseModelList}" />
+                        </apex:selectList>
+                        <img height="12px" width="11px" src="{!$Resource.testicon}"
+                                        title="IF YOU DO NOT KNOW YOUR BASE MODEL NUMBER YOU CAN FIND IT BY VISITING BUILDANDQUOTE.CAT.COM" />
+                    </apex:outputpanel>
+                </li>
+                <li>
+                    <font color="red">*</font> &nbsp;
+                    <apex:variable var="sColor" value="color:#808080;" rendered="{!state=='State' || state==''}"/>    
+                    <apex:selectList value="{!state}" size="1" style="{!sColor}" onchange="changeFont(this);"
+                        onmousedown="this.style.color='#000';" styleClass="mediumFormDropdown">
+                        <apex:selectOptions value="{!stateList}"/>
+                    </apex:selectList>                  
+                    <img height="12px" width="11px" src="{!$Resource.testicon}"
+                         title="THE STATE WHERE YOU PERMANENTLY RESIDE" /> 
+                </li>
+                <li>
+                    <font color="red">*</font> &nbsp;
+                    <apex:inputText id="price" value="{!msrp}" styleClass="basicFormInput" style="color:#808080;"
+                    onblur="if(this.value == ''){ this.value = '{!$Label.MSRP_or_Sales_Price}'; this.style.color = '#BBB';}" 
+                    onfocus="if(this.value == '{!$Label.MSRP_or_Sales_Price}'){ this.value = ''; this.style.color = '#000';}">
+                        <apex:actionsupport event="onchange" action="{!populateInsuredValue}" reRender="msrp" />
+                    </apex:inputText>
+                    <img height="12px" width="11px" src="{!$Resource.testicon}"
+                        title="SELLING PRICE BEFORE TAX, BEFORE DOWN PAYMENT" />
+                </li>
+                <li>
+                    <font color="red">*</font> &nbsp;
+                    <apex:variable var="mpColor" value="color:#808080;" rendered="{!machinePurpose=='None' || machinePurpose==''}"/>    
+                    <apex:selectList value="{!machinePurpose}" size="1" style="{!mpColor}" onchange="changeFont(this);"
+                        onmousedown="this.style.color='#000';" styleClass="mediumFormDropdown"  >
+                        <apex:selectOptions value="{!machinePurposeList}"/>
+                    </apex:selectList>                      
+                    <img height="12px" width="11px" src="{!$Resource.testicon}"
+                        title="CCE-SKID STEER LOADERS, MINI EXCAVATORS, COMPACT WHEEL LOADERS; GC-ALL OTHER EQUIPMENT EXCLUDING CCE OR LOGGING; lOGGING-SKIDDERRS, LOG LOADERS, FELLERBUNCHES, KNUCKLEBOOM LOADERS, DELIMBERS, FORWARDERS" />
+                </li>
+                </ul>
+
+            
+            <div id="divSubmit">
+                <apex:commandButton styleClass="noFloatBlueButton" value="See Payment" action="{!calculateInsurancePremium}" /> 
+                &nbsp;&nbsp; 
+                <apex:commandLink styleClass="plainLink" value="Reset" action="{!resetInsurancePremium}" />
+            </div>
+          </div></div><!-- /formIntDiv /formDiv -->
+       </div><!-- /inputPanel -->
+       
+       <apex:outputpanel id="preoutput" rendered="{!insuranceCalc == false}">
+            <div class="outputWrapper">
+                <div id="shortPanel" class="outputPanel" style="width:614px; min-height:335px;">                
+                    <div class="results" style="min-height:327px;">
+                        <div style = "font-size: 12px;">
+                        <b>{!$Label.CatInLine1}</b>
+                        <br/>
+                        <br/>
+                        {!$Label.CatInLine2}
+                        <br/>
+                        <br/>
+                        {!$Label.CatInLine3}
+                        <br/>
+                        <br/>
+                        {!$Label.DescriptorLine1} <a href="http://www.catfinancial.com" target="_blank" >www.catfinancial.com</a> {!$Label.DescriptorLine2}
+                        <br/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </apex:outputpanel>
+        
+        <apex:outputpanel rendered="{!insuranceCalc == true}">          
+            <div class="outputWrapper">
+                <div class="outputPanel" style="width:614px;min-height:420px;">
+                    <div class="results">
+                        <div id="sectionHeader">Annual Insurance Premium Estimate</div>
+                        <ul class="basicForm">
+                            <li>
+                                <apex:outputLabel style="font-weight:bold;" value="Insured Value"/>&nbsp;
+                                <apex:outputText id="msrp_out" value="{!insuredValue}" />
+                            </li>
+                            
+                            <li>
+                                <apex:outputLabel style="font-weight:bold;" value="Annual Insurance Premium Estimate"/>&nbsp;
+                                <apex:outputText value="{!insuredPremium}" />
+                            </li>
+                            
+                            <li>
+                                The Annual Insurance Premium Estimate is based upon a 10% state sales tax included in the Insured Value of the machine. For an actual premium or to enroll in Physical Damage Insurance, please contact a Cat Financial Insurance Services representative at 800-248-4228. 
+                            </li>
+                        </ul>
+                        
+                        <br/><br/><br/>
+                    <!-- results -->
+                    
+                    <p align="justify" style="font-size: 8pt;">
+                        The Physical Damage program is underwritten by Caterpillar Insurance Company. This program is not available in American Samoa, Northern Mariana Islands, and Puerto Rico or in any jurisdiction other than the United States of America. The program is offered through Caterpillar Insurance Services Corporation, d/b/a Caterpillar Insurance Brokerage Services in New York. Caterpillar Insurance Services Corporation is a Tennessee corporation with a principal place of business at 2120 West End Avenue, Nashville, Tennessee 37203. Caterpillar Insurance Services Corporation is licensed in all states except Rhode Island. Caterpillar Insurance Company is licensed in all states including Rhode Island and the District of Columbia. Licensed producers are available in all states and the District of Columbia to assist you. License number: PC-503620.                
+                    </p>
+                </div>
+                        <div id="sectionHeader">Learn more about our different insurance services</div>
+                        <ul class="basicForm">
+                            <li>
+                                <TABLE cellpadding="0" cellspacing="1">
+                                    <TR>
+                                        <TD width="25%" style = "padding: 5px 5px 5px 5px;" align="left">
+                                            <apex:outputLink value="https://www.catfinancial.com/en_US/solutions/extended-protection.html" target="_Blank" style="text-decoration: none; color: #006699">
+                                                <b>Equipment Protection Plan and Extended Service Coverage</b>
+                                            </apex:outputLink>
+                                        </TD>
+                                        <TD style="padding: 5px 5px 5px 5px;" width="75%" align="left">
+                                            <apex:outputText value="EPP Protects new, used and rebuilt machines from repair costs. ESC Offers coverage beyond the Standard Warranty period and may increase the resale value of a Cat® truck, marine vessel, or generator set." />
+                                        </TD>
+                                    </TR>
+                                    <TR>
+                                        <TD width="25%" style = "padding: 5px 5px 5px 5px;" align="left">
+                                            <apex:outputLink value="https://www.catfinancial.com/en_US/solutions/insurance.html" target="_Blank" style="text-decoration: none; color: #006699">
+                                                <b>Physical Damage Insurance</b>
+                                            </apex:outputLink>
+                                        </TD>
+                                        <TD style="padding: 5px 5px 5px 5px;" width="75%" align="left">
+                                            <apex:outputText value="Covers damage to equipment from collision, fire, overturn and more" />
+                                        </TD>
+                                    </TR>
+                                </TABLE>
+                            </li>                       
+                        </ul>
+                    
+                </div>   <!-- div class forDiv -->
+           </div><!-- outputPanel / outputWrapper -->
+           </apex:outputpanel>
+        <br style="clear:both;"/>
+    </apex:form>
+</apex:define>
+<!--/apex:composition-->
+</apex:page>

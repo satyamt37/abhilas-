@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Off_Lease_Reporting</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND 4 AND 5 AND 6</booleanFilter>
+    <columns>Branch__c</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>CFSC_Territory_Manager__c</columns>
+    <columns>NAME</columns>
+    <columns>Contract_Number__c</columns>
+    <columns>Account__c</columns>
+    <columns>Asset_Status__c</columns>
+    <columns>Contract_Term_Date__c</columns>
+    <columns>Model__c</columns>
+    <columns>Dealer_TM_Notification__c</columns>
+    <columns>Dealer_TM_Response__c</columns>
+    <columns>Dealer_Code__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Branch__c</field>
+        <operation>contains</operation>
+        <value>41</value>
+    </filters>
+    <filters>
+        <field>Active_Dispose_Asset__c</field>
+        <operation>equals</operation>
+        <value>Active Asset</value>
+    </filters>
+    <filters>
+        <field>Customer_Action__c</field>
+        <operation>notContain</operation>
+        <value>Cash Purchase,Lease Extension,Month to Month,Option Finance,Returned,Refina</value>
+    </filters>
+    <filters>
+        <field>Asset_Status__c</field>
+        <operation>notContain</operation>
+        <value>PTC,PTR</value>
+    </filters>
+    <filters>
+        <field>Contract_Term_Date__c</field>
+        <operation>greaterOrEqual</operation>
+        <value>1/1/2016</value>
+    </filters>
+    <filters>
+        <field>Contract_Term_Date__c</field>
+        <operation>lessOrEqual</operation>
+        <value>12/31/2016</value>
+    </filters>
+    <label>Off Lease Reporting - Houston</label>
+    <language>en_US</language>
+</ListView>

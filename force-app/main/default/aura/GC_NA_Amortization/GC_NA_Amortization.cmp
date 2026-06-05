@@ -1,0 +1,109 @@
+<aura:component controller="GC_NA_AmortizationController"
+                implements="forceCommunity:availableForAllPageTypes,force:hasRecordId"
+                access="global">
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}"
+                  afterScriptsLoaded="{!c.afterScriptsLoaded}"/>
+
+    <aura:attribute name="contract"
+                    type="Object"/>
+    <aura:attribute name="columns"
+                    type="List"/>
+    <aura:attribute name="defaultSortColumn"
+                    type="String"
+                    default="paymentNumber"/>
+    <aura:attribute name="contractRate"
+                    type="Decimal"/>
+    <aura:attribute name="currencyCode"
+                    type="String"/>
+    <aura:attribute name="amortItems"
+                    type="List"
+                    default="[]"/>
+    <aura:attribute name="unfilteredItems"
+                    type="List"
+                    default="[]"/>
+    <aura:attribute name="startDateValue"
+                    type="String"/>
+    <aura:attribute name="endDateValue"
+                    type="String"/>
+    <aura:attribute name="tableIsLoading"
+                    type="Boolean"
+                    default="false"/>
+    <aura:attribute name="pdfUrl"
+                    type="String"/>
+
+    <aura:handler name="UpdateData" event="c:GC_CC_DataTable_Events" action="{!c.filterData}" />
+    <aura:handler name="startDate" event="c:GC_DateFilterApplied" action="{!c.setStartDate}" />
+    <aura:handler name="endDate" event="c:GC_DateFilterApplied" action="{!c.setEndDate}" />
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <div>
+        <c:GC_PageHeader title="{!$Label.c.GP_Amortization}"
+                         buttonTitle="{!$Label.c.GP_View_All}"
+                         buttonLink="/gc-contracts"/>
+
+        <h3 class="title">
+            <ui:outputText class="strong"
+                           value="{!$Label.c.GP_Contract}"/>
+            &nbsp;-&nbsp;
+            <ui:outputText class="strong"
+                           value="{!v.contract.Name}"/>
+        </h3>
+        <h4 class="company">
+            <ui:outputText value="{!$Label.c.GP_Account_Name}"/>
+            &nbsp;-&nbsp;
+            <ui:outputText value="{!v.contract.Account__r.Name}"/>
+        </h4>
+
+        <div class="slds-grid">
+            <div class="slds-col">
+
+                <c:GC_CC_DateFilter FilterEndDate="{!v.endDateValue}" FilterStartDate="{!v.startDateValue}" />
+
+                <lightning:layout class="slds-p-top--large">
+                    <lightning:layoutItem size="6">
+                        <lightning:layout>
+                            <lightning:layoutItem>
+                                <h3>{!$Label.c.GP_Amortization}</h3>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem class="slds-p-left--small">
+                                <p>{!'(' + $Label.c.Contract_Rate + ' ' + v.contractRate + '%)'}</p>
+                            </lightning:layoutItem>
+                        </lightning:layout>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem size="6"
+                                          class="slds-text-align--right">
+                        <img class="pdfIcon"
+                             src="{!$Resource.RD_PDFicon}"/>
+                        <a onclick="{!c.openPDFLink}">{!$Label.c.Print_View}</a>
+                    </lightning:layoutItem>
+                </lightning:layout>
+
+                <lightning:layout multipleRows="true"
+                                  class="bordered">
+                    <lightning:layoutItem size="12">
+                        <p class="important">{!$Label.c.GP_Important}</p>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem size="12">
+                        <p>{!$Label.c.GP_Amortization_Disclaimer}</p>
+                    </lightning:layoutItem>
+                </lightning:layout>
+
+                <lightning:layout>
+                    <lightning:layoutItem size="12">
+                        <c:GC_CC_DataTableClientSide aura:id="amortTable"
+                                                     keyField="paymentNumber"
+                                                     ShowSearch="true"
+                                                     ShowPagination="true"
+                                                     IsLoading="{!v.tableIsLoading}"
+                                                     pagesize="10"
+                                                     Columns="{!v.columns}"
+                                                     Data="{!v.amortItems}"
+                                                     sortedBy="{!v.defaultSortColumn}"
+                                                     sortedDirection="asc"/>
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </div>
+        </div>
+    </div>
+</aura:component>

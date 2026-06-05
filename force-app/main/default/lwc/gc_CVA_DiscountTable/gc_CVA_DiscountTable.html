@@ -1,0 +1,104 @@
+<template>
+    <!--Accordian for CVA_Discounts-->
+    <lightning-card>
+		<template lwc:if={isInternal}>
+            <div class="slds-p-top_medium">
+                <div class="format-input-label">
+                    <div class="slds-grid slds-gutters">
+						<div class="slds-col slds-size_2-of-3">
+						</div>
+                        <div class="slds-col slds-size_1-of-3 styleCusterDeposit">
+							<c-gc-_-c-v-a-_-currency-field 
+							input-name="cfasCustomerDeposit" 
+							input-label={labels.GC_CVA_Customer_Deposit} 
+							input-value={cfasCustomerDeposit}
+							label-type="toggled"
+							currency-code=""
+							base-class = "input-text-style input-border-bottom  remove-border"
+							oncommit={handleCommit}
+							onchange={handleDiscountChange}>
+						</c-gc-_-c-v-a-_-currency-field>
+					   </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+		
+	   <div class="slds-p-top_medium">
+            <div class="format-input-label">
+				<div class={trioClass}>
+					<div class="slds-col slds-size_1-of-3 stylecmp ">
+						<c-gc-_-c-v-a-_-currency-field 
+							input-name="fpdDiscount" 
+							input-label={labels.GC_CVA_FPD_Discount} 
+							input-value={fpdDiscount}
+							label-type="toggled"
+							currency-code=""
+							base-class = "input-text-style input-border-bottom  remove-border"
+							oncommit={handleCommit}
+							onchange={handleDiscountChange}>
+						</c-gc-_-c-v-a-_-currency-field>
+					</div>
+						
+					<div class="slds-col slds-size_1-of-3 stylecmp ">
+						<c-gc-_-c-v-a-_-currency-field 
+							input-name="cfasDiscount" 
+							input-label={labels.GC_CVA_CFAS_Discount}
+							input-value={cfasDiscount}
+							label-type="toggled"
+							currency-code=""
+							base-class = "input-text-style input-border-bottom  remove-border"
+							oncommit={handleCommit}
+							onchange={handleDiscountChange}>
+						</c-gc-_-c-v-a-_-currency-field> 
+					</div>
+					
+					<div class="slds-col slds-size_1-of-3 stylecmp ">
+						<c-gc-_-c-v-a-_-currency-field 
+							input-name="dealerDiscount" 
+							input-label={labels.GC_CVA_Dealer_Discount} 
+							input-value={dealerDiscount}
+							label-type="toggled"
+							currency-code=""
+							base-class = "input-text-style input-border-bottom  remove-border"
+							oncommit={handleCommit}
+							onchange={handleDiscountChange}>
+						</c-gc-_-c-v-a-_-currency-field>
+					</div>
+				</div>
+			</div>
+        </div>  
+		
+		<div class="slds-grid slds-wrap slds-gutters table-header">
+			<div class="slds-col slds-size_12-of-12"><span> </span></div>
+			<div class="slds-col slds-size_4-of-12 slds-align_absolute-center">{labels.GC_CVA_Selected}</div>
+			<div class="slds-col slds-size_4-of-12 slds-align_absolute-center">{labels.GC_CVA_Program_Code}</div>
+			<div class="slds-col slds-size_4-of-12 slds-align_absolute-center">{labels.GC_CVA_Amount}</div>
+			
+		</div>
+		<template lwc:if={discountsReady}>
+			<template for:each={discountlist} for:item="dis">
+				<div key={dis.programCode} class="slds-grid slds-gutters table-row">
+					<div class="slds-col slds-size_4-of-12 slds-align_absolute-center">
+						<lightning-input type="checkbox" name={dis.programCode} checked={dis.selected} data-id={dis.programCode} data-type="checkbox" onchange={compileDiscounts} class="slds-p-bottom_x-small checkbox-input"></lightning-input>
+					</div>
+					<div class="slds-col slds-size_4-of-12 slds-align_absolute-center" style="overflow-wrap: anywhere;">{dis.programCode}</div>
+					<div class="slds-col slds-size_4-of-12 slds-align_absolute-center"><lightning-formatted-number value={dis.amount} format-style="currency" currency-code="USD" currency-display-as="code"></lightning-formatted-number></div>
+				</div>
+			</template>
+			<template lwc:if={showDiscountErrorMsg}>
+				<br/>
+				<p class="modal-error-msg error-text">{labels.GC_CVA_NoPrograms_Error}</p>
+			</template>
+	
+			<template lwc:if={showErrorMsg}>
+				<p class="modal-error-msg error-text">{labels.Gc_CVA_Limit_Program_Error}</p>
+			</template>
+		</template>
+		<template lwc:else>
+			<div class="loader-container">
+				<c-gc_-m-c-f-_-loader></c-gc_-m-c-f-_-loader>
+			</div>
+		</template>
+    </lightning-card>
+  </template>

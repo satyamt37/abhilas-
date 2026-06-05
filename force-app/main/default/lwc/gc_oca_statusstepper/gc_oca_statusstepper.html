@@ -1,0 +1,84 @@
+<template>
+    <lightning-layout if:true={notDone} class="display-block slds-p-left--large slds-p-right--large slds-p-bottom--large">
+        <template if:true={notOcaMobileYes}>
+            <div class="slds-wizard" role="navigation">
+                <ol class="slds-wizard__list">
+                    <template for:each={progressStepper} for:item="obj">
+                        <template if:true={obj.isActive}>
+                            <li key={obj.name} class="slds-wizard__item slds-is-active">
+                                <a href="javascript:void(0);" class="slds-wizard__link">
+                                    <span class="in-progress-icon"></span>
+                                    <span class="slds-wizard__label slds-text-heading--label in-progress">{obj.name}</span>
+                                </a>
+                            </li>
+                        </template>
+                        <template if:false={obj.isActive}>
+                            <template if:true={obj.completed}>
+                                <li key={obj.name}  class="slds-wizard__item slds-is-active">
+                                    <a href="javascript:void(0);" class="slds-wizard__link">
+                                        <span class="slds-wizard__marker">
+                                            <lightning-icon icon-name="utility:check" class="slds-align_absolute-center slds-m-top_xx-small" size="x-small" alternative-text="Indicates approval"></lightning-icon>
+                                        </span>
+                                        <span class="slds-wizard__label slds-text-heading--label">{obj.name}</span>
+                                    </a>
+                                </li>
+                            </template>
+                            <template if:false={obj.completed}>
+                                <li key={obj.name}  class="slds-wizard__item">
+                                    <a href="javascript:void(0);" class="slds-wizard__link">
+                                        <span class="not-started-icon"></span>
+                                        <span class="slds-wizard__label slds-text-heading--label slds-truncate not-started">{obj.name}</span>
+                                    </a>
+                                </li>
+                            </template>
+                        </template>
+                    </template>
+                </ol>
+                <span class="slds-wizard__progress" style="z-index: 0;">
+                    <span class="slds-wizard__progress-bar" style={progressBarStyle}>
+                  </span>
+                </span> 
+            </div>
+        </template>
+
+        <template if:true={ocaMobileYes}>
+            <div class="slds-progress slds-progress_vertical" role="navigation">
+                <ol class="slds-progress__list">
+                    <template for:each={progressStepper} for:item="obj" for:index="index">
+                        <template if:true={obj.isCurrent}>
+                            <li key={obj.name}  class="slds-progress__item slds-is-active">
+                                <div class="slds-icon_container slds-icon-utility-success slds-progress__marker">
+                                    <span class="slds-assistive-text">Active</span>
+                                </div>
+                                <div class="slds-progress__item_content slds-grid slds-grid_align-spread">
+                                    <span class="step-link" data-index={index} onclick={jumpToStep}>{obj.name}</span>
+                                </div>
+                            </li>
+                        </template>
+                        <template if:false={obj.isCurrent}>
+                            <template if:true={obj.completed}>
+                                <li key={obj.name}  class="slds-progress__item slds-is-completed">
+                                    <span class="slds-icon_container slds-icon-utility-success slds-progress__marker slds-progress__marker_icon" title="Complete" style="background-color:rgb(0, 112, 210)!important;">
+                                        <lightning-icon icon-name="utility:success" alternative-text="Success" size="xx-small"></lightning-icon>
+                                    </span>
+                                    <div class="slds-progress__item_content slds-grid slds-grid_align-spread">
+                                        <span class="step-link" data-index={index} onclick={jumpToStep}>{obj.name}</span>
+                                    </div>
+                                </li>
+                            </template>
+                            <template if:false={obj.completed}>
+                                <li key={obj.name}  class="slds-progress__item">
+                                    <div class="slds-progress__marker"></div>
+                                    <div class="slds-progress__item_content slds-grid slds-grid_align-spread">{obj.name}</div>
+                                </li>
+                            </template>
+                        </template>
+                    </template> 
+                </ol>
+                <div aria-valuemin="0" aria-valuemax="100" aria-valuenow={progressPercentage} role="progressbar">
+                    <span class="slds-assistive-text">Progress: {progressPercentage}%</span>
+                </div>
+            </div>
+        </template>
+    </lightning-layout>
+</template>

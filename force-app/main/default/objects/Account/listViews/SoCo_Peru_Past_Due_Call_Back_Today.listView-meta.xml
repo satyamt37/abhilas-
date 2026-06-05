@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SoCo_Peru_Past_Due_Call_Back_Today</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CCAN__c</columns>
+    <columns>Collection_Status_Date__c</columns>
+    <columns>Last_Collection_Call_Date__c</columns>
+    <columns>Total_Past_Due_Contracts__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Total__c</columns>
+    <columns>Total_Past_Due_31_60__c</columns>
+    <columns>Total_Past_Due_61_90__c</columns>
+    <columns>Total_Past_Due_91_120__c</columns>
+    <columns>Total_Past_Due_121__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>PE_CISPSA_OU</value>
+    </filters>
+    <filters>
+        <field>Total_Active_Assets__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Cust_Number_of_Contracts__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Past_Due_Total__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Collection_Status_Date__c</field>
+        <operation>lessOrEqual</operation>
+        <value>TODAY</value>
+    </filters>
+    <label>SoCo-Peru-Past Due-Call Back&lt;=Today</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <group>SouthernCone</group>
+    </sharedTo>
+</ListView>

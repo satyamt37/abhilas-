@@ -1,0 +1,92 @@
+<apex:page controller="RPT_DailyFundingDetail_NEW" showHeader="false" showChat="false" contentType="{!IF($CurrentPage.Parameters.RenderType=='xls','application/x-excel#FundingDetails.xls','')}"  renderAs="{!IF($CurrentPage.Parameters.RenderType=='pdf','pdf','')}">
+<apex:stylesheet value="{!URLFOR($Resource.ReportStyles)}"/>
+<apex:outputPanel rendered="{!IF($CurrentPage.Parameters.RenderType=='xls',false,true)}">
+    <c:ReportsHeaderFooter TYPE="header">
+    <br/>
+    <div style="margin-bottom:100px;"> 
+        <apex:outputText value="{!IF(last7Days==false, 'Funding - Dealer Detail', 'Last 7 days Funding Details')}" style="font-size:20px; font-family: Arial, Helvetica, sans-serif;"></apex:outputText><br/>
+            <apex:outputText value="{!currentDate}" style="font-size:10px;font-family: Arial, Helvetica, sans-serif"></apex:outputText>
+        <hr style="height: 5px; border: 0px solid #FFCC00; border-top-width: 5px;" ></hr>
+        
+    </div>
+</c:ReportsHeaderFooter>
+<br/>
+
+<c:ReportsHeaderFooter type="footer">
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:left;">{!currentDate}</div>
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:center;">Page <span class="pagenumber"> </span>of <span class="pagecount"></span></div>
+    <div style="font-size:8px;font-family: Arial, Helvetica, sans-serif; text-align:right;">{!currentTime}</div>
+</c:ReportsHeaderFooter>
+</apex:outputPanel>
+<body>
+    <apex:outputPanel id="pagemessages" >
+        <apex:pageMessages ></apex:pageMessages>
+    </apex:outputPanel>
+    
+    <div class="NoBreak">
+    <apex:outputPanel rendered="{!IF($CurrentPage.Parameters.RenderType=='xls',false,true)}">
+        <apex:outputText value=" {!IF(last7Days==false, 'Funding Date : ' + currentDate, 'Funding Date : Last 7 days')} " style="font-size:10px; font-family: Arial, Helvetica, sans-serif"></apex:outputText>
+        <hr style="height: 5px; border: 0px solid ; border-top-width: 1px;"/>
+    </apex:outputPanel>
+    <apex:pageBlock >  
+    <apex:repeat value="{!swlist2}" var="r" >
+                            <br/>Funding Date :    <apex:outputText value="{!r.fundingdate}" /> <!-- apex:outputText value="{0,date,MM'/'dd'/'yyyy}"><apex:param value="{!r.fundingdate}" /></apex:outputText--><br/><br/>
+        <apex:pageBlockTable value="{!r.spList2}"  var="m" style="{!IF($CurrentPage.Parameters.RenderType=='pdf', 'font-size:6px;page-break-after: always; page-break-inside: avoid; font-family: Arial, Helvetica, sans-serif', '')}">
+        
+            <apex:column headerValue="Dealer Code" value="{!m.d.Dealer_Code__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: center;', '')}"></apex:column>
+            
+            <apex:column headerValue="Customer Name" value="{!m.accountName}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: center;', '')}"></apex:column>
+            
+            <apex:column headerValue="Credit App Number" value="{!m.d.FE_Credit_App_Number__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" style="{!IF(m.accountName=='Total:', 'font-weight:bold;text-align: center;', '')}"></apex:column>
+
+            <apex:column headerValue="Serial #" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: center;', '')}">
+                    <apex:outputText value="{!m.customizedserialnum}"  escape="false"></apex:outputText>
+            </apex:column>
+            
+            <apex:column headerValue="VIN" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: center;', '')}">
+                <apex:outputText value="{!m.customizedvin}"  escape="false"></apex:outputText>
+            </apex:column>
+            
+            <apex:column headerValue="CO Number" value="{!m.d.CO_Number__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: center;', '')}"></apex:column>
+                        
+            <apex:column headerValue="Contract Number" value="{!m.d.Contract_Number__c}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: center;', '')}"></apex:column>
+            
+            <apex:column headerValue="Interest"  value="{!m.convertedInterest}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="Payments Ded"  value="{!m.convertedPayment}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="Over Rate"  value="{!m.convertedOverRate}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="Doc Fees" value="{!m.convertedDocFee}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="Additional Fee" value="{!m.convertedAddlFee}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="Dealer Discount" value="{!m.convertedDiscount}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="Dealer Business" value="{!m.convertedDealerBus}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="LKE Funds"  value="{!m.convertedLKEFund}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="Merchandising" value="{!m.convertedFMP}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="Equipment Funding" value="{!m.convertedEqipFunding}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="Insurance" value="{!m.convertedInsurance}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+
+            <apex:column headerValue="PST" value="{!m.convertedPST}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="HST"  value="{!m.convertedHST}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="GST" value="{!m.convertedGST}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="Total Funding" value="{!m.convertedTotal}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+            <apex:column headerValue="Cur" value="{!m.CurrencyIsoCode}" headerClass="reportHeaderStyle" styleclass="reportcolumnStyle6 reportcurrencycolumnStyle" style="{!IF(m.accountName=='Total:', 'font-weight:bold; text-align: right;', '')}"></apex:column>
+            
+        </apex:pageBlockTable>
+        </apex:repeat>
+        
+    </apex:pageBlock>
+    </div>
+  </body>
+</apex:page>

@@ -1,0 +1,10 @@
+<template>
+	<c-gc_-c-a_-page-header title={labels.GC_CVA_Reports} show-button={showHeaderButton}></c-gc_-c-a_-page-header>
+	<div class="slds-p-vertical_large">
+		<template if:true={reportsReady}>
+			<template for:each={reports} for:item="report">
+				<c-gc_-c-v-a_-report key={report.id} is-dealer={isDealer} dealer-name={dealerName} report={report}></c-gc_-c-v-a_-report>
+			</template>
+		</template>
+	</div>
+</template>

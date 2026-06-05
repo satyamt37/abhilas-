@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>SF2SF_Sharing_Alert</fullName>
+        <description>SF2SF Sharing Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Account_Manager__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Support_Templates/SF2SF_Sharing</template>
+    </alerts>
+    <alerts>
+        <fullName>SF2SF_Stop_Sharing_Alert</fullName>
+        <description>SF2SF Stop Sharing Alert</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Account_Manager__c</field>
+            <type>userLookup</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Support_Templates/SF2SF_Stop_Sharing</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Aggregate_Available_Credit</fullName>
+        <field>Aggregate_Available_Credit_TSYS__c</field>
+        <formula>Credit_Limit_CAFI_TSYS__c - Outstanding_Balance_CAFI_TSYS__c</formula>
+        <name>Aggregate Available Credit</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Available_Credit</fullName>
+        <field>Available_Credit__c</field>
+        <formula>Credit_Limit__c - Outstanding_Balance__c</formula>
+        <name>Available Credit</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>GC_Account_Copy_Record_Type</fullName>
+        <description>Copy RecordType.DeveloperName to GC_Record_Type__c field, needed to define partial access audience for MyCatFinancial global community</description>
+        <field>GC_Record_Type__c</field>
+        <formula>RecordType.DeveloperName</formula>
+        <name>Account: Copy Record Type</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Shared_Status_False</fullName>
+        <field>SF2SF_Shared_Status__c</field>
+        <literalValue>Not Shared</literalValue>
+        <name>Shared Status False</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Shared_Status_True</fullName>
+        <field>SF2SF_Shared_Status__c</field>
+        <literalValue>Shared</literalValue>
+        <name>Shared Status True</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Account%3A Copy Record Type</fullName>
+        <actions>
+            <name>GC_Account_Copy_Record_Type</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <description>Copy the RecordType.DeveloperName to the GC_Record_Type__c field. This is needed for they MyCatFinancial global community to define the partial access audience.</description>
+        <formula>ISNEW() || ISCHANGED(RecordTypeId)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Aggregate Available Credit</fullName>
+        <actions>
+            <name>Aggregate_Available_Credit</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Available_Credit</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(LastModifiedBy.FirstName = &apos;Caterpillar&apos;,LastModifiedBy.LastName = &apos;Financial&apos;)</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>SF2SF Sharing Alert</fullName>
+        <actions>
+            <name>SF2SF_Sharing_Alert</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Account.SHARING_FLAG__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>SF2SF Stop Sharing Alert</fullName>
+        <actions>
+            <name>SF2SF_Stop_Sharing_Alert</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <formula>ISCHANGED( SHARING_FLAG__c ) &amp;&amp; SHARING_FLAG__c = false</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>SF2SF_Shared Status_False</fullName>
+        <actions>
+            <name>Shared_Status_False</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Account.SHARING_FLAG__c</field>
+            <operation>equals</operation>
+            <value>False</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Account.SF2SF_MST_ID__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>SF2SF_Shared Status_True</fullName>
+        <actions>
+            <name>Shared_Status_True</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Account.SHARING_FLAG__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

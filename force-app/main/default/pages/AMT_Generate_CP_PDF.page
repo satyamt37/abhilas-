@@ -1,0 +1,40 @@
+<apex:page standardController="Call_Plan__c" extensions="AMT_CallPlan_PDF_Controller">
+	<apex:pageMessages />
+	<apex:form >
+		<apex:pageBlock title="{!$Label.Call_Plan}">
+			<apex:commandlink value="{!$Label.Back_to_Call_Plan}" action="{!GoToCP}" />
+			<apex:pageBlockSection title="" columns="1" showHeader="False">
+				<apex:pageBlockSectionItem >
+					<apex:outputPanel >
+						<apex:selectList value="{!selectedLanguage}" size="1" style="width:300px">
+							<apex:selectOptions value="{!LanguageList}" />
+						</apex:selectList> &nbsp;
+						<apex:commandButton value="{!$Label.Generate_PDF}" title="" 
+												action="{!generatePDF}"></apex:commandButton>
+					</apex:outputPanel>
+				</apex:pageBlockSectionItem>
+			</apex:pageBlockSection>
+			
+			<apex:pageBlockSection title="" columns="1" showHeader="false">
+				<apex:outputPanel >&nbsp;</apex:outputPanel>
+			</apex:pageBlockSection>
+			
+			<apex:pageBlockSection title="" columns="1" showHeader="false"
+                								rendered="{!ContainsAttachments}">  					
+				<apex:pageBlockTable value="{!AttachmentList}" var="att">
+  					<apex:column headerValue="{!$Label.Document_Name}">
+  						<apex:outputLink value="javascript:void(0);"
+  										onClick="JavaScript:window.open('{!att.link}','Letter','width=800,height=750,left=150,top=200,toolbar=0,status=1,');">{!att.att.Name}
+  						</apex:outputLink>
+					</apex:column>
+					
+					<apex:column headerValue="{!$Label.Created_Date}">
+						<apex:outputText value="{!att.createdDate}"></apex:outputText>
+					</apex:column>
+				
+				</apex:pageBlockTable>
+					
+			</apex:pageBlockSection>
+		</apex:pageBlock>
+	</apex:form>
+</apex:page>

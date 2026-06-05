@@ -1,0 +1,67 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+    <div class="slds-p-left_medium slds-p-top_medium slds-p-right_medium slds-grid slds-wrap accountInfo">
+        <!-- Row 1: Values -->
+        <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium">
+            <lightning-formatted-text value={corpAcc} class="accFieldValue"></lightning-formatted-text>
+        </div>
+        <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium">
+          <lightning-formatted-text value={address} class="accFieldValue"></lightning-formatted-text>
+        </div>
+        <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium">
+          <lightning-formatted-text value={subAcc} class="accFieldValue"></lightning-formatted-text>
+        </div>
+        <!-- Row 1: Labels -->
+        <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium slds-m-bottom_medium">
+            <lightning-formatted-text class="accFieldLabel" value={labels.CorpAccount}></lightning-formatted-text>
+        </div>  
+        <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium slds-m-bottom_medium">
+          <lightning-formatted-text class="accFieldLabel" value={labels.Address}></lightning-formatted-text>
+        </div>  
+        
+        <!--US 47296 - hide SubAccount label if Value is blank--> 
+        <template if:true={subAccAvailable}> 
+        <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium slds-m-bottom_medium">
+          <lightning-formatted-text class="accFieldLabel" value={labels.SubAccount}></lightning-formatted-text>
+        </div>
+        </template>
+        <template if:false={subAccAvailable}>
+          <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium slds-m-bottom_medium">
+          </div>
+        </template>
+
+
+        
+        <!-- Row 2: Values -->
+        <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium">
+          <!-- <lightning-formatted-text value={creditlimit} class="accFieldValue"></lightning-formatted-text> -->
+          <lightning-formatted-number value={creditlimit} format-style="currency" currency-code={corpAccCurrCode} currency-display-as="code" class="accFieldValue"></lightning-formatted-number>
+        </div>
+        <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium">
+          <!-- <lightning-formatted-text value={creditavail} class="accFieldValue"></lightning-formatted-text> -->
+          <div if:true={isCreditAvailable}>
+            <lightning-formatted-number value={creditavail} format-style="currency" currency-code={corpAccCurrCode} currency-display-as="code" class="accFieldValue"></lightning-formatted-number>
+          </div>
+          <div if:false={isCreditAvailable}>
+            <lightning-formatted-text value={creditavail} class="accFieldValue"></lightning-formatted-text>
+          </div>
+        </div>
+        <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium">
+          <lightning-formatted-text value={accountstatus} class="accFieldValue"></lightning-formatted-text>
+        </div>
+        <!-- Row 2: Labels -->
+        <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium slds-m-bottom_medium">
+          <lightning-formatted-text class="accFieldLabel" value={labels.CreditLimit}></lightning-formatted-text>
+        </div>
+        <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium slds-m-bottom_medium">
+          <lightning-formatted-text class="accFieldLabel" value={labels.CreditAvail}></lightning-formatted-text>
+        </div>
+        <template if:true={statusAvailable}> <!--US 47296 - hide AccountStatus label if Value is blank--> 
+          <div class="slds-col slds-size_1-of-3 slds-medium-size_3-of-9 slds-p-right_medium slds-m-bottom_medium">
+            <lightning-formatted-text class="accFieldLabel" value={labels.AccountStatus}></lightning-formatted-text>
+          </div>
+      </template>
+      </div>
+</template>

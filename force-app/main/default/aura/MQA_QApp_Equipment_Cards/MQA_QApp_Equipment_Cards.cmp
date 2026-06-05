@@ -1,0 +1,271 @@
+<!--
+ - @author  DKhamele
+ - @date    22 Dec 2020
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =================================================================================================================
+ - Date         Developer        Description
+ - ================================================================================================================
+-->
+<aura:component
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global"
+                >
+    <aura:attribute
+                    name="equipmentList"
+                    type="List"
+                    default="[]"
+                    description="List of TA_Products__c"
+                    />
+    <!-- ALM3289 SP-->
+    <aura:attribute
+                    name="merchandiseProgramList"
+                    type="List"
+                    default="[]"
+                    description="List of TA_Products__c"
+                    />
+    <aura:attribute
+                    name="quoteWrapper"
+                    type="Object"
+                    description="Wrapper object for Opp or Quote Template"
+                    />
+    <aura:registerEvent name="fmpcardEvent" type="c:fmpEvent" />
+    
+    <!-- MBRADSHAW 7932  -->
+    <aura:attribute name="vmtFunction" type="Object" />
+    <aura:attribute name="fmpFunction" type="Object" />
+    <aura:attribute name="editMode" type="Boolean" default="false"/>
+    <aura:attribute name="index" type="String"/>
+    <aura:attribute name="defaultFMP" type="Boolean" />
+    
+    <!-- SKHAN 5830  -->
+    <aura:registerEvent name="getResidualEvent" type="c:MQA_GetResidualEvent" />
+    
+    <div class="slds-grid slds-wrap">
+        <div
+             class="slds-col slds-small-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_12-of-12"
+             >
+            <aura:iteration items="{!v.equipmentList}" var="equipment" indexVar="idx">
+                
+                <div
+                     class="slds-box slds-m-bottom_small custom-slds-box"
+                     style="
+                            background-color: white;
+                            padding: 10px 10px 20px 10px;
+                            margin: 15px 0px 0px 0px;
+                            border: 0px;
+                            box-shadow: 0px 2px 4px rgb(67 72 92 / 80%);
+                            "
+                     >
+                    
+                    <div>
+                        <span class="slds-form-element__label">
+                            {!$Label.c.MQA_QuoteType}:  
+                        </span>
+                        <b>
+                            <aura:if isTrue="{!equipment.Quote_Type__c == 'Equipment Purchase'}">
+                                <lightning:formattedText
+                                                         class="slds-form-element__label"
+                                                         value="{!$Label.c.MQA_EquipmentPurchase}"
+                                                         />
+                                 </aura:if>
+                                    <aura:if isTrue="{!equipment.Quote_Type__c == 'Rebuild' }">
+                                    <lightning:formattedText
+                                                             class="slds-form-element__label"
+                                                             value="{!$Label.c.MQA_Rebuild}"
+                                                             />
+                                    </aura:if>
+                                   <aura:if isTrue="{!equipment.Quote_Type__c == 'Repair' }">
+                                    <lightning:formattedText
+                                                             class="slds-form-element__label"
+                                                             value="{!$Label.c.MQA_Repair}"
+                                                             />
+                                    </aura:if>
+                                 
+                           
+                            
+                            
+                        </b>
+                    </div>
+                    <div>
+                        <span class="slds-form-element__label">
+                            {!$Label.c.GP_Model}:
+                        </span>
+                        <b>
+                            <lightning:formattedText
+                                                     class="slds-form-element__label"
+                                                     value="{!equipment.model__c}"
+                                                     />
+                        </b>
+                    </div>
+                    <div>
+                        <span class="slds-form-element__label"
+                              >{!$Label.c.TA_Manufacturer}:</span
+                            >
+                        <b>
+                            <lightning:formattedText
+                                                     class="slds-form-element__label"
+                                                     value="{!equipment.manufacturer__c}"
+                                                     />
+                        </b>
+                    </div>
+                    <div>
+                        <span class="slds-form-element__label"> {!$Label.c.GP_Year}: </span>
+                        <b>
+                            <lightning:formattedText
+                                                     class="slds-form-element__label"
+                                                     value="{!equipment.year__c}"
+                                                     />
+                        </b>
+                    </div>
+                    <div>
+                        <span class="slds-form-element__label">
+                            {!$Label.c.MQA_EquipmentStatus}:
+                        </span>
+                        <b>
+                            <!--ALM3142 SP -->
+                            <aura:if isTrue="{!equipment.status__c == 'New'}">
+                                <lightning:formattedText
+                                                         class="slds-form-element__label"
+                                                         value="{!$Label.c.MQA_New}"
+                                                         />
+                                <aura:set attribute="else">
+                                    <lightning:formattedText
+                                                             class="slds-form-element__label"
+                                                             value="{!$Label.c.MQA_Used}"
+                                                             />
+                                </aura:set>
+                            </aura:if>
+                            <!--ALM3142 SP -->
+                            
+                        </b>
+                    </div>
+                    <div>
+                        <span class="slds-form-element__label">
+                            {!$Label.c.MQA_TotalPrice}:
+                        </span>
+                        <span id="{!'label_equipment_salePrice_' + idx}" 
+                              class="slds-form-element__label" style="display:none">
+                            {!v.quoteWrapper.quoteCurrency}
+                        </span>
+                        <input type="number" 
+                               id="{!'equipment_salePrice_' + idx}" 
+                               class="inputControlClass" 
+                               style="display:none"
+                               value="{!equipment.salePrice__c}"
+                               onblur="{!c.handleBlur }" 
+                               onkeyup="{!c.handleKeyUp }"
+                               data-index="{!idx}"/>
+                        <div style="display: inline" id="{!'display_equipment_salePrice_' + idx}"> 
+                            <b>
+                                <lightning:formattedNumber
+                                                           class="slds-form-element__label"
+                                                           value="{!(equipment.salePrice__c * equipment.quantity__c)}"
+                                                           style="currency"
+                                                           currencyCode="{!v.quoteWrapper.quoteCurrency}"
+                                                           currencyDisplayAs="code"
+                                                           minimumFractionDigits="2"
+                                                           maximumFractionDigits="2"
+                                                           />
+                            </b>                                
+                            <a href="javascript:void(0)" onclick="{!c.handleClick}" aura-Id="{!idx}" data-index="{!idx}">
+                                <lightning:icon iconName="utility:edit" size="x-small" title=""
+                                                />
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="slds-form-element__label">
+                            {!$Label.c.TA_Quantity}:
+                        </span>
+                        <b>
+                            <lightning:formattedNumber
+                                                       class="slds-form-element__label"
+                                                       value="{!equipment.quantity__c}"
+                                                       />
+                        </b>
+                    </div>
+                    <hr class="hr" />
+                    <!--US:13620 FMP function is based on quote settings -->
+                    <aura:if isTrue="{!v.fmpFunction.visibleToUser}">
+                        <div>
+                            <span class="slds-form-element__label_small">
+                                {!$Label.c.MQA_FMP}: 
+                            </span>
+                            <lightning:formattedNumber
+                                                       class="slds-form-element__label_small"
+                                                       value="{!equipment.selectedFMPs.length}"
+                                                       />
+                            
+                            <span class="slds-form-element__label_small">&nbsp;{!$Label.c.MQA_Selected}</span>
+                        </div>
+                    </aura:if>
+                    <aura:if isTrue="{!v.vmtFunction.visibleToUser}">
+                        
+                        <div>
+                            <span class="slds-form-element__label_small">
+                                {!$Label.c.MQA_Residuals_Only}:
+                            </span>
+                            <lightning:formattedNumber
+                                                       class="slds-form-element__label_small"
+                                                       value="{! if(empty(equipment.ResidualAmount__c), '0', '1') }"
+                                                       />
+                            <span class="slds-form-element__label_small">&nbsp;{!$Label.c.MQA_Saved}</span>
+                        </div>
+                    </aura:if>          
+                    <div style="margin-top: 5px">
+                        <!-- this is to add some vertical gap here -->
+                    </div>
+                    <br />
+                    <lightning:layout horizontalAlign="end">
+                        <lightning:layoutItem >
+                            <div>
+                                <lightning:button
+                                                  label="{!$Label.c.MQA_QApp_Delete}"
+                                                  class="slds-m-left_xx-small"
+                                                  value="{!equipment}"
+                                                  onclick="{!c.deleteCard}"
+                                                  variant="destructive"
+                                                  />
+                            </div>
+                        </lightning:layoutItem>
+                        
+                        <!--US:13620 FMP function is based on quote settings -->
+                        <aura:if isTrue="{!v.fmpFunction.visibleToUser}">
+                            <lightning:layoutItem>
+                                <div>
+                                    <lightning:button
+                                                      variant="neutral"
+                                                      label="{!$Label.c.MQA_QApp_Add_FMP}"
+                                                      class="slds-m-left_xx-small"
+                                                      value="{!idx}"
+                                                      onclick="{!c.showFMP}"
+                                                      />
+                                </div>
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <!-- MBRADSHAW 7932 -->
+                        <!-- US11062 <aura:if isTrue="{!v.vmtFunction.visibleToUser}">-->
+                        <aura:if isTrue="{!and(v.vmtFunction.visibleToUser, equipment.Quote_Type__c == 'Equipment Purchase') }">
+                            <!-- SKHAN 5830  -->
+                            <lightning:layoutItem >
+                                <div>
+                                    <lightning:button 
+                                                      variant="neutral"
+                                                      label="{!$Label.c.MQA_QApp_Get_Residuals}"
+                                                      value="{!idx}"
+                                                      onclick="{!c.showResiduals}"
+                                                      />
+                                </div>
+                            </lightning:layoutItem>
+                        </aura:if>
+                    </lightning:layout>
+                </div>
+            </aura:iteration>
+        </div>
+    </div>
+</aura:component>

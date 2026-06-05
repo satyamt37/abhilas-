@@ -1,0 +1,67 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    7/13/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 7/13/18     dbacher          US327
+ -->
+<aura:component description="GC_CC_ImageBanner" implements="forceCommunity:availableForAllPageTypes" access="global">
+
+	<aura:attribute name="bannerImageUrl" type="String" description="Banner Background Image URL"/>
+	<aura:attribute name="bannerBackgroundColor" type="String" description="Banner Background Color" default="#000"/>
+	<aura:attribute name="aspectRatioPercentage" type="Integer" description="Banner Aspect Ratio" default="42.85"/>
+	<aura:attribute name="aspectRatioOptions" type="String"
+	                description="Slide Aspect Ratio Options (square, medium-rectangle, large-rectangle, wide-rectangle, vertical-rectangle, custom)"
+	                default="medium-rectangle"/>
+	<aura:attribute name="customAspectRatio" type="String" description="Custom Slide Aspect Ratio (e.g. 1:1, 12:9)"/>
+	<aura:attribute name="title" type="String" description="Banner Title"/>
+	<aura:attribute name="titleSize" type="String" description="Banner Title Size" default="large"/>
+	<aura:attribute name="titleColor" type="String" description="Banner Title Color" default="#fff"/>
+	<aura:attribute name="titleShadowColor" type="String" description="Banner Title Shadow Color" default="rgba(0,0,0,0.6)"/>
+	<aura:attribute name="description" type="String" description="Banner Description"/>
+	<aura:attribute name="descriptionColor" type="String" description="Banner Description Color" default="#fff"/>
+	<aura:attribute name="descriptionShadowColor" type="String" description="Banner Description Shadow Color" default="rgba(0,0,0,0.6)"/>
+	<aura:attribute name="textPosition" type="String" description="overlay or card" default="overlay"/>
+	<aura:attribute name="textAlign" type="String" description="Text Align" default="center"/>
+	<aura:attribute name="textOverlayBackground" type="String" description="Text Overlay Background"
+	                default="rgba(0,0,0,0.4)"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+	<div>
+		<figure class="bannerImage slds-image slds-image--card">
+			<a href="javascript:void(0);" class="slds-image__crop"
+			   style="{! 'padding-top: ' + v.aspectRatioPercentage + '%'}">
+				<img src="{!v.bannerImageUrl}" style="{! 'background-color: ' + v.bannerBackgroundColor}"/>
+			</a>
+			<aura:if isTrue="{! !empty(v.body) || !empty(v.title)}">
+				<figcaption
+						class="{!'slds-image__title ' + if(v.textPosition == 'overlay','slds-image__title--overlay ', 'slds-image__title--card') + if(v.textAlign == 'center', ' slds-align--absolute-center ', '')}"
+						style="{! 'background: ' + v.textOverlayBackground}">
+					<span class="slds-image__text slds-truncate" style="width:100%" title="{!v.title}">
+						<div class="{! 'summary slds-text-align--' + v.textAlign}">
+							<h1 class="{!'slds-text-heading--' + v.titleSize}" style="{!'color:' + v.titleColor + '; text-shadow: 2px 2px 5px ' + v.titleShadowColor + ';'}">{!v.title}</h1>
+							<p class="slds-text-body--regular" style="{!'white-space: normal; color:' + v.descriptionColor + '; text-shadow: 2px 2px 5px ' + v.descriptionShadowColor + ';'}">
+								{!v.description}
+							</p>
+							<div class="isDesktop">
+								{!v.body}
+							</div>
+						</div>
+					</span>
+				</figcaption>
+			</aura:if>
+		</figure>
+
+		<div class="isMobile">
+			{!v.body}
+		</div>
+	</div>
+
+</aura:component>

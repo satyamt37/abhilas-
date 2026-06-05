@@ -1,0 +1,523 @@
+<template>
+	<div if:true={displayScreen} class="slds-border_left">
+		     <!-- <c-g-c_-o-c-a_-dual-o-c-a onsendvalues={handlePOIValues}></c-g-c_-o-c-a_-dual-o-c-a> -->
+		<!-- <lightning-card> -->
+			<div class="card-text-heading"> 
+				<!-- {sectionDetail.screenTitle} -->
+				<lightning-formatted-rich-text value={label.GC_OCA_Business_Information_Title}></lightning-formatted-rich-text>
+		
+			</div>
+			<div class="sub-heading"> 
+				<lightning-formatted-rich-text value={label.GC_OCA_BusinessInfo_Summary}></lightning-formatted-rich-text>			
+			</div>
+			<div>
+				<span style="color: rgb(194, 57, 52);padding-left: 14px;">*</span>
+				<lightning-formatted-rich-text value={label.GC_OCA_Required_Fields}></lightning-formatted-rich-text>
+			</div>&nbsp;
+
+		
+			<lightning-layout vertical-align="start" class="slds-grid slds-wrap">
+		
+			<template for:each={sectionDetail.fieldDisplayList} for:item="fieldName" for:index="index">
+					<template if:false={fieldName.isFullLengthField}> <!-- Added by Ashwini - NOT to display full Length fields  (Display in two sections)-->
+					<template if:false={fieldName.displayTripleInputLayout}>	<!-- Added by Ashwini - NOT to display triple input fields -->
+					<lightning-layout-item key={fieldName.fieldApiName} size="6">
+						
+					<div class="slds-p-around_medium lgc-bg" style="padding: 0px 16px;font-size: 14px;" key={fieldName.fieldApiName} >
+					<template if:true={fieldName.type}>   <!-- Added by Ashwini - when type is blank then will not display lightning input OR header  -->
+
+						<template if:true={fieldName.displayTypeInputField}>
+							
+								<template if:true={fieldName.isPicklist}>
+									<!-- Render a lightning-combobox for Picklist fields -->
+									 <!-- Modified as part of UserStory 56611 -->
+										<lightning-combobox class ="slds-form-element" name={fieldName.fieldApiName}
+										label={fieldName.fieldLabel}
+										value={fieldName.fieldValue}
+										required={fieldName.isRequired}
+										options={fieldName.picklistOptions}
+										onchange={handleChange}
+										data-target-id={fieldName.fieldSequence}
+										data-id={fieldName.type}
+										data-checkbox-id={fieldName.fieldApiName}
+										placeholder={fieldName.placeholderLabel}
+										variant={fieldName.variant}
+										disabled={fieldName.isDisable}
+									></lightning-combobox>
+								</template>
+
+								<template if:true={fieldName.isradio}>
+									<!-- Render a lightning-radio-group for radio fields -->
+									<lightning-radio-group
+										label={fieldName.fieldLabel}
+										value={fieldName.fieldValue}
+										required={fieldName.isRequired}
+										options={fieldName.picklistOptions}
+										onchange={handleChange}
+										type="radio"
+										data-target-id={fieldName.fieldSequence}
+										data-id={fieldName.type}
+									></lightning-radio-group>
+								</template>
+
+								<template  if:true={fieldName.isphone}>
+									<!-- Render a custom phone field  value= {fieldName.fieldValue} -->
+									
+									<c-gc_oca_genericphonefield
+										class="check_valid"
+										code_label={fieldName.fieldLabel}
+										passed-in-phone={fieldName.fieldValue}
+										type={fieldName.type}
+										value={fieldName.fieldValue}
+										name={fieldName.fieldApiName}
+										required={fieldName.isRequired}
+										onchange={handleChange}
+										data-target-id={fieldName.fieldSequence}
+										data-id={fieldName.type}
+										phone_required={fieldName.isRequired}
+										code_required ={fieldName.isRequired}
+										phone_placeholder={fieldName.placeholderLabel}
+										variant={fieldName.variant}
+										ongetphoneflag={getPhoneFlag}  
+										></c-gc_oca_genericphonefield> 
+								</template> 
+
+								<template if:true={fieldName.isCheckbox}>
+									<lightning-input
+									    
+										type={fieldName.type}
+										label={fieldName.fieldLabel}
+										key={fieldName.fieldApiName}
+										checked={fieldName.booleanValue}
+										required={fieldName.isRequired}
+										name={fieldName.fieldApiName}
+										onchange={handleChange}
+										onclick={handleClick}
+										data-target-id={fieldName.fieldSequence}
+										data-id={fieldName.type}
+										data-checkbox-id={fieldName.fieldApiName}
+										disabled={fieldName.isCheckboxDisable}
+										>
+
+									></lightning-input>
+								</template>
+
+								<template if:true={fieldName.isOther}> 
+									
+									<template if:true={fieldName.isShippingStreet}>
+										<template if:false={fieldName.isBillingStreet}>
+											<lightning-input 
+											type={fieldName.type}  data-entry={fieldName.fieldApiName} label={fieldName.fieldLabel} class="padding_top_custom_shipping"  key={fieldName.fieldApiName} value={fieldName.fieldValue}
+											required={fieldName.isRequired} name={fieldName.fieldApiName} onchange={handleChange} data-target-id={fieldName.fieldSequence} disabled={fieldName.isDisable}
+											data-id={fieldName.type} placeholder={fieldName.placeholderLabel} variant={fieldName.variant} max-length={fieldName.maxLengthField}
+										></lightning-input>
+										</template>
+										</template>
+
+									<template if:true={fieldName.isBillingStreet}>
+										<template if:false={fieldName.isShippingStreet}> 
+										<lightning-input
+											type={fieldName.type} data-entry={fieldName.fieldApiName} label={fieldName.fieldLabel} disabled={fieldName.isDisable} class="padding_top_custom_billing"  key={fieldName.fieldApiName} value={fieldName.fieldValue}
+											required={fieldName.isRequired} name={fieldName.fieldApiName} onchange={handleChange} data-target-id={fieldName.fieldSequence}
+											data-id={fieldName.type} placeholder={fieldName.placeholderLabel} variant={fieldName.variant} max-length={fieldName.maxLengthField}
+										></lightning-input>
+										</template>
+									</template>
+
+									<template if:true={fieldName.maxLengthField}> 
+										<template if:false={fieldName.isShippingStreet}>
+										<template if:false={fieldName.isBillingStreet}>
+										<template if:true={fieldName.displayTextbox}>
+											<lightning-input
+											type={fieldName.type}
+											data-entry={fieldName.fieldApiName}
+											label={fieldName.fieldLabel}
+											key={fieldName.fieldApiName}
+											value={fieldName.fieldValue}
+											required={fieldName.isRequired}
+											name={fieldName.fieldApiName}
+											onchange={handleChange}
+											data-target-id={fieldName.fieldSequence}
+											data-id={fieldName.type}
+											placeholder={fieldName.placeholderLabel}
+											variant={fieldName.variant}
+											disabled={fieldName.isDisable}
+											pattern={fieldName.regexPattern}
+										></lightning-input> 
+										<template if:true={showTextBox}>
+											<div style="margin-top:-18px;font-size: 11px;">
+												<p>{label.GC_OCA_Business_Name_textbox}</p>
+											</div>
+										</template>
+										</template>
+										<template if:false={fieldName.displayTextbox}>
+											<lightning-input 
+											type={fieldName.type}
+											data-entry={fieldName.fieldApiName}
+											label={fieldName.fieldLabel} 
+											key={fieldName.fieldApiName}
+											value={fieldName.fieldValue}
+											required={fieldName.isRequired}
+											name={fieldName.fieldApiName}
+											onchange={handleChange}
+											data-target-id={fieldName.fieldSequence}
+											data-id={fieldName.type}
+											placeholder={fieldName.placeholderLabel}
+											variant={fieldName.variant}
+											max-length={fieldName.maxLengthField}
+											disabled={fieldName.isDisable}
+											pattern={fieldName.regexPattern}
+										></lightning-input>
+										</template>
+										</template>
+										</template>
+									</template>
+									<template if:false={fieldName.maxLengthField}>
+								<!--	<template if:true={fieldName.isSMobileBstartdate} ></br></template> -->
+										<template if:false={fieldName.isShippingStreet} >
+											<template if:false={fieldName.isBillingStreet}>
+												<!--user story 75951-->
+											<template if:true={fieldName.displayToolTip}>	
+												<div class="slds-form-element">
+
+											 <label class="slds-form-element__label businessName-label">
+                                              <span class="required-star">*</span>
+											  <span style="margin-right: 3px;"></span>
+												<span>{fieldName.fieldLabel}</span>
+                                              <lightning-helptext class="tooltipPopup" content={fieldName.toolTipLabel}></lightning-helptext>
+											  </label> 
+											
+									           
+											<lightning-input
+											type={fieldName.type}
+											data-entry={fieldName.fieldApiName}	
+											class="businessName-input"
+											key={fieldName.fieldApiName}
+											value={fieldName.fieldValue}
+											name={fieldName.fieldApiName}
+											onchange={handleChange}
+											data-target-id={fieldName.fieldSequence}
+											data-id={fieldName.type}
+											placeholder={fieldName.placeholderLabel}
+											variant={fieldName.variant}
+											disabled={fieldName.isDisable}
+											pattern={fieldName.regexPattern}
+  										></lightning-input> 
+                                      </div>
+                                        <!-- user story 75951 end here-->
+											</template>
+											
+											<template if:false={fieldName.displayToolTip}>	
+											<template if:true={fieldName.displayTextbox}>
+											  <lightning-input
+											type={fieldName.type}
+											data-entry={fieldName.fieldApiName}
+											label={fieldName.fieldLabel}
+											key={fieldName.fieldApiName}
+											value={fieldName.fieldValue}
+											required={fieldName.isRequired}
+											name={fieldName.fieldApiName}
+											onchange={handleChange}
+											data-target-id={fieldName.fieldSequence}
+											data-id={fieldName.type}
+											placeholder={fieldName.placeholderLabel}
+											variant={fieldName.variant}
+											disabled={fieldName.isDisable}
+											pattern={fieldName.regexPattern}
+										   ></lightning-input>
+
+										     <template if:true={showTextBox}>
+											<div style="margin-top:-18px;font-size: 11px;">
+												<p>{label.GC_OCA_Business_Name_textbox}</p>
+											</div>
+										</template>
+										</template>
+										<template if:false={fieldName.displayTextbox}> 
+											<lightning-input
+											type={fieldName.type}
+											data-entry={fieldName.fieldApiName}
+											label={fieldName.fieldLabel}
+											key={fieldName.fieldApiName}
+											value={fieldName.fieldValue}
+											required={fieldName.isRequired}
+											name={fieldName.fieldApiName}
+											onchange={handleChange}
+											data-target-id={fieldName.fieldSequence}
+											data-id={fieldName.type}
+											placeholder={fieldName.placeholderLabel}
+											variant={fieldName.variant}
+											disabled={fieldName.isDisable}
+											pattern={fieldName.regexPattern}
+										></lightning-input>
+										</template>
+										</template>
+										</template>
+										</template>
+									</template>
+								</template>
+							</template>
+					</template>
+				</div>
+				</lightning-layout-item>
+			</template>
+</template>
+					<template if:true={fieldName.isFullLengthField}>  <!-- Added by Ashwini - condition for - Display full Length fields  -->
+						<lightning-layout-item key={fieldName.fieldApiName} size="12" class="slds-p-around_medium" style="padding: 0px 16px;font-size: 14px;" >
+							<template if:true={fieldName.displayTypeInputField}>
+
+								<template  if:true={fieldName.isphone}>
+									<c-gc_oca_genericphonefield
+										class="check_valid"
+										code_label={fieldName.fieldLabel}
+										passed-in-phone={fieldName.fieldValue}
+										type={fieldName.type}
+										value={fieldName.fieldValue}
+										name={fieldName.fieldApiName}
+										required={fieldName.isRequired}
+										onchange={handleChange}
+										data-target-id={fieldName.fieldSequence}
+										data-id={fieldName.type}
+										phone_required={fieldName.isRequired}
+										code_required ={fieldName.isRequired}
+										phone_placeholder={fieldName.placeholderLabel}
+										variant={fieldName.variant}
+										ongetphoneflag={getPhoneFlag}  
+										></c-gc_oca_genericphonefield> 
+								</template> 
+
+								<template if:true={fieldName.isDealer}>
+									<!-- Updated by AK - US:56612 -->
+									<c-gc_oca_dealer-search
+										class="check_Dealer_valid"
+										ondealerselected={handleDealerSelected}
+										name={fieldName.fieldApiName}
+										required={fieldName.isRequired}
+										dealer_required ={fieldName.isRequired}
+										type={fieldName.type}
+										value ={fieldName.fieldValue}
+										search-term ={fieldName.displayValue}
+										onchange={handleChange}
+										data-target-id={fieldName.fieldSequence}
+										dealer_placeholder={fieldName.placeholderLabel}
+										dealer_variant={fieldName.variant}
+										fieldlabel={fieldName.fieldLabel}>								
+									</c-gc_oca_dealer-search>
+				
+								</template> 
+
+								<template if:true={fieldName.isPicklist}>
+									<!-- Render a lightning-combobox for picklist fields -->
+									<lightning-combobox
+									    name={fieldName.fieldApiName}
+										label={fieldName.fieldLabel}
+										value={fieldName.fieldValue}
+										required={fieldName.isRequired}
+										options={fieldName.picklistOptions}
+										onchange={handleChange}
+										data-target-id={fieldName.fieldSequence}
+										data-id={fieldName.type}
+										data-checkbox-id={fieldName.fieldApiName}
+										placeholder={fieldName.placeholderLabel}
+										variant={fieldName.variant}
+										disabled={fieldName.isDisable}
+									></lightning-combobox>
+								</template>
+
+								<template if:true={fieldName.isOther}>
+									
+									<template if:true={fieldName.maxLengthField}>
+										<lightning-input
+											class="full-width-input"
+											type={fieldName.type}
+											label={fieldName.fieldLabel}
+											key={fieldName.fieldApiName}
+											value={fieldName.fieldValue}
+											required={fieldName.isRequired}
+											name={fieldName.fieldApiName}
+											onchange={handleChange}
+											data-target-id={fieldName.fieldSequence}
+											data-id={fieldName.type}
+											data-checkbox-id={fieldName.fieldApiName}
+											placeholder={fieldName.placeholderLabel} 
+											variant={fieldName.variant}
+											max-length={fieldName.maxLengthField}
+											disabled={fieldName.isDisable}
+									></lightning-input>
+									</template>									
+									<template if:false={fieldName.maxLengthField}>
+										<lightning-input
+											class="full-width-input"
+											type={fieldName.type}
+											label={fieldName.fieldLabel}
+											key={fieldName.fieldApiName}
+											value={fieldName.fieldValue}
+											required={fieldName.isRequired}
+											name={fieldName.fieldApiName}
+											onchange={handleChange}
+											data-target-id={fieldName.fieldSequence}
+											data-id={fieldName.type}
+											data-checkbox-id={fieldName.fieldApiName}
+											placeholder={fieldName.placeholderLabel} 
+											variant={fieldName.variant}
+											disabled={fieldName.isDisable}
+									></lightning-input>
+									</template>
+								</template>
+								  <!-- US: 80695 Added by harshdeep for Trust deed file upload feature -->
+									<template if:true={fieldName.isfileupload}>
+										<template if:true={displayDeedFileUpload}>
+									<div>
+										<lightning-formatted-rich-text value={label.GC_OCA_UploadTrustDeed}></lightning-formatted-rich-text>
+										</br>
+										<c-gc_oca_gbl_fileupload section="OCA BI Upload" data-section="OCA BI Upload" record-id={recId}
+											accepted-formats={supportedFileFormatDL} overwrite-file-format={overwriteFileFormat}></c-gc_oca_gbl_fileupload>
+									</div>
+									</template>
+									</template>
+									</template>
+							<template if:true={fieldName.displayTypeHeader}> <!-- Added by Ashwini- condition for - Display header's values (simple text) -->
+								<div class="full-width-header slds-p-around_medium">
+									<p>{fieldName.fieldLabel}</p>
+								</div>&nbsp;
+							</template>
+						</lightning-layout-item>
+					</template>
+
+					<!-- Added by Ashwini- condition for - Display Three Input Fields in single row -->
+					<template if:true={fieldName.displayTripleInputLayout}> 
+								<template if:true={fieldName.isCity} >
+									<lightning-layout-item key={fieldName.fieldApiName} size="6" class="slds-p-around_medium" style="padding: 0px 16px;font-size: 14px;" >
+										<template if:true={fieldName.isOther}>
+											<lightning-input
+												type={fieldName.type} label={fieldName.fieldLabel} key={fieldName.fieldApiName} value={fieldName.fieldValue} disabled={fieldName.isDisable}
+												required={fieldName.isRequired} name={fieldName.fieldApiName} onchange={handleChange} data-target-id={fieldName.fieldSequence}
+												data-id={fieldName.type} data-checkbox-id={fieldName.fieldApiName} placeholder={fieldName.placeholderLabel} 
+												variant={fieldName.variant} max-length={fieldName.maxLengthField}
+										></lightning-input><!-- variant={fieldName.variant} -->
+										</template>
+									</lightning-layout-item>
+								</template>
+						
+								<template if:true={fieldName.isState} >
+									<div class="slds-grid slds-wrap" key={fieldName.fieldApiName}>
+											<div class="slds-size_1-of-2">
+												<div class="slds-p-left_medium zipStyle">
+													<template if:true={fieldName.isPicklist}>
+														<lightning-combobox name={fieldName.fieldApiName} disabled={fieldName.isDisable} label={fieldName.fieldLabel}
+															value={fieldName.fieldValue} required={fieldName.isRequired} options={fieldName.picklistOptions}
+															onchange={handleChange} data-target-id={fieldName.fieldSequence} data-id={fieldName.type}
+															data-checkbox-id={fieldName.fieldApiName} placeholder={fieldName.placeholderLabel}
+															variant={fieldName.variant}></lightning-combobox>
+														</template>
+												</div>
+											</div>
+									</div>
+								</template>
+												
+								<template if:true={fieldName.isZipCode}>
+									<div class="slds-grid slds-wrap" key={fieldName.fieldApiName}>
+										<div class="slds-size_1-of-2">
+											<div class="slds-p-left_medium zipStyle" >
+												<template if:true={fieldName.isOther}>
+													<lightning-input
+													type={fieldName.type} label={fieldName.fieldLabel} key={fieldName.fieldApiName} value={fieldName.fieldValue} disabled={fieldName.isDisable}
+													required={fieldName.isRequired} name={fieldName.fieldApiName} onchange={handleChange} data-target-id={fieldName.fieldSequence}
+													data-id={fieldName.type} data-checkbox-id={fieldName.fieldApiName} placeholder={fieldName.placeholderLabel} 
+													variant={fieldName.variant} max-length={fieldName.maxLengthField} pattern={fieldName.regexPattern} message-when-pattern-mismatch={fieldName.regexPatternError}
+												></lightning-input>
+												</template>
+											</div>
+										</div>
+											<!-- </lightning-layout-item>-->
+									</div>
+								</template>
+					</template>
+				</template> 
+		 <template if:true={displayDisclosure}> 
+	         <lightning-layout-item size="12" class="slds-p-around_medium">
+		          <lightning-formatted-rich-text value={label.GC_OCA_Final_Disclosure_Note}></lightning-formatted-rich-text>
+	            </lightning-layout-item> 
+           </template> 
+	   </lightning-layout>
+     <!-- </lightning-card>   -->
+		
+<!-- Added by Ashwini - component Buttons - Next, back & SaveAndExit -->
+		<div class="slds-grid slds-wrap slds-m-top_medium">
+			<div class="slds-col slds-size_1-of-1 slds-text-align_right">
+				<lightning-button label={label.save_exit} class="custom-button slds-m-top_medium" onclick={openConfirmBox}></lightning-button>
+				<lightning-button label="Back" onclick={handlePrevScreen} class="custom-button slds-m-top_medium" variant="brand"></lightning-button>
+				<lightning-button label="Next" onclick={updateText} class="custom-button slds-m-top_medium" variant="brand"></lightning-button>
+			</div>
+		</div>
+
+<!-- Added by Ashwini - Spinner code  -->
+		<template if:true={isLoading}>
+			<div class="spinner-wrapper">
+				<lightning-spinner alternative-text="Loading" size="large"></lightning-spinner>
+			</div>
+		</template>
+
+		<template lwc:if={showConfirmPopup}>
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+		         aria-describedby="modal-content-id-1"
+		         class="slds-modal slds-fade-in-open">
+			<div class="slds-modal__container">
+				<header class="slds-modal__header">
+					<h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+						{label.GC_NewCreditApplication_Exit}
+					</h2>
+				</header>
+				<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+					<p>
+						{label.GC_OCA_Additional_Owner_Save_Exit_Modal_Message}
+					</p>
+				</div>
+				<footer class="slds-modal__footer">
+					<button class="slds-button slds-button_outline-brand" onclick={closemodalpopup}>
+						{label.GC_NewCreditApplication_Cancel}
+					</button>
+					<button class="slds-button slds-button_brand" onclick={saveandexit}>
+								{label.GC_NewCreditApplication_Save}
+					</button>
+				</footer>
+			</div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open"></div>
+		</template>
+
+		<template lwc:if={unsupportedTypePopup}>
+			<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true"
+					 aria-describedby="modal-content-id-2"
+					 class="slds-modal slds-fade-in-open">
+				<div class="slds-modal__container">
+
+					<!-- Added for US:56803 to add header-->
+					<div class="slds-modal__header slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+						<h2 class="slds-text-heading_small slds-hyphenate slds-col slds-text-align_center" style= "margin-left:28.5%; color:rgb(88 78 78); font-size:20px">{label.GC_CatCardRequest}</h2>
+						<span class="slds-icon_container slds-icon-utility-close slds-current-color slds-col slds-text-align_right">
+							<lightning-icon onclick={closeUnsupportedTypePopup} icon-name="utility:close" size="medium" style="color: rgb(142, 134, 134); margin-top:-32%; margin-right:-29%"></lightning-icon>
+						</span>
+					</div> 
+
+					<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+						<p>
+							{label.GC_OCA_Unsupported_Business_Type}
+						</p>
+						&nbsp; 
+					</div>
+				
+					<!-- Added for US:56803 to add  footer-->
+					<div class="slds-modal__footer custom-grey-footer">  
+						<div class="slds-float_right">
+							<lightning-button variant ="brand" name="Continue" label= {label.GC_Continue} title= "Continue" onclick={closeUnsupportedTypePopup}>
+							</lightning-button>
+						</div>
+					</div> 
+
+				</div>
+			</section>
+			<div class="slds-backdrop slds-backdrop_open"></div>
+		</template>
+	
+	</div>
+</template>

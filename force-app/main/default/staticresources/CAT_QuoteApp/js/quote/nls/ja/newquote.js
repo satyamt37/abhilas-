@@ -1,0 +1,1 @@
+define({lblNewQuote:"見積もりの新規作成",lblfrmscratch:"新規顧客または既存顧客の見積りを作成",lbltempQuote:"テンプレートから見積作成",lblQuote:"テンプレートから見積作成 (新規アカウント或いは既存既存アカウント)",lblequipstatus:"物件",btnusetemp:"テンプレートを使用"});

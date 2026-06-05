@@ -1,0 +1,82 @@
+<!-- sldsValidatorIgnore
+- @author  CAT FI Perficient
+- @date    18 JUNE 2024
+- @area    Customer Portal View
+- @group 
+-
+- @description
+- This Component is used to display Cat Credits Summary View
+- @log
+- =======================================================================================
+- Date             Developer                               Description       
+- =======================================================================================
+- 18 JUNE 2024     CAT FI Perficient(Sakshi Sayre)         Initial Creation 
+-->
+<template>
+    <div class="container">
+        <!-- Cat Credits Balance Box: Start -->
+        <lightning-layout class="layout-up" multiple-rows>
+            <template if:false={isSpinner} for:each={summaryData} for:item="summary">
+                <div class="slds-grid slds-wrap" key={summary.label}>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-p-around_small">
+                        <div class="outer-box">
+                            <div class="upperBox">
+                                <span class="summary-text">{summary.label}</span>
+                                <div class="wrapper">{summary.subHeader}</div>
+                                <div class="inner slds-box">
+                                    <span class={summary.amountTextClass}>{summary.amount}</span>
+                                    <div class="uppercase bold-text">{summary.underLabel}</div>
+                                    <div class="make-uppercase bold-text">
+                                        <a onclick={summary.handleClick}>{summary.link}</a>
+                                    </div>
+                                </div> 
+                            </div>                 
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </lightning-layout>
+        <!-- Cat Credits Balance Box: End -->
+        <!-- Cat Credits Banner: Start -->
+        <template if:false={isSpinner}>
+            <!-- <template if:false ={pccBannerDisabled}> -->
+            <lightning-layout class="slds-p-around_small layout-down" multiple-rows>
+                <div class="slds-box credits-box">
+                    <div class="slds-grid slds-wrap slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1">
+                        <div class="slds-col slds-large-size_3-of-12 slds-medium-size_3-of-12 slds-small-size_12-of-12">
+                            <div>
+                                <img src={images.redeem_cvr} class="cvr-icon">
+                            </div>
+                        </div>
+                        <div class="slds-col slds-large-size_2-of-3 slds-medium-size_2-of-3 slds-small-size_3-of-3">
+                            <div class="cat-credits uppercase">
+                                <lightning-formatted-rich-text value={labels.catCreditsBoxLabel}></lightning-formatted-rich-text>
+                            </div>
+                            <div class="cat-credits-underlabel">
+                                <lightning-formatted-rich-text value={labels.catCreditsBoxUnderLabel}></lightning-formatted-rich-text>
+                            </div>
+                            <br>
+                            <template if:false={isNAPage}>
+                                <div class="find-dealer-button">
+                                    <button class="slds-button slds-button_brand button_stl" onclick={fd_button_link}>{labels.findDealerLabel}</button>
+                                </div>
+                            </template>
+                            <template if:true={isNAPage}>
+                                <div class="buyParts">
+                                    <button class="slds-button slds-button_brand button_stl" title={labels.buyPartsBtnLabel} onclick={bp_button_link}>{labels.buyPartsBtnLabel}</button>
+                                </div>
+                            </template>
+                            
+                        </div>
+                    </div>
+                </div>
+                <br><br><br><br>
+                <div class="slds-col slds-large-size_1-of-1 slds-medium-size_1-of-1 slds-small-size_1-of-1">
+                    <div class="cat-credits-underlabel governing-rule">{labels.CatCreditsGoverningRuleLabel}</div>
+                </div>
+            </lightning-layout>
+            <!-- </template> -->
+        </template>
+        <!-- Cat Credits Banner: End -->
+    </div>
+</template>

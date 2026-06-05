@@ -1,0 +1,236 @@
+<aura:component implements="force:hasRecordId,force:appHostable" controller="LEX_SB_GenerateAssetLetterController" access="global">
+
+	<aura:attribute name="selectedLetterType" type="String"/>
+	<aura:attribute name="letterTypes" type = "List" default="[]"/>
+	<aura:attribute name="recordId" type="String"/>
+	<aura:attribute name="letterList" type = "List" default="[]"/>
+	<aura:attribute name="assetLetter" type = "SB_Asset_Letter__c" default="{'sobjectType': 'SB_Asset_Letter__c'}"/>
+	<aura:attribute name="source" type="String"/>
+	<aura:attribute name="fieldLabels" type="Object"/>
+	<aura:attribute name="fPDNotariesList" type = "List" default="[]"/>
+	<aura:attribute name="rmktSalesInvoice" type="String" default="RMKT - Sales Invoice for Financed Deals (LKE)"/>
+	<aura:attribute name="rmktWholesaleInvoice" type="String" default="RMKT - Wholesale Invoice (LKE)"/>
+	<aura:attribute name="savingForm" type="boolean" default="false"/>	
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+	<div class="slds-card">
+		<h3 class="slds-section-title--divider">{!$Label.c.Asset_Letters}</h3>
+
+		<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+			<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+			  	<lightning:select aura:id="letterTypeData" label="{!v.fieldLabels.letterType}" value="{!v.selectedLetterType}" onchange="{!c.resetAssetLetter}">
+		        		<option value="">--None--</option>
+		    			<aura:iteration items="{!v.letterTypes}" var="letterType" indexVar="index">
+		        			<option value="{!letterType.value}">{!letterType.label}</option>
+		    			</aura:iteration>
+		    	</lightning:select>
+	    	</div>
+
+	    	<aura:if isTrue="{!and( or(equals(v.selectedLetterType, 'RMKT - Invoice'), equals(v.selectedLetterType, 'RMKT - Wholesale Invoice')), notequals(v.source, 'CA'))}">
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.countryOfOrigin}" value="{!v.assetLetter.Country_of_Origin__c}" maxlength="255"/>
+	    		</div>
+	    		
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9118}" value="{!v.assetLetter.X9118__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9915}" value="{!v.assetLetter.X9915__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9030}" value="{!v.assetLetter.X9030__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9984}" value="{!v.assetLetter.X9984__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9974}" value="{!v.assetLetter.X9974__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9210}" value="{!v.assetLetter.X9210__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9921}" value="{!v.assetLetter.X9921__c}" maxlength="255"/>
+	    		</div>
+	    		
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.otherDebits}" value="{!v.assetLetter.Other_Debits__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.unS031}" value="{!v.assetLetter.Un_S_031__c}" maxlength="255"/>
+	    		</div>
+	    	</aura:if>
+
+	    	<aura:if isTrue="{!and( or(equals(v.selectedLetterType, 'RMKT - Invoice'), equals(v.selectedLetterType, 'RMKT - Wholesale Invoice')), equals(v.source, 'CA'))}">
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.countryOfOrigin}" value="{!v.assetLetter.Country_of_Origin__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.canadianTaxType}" value="{!v.assetLetter.Canadian_Tax_Type__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.canadianTaxRate}" value="{!v.assetLetter.Canadian_Tax_Rate__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.salesPrice}" value="{!v.assetLetter.Sales_Price__c}" maxlength="255"/>
+	    		</div>	    		
+	    	</aura:if>
+
+
+	    	<aura:if isTrue="{!equals(v.selectedLetterType, 'RMKT - NOS Affidavit')}">
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:select aura:id="notariesData" label="{!v.fieldLabels.fPDNotariesGroupList}" value="{!v.assetLetter.FPD_Notaries_Group_List__c}">
+		        		<option value="">--None--</option>
+		    			<aura:iteration items="{!v.fPDNotariesList}" var="notary" indexVar="index">
+		        			<option value="{!notary.value}">{!notary.label}</option>
+		    			</aura:iteration>
+		    		</lightning:select>
+	    		</div>	
+	    		
+	    	</aura:if>
+
+	    	<aura:if isTrue="{!equals(v.selectedLetterType, 'RMKT - Invoice - CapSol')}">
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.countryOfOrigin}" value="{!v.assetLetter.Country_of_Origin__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X4504}" value="{!v.assetLetter.X4504__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9984}" value="{!v.assetLetter.X9984__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X4503}" value="{!v.assetLetter.X4503__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X016}" value="{!v.assetLetter.X016__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9915}" value="{!v.assetLetter.X9915__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9052}" value="{!v.assetLetter.X9052__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9100}" value="{!v.assetLetter.X9100__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.uAS018}" value="{!v.assetLetter.UAS018__c}" maxlength="255"/>
+	    		</div>
+                
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.otherDebits}" value="{!v.assetLetter.Other_Debits__c}" maxlength="255"/>
+	    		</div>
+	    	</aura:if>
+
+	    	<aura:if isTrue="{!or (or (equals(v.selectedLetterType, 'RMKT - LKE Invoice'), equals(v.selectedLetterType, v.rmktSalesInvoice)), equals(v.selectedLetterType, v.rmktWholesaleInvoice))}">
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.countryOfOrigin}" value="{!v.assetLetter.Country_of_Origin__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9118}" value="{!v.assetLetter.X9118__c}" maxlength="255"/>
+	    		</div>
+
+	    		<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9052}" value="{!v.assetLetter.X9052__c}" maxlength="255"/>
+	    		</div>
+                
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9030}" value="{!v.assetLetter.X9030__c}" maxlength="255"/>
+	    		</div>            
+                             
+               <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9984}" value="{!v.assetLetter.X9984__c}" maxlength="255"/>
+	    		</div>
+                
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9974}" value="{!v.assetLetter.X9974__c}" maxlength="255"/>
+	    		</div>
+                
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9210}" value="{!v.assetLetter.X9210__c}" maxlength="255"/>
+	    		</div>
+                              
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.X9921}" value="{!v.assetLetter.X9921__c}" maxlength="255"/>
+	    		</div>
+
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.otherDebits}" value="{!v.assetLetter.Other_Debits__c}" maxlength="255"/>
+	    		</div>
+                              
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+	    			<lightning:input  label="{!v.fieldLabels.unS031}" value="{!v.assetLetter.Un_S_031__c}" maxlength="255"/>
+	    		</div>
+
+
+	    	</aura:if>
+
+	    	
+	    	<div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-m-top_large">
+		    	<lightning:button  variant="brand"
+					                  label="{!$Label.c.generate_letter}" title="{!$Label.c.generate_letter}"
+					                  onclick="{!c.generateLetter}" class="slds-m-right_large"/> 
+				<lightning:button  variant="neutral"
+					                  label="{!$Label.c.Back_to_Asset}" title="{!$Label.c.Back_to_Asset}"
+					                  onclick="{!c.navigateToAsset}" class="slds-m-left_large"/>
+			</div> 
+		</div>
+
+		<!-- Existing letters table -->
+		<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_medium slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+			<table class="slds-table slds-table_bordered slds-table_cell-buffer slds-m-top_medium">
+				<thead>
+					<tr class="slds-text-title_caps">
+						<th scope="col">
+							<div class="slds-truncate" title="{!$Label.c.letter_type}">{!$Label.c.letter_type}</div>
+						</th>
+							<th scope="col">
+						<div class="slds-truncate" title="{!$Label.c.letter_date}">{!$Label.c.letter_date}</div>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					<aura:iteration items="{!v.letterList}" var="ll" indexVar="index">	
+						<tr>
+							<td scope="row" data-label="{!$Label.c.letter_type}">
+								<div class="slds-truncate" title="{!ll.letter.Letter_Type__c}"><a href="{!ll.link}" target="_blank">{!ll.letter.Letter_Type__c}</a></div>
+							</td>
+							<td data-label="{!$Label.c.letter_date}">
+								<div class="slds-truncate">
+									<lightning:formattedDateTime value="{!ll.letter.CreatedDate}"/>
+								</div>
+							</td>
+						</tr>
+					</aura:iteration>
+				</tbody>
+			</table>
+		</div>
+	</div>
+
+	<aura:if isTrue="{!v.savingForm}">
+        <lightning:spinner alternativeText="Loading" size="x-large" />
+    </aura:if>
+	
+</aura:component>

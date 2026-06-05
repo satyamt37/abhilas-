@@ -1,0 +1,62 @@
+<apex:component access="global">
+    <br/>
+    <img style="width: 100%; height: 4px; align: center;" src="http://cat-advertising.s3.amazonaws.com/Financial/ZiftTemplates/footer_bar.jpg"/>
+    
+    <div>   
+
+        <table width="100%">
+            <tbody>
+            <tr align="right">
+                <td>
+                    <table>
+                        <tr>
+                            <td>
+                                <a href="https://www.facebook.com/CatFinancial" target="_blank" rel="noopener noreferrer" style="margin-left: 1.5em;padding-left: 0;">
+                                    <img width="29" height="29" src="http://go.catfinancial.com/l/176182/2018-01-10/5lnjm/176182/29824/Facebook_Black.png"/>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="https://www.linkedin.com/company/caterpillar-financial" target="_blank" rel="noopener noreferrer" style="margin-left: 1.5em;padding-left: 0;">
+                                    <img width="29" height="29" src="http://go.catfinancial.com/l/176182/2018-01-10/5lnjp/176182/29826/LinkedIn_Black.png"/>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="https://twitter.com/CatFinancial" target="_blank" rel="noopener noreferrer" style="margin-left: 1.5em;padding-left: 0;">
+                                    <img width="29" height="29" src="http://go.catfinancial.com/l/176182/2018-01-10/5lnjr/176182/29828/Twitter_Black.png"/>
+                                </a>
+                            </td>
+                            <td>
+                                <a href="https://www.youtube.com/user/CatFinancial" target="_blank" rel="noopener noreferrer" style="margin-left: 1.5em;padding-left: 0;">
+                                    <img width="29" height="29" src="http://go.catfinancial.com/l/176182/2018-01-10/5lnjt/176182/29830/YouTube_Black.png"/>
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div style="clear:both;font-size:0;"></div>
+    </div>
+    
+    <div style="text-align: center;font-size:10px;font-family:'Arial',sans-serif;color: #8C8C8C;margin-top: 0px;">
+        <p>{!$Label.MCF_Email_Footer_Paragraph_1}</p>
+        
+        <p>
+            {!$Label.MCF_Email_Footer_Paragraph_2_Part_1}
+            <apex:outputLink value="{!$Label.MCF_Email_Footer_Legal_Notice_URL}" >
+            {!$Label.MCF_Email_Footer_Data_Privacy_Link_Label}  
+            </apex:outputLink> {!$Label.MCF_Email_Footer_Paragraph_2_Part_2}
+        </p>
+
+        <p>
+            <apex:outputText value="{!$Label.MCF_Email_Footer_Copyright}" escape="true">
+                <apex:param value="{!TEXT(YEAR(TODAY()))}"/>
+            </apex:outputText>
+        </p>
+
+        <p>{!$Label.MCF_Email_Footer_Adress}</p>
+    </div>  
+
+</apex:component>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CMF_Legal_Bankruptcies</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>Sub_Type__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CCAN__c</columns>
+    <columns>Total_Contracts_Added__c</columns>
+    <columns>Summary__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>contains</operation>
+        <value>Legal Action</value>
+    </filters>
+    <filters>
+        <field>Sub_Type__c</field>
+        <operation>contains</operation>
+        <value>Bankruptcy</value>
+    </filters>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>contains</operation>
+        <value>Open,On Hold,Escalated,Pending</value>
+    </filters>
+    <filters>
+        <field>CORE.USERS.ALIAS</field>
+        <operation>equals</operation>
+        <value>efran</value>
+    </filters>
+    <label>CMF Legal - Bankruptcies</label>
+    <language>en_US</language>
+</ListView>

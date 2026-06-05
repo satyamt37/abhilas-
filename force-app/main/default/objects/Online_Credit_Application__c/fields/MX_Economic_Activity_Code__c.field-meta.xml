@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MX_Economic_Activity_Code__c</fullName>
+    <description>This formula field will store the Economy Activity code (Banxico). Passing this value to TYSY MX integration</description>
+    <externalId>false</externalId>
+    <formula>CASE(
+    Account__r.OCA_Industry__c,
+    &quot;Agricultura&quot;, &quot;0100008&quot;,
+    &quot;Arrendamiento&quot;, &quot;8511017&quot;,
+    &quot;Canteras y agregados&quot;, &quot;1400001&quot;,
+    &quot;Combustibles&quot;, &quot;6500004&quot;,
+    &quot;Construccion (Maquinaria Pesada)&quot;, &quot;4111027&quot;,
+    &quot;Contratistas Local / Construccion&quot;, &quot;4200002&quot;,
+    &quot;Desperdicios&quot;, &quot;6699021&quot;,
+    &quot;Gobierno (Servicios Publicos)&quot;, &quot;9471012&quot;,
+    &quot;Grandes Contratistas / Construccion&quot;, &quot;4299013&quot;,
+    &quot;Industrial&quot;, &quot;4113015&quot;,
+    &quot;Manufactura&quot;, &quot;3999101&quot;,
+    &quot;Marina&quot;, &quot;1511014&quot;,
+    &quot;Mineria&quot;, &quot;1329904&quot;,
+    &quot;Petroleo&quot;, &quot;1200005&quot;,
+    &quot;Servicio de transporte&quot;, &quot;7500003&quot;,
+    &quot;Transportacion&quot;, &quot;7129019&quot;,
+    &quot;Tuberia&quot;, &quot;3595024&quot;,
+      &quot;&quot;
+    
+     
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>MX Economic Activity Code</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

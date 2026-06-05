@@ -1,0 +1,1 @@
+define(["underscore","jquery","toolbox","backbone"],function(a,b,c,d){var e=Toolbox.Base.extend({constructor:function(){},broadcast:function(a,c){b.isNotNull(a)&&this.trigger(a,{message:c})},cleanup:function(){this.stopListening()}});return a.extend(e.prototype,d.Events),e});

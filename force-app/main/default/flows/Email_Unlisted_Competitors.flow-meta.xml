@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>New_Competitor_Added</name>
+        <label>Competing_Opportunities__c.New_Competitor_Added</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Competing_Opportunities__c.New_Competitor_Added</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Competing_Opportunities__c.New_Competitor_Added</nameSegment>
+    </actionCalls>
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the: Email Unlisted Competitors workflow rule
+Workflow rule description: Will send an email to distribution list when sales person adds a competitor that was not listed in accounts under an opportunity&quot;</description>
+    <label>Email Unlisted Competitors</label>
+    <migratedFromWorkflowRuleName>Email Unlisted Competitors</migratedFromWorkflowRuleName>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>New_Competitor_Added</targetReference>
+        </connector>
+        <filterFormula>IF(ISBLANK ( {!$Record.Competitor_Name_Not_Listed__c} ) , false, true)</filterFormula>
+        <object>Competing_Opportunities__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

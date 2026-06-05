@@ -1,0 +1,54 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    18 March 2021
+ - @group 
+ -
+ - @description
+ - This Component is used in Reward Redeem  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 18 March 2021     CAT FI Perficient(Amit Behere)          Initial Creation 
+ -->
+ <template>
+    <template if:false={isMangedAccount}>
+    <c-gc_-c-a_-page-header title={pageTitle}  button-title={btnLabel}  cat-card-url={catCardListUrl}></c-gc_-c-a_-page-header>
+    <template if:true={isDataLoaded}>
+
+    <div class="slds-m-top_medium">
+        <h4>
+            <lightning-formatted-text class="accName" value={accName} ></lightning-formatted-text> -  &nbsp;
+            <lightning-formatted-text class="accName" value={accNumber} ></lightning-formatted-text>
+           </h4>
+    </div>
+
+    <template if:false={isVIPAccount}>
+        <!--If isVIPAccount is fasle this section will appear START-->
+        <template if:true={isAutoRedeem}>
+            <c-gc-_-c-a-_-rewards-auto-redeem></c-gc-_-c-a-_-rewards-auto-redeem>
+        </template>
+        <template if:false={isAutoRedeem}>
+            <template if:true={isCorporateAccount}>
+        <c-gc-_-c-a-_-rewards-redeem-amount account-data={accountDetails} onredeem={amountRedeemed} rewards-bal-value={rewardsBalanceValue} email={rewardContactEmail}></c-gc-_-c-a-_-rewards-redeem-amount>
+        </template>
+    <template if:true={isFOSubAccount}>
+        <c-gc-_-c-a-_-rewards-fo-account rewards-bal-value={rewardsBalanceValue}></c-gc-_-c-a-_-rewards-fo-account> 
+    </template>
+    <c-gc_-c-a_-rewards-cat-prepaid-credits account-id={accountId} contact-email={rewardContactEmail}></c-gc_-c-a_-rewards-cat-prepaid-credits>
+    </template>
+</template>
+ <!--If isVIPAccount is fasle this section will appear END-->
+</template>
+<template if:true={isVIPAccount}>
+    <template if:false={isMangedAccount}>
+    <!--If isVIPAccount is true this section will appear START-->
+    <c-gc-_-c-a-_-rewards-v-i-p-account rewards-bal-value={rewardsBalanceValue}></c-gc-_-c-a-_-rewards-v-i-p-account>
+</template>
+</template>
+</template>
+    <template if:false={isLoaded} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+    </template>
+
+</template>

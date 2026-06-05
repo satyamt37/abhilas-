@@ -1,0 +1,27 @@
+<template>
+   
+  <lightning-layout>
+    <lightning-layout-item padding="around-small">
+    <lightning-combobox
+                      name={yearMonthLables.year_lable}
+                      label={yearMonthLables.year_lable}
+                      required="true"
+                      value={selectedYear}
+                      placeholder={yearMonthLables.year_placeholder}
+                      options={year_options}
+                      onchange={handleChange} 
+                      class="year"></lightning-combobox>
+    </lightning-layout-item>
+    <lightning-layout-item padding="around-small">
+      <lightning-combobox
+                     name={yearMonthLables.month_label}
+                     label={yearMonthLables.month_label}
+                     required="true"
+                     value={selectedMonth}
+                     placeholder={yearMonthLables.month_placeholder}
+                     options={months_options}
+                     onchange={handleChange} 
+                     class="month"></lightning-combobox>
+    </lightning-layout-item>
+    </lightning-layout>
+</template>

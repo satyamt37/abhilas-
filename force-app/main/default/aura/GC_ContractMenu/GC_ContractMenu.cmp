@@ -1,0 +1,30 @@
+<aura:component controller="GC_MenuController" implements="force:hasRecordId,forceCommunity:availableForAllPageTypes" access="global">
+    <aura:attribute name="menuItems" type="String" />
+    <aura:attribute name="title" type="String" />
+    <aura:attribute name="recordId" type="String" default="{!recordId}"/>
+    <aura:attribute name="pageId" type="String" default="GP_Contracts"/>
+    <aura:attribute name="currentMenu" type="String"/>
+
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.loadMenuItems}"/>
+
+    <nav class="slds-nav-vertical" aria-label="Sub page">
+        <div class="slds-grid slds-grid--vertical slds-navigation-list--vertical contract-desktop-menu">
+            <h2 id="entity-header" class="slds-nav-vertical__title slds-text-title_caps">{!v.title}</h2>
+            <ul onclick="{!c.onClick}">
+                <aura:iteration items="{!v.menuItems}" var="item">
+                    <li class="{!item.active ? 'slds-nav-vertical__item slds-is-active' : 'slds-nav-vertical__item'}">
+                        <a class="slds-nav-vertical__action"  onclick="{!c.onClick}" data-menu-item-id="{!item.id}" data-menu-item-link="{!item.link}">
+                            {!item.label}
+                        </a>
+                    </li>
+                </aura:iteration>
+            </ul>
+        </div>
+        <lightning:select label="{!v.title}" aura:id="contractMobileMenu" class="contract-mobile-menu" onchange="{! c.goToLink }" value="{!v.currentMenu}">
+            <aura:iteration items="{!v.menuItems}" var="item">
+                <option selected="{!equals(item.active, true)}" value="{!item.link}">{!item.label}</option>
+            </aura:iteration>
+        </lightning:select>
+    </nav>
+
+</aura:component>

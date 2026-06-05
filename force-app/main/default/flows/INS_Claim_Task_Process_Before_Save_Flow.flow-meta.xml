@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Assigns the CE Claim Task Record Type ID to the triggering Task Record.</description>
+        <name>Assign_CE_Claim_Task_Record_Type_ID</name>
+        <label>Assign CE Claim Task Record Type ID</label>
+        <locationX>578</locationX>
+        <locationY>827</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Record_Lookup_CE_Claim_Task_Record_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <description>Assigns the EPP Claim Task Record Type ID to the triggering Task Record.</description>
+        <name>Assign_EPP_Claim_Task_Record_Type_ID</name>
+        <label>Assign EPP Claim Task Record Type ID</label>
+        <locationX>50</locationX>
+        <locationY>827</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.RecordTypeId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Record_Lookup_EPP_Claim_Task_Record_Type.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <description>Check whether the flow should execute.</description>
+        <name>Decision_Allow_Flow_Execution</name>
+        <label>Decision: Allow Flow Execution?</label>
+        <locationX>1007</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_StopFlowExecution</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Record_Lookup_Related_Claim</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks the record type of the retrieved Claim record .</description>
+        <name>Decision_Check_Claim_Record_Type</name>
+        <label>Decision: Check Claim Record Type</label>
+        <locationX>644</locationX>
+        <locationY>503</locationY>
+        <defaultConnectorLabel>Invalid Claim</defaultConnectorLabel>
+        <rules>
+            <name>EPP_Claim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Record_Lookup_Related_Claim.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>formula_EPPClaimRecordTypeDeveloperName</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Record_Lookup_EPP_Claim_Task_Record_Type</targetReference>
+            </connector>
+            <label>EPP Claim</label>
+        </rules>
+        <rules>
+            <name>CE_Claim</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Record_Lookup_Related_Claim.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>formula_CEClaimRecordTypeDeveloperName</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Record_Lookup_CE_Claim_Task_Record_Type</targetReference>
+            </connector>
+            <label>CE Claim</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether the CE Claim Task Record Type ID was successfully retrieved.</description>
+        <name>Decision_Does_CE_Claim_Task_Record_Type_Exist</name>
+        <label>Decision: Does CE Claim Task Record Type Exist?</label>
+        <locationX>710</locationX>
+        <locationY>719</locationY>
+        <defaultConnectorLabel>Record Type Not Found</defaultConnectorLabel>
+        <rules>
+            <name>CE_Claim_Record_Type_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Record_Lookup_CE_Claim_Task_Record_Type</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_CE_Claim_Task_Record_Type_ID</targetReference>
+            </connector>
+            <label>Record Type Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether the EPP Claim Task Record Type ID was successfully retrieved.</description>
+        <name>Decision_Does_EPP_Claim_Task_Record_Type_Exist</name>
+        <label>Decision: Does EPP Claim Task Record Type Exist?</label>
+        <locationX>182</locationX>
+        <locationY>719</locationY>
+        <defaultConnectorLabel>Record Type Not Found</defaultConnectorLabel>
+        <rules>
+            <name>EPP_Claim_Record_Type_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Record_Lookup_EPP_Claim_Task_Record_Type</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_EPP_Claim_Task_Record_Type_ID</targetReference>
+            </connector>
+            <label>Record Type Found</label>
+        </rules>
+    </decisions>
+    <description>Executes actions before a Task record associated with a claim is saved to the Salesforce database.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>formula_CEClaimRecordTypeDeveloperName</name>
+        <dataType>String</dataType>
+        <expression>TRIM({!$CustomMetadata.INS_Application_Defaults__mdt.INS_CE_CLM_Rec_Type_Dev_Name.INS_Short_Text_Value__c})</expression>
+    </formulas>
+    <formulas>
+        <name>formula_CEClaimTaskRecordTypeDeveloperName</name>
+        <dataType>String</dataType>
+        <expression>TRIM({!$CustomMetadata.INS_Application_Defaults__mdt.INS_CE_CLM_Task_Rec_Type_Dev_Name.INS_Short_Text_Value__c})</expression>
+    </formulas>
+    <formulas>
+        <name>formula_EPPClaimRecordTypeDeveloperName</name>
+        <dataType>String</dataType>
+        <expression>TRIM({!$CustomMetadata.INS_Application_Defaults__mdt.INS_EPP_CLM_Rec_Type_Dev_Name.INS_Short_Text_Value__c})</expression>
+    </formulas>
+    <formulas>
+        <name>formula_EPPClaimTaskRecordTypeDeveloperName</name>
+        <dataType>String</dataType>
+        <expression>TRIM({!$CustomMetadata.INS_Application_Defaults__mdt.INS_EPP_CLM_Task_Rec_Type_Dev_Name.INS_Short_Text_Value__c})</expression>
+    </formulas>
+    <formulas>
+        <name>formula_StopFlowExecution</name>
+        <dataType>Boolean</dataType>
+        <expression>{!$Setup.INS_Application_Settings__c.INS_Disable_Task_Before_Save_Flow__c}</expression>
+    </formulas>
+    <interviewLabel>Record-Triggered Flow: INS Claim Task Process (Before Save) {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Record-Triggered Flow: INS Claim Task Process (Before Save)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Retrieves details of the CE Claim Task Record Type.</description>
+        <name>Record_Lookup_CE_Claim_Task_Record_Type</name>
+        <label>Record Lookup: CE Claim Task Record Type</label>
+        <locationX>710</locationX>
+        <locationY>611</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Decision_Does_CE_Claim_Task_Record_Type_Exist</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Task</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>formula_CEClaimTaskRecordTypeDeveloperName</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Retrieves details of the EPP Claim Task Record Type.</description>
+        <name>Record_Lookup_EPP_Claim_Task_Record_Type</name>
+        <label>Record Lookup: EPP Claim Task Record Type</label>
+        <locationX>182</locationX>
+        <locationY>611</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Decision_Does_EPP_Claim_Task_Record_Type_Exist</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>SobjectType</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Task</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>formula_EPPClaimTaskRecordTypeDeveloperName</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>RecordType</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Retrieves details of  the related Claim record.</description>
+        <name>Record_Lookup_Related_Claim</name>
+        <label>Record Lookup: Related Claim</label>
+        <locationX>644</locationX>
+        <locationY>395</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Decision_Check_Claim_Record_Type</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.WhatId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Claim</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>RecordTypeId</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>881</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Decision_Allow_Flow_Execution</targetReference>
+        </connector>
+        <filterFormula>LEFT({!$Record.WhatId}, 3) = &quot;0Zk&quot;</filterFormula>
+        <object>Task</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

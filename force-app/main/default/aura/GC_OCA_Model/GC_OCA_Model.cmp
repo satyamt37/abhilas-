@@ -1,0 +1,1079 @@
+<aura:component access="global" controller="GC_OnlineCreditAppController">
+    <aura:attribute name="ocaRegistration" type="Online_Credit_Application__c" />
+    <aura:attribute name="countrySettings" type="TA_Country__c" />
+    <aura:attribute name="formSettings" type="Object" />
+    <aura:attribute name="preliminaryFormSettings" type="Object" />
+    <aura:attribute name="SectionIndex" type="Integer" />
+    <aura:attribute name="DisableCustomerFields" type="Boolean" default="false" />
+    <aura:attribute name="FamilyList" Type="List" />
+    <aura:attribute name="isEnrolledForPilotProgram" Type="Boolean" default="false" />
+    <aura:attribute name="ModelList" Type="List" />
+    <aura:attribute name="ReasonList" Type="List" />
+    <aura:attribute name="SelectedFamily" Type="String" default=""/>
+    <aura:attribute name="SelectedModel" Type="String" />
+    <aura:attribute name="isModelList" Type="Boolean" default="false" />
+    <aura:attribute name="Price" Type="decimal" />
+    <aura:attribute name="PriceRange" type="List" default="[]" />
+    <aura:attribute name="DefaultPrice" type="Integer" default="25000" />
+    <aura:attribute name="parentMethod" type="Aura.Component" required="true" />
+    <aura:attribute name="isComplete" type="Boolean" default="false" />
+    <aura:attribute name="isCompleteDealerContact" type="Boolean" default="false" />
+    <aura:attribute name="UsedOptions" type="List" default="{!$Label.c.GC_OCA_Model_Option}" />
+    <aura:attribute name="contactRewardOptions" type="List" default="{!$Label.c.GC_OCA_RewardContact_YesNo}" />
+    <aura:attribute name="selectedContactRewardOption" type="String" default=""/>
+    <aura:attribute name="errorMessage" type="String" default="" />
+    <aura:attribute name="UsedOption" type="String" default="New" />
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:handler name="change" value="{!v.FamilyList}" action="{!c.doInit}" />
+    <aura:registerEvent name="saveAndExit" type="c:GC_CC_Progress_Stepper_Events" />
+    <aura:registerEvent name="nextSection" type="c:GC_CC_Progress_Stepper_Events" />
+    <aura:registerEvent name="goBack" type="c:GC_CC_Progress_Stepper_Events" />
+    <aura:attribute name="progressStepper" type="List" />
+    <aura:attribute name="nextSectionLabel" type="String" default="{!$Label.c.GC_OCA_Button_Label_Next}" />
+    <aura:attribute name="MachineOperatorOptionsOne" type="List" default="{!$Label.c.GC_OCA_Model_Operator_One}" />
+    <aura:attribute name="MachineOperatorOptionsTwo" type="List" default="{!$Label.c.GC_OCA_Model_Operator_Two}" />
+    <aura:attribute name="MachineOperatorOne" type="String" default="" />
+    <aura:attribute name="MachineOperatorTwo" type="String" default="" />
+    <aura:attribute name="displayMechTwo" type="boolean" default="false" />
+    <aura:attribute name="requiredFields" type="Object" />
+    <aura:attribute name="ocamobile" type="String" />
+    <aura:attribute name="creditLimitSelected" type="String" />
+    <aura:attribute name="reasonforcatcardSelected" type="String" />
+    <aura:attribute name="familyDefault" type="Boolean" default="true" />
+    <aura:attribute name="modelDefault" type="Boolean" default="true" />
+    <aura:attribute name="reasonFieldDefault" type="Boolean" default="true" />
+    <aura:attribute name="statementBillingValue" type="String" default="Statement Billing" />
+    <aura:attribute name="invoiceBillingValue" type="String" default="Invoice Billing" />
+    <aura:attribute name="isPhoneValidation" type="Boolean" default="false" />
+    <aura:attribute name="isEmailValidation" type="Boolean" default="false" />
+    <aura:attribute name="isCatCard" type="Boolean" default="false" />
+    <aura:attribute name="otherCreditAmt" type="Integer" default="" />
+    <aura:attribute name="creditLimitOptions" type="List" default="[]" />
+    <aura:attribute name="reasonforcatcardoptions" type="List" default="[]" />
+    <aura:attribute name="openPopUpOnOther" type="Boolean" default="false" access="private" />
+    <aura:attribute name="setTrueIfOther" type="Boolean" default="false" />
+    <aura:attribute name="popUpDisplayed" type="Boolean" default="false" />
+    <aura:attribute name="oldFieldValue" type="String" default="" />
+    <aura:attribute name="closeModal" type="boolean" default="true" access="private" />
+    <aura:attribute name="ocaLocale" type="String" default="" />
+    <aura:attribute name="finalCLosure" type="Boolean" default="false" />
+    <aura:attribute name="finalClosureLabel" type="boolean" default="false" />
+    <aura:attribute name="maxValue" type="String" default="10" />
+    <aura:attribute name="minValue" type="String" default="10" />
+    <aura:attribute name="phoneCountry" type="String" />
+    <aura:attribute name="countriesList" type="List" default="[]" />
+	<aura:attribute name="postalCode" type="string" default="" />
+    <aura:attribute name="contactedDealer" type="string" default="none" />
+    <aura:attribute name="displayJointApp" type="Boolean" default="false" />
+    <aura:attribute name="displayTranslationTab" type="Boolean" default="false" />
+    <aura:attribute name="isDisplaySalesPerson" type="Boolean" default="false" />
+    <aura:attribute name="isDisplayCustomerNumber" type="Boolean" default="false" />
+    <aura:attribute name="searchString" type="String" default="" />
+    <aura:attribute name="locatedDealer" type="Boolean" default="false" />
+    <aura:attribute name="dealerAccount" type="Object" />
+    <aura:attribute name="dealerAccountList" type="List" />
+    <aura:attribute name="searchDealerAccountsList" type="Object[]" default="" />
+    <aura:attribute name="searchDealerResult" type="boolean" default="false" />
+    <aura:attribute name="dealerId" type="string" />
+    <aura:attribute name="selectedDealerAddress" type="String" />
+    <aura:attribute name="selectedDealerName" type="String" />
+    <aura:attribute name="selectedDealerPhone" type="String" />
+    <aura:attribute name="selectedDealerEmail" type="String" />
+    <aura:attribute name="dealerInfo" type="String" />
+    <aura:attribute name="isFrenchTabClicked" type="Boolean" default="false"/>
+    <aura:attribute name="selectedDealerAddressForButton" type="String" />
+    <aura:attribute name="frenchTranslation" type="Object" />
+    <aura:attribute name="contactDealerValue" type="String" default="" />
+    <aura:attribute name="catCardReason" type="String" default="" />
+    
+    <aura:attribute name="needMoreAU" type="String" default="" />
+    <aura:attribute name="isMXLocale" type="Boolean" default="false"/>
+    <aura:attribute name="isIndividual" type="Boolean" default="false"/>
+    <aura:attribute name="isIndividualWithBusiness" type="Boolean" default="false"/>
+    <aura:attribute name="isCompany" type="Boolean" default="false"/>
+    <aura:attribute name="rentalRebuildRepair" type="Integer" default="" />
+    <aura:attribute name="hideCatCardPromoLabel" type="String" />
+    <aura:attribute name="defaultClassCreditField" type="String" default="slds-float_left payment-other_input other-amount tooltiptext"/>
+    <aura:attribute name="mxClassCreditField" type="String" default="slds-float_left payment-other_inputs other-amount tooltiptext"/>
+    <aura:attribute name="minCreditLimitAmt" type="Integer" default="" />
+
+    <h2 class="slds-text-heading_medium">
+        <aura:if isTrue="{!v.isCatCard}">
+            {!$Label.c.GC_OCA_FINANCING_TITLE}
+            <aura:set attribute="else">
+                {!$Label.c.GC_OCA_Equipment_Title}
+            </aura:set>
+        </aura:if>
+    </h2>
+
+    <span class="sub-summary">
+        <aura:if isTrue="{!v.isCatCard}">
+            <lightning:formattedRichText value="{!$Label.c.GC_OCA_Model_Summary}" />
+            <aura:set attribute="else">
+                <lightning:formattedRichText value="{!$Label.c.GC_OCA_Equipment_Summary}" />
+            </aura:set>
+        </aura:if>
+    </span>
+    <p>
+        <span style="color:rgb(194, 57, 52);">*</span>
+        <lightning:formattedRichText value="{!$Label.c.GC_OCA_Required_Fields}" />
+        <br />
+        <br />
+    </p>
+
+    <aura:if isTrue="{!equals(v.formSettings.Display_Model__c,true)}">
+
+        <aura:if isTrue="{!not(v.isCatCard)}">
+            <div class="sub-body">
+                <lightning:select name="Family" label="{!$Label.c.GC_OCA_Model_Family_Label}" aura:id="ocaRegistration"
+                    required="{!v.formSettings.Family_Required__c}" value="{!v.SelectedFamily}"
+                    onchange="{!c.populateModel}">
+                    <option
+                        text="{!if(v.formSettings.Family_Required__c, '* ', '') + $Label.c.GC_OCA_Model_Family_Label}"
+                        value="" disabled="true" selected="{!v.familyDefault}" />
+                    <aura:iteration items="{!v.FamilyList}" var="family">
+                        <option text="{!family.productFamilyLabel}" value="{!family.Product_Family__c}"></option>
+                    </aura:iteration>
+                </lightning:select>
+
+                <aura:if isTrue="{!equals(v.formSettings.Display_Model__c,true)}">
+                    <lightning:select name="Model_Required__c" label="{!$Label.c.GC_OCA_Field_Label_Equipment_Model}"
+                        disabled="{!!v.isModelList}" onchange="{!c.checkComplete}" aura:id="ocaRegistration"
+                        required="{!v.formSettings.Model_Required__c}" value="{!v.SelectedModel}"  variant="">
+                        <option
+                            text="{!if(v.formSettings.Model_Required__c, '* ', '') + $Label.c.GC_OCA_Field_Label_Equipment_Model}"
+                            value="" disabled="disabled"  />
+                        <aura:iteration items="{!v.ModelList}" var="model">
+                            <option text="{!model.Name}" value="{!model.Id}" selected="{!model.Id == v.SelectedModel}">
+                            </option>
+                        </aura:iteration>
+                    </lightning:select>
+                    <!--<lightning:input
+                            required="{!v.formSettings.Model_Required__c}"
+                            aura:id="ocaRegistration"
+                            name="Model_Required__c"
+                            label="{!$Label.c.GC_OCA_Field_Label_Equipment_Model}"
+                            value="{!v.ocaRegistration.Equipment_Model__c}" onchange="{!c.checkComplete}"/>-->
+                </aura:if>
+                <lightning:select name="Price" label="{!$Label.c.GC_OCA_Model_Price_Label}" aura:id="ocaRegistration"
+                    required="{!v.formSettings.Price_Required__c}" value="{!v.Price}" onchange="{!c.checkComplete}"
+                    variant="">
+                    <aura:iteration items="{!v.PriceRange}" var="price">
+                        <option value="{!price}">
+                            <lightning:formattedNumber value="{!price}" style="currency" />
+                        </option>
+                    </aura:iteration>
+                </lightning:select>
+
+                <aura:if isTrue="{!equals(v.formSettings.Display_Used_New__c, true)}">
+                    <div id="UsedInput" aura:id="UsedInput" class="slds-form-element">
+                        <aura:if isTrue="{!v.formSettings.New_Used_Required__c}">
+                            <label class="slds-form-element__label">
+                                <span style="color:rgb(194, 57, 52)">*</span>
+                                {!$Label.c.GC_OCA_New_or_Used}
+                            </label>
+                        </aura:if>
+                        <lightning:radioGroup name="Used" aura:id="ocaRegistration" id="v.Used" variant="label-hidden"
+                            class="hide-standard-label" label="{!$Label.c.GC_OCA_New_or_Used}"
+                            options="{! v.UsedOptions }" value="{! v.UsedOption }" onchange="{!c.checkComplete}"
+                            required="{!v.formSettings.New_Used_Required__c}" />
+                    </div>
+                </aura:if>
+
+                <aura:if isTrue="{!equals(v.formSettings.Display_Machine_Operator__c, true)}">
+                    <!--<label class="slds-form-element__label">
+                        <aura:if isTrue="{!v.formSettings.Machine_Operator_Required__c}">
+                        <span style="color:red">*</span>
+                        </aura:if>{!$Label.c.GC_OCA_Field_Label_POW}                        
+                    </label>-->
+                    <lightning:radioGroup name="machineOpOne" aura:id="ocaRegistration" id="v.machineOpOne"
+                        label="{!$Label.c.GC_OCA_Field_Lable_Machine_Operator}"
+                        options="{! v.MachineOperatorOptionsOne }" value="{! v.MachineOperatorOne }"
+                        onchange="{!c.checkComplete}" class="slds-m-bottom_none"
+                        required="{!v.formSettings.Machine_Operator_Required__c}" />
+                </aura:if>
+
+                <aura:if isTrue="{!equals(v.displayMechTwo, true)}">
+                    <lightning:radioGroup name="machineOpTwo" aura:id="ocaRegistration" id="v.machineOpTwo"
+                        label="{!$Label.c.GC_OCA_Field_Lable_Machine_Operator}" variant="label-hidden"
+                        class="slds-m-top_none slds-m-left_large" options="{! v.MachineOperatorOptionsTwo }"
+                        value="{! v.MachineOperatorTwo }" onchange="{!c.checkComplete}"
+                        required="{!v.formSettings.Machine_Operator_Required__c}" />
+                </aura:if>
+                <!--  <lightning:select name="Model" label="{!$Label.c.GC_OCA_Model_Number_Label}" disabled="{!!v.isModelList}"
+                                    required="true" value="{!v.SelectedModel}" onchange="{!c.checkComplete}">
+                    <option text="{!$Label.c.GC_OCA_None}" value = ""/>
+                    <aura:iteration items="{!v.ModelList}" var="model">
+                        <option text="{!model.Name}" value="{!model.Id}"></option>
+                        </aura:iteration>
+                </lightning:select> -->
+
+
+                <!--<lightning:input type="number" required	="true" formatter="currency" name="Price"  label="{!$Label.c.GC_OCA_Model_Price_Label}" onchange="{!c.checkComplete}" value = "{!v.Price}"/>-->
+
+            </div>
+        </aura:if> <!-- CatCard false Ends here-->
+    </aura:if>
+
+    <aura:if isTrue="{!v.isCatCard}">
+
+        <div class="slds-grid slds-wrap">
+
+            <section
+                class="slds-col slds-container_small slds-container_medium slds-container_large slds-container_x-large payment_block slds-m-bottom_small">
+                <lightning:radioGroup name="creditlimit" label="{!$Label.c.GC_OCA_Model_requestingcreditlimitof}"
+                    options="{! v.creditLimitOptions }" value="{!v.creditLimitSelected}" type="radio"
+                    aura:id="creditLimit" required="true" onchange="{!c.handleCreditChangeValue}"
+                    onclick="{!c.handleCreditChangClick}" />
+                   
+               <aura:if isTrue="{!v.creditLimitSelected == 'Other'}">
+                
+                <aura:if isTrue="{!v.isMXLocale == false}">  
+                     <lightning:helptext class="slds-float_left payment-info-other_input other-amount slds-m-top_small"
+                                        content="{!$Label.c.GC_OCA_CA_OnOtherRadioButton}" />
+                </aura:if>   
+                                <!-- US: 45809 updated class and min value-->
+                        <lightning:input aura:id="otherCreditAmtInp" value="{!v.otherCreditAmt}" required="true" min="{!v.minCreditLimitAmt}"
+                            message-when-range-underflow="{!$Label.c.GC_OCA_Model_otherCreditAmpInfo}" variant="label-hidden"
+                            type="number" formatter="currency" onchange="{!c.handleCreditChangeValue}"
+                            class="{!v.isMXLocale ? v.mxClassCreditField :  v.defaultClassCreditField }"/>  
+                </aura:if>
+            </section>
+            
+        </div>
+        
+        <br/>
+        <!-- Commented by Anup for US-22190 : US Cat Card OCA - Remove the California Asterisk text on the Financing page -->
+        <!--Added by harshdeep/Ankita for CA Final_Disclosure_Note-->
+        <!-- <aura:if isTrue="{!v.finalClosureLabel}">
+            <div class="slds-grid slds-wrap" style="margin-bottom:6px;">
+                <lightning:formattedRichText value="{!$Label.c.GC_OCA_Final_Disclosure_Note}" />
+                &nbsp;
+            </div>
+        </aura:if> -->
+
+
+
+        <!--  <fieldset class="slds-form-element">
+            <legend class="slds-form-element__legend slds-form-element__label">
+                <abbr title="required" class="slds-required">*</abbr>
+               {!$Label.c.GC_OCA_Model_Billing_Preference}
+            </legend>
+            <div class="slds-form-element__control">
+                <span class="slds-radio">
+                    <input type="radio" id="sb" name="billpref" value="{!v.statementBillingValue}"
+                        checked="{!v.ocaRegistration.Billing_Preference__c == v.statementBillingValue}"
+                        aura:id="statementbill" onchange="{!c.checkComplete}" />
+                    <label class="slds-radio__label" for="sb">
+                        <span class="slds-radio_faux"></span>
+                        <span class="slds-form-element__label">
+                             {!$Label.c.GC_OCA_Model_StatementBilling}  
+                            <lightning:formattedRichText value="{!$Label.c.GC_OCA_Model_StatementBilling2}"/>
+                            <lightning:helptext content="{!$Label.c.GC_OCA_Model_StatementBillingContent}" />
+                        </span>
+
+                    </label>
+                </span>
+                <span class="slds-radio">
+                    <input type="radio" id="ib" name="billpref" value="{!v.invoiceBillingValue}"
+                        aura:id="billingPreference1" onchange="{!c.checkComplete}"
+                        checked="{!v.ocaRegistration.Billing_Preference__c == v.invoiceBillingValue}" />
+                    <label class="slds-radio__label" for="ib">
+                        <span class="slds-radio_faux"></span>
+                        <span class="slds-form-element__label">
+                            {!$Label.c.GC_OCA_Model_InvoiceBilling}
+                            <lightning:helptext content="{!$Label.c.GC_OCA_Model_InvoiceBillingContent}"
+                                style="padding:0;" />
+                        </span>
+
+                    </label>
+                </span>
+            </div>
+        </fieldset>-->
+
+        <!-- <div class="slds-grid slds-wrap">
+            <section
+                class="slds-col slds-container_small slds-container_medium slds-container_large slds-container_x-large payment_block slds-m-bottom_small">
+                <lightning:radioGroup name="Reason for Cat Card" label="{!$Label.c.GC_OCA_Reason_for_Cat_Card}"
+                    options="{!v.ReasonforCatCardOptions}" value="{!v.ReasonforCatCardOptions}" type="radio"
+                    aura:id="ReasonforCatCard" required="true" onchange=" " onclick=""  /> 
+            </section>
+        </div> -->
+        <!-- <div class="form-group">
+            <lightning:select aura:id="industryPicklist" value="{!v.ocaRegistration.Reason_for_Cat_Card__c}" onchange="{!c.handleOnChange}" name="Reason For Cat Card" label="{!$Label.c.GC_OCA_Reason_for_Cat_Card}" required="true">
+                <option value="">None</option>
+                <aura:iteration items="{!v.fieldMap}" var="i" indexVar="key">
+                    <option text="{!i.value}" value="{!i.key}" selected="{!i.key==v.ocaRegistration.Reason_for_Cat_Card__c}" />
+                </aura:iteration>
+            </lightning:select>
+        </div> -->
+        <!-- <lightning:input value="{!v.ocaRegistration.Reason_for_Cat_Card__c}" variant="label-hidden"
+        name="Model_Required__c" placeholder="{!$Label.c.GC_OCA_reasonforcatcard}" aura:id="additionaluser"
+        label="{!$Label.c.GC_OCA_reasonforcatcard}" onchange="{!c.handleChange}" /> -->
+        <div class="form-group">
+            <lightning:select aura:id="reasoncc" value="{!v.catCardReason}"
+                onchange="{!c.handlereasonforcatcardOnChange}" name="Reason_for_Cat_Card"
+                label="{!$Label.c.GC_OCA_Reason_for_Cat_Card}" required="true" variant="label-hidden">
+                <!--<option value="" disabled="{!equals(v.ocaRegistration.Reason_for_Cat_Card__c, null)}" selected="{v.ocaRegistration.Reason_for_Cat_Card__c}"></option>-->
+                <option text="{!('*'+$Label.c.GC_OCA_Reason_for_Cat_Card)}" value="" disabled="true"
+                    selected="{!v.reasonFieldDefault}"></option>
+                <aura:iteration items="{!v.reasonforcatcardoptions}" var="i">
+                    <option text="{!i.label}" value="{!i.value}"
+                        selected="{!i.value == v.ocaRegistration.Reason_for_Cat_Card__c}" />
+                </aura:iteration>
+            </lightning:select>
+        </div>
+         
+        <aura:if isTrue="{!and(v.countrySettings.Display_File_Upload__c == true, v.ocaRegistration.Credit_Amount__c > 75000) }">
+            <aura:if isTrue="{!v.isMXLocale == false}">  
+            <aura:if isTrue="{!v.ocaRegistration.Credit_Amount__c > 75000}">
+            <span class="sub-summary">
+                <lightning:formattedRichText value="{!$Label.c.GC_OCA_Model_Financial_Statement_Info}" />
+            </span>
+        </aura:if>
+
+			<c:gc_oca_gbl_fileupload fileUploadLabel="" section="OCA Fin Doc" recordId="{!v.ocaRegistration.Id}"/>
+            <br/> 
+            </aura:if>
+		</aura:if>
+
+        <!--Added for specific to MX to display File upload Verbiage-->
+        <aura:if isTrue="{!and(v.countrySettings.Display_File_Upload__c == true,v.isMXLocale == true)}">   
+            <h3 class="sub-section">
+                {!$Label.c.GC_OCA_DocumentUpload} 
+            </h3>
+            <span class="sub-summary">
+                <lightning:formattedRichText value="{!$Label.c.GC_OCA_Model_Financial_Statement_Info}" />
+            </span> 
+            <ol style="list-style-type: decimal; padding-left: 19px;">
+                &nbsp;
+                <aura:if isTrue="{!v.isCompany == true}">                                          
+                <li>{!$Label.c.GC_OCA_Model_DocVerbiage_1}
+                    <div class="tooltips">
+                        <div class="help-icon">
+                            <lightning:icon iconName="utility:info" size="xx-small" variant="base"/>
+                        </div>
+                        <span class="tooltiptext">{!$Label.c.GC_OCA_Model_DocHelpText_1}</span>
+                    </div>
+                 </li>
+                 <aura:set attribute="else">
+                    <li>{!$Label.c.GC_OCA_Model_DocVerbiage_7}
+                        <div class="tooltips">
+                            <div class="help-icon">
+                                <lightning:icon iconName="utility:info" size="xx-small" variant="base"/>
+                            </div>
+                            <span class="tooltiptext">{!$Label.c.GC_OCA_Model_DocHelpText_7}</span>
+                        </div>
+                     </li> 
+                    </aura:set>
+                    </aura:if>
+                    <aura:if isTrue="{!v.isCompany == true}"> 
+                 <li>
+                    <lightning:formattedRichText value="{!$Label.c.GC_OCA_Model_DocVerbiage_2}"/>
+                    <div class="tooltips">
+                        <div class="help-icon">
+                            <lightning:icon iconName="utility:info" size="xx-small" variant="base"/>
+                        </div>
+                        <span class="tooltiptext">{!$Label.c.GC_OCA_Model_DocHelpText_2}</span>
+                    </div>
+                 </li>      
+                 <li>{!$Label.c.GC_OCA_Model_DocVerbiage_3}
+                    <div class="tooltips">
+                        <div class="help-icon">
+                            <lightning:icon iconName="utility:info"  size="xx-small" variant="base"/>
+                        </div>
+                        <span class="tooltiptext">{!$Label.c.GC_OCA_Model_DocHelpText_3}</span>
+                    </div>
+                    </li>
+                    </aura:if>
+                    <aura:if isTrue="{!v.isCompany == true}"> 
+                    <li>
+                        <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+                            <lightning:formattedRichText value="{!$Label.c.GC_OCA_Model_DocVerbiage_4}"/>                   
+                        <aura:set attribute="else">
+                            <lightning:formattedRichText value="{!$Label.c.GC_OCA_Model_DocVerbiage_4_1}"/>        
+                        </aura:set>
+                        </aura:if>      
+                        <div class="tooltips">
+                            <div class="help-icon">
+                                <lightning:icon iconName="utility:info"  size="xx-small" variant="base"/>
+                            </div>
+                            <span class="tooltiptext">{!$Label.c.GC_OCA_Model_DocHelpText_4}</span>
+                        </div>
+                        </li>
+                        <!--Added specific to MX-->
+                        <aura:set attribute="else">
+                            <li>{!$Label.c.GC_OCA_Model_DocVerbiage_8}
+                                <div class="tooltips">
+                                    <div class="help-icon">
+                                        <lightning:icon iconName="utility:info"  size="xx-small" variant="base"/>
+                                    </div>
+                                    <span class="tooltiptext">{!$Label.c.GC_OCA_Model_DocHelpText_8}</span>
+                                </div>
+                                </li>
+                            </aura:set>
+                        </aura:if>
+                        <li>{!$Label.c.GC_OCA_Model_DocVerbiage_5}
+                            <div class="tooltips">
+                                <div class="help-icon">
+                                    <lightning:icon iconName="utility:info"  size="xx-small" variant="base"/>
+                                </div>
+                                <span class="tooltiptext">{!$Label.c.GC_OCA_Model_DocHelpText_5}</span>
+                            </div>
+                        </li>
+                        <aura:if isTrue="{!v.isCompany == true}">  
+                        <!-- <aura:if isTrue="{!OR(equals(v.isCompany,true),equals(v.isIndividualWithBusiness,true))}">  -->
+                        <li>{!$Label.c.GC_OCA_Model_DocVerbiage_6}
+                            <div class="tooltips">
+                                <div class="help-icon">
+                                    <lightning:icon iconName="utility:info"  size="xx-small" variant="base"/>
+                                </div>
+                                <span class="tooltiptext">{!$Label.c.GC_OCA_Model_DocHelpText_6}</span>
+                            </div>
+                        </li>
+                        <aura:set attribute="else">
+                            <aura:if isTrue="{!v.isIndividual == true}">   
+                            <li>{!$Label.c.GC_OCA_Model_DocVerbiage_9}
+                                <div class="tooltips">
+                                    <div class="help-icon">
+                                        <lightning:icon iconName="utility:info"  size="xx-small" variant="base"/>
+                                    </div>
+                                    <span class="tooltiptext">{!$Label.c.GC_OCA_Model_DocHelpText_9}</span>
+                                </div>
+                            </li>
+                            </aura:if>
+                            </aura:set>
+                            </aura:if> 
+                            <aura:if isTrue="{!v.isIndividualWithBusiness == true}">   
+                                <li>{!$Label.c.GC_OCA_Model_DocVerbiage_6}
+                                    <div class="tooltips">
+                                        <div class="help-icon">
+                                            <lightning:icon iconName="utility:info"  size="xx-small" variant="base"/>
+                                        </div>
+                                        <span class="tooltiptext">{!$Label.c.GC_OCA_Model_DocHelpText_10}</span>
+                                    </div>
+                                </li>
+                                </aura:if>  
+              </ol>
+			<c:gc_oca_gbl_fileupload fileUploadLabel="" section="OCA Fin Doc" recordId="{!v.ocaRegistration.Id}"/>
+            <br/> 
+		</aura:if>
+
+        <!--Added new field to UI only for MX by Harshdeep-->
+      <!--  <aura:if isTrue="{!v.isMXLocale == true}">
+        <lightning:input aura:id="rentalrebuildrepair"
+                         name="Rental_Rebuild_Repair_Price__c"  min="0" type="number" formatter="currency"  
+                         label="{!$Label.c.GC_OCA_Rental_Rebuild}"
+                         variant="label-hidden"
+                         placeholder="{!$Label.c.GC_OCA_Rental_Rebuild}"
+                         value="{!v.rentalRebuildRepair}"
+                         onchange="{!c.handleChangeRentalRebuildRepair}"/>
+        </aura:if>-->
+        
+       <aura:if isTrue="{!v.isMXLocale == false}">
+            
+            <div id="catCardPromo1" aura:id="catCardPromo1" class="slds-form-element">
+					<label id="catCardPromoLabel" class="{!v.hideCatCardPromoLabel + ' slds-form-element__label'}">
+						 {!$Label.c.GC_OCA_Model_Cat_Card_Promo_Code}	
+							
+					</label>
+					<lightning:helptext content="{!$Label.c.GC_Cat_Card_PromoHelpText}" iconName="utility:info" class="{!v.hideCatCardPromoLabel + ' slds-form-element__label' + ' '}" />
+                   
+            <lightning:input value="{!v.ocaRegistration.Cat_Card_Promo_Code__c}" 
+                             
+                             variant="label-hidden"
+                             name="Cat_Card_Promo" placeholder="{!$Label.c.GC_OCA_Model_Cat_Card_Promo_Code}"
+                             aura:id="catCardPromo" 
+                             onchange="{!c.handleChange}" 
+                             
+                             />  
+            </div>
+            
+        </aura:if>
+        
+        <lightning:input value="{!v.ocaRegistration.Additional_Authorized_User_Name__c}" variant="label-hidden"
+            name="Model_Required__c" placeholder="{!$Label.c.GC_OCA_Model_Additional_Auth_User_Name}"
+            aura:id="additionaluser" label="{!$Label.c.GC_OCA_Model_Additional_Auth_User_Name}"
+            onchange="{!c.handleChange}" />
+            <!--h2 class="slds-text-heading_small" style="text-align: ~center~">
+                {!$Label.c.GC_OCA_alreadyContactedCatDealer}
+            </h2-->
+
+            <!--Added new field to UI only for Mexico by Harshdeep-->
+        <aura:if isTrue="{!v.isMXLocale == true}">
+
+            <div class="form-group">
+                    <lightning:select aura:id="needMoreAU" value="{!v.needMoreAU}"
+                        onchange="{!c.handleChangeNeedMoreAU}" name="More_Authorized_User"
+                        label="{!$Label.c.GC_OCA_Need_More_Authorized_User}" 
+                        variant="label-hidden">
+                        <option text="{!$Label.c.GC_OCA_Need_More_Authorized_User}" value="" disabled="true" selected="true"></option>
+                        <option value="Yes" >{!$Label.c.GC_OCA_YES}</option> 
+                        <option value="No" >{!$Label.c.GC_OCA_NO}</option> 
+                    </lightning:select>
+            </div>
+              
+            <aura:if isTrue="{!(v.needMoreAU == 'Yes')}">
+            <lightning:input value="{!v.ocaRegistration.Additional_Authorized_User_Name_2__c}" variant="label-hidden"
+                placeholder="{!$Label.c.GC_OCA_Additional_Authorized_User_Name2}"
+                aura:id="additionaluser2" label="{!$Label.c.GC_OCA_Additional_Authorized_User_Name2}"
+                onchange="{!c.handleChangeAddUser2}" />
+            </aura:if>
+        </aura:if>
+        
+        <div class="form-group">
+            <lightning:select aura:id="catDealerContact" value="{!v.contactDealerValue}"
+                onchange="{!c.contactDealer}" name="Contact_Cat_Dealer"
+                label="{!$Label.c.GC_OCA_alreadyContactedCatDealer}" required="true" variant="label-hidden">
+                <option text="{!('*'+$Label.c.GC_OCA_alreadyContactedCatDealer)}" value="" disabled="true"
+                    selected="true"></option>
+                <!-- <option value="yes" >Yes</option>
+        		<option value="no" >No</option> -->
+                <option value="yes" >{!$Label.c.GC_OCA_YES}</option> 
+                <option value="no" >{!$Label.c.GC_OCA_NO}</option> 
+            </lightning:select>
+        </div>
+        
+            <!--div class="slds-grid slds-wrap">
+                <div class="slds-size_1-of-1 ~slds-text-align_center~">
+                    <lightning:button label="{!$Label.c.GP_Yes}" aura:id="yes_dealerContacted" onclick="{!c.contactDealer}"
+                        variant="{!v.contactedDealer == '2'? 'brand': 'neutral'}"
+                        class="slds-m-top_medium slds-button_dual-stateful " />
+                    <lightning:button label="{!$Label.c.GP_No}" aura:id="no_dealerContacted" onclick="{!c.contactDealer}"
+                        variant="{!(v.contactedDealer == '1' || v.contactedDealer == '3')? 
+                                               'brand': 'neutral'}" class="slds-m-top_medium " />
+    
+                </div>
+    
+            </div-->
+            
+            <aura:if isTrue="{!v.contactedDealer == '1' || v.contactedDealer == '3'}">
+            <div class="slds-grid slds-wrap ">
+                <div class="slds-col slds-size_1-of-1">
+                    <h2 class="slds-text-heading_small" style="text-align: left">
+                        {!$Label.c.GC_OCA_Find_Dealer}
+                    </h2>
+                </div>
+                <!--<div class="slds-col slds-grid">-->
+                <aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+                    <div class="slds-col slds-grid slds-grid_align-center">
+                        <div class="slds-col slds-size_3-of-4">
+                            <lightning:input type="search"
+                                placeholder="{!$Label.c.GC_OCA_Dealer_Postal_Search_PlaceHolder}" variant="label-hidden"
+                                onchange="{!c.itemsChange}" isLoading="{!v.isSearching}" aura:id="inputPostalCode"
+                                value="{!v.postalCode}" class=" slds-m-top_medium slds-p-right_none" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-4 slds-text-align_right">
+                            <lightning:button label="{!$Label.c.GP_Search}" aura:id="searchDealer"
+                                disabled="{!v.isSearching}" onclick="{!c.findDealer}"
+                                class="slds-button_short slds-m-top_medium slds-m-bottom_small" />
+
+                        </div>
+                    </div>
+                </aura:if>
+                <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+                    <div class="slds-col slds-grid slds-grid_align-center">
+                        <div class="slds-col slds-size_3-of-4">
+                            <lightning:input type="search"
+                                placeholder="{!$Label.c.GC_OCA_Dealer_Postal_Search_PlaceHolder}" variant="label-hidden"
+                                onchange="{!c.itemsChange}" isLoading="{!v.isSearching}" aura:id="inputPostalCode"
+                                value="{!v.postalCode}" class=" slds-m-top_medium  slds-p-right_small" />
+                        </div>
+                        <div class="slds-col slds-size_1-of-4 slds-align_absolute-center">
+                            <lightning:button label="{!$Label.c.GP_Search}" aura:id="searchDealer"
+                                disabled="{!v.isSearching}" onclick="{!c.findDealer}"
+                                class="slds-m-top_medium slds-m-bottom_small" />
+
+                        </div>
+                    </div>
+                </aura:if>
+                <!--<aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+                    <div class="slds-col slds-size_1-of-1"> 
+                        <lightning:input type="search"  placeholder="{!$Label.c.GC_OCA_Dealer_Postal_Search_PlaceHolder}" variant="label-hidden" onchange="{!c.itemsChange}" isLoading="{!v.isSearching}" aura:id="inputPostalCode" value="{!v.postalCode}" class=""/>
+                    </div>            
+                    <div class="slds-col slds-grid slds-grid_align-center">
+                        <div class="slds-col">
+                            <lightning:button label="{!$Label.c.GP_Search}" aura:id="searchDealer" disabled="{!v.isSearching}" onclick="{!c.findDealer}" class="slds-m-bottom_small"/>
+                        </div>
+                    </div>
+                </aura:if>-->
+                <!--</div>-->
+            </div>
+            <aura:if isTrue="{!v.locatedDealer}">
+                <div class=" slds-grid slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1-of-1">
+                        <h2 class="slds-text-heading_small" style="text-align: left">
+                            {!$Label.c.GC_OCA_Preliminary_Questions_Select_Dealer}
+                            <br />
+                        </h2>
+                    </div>
+                </div>
+                <aura:iteration items="{!v.dealerAccountList}" var="item">
+                    <div class=" slds-grid  slds-m-bottom_medium">
+                        <!--<div class="slds-col slds-size_2-of-4 slds-m-bottom_medium" >-->
+
+                        <div
+                            class="slds-col slds-size_1-of-10 slds-align_absolute-center slds-m-right_small slds-m-left_none">
+                            <aura:if isTrue="{!v.selectedDealerAddressForButton == item.dealerAddress}">
+                                <lightning:button name="{!item.dealerAddress}" class='slds-button_Round_Selected'
+                                    value="{!item.dealer.Id}" onclick="{!c.selectAsDealer}">
+                                </lightning:button>
+                                <aura:set attribute="else">
+                                    <lightning:button name="{!item.dealerAddress}" class='slds-button_Round'
+                                        value="{!item.dealer.Id}" onclick="{!c.selectAsDealer}">
+                                    </lightning:button>
+                                </aura:set>
+                            </aura:if>
+                        </div>
+                        <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+                            <div class="slds-col slds-size_8-of-10 slds-m-left_none slds-align_left stretch">
+                                <!--<lightning:button variant="basic" name="{!item.dealerAddress}" value="{!item.dealer.Id}"
+                                                            onclick="{!c.selectAsDealer}" >-->
+                                <aura:if isTrue="{!v.selectedDealerAddressForButton == item.dealerAddress}">
+                                    <article class="slds-card slds-card_selected ">
+
+                                        <div class="slds-card__body slds-card__body_inner slds-align_left">
+                                            <h2 class="slds-text-heading_small slds-text-align_left">
+                                                {!item.dealer.Name}
+                                            </h2>
+                                            <br />
+                                            <aura:if
+                                                isTrue="{!and(item.dealerAddress, item.dealerCity, item.dealerState, item.dealerPostal)}">
+                                                <div class="slds-text-align_left">
+                                                    {!item.dealerAddress} <br />
+                                                    {!item.dealerCity}, {!item.dealerState}
+                                                    &nbsp;{!item.dealerPostal}&nbsp;{!item.dealerCountry} <br />
+                                                    <lightning:formattedPhone value="{!item.phone}" /><br />
+                                                    {!item.distance}&nbsp;{!item.unit}
+                                                </div>
+                                            </aura:if>
+                                        </div>
+                                        <footer class="slds-card__footer"></footer>
+                                    </article>
+                                    <aura:set attribute="else">
+                                        <article class="slds-card">
+
+                                            <div class="slds-card__body slds-card__body_inner">
+                                                <h2 class="slds-text-heading_small slds-text-align_left"
+                                                    style="text-align: left">
+                                                    {!item.dealer.Name}
+                                                </h2>
+                                                <br />
+                                                <aura:if
+                                                    isTrue="{!and(item.dealerAddress, item.dealerCity, item.dealerState, item.dealerPostal)}">
+                                                    <div class="slds-text-align_left">
+                                                        {!item.dealerAddress} <br />
+                                                        {!item.dealerCity}, {!item.dealerState}
+                                                        &nbsp;{!item.dealerPostal}&nbsp;{!item.dealerCountry} <br />
+                                                        <lightning:formattedPhone value="{!item.phone}" /><br />
+                                                        {!item.distance}&nbsp;{!item.unit}
+                                                    </div>
+                                                </aura:if>
+                                            </div>
+                                            <footer class="slds-card__footer"></footer>
+                                        </article>
+                                    </aura:set>
+                                </aura:if>
+                            </div>
+                        </aura:if>
+                        <aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+                            <div class="slds-col mobile_card slds-m-left_none slds-align_left ">
+                                <!--<lightning:button variant="basic" name="{!item.dealerAddress}" value="{!item.dealer.Id}"
+                                                            onclick="{!c.selectAsDealer}" >-->
+                                <aura:if isTrue="{!v.selectedDealerAddressForButton == item.dealerAddress}">
+                                    <article class="slds-card slds-card_selected ">
+
+                                        <div class="slds-card__body slds-card__body_inner slds-align_left">
+                                            <h2 class="slds-text-heading_small slds-text-align_left">
+                                                {!item.dealer.Name}
+                                            </h2>
+                                            <br />
+                                            <aura:if
+                                                isTrue="{!and(item.dealerAddress, item.dealerCity, item.dealerState, item.dealerPostal)}">
+                                                <div class="slds-text-align_left">
+                                                    {!item.dealerAddress} <br />
+                                                    {!item.dealerCity}, {!item.dealerState}
+                                                    &nbsp;{!item.dealerPostal}&nbsp;{!item.dealerCountry} <br />
+                                                    <lightning:formattedPhone value="{!item.phone}" /><br />
+                                                    {!item.distance}&nbsp;{!item.unit}
+                                                </div>
+                                            </aura:if>
+                                        </div>
+                                        <footer class="slds-card__footer"></footer>
+                                    </article>
+                                    <aura:set attribute="else">
+                                        <article class="slds-card">
+
+                                            <div class="slds-card__body slds-card__body_inner">
+                                                <h2 class="slds-text-heading_small slds-text-align_left"
+                                                    style="text-align: left">
+                                                    {!item.dealer.Name}
+                                                </h2>
+                                                <br />
+                                                <aura:if
+                                                    isTrue="{!and(item.dealerAddress, item.dealerCity, item.dealerState, item.dealerPostal)}">
+                                                    <div class="slds-text-align_left">
+                                                        {!item.dealerAddress} <br />
+                                                        {!item.dealerCity}, {!item.dealerState}
+                                                        &nbsp;{!item.dealerPostal}&nbsp;{!item.dealerCountry} <br />
+                                                        <lightning:formattedPhone value="{!item.phone}" /><br />
+                                                        {!item.distance}&nbsp;{!item.unit}
+                                                    </div>
+                                                </aura:if>
+                                            </div>
+                                            <footer class="slds-card__footer"></footer>
+                                        </article>
+                                    </aura:set>
+                                </aura:if>
+                            </div>
+                        </aura:if>
+
+                        <!--</lightning:button>-->
+
+                        <!--</div>-->
+
+                    </div>
+                </aura:iteration>
+                <!--<div class="slds-grid slds-wrap ">    
+                    <div class="slds-col slds-size_1-of-1 slds-text-align_center" >                    	
+                        <lightning:button label="{!$Label.c.GC_OCA_Select_as_my_dealer}" aura:id="set_Dealer"
+                                          onclick="{!c.setDealer}" 
+                                          variant="{!and(v.displayJointApp==true, v.contactedDealer != '3') ? 
+                                                   'brand': 'neutral'}"
+                                          class="slds-m-bottom_medium slds-button-long"/>
+                        
+                        <lightning:button label="{!$Label.c.GC_OCA_Select_Alternate_Dealer}" aura:id = "both"
+                                          onclick="{!c.contactDealer}" 
+                                          variant="{!v.contactedDealer == '3' ? 'brand': 'neutral'}"
+                                          class="slds-m-bottom_medium slds-button-long"/>
+                    </div>
+                </div> -->
+            </aura:if>
+
+        </aura:if>
+        <aura:if isTrue="{!v.contactedDealer == '3'}">
+            <hr />
+        </aura:if>
+        <aura:if isTrue="{!v.contactedDealer == '2' || v.contactedDealer == '3'}">
+            <aura:if isTrue="{!v.contactedDealer == '2'}">
+               
+                <h2 class="slds-text-heading_small" style="text-align: left">
+                    {!$Label.c.GC_OCA_SelectCatDealer}
+                </h2>
+            </aura:if>
+            <aura:if isTrue="{!v.contactedDealer == '3'}">
+                <h2 class="slds-text-heading_small" style="text-align: left">
+                    {!$Label.c.GC_OCA_Select_Alt_Dealer}
+                </h2>
+            </aura:if>
+            <div>
+                <lightning:input type="Search" class="slds-m-bottom_none" aura:id="query-box" id="query-box"
+                    name="inputDealer" value="{!v.searchString}" variant="label-hidden"
+                    placeholder="{!$Label.c.GC_OCA_Dealer_Name_Search_PlaceHolder}" onchange="{!c.searchDealer}" />
+                <aura:if isTrue="{!and(not(empty(v.searchString)), v.searchDealerResult)}">
+                    <div id="listbox-suggestions" aura:id="query-suggest-box"
+                        class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid slds-hide" role="option">
+                        <ul aura:id="query-suggest-list" class="slds-listbox slds-listbox_vertical" role="presentation">
+                            <aura:iteration items="{!v.searchDealerAccountsList}" var="sugg" indexVar="index">
+                                <li aura:id="query-suggest-item" role="presentation" class="slds-listbox__item">
+                                    <div aura:id="query-suggestions" id="{!sugg.Id}" data-record="{!sugg.Name}"
+                                        class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small"
+                                        role="option" value="{!sugg}" data-billingcity="{!sugg.BillingCity}" data-billingstate="{!sugg.BillingState}" 
+                                         data-billingstreet="{!sugg.BillingStreet}" data-billingpostalcode="{!sugg.BillingPostalCode}" 
+                                         data-dealermainphone="{!sugg.Dealer_Main_Phone__c}" data-dealeremail="{!sugg.Dealer_Email__c}" 
+                                         onclick="{!c.handlesuggestionClick}">
+                                        <span class="slds-media__body">
+                                            <span
+                                                class="slds-listbox__option-text slds-listbox__option-text_entity">{!sugg.Name}</span>
+                                            <aura:if isTrue="{!sugg.BillingCity}">
+                                                <span
+                                                    class="slds-listbox__option-meta slds-listbox__option-meta_entity">{!sugg.BillingCity},
+                                                    {!sugg.BillingState}</span>
+                                            </aura:if>
+                                        </span>
+                                    </div>
+                                </li>
+                            </aura:iteration>
+                        </ul>
+                    </div>
+                </aura:if>
+            </div>
+            <aura:if isTrue="{!v.isMXLocale == false}">
+            <aura:if isTrue="{! and(v.isDisplaySalesPerson == true , v.contactedDealer != '3') }">
+                <!--<h2 class="slds-text-heading_small slds-m-top_medium" style = "text-align: left">
+                    {!$Label.c.GC_OCA_Dealer_Salesperson_s_Name}
+                </h2>-->
+                <lightning:input class="slds-m-top_small" type="text" aura:id="dealerSalesPerson" variant="label-hidden"
+                    ariaLabel="{!$Label.c.GC_OCA_Dealer_Salesperson_s_Name}"
+                    label="{!$Label.c.GC_OCA_Dealer_Salesperson_s_Name}"
+                    placeholder="{!$Label.c.GC_OCA_Dealer_Salesperson_s_Name}" onchange="{!c.itemsChange}"
+                    name="salesPerson" value="{!v.ocaRegistration.Dealer_Salesperson__c}" />
+            </aura:if>
+            
+            <aura:if isTrue="{! and(v.isDisplayCustomerNumber == true,v.preliminaryFormSettings.Display_DCN__c == true) }">
+                <!--<h2 class="slds-text-heading_small slds-m-top_medium" style = "text-align: left">
+                    {!$Label.c.GC_OCA_Dealer_Salesperson_s_Name}
+                </h2>-->
+                <lightning:input class="slds-m-top_small" type="text" aura:id="dealerCustomerNumber" variant="label-hidden"
+                    ariaLabel="{!$Label.c.GC_OCA_Dealer_Customer_Number}"
+                    label="{!$Label.c.GC_OCA_Dealer_Customer_Number}"
+                    placeholder="{!$Label.c.GC_OCA_Dealer_Customer_Number}" onchange="{!c.itemsChange}"
+                    name="salesPerson" value="{!v.ocaRegistration.Account__r.DCN__c}" />
+            </aura:if>
+        </aura:if>
+        </aura:if>
+            <aura:if isTrue="{!(v.displayJointApp)}">
+          
+          <!--Added for Canada oca bill 96 / To display Consent tabs based on language-->          
+        
+          <aura:if isTrue="{!v.displayTranslationTab}">   
+              <c:gC_OCA_Consent_Component  aura:id="childLwc" onchildmethod="{!c.handleClick}"/>
+        </aura:if>  
+
+         <!--   <lightning:input type="checkbox" checked="{!v.ocaRegistration.isJointApp__c}"
+                label="{!$Label.c.GC_OCA_IsJointApp}" aura:id="isJointApp" class="slds-m-top_medium" />
+                                   
+                <ul class="slds-list_dotted">
+            	<li> -->
+
+                    <!--Commenting Existing Sharing Dealer checkbox due to hardcode values usage -->
+
+               <!--     <aura:if isTrue="{!$Locale.country == 'US'}">
+						{!$Label.c.GC_OCA_IsJointApp_Part_1_V1}<b>{!$Label.c.GC_OCA_IsJointApp_Part_1_V4}</b>{!format($Label.c.GC_OCA_IsJointApp_Part_1_V2,v.selectedDealerName, v.dealerInfo)}<b>Dealer</b>{!$Label.c.GC_OCA_IsJointApp_Part_1_V3}
+                    	<aura:set attribute="else">
+                            {!$Label.c.GC_OCA_IsJointApp_Part_1_CA_V1}<b>{!$Label.c.GC_OCA_IsJointApp_Part_1_V4}</b>{!$Label.c.GC_OCA_IsJointApp_Part_1_CA_V2}
+                            <lightning:formattedRichText value="{!$Label.c.GC_OCA_IsJointApp_CA_Email}"></lightning:formattedRichText>
+                            {!format($Label.c.GC_OCA_IsJointApp_Part_1_CA_V3,v.selectedDealerName, v.dealerInfo)}<b>{!$Label.c.GC_OCA_IsJointApp_Part_1_CA_V4}</b>{!$Label.c.GC_OCA_IsJointApp_Part_1_CA_V5}
+                        </aura:set>
+                    </aura:if>-->
+
+                <!--Added By harshdeep for dealer checkbox updated text story : 21692 -->
+               <!--  <lightning:formattedRichText value= "{!$Label.c.GC_OCA_IsJoint_App_Part_1}"></lightning:formattedRichText>&nbsp;{!v.selectedDealerName}&nbsp;({!v.dealerInfo})&nbsp;  
+                 <lightning:formattedRichText value ="{!$Label.c.GC_OCA_IsJoint_App_Part_3}"></lightning:formattedRichText>
+               </li>
+                <li>
+                    {!$Label.c.GC_OCA_IsJointApp_Part_2}
+                </li>
+            </ul> -->
+
+            <aura:if isTrue="{!v.isMXLocale == false}">
+        <!--Added By harshdeep for to get dealer sharing translations as per tab / oca bill 96 story -->
+            <aura:if isTrue="{!v.isFrenchTabClicked}">
+        <!--loading spinner start... style=Brand Medium (blue dots)-->
+             <aura:if isTrue="{!v.Spinner}">
+               <div aura:id="spinnerId" class="slds-spinner_container">
+               <div class="slds-spinner--brand  slds-spinner slds-spinner--large slds-is-relative" role="alert">
+               <span class="slds-assistive-text">Loading</span>
+               <div class="slds-spinner__dot-a"></div>
+               <div class="slds-spinner__dot-b"></div>
+              </div>
+        </div>
+     </aura:if>
+  	    <!-- Loading spinner end--> 
+                <lightning:input type="checkbox" checked="{!v.ocaRegistration.isJointApp__c}"
+                label="{!v.frenchTranslation.GC_OCA_IsJointApp}" aura:id="isJointApp" class="slds-m-top_medium" />
+                                   
+                <ul class="slds-list_dotted">
+            	<li>
+                <!--Added By harshdeep for dealer checkbox updated text story : 21692 -->
+                 <lightning:formattedRichText value= "{!v.frenchTranslation.GC_OCA_IsJoint_App_Part_1}"></lightning:formattedRichText>&nbsp;{!v.selectedDealerName}&nbsp;({!v.dealerInfo})&nbsp;  
+                 <lightning:formattedRichText value ="{!v.frenchTranslation.GC_OCA_IsJoint_App_Part_3}"></lightning:formattedRichText>
+               </li>
+                <li>
+                    {!v.frenchTranslation.GC_OCA_IsJointApp_Part_2}
+                </li>
+            </ul> 
+            
+                <aura:set attribute="else">
+
+                <lightning:input type="checkbox" checked="{!v.ocaRegistration.isJointApp__c}"
+                label="{!$Label.c.GC_OCA_IsJointApp}" aura:id="isJointApp" class="slds-m-top_medium" />
+                                   
+                <ul class="slds-list_dotted">
+            	<li>
+               
+                 <lightning:formattedRichText value= "{!$Label.c.GC_OCA_IsJoint_App_Part_1}"></lightning:formattedRichText>&nbsp;{!v.selectedDealerName}&nbsp;({!v.dealerInfo})&nbsp;  
+                 <lightning:formattedRichText value ="{!$Label.c.GC_OCA_IsJoint_App_Part_3}"></lightning:formattedRichText>
+               </li>
+                <li>
+                    {!$Label.c.GC_OCA_IsJointApp_Part_2}
+                </li>
+            </ul> 
+            </aura:set>
+        </aura:if> 
+          
+       </aura:if>
+        </aura:if>
+      
+            <!--~~~~~~~~~~~~~~~~~-->
+        <!--added by ankita for contact reward story-->
+
+        <!-- <lightning:radioGroup aura:id="rewardContact" required="true" type="radio" options="{!v.contactRewardOptions}"
+            label="{!$Label.c.GC_OCA_CatCard_RewardContact}" value="{!v.selectedContactRewardOption}"
+            onchange="{!c.handleRewardContactValue}" /> -->
+    </aura:if>
+
+
+    <aura:if isTrue="{!(v.selectedContactRewardOption == 'No') }">
+
+        <lightning:input value="{!v.ocaRegistration.Rewards_Contact_First_Name__c}" variant="label-hidden"
+            name="Model_Required__c" placeholder="{!('*'+$Label.c.GC_OCA_Rewardscontactfirstname)}"
+            aura:id="rewardsfirstname" label="{!$Label.c.GC_OCA_Rewardscontactfirstname}" required="true"
+            onchange="{!c.handleChange}" />
+
+        <lightning:input value="{!v.ocaRegistration.Rewards_Contact_Last_Name__c}" variant="label-hidden"
+            name="Model_Required__c" placeholder="{!('*'+$Label.c.GC_OCA_Rewardscontactlastname)}"
+            aura:id="rewardslastname" label="{!$Label.c.GC_OCA_Rewardscontactlastname}" required="true"
+            onchange="{!c.handleChange}" />
+
+        <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+        <div class="slds-grid">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-7 slds-large-size_1-of-5 ">
+
+                <lightning:select aura:id="phonecode" label="{!$Label.c.GC_Code}" value="{!v.ocaRegistration.Reward_Contact_Phone_Country_Code__c}">
+                    <option value="{!v.phoneCountry}">{!v.phoneCountry}</option>
+                    <aura:iteration items="{!v.countriesList}" var="ph" indexVar="index">
+                        <option value="{!ph}" selected="{!equals(v.phoneCountry, ph)}">{!ph}</option>
+                    </aura:iteration>
+                </lightning:select>
+            </div>
+            <!-- placeholder="{!('*'+$Label.c.GC_OCA_Rewardscontactphonenumber)}" -->
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-7 slds-large-size_4-of-5 slds-m-left_x-small">
+                <lightning:input value="{!v.ocaRegistration.Rewards_Contact_Phone_Number__c}" type="Phone" name="Model_Required__c"
+                     aura:id="rewardsphonenumber"
+                    label="{!$Label.c.GC_OCA_Rewardscontactphonenumber}" onchange="{!c.phoneFormat}" required="true"
+                    onblur="{!c.phoneValidation}" />
+            </div>
+        </div>
+        <aura:set attribute="else">
+            <lightning:select aura:id="phonecode" label="{!$Label.c.GC_Code}" value="{!v.phoneCountry}">
+            <option value="{!v.phoneCountry}">{!v.phoneCountry}</option>
+            <aura:iteration items="{!v.countriesList}" var="ph" indexVar="index">
+                <option value="{!ph}" selected="{!equals(v.phoneCountry, ph)}">{!ph}</option>
+            </aura:iteration>
+        </lightning:select>
+        <lightning:input value="{!v.ocaRegistration.Rewards_Contact_Phone_Number__c}" type="Phone" name="Model_Required__c"
+                     aura:id="rewardsphonenumber"
+                    label="{!$Label.c.GC_OCA_Rewardscontactphonenumber}" onchange="{!c.phoneFormat}" required="true"
+                    onblur="{!c.phoneValidation}" />
+        </aura:set>
+        </aura:if>
+
+        <lightning:input value="{!v.ocaRegistration.Rewards_Contact_Email_Address__c}" variant="label-hidden"
+            name="Model_Required__c" placeholder="{!('*'+$Label.c.GC_OCA_Rewardscontactemailaddress)}"
+            aura:id="rewardsemail" label="{!$Label.c.GC_OCA_Rewardscontactemailaddress}" required="true"
+            onblur="{!c.validateInput}" onchange="{!c.handleChange}"/>
+        </aura:if>
+    <!-- CatCard true Ends here  -->
+ 
+    
+    <aura:if isTrue="{!v.isCatCard}">
+        <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+        <div class="slds-grid slds-wrap slds-m-top_medium">
+            <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}"
+                    disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.saveAndExit}"
+                    class="slds-m-top_medium" variant="brand-outline" />
+                <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                    disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                    class="slds-m-top_medium" variant="neutral" />
+                <lightning:button label="{!v.nextSectionLabel}" onclick="{!c.nextSection}" class="slds-m-top_medium"
+                    variant="brand" disabled="{!!AND(v.isComplete , v.isCompleteDealerContact)}" />
+
+            </div>
+        </div>
+    </aura:if>
+    <aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+        <div class="slds-grid slds-wrap slds-footer-wrap slds-grid--align-space
+                slds-grid_align-center slds-m-top_medium" role="group">
+            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}"
+                    disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.saveAndExit}"
+                    variant="brand-outline" class="slds-max-small-size_1-of-1 slds-small-size_1-of-2 " />
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                    disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                    variant="neutral" class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" />
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!v.nextSectionLabel}" onclick="{!c.nextSection}" variant="brand"
+                    class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" disabled="{!!AND(v.isComplete , v.isCompleteDealerContact)}" />
+
+            </div>
+
+        </div>
+    </aura:if>
+    </aura:if>
+    
+    <aura:if isTrue="{!!v.isCatCard}">
+        <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+        <div class="slds-grid slds-wrap slds-m-top_medium">
+            <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}"
+                    disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.saveAndExit}"
+                    class="slds-m-top_medium" variant="brand-outline" />
+                <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                    disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                    class="slds-m-top_medium" variant="neutral" />
+                <lightning:button label="{!v.nextSectionLabel}" onclick="{!c.nextSection}" class="slds-m-top_medium"
+                    variant="brand" disabled="{!!v.isComplete }" />
+
+            </div>
+        </div>
+    </aura:if>
+    <aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+        <div class="slds-grid slds-wrap slds-footer-wrap slds-grid--align-space
+                slds-grid_align-center slds-m-top_medium" role="group">
+            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}"
+                    disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.saveAndExit}"
+                    variant="brand-outline" class="slds-max-small-size_1-of-1 slds-small-size_1-of-2 " />
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                    disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                    variant="neutral" class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" />
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                <lightning:button label="{!v.nextSectionLabel}" onclick="{!c.nextSection}" variant="brand"
+                    class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" disabled="{!!v.isComplete}" />
+
+            </div>
+
+        </div>
+    </aura:if>
+    </aura:if>
+    
+
+    <!--Pop up code starts here-->
+    <!--div class="slds-m-around_xx-large">
+        <Use aura:if tag to display/hide popup based on isModalOpen value>
+        <aura:if isTrue="{!v.openPopUpOnOther}">
+
+            < Modal/Popup Box starts here>
+            <!-section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <! Modal/Popup Box Header Starts here->
+                    <!-header class="slds-modal__header trans-info-model-header">
+                        <lightning:buttonIcon iconName="utility:close" onclick="{!c.closeModal}" alternativeText="close"
+                            variant="bare-inverse" class="slds-modal__close trans-info-model" />
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate"></h2>
+                    </header>
+                    <!Modal/Popup Box Body Starts here-->
+                    <!--div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <p>{!$Label.c.GC_OCA_CA_OnOtherRadioButton}
+                        </p>
+                    </div>
+                    <!-Modal/Popup Box Footer Starts here->
+                    <!-footer class="slds-modal__footer">
+
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </aura:if>
+    </div-->
+   
+    </aura:component>

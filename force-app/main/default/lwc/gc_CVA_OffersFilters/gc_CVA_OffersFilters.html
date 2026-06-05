@@ -1,0 +1,75 @@
+<template>
+    <div if:true={filtersRendered} class="gc-cva-filters">
+		<div class="slds-p-around_small">
+			<div>
+				<c-gc_-c-v-a-_-generic-slider 
+					slider-label={labels.GC_CVA_Term}
+					scale-label={labels.GC_CVA_Yr}
+					min={defaults.termMin}
+					max={defaults.termMax}
+					start={filters.termMin}
+					end={filters.termMax}
+					step={defaults.termStep}
+					show-label={boolTrue}
+					show-range-label={boolFalse}
+					show-ticks={boolTrue}
+					show-scale={boolTrue}
+					end-caps-only={boolFalse}
+					onchange={updateTerm}
+					is-disabled={disableFilters}
+				>
+				</c-gc_-c-v-a-_-generic-slider>
+			</div>
+			<div>
+				<c-gc_-c-v-a-_-generic-slider 
+					slider-label={labels.GC_CVA_Hours}
+					range-units={hoursRangeUnits}
+					min={defaults.hoursMin}
+					max={defaults.hoursMax}
+					start={filters.hoursMin}
+					end={filters.hoursMax}
+					step={defaults.hoursStep}
+					show-label={boolTrue}
+					show-range-label={boolTrue}
+					show-ticks={boolFalse}
+					show-scale={boolTrue}
+					end-caps-only={boolTrue}
+					onchange={updateHours}
+					is-disabled={disableFilters}
+				>
+				</c-gc_-c-v-a-_-generic-slider>
+			</div>
+			<div class="slds-form-element">
+				<label class="slds-form-element__label">{labels.GC_CVA_Digital}</label>
+				<div class="slds-form-element__control">
+					<div class="slds-select_container">
+						<select class="slds-select" onchange={updateDigitalOffering} disabled={disableFilters}>
+							<template for:each={digitalOptions} for:item="option">
+								<option key={option.label} value={option.value}>{option.label}</option>
+							</template>
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="slds-clearfix">
+				<div class="slds-float_left">
+					<lightning-input
+						type="checkbox"
+						checked={defaultOfferingsChecked}
+						label={labels.GC_CVA_Default_Offerings}
+						name="defaultOfferings"
+						field-level-help={labels.GC_CVA_Default_Offerings_Note}
+						class="default-offering-checkbox"
+						onchange={toggleDefault}
+					>
+					</lightning-input>
+				</div>
+				<div class="slds-float_right slds-p-right_xx-small">
+					<lightning-button class="reset-button" variant="brand-outline" label={labels.GC_CVA_Reset} onclick={resetFilters}></lightning-button>
+						<div class="space"></div>
+					<lightning-button class="return-result-button" variant="brand" label={labels.GC_CVA_Apply} onclick={applyFilters}></lightning-button>
+				</div>
+			</div>
+		</div>
+	</div>
+</template>

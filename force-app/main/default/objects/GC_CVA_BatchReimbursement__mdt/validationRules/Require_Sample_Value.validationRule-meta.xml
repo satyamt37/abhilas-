@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Sample_Value</fullName>
+    <active>true</active>
+    <description>Require a Sample Value if Sample is selected as Field Type</description>
+    <errorConditionFormula>ISPICKVAL(Field_Type__c, &apos;Sample&apos;) &amp;&amp;  Sample_Value__c  = &apos;&apos;</errorConditionFormula>
+    <errorDisplayField>Sample_Value__c</errorDisplayField>
+    <errorMessage>Please enter a sample value</errorMessage>
+</ValidationRule>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Luiquidity_Opinion_Recieved_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISBLANK(Liquidity_Opinion_Received_Date__c),NOT(ISBLANK(Liquidity_Opinion_Sent_Date__c)),OR(ISPICKVAL( Interaction_Stage__c, &quot;Credit Submission&quot;), ISPICKVAL( Interaction_Stage__c, &quot;Pending - Third Party Hold&quot;), ISPICKVAL( Interaction_Stage__c, &quot;Approved&quot;), ISPICKVAL( Interaction_Stage__c, &quot;Closing Docs&quot;), ISPICKVAL( Interaction_Stage__c, &quot;Funded&quot;), ISPICKVAL( Interaction_Stage__c, &quot;Declined&quot;)))</errorConditionFormula>
+    <errorDisplayField>Liquidity_Opinion_Received_Date__c</errorDisplayField>
+    <errorMessage>Please specify when the Liquidity Opinion response was received</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Due_Date_Update_Advanced_Invoice</fullName>
+    <active>true</active>
+    <description>Prevents Users from modifying the &apos;Due On&apos; on Invoices that are past the &quot;Pending&quot; Status</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(Due_On__c),
+    NOT(ISPICKVAL(Invoice_Status__c,&quot;Pending&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Due_On__c</errorDisplayField>
+    <errorMessage>This Invoice has progressed to far to change the Due On date.</errorMessage>
+</ValidationRule>

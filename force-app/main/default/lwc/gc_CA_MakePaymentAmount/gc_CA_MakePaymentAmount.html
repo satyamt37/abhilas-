@@ -1,0 +1,155 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    24 DEC 2020
+ - @group 
+ -
+ - @description
+ - This Component is used in Make a Payment page  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 24 DEC 2020     CAT FI Perficient(Amit Behere)          Initial Creation 
+ -->
+<template>
+  
+  <div class="slds-grid slds-wrap">
+    <section class="slds-col slds-container_small slds-container_medium	slds-container_large slds-container_x-large payment_block slds-m-bottom_small">
+      <div class="label-container">
+      <span
+  style="
+    font-family: arial;
+    font-size: 16px;
+    font-weight: bold;
+    padding-left: 0px;
+    padding-bottom: 10px;
+  "
+  class="slds-m-bottom_medium label-text"
+  >{makePaymentLables.payment_amount}</span
+  >
+  <!--us:63071 starts-->
+<template if:true={makePaymentTooltip}> 
+  <div class="icon-container">
+  <lightning-icon
+  icon-name="utility:info"
+  alternative-text="Info"
+  size="x-small"
+  class="infoIcon1 infoIconPositioning"
+  onmouseenter={mouseActionOnIcon}
+  onmouseleave={mouseActionOnIcon}
+  onclick={mouseActionOnIcon}>
+</lightning-icon>
+<div class="slds-popover slds-popover_tooltip slds-nubbin_bottom-left custom-tooltip1" 
+role="tooltip" id="help" lwc:if={showTooltip}>
+  <div class="slds-popover__body">{makePaymentLables.CurrentbalanceTooltipContent}</div>
+</div>
+  </div>
+</template>
+</div>
+  <!--us:63071 ends-->
+    <lightning-radio-group
+      name="radioGroup"
+      label=""
+      options={radioGroupLits}
+      value={value}
+      type="radio"
+      onchange={checkedRadio}
+      style="margin-top: -20px;"
+    ></lightning-radio-group>
+    <lightning-input 
+    data-entry type="text" 
+    name="" label=""  
+    placeholder="" 
+    value={other_amount_value} 
+    class="slds-float_left payment-other_input other-amount" 
+    onfocus={removeCurrencyCodeFromOtherAmount}
+    onfocusout={getOtherAmountValue}
+    onchange={removeCharFromOtherAmount}
+    onkeypress={setKeyCode}
+    disabled={isOtherAmountSelect} 
+    step="0.01"
+    required="true"
+    variant="label-hidden"
+    >
+  </lightning-input>
+  </section>
+  </div>
+  <div class="slds-form-element">
+<b>
+    <lightning-input
+      type="checkbox"
+      label={makePaymentLables.authorization_financial_service}
+      class="checkAuthorizedValue"
+      required
+    >
+    </lightning-input>
+  </b>
+  </div>
+
+  <div class="slds-grid slds-grid_align-end slds-wrap">
+    <div
+      class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-text-align_right"
+    >
+      <lightning-button
+        variant="brand"
+        label={makePaymentLables.submit_payment}
+        title={makePaymentLables.submit_payment}
+        onclick={submitPayment}
+      ></lightning-button>
+    </div>
+  </div>
+  <template if:true ={isSpinner} class="slds-is-relative"> 
+    <lightning-spinner
+    alternative-text="Loading"
+    size="medium"
+    style="z-index:1;"
+  ></lightning-spinner>
+</template>
+
+  <template if:true ={showConfirmModal}> 
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1"  style="background-color: rgba(25, 25, 25, .5)" class="slds-modal slds-fade-in-open slds-modal_small">
+      <div class="slds-modal__container">
+        <!-- Modal/Popup Box LWC header here -->
+        <header class="slds-modal__header trans-info-model-header">
+          <h2 id="modal-heading" class="slds-hyphenate close-trans-info-model-heading">{makePaymentLables.GC_RR_PaymentConfirmationTitle}
+            <lightning-button-icon 
+              icon-name="utility:close" variant="bare" class="slds-align_right slds-float_right close-icon slds-button_icon-inverse" size="large"  aria-hidden="true" alternative-text="Close" title="Close" 
+              style="display: inline-flex;" onclick={closeModal}>
+            </lightning-button-icon>
+          </h2>
+        </header>
+
+        <!-- Modal/Popup Box LWC body starts here -->
+        <div class="slds-modal__content" id="modal-content-id-003">   
+          <div class="slds-align_absolute-center"> 
+            <p class = "prim-msg">{makePaymentLables.GC_RR_PaymentConfirmationBody}</p>
+          </div> 
+          <div class="slds-grid  slds-wrap slds-grid_vertical slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+            <div class="slds-align_absolute-center"> 
+              <p class="secondary-msg-top">
+                <span class="secondary-msg-label">{PaymentAmountLabel}</span>
+                <span>{PaymentAmount}</span>
+              </p>
+            </div>
+            <div class="slds-align_absolute-center"> 
+              <p class="secondary-msg-bottom">
+                <span class="secondary-msg-label">{PaymentConfirmationNumberLabel}</span>
+                <span>{PaymentConfirmationNumber}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal/Popup Box LWC body starts here -->
+        <footer class="slds-modal__footer">
+          <lightning-button 
+            variant="brand-outline"
+            label={makePaymentLables.Close}
+            title="Close"
+            onclick={closeModal}>
+          </lightning-button>
+        </footer>
+      </div>
+    </section>
+  </template>
+</template>

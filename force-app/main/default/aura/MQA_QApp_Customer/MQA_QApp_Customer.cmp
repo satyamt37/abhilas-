@@ -1,0 +1,202 @@
+<aura:component description="MQA_QApp_Customer" access="global">
+    <aura:attribute
+                    name="quoteWrapper"
+                    type="Object"
+                    description="Wrapper object for Opp or Quote Template"
+                    />
+    <aura:attribute
+                    name="userType"
+                    type="String"
+                    description="User type of the current running user"
+                    />
+    <aura:attribute name="userCountryCode" type="string" />	
+    <aura:attribute name="quoteInputSettings" type="Object" />
+    <aura:attribute name="selectedAccountForm" type="String" default="existing" />
+    <aura:attribute name="accountFormOptions" type="List" default="[]" />
+    <aura:attribute name="searchValue" type="String" default="GM" />
+    <aura:attribute name="contactName" type="String" />
+     <aura:attribute name="showRegulated" type="boolean" default='false' />
+    
+    <aura:attribute name="RegulatedNonRegulatedOptions" type="List" default="[]" />
+    <aura:attribute name="regulatedValue" type="String" />
+     <aura:registerEvent name="regulatedValueChange" type="c:regulatedValueChangeEvent"/>
+    <aura:method
+                 name="validateAccountInputs"
+                 action="{!c.validateAccountInputs}"
+                 access="public"
+                 />
+    
+    <lightning:notificationsLibrary aura:id="notifLib" />
+    <c:MQA_QApp_Common_Functions aura:id="commonFunctions" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    
+    <div>
+        <div style="font-size: 18px">
+            <b> {!$Label.c.MQA_Customer_Information}</b>
+        </div>
+        <div class="sub-body3">
+            <div style="background-color: #f8f8f8; padding: 0px 10px 10px 10px">
+                <lightning:radioGroup
+                                      name="accountFormRBG"
+                                      options="{!v.accountFormOptions}"
+                                      value="{!v.quoteWrapper.selectedAccountForm}"
+                                      onchange="{!c.onAccountTypeChange}"
+                                      class="customRadioCls"
+                                      />
+            </div>
+            <aura:if isTrue="{!notequals(v.quoteWrapper.selectedAccountForm, 'new')}">
+                <lightning:layout>
+                    <lightning:layoutItem class="slds-p-top_small" flexibility="auto">
+                        <lightning:input
+                                         aura:id="searchInput"
+                                         name="existingSearch"
+                                         type="search"
+                                         value="{!v.searchValue}"
+                                         placeholder="{!$Label.c.MQA_SearchBusinessName}"
+                                         variant="label-hidden"
+                                         label="{!$Label.c.MQA_SearchBusinessName}"
+                                         ariaLabel="{!$Label.c.MQA_SearchBusinessName}"
+                                         onchange="{!c.onAccountTypeChange}"
+                                         class="right-icon"
+                                         />
+                    </lightning:layoutItem>
+                    <lightning:layoutItem
+                                          flexibility="auto, no-grow"
+                                          class="slds-p-top_large slds-m-left_x-small"
+                                          >
+                        <div class="">
+                            <lightning:button
+                                              aura:id="searchButton"
+                                              variant="brand"
+                                              label="{!$Label.c.GP_Search}"
+                                              onclick="{!c.searchAccount}"
+                                              />
+                        </div>
+                    </lightning:layoutItem>
+                </lightning:layout>
+                <div class="slds-p-top_small slds-p-left_none">
+                    <b>
+                        <aura:if isTrue="{!v.quoteWrapper.account.Name==null || v.quoteWrapper.account.Name==''}">
+                            <span>{!$Label.c.GP_Search}</span>
+                            <aura:set attribute="else">
+                                <span>{!v.quoteWrapper.account.Name}</span>
+                                <aura:if isTrue="{!v.quoteWrapper.account.BillingAddress}">
+                                    <br /><span>{!v.quoteWrapper.account.BillingAddress}</span>
+                                </aura:if>
+                                <!--   <aura:if isTrue="{!v.quoteWrapper.account.BillingAddress.city}">
+                <br /><span>{!v.quoteWrapper.account.BillingAddress.city}</span>
+                </aura:if>
+                <aura:if isTrue="{!v.quoteWrapper.account.BillingAddress.country || v.quoteWrapper.account.BillingAddress.postalCode}">
+                 <br />
+                    <span>
+                    {!v.quoteWrapper.account.BillingAddress.country}<aura:if isTrue="{!v.quoteWrapper.account.BillingAddress.country &amp;&amp; v.quoteWrapper.account.BillingAddress.postalCode}">,&nbsp;</aura:if>
+                    {!v.quoteWrapper.account.BillingAddress.postalCode}
+                    </span>
+                </aura:if> -->
+                            </aura:set>
+                        </aura:if>
+                    </b>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!equals(v.quoteWrapper.selectedAccountForm, 'new')}">
+                <lightning:layout>
+                    <lightning:layoutItem class="slds-p-top_small" flexibility="auto">
+                        <lightning:input
+                                         aura:id="fieldId"
+                                         name="businessName"
+                                         value="{!v.quoteWrapper.account.Name}"
+                                         placeholder="{! '* ' + $Label.c.MQA_Business_Name}"
+                                         variant="label-hidden"
+                                         required="true"
+                                         label="{!$Label.c.MQA_Business_Name}"
+                                         ariaLabel="{!$Label.c.MQA_Business_Name}"
+                                         onchange="{!c.itemsChangeEvent}"
+                                         />
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </aura:if>
+            <div class="slds-p-top_medium slds-p-left_none">
+                <lightning:input
+                                 aura:id="fieldId"
+                                 name="contactName"
+                                 required="true"
+                                 value="{!v.quoteWrapper.contactName}"
+                                 placeholder="{! '* ' + $Label.c.TA_ContactName}"
+                                 variant="label-hidden"
+                                 label="{!$Label.c.TA_ContactName}"
+                                 ariaLabel="{!$Label.c.TA_ContactName}"
+                                 onchange="{!c.itemsChangeEvent}"
+                                 />
+            </div>
+            <aura:if isTrue="{!equals(v.quoteWrapper.selectedAccountForm, 'new')}">
+                <lightning:layout>
+                    <lightning:layoutItem class="slds-p-top_small" flexibility="auto">
+                        <lightning:input
+                                 aura:id="fieldId"
+                                 type="email"
+                                 name="contactEmail"
+                                 required="true"
+                                 value="{!v.quoteWrapper.contactEmail}"
+                                 placeholder="{! '* ' + $Label.c.MQA_ContactEmail}"
+                                 variant="label-hidden"
+                                 label="{!$Label.c.MQA_ContactEmail}"
+                                 ariaLabel="{!$Label.c.MQA_ContactEmail}"
+                                 onchange="{!c.itemsChangeEvent}"
+                                  />
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </aura:if>
+                            <aura:if isTrue="{!v.userCountryCode =='FR'}">
+
+            <aura:if isTrue="{!equals(v.quoteWrapper.selectedAccountForm, 'new')}">
+                <lightning:layout>
+                    <lightning:layoutItem class="slds-p-top_small" flexibility="auto">
+                        <lightning:input
+                                 aura:id="fieldId"
+                                 type="number"
+                                 name="siren"
+                                 required="true"
+                                 value="{!v.quoteWrapper.account.Federation_Id__c}"
+                                 placeholder="{! '* ' + $Label.c.MQA_Siren}"
+                                 variant="label-hidden"
+                                 label="{!$Label.c.MQA_Siren}"
+                                 ariaLabel="{!$Label.c.MQA_Siren}"
+                                 onchange="{!c.itemsChangeEvent}"
+                                  />
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </aura:if>
+            </aura:if>  
+            <div class="slds-p-top_medium slds-p-left_none">
+              <!--US13879 SP-->
+            <aura:if isTrue="{!v.showRegulated}"> <!--icon validity forregualtednonregulated-->
+                <lightning:helptext
+                                    content="{!$Label.c.MQA_RegulatedNonRegulated_tooltip}" escape="false" 
+                                    iconName="utility:info"
+                                    style="padding-left:17rem;position:absolute"
+                                    
+                                    />
+                
+            <lightning:radioGroup name="RegulatedNonRegulatedOptions"
+                                      aura:id="fieldId"
+                                      label="{!$Label.c.MQA_RegulatedNonRegulated}"
+                                      required="true"
+                                      options="{!v.RegulatedNonRegulatedOptions }"
+                                      value="{!v.quoteWrapper.RegulatedNonRegulatedOptions }"
+                                      type="radio"
+                                     onchange="{! c.handleRegulatedChange }"/>
+                </aura:if>
+            </div>
+        </div>
+    </div>
+    
+    <c:MQA_QApp_Customer_Search_Modal
+                                      aura:id="accountSearchModalComponent"
+                                      quoteWrapper="{!v.quoteWrapper}"
+                                      userType="{!v.userType}"
+                                      quoteInputSettings="{!v.quoteInputSettings}"
+                                      searchValue="{!v.searchValue}"
+                                      userCountryCode ="{!v.userCountryCode}"
+                                      />
+</aura:component>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contract_Lease_Term_Chile_FL_OL_CT</fullName>
+    <booleanFilter>1 AND 2 AND 3 AND (4 OR 5) AND 6 AND 7 AND 8</booleanFilter>
+    <columns>LEAD.COMPANY</columns>
+    <columns>Contract_Number__c</columns>
+    <columns>Days_Until_Termination__c</columns>
+    <columns>Option_Amount__c</columns>
+    <columns>Termination_Date__c</columns>
+    <columns>CORE.USERS.LAST_NAME</columns>
+    <columns>Contract_Status__c</columns>
+    <columns>Source_Database__c</columns>
+    <columns>Dealer_Name__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>LEAD.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Lead.Lease_Termination_Type</value>
+    </filters>
+    <filters>
+        <field>Source_Database__c</field>
+        <operation>equals</operation>
+        <value>CL_CLC_OU,CL_CLO_OU</value>
+    </filters>
+    <filters>
+        <field>LEAD.STATUS</field>
+        <operation>equals</operation>
+        <value>Open</value>
+    </filters>
+    <filters>
+        <field>Contract_Type__c</field>
+        <operation>contains</operation>
+        <value>DIRECT FINANCE LEASE-FXD,OPERATING LEASE -FIXED</value>
+    </filters>
+    <filters>
+        <field>Purchase_Option_Type__c</field>
+        <operation>equals</operation>
+        <value>01 FIXED PRICE PURCHASE</value>
+    </filters>
+    <filters>
+        <field>Contract_Status__c</field>
+        <operation>notEqual</operation>
+        <value>TERMINATED,00</value>
+    </filters>
+    <filters>
+        <field>Dealer_Name__c</field>
+        <operation>notContain</operation>
+        <value>ARGENTINA,URUGUAY,BOLIVIA,PERU,PETERSEN</value>
+    </filters>
+    <filters>
+        <field>Days_Until_Termination__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <label>Contract/Lease Term - Chile (FL &amp; OL) CT</label>
+    <language>en_US</language>
+</ListView>

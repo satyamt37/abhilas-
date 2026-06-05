@@ -1,0 +1,21 @@
+<template>
+    <h4 class="slds-text-title_caps slds-text-heading_small" style="padding-left:10px;">{labels.GC_GetInTouch}</h4> 
+    <template lwc:if={isGuestUser}>
+        <div class="slds-m-horizontal_small slds-p-vertical_small">
+            <lightning-icon size="small" icon-name="utility:email" alternative-text={labels.GC_SendUsAnEmail}></lightning-icon>
+            <a href="/mycatfinancial/s/contactsupport"><span class="slds-p-left_small">{labels.GC_SendUsAnEmail}</span></a>
+        </div>
+
+        <h4 class="slds-text-heading_small slds-m-horizontal_x-small slds-m-top_medium">{labels.Call_us}</h4>
+        <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+            <div class="slds-m-vertical_medium"> 
+                {labels.GC_LeaseLoanInquiries} &emsp; <lightning-formatted-url value={retailSupportPhoneLink} label={retailSupportPhone}></lightning-formatted-url>
+                
+                <template lwc:if={showCatCardEnq}>
+                    <br/><br/>
+                    {labels.GC_CatCardInquiries} &emsp; <lightning-formatted-url value={cardSupportPhoneLink} label={cardSupportPhone}></lightning-formatted-url>
+                </template>
+            </div>
+        </div>
+    </template>
+</template>

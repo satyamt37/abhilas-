@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Add_Translations</fullName>
+    <availability>online</availability>
+    <description>Used this button to pre-populate certain fields while creating a new Quote Translation record for a particular Quote Settings record</description>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Add Translations</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/29.0/connection.js&quot;)} 
+{!REQUIRESCRIPT(&quot;/soap/ajax/29.0/apex.js&quot;)} 
+var result = sforce.connection.describeSObjects([&quot;TA_QuoteTranslation__c&quot;]);
+var prfx = result[0].keyPrefix
+
+window.open(&apos;/&apos;+prfx+&apos;/e?CF00NF000000Cy4Dh={!TA_QuoteSetting__c.Name}&amp;CF00NM0000001Af09_lkid={!TA_QuoteSetting__c.Id}&amp;00NF000000Cy4Fs={!TA_QuoteSetting__c.English_Field_Name__c}&amp;retURL=%2F{!TA_QuoteSetting__c.Id}&apos;);</url>
+</WebLink>

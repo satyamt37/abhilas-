@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>True_Up_War_Premium__c</fullName>
+    <formula>IF( ISPICKVAL( Participant_Policy_Coverage__r.Coverage__r.War__c , &quot;YES&quot;),
+IF(
+True_Up_Premium__c &gt; 0,
+True_Up_Premium__c * Participant_Policy_Coverage__r.Rates__r.Rate_Book__r.War_Rate__c,
+True_Up_Premium_Calculated__c * Participant_Policy_Coverage__r.Rates__r.Rate_Book__r.War_Rate__c
+),0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>True-Up War Premium</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DCN_External_ID</fullName>
+    <active>true</active>
+    <description>Validate that DCN External ID should not contain spaces or special characters. It shoud contain atleast one &quot;|&quot; character.
+
+Use RegEx function for validation so it is in correct format.</description>
+    <errorConditionFormula>OR(
+NOT(REGEX( RR_DCN_External_ID__c , &quot;^[a-zA-Z0-9_|]*$&quot;)),
+NOT(CONTAINS(RR_DCN_External_ID__c , &quot;|&quot;))
+)</errorConditionFormula>
+    <errorMessage>DCN External ID should not contain spaces or special characters. It should contain at least one &quot;|&quot; character.</errorMessage>
+</ValidationRule>

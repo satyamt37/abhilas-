@@ -1,0 +1,838 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Submits the triggering Claim Item record for approval when a denial is requested.</description>
+        <name>Submit_for_Denial_Approval</name>
+        <label>Submit for Denial Approval</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>submit</actionName>
+        <actionType>submit</actionType>
+        <connector>
+            <targetReference>Decision_Has_Sub_Status_Changed_in_Settlement_Status</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>objectId</name>
+            <value>
+                <elementReference>var_sObj_ClaimItem.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>processDefinitionNameOrId</name>
+            <value>
+                <stringValue>INS_PD_Asset_Denial_Approval</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>submit</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <actionCalls>
+        <description>Submits the triggering Claim Item record for settlement approval when the associated Claim&apos;s Actual Amount exceeds the configured TPA approval limit.</description>
+        <name>Submit_for_Settlement_Approval</name>
+        <label>Submit for Settlement Approval</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>submit</actionName>
+        <actionType>submit</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>objectId</name>
+            <value>
+                <elementReference>var_sObj_ClaimItem.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>processDefinitionNameOrId</name>
+            <value>
+                <stringValue>INS_PD_Claim_Item_Settlement_Approval</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>submit</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>64.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Assigns the values Claims Intake (Status) and Claims Account Manager Review (Sub Status) to the var_sObj_Claim variable.</description>
+        <name>Set_Claim_Sub_Status_to_Claims_Account_Manager_Review</name>
+        <label>Set Claim Sub Status to Claims Account Manager Review</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>var_sObj_Claim.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Claims Intake</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_sObj_Claim.INS_Sub_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Claims Account Manager Review</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Decision_Has_Sub_Status_Changed_in_Adjudication_Status</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assigns the values Adjudication (Status) and Pending TPA API Call (Sub Status) to the var_sObj_Claim variable.</description>
+        <name>Set_Claim_Sub_Status_to_Pending_TPA_API_Call</name>
+        <label>Set Claim Sub Status to Pending TPA API Call</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>var_sObj_Claim.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Adjudication</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_sObj_Claim.INS_Sub_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Pending TPA API Call</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Decision_Has_Sub_Status_Changed_in_Adjudication_Status</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assigns the values Claims Intake (Status) and Underwriter Review (Sub Status) to the var_sObj_Claim variable.</description>
+        <name>Set_Claim_Sub_Status_to_Underwriter_Review_For_Ready_for_Adjudication_Item</name>
+        <label>Set Claim Sub Status to Underwriter Review</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>var_sObj_Claim.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Claims Intake</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_sObj_Claim.INS_Sub_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Underwriter Review</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Decision_Has_Sub_Status_Changed_in_Adjudication_Status</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Assigns the values Claims Intake (Status) and Underwriter Review (Sub Status) to the var_sObj_Claim variable.</description>
+        <name>Set_Claim_Sub_Status_to_Underwriter_Review_For_Underwriter_Review_Item</name>
+        <label>Set Claim Sub Status to Underwriter Review</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>var_sObj_Claim.Status</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Claims Intake</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>var_sObj_Claim.INS_Sub_Status__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Underwriter Review</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Decision_Has_Sub_Status_Changed_in_Adjudication_Status</targetReference>
+        </connector>
+    </assignments>
+    <collectionProcessors>
+        <description>Filters and retrieves Claim Item records with a Status of &quot;Claims Intake&quot; and a Sub Status of &quot;First Notice of Loss&quot;.</description>
+        <name>Get_First_Notice_of_Loss_Claim_Items</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Get First Notice of Loss Claim Items</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNextValueToReference>currentItem_Get_First_Notice_of_Loss_Claim_Items</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>Record_Lookup_Claim_Items_Not_Ready_for_Adjudication</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Get_First_Notice_of_Loss_Claim_Items.INS_Status__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <stringValue>Claims Intake</stringValue>
+            </rightValue>
+        </conditions>
+        <conditions>
+            <leftValueReference>currentItem_Get_First_Notice_of_Loss_Claim_Items.INS_Sub_Status__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <stringValue>First Notice of Loss</stringValue>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>Get_Underwriter_Review_Claim_Items</targetReference>
+        </connector>
+    </collectionProcessors>
+    <collectionProcessors>
+        <description>Filters and retrieves Claim Item records with a Status of &quot;Claims Intake&quot; and a Sub Status of &quot;Underwriter Review&quot;.</description>
+        <name>Get_Underwriter_Review_Claim_Items</name>
+        <elementSubtype>FilterCollectionProcessor</elementSubtype>
+        <label>Get Underwriter Review Claim Items</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNextValueToReference>currentItem_Get_First_Notice_of_Loss_Claim_Items</assignNextValueToReference>
+        <collectionProcessorType>FilterCollectionProcessor</collectionProcessorType>
+        <collectionReference>Record_Lookup_Claim_Items_Not_Ready_for_Adjudication</collectionReference>
+        <conditionLogic>and</conditionLogic>
+        <conditions>
+            <leftValueReference>currentItem_Get_First_Notice_of_Loss_Claim_Items.INS_Status__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <stringValue>Claims Intake</stringValue>
+            </rightValue>
+        </conditions>
+        <conditions>
+            <leftValueReference>currentItem_Get_First_Notice_of_Loss_Claim_Items.INS_Sub_Status__c</leftValueReference>
+            <operator>EqualTo</operator>
+            <rightValue>
+                <stringValue>Underwriter Review</stringValue>
+            </rightValue>
+        </conditions>
+        <connector>
+            <targetReference>Decision_Update_Claim_Status_and_Sub_Status</targetReference>
+        </connector>
+    </collectionProcessors>
+    <decisions>
+        <description>Checks whether the flow should execute.</description>
+        <name>Decision_Allow_Flow_Execution</name>
+        <label>Decision: Allow Flow Execution?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>formula_PDClaimItemRecordTypeDevName</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItemPrior</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>var_sObj_ClaimItemPrior.INS_Sub_Status__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Decision_Has_Sub_Status_Changed_in_Claims_Intake_Status</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether the &quot;Sub Status&quot; field on the triggering Claim Item record has changed while the Status is &quot;Adjudication&quot;.</description>
+        <name>Decision_Has_Sub_Status_Changed_in_Adjudication_Status</name>
+        <label>Decision: Has Sub Status Changed in Adjudication Status?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Decision_Has_Sub_Status_Changed_in_Settlement_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default</defaultConnectorLabel>
+        <rules>
+            <name>Changed_to_Request_for_Denial</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>var_sObj_ClaimItemPrior.INS_Sub_Status__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Request for Denial</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Adjudication</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Submit_for_Denial_Approval</targetReference>
+            </connector>
+            <label>Changed to Request for Denial</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether the &quot;Sub Status&quot; field on the triggering Claim Item record has changed while the Status is &quot;Claims Intake&quot;.</description>
+        <name>Decision_Has_Sub_Status_Changed_in_Claims_Intake_Status</name>
+        <label>Decision: Has Sub Status Changed in Claims Intake Status?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Decision_Has_Sub_Status_Changed_in_Adjudication_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default</defaultConnectorLabel>
+        <rules>
+            <name>Changed_to_Underwriter_Review</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>var_sObj_ClaimItemPrior.INS_Sub_Status__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Underwriter Review</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Claims Intake</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Record_Lookup_FNOL_or_Manager_Review_Claim_Item</targetReference>
+            </connector>
+            <label>Changed to Underwriter Review</label>
+        </rules>
+        <rules>
+            <name>Changed_to_Claims_Account_Manager_Review</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>var_sObj_ClaimItemPrior.INS_Sub_Status__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Claims Account Manager Review</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Claims Intake</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Record_Lookup_FNOL_or_Underwriter_Review_Claim_Item</targetReference>
+            </connector>
+            <label>Changed to Claims Account Manager Review</label>
+        </rules>
+        <rules>
+            <name>Changed_to_Ready_for_Adjudication</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>var_sObj_ClaimItemPrior.INS_Sub_Status__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Ready for Adjudication</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Claims Intake</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Record_Lookup_Claim_Items_Not_Ready_for_Adjudication</targetReference>
+            </connector>
+            <label>Changed to Ready for Adjudication</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether the &quot;Sub Status&quot; field on the triggering Claim Item record has changed while the Status is &quot;Settlement&quot;.</description>
+        <name>Decision_Has_Sub_Status_Changed_in_Settlement_Status</name>
+        <label>Decision: Has Sub Status Changed in Settlement Status?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Default</defaultConnectorLabel>
+        <rules>
+            <name>Changed_to_Approval_Request</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>var_sObj_ClaimItemPrior.INS_Sub_Status__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Sub_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approval Request</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.INS_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Settlement</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Decision_Meets_Approval_Criteria</targetReference>
+            </connector>
+            <label>Changed to Approval Request</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether the triggering Claim Item record meets the required conditions to enter the settlement approval process.</description>
+        <name>Decision_Meets_Approval_Criteria</name>
+        <label>Decision: Meets Approval Criteria?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Does Not Need Approval</defaultConnectorLabel>
+        <rules>
+            <name>Needs_Approval</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_TriggerSettlementApproval</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Submit_for_Settlement_Approval</targetReference>
+            </connector>
+            <label>Needs Approval</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether the triggering Claim Item’s parent Claim status and sub status should be updated, based on specific conditions and criteria.</description>
+        <name>Decision_Update_Claim_Status_and_Sub_Status</name>
+        <label>Decision: Update Claim Status and Sub Status?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Decision_Has_Sub_Status_Changed_in_Adjudication_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default</defaultConnectorLabel>
+        <rules>
+            <name>Update_Sub_Status_to_Underwriter_Review</name>
+            <conditionLogic>(1 OR 2) AND 3 AND 4 AND 5</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_First_Notice_of_Loss_Claim_Items</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_First_Notice_of_Loss_Claim_Items</leftValueReference>
+                <operator>IsEmpty</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Underwriter_Review_Claim_Items</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Underwriter_Review_Claim_Items</leftValueReference>
+                <operator>IsEmpty</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.Claim.INS_Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Underwriter Review</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Claim_Sub_Status_to_Underwriter_Review_For_Ready_for_Adjudication_Item</targetReference>
+            </connector>
+            <label>Update Sub Status to Underwriter Review</label>
+        </rules>
+        <rules>
+            <name>Update_Sub_Status_to_Pending_TPA_API_Call</name>
+            <conditionLogic>(1 OR 2) AND 3</conditionLogic>
+            <conditions>
+                <leftValueReference>Record_Lookup_Claim_Items_Not_Ready_for_Adjudication</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Record_Lookup_Claim_Items_Not_Ready_for_Adjudication</leftValueReference>
+                <operator>IsEmpty</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.Claim.Status</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Adjudication</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Claim_Sub_Status_to_Pending_TPA_API_Call</targetReference>
+            </connector>
+            <label>Update Sub Status to Pending TPA API Call</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether the triggering Claim Item’s parent Claim should be updated to a Claims Intake status with a Claims Account Manager Review sub status, based on specific conditions and criteria.</description>
+        <name>Decision_Update_Claim_Sub_Status_to_Claims_Account_Manager_Review</name>
+        <label>Decision: Update Claim Sub Status to Claims Account Manager Review?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Decision_Has_Sub_Status_Changed_in_Adjudication_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Update_Claim_Sub_Status_to_Claims_Account_Manager_Review</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Record_Lookup_FNOL_or_Underwriter_Review_Claim_Item</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.Claim.INS_Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Claims Account Manager Review</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Claim_Sub_Status_to_Claims_Account_Manager_Review</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checks whether the triggering Claim Item’s parent Claim should be updated to a Claims Intake status with an Underwriter Review sub status, based on specific conditions and criteria.</description>
+        <name>Decision_Update_Claim_Sub_Status_to_Underwriter_Review</name>
+        <label>Decision: Update Claim Sub Status to Underwriter Review?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Decision_Has_Sub_Status_Changed_in_Adjudication_Status</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Update_Claim_Sub_Status_to_Underwriter_Review</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Record_Lookup_FNOL_or_Manager_Review_Claim_Item</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>var_sObj_ClaimItem.Claim.INS_Sub_Status__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Underwriter Review</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Claim_Sub_Status_to_Underwriter_Review_For_Underwriter_Review_Item</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Flow to manage all transitions between PD Claim Item sub statuses and executes the corresponding business logic required for each change.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>formula_PDClaimItemRecordTypeDevName</name>
+        <dataType>String</dataType>
+        <expression>TRIM({!$CustomMetadata.INS_Application_Defaults__mdt.INS_PD_CLM_Item_RT_Dev_Name.INS_Short_Text_Value__c})</expression>
+    </formulas>
+    <formulas>
+        <name>formula_TriggerSettlementApproval</name>
+        <dataType>Boolean</dataType>
+        <expression>AND (
+   NOT(ISBLANK({!var_sObj_ClaimItem.Claim.ActualAmount})),
+   NOT(ISBLANK({!var_sObj_ClaimItem.Claim.INS_TPA_Approval_Limit__c})),
+   {!var_sObj_ClaimItem.Claim.ActualAmount} &gt; {!var_sObj_ClaimItem.Claim.INS_TPA_Approval_Limit__c}
+)</expression>
+    </formulas>
+    <interviewLabel>Autolaunched Flow: INS PD Process Item Sub Status Transitions {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Autolaunched Flow: INS PD Process Item Sub Status Transitions</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Retrieves all Claim Item records related to the triggering Claim Item’s parent Claim that have a Status of &quot;Claims Intake&quot; but do not have a Sub Status of &quot;Ready for Adjudication&quot;.</description>
+        <name>Record_Lookup_Claim_Items_Not_Ready_for_Adjudication</name>
+        <label>Record Lookup: Claim Items Not Ready for Adjudication</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_First_Notice_of_Loss_Claim_Items</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>var_sObj_ClaimItem.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ClaimId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>var_sObj_ClaimItem.ClaimId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>INS_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Claims Intake</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>INS_Sub_Status__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Ready for Adjudication</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>ClaimItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Retrieves a single Claim Item record related to the triggering Claim Item’s parent Claim with a Status of &quot;Claims Intake&quot; and a Sub Status of either &quot;First Notice of Loss&quot; or &quot;Claims Account Manager Review&quot;.</description>
+        <name>Record_Lookup_FNOL_or_Manager_Review_Claim_Item</name>
+        <label>Record Lookup: FNOL or Manager Review Claim Item</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Decision_Update_Claim_Sub_Status_to_Underwriter_Review</targetReference>
+        </connector>
+        <filterLogic>1 AND 2 AND 3 AND (4 OR 5)</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>var_sObj_ClaimItem.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ClaimId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>var_sObj_ClaimItem.ClaimId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>INS_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Claims Intake</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>INS_Sub_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>First Notice of Loss</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>INS_Sub_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Claims Account Manager Review</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ClaimItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Retrieves a single Claim Item record related to the triggering Claim Item’s parent Claim with a Status of &quot;Claims Intake&quot; and a Sub Status of either &quot;First Notice of Loss&quot; or &quot;Underwriter Review&quot;.</description>
+        <name>Record_Lookup_FNOL_or_Underwriter_Review_Claim_Item</name>
+        <label>Record Lookup: FNOL or Underwriter Review Claim Item</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Decision_Update_Claim_Sub_Status_to_Claims_Account_Manager_Review</targetReference>
+        </connector>
+        <filterLogic>1 AND 2 AND 3 AND (4 OR 5)</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>var_sObj_ClaimItem.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>ClaimId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>var_sObj_ClaimItem.ClaimId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>INS_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Claims Intake</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>INS_Sub_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>First Notice of Loss</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>INS_Sub_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Underwriter Review</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ClaimItem</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Decision_Allow_Flow_Execution</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>currentItem_Get_First_Notice_of_Loss_Claim_Items</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ClaimItem</objectType>
+    </variables>
+    <variables>
+        <name>var_sObj_Claim</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Claim</objectType>
+    </variables>
+    <variables>
+        <name>var_sObj_ClaimItem</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ClaimItem</objectType>
+    </variables>
+    <variables>
+        <name>var_sObj_ClaimItemPrior</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>ClaimItem</objectType>
+    </variables>
+    <variables>
+        <name>var_sObj_ClaimItemToUpdate</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>ClaimItem</objectType>
+    </variables>
+    <variables>
+        <name>var_text_ErrorMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

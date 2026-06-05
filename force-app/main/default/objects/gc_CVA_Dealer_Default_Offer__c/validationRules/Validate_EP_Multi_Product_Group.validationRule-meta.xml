@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_EP_Multi_Product_Group</fullName>
+    <active>true</active>
+    <description>only works for EP</description>
+    <errorConditionFormula>OR(
+   AND(
+       ISPICKVAL(Type_of_Inspection__c, &quot;Multi - Small Genset Inspection with TT&amp;M&quot;),
+       NOT(ISPICKVAL(Product_Group__c, &quot;EP&quot;))
+   ),
+   AND(
+       ISPICKVAL(Product_Group__c, &quot;EP&quot;),
+       ISPICKVAL(Type_of_Inspection__c, &quot;Multi - Small Genset Inspection with TT&amp;M&quot;),
+       VALUE(TEXT(Number_of_Inspections_To_Include__c)) &lt;= 0
+   )
+)</errorConditionFormula>
+    <errorMessage>Multi - Small Genset Inspection with TT&amp;M only works for EP and Number of Inspections to Include &gt; 0</errorMessage>
+</ValidationRule>

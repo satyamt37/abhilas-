@@ -1,0 +1,1 @@
+define({root:{en_US:"English",ar:"Arabic",fr:"Français",ja:"日本語",ru:"Русский",es:"Español",th:"ภาษาไทย",pl:"polski",zh_CN:"中文（简体）",it:"italiano",es_MX:"Español (México)",in:"Bahasa Indonesia",ar_OM:"Arabic - Oman"},ar:!0,fr:!0,ja:!0,ru:!0,es:!0,th:!0,pl:!0,zh_CN:!0,it:!0,es_MX:!0,in:!0,ar_OM:!0});

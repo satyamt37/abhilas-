@@ -1,0 +1,330 @@
+<template>
+    <template if:false={showheader}>
+        <div class="slds-col slds-align-bottom main-title">
+            <h1>{mandatePaymentLabels.GC_CPC_Process_Sale}</h1>
+        </div>
+      <br>
+    </template>
+
+    <div class="sectionHeader negativeMargin">
+        {mandatePaymentLabels.Account_Details_Label}
+    </div>
+
+    <div class="slds-m-bottom_small">
+        <div>
+            <c-gc-_-c-p-c-_-search-console
+                object={object}
+                fields={fields}
+                searches={searches}
+                constraints={constraints}
+                selection={selection}
+                input-classes={accountSearchInpClasses}
+                ontypeahead={handleObjects}
+                onclick={handleSearchClickEvent}
+                oncleardetail={resetPage}
+                onfocusinput={interactWithAccountSearch}>
+            </c-gc-_-c-p-c-_-search-console>
+           
+            <div lwc:if={showAccountRequiredMessage}>
+                <label class="input-label-error">
+                    {mandatePaymentLabels.Account_Required_Label}
+                </label>
+                <br>
+                <br>
+            </div>
+        </div>
+        <div class="slds-is-relative" lwc:if={showSearchResult}>
+            <c-gc-_-c-p-c-_-search-data-table
+                class={resultTablePosition}
+                objects={objects}
+                viewable={viewable}
+                onrowclick={handleRowClick}
+                onclick={handleSearchClickEvent}>
+            </c-gc-_-c-p-c-_-search-data-table>
+        </div>
+    </div>
+
+    <ul class="slds-accordion" lwc:if={showCreditTableAccordion}>
+        <li class="slds-accordion__list-item">
+          <section class="slds-accordion__section">
+            <div class="slds-accordion__summary accordionSection" onclick={toggleSection}>
+              <h2 class="slds-accordion__summary-heading">
+                <button class="slds-button slds-button_reset slds-accordion__summary-action" aria-controls="creditsTableSection" title={mandatePaymentLabels.View_Cat_Credits_Label}>
+                    <svg class="slds-accordion__summary-action-icon slds-button__icon slds-button__icon_left" aria-hidden="true">
+                      <use xlink:href={switchIcon}></use>
+                    </svg>
+                    <span class="slds-accordion__summary-content sectionTitle">{mandatePaymentLabels.View_Cat_Credits_Label}</span>
+                </button>
+              </h2>
+            </div>
+            <div class="slds-accordion__content" id="creditsTableSection">
+                <c-gc-_-c-a-_-data-table-generic
+                    is-page-size-visible={pageSizeVisibleInDataTable}
+                    is-pegination-visible={peginationVisibleInDataTable}
+                    perpage={perpage}
+                    column-list={columnList}
+                    hide-checkbox-column={hideCheckboxColumn}
+                    emptymessage={emptyMessage}
+                    use-custom-empty-message={useCustomEmptyMessage}
+                    custom-empty-message-label={mandatePaymentLabels.GC_CPC_POS_No_Active_CC_Available}
+                    show-title={showTitle}
+                    skip-gutters="true"
+                    for-which-row-selection={rowSelectionFor}
+                    onrowselection={handleRowSelect}>
+                </c-gc-_-c-a-_-data-table-generic>
+            </div>
+          </section>
+        </li>
+    </ul>
+
+    <div class="sectionHeader slds-m-bottom_small">
+        {mandatePaymentLabels.Cat_Credits_Order_Details_Label}
+    </div>
+
+    <template if:true={ShowLabelForInputDCN}>
+        <label>
+            {mandatePaymentLabels.GC_CPC_dealer_customer_number}
+        </label>
+    </template>
+    <input
+        placeholder={mandatePaymentLabels.GC_CPC_dealer_customer_number}
+        type="text"
+        class={customerNumberInpClasses}
+        value={customerNumber}
+        oninput={updateCustomerNumber}
+        onfocus={interactWithCustomerNumberInput}
+        onblur={checkIfRequiredFieldsPopulated}
+        required/>
+    <div lwc:if={isCustomerNumberRequired}>
+        <label class="input-label-error">
+            {mandatePaymentLabels.GC_CPC_dealer_customer_number_required}
+        </label>
+        <br>
+        <br>
+    </div>
+
+    <template if:true={ShowLabelForInputInum}>
+        <label>
+            {mandatePaymentLabels.GC_CPC_invoice_number}
+        </label>
+    </template>
+    <input
+        placeholder={mandatePaymentLabels.GC_CPC_invoice_number}
+        type="text"
+        class={invoiceNumberInpClasses}
+        value={invoiceNumber}
+        oninput={updateInvoiceNumber}
+        onfocus={interactWithInvoiceNumberInput}
+        onblur={checkIfRequiredFieldsPopulated}
+        required/>
+    <div lwc:if={isInvoiceNumberRequired}>
+        <label class="input-label-error">
+            {mandatePaymentLabels.GC_CPC_invoice_number_required}
+        </label>
+        <br>
+        <br>
+    </div>
+
+    <template if:true={ShowLabelForInputItype}>
+        <label>
+            {mandatePaymentLabels.GC_CPC_invoice_type}
+        </label>
+    </template>
+    <select
+        class={invoiceTypeSelectClasses}
+        onchange={updateInvoiceType}
+        onfocus={interactWithInvoiceTypeSelect}
+        onblur={checkIfRequiredFieldsPopulated}>
+        <option value="" disabled selected>{mandatePaymentLabels.GC_CPC_invoice_type}</option>
+        <template if:true={invoiceTypes.data}>
+            <template for:each={invoiceTypes.data.values} for:item="item">
+                <option key={item.value} value={item.value} class="optionSelect">{item.label}</option>
+            </template>
+        </template>
+    </select>
+    <div lwc:if={isInvoiceTypeRequired}>
+        <label class="input-label-error">
+            {mandatePaymentLabels.GC_CPC_invoice_type_required}
+        </label>
+        <br>
+        <br>
+    </div>
+
+    <template if:true={ShowLabelForInputWO}>
+        <label>
+            {mandatePaymentLabels.GC_CPC_work_order_number}
+        </label>
+    </template>
+    <input
+        placeholder={mandatePaymentLabels.GC_CPC_work_order_number}
+        type="text"
+        class={workOrderInpClasses}
+        value={workOrderNumber}
+        oninput={updateWorkOrderNumber}
+        onfocus={interactWithWorkOrderNumberInput}
+        onblur={checkIfRequiredFieldsPopulated}
+        required/>
+    <div lwc:if={isWorkOrderRequired}>
+        <label class="input-label-error">
+            {mandatePaymentLabels.GC_CPC_work_order_number_required}
+        </label>
+        <br>
+        <br>
+    </div>
+
+    <template if:true={ShowLabelForInputIA}>
+        <label>
+            {mandatePaymentLabels.GC_CPC_invoice_amount}
+        </label>
+    </template>
+    <input
+        placeholder={mandatePaymentLabels.GC_CPC_invoice_amount}
+        name={mandatePaymentLabels.GC_CPC_invoice_amount}
+        type="text"
+        class={invoiceAmountInpClasses}
+        value={invoiceAmount}
+        oninput={updateInvoiceAmount}
+        onfocus={interactWithInvoiceAmountInput}
+        onblur={checkIfRequiredFieldsPopulated}
+        required/>
+    <div lwc:if={isInvoiceAmountRequired}>
+        <label class="input-label-error">
+            {mandatePaymentLabels.GC_CPC_invoice_amount_required}
+        </label>
+        <br>
+        <br>
+    </div>
+
+    <label lwc:if={ShowLabelForInputCCA}>
+        {mandatePaymentLabels.Cat_Credits_Amount_to_Apply_Label}
+    </label>
+    <input
+        placeholder={mandatePaymentLabels.Cat_Credits_Amount_to_Apply_Label}
+        name={mandatePaymentLabels.Cat_Credits_Amount_to_Apply_Label}
+        type="text"
+        class={catCreditAmountAppliedInpClasses}
+        value={catCreditAmountApplied}
+        oninput={updateCatCreditAmountApplied}
+        onfocus={interactWithCatCreditAmountAppliedInput}
+        onblur={checkIfRequiredFieldsPopulated}
+        required/>
+    <div lwc:if={isCatCreditAmountAppliedRequired}>
+        <label class="input-label-error">
+            {mandatePaymentLabels.Cat_Credits_Amount_to_Apply_Req_Label}
+        </label>
+        <br>
+        <br>
+    </div>
+    <div lwc:if={showCreditsExceededError}>
+        <label class="input-label-error">
+            {mandatePaymentLabels.Amount_to_Apply_Cant_Exceed_Balance_Label}
+        </label>
+        <br>
+        <br>
+    </div>
+    <div lwc:if={showNegativeInvoiceBalanceRemainingError}>
+        <label class="input-label-error">
+            {mandatePaymentLabels.Amount_to_Apply_Cant_Exceed_Invoice_Amount_Label}
+        </label>
+        <br>
+        <br>
+    </div>
+
+    <div class="container">
+        <lightning-layout pull-to-boundary="small">
+            <lightning-layout-item padding="around-small">
+                <div class="dynamic-label slds-m-bottom_x-small">
+                    {mandatePaymentLabels.GC_CPC_POS_PrepaidCreditsApplied}:
+                </div>
+                
+                <div class="dynamic-label">
+                    {mandatePaymentLabels.GC_CPC_POS_InvoiceBalanceRemaining}:
+                </div>
+            </lightning-layout-item>
+            <lightning-layout-item padding="around-small">
+                <template if:true={isUserDataRetrieved}>
+                    <div class="slds-m-bottom_small">
+                        {accountCurrencyIsoCode} {prepaidCreditsApplied}
+                    </div>
+                    <div>
+                        {accountCurrencyIsoCode} {invoiceAmountRemaining}
+                    </div>
+                </template>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+    <br>
+    
+    <template if:true={ShowLabelForCustomerContact}>
+        <label>
+            {mandatePaymentLabels.GC_CPC_customer_contact}
+        </label>
+    </template>
+    <select
+        class={contactSelectClasses}
+        onchange={handleCustomerContact}
+        onfocus={interactWithContactSelect}
+        onblur={checkIfRequiredFieldsPopulated}>
+        <option value="" disabled selected>{mandatePaymentLabels.CUSTOMER_CONTACT_NONE}</option>
+        <template for:each={availableCustomerContacts} for:item="item">
+            <option key={item.key} value={item.Name} class="optionSelect">{item.Name}</option>
+        </template>
+        <option value={mandatePaymentLabels.GP_Other} class="optionSelect">{mandatePaymentLabels.GP_Other}</option>
+    </select>
+    <div lwc:if={isCustomerContactRequired}>
+        <label class="input-label-error">
+            {mandatePaymentLabels.GC_CPC_customer_contact_required}
+        </label>
+        <br>
+        <br>
+    </div>
+
+    <template if:true={showCustomerContactOther}>
+        <input
+            placeholder={mandatePaymentLabels.GC_CPC_customer_contact}
+            type="text"
+            class={contactOtherInputClasses}
+            value={customerContactOther}
+            oninput={updateCustomerContactOther}
+            onfocus={interactWithContactOtherInput}
+            onblur={checkIfRequiredFieldsPopulated}
+            required/>
+        
+        <div lwc:if={isCustomerContactOtherRequired}>
+            <label class="input-label-error">
+                {mandatePaymentLabels.GC_CPC_customer_contact_required}
+            </label>
+            <br>
+            <br>
+        </div>
+    </template>
+
+    <div class="slds-float_left">
+        <lightning-layout>
+            <lightning-layout-item>
+                <abbr class="slds-required" title="required">*</abbr>
+            </lightning-layout-item>
+            <lightning-layout-item>
+                <lightning-input type="checkbox" label={contactVerificationLabel} onchange={toggleContactVerification} checked={contactVerified}></lightning-input>
+            </lightning-layout-item>
+        </lightning-layout>
+        <template if:true={isContactVerifiedRequired}>
+            <label class="input-label-error">{contactVerificationErrorLabel}</label>
+            <br>
+        </template>
+    </div>
+    
+    <div class="slds-float_right slds-m-top_xx-large">
+        <button
+            title={mandatePaymentLabels.Apply_Cat_Credits_Label}
+            class="applyCreditsButton slds-button_brand"
+            onclick={handleSubmit}
+            disabled={redeemButtonDisabled}>
+                {mandatePaymentLabels.Apply_Cat_Credits_Label}
+        </button> 
+    </div>
+
+    <div lwc:if={showSpinner}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </div>
+</template>

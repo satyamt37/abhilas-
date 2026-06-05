@@ -1,0 +1,30 @@
+<template>
+	<div class="buttons">
+		<template if:true={showPrevious}>
+			<lightning-button
+				variant="brand"
+				label={labels.GC_CVA_Previous}
+				onclick={handlePrevButton}
+				class="prev-btn"
+			></lightning-button>
+		</template>
+		<div class="foo-btn">
+			<div>
+				<lightning-button
+					variant="brand"
+					label={labels.GC_CVA_SaveExit}
+					onclick={handleSaveExit}
+					disabled={disableSaveExit}
+					class="save-btn"
+				></lightning-button>
+			</div>
+			<div if:true={showNext} class="next-button">
+				<lightning-button
+					variant="brand"
+					label={labels.GC_CVA_Next}
+					onclick={handleNextButton}
+				></lightning-button>
+			</div>
+		</div>
+	</div>
+</template>

@@ -1,0 +1,298 @@
+<template>
+  <div class="container" onclick={handleHideResults}>
+    <div class="slds-grid">
+
+      <!-- Side Menu Bar Column -->
+      <div class="slds-col slds-size_1-of-3">
+        <c-gc_-C-P-C_-side-menu menudata={menuData}></c-gc_-C-P-C_-side-menu>    
+      </div>
+
+      <!-- Order Reporting Component Column -->
+      <div class="slds-col slds-size_2-of-3">
+
+        <!-- Header Component -->
+        <div class="header-custom-component">
+          <c-gc_-c-a_-page-header title={label.title} show-button="false"></c-gc_-c-a_-page-header>
+        </div> 
+
+        <!-- Body -->
+        <div class="order-reporting-body">
+
+          <!-- Filter's Card -->
+          <div class="filter-card slds-box" style="margin-top: 3%;">
+            <article class="slds-card" style="width: 100%;">
+              <div class="slds-card__body slds-card__body_inner" >
+                <div class="slds-section slds-is-open">
+                  <h3 class="slds-section__title">
+                    <button class="section-button slds-button slds-section__title-action" onclick={handleToggleSection}>
+                      <template if:true={colapased}>
+                        <lightning-icon class="expandSectionIcon" icon-name="utility:chevrondown" title="Expand" size="xx-small" style="margin-right: 5px;"></lightning-icon>
+                      </template>
+                      <template if:false={colapased}>
+                        <lightning-icon class="expandSectionIcon" icon-name="utility:chevronright" title="Expand" size="xx-small" style="margin-right: 5px;"></lightning-icon>
+                      </template>
+                      <div class="verticalAlign">
+                        <span class="slds-truncate"> {label.GC_CPC_Order_Reporting_Filters_Accordion_Title} ({selectedFilters} </span>
+                        <span style="font-weight: bold; text-transform: lowercase;"> {label.GC_CPC_Order_Reporting_Aux_Title}) </span>
+                      </div>
+                    </button>
+                  </h3>
+                  <div class="slds-section__content" >
+                    <template if:true={isProgramDataLoaded}>
+                      <div class="slds-grid slds-wrap">
+                        <!-- Custom combobox for Select the program-->
+                        <template if:true={thereIsProgramPreselected}>
+                          <div class="slds-col slds-size_1-of-2" style="padding-bottom: 0; margin-bottom: 0; padding-right: 2.5%; ">
+                            <c-gc_-C-P-C_-custom-combobox class="programsCombobox" comboboxoptions={programOptions} showadditionalinfo={showProgramAdditionalInfo} labelinput={label.gc_CPC_Order_Reporting_Select_Program} idpreselectedprogram={urlProgramId} ongetselectedvalues={handleSelectedPrograms} oninputwasselected={handleProgramInputSelected}></c-gc_-C-P-C_-custom-combobox>
+                          </div>
+                        </template>
+                        <template if:false={thereIsProgramPreselected}>
+                          <div class="slds-col slds-size_1-of-2" style="padding-bottom: 0; margin-bottom: 0; padding-right: 2.5%;">
+                            <c-gc_-C-P-C_-custom-combobox class="programsCombobox" comboboxoptions={programOptions} showadditionalinfo={showProgramAdditionalInfo} labelinput={label.gc_CPC_Order_Reporting_Select_Program} ongetselectedvalues={handleSelectedPrograms} oninputwasselected={handleProgramInputSelected}></c-gc_-C-P-C_-custom-combobox>
+                          </div>
+                        </template>
+                        
+                        <!--<div class="slds-col slds-size_1-of-2" style="padding-bottom: 0; margin-bottom: 0; padding-right: 2.5%;">-->
+
+                          <!-- Custom Lookup for Select Dealers -->
+                          <!--<div class="slds-form-element">
+                            <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left">
+                              <span class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right">
+                                <lightning-icon icon-name="utility:search" size="x-small" aria-hidden="true"></lightning-icon>
+                              </span>
+                              <input type="text" placeholder={dealerPlaceholder} class="slds-input" oninput={handleShowDealer} onchange={handleReOpenDealerresults} onclick={handleReOpenDealerresults} disabled={disableDealerInput} value={dealerInputValue}/>
+                            </div>-->
+                            <!-- Custom Lookup Result Section -->
+                           <!-- <template if:true={showDealersResult}>
+                              <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox" onfocus={handleleave}> -->
+                               <!-- <div class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox">
+                                <ul class="slds-listbox slds-listbox_vertical" role="presentation">-->
+
+                                  <!-- Selected Dealers List -->
+                                  <!--<template if:true={thereIsDealersSelected}>
+                                    <template for:each={selectedDealerListToShow} for:item="eachvalue">
+                                      <template if:true={eachvalue.checked}>
+                                        <li key={eachvalue.id} class="slds-listbox__item eachItem" data-id={eachvalue.id} onclick={handleUnselectedDealers}>
+                                          <span class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small verticalAlign" role="option" style="display: block; margin-bottom: 0; padding-bottom: 0; margin-top: 0; padding-top: 5px;">
+                                            <div class="slds-grid slds-wrap" style="display: flex; align-items: center;">
+                                              <div class="slds-col slds-size_1-of-12">
+                                                <input type="checkbox" checked style="width: 16px; height: 16px;"/>
+                                              </div>
+                                              <div class="slds-col slds-size_10-of-12" style="display: grid; padding-left: 10px">
+                                                <span style="font-weight: bold; text-transform: uppercase;"> {eachvalue.label}  </span>
+                                                <span style="font-size: smaller; text-transform: uppercase;"> {eachvalue.addInfo}  </span>
+                                              </div>
+                                            </div>
+                                          </span>
+                                        </li>
+                                      </template>
+                                    </template>
+                                  </template>-->
+
+                                  <!-- Unselected Dealers List -->
+                                 <!-- <template for:each={dealerResultList} for:item="eachvalue">
+                                    <template if:false={eachvalue.checked}>
+                                      <li key={eachvalue.id} class="slds-listbox__item eachItem" data-id={eachvalue.id} onclick={handleSelectedDealers}>
+                                        <span class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small verticalAlign" role="option" style="display: block; margin-bottom: 0; padding-bottom: 0; margin-top: 0; padding-top: 5px;">
+                                          <div class="slds-grid slds-wrap" style="display: flex; align-items: center;">
+                                            <div class="slds-col slds-size_1-of-12">
+                                              <input type="checkbox" checked={eachvalue.checked} style="width: 16px; height: 16px;"/>
+                                            </div>
+                                            <div class="slds-col slds-size_10-of-12" style="display: grid; padding-left: 10px">
+                                              <span style="font-weight: bold; text-transform: uppercase;"> {eachvalue.label}  </span>
+                                              <span style="font-size: smaller; text-transform: uppercase;"> {eachvalue.addInfo}  </span>
+                                            </div>
+                                          </div>
+                                        </span>
+                                      </li>
+                                    </template>
+                                  </template>
+                                  
+                                </ul>
+                              </div>
+                            </template>                         
+                          </div>
+                        </div>-->
+                        
+                        <div class="slds-col slds-size_1-of-2">
+                          <template if:true={isProgramFromIntCountry}>
+                              <c-gc_-C-P-C_-custom-combobox class="statusesCombobox" comboboxoptions={statusComboboxOptions} showadditionalinfo={showStatusAdditionalInfo} labelinput={label.GC_CPC_Order_Reporting_Certificate_Status} ongetselectedvalues={handleSelectedStatuses} oninputwasselected={handleStatusesInputSelected}></c-gc_-C-P-C_-custom-combobox>
+                          </template>
+                          <template if:false={isProgramFromIntCountry}>
+                                <c-gc_-C-P-C_-custom-combobox class="statusesCombobox" comboboxoptions={statusComboboxOptions} showadditionalinfo={showStatusAdditionalInfo} labelinput={label.GC_CPC_Order_Reporting_Certificate_Status} ongetselectedvalues={handleSelectedStatuses} oninputwasselected={handleStatusesInputSelected}></c-gc_-C-P-C_-custom-combobox>
+                          </template>
+                        </div>
+
+
+                        <div class="slds-col slds-size_1-of-2" style="padding-top: 0; margin-top: 0; padding-right: 2.5%;">
+                          <!-- Custom Lookup for Select Order Number -->
+                          <div class="slds-form-element">
+                            <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left">
+                              <span class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right">
+                                <lightning-icon icon-name="utility:search" size="x-small" aria-hidden="true"></lightning-icon>
+                              </span>
+                              <input type="text" placeholder={orderNumberPlaceholder} class="orderInput slds-input" oninput={handleShowOrderNumber} onchange={handleReOpenOrderNumberresults} onclick={handleReOpenOrderNumberresults} disabled={disableDealerInput} value={orderNumberInputValue} style="border: none; border-bottom: 2px solid #000000; border-radius: 0px !important;"/>
+                            </div>
+                            <!-- Custom Lookup Result Section -->
+                            <template if:true={showOrderNumbersResult}>
+                              <!-- <div class="customDropdown slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox" onfocus={handleleaveOrderNumber}> -->
+                              <div class="customDropdown slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox">
+                                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+
+                                  <!-- Selected Numbers List -->
+                                  <template if:true={thereIsOrderNumberSelected}>
+                                    <template for:each={selectedOrderNumberListToShow} for:item="eachvalue">
+                                      <template if:true={eachvalue.checked}>
+                                        <li key={eachvalue.id} class="slds-listbox__item eachItem" data-id={eachvalue.id} onclick={handleUnselectedOrderNumbers}>
+                                          <span class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small verticalAlign" role="option" style="display: block; margin-bottom: 0; padding-bottom: 0; margin-top: 0; padding-top: 5px;">
+                                            <div class="slds-grid slds-wrap" style="display: flex; align-items: center;">
+                                              <div class="slds-col slds-size_1-of-12">
+                                                <input type="checkbox" checked style="width: 16px; height: 16px;"/>
+                                              </div>
+                                              <div class="slds-col slds-size_10-of-12" style="display: grid; padding-left: 10px">
+                                                <span style="font-weight: bold; text-transform: uppercase;"> {eachvalue.label}  </span>
+                                                <span style="font-size: smaller; text-transform: uppercase;"> {eachvalue.addInfo}  </span>
+                                              </div>
+                                            </div>
+                                          </span>
+                                        </li>
+                                      </template>
+                                    </template>
+                                  </template>
+
+                                  <!-- Unselected Numbers List -->
+                                  <template for:each={orderNumberResultList} for:item="eachvalue">
+                                    <template if:false={eachvalue.checked}>
+                                      <li key={eachvalue.id} class="slds-listbox__item eachItem" data-id={eachvalue.id} onclick={handleSelectedOrderNumbers}>
+                                        <span class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small verticalAlign" role="option" style="display: block; margin-bottom: 0; padding-bottom: 0; margin-top: 0; padding-top: 5px;">
+                                          <div class="slds-grid slds-wrap" style="display: flex; align-items: center;">
+                                            <div class="slds-col slds-size_1-of-12">
+                                              <input type="checkbox" checked={eachvalue.checked} style="width: 16px; height: 16px;"/>
+                                            </div>
+                                            <div class="slds-col slds-size_10-of-12" style="display: grid; padding-left: 10px">
+                                              <span style="font-weight: bold; text-transform: uppercase;"> {eachvalue.label}  </span>
+                                              <span style="font-size: smaller; text-transform: uppercase;"> {eachvalue.addInfo}  </span>
+                                            </div>
+                                          </div>
+                                        </span>
+                                      </li>
+                                    </template>
+                                  </template>
+                                  
+                                </ul>
+                              </div>
+                            </template>                         
+                          </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2" style="padding-top: 0; margin-top: 0; padding-right: 2.5%;">
+                        </div>
+
+
+
+                        
+                        <div class="slds-col slds-size_1-of-2" style="position: relative; bottom: 20px;">
+                          <span style="margin: 0; padding: 0; position: relative; top: 20px"> {label.GC_CPC_Order_Reporting_Data_Range_Message} </span>
+                          <lightning-input value={startDate} class="inputFields" type="date" placeholder={label.GC_CPC_Order_Reporting_Start_Date} style="width: 95%; cursor: pointer; border: none !important; outline: none !important; border-bottom: 2px solid #000000; border-radius: 0px !important;" onchange={handleFieldChanges}> </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                          <lightning-input value={endDate} class="inputFields" type="date" placeholder={label.GC_CPC_Order_Reporting_End_Date} style="width: 100%; cursor: pointer; border: none !important; outline: none !important; border-bottom: 2px solid #000000; border-radius: 0px !important;" onchange={handleFieldChanges}> </lightning-input>
+                        </div>
+                      </div>
+                    </template>
+                    <div style="width: 100%; padding-bottom: 3%; display: flex; justify-content: flex-end;">
+                      <lightning-button variant="brand-outline" label={label.gc_CPC_Order_Reporting_Reset_Button} style="padding-right: 5px;" onclick={handleResetFilters}></lightning-button>
+                      <lightning-button variant="brand" label={label.gc_CPC_Order_Reporting_Apply_Filters_Button} onclick={handleApplyFilters}></lightning-button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Results Table Component -->
+          <div class="result-table-component" style="margin-top: 5%;">
+            <div class="slds-grid">
+              <div class="slds-col slds-size_2-of-3" style="display: flex; align-items: flex-end;">
+                <lightning-input placeholder={search} id="enter-search" name="inline-search-input" label="" type="search" value="" variant="label-hidden" onchange={searchData} class="searchInputClass" style="width: 80%;"></lightning-input>
+              </div>
+              <div class="slds-col slds-size_1-of-3 slds-float_right" style="display: flex; align-items: flex-end; justify-content: right;">
+                <div class="slds-float_right slds-col ExportButton" style="display: flex; align-items: flex-end; justify-content: right;">
+                  <lightning-button variant="base" onclick={download} label={label.gc_CPC_ExportToSpreadsheet}></lightning-button>
+                  <lightning-icon icon-name="doctype:gsheet" size="small" onclick={download} style="padding-bottom: 5px; padding-left: 5px;"></lightning-icon>
+                </div>
+              </div>
+            </div>
+            <template if:true={trackSpinner}>
+              <lightning-spinner size="medium"></lightning-spinner>
+            </template>
+            <article class="slds-card" style="width: 100%;">
+              <div class="slds-card__body slds-card__body_inner" style="padding-left: 0; padding-right: 0;">
+                <div class="slds-grid slds-wrap slds-tabs_card data-table-custom cGC_CC_DataTable data-generic-table-trans">
+                  <div class="slds-col slds-size_1-of-1 data-table-body">
+                    <lightning-datatable key-field="Id" data={currentPageData} columns={columnToDisplay} class="slds-max-medium-table_stacked-horizontal" onrowaction={onClickRowAction} data-id="datarow" hide-checkbox-column={hideCheckboxColumn} onsort={handleSortdata} sorted-by={sortBy} sorted-direction={sortDirection}></lightning-datatable>
+                      <template if:true={emptymessage}>
+                          <h3 class="slds-text-align_center no-available-data"> {label.GC_CPC_Order_Reporting_No_Data} </h3>
+                      </template>
+                      <div class="slds-grid data-table-footer slds-gutters ">
+                        <div class="slds-col slds-size_3-of-5 slds-text-align_right">
+                          <div class="data-table-pagination cGC_CC_DataTable_Pagination">
+                            <div class="slds-float--right">
+                              <template if:true={showPageArrows}>
+                                <template if:true={hasPrev}>
+                                  <button class="paginationIcon slds-button slds-button_neutral" onclick={onPrev}>
+                                    <lightning-icon icon-name='utility:chevronleft' variant="neutral" class="pagination-left" size='x-small'></lightning-icon>
+                                  </button>
+                                </template>
+                                <template if:false={hasPrev}>
+                                  <button disabled class="paginationIcon slds-button slds-button_neutral" onclick={onPrev}>
+                                    <lightning-icon icon-name='utility:chevronleft' variant="neutral" class="pagination-left" size='x-small'></lightning-icon>
+                                  </button>
+                                </template>
+                                <template for:each={totalpages} for:item="pageNumber">
+                                  <button data-id={pageNumber} key={pageNumber} onclick={onPageClick} class="numbersPagination slds-button slds-button_neutral">{pageNumber}</button>
+                                </template>
+                                <template if:true={hasNext}>
+                                  <button class="paginationIcon slds-button slds-button_neutral" onclick={onNext}>
+                                    <lightning-icon icon-name='utility:chevronright' variant="neutral" class="pagination-right" size='x-small'></lightning-icon>
+                                  </button>
+                                </template>
+                                <template if:false={hasNext}>
+                                  <button disabled class="paginationIcon slds-button slds-button_neutral" onclick={onNext}>
+                                    <lightning-icon icon-name='utility:chevronright' variant="neutral" class="pagination-right" size='x-small'></lightning-icon>
+                                  </button>
+                                </template>
+                              </template>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="slds-col slds-text-align_right slds-float_right" style="padding-right: 30px">
+                          <div class="slds-grid slds-wrap slds-gutters slds-grid_vertical-align-center slds-text-align_right slds-float_right">
+                            <div class="slds-form-element data-table-search per-page" style="margin-left: 5px; margin-top: 5px;">
+                              <div class="slds-form-element__control slds-grow">
+                                  <div class="slds-select_container slds-float_right">
+                                    <select class="paginationSelectect slds-select" onchange={updatePageSize}>
+                                      <option key={defaultPage} value={defaultPage} selected="selected">5</option>
+                                      <template for:each={options} for:item="item">
+                                        <option key={item.value} value={item.value}>{item.label}</option>
+                                      </template>
+                                    </select>
+                                  </div>
+                              </div>
+                            </div>
+                            <span style="margin-left: 5px;"> {label.gc_CPC_ItemsPerPage} </span>
+                          </div>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>  
+</template>

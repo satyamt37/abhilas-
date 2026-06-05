@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SPAM_Schedule</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>SPAM Schedule</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/23.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/14.0/apex.js&quot;)}
+
+var dispoDate = &quot;{!Contract_c__c.Disposition_Date__c}&quot;;
+var startDate = &quot;{!Contract_c__c.First_Payment_Date__c}&quot;;
+var endDate = &quot;{!Contract_c__c.Final_Payment_Date__c}&quot;;
+var payAmnt = &quot;{!Contract_c__c.Payment_Amount__c}&quot;;
+var recId = &quot;{!Contract_c__c.Id}&quot;;
+
+if(dispoDate != &apos;&apos;){
+alert(&quot;{!$Label.SPAM_Not_Allowed_on_Inactive_Contracts}&quot;);
+}
+else if(startDate == &apos;&apos; || endDate == &apos;&apos; || payAmnt == &apos;&apos;){
+alert(&quot;{!$Label.SPAM_Start_End_Dates_Blank}&quot;);
+}else{
+var result = sforce.apex.execute(&quot;SPAM_CreateSchedule&quot;, &quot;createAMSchedule&quot;,{currId: recId});
+alert(result);
+window.location.reload();
+}</url>
+</WebLink>

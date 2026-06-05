@@ -1,0 +1,28 @@
+<template>
+    <template if:true={isRowClicked}>
+        <input
+            placeholder={searchPlaceholder}
+            value={selectedValue}
+            type="text"
+            oninput={handleKeyChange}
+            class="slds-m-bottom_small inputsearchstyle2 search-bar"
+            disabled/>
+    </template>
+    <template if:false={isRowClicked}>
+        <input
+            placeholder={searchPlaceholder}
+            value={inputValue}
+            type="text" 
+            oninput={handleKeyChange}
+            onfocus={handleFocus}
+            class={inputClasses}/>
+    </template>
+    <!-- START: Added for 31938 -->
+    <template if:true={paramvalue}>
+        <span class={showCross} title="Clear" onclick={handleClearResult}>
+            <lightning-icon icon-name="utility:close" alternative-text="X" title="X" size="x-small"></lightning-icon>
+        </span>
+    </template>
+
+    <!-- END: Added for 31938 -->
+</template>

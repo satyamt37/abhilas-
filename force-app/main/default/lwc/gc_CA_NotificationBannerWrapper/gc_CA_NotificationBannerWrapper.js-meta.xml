@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Notice Banner Wrapper</masterLabel>
+    <targets>
+        <!-- For Experience Builder sites (Aura-based & LWR) -->
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <!-- Optional: allow on standard Lightning pages too -->
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="pageName" type="String" label="PageName" default="Dealer" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

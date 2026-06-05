@@ -1,0 +1,29 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global" controller="GC_CC_PromoCarouselController">
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+
+	<aura:attribute name="scrollDuration" type="Integer" default="5"/>
+	<aura:attribute name="bannerData" type="GC_Aattributeable[]"/>
+	<!-- show Carousel when there are more than 1 banners-->
+	<!--<aura:if isTrue="{!greaterthan(v.bannerData.length,1)}">-->
+		<div  class="slds-align_absolute-center">
+			<lightning:carousel scrollDuration="{!v.scrollDuration}">
+				<aura:iteration items="{!v.bannerData}" var="banner" indexVar="index">
+					<lightning:carouselImage
+					target="_blank"
+					onclick="{!c.openUrl}"
+		            src="{!banner.imageURL}"
+					id="{!banner.bannerLink}"> <!-- using id attribute as dynamic value since component can't support other types of attributes -->
+		        	</lightning:carouselImage>
+				</aura:iteration>
+		    </lightning:carousel>
+		</div>
+	<!--</aura:if>-->
+	<!-- show an image when there is 1 banner-->
+	<!--<aura:if isTrue="{!equals(v.bannerData.length,1)}">
+		<div  class="slds-align_absolute-center">
+			<a href = "{!v.bannerData[0].bannerLink}" target="_blank"> 
+				<img class="slds-carousel__image" src = "{!v.bannerData[0].imageURL}"/>
+			</a>
+		</div>
+	</aura:if>-->
+</aura:component>

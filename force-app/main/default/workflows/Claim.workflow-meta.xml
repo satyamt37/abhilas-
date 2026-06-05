@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>INS_Notify_Underwriting_Team_on_CE_Claim_Approval</fullName>
+        <ccEmails>ainabadejo_toluwani@perkins.com;conner.mcminn@cat.com;victor.bolzon@perkins.com</ccEmails>
+        <description>Notify Underwriting Team on CE Claim Approval</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>no-reply@catfinancial.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>INS_CE_Claim_Email_Templates/INS_CE_Large_Loss_Approval_Confirmation_Email</template>
+    </alerts>
+    <alerts>
+        <fullName>INS_Send_CE_Claim_Creation_Notification</fullName>
+        <ccEmails>ainabadejo_toluwani@perkins.com;conner.mcminn@cat.com;victor.bolzon@perkins.com</ccEmails>
+        <description>Send CE Claim Creation Notification</description>
+        <protected>false</protected>
+        <senderAddress>no-reply@catfinancial.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>INS_CE_Claim_Email_Templates/INS_CE_Claim_Creation_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>INS_Send_CE_Claim_Reinsurance_Limit_Notification</fullName>
+        <ccEmails>ainabadejo_toluwani@perkins.com;conner.mcminn@cat.com;victor.bolzon@perkins.com</ccEmails>
+        <description>Send CE Claim Reinsurance Limit Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>CFIS_Senior_Claims_Account_Manager_Group</recipient>
+            <type>group</type>
+        </recipients>
+        <senderAddress>no-reply@catfinancial.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>INS_CE_Claim_Email_Templates/INS_CE_Claim_Reinsurance_Limit_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>INS_Send_CE_Claim_Underwriter_Notification</fullName>
+        <ccEmails>ainabadejo_toluwani@perkins.com;conner.mcminn@cat.com;victor.bolzon@perkins.com</ccEmails>
+        <description>Send CE Claim Underwriter Notification</description>
+        <protected>false</protected>
+        <senderAddress>no-reply@catfinancial.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>INS_CE_Claim_Email_Templates/INS_CE_Claim_Underwriter_Notification</template>
+    </alerts>
+</Workflow>

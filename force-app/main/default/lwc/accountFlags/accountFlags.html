@@ -1,0 +1,49 @@
+<template>
+    <lightning-card title="Account Flags" icon-name="standard:entitlement">
+
+        <!-- Loading state -->
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative slds-p-around_large">
+                <lightning-spinner alternative-text="Loading account flags" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error state -->
+        <template lwc:if={hasError}>
+            <div class="slds-p-around_medium">
+                <div class="slds-illustration slds-illustration_small">
+                    <div class="slds-text-longform">
+                        <p class="slds-text-body_regular slds-text-color_error">{error}</p>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Flag sections -->
+        <template lwc:if={hasData}>
+            <lightning-accordion allow-multiple-sections-open active-section-name={activeSections}>
+                <template for:each={sections} for:item="section">
+                    <lightning-accordion-section name={section.name} label={section.label} key={section.name}>
+                        <div class="flag-grid slds-p-horizontal_medium slds-p-bottom_x-small">
+                            <template for:each={section.flags} for:item="flag">
+                                <div class="flag-item" key={flag.key}>
+                                    <lightning-input
+                                        type="checkbox"
+                                        label={flag.label}
+                                        checked={flag.checked}
+                                        disabled
+                                        variant="standard"
+                                        data-key={flag.key}
+                                        class="flag-checkbox"
+                                    ></lightning-input>
+                                    <lightning-helptext content={flag.helpText}></lightning-helptext>
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-accordion-section>
+                </template>
+            </lightning-accordion>
+        </template>
+
+    </lightning-card>
+</template>

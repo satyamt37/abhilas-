@@ -1,0 +1,16 @@
+<aura:component access="global" >
+  <aura:registerEvent name="CurrentQuery" type="c:GC_CC_DataTable_Events"/>
+  <aura:registerEvent name="UpdateData" type="c:GC_CC_DataTable_Events"/>
+  <aura:registerEvent name="CurrentPage" type="c:GC_CC_DataTable_Events"/>
+
+  <div onkeyup="{! c.SearchText }">
+    <lightning:input
+      onchange="{! c.SearchText }"
+      aura:id="enter-search"
+      name="inline-search-input"
+      label="This is a search input with a hidden label. The label is still required for accessibility reasons"
+      type="search"
+      variant="label-hidden"
+    />
+  </div>
+</aura:component>

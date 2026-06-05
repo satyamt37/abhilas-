@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Custom_Metadata_Validation_4</fullName>
+    <active>true</active>
+    <description>When Source = Custom Metadata and  Single_Value_or_List__c = List of Values, Delimiter__c  is required</description>
+    <errorConditionFormula>IF( ISPICKVAL( Source__c, &quot;Custom Metadata&quot; ) &amp;&amp; ISPICKVAL( Value_Type__c , &quot;List of Values&quot; ) &amp;&amp; ISBLANK( Delimiter__c ), true, false )</errorConditionFormula>
+    <errorDisplayField>Delimiter__c</errorDisplayField>
+    <errorMessage>Please indicate how the list of values is delimited</errorMessage>
+</ValidationRule>

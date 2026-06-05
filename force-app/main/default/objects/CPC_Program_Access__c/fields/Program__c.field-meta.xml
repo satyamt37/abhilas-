@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Program__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Associated Program for User Sharing</description>
+    <label>Program</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Account.Product_Type_TSYS__c</field>
+            <operation>equals</operation>
+            <value>Prepaid</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>CPC Program Access</relationshipLabel>
+    <relationshipName>CPC_Program_Access</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

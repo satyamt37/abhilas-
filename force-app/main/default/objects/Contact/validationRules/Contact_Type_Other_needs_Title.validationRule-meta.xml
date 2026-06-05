@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_Type_Other_needs_Title</fullName>
+    <active>false</active>
+    <description>Contact Type equals &quot;Other&quot; therefore &quot;Title&quot; must not be null</description>
+    <errorConditionFormula>AND( ISPICKVAL( Contact_Type__c , &quot;Other&quot;), 
+     ISBLANK( Title ))</errorConditionFormula>
+    <errorDisplayField>Title</errorDisplayField>
+    <errorMessage>Please enter a Title.</errorMessage>
+</ValidationRule>

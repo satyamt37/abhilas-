@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Facility_Code_Rule_1</fullName>
+    <active>true</active>
+    <description>Facility_Code__c field can be populated only when Program_Owner__c is : Cat Inc. OR Cat Financial.
+Also it is not mandatory when Program_Owner__c is : Cat Inc. OR Cat Financial.</description>
+    <errorConditionFormula>AND(AND(
+NOT(ISBLANK(Facility_Code__c)),
+NOT(
+OR(
+ISPICKVAL(Program_Owner__c, &quot;Cat Financial&quot;),
+ISPICKVAL(Program_Owner__c , &quot;Cat Inc.&quot;)
+)
+)
+),NOT($Profile.Name = &quot;System Administrator&quot;))</errorConditionFormula>
+    <errorMessage>Facility Code is applicable only when Program Owner is Cat Inc. OR Cat Financial. It should be blank otherwise.</errorMessage>
+</ValidationRule>

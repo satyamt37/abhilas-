@@ -1,0 +1,196 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    9/6/18
+ - @group 
+ -
+ - @description Conversion of PL_Detail.page
+ -
+ - @log
+ - =============================================================================
+ - Date     Developer       Description
+ - =============================================================================
+ - 9/6/18   dbacher         US541
+ - 5/24/19	fusteeb			ALM2519 - LEX component authorization
+ - 6/21/19  fusteeb			ALM2232 - Keyless Passcode dev
+ - 8/14/19  fusteeb			ALM2563	- Start Mode and Tamper Level
+ - 12/12/20 fusteeb         ALM2991 - Issue Shoulder Tap
+ -->
+<aura:component description="LEX_PL_Detail" controller="LEX_PL_DetailController"
+                implements="flexipage:availableForRecordHome,force:hasRecordId"
+                access="global">
+
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}"/>
+
+    <aura:attribute name="assetRecord" type="Asset__c" access="private"/>
+    <aura:attribute name="userVLAccess" type="Boolean" default="false" access="private"/>        
+	<aura:attribute name="userAccess" type="String" default="DEFAULT" access="private"/>
+    <aura:attribute name="openStartModal" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="openTamperModal" type="Boolean" default="false" access="private"/>
+	<aura:attribute name="isSpinner" default="false" type="Boolean" access="private"/>
+	<aura:attribute name="isSMSpinner" default="false" type="Boolean" access="private"/>
+    <aura:attribute name="toggleBtnTextVal" default="" type="String" access="public"/>
+    
+    <force:recordData aura:id="forceRecord"
+	                  recordId="{!v.recordId}"
+	                  targetFields="{!v.assetRecord}"
+	                  fields="Id, Current_Hours__c, SerialNumber__c, SOURCE__c, PL_CurrentStatus__c,
+                              PL_Machine_Status_TimeStamp__c, PL_Schedule_Command__c,
+                              PL_Current_Start_Mode__c, PL_Start_Mode__c, PL_Start_Mode_TimeStamp__c,
+                              PL_Current_Tamper_Level__c, PL_Tamper_Level__c, PL_Tamper_Level_Timestamp__c,
+                              Asset_Status__c"
+	                  mode="VIEW" />
+
+	<aura:if isTrue="{!v.isSpinner}">
+		<lightning:spinner variant="brand" size="large" alternativeText="Please Wait. Processing..."/>
+	</aura:if>
+
+	<lightning:notificationsLibrary aura:id="notifLib"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.onInit}" />
+
+    <!--<div>{!v.userVLAccess}</div>-->
+    
+    <p class="slds-text-heading_small">
+        <lightning:icon iconName="custom:custom43" size="small" style="margin-right: 13px;" />
+        <b>Machine Commands</b>
+    </p>
+    
+    <div class="backgroundInverse">
+        <lightning:buttonGroup>
+            <lightning:button aura:id="updateBtn"                            
+                              label="{!$Label.c.vl_updateStatus}"
+                              class="custom-button"
+                              onclick="{!c.onUpdateStatus}" />
+            <lightning:button aura:id="retrievePasscodeBtn"
+                              label="{!$Label.c.PL_RetrievePasscode}" 
+                              class="custom-button"
+                              onclick="{!c.onRetrievePasscode}" />                                       
+            <aura:if isTrue="{!AND(!(v.assetRecord.Asset_Status__c == 'EXPIRED' 
+                             || v.assetRecord.Asset_Status__c == 'TERMINATED') 
+                             , v.userVLAccess)}">  
+                <lightning:button aura:id="setTamperBtn" 
+                                  iconName="utility:warning"
+                                  label="{!$Label.c.PL_SetTamper}" 
+                                  class="custom-button"
+                                  onclick="{!c.onSetTamper}"
+                                  title="WARNING: This will apply to a customer's machine."/>
+                <lightning:button aura:id="setStartBtn"
+                                  iconName="utility:warning"
+                                  label="{!$Label.c.PL_SetStart}"
+                                  class="custom-button"
+                                  onclick="{!c.onSetStart}"
+                                  title="WARNING: This will apply to a customer's machine."/>        
+                <lightning:button aura:id="shoulderTapBtn"
+                                  iconName="utility:warning"
+                                  label="{!$Label.c.PL_issueShoulderTap}"
+                                  class="custom-button"
+                                  onclick="{!c.onIssueShoulderTap}" 
+                                  title="WARNING: This will apply to a customer's machine."/>
+            </aura:if>
+        </lightning:buttonGroup>          
+    </div>
+        
+    <!-- START Set Tamper Level Modal -->
+    <aura:if isTrue="{!equals(v.openTamperModal, true)}">
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" 
+                 aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-scrollable slds-modal_medium">
+            <aura:if isTrue="{!v.isSMSpinner}">
+                <lightning:spinner variant="brand" size="large" alternativeText="Please Wait. Processing..."/>
+            </aura:if>
+            <div class="slds-modal__container slds-scrollable" >
+                <header class="slds-modal__header">
+                    <lightning:buttonIcon iconName="utility:close"
+                                          onclick="{!c.onCancelSetTamper}"
+                                          alternativeText="close"
+                                          variant="bare-inverse"
+                                          class="slds-modal__close"/>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{!$Label.c.PL_SetTamper}</h2>
+                </header>
+                
+                <div class="slds-modal__content slds-p-around_medium slds-scrollable" id="modal-content-id-1">
+                    <!--TODO: Why does this not scroll vertical?-->
+                    <lightning:recordEditForm aura:id="editSetTamper" recordId="{!v.recordId}" objectApiName="Asset__c">
+                        <lightning:messages />
+                        <lightning:layout multipleRows="true">
+                            <lightning:layoutItem padding="horizontal-small" size="6">
+                                <lightning:outputField fieldName="PL_Current_Tamper_Level__c"/>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="horizontal-small" size="6">
+                                <lightning:inputField aura:id="tlTamperLevel" fieldName="PL_Tamper_Level__c"/>                                
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="horizontal-small" size="6">
+                                <lightning:outputField fieldName="PL_Pending_Tamper_Level_Status__c"/>
+                            </lightning:layoutItem>
+                            <!-- Schedule Picker -->                            
+                            <lightning:layoutItem padding="horizontal-small" size="6">
+                                <lightning:inputField aura:id="tlScheduleDate" fieldName="PL_Schedule_Command__c"  onchange="{!c.onPickSchedule}"/>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="horizontal-small" size="6">
+                                <lightning:outputField />
+                            </lightning:layoutItem><br/><br/><br/><br/><br/><br/><br/><br/>
+                        </lightning:layout>
+                    </lightning:recordEditForm>
+                </div>                
+                <footer class="slds-modal__footer">
+                    <lightning:button variant="neutral" title="{!$Label.c.cancel}" label="{!$Label.c.cancel}" onclick="{!c.onCancelSetTamper}"/>
+                    <!--<lightning:button variant="brand" title="update" label="{!$Label.c.PL_SetTamper}" onclick="{!c.onUpdateSetTamper}"/>-->
+                    <lightning:button variant="brand" title="update" label="{!v.toggleBtnTextVal}" onclick="{!c.onUpdateSetTamper}"/>
+                </footer>
+            </div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open"></div>
+	</aura:if>
+	<!-- END Set Tamper Level Modal -->
+    <!-- START Set Start Mode Modal -->
+	<aura:if isTrue="{!equals(v.openStartModal, true)}">
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" 
+                 aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_medium">
+			<aura:if isTrue="{!v.isSMSpinner}">
+				<lightning:spinner variant="brand" size="large" alternativeText="Please Wait. Processing..."/>
+			</aura:if>
+            <div class="slds-modal__container slds-scrollable">
+                <header class="slds-modal__header">
+                    <lightning:buttonIcon iconName="utility:close"
+                                          onclick="{!c.onCancelSetStart}"
+                                          alternativeText="close"
+                                          variant="bare-inverse"
+                                          class="slds-modal__close"/>
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{!$Label.c.PL_SetStart}</h2>
+                </header>
+                
+                <div class="slds-modal__content slds-p-around_medium slds-scrollable">
+                    <!--TODO: Why does this not scroll vertical?-->
+                    <lightning:recordEditForm aura:id="editSetStart" recordId="{!v.recordId}" objectApiName="Asset__c">
+                        <lightning:messages />
+                        <lightning:layout multipleRows="true">
+                            <lightning:layoutItem padding="horizontal-small" size="6">
+                                <lightning:outputField fieldName="PL_Current_Start_Mode__c"/>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="horizontal-small" size="6">
+                                <lightning:inputField aura:id="smStartMode" fieldName="PL_Start_Mode__c"/>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="horizontal-small" size="6">
+                                <lightning:outputField fieldName="PL_Pending_Start_Mode_Status__c"/>
+                            </lightning:layoutItem>
+                            <!-- Schedule Picker -->
+                            <lightning:layoutItem padding="horizontal-small" size="6">
+                                <lightning:inputField aura:id="smScheduleDate" fieldName="PL_Schedule_Command__c" onchange="{!c.onPickSchedule}"/>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem padding="horizontal-small" size="6">
+                                <lightning:outputField />
+                            </lightning:layoutItem><br/><br/><br/><br/><br/><br/><br/><br/>
+                        </lightning:layout>
+                    </lightning:recordEditForm>
+                </div>
+                
+                <footer class="slds-modal__footer">
+                    <lightning:button variant="neutral" label="{!$Label.c.cancel}" title="{!$Label.c.cancel}" onclick="{!c.onCancelSetStart}"/>
+                    <lightning:button variant="brand" title="update" label="{!v.toggleBtnTextVal}" onclick="{!c.onUpdateSetStart}"/>
+                </footer>
+            </div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open"></div>
+	</aura:if>
+	<!-- END "Set Start Mode Modal -->
+
+</aura:component>

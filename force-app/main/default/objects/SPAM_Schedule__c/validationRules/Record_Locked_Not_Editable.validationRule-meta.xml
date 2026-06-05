@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Record_Locked_Not_Editable</fullName>
+    <active>true</active>
+    <errorConditionFormula>!ISNEW() &amp;&amp;  PRIORVALUE(Record_locked__c) == TRUE &amp;&amp; Record_locked__c == TRUE</errorConditionFormula>
+    <errorMessage>Record is locked and cannot be edited. Please uncheck the Record Locked flag to edit record.</errorMessage>
+</ValidationRule>

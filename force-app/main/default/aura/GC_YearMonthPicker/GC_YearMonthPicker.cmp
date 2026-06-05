@@ -1,0 +1,38 @@
+<aura:component>
+	<aura:attribute name="startYear" type="String" default="2000"/>
+	<aura:attribute name="endYear" type="String" default="2018"/>
+	<aura:attribute name="monthOptions" type="List" access="private"/>
+	<aura:attribute name="yearOptions" type="List" access="private"/>
+	<aura:attribute name="year" type="String" default="" access="public"/>
+	<aura:attribute name="month" type="String" default="" access="public"/>
+
+	<aura:registerEvent name="yearMonthEvent" type="c:GC_YearMonthPickerEvent"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+	<aura:handler name="change" value="{!v.startYear}" action="{!c.doInit}"/>
+	<aura:handler name="change" value="{!v.endYear}" action="{!c.doInit}"/>
+
+	<aura:method name="runValidation" action="{!c.handleValidation}" access="PUBLIC"/>
+
+	<lightning:layout>
+		<lightning:layoutItem padding="around-small">
+			<lightning:combobox label="{! $Label.c.Year}"
+								aura:id="requiredInput"
+                                class="null-value"
+								required="true"
+								value="{!v.year}"
+                                placeholder="{!$Label.c.GP_None}"
+								options="{! v.yearOptions }"
+								onchange="{! c.handleChange }"/>
+		</lightning:layoutItem>
+		<lightning:layoutItem padding="around-small">
+			<lightning:combobox label="{! $Label.c.Month}"
+								aura:id="requiredInput"
+                                class="null-value"
+								required="true"
+								value="{!v.month}"
+								placeholder="{!$Label.c.GP_None}" options="{! v.monthOptions }"
+								onchange="{! c.handleChange }"/>
+		</lightning:layoutItem>
+	</lightning:layout>
+</aura:component>

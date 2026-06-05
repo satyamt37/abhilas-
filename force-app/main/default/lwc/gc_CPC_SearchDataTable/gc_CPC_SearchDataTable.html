@@ -1,0 +1,33 @@
+<template>
+    
+    <template if:true={isDataFound}>
+
+        <template if:true={isResultFound}>
+            <div class="slds-scrollable_y" style={dataTableStyle}>
+                <c-gc-_-c-p-c-_-custom-data-types
+                    key-field="id"
+                    data={data}
+                    columns={columns}
+                    max-row-selection="1"
+                    hide-checkbox-column
+                    hide-table-header
+                    class="slds-cell-wrap slds-line-clamp">
+                </c-gc-_-c-p-c-_-custom-data-types>
+            </div>
+        </template>
+
+        <template if:false={isResultFound}>
+            <lightning-datatable
+                key-field="id"
+                data={data}
+                columns={columns}
+                max-row-selection="1"
+                hide-checkbox-column
+                hide-table-header
+                class="slds-cell-wrap slds-line-clamp">
+            </lightning-datatable>
+        </template>
+
+    </template>
+
+</template>

@@ -1,0 +1,143 @@
+<!--
+ - @author  Amol (Perficient)
+ - @description
+ - This is a generic data table with inline editing to show any lwc table
+ - @log
+ - Amol -created new component
+ -->
+ <template>
+    
+    <div class="slds-p-vertical_small">
+        <div class="slds-grid slds-wrap slds-tabs_card data-table-custom cGC_CC_DataTable">
+            <template if:true ={showTitle}>
+               
+                <div class="slds-col slds-size_1-of-1 slds-m-bottom_x-small">
+                    <span class="MainTableTitle">{mainTitle}</span>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-m-bottom_medium">
+                     <h2 class="slds-text-heading_small">{title}</h2>
+                </div>
+                
+            </template>
+            <div class="slds-col slds-size_1-of-1 data-table-body">
+                <template if:false ={loadSpinners}> 
+                    <lightning-spinner  size="small">
+                        </lightning-spinner>
+                </template>
+                <lightning-datatable key-field="Id"
+                    data={makePaymentData}
+                    columns={columnList}
+                    class="slds-max-medium-table_stacked-horizontal table-cls dynamic-margin-cls"
+                    onrowaction={onClickRowAction}
+                    sorted-by={sortBy}
+                    sorted-direction={sortDirection}
+                    onsort={handleSortdata}
+                    onrowselection={handleRowSelection}
+                    draft-values={draftValues}
+                    onsave={handleSave}
+                    selected-rows={preSelectedRows}
+                    oncellchange={handleOncellchange}
+                    oncancel={handleOncancel}
+                   >
+                </lightning-datatable>
+
+                <template if:true={emptymessage}>
+                    <h3 class="slds-text-align_center no-available-data">
+                     {label.noDataAvailable}
+                    </h3>
+                </template>
+
+               
+            </div>
+        </div>
+        <!-- Start for link to transaction page section -->
+        <template if:true ={showTransactionSection}>
+            <div class="slds-form-element slds-m-top_small">
+                <a onclick={handleTransactionSection}>{label.additionalInformationOnInvoice}</a>
+          </div>
+          </template>
+          <!-- End for link to transaction page section -->
+ 
+        <template if:true ={showCalculation}>
+            <div class="slds-grid slds-wrap totals slds-m-top_medium align-flex-endClc">
+            <div class="slds-col slds-size_1-of-12 slds-large-size_5-of-12 slds-medium-size_3-of-12">
+               
+            </div>
+            <div class="slds-col slds-size_5-of-12 slds-large-size_3-of-12 slds-text-align--right slds-medium-size_3-of-12">
+                <span class="slds-align-right">
+                    <b><lightning-formatted-text value={label.total_Amount_Due}></lightning-formatted-text></b>:
+                </span>
+            </div>
+            <div class="slds-col slds-size_5-of-12 slds-large-size_3-of-12 slds-medium-size_3-of-12">
+                <!-- <br class="showmobile" style="display:none;" /> -->
+                <lightning-formatted-number value={totalAmountDue}
+                            class="slds-text-align--right slds-m-left_x-small"
+                            format-style="currency"
+                            currency-code={currencyIsocodeValue}
+                            currency-display-as="code">
+                </lightning-formatted-number>
+                    
+            </div>
+            <div class="slds-col slds-size_1-of-12 slds-large-size_1-of-12 slds-medium-size_3-of-12">
+               
+            </div>
+        </div>
+        <div class="slds-grid slds-wrap totals align-flex-endClc">
+            <div class="slds-col slds-size_1-of-12 slds-large-size_5-of-12 slds-medium-size_2-of-12 ">
+               
+            </div>
+            <div class="slds-col slds-size_5-of-12 slds-large-size_3-of-12 slds-text-align--right slds-medium-size_4-of-12">
+                <span class="slds-align-right">
+                <b><lightning-formatted-text  value={label.total_Amount_To_Be_Paid} class="slds-text-align--right"></lightning-formatted-text></b>:
+                </span>
+          
+            </div>
+         
+            <div class="slds-col slds-size_5-of-12 slds-large-size_3-of-12 slds-medium-size_4-of-12 "> 
+                    <!-- <br class="showmobile" style="display:none;" /> -->
+                <lightning-formatted-number value={totalAmountToBePaid}
+                class="slds-text-align--right slds-m-left_x-small "
+                format-style="currency"
+                currency-code={currencyIsocodeValue}
+                currency-display-as="code">
+                </lightning-formatted-number>
+                
+            </div>
+            <div class="slds-col slds-size_1-of-12 slds-large-size_1-of-12 slds-medium-size_2-of-12 ">
+               
+            </div>
+            </div>
+        </template>
+        <!-- for footer section -->
+        <template if:true ={showFooter}>
+            <div class="slds-form-element slds-m-top_small">
+ 
+            <b><lightning-input
+              type="checkbox"
+              label={label.authorization_financial_service}
+              value=""
+              class="checkAuthorizedValue"
+              required
+            >
+            </lightning-input></b>
+          </div>
+         
+            <div class="slds-grid slds-grid_align-end slds-wrap">
+            <div
+              class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-text-align_right"
+            >
+              <lightning-button
+                variant="brand"
+                label={label.submit_payment}
+                title={label.submit_payment}
+                onclick={handleSubmit}
+              ></lightning-button>
+            </div>
+          </div>
+        </template>
+    </div>
+    <template if:true ={submitPaymentLoader}> 
+        <lightning-spinner  size="small">
+            </lightning-spinner>
+    </template>
+</template>

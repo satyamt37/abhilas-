@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pre_Qualification_Amount_old__c</fullName>
+    <formula>if(and(ISPICKVAL(Division__c , &quot;BCP&quot;) , OR(Country=&quot;United States&quot;, Country=&quot;US&quot;, Country=&quot;USA&quot;, Country=&quot;U.S.&quot;), SBRI_Knockout_Score__c = &quot;L&quot;),  200000,
+if(and(OR(ISPICKVAL(Division__c , &quot;GCI&quot;),ISPICKVAL(Division__c , &quot;Paving&quot;),ISPICKVAL(Division__c , &quot;Forestry&quot;),ISPICKVAL(Division__c , &quot;Industrial &amp; Waste&quot;)) , OR(Country=&quot;United States&quot;, Country=&quot;US&quot;, Country=&quot;USA&quot;, Country=&quot;U.S.&quot;), SBRI_Knockout_Score__c = &quot;L&quot;), 350000,0))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Pre-Qualification Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Currency</type>
+</CustomField>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ANZ_Credit_LOC_List</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>RM_Total_Potential_Exposure__c</columns>
+    <columns>Approved_Credit__c</columns>
+    <columns>Decision_Expires__c</columns>
+    <columns>Dealer_Rep__c</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>RMComments__c</columns>
+    <columns>CASES.TYPE</columns>
+    <columns>CRR__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>contains</operation>
+        <value>Ashika Nand,CFAL Credit Queue,Timothy Ethangatta,Australia Credit Team,Travis Bone,Rodney Clifford,Lonita Krupic,Aaron Kostopoulos,JIMMY NGUYEN,MEGHA LEHAL,COREY HAMILTON-INCE</value>
+    </filters>
+    <filters>
+        <field>CASES.SUBJECT</field>
+        <operation>contains</operation>
+        <value>LOC</value>
+    </filters>
+    <filters>
+        <field>CASES.SUBJECT</field>
+        <operation>notContain</operation>
+        <value>dd</value>
+    </filters>
+    <filters>
+        <field>Next_Step__c</field>
+        <operation>contains</operation>
+        <value>60</value>
+    </filters>
+    <label>ANZ LOC List</label>
+</ListView>

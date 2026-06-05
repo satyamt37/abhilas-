@@ -1,0 +1,16 @@
+<apex:page standardController="Plan_Activities__c" extensions="KCP_InsertDeleteController">
+	<apex:pageMessages />
+		<apex:form >
+			<apex:pageBlock title="Insert new KCP Activity">
+				<apex:pageBlockButtons >
+					<apex:commandButton value="Save" title="" action="{!Save}"/>
+					<apex:commandButton value="Save and New" title="" action="{!SaveAndNew}"/>
+					<apex:commandButton value="Back" title="" action="{!GoToKCP}"/>
+				</apex:pageBlockButtons>
+				<apex:pageBlockSection title="" columns="1" showHeader="False">
+					<apex:inputField value="{!kcpPlan.Activity_Name__c}"/>
+					<apex:inputField value="{!kcpPlan.Activity_Sequence__c}"/>					
+				</apex:pageBlockSection>
+			</apex:pageBlock>
+		</apex:form>
+</apex:page>

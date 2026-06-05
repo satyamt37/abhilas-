@@ -1,0 +1,173 @@
+<template>
+    <!--If true then it's Invoice Bill Copies-->
+    <template if:true={isDataLoad}>
+       <template if:true={isInvoice}>
+          <c-gc_-c-a_-page-header title={label.invoiceBillCopiesPageTitle}  button-title={label.btnLabel}  cat-card-url={catCardListUrl}></c-gc_-c-a_-page-header>
+          <div class="slds-m-top_medium">
+             <h4>
+                <lightning-formatted-text class="accNameClass" value={accName}></lightning-formatted-text>
+                - 
+                <lightning-formatted-text class="accNameClass" value={accNumber}></lightning-formatted-text>
+             </h4>
+          </div>
+          <p></p>
+          <!--Invoice Date Fileter START-->
+          <div class="slds-box slds-m-bottom_medium slds-m-top_small" >
+             <span
+                style="
+                font-family: arial;
+                font-size: 12px;
+                padding-left: 0px;
+                padding-bottom: 10px;
+                "
+                class="slds-m-bottom_medium slds-m-left_small"
+                >{label.please_choose_date_range}
+             </span>
+             <br/>
+             <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-around_small">
+                   <lightning-input
+                      class=""
+                      type="date"
+                      name={label.start_date}
+                      label={label.start_date}
+                      value={startDate}
+                      onchange={onStartDateChange}
+                      ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-around_small">
+                   <lightning-input
+                      class=""
+                      type="date"
+                      name={label.end_date}
+                      label={label.end_date}
+                      value={endDate}
+                      onchange={onEndDateChange}
+                      ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12  record-text-view">
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 margin-label-value">
+                   <div class="slds-clearfix">
+                      <div class="slds-float_right">
+                         <lightning-button variant="brand-outline" 
+                            name={label.reset}
+                            label={label.reset}
+                            title={label.reset}
+                            onclick={resetDates}
+                            ></lightning-button>
+                         <lightning-button variant="brand"
+                            name={label.apply_filter}
+                            label={label.apply_filter}
+                            title={label.apply_filter}
+                            class="slds-m-left_medium"
+                            onclick={applyFilter}
+                            ></lightning-button>
+                      </div>
+                   </div>
+                </div>
+             </div>
+          </div>
+          <!--Invoice Date Filter END-->
+          <template if:true={isFilter}>
+          <c-gc-_-c-a-_-data-table-generic load-spinners={loadSpinners} accdata={Statementdata} column-list={invoicecolumnsList} is-search={isSearch} onviewfiservstatement={handleViewStatement}><!--71166 onviewfiservstatement-->
+          </c-gc-_-c-a-_-data-table-generic>
+         </template>
+       </template>
+       <!--If False then it's Statement Bill-->
+       <template if:false={isInvoice}>
+          <c-gc_-c-a_-page-header title={label.statementsBilPageTitle}  button-title={label.btnLabel}  cat-card-url={catCardListUrl}></c-gc_-c-a_-page-header>
+          <div class="slds-m-top_medium">
+             <h4>
+                <lightning-formatted-text class="accNameClass" value={accName}></lightning-formatted-text>
+                - 
+                <lightning-formatted-text class="accNameClass" value={accNumber}></lightning-formatted-text>
+             </h4>
+          </div>
+          <p></p>
+          <!--Checkbox 'Review the New Statement Guide' by Kevin 56880-->
+            <template if:true={showStatementPdf}>
+            <div style="padding-top: 8px;">
+               <lightning-icon icon-name="doctype:pdf" alternative-text="PDF" title="PDF" size="small"></lightning-icon>
+               &nbsp;{label.reviewThe}&nbsp;<a href={hrefLink} target="_blank" data-title="New Statement Guide">{label.newStatementGuide}</a>
+            </div>
+            </template>
+         <!--End 'New Statement Guide'-->
+          <!--Statement Date Fileter START-->
+          <div class="slds-box slds-m-bottom_medium slds-m-top_small" >
+             <span
+                style="
+                font-family: arial;
+                font-size: 12px;
+                padding-left: 0px;
+                padding-bottom: 10px;
+                "
+                class="slds-m-bottom_medium slds-m-left_small"
+                >{label.please_choose_date_range}
+             </span>
+             <br/>
+             <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-around_small">
+                   <lightning-input
+                      class=""
+                      type="date"
+                      name={label.start_date}
+                      label={label.start_date}
+                      value={startDate}
+                      onchange={onStartDateChange}
+                      ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-around_small">
+                   <lightning-input
+                      class=""
+                      type="date"
+                      name={label.end_date}
+                      label={label.end_date}
+                      value={endDate}
+                      onchange={onEndDateChange}
+                      ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12  record-text-view">
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 margin-label-value">
+                   <div class="slds-clearfix">
+                      <div class="slds-float_right">
+                         <lightning-button variant="brand-outline" 
+                            name={label.reset}
+                            label={label.reset}
+                            title={label.reset}
+                            onclick={resetDates}
+                            ></lightning-button>
+                         <lightning-button variant="brand"
+                            name={label.apply_filter}
+                            label={label.apply_filter}
+                            title={label.apply_filter}
+                            class="slds-m-left_medium"
+                            onclick={applyFilter}
+                            ></lightning-button>
+                      </div>
+                   </div>
+                </div>
+             </div>
+          </div>
+          <!--Statement Date Filter END-->
+          <template if:true={isFilter}>
+          <c-gc-_-c-a-_-data-table-generic load-spinners={loadSpinners} accdata={Statementdata} column-list={statementscolumnsList} is-search={isSearch} onviewfiservstatement={handleViewStatement}><!--71166 onviewfiservstatement-->
+          </c-gc-_-c-a-_-data-table-generic>
+         </template>
+         <!--us: 61167 starts here-->
+         <template if:true={showPaperlessBilling}>
+            <c-gc_-c-a_-paper-less-billing></c-gc_-c-a_-paper-less-billing>
+         </template>
+         <!--us: 61167 ends here-->
+       </template>
+       <lightning-formatted-rich-text value={label.statementBillContactUs}></lightning-formatted-rich-text>
+    </template>
+    <template if:false={isSpinner} class="slds-is-relative">
+      <lightning-spinner
+         alternative-text="Loading"
+         size="medium"
+         style="z-index: 1">
+      </lightning-spinner>
+   </template>
+ </template>

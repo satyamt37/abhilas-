@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INS_Claim_Amount_Range_Flag__c</fullName>
+    <complianceGroup>Insurance</complianceGroup>
+    <description>This was created as part of the CE Claims project.
+
+Created By: Toluwani Aina-Badejo  
+Description: US-68671 - Created to visually indicate which tier the claim amount falls into, enabling appropriate action to be taken.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+  ISBLANK(ActualAmount),
+  NULL,
+  IF(
+    AND(
+      NOT(ISBLANK(LossDate)),
+      OR(
+        ISBLANK(INS_TPA_Approval_Limit__c),
+        ISBLANK(INS_Reinsurer_Limit__c)
+      )
+    ),
+    &quot;⚠️ Missing Required Limit(s).&quot;,
+    IF(
+      AND(
+        ActualAmount &lt;= INS_TPA_Approval_Limit__c,
+        ActualAmount &lt;= INS_Reinsurer_Limit__c
+      ),
+      IMAGE(&quot;/resource/INSGreenFlag&quot;, &quot;&quot;, 16, 16) &amp; &quot; Within TPA Approval Limit&quot;,
+      IF(
+        AND(
+          ActualAmount &gt; INS_TPA_Approval_Limit__c,
+          ActualAmount &lt;= INS_Reinsurer_Limit__c
+        ),
+        IMAGE(&quot;/resource/INSAmberFlag&quot;, &quot;&quot;, 16, 16) &amp; &quot; Above TPA Approval Limit&quot;,
+        IF(
+          AND(
+            ActualAmount &gt; INS_TPA_Approval_Limit__c,
+            ActualAmount &gt; INS_Reinsurer_Limit__c
+          ),
+          IMAGE(&quot;/resource/INSRedFlag&quot;, &quot;&quot;, 16, 16) &amp; &quot; Above Reinsurance Limit&quot;,
+          NULL
+        )
+      )
+    )
+  )
+)</formula>
+    <label>Claim Amount Range Flag</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

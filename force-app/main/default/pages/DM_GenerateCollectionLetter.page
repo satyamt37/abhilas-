@@ -1,0 +1,814 @@
+<apex:page standardController="Contract_Letter__c" extensions="DM_CollectionLetterController" lightningStylesheets="true">
+    <apex:outputPanel id="disclaimerBlock" >
+        <apex:pageMessages />
+    </apex:outputPanel>
+    <apex:form >
+        <apex:pageBlock title="{!$Label.contract_letters}">
+            <apex:commandlink value="{!$Label.goback_to_contract}" action="{!GoToContract}" />
+            <apex:pageBlockSection title="" columns="1" showHeader="False">
+                <apex:pageBlockSectionItem >
+                    <apex:outputPanel >
+                        <apex:selectList value="{!selectedLetterType}" size="1" style="width:350px">
+                            <apex:actionSupport event="onchange" action="{!selectLetter}" rerender="detailPanel,disclaimerBlock" />
+                            <apex:selectOptions value="{!contractLetterType}" />
+                        </apex:selectList> &nbsp;
+                        <apex:commandButton value="{!$Label.generate_letter}" title="" action="{!generateLetter}"></apex:commandButton>
+                    </apex:outputPanel>
+                </apex:pageBlockSectionItem>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="" columns="1" showHeader="false">
+                <apex:outputPanel >&nbsp;</apex:outputPanel>
+            </apex:pageBlockSection>
+            
+            
+            <apex:outputPanel id="detailPanel">
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'CN Internal Demand'}">
+                    <apex:inputField value="{!Contract_Letter__c.Aging_Date__c}" />                 
+                    <apex:inputField value="{!Contract_Letter__c.Amount_field__c}" />                   
+                    <apex:inputField value="{!Contract_Letter__c.Full_Payment_Before_Date__c}" />                   
+                    <apex:inputField value="{!Contract_Letter__c.Caterpillar_Name__c}" />                   
+                    <apex:inputField value="{!Contract_Letter__c.Caterpillar_Phone_Number__c}" />
+                </apex:pageBlockSection>
+                                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'ITPAYROLLLTR'}">
+                    <apex:inputField value="{!Contract_Letter__c.MED_Company_Name__c}" required="true"/>
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'ITCRCTREVLTR'}">
+                    <apex:inputField value="{!Contract_Letter__c.Communication_Date__c}" required="true"/>
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!(refClass.Letter_Code__c == 'ESLOANFINLTR' || refClass.Letter_Code__c == 'ESLOANSURLTR')}"> 
+                    <apex:inputField value="{!Contract_Letter__c.Power_Of_Attorney_Granted_Date__c}" required="true"/> <!-- MED SV2 Changes -->
+                </apex:pageBlockSection> 
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'PTPOLICYCANLTR'}"> 
+                    <apex:inputField value="{!Contract_Letter__c.Policy_Number__c}" required="true"/> <!-- MED SV2 Changes -->
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Letter_Code__c == 'ITAPPTRMPARLTR'}"> <!-- MED SV2 Changes -->
+                    <apex:inputField value="{!Contract_Letter__c.Date_Buyout_is_Requested__c}" required="true"/>
+                    <apex:inputField value="{!Contract_Letter__c.Installment_Fee_Amount__c}" required="true"/>
+                    <apex:inputField value="{!Contract_Letter__c.Insurance_Fee_Amount__c}" required="true"/>
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'CN External Demand'}">
+                    <apex:inputField value="{!Contract_Letter__c.Aging_Date__c}" />                 
+                    <apex:inputField value="{!Contract_Letter__c.Law_Firm__c}" />                   
+                    <apex:inputField value="{!Contract_Letter__c.Amount_field__c}" />                   
+                    <apex:inputField value="{!Contract_Letter__c.Attorney_At_Law__c}" />                    
+                    <apex:inputField value="{!Contract_Letter__c.Telephone_number_of_the_Law_Firm__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'CN Repo'}">
+                    <apex:inputField value="{!Contract_Letter__c.Aging_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Repo_Agent__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'Cat Name'}">
+                    <apex:inputField value="{!Contract_Letter__c.Caterpillar_Name__c}" />
+                </apex:pageBlockSection>
+                <!--3057 starts-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'Lien'}">
+                    <apex:inputField value="{!Contract_Letter__c.State__c}" />
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.County_Contract}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Repo_Agency_County__c}" />
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+                <!--3057 ends-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'Dubai Default'}">
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Name__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Caterpillar_Name__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Agreed_Due_Date__c}" />                    
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'UK Default'}">
+                    <apex:inputField value="{!Contract_Letter__c.Outstanding_Amount__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Agreed_Due_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Amount_Payable_on_Agreement__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Amount_Paid_to_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Rebate_Amount_calculated_on_Settlement__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Amount_from_Termination_Under_Rights__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Caterpillar_Name__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'NL Default'}">
+                    <apex:inputField value="{!Contract_Letter__c.Outstanding_Amount__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'UK Termination'}">             
+                    <apex:inputField value="{!Contract_Letter__c.Date_on_Term_of_Rights_Regulated__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Total_Arrears_on_Term_of_Right_Regulated__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Total_Balance_on_Term_of_Right_Regulated__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Caterpillar_Name__c}" />                   
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'JP 31'}">
+                    <apex:inputField value="{!Contract_Letter__c.Branch_Name_Of_Dealer__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Amount_field__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Past_Due_Charge_Amount__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Contact_Phone__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Contact_Name__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'JP 61'}">
+                    <apex:inputField value="{!Contract_Letter__c.Branch_Name_Of_Dealer__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Number_Of_Months_Past_Due__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Oldest_Month_of_Past_Due__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Latest_Month_of_Past_Due__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Amount_field__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Past_Due_Charge_Amount__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Contact_Phone__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Contact_Name__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'Oman'}">               
+                    <apex:inputField value="{!Contract_Letter__c.Caterpillar_Name__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'Mexico'}">             
+                    <apex:inputField value="{!Contract_Letter__c.Mx_TollFree__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Mx_Email__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'MY Demand'}">
+                    <apex:inputField value="{!Contract_Letter__c.Attn_To__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Hire_Purchase_Agreement_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Contract_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Settle_By_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Amount_Due__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'PH Demand'}">
+                    <apex:inputField value="{!Contract_Letter__c.Attn_To__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Contract_Type__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Agreement_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Settlement_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Amount_Due__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'SG Demand'}">
+                    <apex:inputField value="{!Contract_Letter__c.Attn_To__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Hire_Purchase_Agreement_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Settle_By_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Amount_Due__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'TH Release'}">
+                    <apex:inputField value="{!Contract_Letter__c.Document_No__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Engine_No__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Legal_Address__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'FR1'}">
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Service_Rep_Name__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Service_Rep_Email__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Service_Rep_Phone__c}" />
+                </apex:pageBlockSection>
+                <!--1798-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'FRD'}">
+                    <apex:inputField value="{!Contract_Letter__c.Dealer_Address__c}" />
+                </apex:pageBlockSection>
+                <!--1798-->
+                <!--2695-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'NameTMPhone'}">
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.territory_Manager_phone}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Phone__c}"/>
+                    </apex:pageBlockSectionItem> 
+                    <apex:inputField value="{!Contract_Letter__c.Contact_Name__c}"/>
+                </apex:pageBlockSection> 
+                <!--2695-->
+                <!--2579-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'FRL'}">
+                    <!--90881 Start-->
+                    <apex:inputField value="{!Contract_Letter__c.Salutation__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Material_Current_Hours__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Material_Return_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Material_Stipulated_Hours__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Number_of_days__c}" />
+                </apex:pageBlockSection>
+                <!--90881 End-->
+                <!--91012 Start-->
+                 <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BE'}">
+                    
+                    <!--<apex:inputField value="{!Contract_Letter__c.Salutation__c}" />-->
+                    <apex:inputField value="{!Contract_Letter__c.Material_Current_Hours__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Material_Return_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Material_Stipulated_Hours__c}" />
+					<apex:inputField value="{!Contract_Letter__c.Number_of_days__c}" />
+
+					</apex:pageBlockSection>
+				<!--91012 End-->
+                <!--93791 Start-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BE1'}">
+                    
+                    <apex:inputField value="{!Contract_Letter__c.Signature_Date__c}" />
+                    
+                </apex:pageBlockSection>
+                <!--93791 End-->
+                <!--97000 Start-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BE3'}">
+                    
+                    <apex:inputField value="{!Contract_Letter__c.Contract_Signature_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Date_de_mise_en_demeure__c}" />
+                    
+                </apex:pageBlockSection>
+                <!--97000 End-->
+                <!--96981 Start-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BE4'}">
+                    
+                    <apex:inputField value="{!Contract_Letter__c.Contract_Signature_Date__c}" />
+                    
+                </apex:pageBlockSection>
+                <!--96981 End-->
+<!--96981 Start-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BE6'}">
+                    
+                    <apex:inputField value="{!Contract_Letter__c.Description__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Purchase_Amount__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Tax__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Tax_Exempt__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Mandate_ID__c}" />
+
+                    
+                </apex:pageBlockSection>
+                <!--96981 End-->
+                <!--2579-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'FR2'}">
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Service_Rep_Name__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Service_Rep_Email__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Service_Rep_Phone__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Termination_Amount__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Termination_Tax__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Termination_Total__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'TH Term'}">
+                    <apex:inputField value="{!Contract_Letter__c.Settlement_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Termination_Date__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'TH Demand'}">
+                    <apex:inputField value="{!Contract_Letter__c.Settle_By_Date__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'Repo'}">
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Name__c}" />  
+                    <apex:inputField value="{!Contract_Letter__c.Contact_Name__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Date_of_Default__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Terms_of_Contract__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Date_of_Repossession__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Date_of_Issuance__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Detail_of_Event__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Due Date'}">
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.Due_Date}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Date__c}" />
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Close Date'}">
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.Close_Date}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Date__c}" />
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Buyout'}">
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Contact__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Created_By__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Mx_Email__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Lien'}">
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Contact__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Cash Fin'}">
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.Total_Amount}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Amount_field__c}" />
+                    </apex:pageBlockSectionItem>
+                    <apex:inputField value="{!Contract_Letter__c.Total_Amount_Words__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Number_of_Assets__c}" />
+                </apex:pageBlockSection>
+                <!--1845 1846--><!--1956 1957-->
+                <apex:pageBlockSection rendered="{!refClass.Manual_Fields__c == 'DueAmount'}"> 
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.Past_Due_Amount}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Amount_Due_Words__c}" />
+                    </apex:pageBlockSectionItem>
+                    <!--  <apex:inputField value="{!Contract_Letter__c.Past_Due_Charge_Amount__c}" /> -->
+                </apex:pageBlockSection>
+                <!--1845 1846--><!--1956 1957-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Mod'}">
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Contact__c}" />
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.Due_Date}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Date__c}" />
+                    </apex:pageBlockSectionItem>
+                    <apex:inputField value="{!Contract_Letter__c.Created_By__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Phone__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Mx_Email__c}" />
+                </apex:pageBlockSection>
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Add'}">
+                    <apex:inputField value="{!Contract_Letter__c.Doc_Name__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Mail_Reason__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Created_By__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Mx_Email__c}" />
+                </apex:pageBlockSection>
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Dealer'}">
+                    <apex:inputField value="{!Contract_Letter__c.Dealer_List__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Amount_Due__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Amount_Due_Words__c}" />
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.Invoice_Date}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Date__c}" />
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.payment_date}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Full_Payment_Before_Date__c }" />
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Refi'}">
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Contact__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Commencement_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Amount__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Installments_Refinance__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Term__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Monthly_Payment_Amount__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.First_Payment_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Monthly_Interest_Rate__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Collateral__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Current_Monthly_Payment_Value__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Month_to_start_payments__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Year_to_start_payments__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Document_Due_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Created_By__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Phone__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Mx_Email__c}" />
+                </apex:pageBlockSection>
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Ins'}">
+                    <apex:inputField value="{!Contract_Letter__c.Insurance_Company_Name__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Email_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Contract_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Ins_Doc_No__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Insurance_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Full_Payment_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Outstanding_Amount__c}" />
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.Outstanding_Amount_Words}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Amount_Due_Words__c}"/>
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+                
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Title'}">
+                    <apex:inputField value="{!Contract_Letter__c.Date__c}" />
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.New_Customer_Name}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Customer_Name__c}"/>
+                    </apex:pageBlockSectionItem>
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Contact__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Created_By__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Phone__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Mx_Email__c}" />
+                </apex:pageBlockSection>
+                <!-- 1446start -->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Ins & Pay'}">
+                    <apex:inputField value="{!Contract_Letter__c.Insurance_Company_Name__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Insurance_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Contract_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Buyout_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Insurance_Amount__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Insurance_Amount_Words__c}" />
+                    
+                </apex:pageBlockSection>
+                <!-- 1446end -->
+                
+                <!-- 3321 STARTS-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR Partial'}">
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.Customers_Insurance_Company}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Insurance_Company_Name__c}" />
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.Request_Receipt_Date}"/>   
+                        <apex:inputField value="{!Contract_Letter__c.Due_Date_c__c}" />
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.CNPJ_number_of_the_company_client_CPF}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Material_Current_Hours__c}" />
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.Contract_Base_Date}"/> 
+                        <apex:inputField value="{!Contract_Letter__c.Contract_Date__c}" />
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.Claim_number}"/> 
+                        <apex:inputField value="{!Contract_Letter__c.Number_of_days__c}" />
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.Policy_Proposal_Number}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Number_Of_Months_Past_Due__c}" />
+                    </apex:pageBlockSectionItem>
+                    <apex:pageBlockSectionItem >
+                        <apex:outputText value="{!$Label.New_Customer_Name}"/>
+                        <apex:inputField value="{!Contract_Letter__c.Customer_Name__c}"/>
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+                <!--3321 ENDS-->
+                
+                <!--3345-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'ManualBuyout'}">
+                    <apex:inputField value="{!Contract_Letter__c.OEBS_Termination_Quote__c}" />                   
+                </apex:pageBlockSection>
+                <!--3345-->
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'CPF1'}">
+                    <apex:inputField value="{!Contract_Letter__c.Fax__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Phone__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Mx_Email__c}" />
+                    
+                </apex:pageBlockSection>
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'CPF2'}">
+                    <apex:inputField value="{!Contract_Letter__c.Expiration_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Created_By__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Title__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Legal_Entity__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Phone__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Fax__c}" onblur="formatPhone(this)" /> <!--2953-->
+                    <apex:inputField value="{!Contract_Letter__c.Mx_Email__c}" />
+                </apex:pageBlockSection>
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'CPF-OEBS'}">
+                    <apex:inputField value="{!Contract_Letter__c.Expiration_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Created_By__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Title__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Legal_Entity__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Phone__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Fax__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Mx_Email__c}" />
+                </apex:pageBlockSection>
+                <!--USORACLE-->
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'Name'}">
+                    <apex:inputField value="{!Contract_Letter__c.Customer_Name__c}" /> <!--52545-->
+                </apex:pageBlockSection>
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'LSP'}">
+                    <apex:inputField value="{!Contract_Letter__c.Gross_Sales_Price__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Additional_Extended_Warranty__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Late_Charges__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Sales_Tax__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Personal_Property_Tax_PPT__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Remaining_Rent__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Other__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Total__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.PO__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Due_Date_c__c}" /> 
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'PRL'}">
+                    <apex:inputField required="true" value="{!Contract_Letter__c.Principal_Payment_Amount__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.New_Payment_Amount__c}" /> 
+                    <apex:inputField value="{!Contract_Letter__c.New_Termination_Date__c}" /> <!--52155-->
+                </apex:pageBlockSection>                
+                <!--USORACLE-->
+                <!---Anzi-->
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'anzi'}">
+                    <apex:inputField value="{!Contract_Letter__c.Contact_Name__c}" />
+                    <apex:pageblocksectionitem >
+                        <apex:outputLabel value="Agreement Instruction"></apex:outputLabel>
+                        <apex:actionRegion > 
+                            <apex:inputField value="{!Contract_Letter__c.Agreement_Instruction__c}" > 
+                                <apex:actionSupport event="onchange" rerender="fmv1" />
+                            </apex:inputField>
+                        </apex:actionRegion></apex:pageblocksectionitem>
+                </apex:pageBlockSection> 
+                <apex:pageBlockSection title="" columns="1" showHeader="false" id="fmv1" rendered="true">
+                    <apex:inputField value="{!Contract_Letter__c.Fair_Market_Value__c}" rendered="{!IF(Contract_Letter__c.Agreement_Instruction__c ='Operating Lease' , true, false)}"> </apex:inputField>
+                </apex:pageBlockSection>
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'AUNZCName'}">
+                    <apex:inputField value="{!Contract_Letter__c.Contact_Name__c}" />
+                </apex:pageBlockSection>
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'AUNZ'}">
+                    <apex:inputField value="{!Contract_Letter__c.Contact_Email__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Case_Owner__c}" />
+                </apex:pageBlockSection>
+                <!---Anzi-->
+                
+                <!---ALM 3868-->
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'AUBNT'|| refClass.Manual_Fields__c == 'NZBNT'), true,false)}">
+                    <apex:inputField value="{!Contract_Letter__c.Guarantor__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Due_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Case_Owner__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Case_Owner_Title__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'AUTNT'|| refClass.Manual_Fields__c == 'NZTNT'), true,false)}">
+                    <apex:inputField value="{!Contract_Letter__c.Guarantor__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Case_Owner__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Case_Owner_Title__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Date_of_Breach_Notice__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Resolve_Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Payout_Amount__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.AUNZ_Dealer_Address__c}" /> 
+                </apex:pageBlockSection>
+                <!---ALM 3898-->
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!IF((refClass.Manual_Fields__c == 'UKDefReg'|| refClass.Manual_Fields__c == 'UKTerNotice'|| refClass.Manual_Fields__c =='UKRegInArrNotice'|| refClass.Manual_Fields__c =='UKRegSubArrNotice'), true,false)}">
+                    <apex:inputField value="{!Contract_Letter__c.Date__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Caterpillar_Name__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Caterpillar_Title__c}" />
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BR POV'}">
+                    <apex:inputField value="{!Contract_Letter__c.Brand__c}" />
+                    <apex:inputField value="{!Contract_Letter__c.Purchase_Option_Value__c}" />
+                </apex:pageBlockSection>
+                
+                <!---US51253 start-->
+                 <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!refClass.Manual_Fields__c == 'BRPL'}">
+                    <apex:inputField value="{!Contract_Letter__c.Brand__c}" />   
+                </apex:pageBlockSection>
+                <!--US51253 End--->
+                
+                <!---buyouts naca-->
+                <apex:pageBlockSection id="buyoutlst" title="Related Buyout" rendered="{!ContainsBuyout}" > 
+                    <apex:pageBlockSectionItem >
+                        <apex:outputpanel id="bList">
+                            <apex:pageBlockTable value="{!BuyoutList}" var="b" rendered="true" id="buyoutTable">
+                                <apex:column id="chkbox">
+                                    <apex:facet name="header"> <apex:inputCheckbox id="chkAll" value="{!selectAllBuyout}" onclick="checkAllBuyout(this)"/></apex:facet>
+                                    <!--    <input type="checkbox" name="sel" value="{!a.selected}">{!a.selected} </input>  -->
+                                    <apex:inputCheckbox id="checkbuyout" value="{!b.selected}" />
+                                </apex:column>
+                                
+                                <apex:column >
+                                    <apex:outputLink value="/{!b.buyout.Id}" target="_Blank">{!b.buyout.Name}</apex:outputLink>
+                                    <apex:facet name="header">                  
+                                        <apex:commandLink value="Buyout Name {!IF(sortExp=='BuyoutName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortBuyoutByField}" reRender="buyoutTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="BuyoutName" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='BuyoutName', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column headerValue="Buyout Type" value="{!b.buyout.RecordType.Name}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="BuyoutType {!IF(sortExp=='BuyoutType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortBuyoutByField}" reRender="buyoutTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="BuyoutType" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='BuyoutType', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column headerValue="Buyout Total (Manual)" value="{!b.buyout.BO_Man_Total_Buyout__c}" rendered="{!refClass.Buyout_Type__c == 'M'}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Buyout Total (Manual) {!IF(sortExp=='TotalManual', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortBuyoutByField}" reRender="buyoutTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="TotalManual" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='TotalManual', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column value="{!b.buyout.BO_Tax_Total_Buyout__c}" rendered="{!refClass.Buyout_Type__c == 'T'}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Buyout Total (Tax Lease) {!IF(sortExp=='TotalTaxLease', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortBuyoutByField}" reRender="buyoutTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="TotalTaxLease" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='TotalTaxLease', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column value="{!b.buyout.SA_Man_Total_Buyout__c}" rendered="{!refClass.Buyout_Type__c == 'S'}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Buyout Total (SA Manual) {!IF(sortExp=='TotalSA', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortBuyoutByField}" reRender="buyoutTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="TotalSA" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='TotalSA', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column value="{!b.buyout.SA_Tax_Total_Buyout__c}" rendered="{!refClass.Buyout_Type__c == 'ST'}">
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Buyout Total (SA Tax Lease) {!IF(sortExp=='TotalSATax', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortBuyoutByField}" reRender="buyoutTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="TotalSATax" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='TotalSATax', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column value="{!b.buyout.CreatedDate}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Created Date {!IF(sortExp=='CreatedDate', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortBuyoutByField}" reRender="buyoutTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="CreatedDate" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='CreatedDate', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column value="{!b.buyout.CreatedBy.Name}" >
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Created By {!IF(sortExp=='CreatedBy', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortBuyoutByField}" reRender="buyoutTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="CreatedBy" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='CreatedBy', IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:facet name="footer">
+                                    <apex:panelGrid columns="5" rendered="{!(TotalPagesBuyout > 0)}">Showing Page # {!PageNumberBuyout} of {!TotalPagesBuyout}
+                                        <apex:commandButton action="{!BeginningBuyout}" title="Beginning" value="<<" disabled="{!disablePreviousBuyout}" reRender="buyoutTable" status="loadstatus"/> 
+                                        <apex:commandButton action="{!PreviousBuyout}" title="Previous" value="<" disabled="{!disablePreviousBuyout}" reRender="buyoutTable" status="loadstatus"/>                
+                                        <apex:commandButton action="{!NextBuyout}" title="Next" value=">" disabled="{!disableNextBuyout}" reRender="buyoutTable" status="loadstatus"/>        
+                                        <apex:commandButton action="{!EndBuyout}" title="End" value=">>" disabled="{!disableNextBuyout}" reRender="buyoutTable" status="loadstatus"/>
+                                    </apex:panelGrid>
+                                </apex:facet>
+                            </apex:pageBlockTable>
+                            <apex:actionStatus id="loadstatus" startText="Loading list, Please Wait..." />            
+                        </apex:outputpanel>
+                    </apex:pageBlockSectionItem>
+                </apex:pageBlockSection>
+                <!---buyoutsnaca-->
+                
+                <!-- Select Insurance -->
+                <apex:pageBlockSection id="insurancelst" title="Related Insurance" rendered="{!ContainsInsurance}"> 
+                    <apex:pageBlockSectionItem >
+                        <apex:outputpanel id="iList">
+                            <apex:pageBlockTable value="{!InsuranceList}" var="i" rendered="true" id="insuranceTable">
+                                <apex:column id="chkbox">
+                                    <apex:facet name="header"> <apex:inputCheckbox id="chkAll" value="{!selectAllInsurance}" onclick="checkAllInsurance(this)"/></apex:facet>
+                                    <!--    <input type="checkbox" name="sel" value="{!a.selected}">{!a.selected} </input>  -->
+                                    <apex:inputCheckbox id="checkinsurance" value="{!i.selected}" />
+                                </apex:column>
+                                
+                                <apex:column >
+                                    <apex:outputLink value="/{!i.insurance.Id}" target="_Blank">{!i.insurance.Name}</apex:outputLink>
+                                    <apex:facet name="header">                  
+                                        <apex:commandLink value="Insurance Name {!IF(sortExp=='InsuranceName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortInsuranceByField}" reRender="insuranceTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="InsuranceName" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='InsuranceName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column value="{!i.insurance.Coverage_Type__c}">
+                                    <apex:facet name="header">                  
+                                        <apex:commandLink value="Coverage Type {!IF(sortExp=='CoverageType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortInsuranceByField}" reRender="insuranceTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="CoverageType" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='CoverageType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column value="{!i.insurance.Order_Number__c}">
+                                    <apex:facet name="header">                  
+                                        <apex:commandLink value="Policy Number {!IF(sortExp=='PolicyNo', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortInsuranceByField}" reRender="insuranceTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="PolicyNo" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='PolicyNo',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column value="{!i.insurance.Insurance_Company__c}">
+                                    <apex:facet name="header">                  
+                                        <apex:commandLink value="Insurance Company {!IF(sortExp=='Company', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortInsuranceByField}" reRender="insuranceTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="Company" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='Company',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column value="{!i.insurance.Expiration_Date__c}">
+                                    <apex:facet name="header">                  
+                                        <apex:commandLink value="Expiration Date {!IF(sortExp=='Expiration', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortInsuranceByField}" reRender="insuranceTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="Expiration" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='Company',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:facet name="footer">
+                                    <apex:panelGrid columns="5" rendered="{!(TotalPagesInsurance > 0)}">Showing Page # {!PageNumberInsurance} of {!TotalPagesInsurance}
+                                        <apex:commandButton action="{!BeginningInsurance}" title="Beginning" value="<<" disabled="{!disablePreviousInsurance}" reRender="insuranceTable" status="loadstatus"/> 
+                                        <apex:commandButton action="{!PreviousInsurance}" title="Previous" value="<" disabled="{!disablePreviousInsurance}" reRender="insuranceTable" status="loadstatus"/>                
+                                        <apex:commandButton action="{!NextInsurance}" title="Next" value=">" disabled="{!disableNextInsurance}" reRender="insuranceTable" status="loadstatus"/>        
+                                        <apex:commandButton action="{!EndInsurance}" title="End" value=">>" disabled="{!disableNextInsurance}" reRender="insuranceTable" status="loadstatus"/>
+                                    </apex:panelGrid>
+                                </apex:facet>
+                            </apex:pageBlockTable>
+                            <apex:actionStatus id="loadstatus" startText="Loading list, Please Wait..." />            
+                        </apex:outputpanel>
+                    </apex:pageBlockSectionItem>    
+                </apex:pageBlockSection>
+                
+                <apex:pageBlockSection id="activelst" title="Related Assets" rendered="{!refClass.Manual_Fields__c == 'Repo' || refClass.Manual_Fields__c == 'BR Ins & Pay' || refClass.Manual_Fields__c == 'Assets' || refClass.Manual_Fields__c == 'ManualBuyout' || refClass.Manual_Fields__c == 'LSP' || refClass.Manual_Fields__c == 'MED'}"> <!--naca-->
+                    <apex:pageBlockSectionItem >
+                        <apex:outputpanel id="aList">
+                            <apex:pageBlockTable value="{!AssetList}" var="a" rendered="true" id="assetTable">
+                                <apex:column id="chkbox">
+                                    <apex:facet name="header"> <apex:inputCheckbox id="chkAll" value="{!selectAll}" onclick="checkAll(this)"/></apex:facet>
+                                    <!--    <input type="checkbox" name="sel" value="{!a.selected}">{!a.selected} </input>  -->
+                                    <apex:inputCheckbox id="checkactive" value="{!a.selected}" />
+                                </apex:column>
+                                
+                                <apex:column value="{!a.asset.Name}">
+                                    <apex:facet name="header">                  
+                                        <apex:commandLink value="Asset Number {!IF(sortExp=='AssetName', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="AssetName" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='AssetName',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column headerValue="Asset Type" value="{!a.asset.Equipment_Type__c}">
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Asset Type {!IF(sortExp=='AssetType', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="AssetType" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='AssetType',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column headerValue="Serial Number" value="{!a.asset.SerialNumber__c}">
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Serial Number {!IF(sortExp=='SerialNumber', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="SerialNumber" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='SerialNumber',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:column value="{!a.asset.Model__c}">
+                                    <apex:facet name="header">
+                                        <apex:commandLink value="Asset Model {!IF(sortExp=='AssetModel', IF(sortDir=='ASC','▲','▼'),'')}" action="{!sortByField}" reRender="assetTable, pagemessages" status="statusNavigate1">
+                                            <apex:param value="AssetModel" name="srtColumn" />
+                                            <apex:param value="{!IF(sortExp=='AssetModel',   IF(sortDir=='ASC','DESC','ASC'),'DESC')}" name="srtDir"/>
+                                        </apex:commandLink>
+                                    </apex:facet>
+                                </apex:column>
+                                
+                                <apex:facet name="footer">
+                                    <apex:panelGrid columns="5" rendered="{!(totalPages > 0)}">Showing Page # {!pageNumber} of {!totalPages}
+                                        <apex:commandButton action="{!Beginning}" title="Beginning" value="<<" disabled="{!disablePrevious}" reRender="assetTable" status="loadstatus"/> 
+                                        <apex:commandButton action="{!Previous}" title="Previous" value="<" disabled="{!disablePrevious}" reRender="assetTable" status="loadstatus"/>                
+                                        <apex:commandButton action="{!Next}" title="Next" value=">" disabled="{!disableNext}" reRender="assetTable" status="loadstatus"/>        
+                                        <apex:commandButton action="{!End}" title="End" value=">>" disabled="{!disableNext}" reRender="assetTable" status="loadstatus"/>
+                                    </apex:panelGrid>
+                                </apex:facet>
+                            </apex:pageBlockTable>
+                            <apex:actionStatus id="loadstatus" startText="Loading list, Please Wait..." />            
+                        </apex:outputpanel>
+                    </apex:pageBlockSectionItem>    
+                </apex:pageBlockSection>
+                
+            </apex:outputPanel>
+            
+            <apex:pageBlockSection title="" columns="1" showHeader="false">
+                <apex:outputPanel >&nbsp;</apex:outputPanel>
+            </apex:pageBlockSection>
+            
+            <apex:pageBlockSection title="" columns="1" showHeader="false" rendered="{!ContainsLetterList}">
+                <apex:pageBlockTable value="{!LetterList}" var="ll">
+                    <apex:column headerValue="{!$Label.letter_type}">
+                        <apex:outputLink value="javascript:void(0);"
+                                         onClick="JavaScript:window.open('{!JSENCODE(ll.link)}','Letter','width=800,height=750,left=150,top=200,toolbar=0,status=1,');">{!ll.letter.Letter_Type__c}</apex:outputLink>
+                    </apex:column>
+                    <apex:column headerValue="{!$Label.letter_date}">
+                        <apex:outputField value="{!ll.letter.createddate}"></apex:outputField>
+                    </apex:column>
+                </apex:pageBlockTable>
+            </apex:pageBlockSection>
+            
+        </apex:pageBlock>
+        <script>
+        function checkAll(flag)
+        {
+            var inputElem = document.getElementsByTagName("input");
+            for(var i=0; i<inputElem.length; i++)
+            {
+                if(inputElem[i].id.indexOf("checkactive")!=-1)
+                    inputElem[i].checked = flag.checked;
+            }
+        }
+        //naca
+        function checkAllBuyout(flag)
+        {
+            var inputElem = document.getElementsByTagName("input");
+            for(var i=0; i<inputElem.length; i++)
+            {
+                if(inputElem[i].id.indexOf("checkbuyout")!=-1)
+                    inputElem[i].checked = flag.checked;
+            }
+        }
+        //naca
+        </script>
+    </apex:form>
+</apex:page>

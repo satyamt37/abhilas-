@@ -1,0 +1,35 @@
+<messaging:emailTemplate subject="{!$Label.GC_OCA_Submitted_Email_Subject_Part_1} {!relatedTo.Name} {!$Label.GC_OCA_Submitted_Email_Subject_Part_2}" language="{!relatedTo.Business_Contact__r.Portal_Locale__c}" recipientType="User" relatedToType="Online_Credit_Application__c">
+    <messaging:HtmlEmailBody >
+
+        <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180801-53400-21045 " style="width:100%;height:Auto"/>
+        <p>{!$Label.GC_OCA_Greeting} <b>{!JSINHTMLENCODE(relatedTo.Business_Contact__r.FirstName)}</b>,</p>
+
+        <p>
+            {!$Label.GC_OCA_Submitted_Email_Paragraph_1_Part_1} <b>{!JSINHTMLENCODE(relatedTo.Account_Name__c)}</b> {!$Label.GC_OCA_Submitted_Email_Paragraph_1_Part_2}
+        </p>
+        
+        <p>
+            {!$Label.GC_OCA_Submitted_Email_Paragraph_2}
+        </p>
+        
+        <p>
+            {!$Label.GC_OCA_Submitted_Email_Paragraph_3} <b>{!relatedTo.Name}</b>.
+        </p>
+        
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_Submitted_Email_Paragraph_4_Part_1}" escape="false">
+                <apex:param value="{!relatedTo.Name}"/>
+            </apex:outputText>&nbsp;
+            <c:GC_MCF_Login_Link languageLocale="{!recipient.LocaleSidKey}"/> {!$Label.GC_OCA_Submitted_Email_Paragraph_4_Part_2}
+        </p>
+        
+        <p>
+            {!$Label.GC_OCA_Submitted_Email_Paragraph_5}
+        </p>
+
+        <c:GC_MCF_OCA_TAB_Button buttonLabel="{!$Label.GC_Button_Label_Check_My_Application_Status}" languageLocale="{!recipient.LocaleSidKey}"/>
+
+        <c:GC_MCF_Email_Footer />
+
+    </messaging:HtmlEmailBody>
+</messaging:emailTemplate>

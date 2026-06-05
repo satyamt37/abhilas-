@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>INS_CE_Other_Cause_of_Loss_Required</fullName>
+    <active>true</active>
+    <description>This rule ensures that when the Loss Type is &quot;Other,&quot; the Other Cause of Loss is filled in.</description>
+    <errorConditionFormula>AND(
+   !$Setup.INS_Application_Settings__c.INS_Disable_Mandatory_Validation_VR__c,
+   RecordType.DeveloperName = 
+   TRIM($CustomMetadata.INS_Application_Defaults__mdt.INS_CE_CLM_Rec_Type_Dev_Name.INS_Short_Text_Value__c),
+   OR(
+      ISNEW(),
+      ISCHANGED(LossType)
+   ),
+   ISPICKVAL(LossType, &quot;Other&quot;),
+   ISBLANK(INS_Other_Cause_of_Loss__c)
+)</errorConditionFormula>
+    <errorDisplayField>INS_Other_Cause_of_Loss__c</errorDisplayField>
+    <errorMessage>Please provide the Other Cause of Loss when Loss Type is set to &quot;Other&quot;.</errorMessage>
+</ValidationRule>

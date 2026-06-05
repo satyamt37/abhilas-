@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Priority_Status__c</fullName>
+    <inlineHelpText>Existing - Is a current FPD customer or has been in the past 10 years.
+Prospect - Not an FPD customer but is a Caterpillar customer.
+Conquest - FPD &amp; Caterpillar have not done business with but is highly desirable</inlineHelpText>
+    <label>Priority Status</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Account_Priority__c</controllingField>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Existing - Grow, Defend, Protect</fullName>
+                <default>false</default>
+                <label>Existing - Grow, Defend, Protect</label>
+            </value>
+            <value>
+                <fullName>Prospect (Have PINS, No PODD)</fullName>
+                <default>false</default>
+                <label>Prospect (Have PINS, No PODD)</label>
+            </value>
+            <value>
+                <fullName>Conquest (No PINS &amp; No PODD)</fullName>
+                <default>false</default>
+                <label>Conquest (No PINS &amp; No PODD)</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Target</controllingFieldValue>
+            <controllingFieldValue>Strategic</controllingFieldValue>
+            <controllingFieldValue>Corporate</controllingFieldValue>
+            <controllingFieldValue>Standard</controllingFieldValue>
+            <valueName>Existing - Grow, Defend, Protect</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Target</controllingFieldValue>
+            <controllingFieldValue>Strategic</controllingFieldValue>
+            <controllingFieldValue>Corporate</controllingFieldValue>
+            <controllingFieldValue>Standard</controllingFieldValue>
+            <valueName>Prospect (Have PINS, No PODD)</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Target</controllingFieldValue>
+            <controllingFieldValue>Strategic</controllingFieldValue>
+            <controllingFieldValue>Corporate</controllingFieldValue>
+            <controllingFieldValue>Standard</controllingFieldValue>
+            <valueName>Conquest (No PINS &amp; No PODD)</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

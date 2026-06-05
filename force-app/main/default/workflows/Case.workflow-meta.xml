@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Alert_CFCA_Owner_that_a_case_has_been_assigned_to_them</fullName>
+        <description>Alert CFCA Owner that a case has been assigned to them</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>fpdnoreply@cat.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Support_Templates/CFCA_Credit_App_New_assignment_notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Alert_Owner_that_Credit_to_Cash_Case_has_been_Closed</fullName>
+        <description>Alert Owner that Credit to Cash Case has been Closed</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Support_Templates/Credit_to_Cash_Closed_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Alert_Owner_that_a_CS_case_has_been_assigned_to_them</fullName>
+        <description>Alert Owner that a CS case has been assigned to them</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>fpdnoreply@cat.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Support_Templates/CreditAppNewassignmentnotificationSAMPLE</template>
+    </alerts>
+    <alerts>
+        <fullName>Alert_Owner_that_a_case_has_been_assigned_to_them</fullName>
+        <description>Alert Owner that a case has been assigned to them</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>fpdnoreply@cat.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Support_Templates/CreditAppNewassignmentnotificationSAMPLE</template>
+    </alerts>
+    <alerts>
+        <fullName>Case_Customer_Solution_Email</fullName>
+        <description>Case Customer Solution Email</description>
+        <protected>false</protected>
+        <recipients>
+            <field>GC_Modification_Request_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderAddress>fpdnoreply@cat.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/GC_Case_Modification_Request_HTML</template>
+    </alerts>
+    <alerts>
+        <fullName>Case_Send_Notification_Portal_Queue</fullName>
+        <description>Case - Send Notification Portal Queue</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>no-reply@catfinancial.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>CRM_Email_Templates/CRM_Customer_Portal_Case_Creation_Success</template>
+    </alerts>
+    <alerts>
+        <fullName>Communicate_to_Case_owner_about_submission</fullName>
+        <description>Communicate to Case owner about submission</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Last_Approval_Submitter__c</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Support_Templates/Case_Owner_Approval_Status</template>
+    </alerts>
+    <alerts>
+        <fullName>GC_CVA_Create_Case_Auto_Renewal</fullName>
+        <ccEmails>tamralmoon@cat.com</ccEmails>
+        <description>GC_CVA_Create Case Auto Renewal</description>
+        <protected>false</protected>
+        <senderType>CurrentUser</senderType>
+        <template>unfiled$public/GC_CVA_Create_Case_Auto_Renewal</template>
+    </alerts>
+    <alerts>
+        <fullName>Notify_Approver</fullName>
+        <description>Notify Approver</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Case_Approver_Email__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>CRM_Email_Templates/Case_Recall_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Notify_Owner_a_case_has_been_created_for_them</fullName>
+        <description>Notify Owner a case has been created for them.</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Support_Templates/NewassignmentnotificationSAMPLE</template>
+    </alerts>
+    <alerts>
+        <fullName>OCA_Notify_Owner_a_case_has_been_created</fullName>
+        <description>OCA Notify Owner a case has been created</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderAddress>fpdnoreply@cat.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>Support_Templates/NewassignmentnotificationSAMPLE</template>
+    </alerts>
+    <alerts>
+        <fullName>RMKT_Case_Creation_Notification</fullName>
+        <description>RMKT Case Creation Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>CRM_Email_Templates/RMKT_Case_Creation_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>RMKT_Case_Updation_Notification</fullName>
+        <description>RMKT Case Updation Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>CRM_Email_Templates/RMKT_Case_Creation_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Email_to_Approval_Notifing_them_of_Recall</fullName>
+        <description>Send Email to Approval Notifing them of Recall</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Last_Approval_Submitter__c</field>
+            <type>email</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Support_Templates/Case_Owner_Recall_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>Send_Email_upon_new_Case_creation</fullName>
+        <ccEmails>noncompliance.leaseservices@cat.com</ccEmails>
+        <description>Send Email upon new Case creation</description>
+        <protected>false</protected>
+        <senderAddress>no-reply@catfinancial.com</senderAddress>
+        <senderType>OrgWideEmailAddress</senderType>
+        <template>unfiled$public/Case_Creation</template>
+    </alerts>
+    <alerts>
+        <fullName>Your_Request_Rejected</fullName>
+        <description>Your Request Rejected</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Last_Approval_Submitter__c</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Support_Templates/Case_Owner_Rejection_Status_Template</template>
+    </alerts>
+    <alerts>
+        <fullName>Your_Request_for_Approval</fullName>
+        <description>Your Request for Approval</description>
+        <protected>false</protected>
+        <recipients>
+            <field>Last_Approval_Submitter__c</field>
+            <type>email</type>
+        </recipients>
+        <recipients>
+            <type>owner</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>Support_Templates/Case_Owner_Approval_Status_Template</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Approval_Date</fullName>
+        <field>Approval_Date__c</field>
+        <formula>NOW()</formula>
+        <name>Approval Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Approved</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Approved_By</fullName>
+        <field>Approved_By__c</field>
+        <formula>$User.FirstName+&quot; &quot;+ $User.LastName</formula>
+        <name>Approved By</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>AutoCustReqCloseDate</fullName>
+        <field>Customer_Request_Close_Date__c</field>
+        <formula>ClosedDate</formula>
+        <name>AutoCustReqCloseDate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_Approval_Date</fullName>
+        <field>Approval_Date__c</field>
+        <name>Clear Approval Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Clear_Approved_By</fullName>
+        <field>Approved_By__c</field>
+        <name>Clear Approved By</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Close_Case</fullName>
+        <field>Status</field>
+        <literalValue>Closed</literalValue>
+        <name>Close Case</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Complete_Docs_Package</fullName>
+        <field>Complete_Docs_Package__c</field>
+        <literalValue>1</literalValue>
+        <name>Complete Docs Package</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Date_Submitted</fullName>
+        <field>Submitted_for_Approval__c</field>
+        <formula>NOW()</formula>
+        <name>Date Submitted</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Pended</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Pended</literalValue>
+        <name>Pended</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Recalled</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Recalled</literalValue>
+        <name>Recalled</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Rejected</fullName>
+        <field>Approval_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Rejected</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Approval_Date</fullName>
+        <field>Approval_Date__c</field>
+        <formula>IF( AND(ISPICKVAL(PRIORVALUE(Approval_Status__c),&apos;Pended&apos;), ISPICKVAL(Approval_Status__c, &apos;Approved&apos;)), LastModifiedDate,Null)</formula>
+        <name>Set Approval Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Approval_Date1</fullName>
+        <field>Approval_Date__c</field>
+        <formula>IF( AND(ISPICKVAL(PRIORVALUE(Approval_Status__c),&apos;Pended&apos;), ISPICKVAL(Approval_Status__c, &apos;Approved&apos;)), LastModifiedDate,Null)</formula>
+        <name>Set Approval Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Approved_By</fullName>
+        <field>Approved_By__c</field>
+        <formula>IF( AND(ISPICKVAL(PRIORVALUE(Approval_Status__c),&apos;Pended&apos;), ISPICKVAL(Approval_Status__c, &apos;Approved&apos;)), (LastModifiedBy.FirstName+&quot; &quot;+LastModifiedBy.LastName),Null)</formula>
+        <name>Set Approved By</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Approved_By1</fullName>
+        <field>Approved_By__c</field>
+        <formula>IF( AND(ISPICKVAL(PRIORVALUE(Approval_Status__c),&apos;Pended&apos;), ISPICKVAL(Approval_Status__c, &apos;Approved&apos;)), (LastModifiedBy.FirstName+&quot; &quot;+LastModifiedBy.LastName),Null)</formula>
+        <name>Set Approved By</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Last_Approval_Submitter</fullName>
+        <field>Last_Approval_Submitter__c</field>
+        <formula>IF(  Owner:User.Id &lt;&gt; $User.Id ,  $User.Email ,  Owner:User.Email )</formula>
+        <name>Update Last Approval Submitter</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Prospect</fullName>
+        <field>Prospect__c</field>
+        <formula>Credit_App__r.Prospect__c</formula>
+        <name>Update Prospect</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>Auto Close Collection Case</fullName>
+        <actions>
+            <name>Close_Case</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(NOT(ISCHANGED(Status)),ISPICKVAL(Type, &apos;Collections&apos;),Auto_Close_Case__c = TRUE,  Total_Contracts_Added__c &gt; 0,  Current_Contracts__c = Total_Contracts_Added__c,  NOT(ISPICKVAL(Status , &apos;Closed&apos;)))</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Case - Send Notification Portal Queue</fullName>
+        <actions>
+            <name>Case_Send_Notification_Portal_Queue</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Case.Origin</field>
+            <operation>equals</operation>
+            <value>Portal</value>
+        </criteriaItems>
+        <description>Send email to queue on creation of case from Portal.</description>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Check to true Complete Docs Package</fullName>
+        <actions>
+            <name>Complete_Docs_Package</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Case.Type</field>
+            <operation>equals</operation>
+            <value>Funding</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>CustReqCloseDate</fullName>
+        <actions>
+            <name>AutoCustReqCloseDate</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Case.IsClosed</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Case.Customer_Request_Close_Date__c</field>
+            <operation>equals</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Email CFCA Credit Case Owner</fullName>
+        <actions>
+            <name>Alert_CFCA_Owner_that_a_case_has_been_assigned_to_them</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(Source_System__c = &quot;ADM&quot;,  CreatedById &lt;&gt; OwnerId )</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Email CS Credit Case Owner</fullName>
+        <actions>
+            <name>Alert_Owner_that_a_CS_case_has_been_assigned_to_them</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(  NOT(ISPICKVAL(Type, &quot;Credit to Cash&quot;)), OR(Origination_System__c = &quot;Capital Stream&quot;, Origination_System__c = &quot;Capitalstream&quot;))</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Email Credit Case Owner</fullName>
+        <actions>
+            <name>Alert_Owner_that_a_case_has_been_assigned_to_them</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <formula>AND(ISPICKVAL(Credit_App__r.Source_System__c, &quot;FinancExpress&quot;), CreatedById  &lt;&gt; OwnerId )</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Email Deal Case Owner</fullName>
+        <actions>
+            <name>Notify_Owner_a_case_has_been_created_for_them</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <formula>ISPICKVAL( Deal__r.Deal_Status__c, &quot;Document Audit&quot;)</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Email Owner of Credit to Cash Case</fullName>
+        <actions>
+            <name>Alert_Owner_that_Credit_to_Cash_Case_has_been_Closed</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Case.Type</field>
+            <operation>equals</operation>
+            <value>Credit to Cash</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Case.IsClosed</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>OCA Case Queue Owner Notify</fullName>
+        <actions>
+            <name>OCA_Notify_Owner_a_case_has_been_created</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <formula>Owner:Queue.QueueEmail != null  &amp;&amp; ( Owner:Queue.DeveloperName == &apos;Australia_CCC&apos;    || Owner:Queue.DeveloperName == &apos;NEAME_sales_Support&apos;    || Owner:Queue.DeveloperName == &apos;francecreditqueue&apos;    || Owner:Queue.DeveloperName == &apos;Canada_CCC&apos; || Owner:Queue.DeveloperName == &apos;US_Cat_Card&apos;)</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>RMKT Case Creation Notification</fullName>
+        <actions>
+            <name>RMKT_Case_Creation_Notification</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <description>This rule is used to notify queue email distribution that a case has been created and assigned to queue for Remarketing process.</description>
+        <formula>IF((Owner:Queue.DeveloperName = &apos;RMKNABCTITLE&apos; || Owner:Queue.DeveloperName = &apos;RMKTCANADANONCOMPLIANT&apos; || Owner:Queue.DeveloperName = &apos;RMKTNONCOMPLIANT&apos; || Owner:Queue.DeveloperName = &apos;RMKTCANADANONCOMPLIANT&apos; || Owner:Queue.DeveloperName = &apos;RMKT_FULL&apos; || Owner:Queue.DeveloperName = &apos;RMKTCANADAFULLTERM&apos; || Owner:Queue.DeveloperName = &apos;RMKT_REPO&apos; || Owner:Queue.DeveloperName = &apos;RMKTCANADAREPO&apos; || Owner:Queue.DeveloperName = &apos;RMKT_REPO&apos; || Owner:Queue.DeveloperName = &apos;SA_DEFCENTRAL&apos; || Owner:Queue.DeveloperName = &apos;SA_DEFEASTERN&apos; || Owner:Queue.DeveloperName = &apos;SA_DEFWEST&apos; || Owner:Queue.DeveloperName = &apos;SADEF_CS&apos; || Owner:Queue.DeveloperName = &apos;GPF_DEF&apos; || Owner:Queue.DeveloperName = &apos;SA_DEFCANADA&apos; || Owner:Queue.DeveloperName = &apos;RMKTCanadaNOS&apos; || Owner:Queue.DeveloperName = &apos;RMKT_NOS&apos; || Owner:Queue.DeveloperName = &apos;RMKTCanadaRedemptionhold&apos; || Owner:Queue.DeveloperName = &apos;RMKT_Redemption&apos; || Owner:Queue.DeveloperName = &apos;RMKTTitlereq&apos; || Owner:Queue.DeveloperName = &apos;RMKT_CatUsed&apos;), TRUE, FALSE)</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>RMKT Case Updation Notification</fullName>
+        <actions>
+            <name>RMKT_Case_Updation_Notification</name>
+            <type>Alert</type>
+        </actions>
+        <active>false</active>
+        <description>This rule is used to notify queue email distribution that a case is updated and assigned to queue for Remarketing process.</description>
+        <formula>IF((AND(ISPICKVAL(Status,&apos;Cancelled&apos;),ISPICKVAL(Type,&apos;Redemption&apos;)) || AND(ISPICKVAL(Status,&apos;Cancelled&apos;),ISPICKVAL(Type,&apos;Notice of Sales&apos;))),TRUE,FALSE)</formula>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>Reminder to Case Assignee</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Case.CaseNumber</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update KCP Activities when Case is Credit</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Case.Type</field>
+            <operation>equals</operation>
+            <value>Credit Application</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Case.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>NABC Origination</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+</Workflow>

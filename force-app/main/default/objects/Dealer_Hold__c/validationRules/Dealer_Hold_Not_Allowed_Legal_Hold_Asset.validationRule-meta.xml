@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Hold_Not_Allowed_Legal_Hold_Asset</fullName>
+    <active>true</active>
+    <description>Not allowed to create Dealer Hold for a Legal Hold Asset.</description>
+    <errorConditionFormula>ISNEW() &amp;&amp; ISPICKVAL(Asset__r.RM_Asset_Status__c, &apos;Legal Hold&apos;)</errorConditionFormula>
+    <errorDisplayField>Asset__c</errorDisplayField>
+    <errorMessage>Not allowed to create Dealer Hold for a Legal Hold Asset.</errorMessage>
+</ValidationRule>

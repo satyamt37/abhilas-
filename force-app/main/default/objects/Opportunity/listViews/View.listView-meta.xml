@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>View</fullName>
+    <columns>OPPORTUNITY.NAME</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>OPPORTUNITY.AMOUNT</columns>
+    <columns>OPPORTUNITY.CLOSE_DATE</columns>
+    <columns>OPPORTUNITY.STAGE_NAME</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Dealer__c</field>
+        <operation>equals</operation>
+        <value>Caterpillar East Japan Ltd.</value>
+    </filters>
+    <filters>
+        <field>Local_Region__c</field>
+        <operation>equals</operation>
+        <value>East Japan</value>
+    </filters>
+    <filters>
+        <field>OPPORTUNITY.CLOSE_DATE</field>
+        <operation>greaterOrEqual</operation>
+        <value>1/1/2012</value>
+    </filters>
+    <label>越田案件リスト</label>
+    <language>ja</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <group>Japan</group>
+    </sharedTo>
+</ListView>

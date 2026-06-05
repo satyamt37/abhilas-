@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cases_Contract_Administration</fullName>
+    <columns>Business_Division__c</columns>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>CORE.USERS.ALIAS</columns>
+    <columns>NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>CASES.PRIORITY</columns>
+    <columns>CASES.CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>contains</operation>
+        <value>Open</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Doc Prep,Funding</value>
+    </filters>
+    <label>Cases (Contract Administration)</label>
+    <language>en_US</language>
+    <sharedTo>
+        <roleAndSubordinatesInternal>JapanCreditAnalyst</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>JapanCreditManager</roleAndSubordinatesInternal>
+        <roleAndSubordinatesInternal>JapanCreditOperationsManager</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

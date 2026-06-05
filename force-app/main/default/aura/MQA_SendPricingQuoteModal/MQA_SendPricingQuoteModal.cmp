@@ -1,0 +1,56 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    2/28/19
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 2/28/19     dbacher          
+ -->
+<aura:component description="MQA_SendPricingQuoteModal" controller="TA_MQA_QuotesController">
+	<aura:attribute name="opportunityId" type="String" required="true"/>
+	<aura:attribute name="showModal" type="Boolean" default="false" />
+	<aura:attribute name="link" type="String" description="URL to redirect to on save or cancel"/>
+
+	<aura:attribute name="serverAction" type="Boolean" default="false" />
+	<aura:attribute name="op" type="Opportunity" />
+	<aura:attribute name="pqColumns" type="List" access="private"/>
+	<aura:attribute name="pqData" type="List" default="[]" access="private"/>
+	<aura:attribute name="selectedPricingQuotes" type="List[]" access="private"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.init}" />
+	<aura:handler name="change" value="{!v.opportunityId}" action="{!c.getQuote}"/>
+	<aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.quoteRowSelected}"/>
+
+	<lightning:notificationsLibrary aura:id="notifLib"/>
+
+	<c:MQA_ModalWrapper modalTitle="{!$Label.c.MQA_SendQuoteTitle}" showModal="{!v.showModal}" actionTitle="{!$Label.c.MQA_Send_Quote_Letter}" doAction="{!c.sendEmail}" isCancelAction="true" cancelAction="{!c.onCancel}">
+		<div class="row">
+			<lightning:input name="accountname" value="{!v.op.Account.Name}" label="{!$Label.c.TA_CustomerName}" readonly="true" class="slds-text-title_bold" />
+
+			<c:GC_CC_DataTableClientSide aura:id="pqTable"
+			                             tableIdentifier="pqTable"
+			                             keyField="Id"
+			                             ShowSearch="false"
+			                             ShowPagination="false"
+			                             ShowTitle="false"
+			                             pagesize="10"
+			                             Title="{!$Label.c.MQA_Final_Quote}"
+			                             Columns="{!v.pqColumns}"
+			                             Data="{!v.pqData}"
+			                             sortedBy="IST__Term__c"
+			                             sortedDirection="DESC"
+			                             HideCheckboxColumn="false"
+			/>
+		</div>
+	</c:MQA_ModalWrapper>
+
+	<aura:if isTrue="{!v.serverAction}">
+		<lightning:spinner alternativeText="{!$Label.c.Loading}" size="large"/>
+	</aura:if>
+
+</aura:component>

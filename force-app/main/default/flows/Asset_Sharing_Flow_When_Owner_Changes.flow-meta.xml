@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Create_New_Share_Record</name>
+        <label>Create New Share Record</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>AssetShareRecord.ParentId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AssetShareRecord.UserOrGroupId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.CreatedById</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AssetShareRecord.AccessLevel</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Edit</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Insert_Share</targetReference>
+        </connector>
+    </assignments>
+    <constants>
+        <name>InsuranceEquipmentRecordType</name>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Insurance_Equipment</stringValue>
+        </value>
+    </constants>
+    <decisions>
+        <name>What_Type_of_Asset_Is_This</name>
+        <label>What Type of Asset Is This?</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Insurance_Equipment</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>InsuranceEquipmentRecordType</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_New_Share_Record</targetReference>
+            </connector>
+            <label>Insurance_Equipment</label>
+        </rules>
+    </decisions>
+    <description>Flow for handling record sharing on Asset__c object based on various criteria</description>
+    <environments>Default</environments>
+    <interviewLabel>Request Sharing Flow When Owner Changes {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Asset Sharing Flow When Owner Changes</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Insert_Share</name>
+        <label>Insert Share</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <inputReference>AssetShareRecord</inputReference>
+    </recordCreates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>What_Type_of_Asset_Is_This</targetReference>
+        </connector>
+        <filterFormula>{!$Record.OwnerId}!={!$Record.CreatedById} &amp;&amp;(ISNEW() || ISCHANGED({!$Record.OwnerId}))</filterFormula>
+        <object>Asset__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>AssetShareRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Asset__Share</objectType>
+    </variables>
+</Flow>

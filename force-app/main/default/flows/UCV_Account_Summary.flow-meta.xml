@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Generate_UCV_Summary</name>
+        <label>Generate UCV Summary</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>Public_Note_and_Case_Summary</actionName>
+        <actionType>generatePromptResponse</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>Input:CaseAndNoteData</name>
+            <value>
+                <elementReference>CaseAndNoteData</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Public_Note_and_Case_Summary</nameSegment>
+        <offset>0</offset>
+        <outputParameters>
+            <assignToReference>GeneratedSummary</assignToReference>
+            <name>promptResponse</name>
+        </outputParameters>
+    </actionCalls>
+    <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Autolaunched flow for UCV (Unified Customer View) Account summaries. Receives pre-formatted Case and Public Note data from Apex, calls the AI Prompt Template, and returns the generated summary. Called by UCVSummaryController.</description>
+    <environments>Default</environments>
+    <interviewLabel>UCV Account Summary {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>UCV Account Summary</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Generate_UCV_Summary</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>CaseAndNoteData</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>GeneratedSummary</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

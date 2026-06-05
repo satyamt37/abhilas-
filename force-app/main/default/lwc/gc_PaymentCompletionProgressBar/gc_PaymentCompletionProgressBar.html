@@ -1,0 +1,25 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    10 NOV 2021
+ - @group 
+ -
+ - @description
+ - This Component is used in Contract Summary Page to show Payment completion progress bar 
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 10 NOV 2021     CAT FI Perficient(Amit Behere)          Initial Creation 
+ -->
+<template>
+  
+      <div class="slds-clearfix slds-m-bottom_small payment-completion font-size-for-progress-bar">
+      <div class="slds-float_right">
+        <b class="slds-float_left slds-m-right_large">{paymentCompletionPercent}% {progressbarLables.complete_label}</b>
+        <b class="slds-float_right"><lightning-formatted-number value={amountPaidIn} format-style="currency" currency-code={contractCurrencyISO} currency-display-as="code"></lightning-formatted-number> / <lightning-formatted-number value={originalFinancedAmount} format-style="currency" currency-code={contractCurrencyISO} currency-display-as="code"></lightning-formatted-number></b>
+        
+        <br/>
+        <lightning-progress-bar value={paymentCompletionPercent}  variant="circular" class=""></lightning-progress-bar>
+      </div>
+    </div>
+</template>

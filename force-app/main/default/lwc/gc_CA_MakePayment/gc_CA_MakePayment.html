@@ -1,0 +1,88 @@
+<template>
+
+    <c-gc_-c-a_-page-header title={pageTitle} button-title={btnLabel} cat-card-url={catCardListUrl}>
+    </c-gc_-c-a_-page-header>
+
+    <div class="slds-m-top_medium">
+        <h4>
+            <lightning-formatted-text class="accName" value={accName}></lightning-formatted-text> - &nbsp;
+            <lightning-formatted-text class="accName" value={accNumber}></lightning-formatted-text>
+        </h4>
+    </div>
+
+<!-- kev chnage added make-payment-data={makePaymentData} in scheduled make a payment-->
+    <template if:true={isSpinner} class="slds-is-relative ">
+        <!-- <div class="slds-box slds-p-around_medium divShadow slds-m-top_small"> -->
+        <div>
+            <c-gc-_-c-a-_-scheduled-payment account-details={accountDetails} is-invoice-account={isInvoice} make-payment-data={makePaymentData} 
+                select-account-list={selectAccountList} all-payors-data={allPayorsData} account-list={accountList}>
+            </c-gc-_-c-a-_-scheduled-payment>
+        </div>
+        <div class="slds-box slds-p-around_medium divShadow slds-m-top_small">
+
+            <c-gc-_-c-a-_-make-payment-pay-form account-data={accountDetails} onselectpayaccount={setPayAccountValue}
+                select-account-list={selectAccountList} all-payors-data={allPayorsData} account-list={accountList}
+                onselectpaymentdate={setSelectedPaymentDate}></c-gc-_-c-a-_-make-payment-pay-form>
+            <template if:false={isInvoice} class="slds-is-relative">
+                <!-- Added 
+            Code: onscheduledpaymentsectiondataevent={refreshScheduledPaymentData}
+            code to refresh the Scheduled Payment section data-7661 -->
+                <c-gc-_-c-a-_-make-payment-amount account-data={accountDetails}
+                    onvalidateselectpayaccount={validateAccountSelectedFromPayForm}
+                    onscheduledpaymentsectiondataevent={refreshScheduledPaymentData}
+                    pay-account-number={payFormSelectedAccountNum} pay-account-details={payFormSelectedAccountDetails}
+                    payment-selected-date={payFormSelectedpaymentDate}></c-gc-_-c-a-_-make-payment-amount>
+            
+
+            
+                </template>
+
+            <template if:true={isInvoice} class="slds-is-relative">
+                <c-gc-_-c-a-_-data-table-inline-editing-generic make-payment-data={makePaymentData}
+                    load-spinners={loadSpinners} column-list={columnsList} show-title={showTitle}
+                    show-footer={showFooter} show-calculation={showCalculation}
+                    title={label.Open_Invoice_Details_sub_Title} main-title={label.payment_Amount_Main_Title}
+                    onprogressvaluechange={hanldeProgressValueChange} show-transaction-section={showTransactionSection}
+                    account-data={accountDetails} pay-account-details={payFormSelectedAccountDetails}
+                    payment-selected-date={payFormSelectedpaymentDate}
+                    onvalidateselectpayaccountinvoice={validateAccountSelectedFromPayForm}
+                    onscheduledpaymentsectiondataevent={refreshScheduledPaymentData}>
+                </c-gc-_-c-a-_-data-table-inline-editing-generic>
+            </template>
+        </div>
+
+        <template if:true={paymentOptionsEnabled}>
+            <div class="slds-box slds-p-around_medium divShadow slds-m-top_small">
+                <div>
+                    <div>
+                        <a class="additionalOptionslink" data-value={optionsvalueClicked}
+                            onclick={showOptions}>{label.addtlPaymentOptions}</a>
+                        <template if:true={arePaymentOptionsVisible}>
+                            <lightning-formatted-rich-text value={AdditionalPaymentOptionsDetails}>
+                            </lightning-formatted-rich-text>
+                        </template>
+                        <br/>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </template>
+
+    <template if:false={isSpinner} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index: 1"></lightning-spinner>
+    </template>
+
+    <!--Modal popup codes-->
+    <template if:true={isModalPopUpOpen}>
+        <c-gc-_-c-a-_-make-payment-modal
+            onclosemodalpopup={closeModalPopUp}
+            modal-column-list={columnsList}
+            modal-payment-data={modalPaymentData}
+            modal-payment-details={modalPaymentDetails}
+            user-portal-country={userPortalCountry}
+            user-portal-locale={userPortalLocale}>
+        </c-gc-_-c-a-_-make-payment-modal>
+    </template>
+    <!--Modal popup codes-->
+
+</template>

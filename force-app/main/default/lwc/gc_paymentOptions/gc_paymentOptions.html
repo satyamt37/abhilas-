@@ -1,0 +1,46 @@
+<!--
+ - @author  MCF Perficient
+ - @date    24/09/2022
+ - @group 
+ -
+ - @description
+ - This Component is used for Payment Options page  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 22 MAR 2022     MCF Perficient          Initial Creation 
+ -->
+<template>
+    <template if:false={isSpinner} class="slds-is-relative">
+        <lightning-spinner
+           alternative-text="Loading"
+           size="medium"
+           style="z-index: 1"
+           ></lightning-spinner>
+     </template>
+    <div class="mainbox">
+        <c-gc_-c-a_-page-header title={label.pageTitle}  button-title={label.btnLabel}  cat-card-url={catCardListUrl}></c-gc_-c-a_-page-header>
+    </div>
+    <h3 class="title" style="font-size: 28px">
+        <lightning-formatted-text class="strong" value={label.contractName}></lightning-formatted-text>  -  <lightning-formatted-text class="strong" value={accName}></lightning-formatted-text>
+    </h3>
+    <h4 class="company" style="font-size: 18px;text-transform:capitalize">
+    <lightning-formatted-text class="slds-m-bottom_medium" value={label.accountName}></lightning-formatted-text>    -    <lightning-formatted-text value={accNumber}></lightning-formatted-text>
+    </h4> 
+
+    <div class="slds-col slds-size_1-of-1 section slds-box slds-m-top_large">
+        <div if:true={isLoaded}> 
+            <c-gc-_-contract-payment-info current-record-product-name={productName}
+                                        is-c-p-f-checked={sharingCPF} 
+                                        paymt-mthd-name={paymentMethod}
+                                        is-c-m-f-checked={sharingCMF} 
+                                        product-name={countryProductName}
+                                        record-id={recordId}
+                                        page-name="Payment Option"
+                                        contract={contract}
+                                        country-setting={countrySettings}>
+            </c-gc-_-contract-payment-info>
+        </div>  
+    </div> 
+</template>

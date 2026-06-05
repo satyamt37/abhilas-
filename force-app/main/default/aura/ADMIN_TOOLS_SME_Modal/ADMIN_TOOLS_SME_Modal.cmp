@@ -1,0 +1,64 @@
+<aura:component controller="ADMIN_TOOLS_Adm_Act_Controller" implements="flexipage:availableForRecordHome,force:hasRecordId">    
+    <aura:attribute name="recId" type="String" />
+    <aura:attribute name="modAction" type="String" />
+    <aura:attribute name="recTypeId" type="String" />
+    <aura:attribute name="recObjName" type="String" />
+    <aura:attribute name="recUserId" type="String" />
+    <aura:attribute name="recQueueId" type="String" />
+    <aura:attribute name="recTickNum" type="String" />
+    <aura:attribute name="recChangeNote" type="String" />
+    <aura:attribute name="recArBranch" type="String" />
+    <aura:attribute name="recArComLabel" type="String" />
+    
+    <aura:attribute name="showSMEDialog" type="boolean" default="false"/>
+    <aura:attribute name="showMergeDialog" type="boolean" default="false"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    
+    <lightning:overlayLibrary aura:id="overlayLib"/>
+    <aura:if isTrue="{!v.showSMEDialog}"> 
+        <div class="slds-p-around_medium">
+            <lightning:recordEditForm aura:id="SME_Record"  
+                                      objectApiName="Subject_Matter_Expert__c"
+                                      recordTypeId="{!v.recTypeId}"
+                                      onsubmit="{!c.handleSubmit}"
+                                      onsuccess="{!c.handleSuccess}"
+                                      onerror="{!c.handleErrors}">
+                
+                <lightning:inputField aura:id="Field_SME_Question_By" fieldName="Question_By__c" value="{!v.recUserId}" disabled='true'/>
+                <lightning:inputField aura:id="Field_SME_Question_Type" fieldName="Question_Type__c" required='true' onchange='{!c.TypeChange}'/>
+                <lightning:inputField aura:id="Field_SME_Question_Sub_Type" fieldName="Question_Sub_Type__c" required='true'/>
+                <lightning:inputField aura:id="Field_SME_Question" fieldName="Question__c" required='true'/>
+                <lightning:layoutItem padding="around-small">
+                    <lightning:button aura:id="submitSave" type="submit"
+                                      label="Submit" title="Submit" variant="brand"
+                                      class="slds-m-right_large" /> <!--onclick="{!c.clickSave}"-->
+                </lightning:layoutItem>
+            </lightning:recordEditForm>
+        </div>
+    </aura:if>
+    
+    <aura:if isTrue="{!v.showMergeDialog}"> 
+        <div class="slds-p-around_medium">
+            <lightning:recordEditForm aura:id="Merge_Record"  
+                                      objectApiName="Subject_Matter_Expert__c"
+                                      recordTypeId="{!v.recTypeId}"
+                                      onsubmit="{!c.handleSubmit}"
+                                      onsuccess="{!c.handleSuccess}"
+                                      onerror="{!c.handleErrors}">
+                
+                <lightning:inputField aura:id="Field_SME_Question_Type" fieldName="Question_Type__c" value="AutoRabit" disabled='true'/>
+                <lightning:inputField aura:id="Field_SME_Question_Sub_Type" fieldName="Question_Sub_Type__c" value="Merge Request" disabled='true'/>
+                <lightning:inputField aura:id="Field_SME_AutoRabit_Merge_Label" fieldName="AutoRabit_Merge_Label__c" required='true'/>
+                <lightning:inputField aura:id="Field_SME_AutoRabit_Branch" fieldName="AutoRabit_Branch__c" value="{!v.recArBranch}" required='true'/>
+                <lightning:inputField aura:id="Field_SME_AutoRabit_Commit_Label" fieldName="AutoRabit_Commit_Label__c" value="{!v.recArComLabel}" required='true'/>               
+                <lightning:layoutItem padding="around-small">
+                    <lightning:button aura:id="submitSave" type="submit"
+                                      label="Submit" title="Submit" variant="brand"
+                                      class="slds-m-right_large" /> <!--onclick="{!c.clickSave}"-->
+                </lightning:layoutItem>
+            </lightning:recordEditForm>
+        </div>
+    </aura:if>
+</aura:component>

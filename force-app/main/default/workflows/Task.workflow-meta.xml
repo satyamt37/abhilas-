@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>LOC_Renewal</fullName>
+        <description>Automatically LOC Renewal tasks Type to “Call”.</description>
+        <field>Type</field>
+        <literalValue>Call</literalValue>
+        <name>LOC Renewal</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Shared_Task</fullName>
+        <field>Shared_from_Partner__c</field>
+        <literalValue>1</literalValue>
+        <name>Shared Task</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Task_Status_Update</fullName>
+        <field>Status</field>
+        <literalValue>Completed</literalValue>
+        <name>Task Status Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Task_Master_Customer_from_Account</fullName>
+        <field>SF2SF_MST_ID__c</field>
+        <formula>Account.SF2SF_MST_ID__c</formula>
+        <name>Update Task Master Customer from Account</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Update_Task_sharing_flag_from_Account</fullName>
+        <field>SHARING_FLAG__c</field>
+        <literalValue>1</literalValue>
+        <name>Update Task sharing flag from Account</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <rules>
+        <fullName>LOC Renewal Type</fullName>
+        <actions>
+            <name>LOC_Renewal</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Task.Subject</field>
+            <operation>contains</operation>
+            <value>LOC Renewal</value>
+        </criteriaItems>
+        <description>Automatically LOC Renewal tasks Type to “Call”</description>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>SF2SF Shared Task</fullName>
+        <actions>
+            <name>Shared_Task</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Task.OwnerId</field>
+            <operation>equals</operation>
+            <value>EIS ACCOUNT</value>
+        </criteriaItems>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Task Update Sharing Flag from Account</fullName>
+        <actions>
+            <name>Update_Task_Master_Customer_from_Account</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Update_Task_sharing_flag_from_Account</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>Account.SHARING_FLAG__c</formula>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+    <rules>
+        <fullName>Update Case with Call Data</fullName>
+        <active>false</active>
+        <criteriaItems>
+            <field>Task.CreatedDate</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>

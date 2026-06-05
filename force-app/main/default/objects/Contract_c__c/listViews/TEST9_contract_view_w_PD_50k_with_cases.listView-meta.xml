@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TEST9_contract_view_w_PD_50k_with_cases</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Max_Past_Due__c</columns>
+    <columns>Collection_Case_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Max_Past_Due__c</field>
+        <operation>contains</operation>
+        <value>2,3,4,5</value>
+    </filters>
+    <filters>
+        <field>Past_Due_Total__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 50000</value>
+    </filters>
+    <label>TEST9 contract view w PD &gt;50k with cases</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>CCFLDealerCEL</group>
+        <group>CCFLDealerECI</group>
+        <group>CCFLDealerLSH</group>
+        <group>CCFLDealerWTC</group>
+    </sharedTo>
+</ListView>

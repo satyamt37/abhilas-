@@ -1,0 +1,53 @@
+<messaging:emailTemplate renderUsingSystemContextWithoutSharing="True"
+     subject="{!$Label.GC_OCA_Incomplete_APP_Email_Subject_Part_1} {!relatedTo.Name} {!$Label.GC_OCA_Incomplete_APP_Email_Subject_Part_2}" 
+     language="{!relatedTo.Business_Contact__r.Portal_Locale__c}" 
+     recipientType="User" 
+     relatedToType="Online_Credit_Application__c">
+    <messaging:HtmlEmailBody >
+
+        <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180801-53400-43804" style="width:100%;height:Auto"/>
+
+        <p>{!$Label.GC_OCA_Greeting} <b>{!JSINHTMLENCODE(relatedTo.Business_Contact__r.FirstName)}</b>,</p>
+
+        <p>
+            {!$Label.GC_OCA_Incomplete_APP_Email_Paragraph_1}
+        </p>
+
+        <p>
+            {!$Label.GC_OCA_Incomplete_APP_Email_Paragraph_2} <b>{!JSINHTMLENCODE(relatedTo.Account_Name__c)}</b> {!$Label.GC_OCA_Incomplete_APP_Email_Paragraph_2_2}
+        </p>
+        
+        <p>
+            {!$Label.GC_OCA_Incomplete_APP_Email_Paragraph_3}
+        </p>
+        
+        <p>
+            {!$Label.GC_OCA_Incomplete_APP_Email_Paragraph_4} <b>{!JSINHTMLENCODE(relatedTo.Name)}</b>.
+        </p>
+
+        <p>
+            {!$Label.GC_OCA_Incomplete_APP_Email_Paragraph_4_2}&nbsp;
+            <c:GC_MCF_Login_Link languageLocale="{!recipient.LocaleSidKey}"/> {!$Label.GC_OCA_Incomplete_APP_Email_Paragraph_4_3}
+        </p>
+        
+         <p> <apex:outputText value="{!$Label.GC_OCA_Incomplete_APP_Email_AU}" escape="false"
+                rendered="{!relatedTo.Account__r.Billing_Country_OCA__c =='AU'}" >
+                   <apex:param value="{!relatedTo.Dealer_Email__c}"/>
+             </apex:outputText>
+         </p>
+         
+          <p> <apex:outputText value="{!$Label.GC_OCA_Incomplete_APP_Email_Paragraph_5}" escape="false"
+                rendered="{!relatedTo.Account__r.Billing_Country_OCA__c !='AU'}" >
+             </apex:outputText>
+         </p>
+        
+        <p>
+            {!$Label.GC_OCA_Incomplete_APP_Email_Paragraph_6}
+        </p>
+
+        <c:GC_MCF_OCA_TAB_Button buttonLabel="{!$Label.GC_Button_Label_Finish_My_Application}" languageLocale="{!recipient.LocaleSidKey}"/>
+
+        <c:GC_MCF_Email_Footer />
+
+    </messaging:HtmlEmailBody>
+</messaging:emailTemplate>

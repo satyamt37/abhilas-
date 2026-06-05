@@ -1,0 +1,170 @@
+<template>
+    <template if:true={EnrollModelPopUpOpen}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1"  style="background-color: rgba(25, 25, 25, .5)" class="slds-modal slds-fade-in-open slds-modal_small">
+            <div class="slds-modal__container">
+
+                <!-- modal header start -->
+                <header class="slds-modal__header trans-info-model-header">
+                    <h2 id="modal-heading-03"  class="slds-text-heading_small slds-hyphenate close-trans-info-model-heading">
+                        {enrollHeader}</h2>
+                </header>
+
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_x-small" id="modal-content-id-3"  style ="padding-top:25px;padding-bottom:25px;">
+                    <div class="slds-col slds-size_1-of-1" style ="padding-left: 40px;padding-right:40px">
+                            <template if:true={firstNameRequired}>
+                                <input
+                                    placeholder={headerlables.CBA_FirstName}
+                                    type="text"
+                                    class="slds-m-bottom_small inputsearchstyle1 input-field-error"
+                                    value={FirstNameInput}
+                                    oninput={fnchange}
+                                required/>
+                                <label class="input-label-error">
+                                    {headerlables.CBA_FirstNameReq}
+                                </label>            
+                            </template>       
+                            <template if:false={firstNameRequired}> 
+                                    <input
+                                        placeholder={headerlables.CBA_FirstName}
+                                            type="text"
+                                            class="slds-m-bottom_small inputsearchstyle1 "
+                                            value={FirstNameInput}
+                                            oninput={fnchange}
+                                    required/>
+                            </template>
+                            <br>
+                            <br>
+                            <template if:true={LastNamerequired}>
+                                <input
+                                    placeholder={headerlables.CBA_LastName}
+                                    type="text"
+                                    class="slds-m-bottom_small inputsearchstyle1 input-field-error"
+                                    value={lastNameInput}
+                                    oninput={Lnchange}
+                                required/>
+                                <label class="input-label-error">
+                                    {headerlables.CBA_LastNameReq}
+                                </label>        
+                            </template>            
+                            <template if:false={LastNamerequired}> 
+                                <input
+                                    placeholder={headerlables.CBA_LastName}
+                                    type="text"
+                                    class="slds-m-bottom_small inputsearchstyle1 "
+                                    value={lastNameInput}
+                                    oninput={Lnchange}
+                                required/>
+                            </template>                
+                            <br>
+                            <br>
+                             <template if:true={emailrequired}>
+                                        <input
+                                        placeholder={headerlables.CBA_Email}
+                                        type="text"
+                                        class="slds-m-bottom_small inputsearchstyle1 input-field-error"
+                                        value={EmailInput}
+                                        oninput={emailchange}
+                                        required/>
+                                        <label class="input-label-error">
+                                            {headerlables.CBA_EmailReq}
+                                        </label>
+                            </template>
+                            <template if:false={emailrequired}>
+                                            <input
+                                            placeholder={headerlables.CBA_Email}
+                                                type="text"
+                                                class="slds-m-bottom_small inputsearchstyle1 "
+                                                value={EmailInput}
+                                                oninput={emailchange}
+                                            required/>
+                            </template>
+                            <br>
+                            <br>
+                    </div>
+                <div class ="slds-grid slds-gutters">
+                <div class="slds-col slds-size_1-of-5" style ="padding-left: 50px;"> 
+                    <span>
+                    <template if:true={mobileCountryCodeRequired}>
+                            <select class="selectBoxItype" onchange={mobilecountrycodechange} >
+                                <option value={CountryCodeInput}>{CountryCodeInput}</option>
+                                    <template if:true={picklistValues.data}>
+                                        <template for:each={picklistValues.data.values} for:item="item">
+                                            <option key={item.key} value={item.label} class="optionSelect">{item.label}</option>
+                                        </template>
+                                    </template>
+                            </select>
+                    </template>
+                    <template if:false={mobileCountryCodeRequired}>
+                       <select class="selectBoxItype" onchange={mobilecountrycodechange}>
+                            <option value="" disabled selected>{CountryCodeInput}</option>
+                            <template if:true={picklistValues.data}>
+                                <template for:each={picklistValues.data.values} for:item="item">
+                                    <option key={item.key} value={item.label} class="optionSelect">{item.label}</option>
+                                </template>
+                            </template>
+                        </select>
+                     </template>
+                    </span>
+                    </div> 
+                                
+                        <div class="slds-col slds-size_4-of-5" style ="padding-right: 50px;">
+                            <span>
+                            <template if:true={mobileNumberRequired}>
+                                        <input
+                                        placeholder={headerlables.CBA_mobile}
+                                        type="text"
+                                        class="slds-m-bottom_small inputsearchstyle1 input-field-error"
+                                        value={MobileNoInput}
+                                        oninput={mobilechange}
+                                        required/>
+                                        <label class="input-label-error">
+                                            {headerlables.CBA_mobileNoReq} 
+                                        </label> 
+                                        <div class="slds-form-element_1-col slds-form-element__help">
+                                            <p style="color:red;margin-left:4px;">{mobileFieldError}</p><br>
+                                        </div>
+                            </template>
+                            <template if:false={mobileNumberRequired}>
+                                        <input
+                                        placeholder={headerlables.CBA_mobile}
+                                            type="text"
+                                            class="slds-m-bottom_small inputsearchstyle1 "
+                                            value={MobileNoInput}
+                                            oninput={mobilechange}
+                                        required/>
+                            </template>
+                            </span>
+                        </div> 
+                    </div>
+                </div>
+                <!-- modal footer start-->
+
+                <footer class="slds-modal__footer">
+
+                    <lightning-button variant="brand-outline" label={headerlables.CBA_Cancel} title={headerlables.CBA_Cancel}
+                        onclick={EnrollCancel}>
+                    </lightning-button> &nbsp;
+                    <lightning-button variant="brand" label={headerlables.CBA_Submit} title={headerlables.CBA_Submit}
+                        onclick={EnrollSubmit}>
+                    </lightning-button>
+
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <template if:true={EnrollSubmitModelPopUpOpen}>
+        <c-gc-_-c-a-_-autopay-_-account-list-modal
+        acdata={accountData}
+        account-header={enrollSubHeader}
+        oncancelevent={cancelevent}
+        primmsg={primmsg}
+        secondmsg={secondmsg}>
+        </c-gc-_-c-a-_-autopay-_-account-list-modal>
+    </template> 
+    <template if:false={isLoaded} class="slds-is-relative">
+        <lightning-spinner alternative-text="Loading" size="medium" style="z-index:1;"></lightning-spinner>
+      </template>
+</template>

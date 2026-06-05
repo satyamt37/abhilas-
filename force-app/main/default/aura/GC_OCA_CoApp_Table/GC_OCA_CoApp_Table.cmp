@@ -1,0 +1,142 @@
+<aura:component controller="GC_OCALandingController">
+    
+    <aura:attribute name="coOwners" type="List"/>
+    <aura:attribute name="onlineCreditApp" type="Online_Credit_Application__c"/>
+    <aura:registerEvent name="tableRowAction" type="c:GC_OCA_CoApp_Table_RowEvent"/>
+    <div class="slds-align_absolute-center slds-p-bottom_medium slds-p-horizontal_xx-large">
+        <aura:if isTrue="{!$Browser.isPhone}">
+            <div class="slds" style="width:100%">
+                <lightning:layout multipleRows="true">
+                    <aura:iteration items="{!v.coOwners}" var="co">
+                        <lightning:layoutItem size="3" class="slds-p-vertical_xx-small slds-border_bottom"><b>{!$Label.c.GC_CA_Name}</b></lightning:layoutItem>
+                        <lightning:layoutItem size="9" class="slds-p-vertical_xx-small slds-text-align_right slds-border_bottom">
+                            <div>{!co.name}</div>
+                        </lightning:layoutItem>
+                        <aura:if isTrue="{!co.iseditemailmode}">
+                            <lightning:layoutItem size="3" class="slds-border_bottom">
+                                <div style="height:65px; padding-top: 43px;">
+                                    <b>{!$Label.c.GC_OCA_CoApp_Table_Email}</b>
+                                </div>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="9" class="slds-text-align_right slds-border_bottom">
+                                <div style="height:65px">
+                                    <lightning:input value="{!co.Business_Email__c}"></lightning:input>
+                                </div>
+                            </lightning:layoutItem>
+                            
+                            <aura:set attribute="else">
+                                <lightning:layoutItem size="3" class="slds-p-vertical_xx-small slds-border_bottom"><b>{!$Label.c.GC_OCA_CoApp_Table_Email}</b></lightning:layoutItem>
+                                <lightning:layoutItem size="9" class="slds-p-vertical_xx-small slds-text-align_right slds-border_bottom">
+                                    
+                                    {!co.Business_Email__c}
+                                </lightning:layoutItem>
+                            </aura:set>
+                        </aura:if>
+                        
+                        
+                        <lightning:layoutItem size="3" class="slds-p-vertical_xx-small slds-border_bottom"><b>{!$Label.c.GC_OCA_CoApp_Table_Status}</b></lightning:layoutItem>
+                        <lightning:layoutItem size="9" class="slds-p-vertical_xx-small slds-text-align_right slds-border_bottom">
+                            <div> {!co.signed}</div>
+                        </lightning:layoutItem>
+                        
+                        <aura:if isTrue="{!co.iseditemailmode}">
+                        	<lightning:layoutItem size="3" class="slds-p-vertical_xx-small lastborder_bottom actionHeightCSS"><b>{!$Label.c.GC_OCA_CoApp_Table_Action}</b></lightning:layoutItem><br/>
+                            <aura:set attribute="else">
+                                <lightning:layoutItem size="3" class="slds-p-vertical_xx-small lastborder_bottom"><b>{!$Label.c.GC_OCA_CoApp_Table_Action}</b></lightning:layoutItem><br/>
+                            </aura:set> 1 &nbsp; &nbsp; &nbsp;
+                        </aura:if>
+                        <lightning:layoutItem size="9" class="slds-p-vertical_xx-small slds-text-align_right lastborder_bottom">
+                            <aura:if isTrue="{!co.iseditemailmode}">
+                                <!--<a href="javascript:void(0)" data-ownerid="{!co.Id}" onclick="{!c.handleSaveEmail}">Save Email</a>-->
+                                <lightning:button title="{!co.Id}" onclick="{!c.handleSaveEmail}" variant="brand" label= "{!$Label.c.GC_OCA_CA_Save_Email}" class="slds-button_stretch"></lightning:button>
+                                
+                                | <a href="javascript:void(0)" data-ownername="{!co.name}" data-owneremail="{!co.Business_Email__c}" data-ownerid="{!co.Id}" onclick="{!c.openEmailModalNew}">{!$Label.c.GC_OCA_CA_Resend_Email}</a>
+                                
+                                <aura:set attribute="else">
+                                    <a href="javascript:void(0)" data-ownerid="{!co.Id}" onclick="{!c.handleEditEmail}">{!$Label.c.GC_OCA_CA_Edit_Email}</a>
+                                    | <a href="javascript:void(0)" data-ownername="{!co.name}" data-owneremail="{!co.Business_Email__c}" data-ownerid="{!co.Id}" onclick="{!c.openEmailModalNew}">{!$Label.c.GC_OCA_CA_Resend_Email}</a>
+                                    
+                                </aura:set>
+                                
+                            </aura:if>   
+                        </lightning:layoutItem>
+                    </aura:iteration>
+                </lightning:layout>
+            </div> 
+            
+            <aura:set attribute="else">
+                <table width="100%" cellpadding="50">
+                    <tr style="border-bottom:1px solid rgb(204, 204, 204);">
+                        <th class="slds-p-vertical_x-small">
+                            {!$Label.c.GC_OCA_CoApp_Table_CoApp}
+                        </th>
+                        <th>
+                            {!$Label.c.GC_OCA_CoApp_Table_Email}
+                        </th>
+                        <th>
+                            {!$Label.c.GC_OCA_CoApp_Table_Status}
+                        </th>
+                        <th>
+                            {!$Label.c.GC_OCA_CoApp_Table_Action}
+                        </th>
+                        <th>
+                        </th>
+                    </tr>
+                    <aura:iteration items="{!v.coOwners}" var="co">
+                        <tr style="border-bottom:1px solid rgb(204, 204, 204);">
+                            <td class="slds-p-vertical_x-small">
+                                {!co.name}
+                            </td>
+                            <td>
+                                <aura:if isTrue="{!co.iseditemailmode}">
+                                    <lightning:input style="width:90%" value="{!co.Business_Email__c}"></lightning:input>
+                                    <aura:set attribute="else">
+                                        {!co.Business_Email__c}
+                                    </aura:set>
+                                </aura:if>
+                            </td>
+                            <td>
+                                {!co.signed}
+                            </td>
+                            <td>
+                                <div class="slds-grid slds-gutters">
+                                    
+                                        <aura:if isTrue="{!co.iseditemailmode}">
+                                            <div class="slds-size_3-of-7">
+                                                <lightning:button title="{!co.Id}" onclick="{!c.handleSaveEmail}" variant="brand" label="{!$Label.c.GC_OCA_CA_Save_Email}" class="slds-button_stretch"></lightning:button>
+                                            <!--<a href="javascript:void(0)" data-ownerid="{!co.Id}" onclick="{!c.handleSaveEmail}">Save Email</a>
+                                               &nbsp;
+                                                <a href="javascript:void(0)" data-ownerid="{!co.Id}" onclick="{!c.handleCancelEmail}">Cancel Email</a>
+                                                -->
+                                            </div>
+                                            <aura:set attribute="else">
+                                                <div class="slds-size_2-of-7">
+                                                <a href="javascript:void(0)" data-ownerid="{!co.Id}" onclick="{!c.handleEditEmail}">{!$Label.c.GC_OCA_CA_Edit_Email}</a>
+                                                </div>
+                                            </aura:set>
+                                        </aura:if> 
+                                    
+                                    <div class="slds-size_2-of-7">
+                                        <a href="javascript:void(0)" data-ownername="{!co.name}" data-owneremail="{!co.Business_Email__c}" data-ownerid="{!co.Id}" onclick="{!c.openEmailModalNew}">{!$Label.c.GC_OCA_CA_Resend_Email}</a>
+                                    </div>
+                                </div>
+                            </td>                               
+                        </tr>
+                    </aura:iteration>
+                </table>
+                
+                
+            </aura:set>
+        </aura:if>           
+        <!---<c:GC_CC_DataTableClientSide
+                                                 ShowSearch="false"
+                                                 ShowPagination="false"
+                                                 ShowTitle="false"
+                                                 Title=""
+                                                 IsLoading="false"
+                                                 Columns="{!v.columns}"
+                                                 primaryApplicantEmail="{!v.onlineCreditApp.Business_Contact__r.Email}" 
+                                                 uniqueFieldApiName="Business_Email__c"
+                                                 Data="{!v.coOwners}"/>-->
+    </div>
+</aura:component>

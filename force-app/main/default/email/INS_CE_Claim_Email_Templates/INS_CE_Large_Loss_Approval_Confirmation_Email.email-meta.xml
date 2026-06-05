@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Email to be sent to the Underwriting team when a large loss CE Claim is approved.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>INS_CAT_Insurance</letterhead>
+    <name>PD Large Loss Approval Confirmation Email</name>
+    <style>formalLetter</style>
+    <subject>Claim Approved: Claim {!Claim.Name}</subject>
+    <textOnly>Dear Underwriting Team,
+
+We are pleased to inform you that the following claim has been approved:
+
+Claim Number: {!Claim.Name}
+Claim Amount: {!Claim.ActualAmount}
+Approved By: CFIS Claim Manager and Senior Claim Account Manager
+Claim Link: {!Claim.Link}
+
+Please proceed with any necessary underwriting actions for this claim. If you have any questions or need further information, please do not hesitate to contact us.
+
+Thank you for your prompt attention to this matter.
+
+Best Regards,
+Physical Damage Claims Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

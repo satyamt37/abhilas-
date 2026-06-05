@@ -1,0 +1,424 @@
+<template>
+    <lightning-spinner if:true={isLoading} alternative-text="Loading" size="medium"></lightning-spinner>
+
+    <template if:true={hasApplication}>
+        <!-- Split Panel Container -->
+        <div class="split-panel-container">
+
+            <!-- ═══ LEFT PANEL: PDF Viewer ═══ -->
+            <div class="panel-left">
+                <lightning-card title="Document Preview" icon-name="doctype:pdf">
+                    <div slot="actions">
+                        <template if:true={sourceDocumentUrl}>
+                            <a href={sourceDocumentUrl} target="_blank" class="slds-button slds-button_outline-brand slds-button_small">
+                                <lightning-icon icon-name="utility:new_window" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                                Open in New Tab
+                            </a>
+                        </template>
+                    </div>
+
+                    <!-- Document tabs for multi-file switching -->
+                    <template if:true={hasMultipleDocuments}>
+                        <div class="doc-tabs-bar">
+                            <template for:each={documentTabs} for:item="doc">
+                                <button key={doc.docNumber} class={doc.tabClass}
+                                        data-doc={doc.docNumber}
+                                        onclick={handleDocTabClick}
+                                        title={doc.title}>
+                                    Doc {doc.docNumber}
+                                </button>
+                            </template>
+                        </div>
+                    </template>
+
+                    <div class="pdf-viewer-container">
+                        <!-- Multi-page stacked viewer for PDFs, images, and SF preview renditions -->
+                        <template if:true={isDocTypeImage}>
+                            <div class="image-pages-container">
+                                <template for:each={displayedImagePages} for:item="page">
+                                    <div key={page.key} class="image-page-wrapper" data-page={page.pageNum}>
+                                        <div class="document-page-surface" style={imageWidthStyle}>
+                                            <img src={page.url} alt="Document page" class="document-image" />
+                                            <template if:true={page.showOverlay}>
+                                                <div class="document-highlight-box" style={page.overlayStyle}></div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <!-- No doc type yet and not loading — empty state -->
+                        <template if:false={isDocTypePdf}>
+                            <template if:false={isDocTypeImage}>
+                                <template if:false={pdfLoading}>
+                                    <template if:false={pdfError}>
+                                        <div class="pdf-empty-state"></div>
+                                    </template>
+                                </template>
+                            </template>
+                        </template>
+
+                        <!-- Loading Overlay -->
+                        <template if:true={pdfLoading}>
+                            <div class="pdf-overlay">
+                                <lightning-spinner alternative-text="Loading document" size="medium"></lightning-spinner>
+                                <p class="slds-m-top_medium slds-text-color_weak">Loading document...</p>
+                            </div>
+                        </template>
+
+                        <!-- Error Overlay -->
+                        <template if:true={pdfError}>
+                            <div class="pdf-overlay">
+                                <lightning-icon icon-name="utility:error" size="large" variant="error"></lightning-icon>
+                                <p class="slds-m-top_medium slds-text-color_error">{pdfError}</p>
+                                <lightning-button
+                                    label="Retry"
+                                    icon-name="utility:refresh"
+                                    onclick={handleRetryPdf}
+                                    class="slds-m-top_small"
+                                ></lightning-button>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Document Controls -->
+                    <template if:true={hasDocument}>
+                        <div slot="footer" class="pdf-nav">
+                            <template if:true={hasMultiplePages}>
+                                <lightning-button-icon
+                                    icon-name="utility:chevronleft"
+                                    alternative-text="Previous Page"
+                                    onclick={handlePrevPage}
+                                    disabled={isPrevDisabled}
+                                ></lightning-button-icon>
+                                <span class="pdf-page-info">
+                                    Page {currentPage} of {totalPages}
+                                </span>
+                                <lightning-button-icon
+                                    icon-name="utility:chevronright"
+                                    alternative-text="Next Page"
+                                    onclick={handleNextPage}
+                                    disabled={isNextDisabled}
+                                ></lightning-button-icon>
+                            </template>
+                            <template if:false={hasMultiplePages}>
+                                <span class="pdf-page-info">{pageCountLabel}</span>
+                            </template>
+                            <div class="pdf-zoom-controls slds-m-left_medium">
+                                <lightning-button-icon
+                                    icon-name="utility:dash"
+                                    alternative-text="Zoom Out"
+                                    onclick={handleZoomOut}
+                                    size="small"
+                                ></lightning-button-icon>
+                                <span class="pdf-zoom-info">{zoomPercent}</span>
+                                <lightning-button-icon
+                                    icon-name="utility:add"
+                                    alternative-text="Zoom In"
+                                    onclick={handleZoomIn}
+                                    size="small"
+                                ></lightning-button-icon>
+                                <lightning-button-icon
+                                    icon-name="utility:undo"
+                                    alternative-text="Reset Zoom"
+                                    onclick={handleZoomReset}
+                                    size="small"
+                                    class="slds-m-left_xx-small"
+                                ></lightning-button-icon>
+                            </div>
+                        </div>
+                    </template>
+                </lightning-card>
+            </div>
+
+            <!-- ═══ RIGHT PANEL: Review Fields ═══ -->
+            <div class="panel-right">
+                <!-- Status Banner -->
+                <lightning-card title={application.Name} icon-name="standard:document">
+                    <div slot="actions">
+                        <lightning-badge label={application.Status__c} class={statusVariant}></lightning-badge>
+                    </div>
+                    <div class="slds-p-around_medium">
+                        <div class="slds-grid slds-gutters slds-wrap">
+                            <div class="slds-col slds-size_1-of-2">
+                                <div class="slds-text-title_caps slds-m-bottom_xx-small">Overall Confidence</div>
+                                <div class={confidenceBadgeClass}>{confidencePercent}</div>
+                            </div>
+                            <div class="slds-col slds-size_1-of-2">
+                                <div class="slds-text-title_caps slds-m-bottom_xx-small">Submissions</div>
+                                <div class="slds-text-heading_small">{application.Submission_Count__c}</div>
+                            </div>
+                        </div>
+
+                        <!-- Rejection Reason -->
+                        <template if:true={application.Rejection_Reason__c}>
+                            <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-top_medium" role="alert">
+                                <h2 class="slds-text-title_bold">Rejection Reason</h2>
+                                <p class="slds-m-top_xx-small">{application.Rejection_Reason__c}</p>
+                            </div>
+                        </template>
+                    </div>
+                </lightning-card>
+
+                <!-- Validation Violations -->
+                <template if:true={hasViolations}>
+                    <lightning-card title="Validation Issues" icon-name="utility:warning" class="slds-m-top_small">
+                        <div class="slds-p-around_medium">
+                            <template for:each={validationViolations} for:item="violation">
+                                <div key={violation.ruleName} class="slds-box slds-box_x-small slds-m-bottom_x-small violation-item">
+                                    <span class="slds-text-title_bold">{violation.fieldName}</span>
+                                    <span class="slds-m-left_small">{violation.errorMessage}</span>
+                                    <lightning-badge label={violation.rejectionType} class="slds-m-left_small"></lightning-badge>
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-card>
+                </template>
+
+                <!-- OCA Missing Fields (What's Missing?) -->
+                <template if:true={showOcaMissing}>
+                    <lightning-card title="OCA — What's Missing?" icon-name="utility:error" class="slds-m-top_small">
+                        <lightning-button-icon
+                            slot="actions"
+                            icon-name="utility:close"
+                            alternative-text="Dismiss"
+                            onclick={handleDismissOcaMissing}
+                        ></lightning-button-icon>
+                        <div class="slds-p-around_medium">
+                            <p class="slds-m-bottom_small slds-text-color_error">The following issues must be resolved before submitting the OCA:</p>
+                            <template for:each={ocaMissingFields} for:item="field">
+                                <div key={field} class="slds-box slds-box_x-small slds-m-bottom_x-small slds-theme_shade">
+                                    <lightning-icon icon-name="utility:error" size="x-small" variant="error" class="slds-m-right_x-small"></lightning-icon>
+                                    {field}
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-card>
+                </template>
+
+                <!-- Fields Table -->
+                <lightning-card title="Extracted Fields" icon-name="standard:record" class="slds-m-top_small">
+                    <div class="slds-p-around_medium fields-scroll-container">
+                        <template if:true={hasFields}>
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th scope="col" style="width:27%"><div class="slds-truncate">Field Name</div></th>
+                                        <th scope="col" style="width:32%"><div class="slds-truncate">Extracted Value</div></th>
+                                        <th scope="col" style="width:11%"><div class="slds-truncate">Confidence</div></th>
+                                        <th scope="col" style="width:7%"><div class="slds-truncate">Page</div></th>
+                                        <th scope="col" style="width:8%"><div class="slds-truncate">Verified</div></th>
+                                        <th scope="col" style="width:15%"><div class="slds-truncate">Actions</div></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={fields} for:item="field">
+                                        <tr key={field.Id} class="slds-hint-parent">
+                                            <td>
+                                                <div class="field-name-cell">
+                                                    <template if:true={field.docLabel}>
+                                                        <span class="doc-badge doc-badge-clickable"
+                                                              data-doc={field.docLabel}
+                                                              onclick={handleDocBadgeClick}
+                                                              title="View Document">{field.docLabel}</span>
+                                                    </template>
+                                                    <span class="slds-truncate field-name">{field.Field_Name__c}</span>
+                                                </div>
+                                                <template if:true={field.isModified}>
+                                                    <span class="slds-badge slds-badge_lightest modified-badge">Modified</span>
+                                                </template>
+                                            </td>
+                                            <td class="field-value-cell">
+                                                <template if:false={field.isEditing}>
+                                                    <div>{field.Field_Value__c}</div>
+                                                </template>
+                                                <template if:true={field.isEditing}>
+                                                    <lightning-input
+                                                        type="text"
+                                                        value={field.editValue}
+                                                        data-id={field.Id}
+                                                        variant="label-hidden"
+                                                        onchange={handleEditChange}
+                                                    ></lightning-input>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <div class={field.confidenceClass} title={field.confidenceLabel}>
+                                                    <span class="confidence-text">{field.confidenceLabel}</span>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <template if:true={field.Source_Page_Number__c}>
+                                                    <span class="page-badge">{field.Source_Page_Number__c}</span>
+                                                </template>
+                                            </td>
+                                            <td>
+                                                <lightning-input
+                                                    type="checkbox"
+                                                    checked={field.Manually_Verified__c}
+                                                    data-id={field.Id}
+                                                    variant="label-hidden"
+                                                    onchange={handleVerifyToggle}
+                                                    disabled={isReadOnly}
+                                                ></lightning-input>
+                                            </td>
+                                            <td>
+                                                <template if:false={isReadOnly}>
+                                                    <template if:false={field.isEditing}>
+                                                        <template if:true={field.hasLocationData}>
+                                                            <lightning-button-icon
+                                                                icon-name="utility:location"
+                                                                alternative-text="Locate"
+                                                                title={field.locateTitle}
+                                                                data-id={field.Id}
+                                                                onclick={handleLocateField}
+                                                                size="small"
+                                                                class="slds-m-right_xx-small"
+                                                            ></lightning-button-icon>
+                                                        </template>
+                                                        <lightning-button-icon
+                                                            icon-name="utility:edit"
+                                                            alternative-text="Edit"
+                                                            data-id={field.Id}
+                                                            onclick={handleEditClick}
+                                                            size="small"
+                                                        ></lightning-button-icon>
+                                                    </template>
+                                                    <template if:true={field.isEditing}>
+                                                        <lightning-button
+                                                            label="Save"
+                                                            variant="brand"
+                                                            data-id={field.Id}
+                                                            onclick={handleEditSave}
+                                                            class="slds-m-right_xx-small"
+                                                        ></lightning-button>
+                                                        <lightning-button
+                                                            label="Cancel"
+                                                            data-id={field.Id}
+                                                            onclick={handleEditCancel}
+                                                        ></lightning-button>
+                                                    </template>
+                                                </template>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </template>
+                        <template if:false={hasFields}>
+                            <div class="slds-align_absolute-center slds-p-around_large slds-text-color_weak">
+                                No extracted fields found.
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div slot="footer" class="slds-grid slds-grid_align-end">
+                        <template if:true={canRevalidate}>
+                            <lightning-button
+                                label="Re-validate"
+                                icon-name="utility:refresh"
+                                onclick={handleRevalidate}
+                                class="slds-m-right_small"
+                            ></lightning-button>
+                        </template>
+                        <lightning-button
+                            label="Validate"
+                            icon-name="utility:search"
+                            variant="neutral"
+                            onclick={handleWhatsMissing}
+                            class="slds-m-right_small"
+                        ></lightning-button>
+                        <template if:true={canSubmitForApproval}>
+                            <lightning-button
+                                label="Submit Application"
+                                variant="brand"
+                                icon-name="utility:approval"
+                                onclick={handleSubmitForApproval}
+                            ></lightning-button>
+                        </template>
+                    </div>
+                </lightning-card>
+            </div>
+        </div>
+    </template>
+
+    <template if:false={hasApplication}>
+        <lightning-card>
+            <div class="slds-align_absolute-center slds-p-around_large slds-text-color_weak">
+                No application data available.
+            </div>
+        </lightning-card>
+    </template>
+
+    <!-- ═══ Approval Checklist Modal ═══ -->
+    <template if:true={showApprovalModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-modal="true" aria-labelledby="approval-modal-heading">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="approval-modal-heading" class="slds-modal__title slds-hyphenate">Approval Checklist</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="slds-form slds-form_stacked">
+                        <div class="slds-m-bottom_medium">
+                            <lightning-radio-group
+                                name="cbr"
+                                label="CBR (Credit Bureau Report)"
+                                options={yesNoOptions}
+                                value={cbrValue}
+                                onchange={handleCbrChange}
+                                type="radio"
+                                required
+                            ></lightning-radio-group>
+                        </div>
+                        <div class="slds-m-bottom_medium">
+                            <lightning-radio-group
+                                name="bbr"
+                                label="BBR (Business Bureau Report)"
+                                options={yesNoOptions}
+                                value={bbrValue}
+                                onchange={handleBbrChange}
+                                type="radio"
+                                required
+                            ></lightning-radio-group>
+                        </div>
+                        <div class="slds-m-bottom_medium">
+                            <lightning-radio-group
+                                name="idv"
+                                label="IDV (Identity Verification)"
+                                options={yesNoOptions}
+                                value={idvValue}
+                                onchange={handleIdvChange}
+                                type="radio"
+                                required
+                            ></lightning-radio-group>
+                        </div>
+                        <div class="slds-m-bottom_medium">
+                            <lightning-input
+                                type="checkbox"
+                                label="Retail Init"
+                                checked={retailInitValue}
+                                onchange={handleRetailInitChange}
+                            ></lightning-input>
+                        </div>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        label="Cancel"
+                        variant="neutral"
+                        onclick={handleApprovalCancel}
+                        class="slds-m-right_small"
+                    ></lightning-button>
+                    <lightning-button
+                        label="OK"
+                        variant="brand"
+                        onclick={handleApprovalOk}
+                    ></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

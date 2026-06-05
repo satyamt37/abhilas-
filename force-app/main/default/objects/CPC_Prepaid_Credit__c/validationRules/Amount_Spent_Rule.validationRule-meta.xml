@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amount_Spent_Rule</fullName>
+    <active>true</active>
+    <description>Amount Remaining cannot be less than zero OR Amount Spent cannot exceed Amount Issued.</description>
+    <errorConditionFormula>(CPC_Amount_Issued__c +  CPC_Amount_Spent__c ) &lt; 0</errorConditionFormula>
+    <errorMessage>This transaction will result in Amount Spent on Cat Credit being more than Amount Issued. Cannot proceed.</errorMessage>
+</ValidationRule>

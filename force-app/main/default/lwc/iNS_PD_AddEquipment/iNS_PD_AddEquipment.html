@@ -1,0 +1,653 @@
+<template>
+    <!-- TITLE -->
+    <template if:true={isCustomer}>
+        <h1 class="slds-text-heading_medium">
+            What equipment do you want to cover?
+        </h1>
+        <br>
+        <p class="slds-text-body_regular">
+            Please list all the equipment including attachments greater than $3,500.<br><br>
+        </p>
+    </template>
+    <template if:false={isCustomer}>
+        <h1 class="slds-text-heading_medium">
+            What equipment does the customer want to cover?
+        </h1>
+        <br>
+        <p class="slds-text-body_regular">
+            Please list all the equipment including attachments greater than $3,500.<br><br>
+        </p>
+    </template>
+
+    <!-- Equipments Section -->
+    <template for:each={equipmentList} for:item="eq" for:index="index">
+        <div key={eq.id} class="slds-box slds-m-bottom_medium slds-theme_default">
+
+            <!-- CARD SUMMARY VIEW (Collapsed) -->
+            <template if:true={eq.isCollapsed}>
+                <div class="summary-card slds-box slds-grid slds-grid_align-spread slds-grid_vertical-align-center" 
+                     onclick={toggleSection} data-index={index}>
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <template if:true={eq.imageUrl}>
+                            <img src={eq.imageUrl} alt="Logo" class="summary-logo slds-m-left_medium slds-m-right_small"/>
+                        </template>
+                        <span class="summary-text">
+                            <template if:true={eq.isCat}>
+                                <template if:true={eq.showFreeModel}>
+                                    <strong>{eq.manufacturer}</strong> &nbsp; <strong>{eq.catFreeModel}</strong> &nbsp; {eq.catYear}
+                                </template>
+                                <template if:false={eq.showFreeModel}>
+                                    <strong>{eq.manufacturer}</strong> &nbsp; <strong>{eq.catModel}</strong> &nbsp; {eq.catYear}
+                                </template>
+                            </template>
+                            <template if:false={eq.isCat}>
+                                <template if:true={eq.showFreeManufacturer}>
+                                    <strong>{eq.freeManufacturer}</strong> &nbsp; <strong>{eq.model}</strong> &nbsp; {eq.year}
+                                </template>
+                                <template if:false={eq.showFreeManufacturer}>
+                                    <strong>{eq.manufacturer}</strong> &nbsp; <strong>{eq.model}</strong> &nbsp; {eq.year}
+                                </template>
+                            </template>
+                        </span>
+                    </div>
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <template if:true={eq.hasTrailer}>
+                        <img src={trailerIconUrl} alt="Has Trailer" title="This equipment has trailers" class="status-icon slds-m-right_small"/>
+                        </template>
+                        <template if:true={eq.hasAttachment}>
+                            <img src={attachmentIconUrl} alt="Has Attachment" title="This equipment has attachments" class="status-icon slds-m-right_small"/>
+                        </template>
+                        <lightning-icon icon-name="utility:chevrondown" size="small" class="slds-m-right_medium"></lightning-icon>
+                        <!--<button class="custom-delete-btn" onclick={deleteSection} data-index={index}>
+                            <img src={trashIconUrl} alt="Delete" class="trash-icon-img"/>
+                        </button>-->
+                    </div>
+                </div>
+            </template>
+            
+             <!-- FORM VIEW (Expanded) -->
+            <template if:false={eq.isCollapsed}>
+                <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                    <h2 class="slds-text-heading_medium">Equipment</h2>
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <template if:true={showAccordionControl}>
+                            <button class="custom-icon-btn slds-m-right_small" onclick={toggleSection} data-index={index} title="Toggle Section">
+                                <lightning-icon 
+                                    icon-name="utility:chevrondown"
+                                    size="x-small">
+                                </lightning-icon>
+                            </button>
+                        </template>
+                        <button class="custom-delete-btn" onclick={deleteSection} data-index={index} title="Delete">
+                            <img src={trashIconUrl} alt="Delete" class="trash-icon-img"/>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Autocomplete Field -->
+                <div class="slds-grid slds-wrap slds-gutters slds-m-top_small">
+                    <div class="slds-col slds-size_4-of-12 slds-medium-size_4-of-12">
+                        <label class="custom-label">Serial Number</label>
+                        <lightning-input type="text" name="serialNumber" label="Serial Number" placeholder="Serial Number" variant="label-hidden" aria-label="Serial Number" value={eq.serialNumber} onchange={handleInputChange} data-index={index}></lightning-input>
+                        <template if:true={eq.hasSNError}>
+                            <p class="slds-text-color_error">
+                                The Serial Number must be exactly 8 characters in lenght.
+                            </p>
+                        </template>
+                    </div>
+                    <div class="slds-col slds-size_4-of-12 slds-medium-size_4-of-12 slds-is-relative">
+                        <label class="custom-label">
+                            Manufacturer<span class="required-text">(required)</span>
+                        </label>
+                        <lightning-input 
+                            name="manufacturerTA"
+                            label="Manufacturer" 
+                            variant="label-hidden"
+                            aria-label="Manufacturer"
+                            type="search"
+                            placeholder="Select Manufacturer"
+                            value={eq.manufacturer}
+                            onchange={handleTAInput}
+                            data-index={index}>
+                        </lightning-input>
+
+                        <!-- Autocomplete List -->
+                        <template if:true={eq.showDropdown}>
+                            <div class="custom-dropdown">
+                                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                    <template for:each={eq.filteredOptions} for:item="option">
+                                        <li key={option} role="presentation" class="slds-listbox__item">
+                                            <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
+                                                role="option" onclick={selectManufacturer} data-index={index} data-value={option}>
+                                                <span class="slds-media__body">
+                                                    <span class="slds-truncate">{option}</span>
+                                                </span>
+                                            </div>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                        <template if:false={eq.hasManufacturer}>
+                            <lightning-input
+                                type="checkbox"
+                                label="Can't find what you are looking for?"
+                                name="hasOtherManufacturer" 
+                                checked={eq.showFreeManufacturer}
+                                onchange={handleInputChange} 
+                                data-index={index}>
+                            </lightning-input>
+                        </template>
+                    </div>
+                    <template if:true={eq.showFreeManufacturer}>
+                        <div class="slds-col slds-size_4-of-12 slds-medium-size_4-of-12">
+                            <label class="custom-label">
+                                Other Manufacturer<span class="required-text">(required)</span>
+                            </label>
+                            <lightning-input type="text" name="freeManufacturer" label="Manufacturer Name" placeholder="Enter Manufacturer Name" variant="label-hidden" aria-label="Manufacturer Name" value={eq.freeManufacturer} onchange={handleInputChange} data-index={index} required></lightning-input>
+                        </div>
+                    </template>
+                    <div class="slds-size_1-of-1 line-breaker"></div><!--force line break-->
+                </div>
+
+                <template if:true={eq.hasManufacturer}>
+                    <div class="slds-grid slds-wrap slds-gutters slds-m-top_small">
+                        <template if:true={eq.isCat}>
+                            <div class="slds-col slds-size_4-of-12 slds-medium-size_4-of-12 slds-is-relative">
+                                <label class="custom-label">
+                                    Model<span class="required-text">(required)</span>
+                                </label>
+                                <lightning-input 
+                                    name="modelTA"
+                                    label="Model" 
+                                    variant="label-hidden"
+                                    aria-label="Model"
+                                    type="search"
+                                    placeholder="Model"
+                                    value={eq.catModel}
+                                    onchange={handleTAInput}
+                                    data-index={index}>
+                                </lightning-input>
+
+                                <!-- Autocomplete List -->
+                                <template if:true={eq.showModelDropdown}>
+                                    <div class="custom-dropdown">
+                                        <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                            <template for:each={eq.filteredModels} for:item="option">
+                                                <li key={option} role="presentation" class="slds-listbox__item">
+                                                    <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
+                                                        role="option" onclick={selectModel} data-index={index} data-value={option}>
+                                                        <span class="slds-media__body">
+                                                            <span class="slds-truncate">{option}</span>
+                                                        </span>
+                                                    </div>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </template>
+                                <template if:false={eq.showFreeModel}>
+                                    <div class="slds-grid slds-grid_vertical-align-center slds-m-top_none">
+                                        <lightning-input
+                                            type="checkbox"
+                                            label="Can't find what you are looking for?"
+                                            name="hasOtherCatModel" 
+                                            checked={eq.showFreeModel}
+                                            onchange={handleInputChange} 
+                                            data-index={index}>
+                                        </lightning-input>
+                                   </div>
+                                </template>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                                <label class="custom-label">
+                                    Model Year<span class="required-text">(required)</span>
+                                </label>
+                                <lightning-combobox name="catYear" label="Model Year" placeholder="Model Year" variant="label-hidden" aria-label="Model Year" value={eq.catYear} options={yearOptions}
+                                    onchange={handleInputChange} data-index={index} required>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-size_1-of-1 line-breaker"></div><!--force line break-->
+                            <template if:true={eq.showFreeModel}>
+                                <div class="slds-col slds-size_4-of-12 slds-medium-size_4-of-12">
+                                    <label class="custom-label">
+                                        Model<span class="required-text">(required)</span>
+                                    </label>
+                                    <lightning-input type="text" name="catFreeModel" label="Model" placeholder="Model" variant="label-hidden" aria-label="Model" value={eq.catFreeModel} onchange={handleInputChange} data-index={index} required></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_4-of-12 slds-medium-size_4-of-12 slds-is-relative">
+                                    <label class="custom-label">
+                                        Equipment Type<span class="required-text">(required)</span>
+                                    </label>
+                                    <lightning-input 
+                                        name="catEquipmentTypeTA"
+                                        label="Equipment Type" 
+                                        variant="label-hidden"
+                                        aria-label="Equipment Type"
+                                        type="search"
+                                        placeholder="Select Equipment Type"
+                                        value={eq.catEquipmentType}
+                                        onchange={handleTAInput}
+                                        data-index={index}>
+                                    </lightning-input>
+
+                                    <!-- Autocomplete List -->
+                                    <template if:true={eq.showCatEqTypeDropdown}>
+                                        <div class="custom-dropdown">
+                                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                                <template for:each={eq.filteredCatEquipmentTypeOptions} for:item="option">
+                                                    <li key={option} role="presentation" class="slds-listbox__item">
+                                                        <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
+                                                            role="option" onclick={selectCatEqType} data-index={index} data-value={option}>
+                                                            <span class="slds-media__body">
+                                                                <span class="slds-truncate">{option}</span>
+                                                            </span>
+                                                        </div>
+                                                    </li>
+                                                </template>
+                                            </ul>
+                                        </div>
+                                    </template>
+                                    <template if:false={eq.showCatEqDescription}>
+                                        <lightning-input
+                                            type="checkbox"
+                                            label="Can't find what you are looking for?"
+                                            name="hasOtherCatEquipmentType" 
+                                            checked={eq.showCatEqDescription}
+                                            onchange={handleInputChange} 
+                                            data-index={index}>
+                                        </lightning-input>
+                                    </template>
+                                </div>
+                                <template if:true={eq.showCatEqDescription}>
+                                    <div class="slds-col slds-size_8-of-12 slds-medium-size_8-of-12">
+                                        <label class="custom-label">
+                                            Equipment Description<span class="required-text">(required)</span>
+                                        </label>
+                                        <lightning-input type="text" name="catEquipmentDescription" data-name="catEquipmentDescription" label="Equipment Description" placeholder="Enter Equipment Description" variant="label-hidden" aria-label="Equipment Description" value={eq.catEquipmentDescription} onchange={handleInputChange} data-index={index} class={eq.errorClass} required></lightning-input>
+                                        <label class="custom-label">
+                                            <span class="help-text">Please enter a description of the equipment you wish to add to the policy. Please note that Caterpillar Insurance Company does NOT insure the following: cranes, vehicles licensed for highway use, automobiles, motorcycles, aircraft, watercraft, property while in the course of manufacturing, tunnel boring machines or other equipment used in underground mining, property involved in export or import shipment and all other waterborne exposures except exposures by commercial ferry.</span>
+                                        </label>
+                                    </div>
+                                    <template if:true={eq.hasCatCustomDescError}>
+                                        <div class="custom-alert" role="alert">
+                                            <span class="slds-assistive-text">error</span>
+                                            <div class="slds-p-around_small slds-text-align_left">
+                                                <p>We're sorry, based on your entry, this equipment appears to be something we don't insure. Please check our list of excluded items and update your entry if needed. <br> </p> <br>
+                                                <p class="slds-m-top_x-small">Not sure if your equipment qualifies? Contact us for clarification. We're happy to help: <b>(615) 341-8603 or email physicaldamage@cat.com</b></p>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </template>
+                            </template>
+                        </template>
+                    
+                        <template if:false={eq.isCat}>
+                            <div class="slds-col slds-size_4-of-12 slds-medium-size_4-of-12">
+                                <label class="custom-label">
+                                    Model<span class="required-text">(required)</span>
+                                </label>
+                                <lightning-input type="text" name="model" label="Model" placeholder="Model" variant="label-hidden" aria-label="Model" value={eq.model}
+                                    onchange={handleInputChange} data-index={index} required>
+                                </lightning-input>
+                            </div>
+                            <div class="slds-col slds-size_4-of-12 slds-medium-size_4-of-12">
+                                <label class="custom-label">
+                                    Model Year<span class="required-text">(required)</span>
+                                </label>
+                                <lightning-combobox name="year" label="Model Year" placeholder="Model Year" variant="label-hidden" aria-label="Model Year" value={eq.year}
+                                    options={yearOptions} onchange={handleInputChange} data-index={index} required>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-size_1-of-1 line-breaker"></div><!--force line break-->
+                            <div class="slds-col slds-size_4-of-12 slds-medium-size_4-of-12 slds-is-relative">
+                                <label class="custom-label">
+                                    Equipment Type<span class="required-text">(required)</span>
+                                </label>
+                                <lightning-input 
+                                    name="equipmentTypeTA"
+                                    label="Equipment Type" 
+                                    variant="label-hidden"
+                                    aria-label="Equipment Type"
+                                    type="search"
+                                    placeholder="Select Equipment Type"
+                                    value={eq.equipmentType}
+                                    onchange={handleTAInput}
+                                    data-index={index}
+                                    required>
+                                </lightning-input>
+
+                                <!-- Autocomplete List -->
+                                <template if:true={eq.showEqTypeDropdown}>
+                                    <div class="custom-dropdown">
+                                        <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                            <template for:each={eq.filteredEquipmentTypeOptions} for:item="option">
+                                                <li key={option} role="presentation" class="slds-listbox__item">
+                                                    <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
+                                                        role="option" onclick={selectEqType} data-index={index} data-value={option}>
+                                                        <span class="slds-media__body">
+                                                            <span class="slds-truncate">{option}</span>
+                                                        </span>
+                                                    </div>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </template>
+                                <template if:false={eq.showOtherType}>
+                                    <lightning-input
+                                        type="checkbox"
+                                        label="Can't find what you are looking for?"
+                                        name="hasOtherEquipmentType" 
+                                        checked={eq.showOtherType}
+                                        onchange={handleInputChange} 
+                                        data-index={index}>
+                                    </lightning-input>
+                                </template>
+                            </div>
+                            <template if:true={eq.showOtherType}>
+                                <div class="slds-col slds-size_8-of-12 slds-medium-size_8-of-12">
+                                    <label class="custom-label">
+                                        Equipment Type Description<span class="required-text">(required)</span>
+                                    </label>
+                                    <lightning-input type="text" name="description" data-name="description" label="Equipment Type Description" placeholder="Enter Equipment Type Description" variant="label-hidden" aria-label="Equipment Type Description" value={eq.description}
+                                        onchange={handleInputChange} data-index={index} class={eq.errorClass} required>
+                                    </lightning-input>
+                                    <label class="custom-label">
+                                            <span class="help-text">Please enter a description of the equipment you wish to add to the policy. Please note that Caterpillar Insurance Company does NOT insure the following: cranes, vehicles licensed for highway use, automobiles, motorcycles, aircraft, watercraft, property while in the course of manufacturing, tunnel boring machines or other equipment used in underground mining, property involved in export or import shipment and all other waterborne exposures except exposures by commercial ferry.</span>
+                                    </label>
+                                </div>
+                                <template if:true={eq.hasCustomDescError}>
+                                    <div class="custom-alert" role="alert">
+                                        <span class="slds-assistive-text">error</span>
+                                        <div class="slds-p-around_small slds-text-align_left">
+                                            <p>We're sorry, based on your entry, this equipment appears to be something we don't insure. Please check our list of excluded items and update your entry if needed. <br> </p> <br>
+                                            <p class="slds-m-top_x-small">Not sure if your equipment qualifies? Contact us for clarification. We're happy to help: <b>(615) 341-8603 or email physicaldamage@cat.com</b></p>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                        </template>
+                    </div>
+
+                    
+                    <template if:true={eq.showInsFields}>
+                        <div class="slds-grid slds-wrap slds-gutters slds-m-top_small">
+                            <div class="slds-col slds-size_1-of-3">
+                                <label class="custom-label">
+                                    $ Insured Value<span class="required-text">(required)</span>
+                                </label>
+                                <lightning-input type="number" formatter="currency" name="insuredValue" 
+                                    label="$ Insured Value" placeholder="$ Insured Value" variant="label-hidden" aria-label="$ Insured Value" value={eq.insuredValue} onchange={handleInputChange} data-index={index} required>
+                                </lightning-input>
+                                <p class="field-clarification">Greater of the Actual Cash Value, Fair Market Value, or Loan payoff value</p>
+                            </div>
+                            <div class="slds-col slds-size_1-of-3">
+                                <label class="custom-label">
+                                    $ Deductible<span class="required-text">(required)</span>
+                                </label>
+                                <lightning-combobox type="number" formatter="currency" name="deductible" 
+                                    label="$ Deductible" placeholder="$ Deductible" variant="label-hidden" aria-label="$ Deductible" options={deductibleOptions} value={eq.deductible} onchange={handleInputChange} data-index={index} required>
+                                </lightning-combobox>
+                            </div>
+                        </div>
+                        <!-- Trailers & Attachments section -->
+                        <template if:true={eq.showTandA}>
+                            <div class="slds-grid slds-wrap slds-gutters slds-m-top_small">
+                                <div class="slds-col slds-size_3-of-3">
+                                    <h2 class="slds-text-heading_medium">Trailers & Attachments</h2>
+                                </div>
+                                <template if:true={isCustomer}>
+                                    <div class="slds-col slds-size_3-of-3">
+                                        <p>
+                                        Would you like to insure an attachment or a trailer used to transport this machine? This policy will include coverage for unscheduled attachments and trailers valued at $3,500 or less. We'll pay up to $3,500 per item, with a maximum of $7,000 total per incident.
+                                        <lightning-helptext content="If you have attachments or trailers worth more than $3,500, we recommend listing them individually. Listed items get their own coverage limits, deductible and a separate premium, which ensures they are protected if a claim is filed."></lightning-helptext>
+                                        </p>
+                                    </div>
+                                </template>
+                                <template if:false={isCustomer}>
+                                    <div class="slds-col slds-size_3-of-3">
+                                        <p>
+                                        Would the customer like to insure an attachment or a trailer used to transport this machine? This policy will include coverage for unscheduled attachments and trailers valued at $3,500 or less. We'll pay up to $3,500 per item, with a maximum of $7,000 total per incident.
+                                        <lightning-helptext content="If customer has attachments or trailers worth more than $3,500, we recommend listing them individually. Listed items get their own coverage limits, deductible and a separate premium, which ensures they are protected if a claim is filed."></lightning-helptext>
+                                        </p>
+                                    </div>   
+                                </template>                             
+                                <div class="slds-col slds-size_1-of-1">
+                                    <label class="custom-label"><b>Select which equipment to add:</b><span class="required-text">(required)</span></label>
+                                    <div class="slds-grid slds-m-top_x-small">
+                                        <div class="slds-m-right_large">
+                                            <lightning-input 
+                                                type="checkbox" 
+                                                label="Trailer" 
+                                                name="hasTrailer" 
+                                                checked={eq.hasTrailer}
+                                                onchange={handleInputChange} 
+                                                data-index={index}>
+                                            </lightning-input>
+                                        </div>
+                                        <div>
+                                            <lightning-input 
+                                                type="checkbox" 
+                                                label="Attachment" 
+                                                name="hasAttachment" 
+                                                checked={eq.hasAttachment}
+                                                onchange={handleInputChange} 
+                                                data-index={index}>
+                                            </lightning-input>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                <!-- TRAILER DETAILS -->
+                                <template if:true={eq.hasTrailer}>
+                                    <template for:each={eq.trailers} for:item="tr" for:index="trIndex">
+                                        <template if:true={tr.isCollapsed}>
+                                            <div key={tr.id} class="child-summary-card slds-box slds-grid slds-grid_align-spread slds-grid_vertical-align-center" 
+                                                    onclick={toggleChild} data-index={index} data-childindex={trIndex} data-type="trailer">
+                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                    <img src={trailerIconUrl} alt="Trailer" title="Trailers" class="status-icon slds-m-left_small"/>
+                                                    <span class="child-summary-text">
+                                                        <strong>{tr.trailerManufacturer}</strong> &nbsp; {tr.trailerVin}
+                                                    </span>
+                                                </div>
+                                                <lightning-icon icon-name="utility:chevrondown" size="x-small" class="slds-m-right_small"></lightning-icon>
+                                            </div>
+                                        </template>
+                                        <template if:false={tr.isCollapsed}>
+                                            <div key={tr.id} class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                                                <h2 class="lwc-equipment-title"><b>Trailer Details</b></h2>
+                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                    <button class="custom-icon-btn slds-m-right_small" onclick={toggleChild} data-index={index} data-childindex={trIndex} data-type="trailer">
+                                                        <lightning-icon 
+                                                            icon-name="utility:chevrondown"
+                                                            size="x-small">
+                                                        </lightning-icon>
+                                                    </button>
+                                                    <button class="custom-delete-btn" onclick={deleteChild} data-index={index} data-childindex={trIndex} data-type="trailer" title="Delete">
+                                                        <img src={trashIconUrl} alt="Delete" class="trash-icon-img"/>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div key={tr.id} class="slds-grid slds-wrap slds-gutters slds-m-top_small">
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <label class="custom-label">Manufacturer<span class="required-text">(required)</span></label>
+                                                    <lightning-input name="trailerManufacturer" placeholder="Manufacturer" value={tr.trailerManufacturer} variant="label-hidden" onchange={handleChildInput} data-index={index} data-childindex={trIndex} data-type="trailer" required></lightning-input>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <label class="custom-label">VIN</label>
+                                                    <lightning-input name="trailerVin" placeholder="VIN" value={tr.trailerVin} variant="label-hidden" minlength="17" maxlength="17" message-when-too-short="VIN must contain exactly 17 characters." autocomplete="off" onchange={handleChildInput} data-index={index} data-childindex={trIndex} data-type="trailer"></lightning-input>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-3">
+                                                    <label class="custom-label">$ Insured Value <span class="required-text">(required)</span></label>
+                                                    <lightning-input type="number" formatter="currency" placeholder="$ Insured Value" name="trailerInsuredValue" value={tr.trailerInsuredValue} variant="label-hidden" onchange={handleChildInput} data-index={index} data-childindex={trIndex} data-type="trailer" required></lightning-input>
+                                                    <p class="field-clarification">Greater of the Actual Cash Value, Fair Market Value, or Loan payoff value</p>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-3">
+                                                    <label class="custom-label">$ Deductible <span class="required-text">(required)</span></label>
+                                                    <lightning-combobox name="trailerDeductible" placeholder="$ Deductible" options={deductibleOptions} value={tr.trailerDeductible} variant="label-hidden" onchange={handleChildInput} data-index={index} data-childindex={trIndex} data-type="trailer" required></lightning-combobox>
+                                                </div>
+                                                <div class="slds-size_1-of-1 line-breaker"></div><!--force line break--> 
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <div class="slds-m-bottom_large">
+                                        <lightning-button label="Add another trailer" icon-name="utility:add" onclick={addTrailer} data-index={index} class="slds-m-top_small"></lightning-button>
+                                    </div>
+                                </template>
+
+                                <!-- ATTACHMENT DETAILS -->
+                                <template if:true={eq.hasAttachment}>
+                                    <template for:each={eq.attachments} for:item="att" for:index="attIndex">
+                                        <template if:true={att.isCollapsed}>
+                                            <div key={att.id} class="child-summary-card slds-box slds-grid slds-grid_align-spread slds-grid_vertical-align-center" 
+                                                onclick={toggleChild} data-index={index} data-childindex={attIndex} data-type="attachment">
+                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                    <img src={attachmentIconUrl} alt="Attachment" title="Attachment" class="status-icon slds-m-left_small"/>
+                                                    <span class="child-summary-text">
+                                                        <template if:true={att.showAttOtherManufacturer}>
+                                                            <strong>{att.attachOtherManufacturer}</strong> &nbsp;
+                                                        </template>
+                                                        <template if:false={att.showAttOtherManufacturer}>
+                                                            <strong>{att.attachManufacturer}</strong> &nbsp;
+                                                        </template>
+                                                        <template if:true={att.showAttDescription}>
+                                                            {att.attachDescription}
+                                                        </template>
+                                                        <template if:false={att.showAttDescription}>
+                                                            {att.attachType}
+                                                        </template>
+                                                        <!--<strong>{att.attachManufacturer}</strong> &nbsp; {att.attachType}-->
+                                                    </span>
+                                                </div>
+                                                <lightning-icon icon-name="utility:chevrondown" size="x-small" class="slds-m-right_small"></lightning-icon>
+                                            </div>
+                                        </template>
+                                        <template if:false={att.isCollapsed}>
+                                            <div key={att.id} class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                                                <h2 class="lwc-equipment-title"><b>Attachment Details</b></h2>
+                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                    <button class="custom-icon-btn slds-m-right_small" onclick={toggleChild} data-index={index} data-childindex={attIndex} data-type="attachment">
+                                                        <lightning-icon 
+                                                            icon-name="utility:chevrondown"
+                                                            size="x-small">
+                                                        </lightning-icon>
+                                                    </button>
+                                                    <button class="custom-delete-btn" onclick={deleteChild} data-index={index} data-childindex={attIndex} data-type="attachment" title="Delete">
+                                                        <img src={trashIconUrl} alt="Delete" class="trash-icon-img"/>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div key={att.id} class="slds-grid slds-wrap slds-gutters slds-m-top_small">
+                                                <div class="slds-col slds-size_1-of-2 slds-is-relative">
+                                                    <label class="custom-label">Manufacturer<span class="required-text">(required)</span></label>
+                                                    <lightning-input 
+                                                        name="attachManufacturerTA"
+                                                        label="Manufacturer" 
+                                                        variant="label-hidden"
+                                                        aria-label="Manufacturer"
+                                                        type="search"
+                                                        placeholder="Select Manufacturer"
+                                                        value={att.attachManufacturer}
+                                                        onchange={handleTAInput}
+                                                        data-index={index}
+                                                        data-childindex={attIndex}
+                                                        data-type="attachment">
+                                                    </lightning-input>
+
+                                                    <!-- Autocomplete List -->
+                                                    <template if:true={att.showAttManufacturerDropdown}>
+                                                        <div class="custom-dropdown">
+                                                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                                                <template for:each={eq.filteredAttManufacturerOptions} for:item="option">
+                                                                    <li key={option} role="presentation" class="slds-listbox__item">
+                                                                        <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small" 
+                                                                            role="option" onclick={selectAttManufacturer} data-index={index} data-childindex={attIndex} data-type="attachment" data-value={option}>
+                                                                            <span class="slds-media__body">
+                                                                                <span class="slds-truncate">{option}</span>
+                                                                            </span>
+                                                                        </div>
+                                                                    </li>
+                                                                </template>
+                                                            </ul>
+                                                        </div>
+                                                    </template>
+                                                    <template if:false={att.showAttOtherManufacturer}>
+                                                        <lightning-input
+                                                            type="checkbox"
+                                                            label="Can't find what you are looking for?"
+                                                            name="hasAttOtherManufacturer" 
+                                                            checked={att.showAttOtherManufacturer}
+                                                            onchange={handleChildInput} 
+                                                            data-index={index}
+                                                            data-childindex={attIndex}
+                                                            data-type="attachment">
+                                                        </lightning-input>
+                                                    </template>
+                                                </div>
+                                                <template if:true={att.showAttOtherManufacturer}>
+                                                    <div class="slds-col slds-size_1-of-2">
+                                                        <label class="custom-label">Other Manufacturer<span class="required-text">(required)</span></label>
+                                                        <lightning-input type="text" name="attachOtherManufacturer" label="Other Manufacturer" placeholder="Manufacturer Name" variant="label-hidden" aria-label="Manufacturer Name" value={att.attachOtherManufacturer} onchange={handleChildInput} data-index={index} data-childindex={attIndex} data-type="attachment" required></lightning-input>
+                                                    </div>
+                                                </template>
+                                                <div class="slds-col slds-size_1-of-2">
+                                                    <label class="custom-label">Attachment Type <span class="required-text">(required)</span></label>
+                                                    <lightning-combobox name="attachType" options={attTypeOptions} value={att.attachType} placeholder="Select Attachment Type" variant="label-hidden" onchange={handleChildInput} data-index={index} data-childindex={attIndex} data-type="attachment" required></lightning-combobox>
+                                                    <template if:false={att.showAttDescription}>
+                                                        <lightning-input
+                                                            type="checkbox"
+                                                            label="Can't find what you are looking for?"
+                                                            name="hasAttDescription" 
+                                                            checked={att.showAttDescription}
+                                                            onchange={handleChildInput} 
+                                                            data-index={index}
+                                                            data-childindex={attIndex}
+                                                            data-type="attachment">
+                                                        </lightning-input>
+                                                    </template>
+                                                </div>
+                                                <template if:true={att.showAttDescription}>
+                                                    <div class="slds-col slds-size_1-of-2">
+                                                        <label class="custom-label">Attachment Type Description<span class="required-text">(required)</span></label>
+                                                        <lightning-input type="text" name="attachDescription" label="Attachment Type Description" placeholder="Attachment Type Description" variant="label-hidden" aria-label="Attachment Type Description" value={att.attachDescription} onchange={handleChildInput} data-index={index} data-childindex={attIndex} data-type="attachment" required></lightning-input>
+                                                    </div>
+                                                </template>
+                                                <div class="slds-size_1-of-1 line-breaker"></div><!--force line break-->
+                                                <div class="slds-col slds-size_1-of-3">
+                                                    <label class="custom-label">$ Insured Value <span class="required-text">(required)</span></label>
+                                                    <lightning-input type="number" formatter="currency" name="attachInsuredValue" value={att.attachInsuredValue} placeholder="$ Insured Value" variant="label-hidden" onchange={handleChildInput} data-index={index} data-childindex={attIndex} data-type="attachment" required></lightning-input>
+                                                    <p class="field-clarification">Greater of the Actual Cash Value, Fair Market Value, or Loan payoff value</p>
+                                                </div>
+                                                <div class="slds-col slds-size_1-of-3">
+                                                    <label class="custom-label">$ Deductible <span class="required-text">(required)</span></label>
+                                                    <lightning-combobox name="attachDeductible" options={deductibleOptions} value={att.attachDeductible} placeholder="$ Deductible" variant="label-hidden" onchange={handleChildInput} data-index={index} data-childindex={attIndex} data-type="attachment" required></lightning-combobox>
+                                                </div>
+                                                <div class="slds-size_1-of-1 line-breaker"></div><!--force line break--> 
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <div class="slds-m-bottom_large">
+                                        <lightning-button label="Add another attachment" icon-name="utility:add" onclick={addAttachment} data-index={index} class="slds-m-top_small"></lightning-button>
+                                    </div>
+                                </template>
+                        </template>
+                    </template>
+                </template>
+            </template>
+        </div>
+    </template>
+
+    <lightning-button label="Add Another Piece of Equipment" icon-name="utility:add" 
+        onclick={addEquipment} class="custom-black-button">
+    </lightning-button>
+
+    <!--if want to add a send button-->
+    <!--<div class="slds-box slds-theme_default">
+        <div class="slds-m-top_large slds-text-align_right">
+            <lightning-button label="Send" variant="brand" onclick={handleSend}></lightning-button>
+        </div>
+    </div>-->
+
+
+</template>

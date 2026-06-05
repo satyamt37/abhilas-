@@ -1,0 +1,16 @@
+<template>
+    <template if:false={isSpinner}>
+        <div class="slds-p-top_medium slds-p-bottom_medium slds-p-right_medium slds-box slds-m-top_large slds-text-align_center" style="min-height: 16rem; max-height: 16rem;">
+             <span class="summary-text"><lightning-formatted-rich-text value={label.GC_RR_CatCreditsTitle}></lightning-formatted-rich-text></span>
+                <div class="slds-m-top_large inner-box slds-box slds-p-around_medium slds-text-align_center">
+                    <span class="amount-text">{getBalance}</span>
+                    <div style="margin-top: -6px; text-transform:uppercase; font-weight: bold;">{currencyIsoCode}</div>
+                    <div class="slds-m-top_small">
+                        <template if:false ={pccBannerDisabled}>
+                            <button class="slds-button slds-button_brand " onclick={rr_button_link}>{label.GC_RR_Login_Register_Btn}</button>
+                        </template>
+                    </div>
+                </div>
+            </div>
+    </template>
+</template>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <interviewLabel>GC RR Invoke Account Update CCID Subflow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>GC RR Invoke Account Update CCID Subflow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Invoke_Account_CCID_Subflow</targetReference>
+        </connector>
+        <filterFormula>{!$Record.RecordType.DeveloperName} = &apos;Loyalty_Account_Type&apos; &amp;&amp; ISCHANGED({!$Record.RR_Recommended_CCID__c}) &amp;&amp; NOT ISNULL({!$Record.RR_Recommended_CCID__c}) &amp;&amp; NOT ISBLANK({!$Record.RR_Recommended_CCID__c})</filterFormula>
+        <object>Account</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <subflows>
+        <name>Invoke_Account_CCID_Subflow</name>
+        <label>Invoke Account CCID Subflow</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <flowName>GC_RR_Updating_the_Account_Recommended_CCID_Autolaunched</flowName>
+        <inputAssignments>
+            <name>AccountRecordInputVariable</name>
+            <value>
+                <elementReference>$Record</elementReference>
+            </value>
+        </inputAssignments>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </subflows>
+</Flow>

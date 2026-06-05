@@ -1,0 +1,37 @@
+<apex:page sidebar="false" showHeader="false" controller="PCLPopupController" tabstyle="Contract_c__c">
+
+<apex:form >
+<div>
+<apex:pageBlock id="pgAsset" Title="List of Assets Confirmation" >
+   
+
+    <apex:pageBlockSection Title="Successful Automatic Response Collaterals" id="Selected_PBS" >
+        <apex:dataTable value="{!autoListResults}" var="s" columnswidth="100px,100px" cellpadding="4" border="1">
+            <apex:column headervalue="Asset Name" value="{!s.Name}" />
+            <apex:column headervalue="Serial Number" value="{!s.SerialNumber__c}" />
+            <apex:column headervalue="Model" value="{!s.Model__c}" />
+            <apex:column headervalue="Year" value="{!s.Year__c}" />
+            <apex:column headerValue="Collateral Value from VMT" value="{!s.Collateral_Value__c}"/>
+            <apex:column headerValue="VMT Collateral Evaluation Comments" value="{!s.VMT_Collateral_Evaluation_Comments__c}"/>
+        </apex:dataTable>
+    </apex:pageBlockSection>
+
+
+    <apex:pageBlockSection Title="Successful Manual Response Collaterals" id="Manual_PBS">
+        <apex:dataTable value="{!manualListResults}" var="m" columnswidth="100px,100px" cellpadding="4" border="1">
+            
+            <apex:column headervalue="Asset Name" value="{!m.Name}" />
+            <apex:column headervalue="Serial Number" value="{!m.SerialNumber__c}" />
+            <apex:column headervalue="Model" value="{!m.Model__c}" />
+            <apex:column headervalue="Year" value="{!m.Year__c}" />
+            <apex:column headerValue="VMT Collateral Evaluation Comments" value="{!m.VMT_Collateral_Evaluation_Comments__c}"/>
+            
+        </apex:dataTable>
+    </apex:pageBlockSection>
+</apex:pageBlock>
+       <div align="center">
+           <apex:commandButton value="Close" onclick="window.top.close();"/>
+         </div>
+</div> 
+</apex:form>
+</apex:page>

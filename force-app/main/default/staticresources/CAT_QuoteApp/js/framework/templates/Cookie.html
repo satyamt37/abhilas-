@@ -1,0 +1,195 @@
+ <%if(model.frommenu=="false"){%>
+<div class="legal-header">
+    <div class="container11 ">
+        <div class="row">
+            <div class="col-sm-9 col-sm-offset-3 fixed-log-cont">
+
+                <%= bundle.cookieStatement %>
+            </div>
+        </div>
+    </div>
+</div>
+<%}%>
+
+<div id="scroller-wrapper">
+    <div id="scroller">
+        <%if(model.frommenu=="true"){%>
+        <div class="well">
+            <div class="navbackbutton"></div>
+            <div class="h1">Cookies Info</div>
+            <!-- <span class="intro">Please click here to navigate to main menu</span>-->
+        </div>
+        <%}%>
+        <div class="container11 ptxh">            
+                <div class="row">
+                    <div id="wrapper-legal" class="col-xs-12 col-sm-9 col-md-9 col-sm-offset-3 col-md-offset-3">
+                        <%if(model.frommenu=="true"){%>
+                        <div class="text-center">
+                            <%}else{%>
+                            <div class="text-center perTm">
+                                <%}%>
+                                <h4><%= bundle.cookieGeneralInfoTitle %></h4>
+                            </div>
+                            <%if(model.frommenu=="true"){%>
+                            <div class="col-sm-12 col-md-12" style="margin-top: -7%;">
+                                <%}else{%>
+                                <div class="col-sm-12 col-md-12">
+                                    <%}%>
+                                    <!-- copyright content -->
+                                    <div class="about-copyright perTm center-block">
+                                        <p class="war-footer"><div class="WordSection1">
+
+
+
+                                        <p class="war-footer" style="margin:0in;margin-bottom:.0001pt">
+                                            <span>
+                                                <%= bundle.websiteUseCookiesText %>
+                                                <BR />
+                                                <BR />
+                                                <%= bundle.cookieSavingText %>
+                                                <br />
+                                                <BR />
+                                                <%= bundle.firstPartyCookieText %>
+                                                <BR />
+                                                <BR />
+                                                <%= bundle.PersistentCookieText %>
+                                                <BR />
+                                                <BR />
+                                                <%= bundle.cookiePermissionText %>
+                                                <BR />
+                                                <BR />
+                                                <%= bundle.websitePrivacyText %>&nbsp;<a class="mls fwb" id="websitePrivacyNotice"><%= bundle.websitePrivacyUrlText %></a>
+                                                &nbsp;<%= bundle.pleaseReferTo %>
+                                                <o:p></o:p>
+                                            </span>
+                                        </p>
+
+                                        <p class="war-footer" style="margin:0in;margin-bottom:.0001pt;min-height: 13px"><span><o:p>&nbsp;</o:p></span></p>
+
+
+
+                                        <p class="war-footer" style="margin:0in;margin-bottom:.0001pt">
+                                            <span><b><%= bundle.cookieSettings %></b></span><o:p></o:p></span>
+                                        </p>
+
+                                        <p class="war-footer" style="margin:0in;margin-bottom:.0001pt;min-height: 13px"><span><o:p>&nbsp;</o:p></span></p>
+
+                                        <!--<p class ="war-footer" style="margin:0in;margin-bottom:.0001pt"><span ><u>Technical and Usage Information</u><o:p></o:p></span></p>-->
+                                        <p class="war-footer" style="margin:0in;margin-bottom:.0001pt">
+                                            <span>
+                                                <%= bundle.cookieInstructions %><BR />
+                                                <BR />
+                                                <a href="https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer"><%= bundle.firefoxCookies %></a><BR />
+                                                <a href="https://support.google.com/chrome/answer/95647?hl=en&topic=14666&ctx=topic"><%= bundle.chromeCookies %></a><BR />
+                                                <a href="https://support.microsoft.com/en-us/help/17442/windows-internet-explorer-delete-manage-cookies"><%= bundle.internetExplorerCookies %></a><BR />
+                                                <a href="https://support.apple.com/en-euro/guide/safari/sfri11471/12.0/mac/10.14"><%= bundle.safariCookies %></a><BR />
+                                                <BR />
+                                                <%= bundle.moreAboutCookies %>&nbsp;<a href="www.aboutcookies.org"><%= bundle.aboutCookiesOrg %></a>
+                                                &nbsp;<%= bundle.or %>&nbsp;<a href="www.allaboutcookies.org"><%= bundle.allAboutCookiesOrg %></a>
+                                                &nbsp;<%= bundle.pleaseReferToThe %>
+                                                <o:p></o:p>
+                                            </span>
+                                        </p>
+
+
+                                        <p class="war-footer" style="margin:0in;margin-bottom:.0001pt;min-height: 13px"><span><o:p>&nbsp;</o:p></span></p>
+
+                                        <p class="war-footer" style="margin:0in;margin-bottom:.0001pt">
+                                            <span><b><%= bundle.futureChangesTitle %></b><o:p></o:p></span>
+                                        </p>
+
+                                        <p class="war-footer" style="margin:0in;margin-bottom:.0001pt;min-height: 13px"><span><o:p>&nbsp;</o:p></span></p>
+
+                                        <p class="war-footer" style="margin:0in;margin-bottom:.0001pt"><span><%= bundle.futureChangesText %><o:p></o:p></span></p>
+                                        <BR />
+                                        <p class="war-footer" style="margin:0in;margin-bottom:.0001pt"><span><b> <%= bundle.cookiesUsedTitle %> </span></b><o:p></o:p></span></p><BR />
+                                        <BR />
+                                        <%= bundle.whatCookiesUsed %><BR />
+                                        <BR />
+                                        <B><%= bundle.necessaryCookiesTitle %></B><BR />
+                                        <BR /><%= bundle.necessaryCookiesText %><BR />
+                                        <BR />
+
+                                        <table border-style=solid; width=80%; border=1px solid=black;>
+                                            <tr>
+                                                <th><%= bundle.cookieName %></th>
+                                                <th><%= bundle.cookieSource %></th>
+                                                <th><%= bundle.duration %></th>
+                                                <th><%= bundle.description %></th>
+                                            </tr>
+                                            <tr>
+                                                <td> BrowserId_sec</td>
+                                                <td>Salesforce.com</td>
+                                                <td><%= bundle.lblPersistent %></td>
+                                                <td><%= bundle.lblBrowserIdDescription %></td>
+                                            </tr>
+                                            <tr>
+                                                <td>BrowserId</td>
+                                                <td>Salesforce.com</td>
+                                                <td><%= bundle.lblPersistent %></td>
+                                                <td><%= bundle.lblBrowserIdDescription %></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Inst</td>
+                                                <td>Salesforce.com</td>
+                                                <td><%= bundle.lblSession %></td>
+                                                <td><%= bundle.lblInstDescription %></td>
+                                            </tr>
+                                        </table>
+                                        <BR />
+
+                                        <B> <%= bundle.lblPerformanceCookies %></B><BR />
+                                        <BR /><%= bundle.lblPerformanceCookiesText %><BR />
+                                        <BR />
+
+                                        <table border-collapse=collapse; width=80%; border=1px solid=black;>
+                                            <tr>
+                                                <th><%= bundle.cookieName %></th>
+                                                <th><%= bundle.cookieSource %></th>
+                                                <th><%= bundle.duration %></th>
+                                                <th><%= bundle.description %></th>
+                                            </tr>
+                                            <tr>
+                                                <td>_ga</td>
+                                                <td>Google Analytics</td>
+                                                <td><%= bundle.lblPersistent %></td>
+                                                <td><%= bundle.lblCookie_gaDescription %></td>
+                                            </tr>
+                                            <tr>
+                                                <td>_gat</td>
+                                                <td>Google Analytics</td>
+                                                <td><%= bundle.lblSession %></td>
+                                                <td><%= bundle.lblCookie_gaDescription %></td>
+                                            </tr>
+                                            <tr>
+                                                <td>_gid</td>
+                                                <td>Google Analytics</td>
+                                                <td><%= bundle.lblSession %></td>
+                                                <td><%= bundle.lblCookie_gidDescription %></td>
+                                            </tr>
+                                        </table>
+
+                                        <p class="war-footer" style="margin:0in;margin-bottom:.0001pt"><span> <o:p></o:p></span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <%if(model.frommenu=="false"){%>
+            <!-- Footer content -->
+            <footer class="legal-footer">
+                <div class="container11 ">
+                    <div class="row">
+                        <div class="col-sm-9 col-sm-offset-3 fixed-log-cont">
+                            <a id="done" href="#" class="btn white text-center centered-div donelegal"
+                               title="Done"><%= bundle.btnDone %></a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <!-- Footer content -->
+            <%}%>
+

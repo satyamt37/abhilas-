@@ -1,0 +1,311 @@
+<div class="height35"></div>
+<div class="cat-finQuote cat-existingQuote">
+	<section>
+		<div class="cat-existingQuoteMain">
+			<div class="cat-existingQuoteHolder">
+				<div class="navbackbutton"></div>
+				<div class="h1">
+					<%-bundle.lblExistingQuotes%>
+				</div>
+				<%if(flowFrom!="allQuotes"){
+					if(recordcount >=1){%>
+					<div class="fontSize13">
+						<%-accountCount%>
+					</div>
+					<%}else{%>
+					<div class="h6">
+						<%-commonbundle.noresultfound%>
+					</div><br>
+				<%}}%>
+				<ul class="nav nav-tabs nav-justified clearFloat" id="existingQuoteTab">
+					<li class="active">
+						<a data-toggle="tab" href="#myActiveQuotes"  class="nav-link tabHightChange"><%-bundle.lblmyActiveQuotes%></a>
+					</li>
+					<li>
+						<a data-toggle="tab" href="#myClosedQuotes"  class="nav-link tabHightChange"><%-bundle.lblmyClosedQuotes%></a>
+					</li>
+				</ul>
+				<div class="cat-search">
+					<form class="navbar-form" role="search" method="get" id="search-form" name="search-form">
+						<div class="input-group " >
+							<select  class="form-control  selectpicker cat-acc-chngHeight" id="sortBy">
+								<option class="sortByLA text-left" value="<%-bundle.lblsortbylastact%>"><%-bundle.lblsortbylastact%></option>
+                <option class="sortByCustName text-left" value="<%-bundle.lblsortbycustname%>"><%-bundle.lblsortbycustname%></option>
+                <option class="sortByCreatedDt text-left" value="<%-bundle.lblsortbycreateddt%>"><%-bundle.lblsortbycreateddt%></option>
+							</select>
+							<div class="input-group-btn ">
+								<button type="button" class="btn cat-sortBtn filterbtnposition btnposition" id="sort_btn">
+									<span class="glyphicon cat-sortIcon"></span>
+								</button>
+							</div>
+							<div class="input-group disc serch-border" >
+								<div class="input-group-btn">
+									<button type="submit" class="btn btn-default searchForm filterbtnposition filterSearchIcon showsearchFilter">
+										<span class="glyphicon glyphicon-search showsearchFilter"></span>
+									</button>
+								</div>
+							</div>
+							<div class="input-group-btn">
+
+							</div>
+						</div>
+					</form>
+				</div>
+				<div class="tab-content">
+					<div id="myActiveQuotes" class="tab-pane fade in active">
+							<%_.each(activeQuotes,function(item,key) { %>
+								<%if(key%2!==0){%>
+									<div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10 listItemColor"id="<%-item.actId__c%>">
+										<div class="list-group cat-list-group resetMargin">
+											<%if(item.customername__c!=null ){%>
+											<div class="list-group-item listItemColor">
+												<span class="pull-left"><strong><%-commonbundle.lblcustomername%></strong></span><span><%-item.customername__c%></span>
+											</div>
+											<%}%>
+											<%if(item.actquoteTemplateName!=null ){%>
+											<div class="list-group-item listItemColor">
+												<span class="pull-left"><strong><%-commonbundle.lblQuoteName%>:</strong></span><span><%-item.actquoteTemplateName%></span>
+											</div>
+											<%}%>
+											<%if(item.createdDate!=null ){%>
+											<div class="list-group-item listItemColor">
+												<span class="pull-left"><strong><%-bundle.lblCreationDate%></strong></span><span><%-moment(item.createdDate).format(dateformat)%></span>
+											</div>
+											<%}%>
+											<%if(item.createdBy!=null){%>
+											<div class="list-group-item listItemColor">
+												<span class="pull-left"><strong><%-bundle.lblCreatedBy%>:</strong></span><span><%-item.createdBy%></span>
+											</div>
+											<%}%>
+											<%if(item.Products__c!=null){%>
+											<div class="list-group-item listItemColor">
+												<span class="pull-left"><strong><%-bundle.lblEquipment%>:</strong></span><span><%-item.Products__c%></span>
+											</div>
+											<%}%>
+											<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" &&  item.Transaction_ID__c!=null){%>
+											<div class="list-group-item listItemColor">
+												<span class="pull-left"><strong><%-bundle.lblCapitalStreamTrxNum%>:</strong></span><span><%-item.Transaction_ID__c%></span>
+											</div>
+											<%}%>
+											<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" &&  item.Transaction_Status__c!=null){%>
+											<div class="list-group-item listItemColor">
+												<span class="pull-left"><strong><%-bundle.lblCapitalStreamStatus%>:</strong></span><span><%-item.Transaction_Status__c%></span>
+											</div>
+											<%}%>
+										</div>
+										<div class="cat-marginTop10 cat-marginBtm20 listItemColor">
+											<%if(item.Quote_Type__c==null || item.Quote_Type__c==""){%>
+												<button type="button" class="btn cat-btn-smallIcon pull-left cat-marginBtm10" param="<%-item.actid%>-<%-item.Account_ID__c%>" id="cat-editQuoteBtn">
+													<span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%-bundle.lbleditQuote%>
+												</button>
+												<%if(showViewDetails == true){%>
+												<button type="button" class="btn cat-btn-smallIcon cat-marginBtm10" param="<%-item.actid%>|<%-item.Account_ID__c%>|<%-item.Company_Name__c%>|<%-item.createdBy%>|<%-item.createdDate%>" id="cat-viewDetailsBtn">
+													<span class="glyphicon"></span><%-bundle.lblviewDetails%>
+												</button>
+												<%}%>
+											<%}else{%>
+												<button type="button" class="btn cat-btn-smallIcon pull-left cat-marginBtm10 disabled" param="<%-item.actid%>-<%-item.Account_ID__c%>" id="cat-editQuoteBtn">
+													<span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%-bundle.lbleditQuote%>
+												</button>
+											<%}%>
+										</div>
+									</div>
+								<%}else{%>
+									<div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10 "id="<%-item.actId__c%>">
+										<div class="list-group cat-list-group resetMargin">
+											<%if(item.customername__c!=null){%>
+											<div class="list-group-item">
+												<span class="pull-left"><strong><%-commonbundle.lblcustomername%>:</strong></span>
+												<span><%-item.customername__c%></span>
+											</div>
+											<%}%>
+											<%if(item.actquoteTemplateName!=null ){%>
+											<div class="list-group-item listItemColor">
+												<span class="pull-left"><strong><%-commonbundle.lblQuoteName%>:</strong></span><span><%-item.actquoteTemplateName%></span>
+											</div>
+											<%}%>
+											<%if(item.createdDate!=null){%>
+											<div class="list-group-item ">
+												<span class="pull-left"><strong><%-bundle.lblCreationDate%>:</strong></span><span><%-moment(item.createdDate).format(dateformat)%></span>
+											</div>
+											<%}%>
+											<%if(item.createdBy!=null){%>
+											<div class="list-group-item ">
+												<span class="pull-left"><strong><%-bundle.lblCreatedBy%>:</strong></span><span><%-item.createdBy%></span>
+											</div>
+											<%}%>
+											<%if(item.Products__c!=null){%>
+											<div class="list-group-item ">
+												<span class="pull-left"><strong><%-bundle.lblEquipment%>:</strong></span><span><%-item.Products__c%></span>
+											</div>
+											<%}%>
+											<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" &&  item.Transaction_ID__c!=null){%>
+											<div class="list-group-item ">
+												<span class="pull-left"><strong><%-bundle.lblCapitalStreamTrxNum%>:</strong></span><span><%-item.Transaction_ID__c%></span>
+											</div>
+											<%}%>
+											<%if(item.Quote_Type__c!=null && item.Quote_Type__c!="" &&  item.Transaction_Status__c!=null){%>
+											<div class="list-group-item ">
+												<span class="pull-left"><strong><%-bundle.lblCapitalStreamStatus%>:</strong></span><span><%-item.Transaction_Status__c%></span>
+											</div>
+											<%}%>
+										</div>
+										<div class="cat-marginTop10 cat-marginBtm20">
+											<%if(item.Quote_Type__c==null || item.Quote_Type__c==""){%>
+												<button type="button" class="btn cat-btn-smallIcon pull-left cat-marginBtm10" param="<%-item.actid%>-<%-item.Account_ID__c%>" id="cat-editQuoteBtn">
+													<span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%-bundle.lbleditQuote%>
+												</button>
+												<%if(showViewDetails == true){%>
+												<button type="button" class="btn cat-btn-smallIcon cat-marginBtm10" param="<%-item.actid%>|<%-item.Account_ID__c%>|<%-item.Company_Name__c%>|<%-item.createdBy%>|<%-item.createdDate%>" id="cat-viewDetailsBtn">
+													<span class="glyphicon"></span><%-bundle.lblviewDetails%>
+												</button>
+												<%}%>
+											<%}else{%>
+												<button type="button" class="btn cat-btn-smallIcon pull-left cat-marginBtm10 disabled" param="<%-item.actid%>-<%-item.Account_ID__c%>" id="cat-editQuoteBtn">
+													<span class="glyphicon glyphicon-edit cat-beforeIcon"></span><%-bundle.lbleditQuote%>
+												</button>
+											<%}%>
+										</div>
+									</div>
+								<%}%>
+							<%});%>
+					</div>
+					<div id="myClosedQuotes" class="tab-pane fade ">
+						<%_.each(closedQuotes,function(item,key) { %>
+							<div class="panel-body resetpadding yellowBrdBottom cat-paddingB-10 "id="<%-item.actId__c%>">
+								<div class="list-group cat-list-group resetMargin">
+									<div class="list-group-item">
+										<span class="pull-left"><strong><%-commonbundle.lblcustomername%>:</strong></span>
+										<span><%-item.customername__c%></span>
+									</div>
+									<div class="list-group-item">
+										<span class="pull-left"><strong><%-commonbundle.lblQuoteName%>:</strong></span>
+										<span><%-item.quoteTemplateName%></span>
+									</div>
+									<div class="list-group-item ">
+										<span class="pull-left"><strong><%-bundle.lblCreationDate%>:</strong></span><span><%-item.createdDate%></span>
+									</div>
+									<div class="list-group-item ">
+										<span class="pull-left"><strong><%-bundle.lblCreatedBy%>:</strong></span><span><%-item.createdBy%></span>
+									</div>
+									<div class="list-group-item ">
+										<span class="pull-left"><strong><%-bundle.lblEquipment%>:</strong></span><span><%-item.products%></span>
+									</div>
+								</div>
+							</div>
+						<% }); %>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="cat-searchFilter">
+			<a class="cat-searchFilterCls" id="cat-searchFilterCls"><%-bundle.btnClose%></a>
+			<div class="h1">
+				<%-bundle.lblSearchfilter%>
+			</div>
+			<form class="navbar-form" role="search"  id="search-form" name="search-form">
+				<div class="input-group disc" >
+					<input type="text" class="form-control search" placeholder="<%- bundle.search%>"  id="query" name="query" value="">
+					<div class="input-group-btn">
+						<button type="submit" class="btn btn-default searchForm" id="searchQuery">
+							<span class="glyphicon glyphicon-search"></span>
+						</button>
+					</div>
+				</div>
+				<div class="input-group">
+					<div class="input-group-btn">
+									<button  class="btn cat-searchFilerBtn cat-marginleft10 searchForm show">
+										<%-bundle.lblsearch%>
+									</button>
+					</div>
+					<div class="input-group-btn">
+									<button type="reset" class="btn cat-searchFilerBtn cat-btn-cancel  cat-btn-cancel-background pull-right resetfilter show">
+										<%-bundle.lblreset%>
+									</button>
+					</div>
+
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon  "><%-bundle.lblCreatedBy%></label>
+							<input type="text" class="form-control" name="createdBy" id="createdBy">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon  "><%-commonbundle.lblcustomername%></label>
+							<input type="text" class="form-control" name="custName" id="custName">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon  "><%-bundle.lblcontactname%></label>
+							<input type="text" class="form-control" name="firstName" id="firstName">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon "><%-commonbundle.lblemailaddress%></label>
+							<input type="email" class="form-control" name="emailA" id="emailA">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon "><%-bundle.lblphonenumber%></label>
+							<input type="tel" class="form-control" name="phoneNo" id="phoneNo">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon "><%-bundle.lblcontractnumber%></label>
+							<input type="text" class="form-control" name="contractNo" id="contractNo">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group">
+							<label class="control-label input-group-addon "><%-bundle.lblserialnumber%></label>
+							<input type="text" class="form-control" name="serialNo" id="serialNo">
+						</div>
+					</div>
+				</div>
+				<div class="form-group">
+					<div class="controls">
+						<div class="input-group date" id="lastActivitycalendar">
+							<label class="control-label input-group-addon "><%-bundle.lbllastactivity%></label>
+							<input type="text" class="form-control" name="lastActivity" id="lastActivity" data-date-format="dd-mm-yyyy" data-field-type="lastActDate" data-error-field="lastActDateError" readonly>
+							<span class="input-group-addon"><span class="glyphicon glyphicon-calendar fontSize18"></span></span>
+							<p id="lastActDateError" class="error hide"></p>
+						</div>
+					</div>
+				</div><br>
+				<div class="input-group">
+					<div class="input-group-btn">
+									<button  class="btn cat-searchFilerBtn cat-marginleft10 searchForm show" >
+										<%-bundle.lblsearch%>
+									</button>
+					</div>
+					<div class="input-group-btn">
+									<button type="reset"  class="btn cat-searchFilerBtn cat-btn-cancel  cat-btn-cancel-background pull-right resetfilter show">
+										<%-bundle.lblreset%>
+									</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</section>
+</div>

@@ -1,0 +1,69 @@
+<!-- @author  ahabit, salesforce.com
+ - @date    6/26/18
+ - @group
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 6/21/18     ahabit			Initial Creation (US352)
+-->
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" controller="Inline_Public_Notes_LC" access="global">
+          
+    <!-- designer attributes -->
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="PublicNotes" type="List" />
+    <aura:attribute name="AccountId" type="String" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+
+    <!-- List Header / Card -->
+    <article class="slds-card">
+        <div class="slds-card__header slds-grid">
+        	<header class="slds-media slds-media_center slds-has-flexi-truncate">
+        		<div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                    <a href="javascript:void(0);" class="slds-card__header-link slds-truncate" title="Accounts">
+                        <span class="slds-text-heading_small">Public Notes</span>
+                    </a>
+                    </h2>
+        		</div>
+                <div class="slds-no-flex">
+                    <button class="slds-button slds-button_neutral" onclick="{!c.newPublicNote}">New Public Note</button>
+                </div>
+        	</header>
+        </div>
+        <!-- Scrollable table of Public Notes -->
+        <div class="slds-card__body slds-card__body_inner slds-scrollable" style="height:200px">
+            <table class="slds-table slds-table_bordered slds-table_striped slds-table_cell-buffer slds-table_fixed-layout">
+              <thead>
+                <!-- Column headers -->
+                <tr class="slds-text-heading_label">
+                  <th scope="col"><div class="slds-truncate" title="Public Note Number">Public Note Number</div></th>
+                  <th scope="col"><div class="slds-truncate" title="Created Date">Created Date</div></th>
+                  <th scope="col"><div class="slds-truncate" title="Created By Name">Created By Name</div></th>
+                  <th scope="col"><div class="slds-truncate" title="Note Type">Note Type</div></th>
+                  <th scope="col"><div class="slds-truncate" title="Subject">Subject</div></th>
+                  <th style="width:500px" scope="col"><div style="width:500px" title="Comments">Comments</div></th>
+                  <th scope="col"><div class="slds-truncate" title="Account">Account</div></th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Row values -->
+                <aura:iteration items="{!v.PublicNotes}" var="pn">
+                    <tr>
+                        <td><div class="slds-truncate" title="{!pn.Name}"><a data-row-id="{!pn.Id}" onclick="{!c.handleViewClick}">{!pn.Name}</a></div></td>
+                        <td><div class="slds-truncate" title="{!pn.Created_Date__c}"><ui:outputDate value="{!pn.Created_Date__c}" /></div></td>
+                        <td><div class="slds-truncate" title="{!pn.Created_By_Name__c}">{!pn.Created_By_Name__c}</div></td>
+                        <td><div class="slds-truncate" title="{!pn.Note_Type__c}">{!pn.Note_Type__c}</div></td>
+                        <td><div class="slds-truncate" title="{!pn.Subject__c}">{!pn.Subject__c}</div></td>
+                        <td style="width:500px"><div style="width:500px" class="slds-rich-text-area__content slds-grow slds-cell-wrap"  title="{!pn.Comments__c}"><aura:unescapedHtml value="{!pn.Comments__c}"/></div></td>
+                        <td><div class="slds-truncate" title="{!pn.Account__r.Name}"><a data-row-id="{!pn.Account__c}" onclick="{!c.handleViewClick}">{!pn.Account__r.Name}</a></div></td>
+                    </tr>
+                </aura:iteration>
+              </tbody>
+            </table>
+        </div>
+	</article>
+</aura:component>

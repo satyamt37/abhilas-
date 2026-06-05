@@ -1,0 +1,64 @@
+<aura:component description="GC_AddBankAccount" implements="forceCommunity:availableForAllPageTypes,force:hasRecordId" access="global" controller="GC_WesternUnion">
+    <aura:attribute name="payorName" type="String"/>
+    <aura:attribute name="checkacc" type="Boolean"/>
+    <aura:attribute name="payorBankName" type="String"/>
+    <aura:attribute name="payorTransitRoutingNumber" type="String"/>
+    <aura:attribute name="payorAccountNumber" type="String"/>
+    <aura:attribute name="payorConfirmAccountNumber" type="String"/>
+    <aura:attribute name="userLocale" type="String"/>
+    <aura:attribute name="payorAccountNumberEncrypted" type="String"/>
+    <aura:attribute name="payorConfirmAccountNumberEncrypted" type="String"/>
+    <aura:attribute name="serverAction" type="Boolean" default="false"/>
+    <aura:attribute name="disableSubmit" type="Boolean" default="true"/>
+    <aura:handler name="encryptReady" event="c:EncryptionReady" action="{!c.handleEncryptReady}" />
+
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <div>
+        <c:GC_PageHeader title="{! v.isEdit ? $Label.c.Edit_Bank_Account : $Label.c.Add_New_Bank_Account }"/> <!-- </c:GC_PageHea>buttonVariantBrand="true" buttonLink="{! '/gc-manage-bank-accounts?contractId=' + v.recordId }" buttonTitle="{!$Label.c.Back_to_Manage_Bank_Accounts}"/> -->
+        <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small">
+            <h4 class="slds-col slds-size_1-of-1 slds-text-heading_small slds-m-horizontal_x-small slds-m-top_medium">
+                {!$Label.c.CP_WU_Bank_Info}
+            </h4>
+            <div class="slds-col slds-size_1-of-1">
+                <c:GC_CheckingDetails
+                        aura:id = "checkingDetails"
+                        payorName = "{!v.payorName}"
+                        checkacc = "{!v.checkacc}"
+                        payorBankName = "{!v.payorBankName}"
+                        payorTransitRoutingNumber = "{!v.payorTransitRoutingNumber}"
+                        payorAccountNumber = "{!v.payorAccountNumber}"
+                        payorConfirmAccountNumber = "{!v.payorConfirmAccountNumber}"
+                        userLocale = "{!v.userLocale}"
+                        payorAccountNumberEncrypted = "{!v.payorAccountNumberEncrypted}"
+                        payorConfirmAccountNumberEncrypted = "{!v.payorConfirmAccountNumberEncrypted}"
+                        isDirectDebit="false"/>
+            </div>
+            <div class="slds-col slds-size_1-of-1">
+
+                {!$Label.c.CP_WU_Information_Transfer_Message}<br/><br/>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+             
+                <!-- Added by DP for MCF story #4531 -->
+                <lightning:button aura:id="cancelRequest" variant="brand-outline" 
+                                  label="{!$Label.c.GP_Cancel}" title="{!$Label.c.GP_Cancel}"
+                                  onclick="{!c.cancelRequest}"/>
+            
+             
+
+            <lightning:button aura:id="submitRequest" variant="brand" disabled="{!v.disableSubmit}"
+                                  label="{!$Label.c.Submit}" title="{!$Label.c.Submit}"
+                                  onclick="{!c.addBankInfo}"/>
+            </div>
+        </div>
+
+    </div>
+
+    <aura:if isTrue="{!v.serverAction}">
+        <lightning:spinner alternativeText="{!$Label.c.Loading}" size="x-large"/>
+    </aura:if>
+
+</aura:component>

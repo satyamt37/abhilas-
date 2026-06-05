@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>amount_spent__c</fullName>
+    <formula>IF(
+    OR(ISNULL( Cat_Credit_Program_ID__c ), ISBLANK(Cat_Credit_Program_ID__c) ,Cat_Credit_Program_ID__c =&apos;&apos;),
+    IF(Bundled_Certificates__c = &apos;&apos;, Virtual_Account__r.Amount_Spent__c, 
+       Bundled_Certificates__r.Virtual_Account__r.Amount_Spent__c),
+    IF(Bundled_Certificates__c = &apos;&apos;, Cat_Prepaid_Credit_ID__r.CPC_Amount_Spent__c, 
+       Bundled_Certificates__r.Cat_Prepaid_Credit_ID__r.CPC_Amount_Spent__c)
+  )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>amount spent</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

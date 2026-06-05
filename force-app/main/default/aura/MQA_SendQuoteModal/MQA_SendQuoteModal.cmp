@@ -1,0 +1,118 @@
+<aura:component description="MQA_SendQuoteModal" controller="TA_MQA_QuotesController">
+  <aura:attribute name="opportunityId" type="String" required="true" />
+  <aura:attribute name="showModal" type="Boolean" default="false" />
+  <aura:attribute name="link" type="String" description="URL to redirect to on save or cancel" />
+  <aura:attribute name="showPricingQuotes" type="Boolean" default="false" />
+  <aura:attribute name="UID" type="Integer" default="0" />
+  <aura:attribute name="op" type="Opportunity" />
+  <aura:attribute name="selectedLanguage" type="String" />
+  <aura:attribute name="languageOptions" type="List" default="[]" />
+  <aura:attribute name="serverAction" type="Boolean" default="false" />
+  <aura:attribute name="contactPrimaryEmail" type="String" default="" />
+  <aura:attribute name="additionalEmail1Flag" type="Boolean" default="false" />
+  <aura:attribute name="additionalEmail2Flag" type="Boolean" default="false" />
+  <aura:attribute name="additionalEmail3Flag" type="Boolean" default="false" />
+     <aura:attribute name="navrequired" type="Boolean" default="true" />
+    
+    <aura:attribute access="private" name="newformedURL" type="String" default="" />
+      <aura:handler name="change" value="{!v.newformedURL}" action="{!c.sanitizeUrl}" />
+    <aura:handler name="init" value="this" action="{!c.sanitizeUrl}" />
+    
+  <aura:attribute name="additionalEmail1" type="String" default="" />
+  <aura:attribute name="additionalEmail2" type="String" default="" />
+  <aura:attribute name="additionalEmail3" type="String" default="" />
+  <aura:attribute name="isDisabled" type="Boolean" default="false" />
+  <aura:attribute name="isCancelAction" type="Boolean" default="false" description="Has an additional cancel action" />
+  <aura:attribute name="isRequired" type="Boolean" default="true" />
+  <aura:attribute name="records" type="Object[]" />
+  <aura:attribute name="rows" type="Integer" />
+  <aura:attribute name="visible" type="Boolean" default="false" />
+  <aura:attribute name="pills" type="List" default="[]" />
+  <aura:attribute name="name" type="String" />
+  <aura:attribute name="label" type="String" />
+  <aura:attribute name="errorMessage" type="String" />
+  <aura:registerEvent name="doAction" type="c:MQA_ModalEvent" />
+  <aura:registerEvent name="cancelAction" type="c:MQA_ModalEvent" />
+  <aura:handler name="init" value="{!this}" action="{!c.init}" />
+  <aura:handler name="change" value="{!v.opportunityId}" action="{!c.getQuote}" />
+  <aura:handler name="doAction" value="{!v.opportunityId}" action="{!c.nextSection}" />
+    <aura:method name="formURL" action="{!c.showletter}" />
+   
+  <lightning:notificationsLibrary aura:id="notifLib" />
+  <c:MQA_ModalWrapper modalTitle="{!$Label.c.MQA_SendQuoteTitle}" 
+                      showModal="{!v.showModal}" displayFooter="false"
+                      actionTitle="{!$Label.c.MQA_Send_Quote_Letter}" doAction="{!c.sendEmail}" isCancelAction="true" cancelAction="{!c.onCancel}">
+    <!-- ============================    Show message and customer =================== -->
+    <div class="row slds-m-left_none slds-m-right_none slds-p-left_none slds-p-right_none">
+      <div class=" slds-m-left_none slds-m-right_none slds-p-left_none slds-p-right_none">
+        <lightning:formattedText value="{!$Label.c.Send_the_quote_description}" />
+      </div>
+      <br />
+      <div>
+        <table width="60%" style="border:1 px solid;">
+          <tbody>
+            <tr>
+              <td rowspan="2" style="vertical-align:top;padding-top:5.8px;">
+                <b>
+                  <lightning:formattedText value="{!$Label.c.TA_CustomerName}" />:
+                </b>
+                <lightning:formattedText value="{!v.op.Account.Name}" />
+              </td>
+              <td style="vertical-align:top;top:0px;width:210px;" class="slds-text-align_right slds-float_right">
+                
+                <!--  US24839 {!v.newformedURL}  -->
+                   
+                  <a href="{!v.newformedURL}" target="_blank">
+                        <!-- <img src="{!$Resource.RD_PDFicon}" style="height:25px"/> -->
+                        {!$Label.c.MQA_PreviewandDownload} <lightning:icon iconName="doctype:pdf" variant="error" />
+                    </a>
+                   
+                  
+                   
+                   
+              </td>
+            </tr>
+            <tr>
+              <td>
+                    
+                  </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <br />
+    
+    <div class="slds-form-element" style="width:99%;box-sizing: border-box;background: #FFFFFF;border: 1.25px solid #000000;border-radius: 3px;">
+      <div id="{!'listbox-selections-' + v.name}" role="listbox" aria-orientation="horizontal">
+        <ul class="slds-listbox slds-listbox_inline slds-p-top_xxx-small" role="group" aria-label="Inputted Options:">
+          <aura:iteration items="{!v.pills}" var="pill">
+            <li role="presentation" class="slds-listbox__item listyle">
+              <div style="height:10px;">
+                <lightning:pill name="{!pill.id}" label="{!pill.label}" onremove="{!c.onRemovePill}" class="mypill" />
+              </div>
+            </li>
+          </aura:iteration>
+        </ul>
+      </div>
+      <input aura:id="inputText" type="text" id="{!v.name}" placeholder="{!$Label.c.MQA_Primary_Contact_Email}" style="width:100%;border-bottom: 0px !important;background:none;" value="" onkeyup="{!c.onKeyUpInput}" onblur="{!c.onBlurInput}" />
+    </div>
+    <p class="slds-align_absolute-left" style="color:red;">{!v.errorMessage}</p>
+    
+    <div class="slds-grid">
+      <div class="slds-col slds-size--1-of-2 ">
+        <aura:if isTrue="{!v.languageOptions.length != 1}">
+          <lightning:combobox aura:id="emailField" label="{!$Label.c.MQA_SendQuoteLanguage}" required="{!v.isRequired}" value="{!v.selectedLanguage }" options="{!v.languageOptions}" variant="{!empty(v.selectedLanguage)?'label-hidden':''}" placeholder="{! '* ' + $Label.c.MQA_SendQuoteLanguage}" />
+        </aura:if>
+      </div>
+      <div class="slds-col slds-size--1-of-2  rightalign">
+        <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Cancel}" class="buttonWidth" onclick="{!c.hideModal}" variant="Brand-outline" />
+        <lightning:button label="{!$Label.c.MQA_SendLetter}" class="buttonWidth" onclick="{!c.sendEmail}" variant="Brand" />
+      </div>
+    </div>
+  </c:MQA_ModalWrapper>
+  <aura:if isTrue="{!v.serverAction}">
+    <lightning:spinner alternativeText="{!$Label.c.Loading}" size="large" />
+  </aura:if>
+  <lightning:spinner aura:id="mySpinner" alternativeText="Processing.." title="Processing.." variant="brand" size="large" class="slds-hide" />
+</aura:component>

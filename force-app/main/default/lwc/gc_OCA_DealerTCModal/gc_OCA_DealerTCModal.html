@@ -1,0 +1,143 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-card>
+            <div class="slds-p-horizontal_small">
+
+                <div class="slds-text-heading_small">
+                    <strong style="display: flex; justify-content: center;">{label.GC_OCA_DealerModal_Header}</strong>
+                </div>
+
+                <div style="width: 100%; height: 2px; background-color: grey; margin-top: 8px; "></div>
+
+                <div class="slds-p-top_large slds-p-bottom_medium" style="display: flex;">
+                    <strong>{label.GC_OCA_DealerModal_SubHeader}</strong>
+                </div>
+
+                <div style="display: flex; margin-bottom: 15px;">
+                    {label.GC_OCA_DealerModal_ApplicationInfo} {ocarecUpdated.Dealer_Name__r.Name} {label.GC_OCA_DealerModal_ApplicationInfo2}
+                </div>
+
+                <div class="slds-p-bottom_medium">
+                    <div class="section-title"><strong>{label.GC_OCA_DealerModal_FirstSection}</strong></div>
+                    <ul class="slds-list_dotted">
+                        <li style="margin-bottom: 2px;">{label.GC_OCA_DealerModal_FirstSection_Sub}</li>
+                        <li style="margin-bottom: 2px;">{label.GC_OCA_DealerModal_FirstSection_Sub2}</li>
+                        <li style="margin-bottom: 2px;">{label.GC_OCA_DealerModal_FirstSection_Sub3}</li>
+                    </ul>
+                </div>
+
+                <div class="slds-p-top_medium">
+                    <strong class="slds-text-heading_small" style="color: black;">{label.GC_OCA_DealerModal_Authorize} {ocarecUpdated.Dealer_Name__r.Name}</strong>
+                </div>
+                
+                <div class="slds-p-bottom_small">
+                    <span style="color: rgb(194, 57, 52);">*</span>
+                    <strong><lightning-formatted-rich-text value={label.GC_OCA_DealerModal_AuthorizeInfo_selectone}></lightning-formatted-rich-text></strong>
+                </div>
+
+                <fieldset class="slds-form-element slds-p-bottom_medium">
+                    <div class="slds-form-element__control">
+                        
+                        <span class="slds-radio slds-p-vertical_x-small" style="display: flex; align-items: flex-start;">
+                            <input type="radio" id="radio-yes" value="yes" name="authOption" 
+                                   checked={isYesSelected} onclick={handleRadioChange} />
+                            <label class="slds-radio__label" for="radio-yes" style="display: inline-flex;">
+                                <span class="slds-radio_faux slds-m-right_small" style="flex-shrink: 0; margin-top: 4px;"></span>
+                                <span class="slds-form-element__label">
+                                    <strong style="font-size: 0.875rem; color: black; font-weight: 700;">{label.GC_OCA_yessharewithdealer}</strong><br/>
+                                    <span style="display: block; margin-top: 4px; color: #3e3e3c; font-size: 0.8125rem;">
+                                        {label.GC_OCA_DealerModal_AuthorizeInfo_Part1} {ocarecUpdated.Dealer_Name__r.Name} {label.GC_OCA_DealerModal_AuthorizeInfo_Part2}
+                                    </span>
+                                </span>
+                            </label>
+                        </span>
+
+                        <span class="slds-radio slds-p-vertical_x-small" style="display: flex; align-items: flex-start;">
+                            <input type="radio" id="radio-no" value="no" name="authOption" 
+                                   checked={isNoSelected} onclick={handleRadioChange} />
+                            <label class="slds-radio__label" for="radio-no" style="display: inline-flex;">
+                                <span class="slds-radio_faux slds-m-right_small" style="flex-shrink: 0; margin-top: 4px;"></span>
+                                <span class="slds-form-element__label">
+                                    <strong style="font-size: 0.875rem; color: black; font-weight: 700;">{label.GC_OCA_nokeepwithcatfi}</strong>
+                                </span>
+                            </label>
+                        </span>
+
+                    </div>
+                </fieldset>
+
+                <template if:true={showDisclaimerText}>
+                    <div class="slds-p-around_small slds-m-bottom_medium" style="background-color: #f3f3f3; border-radius: 4px;">
+                        <span style="font-style: italic; color: #3e3e3c;">{label.GC_OCA_DealerModal_DisclaimerForNoAuthorize}</span>
+                    </div>
+                </template>
+
+                <template if:true={showTermsSection}>
+                    <div class="slds-border_top slds-p-top_medium">
+                        <div class="slds-p-bottom_small">
+                            <strong>{label.GC_OCA_DealerModal_Review}</strong>
+                        </div>
+
+                        <div class="slds-p-around_small" style="inline-size: fit-content; border: 1px solid #dddbda; border-radius: 4px; background-color: #fff;">
+                            <div>
+                                <span style="color: rgb(194, 57, 52);">*</span>
+                                <strong>{label.GC_OCA_DealerModal_TC_View}</strong>
+                            </div>
+                            <a href="javascript:void(0)" class="slds-text-link" onclick={handleOpenModal}>{label.GC_OCA_DealerModal_TC}</a>
+                        </div>
+
+                        <div class="slds-p-top_medium slds-p-bottom_small">
+                            <div class="slds-form-element">
+                                <div class="slds-form-element__control">
+                                    <div class="slds-checkbox">
+                                        <input type="checkbox" 
+                                            id="terms-checkbox" 
+                                            name="termsCheckbox" 
+                                            checked={isTermsChecked} 
+                                            onchange={handleTermsCheckboxChange} />
+                                        
+                                        <label class="slds-checkbox__label" for="terms-checkbox">
+                                            <span class="slds-checkbox_faux"></span>
+                                            <span class="slds-form-element__label slds-p-left_xx-small" style="color: #3e3e3c; font-size: 0.8125rem;">
+                                                <span style="color: rgb(194, 57, 52);">*</span>
+                                                {label.GC_OCA_DealerModal_AcknowledgeNote}
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slds-p-top_medium slds-p-bottom_small">
+                            <label class="slds-form-element__label">
+                                <span style="color: rgb(194, 57, 52);">*</span> {label.GC_OCA_Label_Signature}
+                            </label>
+                            <lightning-input 
+                                value={dealerTCSignature}
+                                required="true" 
+                                name="dealerTCSignature" 
+                                onblur={handleSign}
+                                onchange={handleSign} 
+                                variant="label-hidden"
+                                placeholder={signaturePlaceholder}>
+                            </lightning-input>
+                        </div>
+                    </div>
+                </template>
+
+                <div style="width: 100%; height: 2px; background-color: grey; margin-top: 15px; "></div>
+                <div class="slds-grid slds-wrap slds-m-top_medium">
+                    <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                        <lightning-button label="Finish" 
+                            onclick={handleFinish}
+                            class="slds-m-top_medium finish-button" 
+                            variant="brand"
+                            disabled={isFinishDisabled}>
+                        </lightning-button>
+                    </div>
+                </div>
+
+            </div>
+        </lightning-card>
+    </template>
+</template>

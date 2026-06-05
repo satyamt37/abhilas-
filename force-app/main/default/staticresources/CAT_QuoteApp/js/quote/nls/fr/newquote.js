@@ -1,0 +1,1 @@
+define({lblNewQuote:"Créer une nouvelle cotation",lblfrmscratch:"Créer une nouvelle cotation pour un client nouveau ou existant",lbltempQuote:"Créer une cotation à partir d’un modèle",lblQuote:"Créer une cotation à partir d’un modèle pour un client nouveau ou existant.",lblequipstatus:"Équipement",btnusetemp:"Utiliser un modèle"});

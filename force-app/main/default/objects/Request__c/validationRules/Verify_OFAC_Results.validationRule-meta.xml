@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Verify_OFAC_Results</fullName>
+    <active>true</active>
+    <description>The Request Status cannot be updated if the OFAC results came back with a failure, until the alert has been resolved.</description>
+    <errorConditionFormula>AND(NOT(OR(ISPICKVAL(Request_Status__c, &apos;Request Received&apos;), ISPICKVAL(Request_Status__c, &apos;CIC Declined&apos;))), OFAC_Failed__c = true, OFAC_Resolved__c != true,  ISCHANGED( Request_Status__c ) )</errorConditionFormula>
+    <errorMessage>Request Status cannot be updated until the OFAC alert has been cleared.</errorMessage>
+</ValidationRule>

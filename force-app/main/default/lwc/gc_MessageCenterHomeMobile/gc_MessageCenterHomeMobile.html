@@ -1,0 +1,297 @@
+<template>
+    <!--<template if:false={isLoaded} >
+        <div  class="slds-p-around_x-large">
+            <lightning-spinner
+                alternative-text={labels.GC_Loading}
+                size="large"
+                style="z-index: 2"
+                variant="brand"
+            ></lightning-spinner>
+        </div>
+    </template>-->
+    <template if:false={hasMessages}>
+        <img class="slds-p-left_xx-large" src={NoMessageURL} />
+        <div class="slds-align_absolute-center slds-p-right_xx-large">{labels.nomessages}</div>
+    </template> 
+    <template if:true={hasMessages}>
+        <div class="slds-grid-mobile slds-hide_small">
+            <template if:false={openMessage}>
+                <div class="">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-12 menu-column">
+                        <div>
+                            <div><lightning-button onclick={handleSort} label={sortLabel} icon-name={iconName} variant="bare" alternative-text={labels.GC_Sort} class="sort-button sort-left" title="Sort"></lightning-button></div>
+                            
+                            <div class="message-list-container sub-summary contract-desktop-menu">
+                                <template for:each={currentPageData} for:item="menu" for:index="index">                                                       
+                                    <div tabindex="0" class="menu-container menu-item-separator linkcontract" onclick={onSelectedMessage} key={menu.messageId} data-item={menu.order} data-redirect={menu.pageRedirect}>
+                                        <div class="slds-grid slds-wrap">
+                                            <div class="slds-col slds-size_1-of-12 slds-align_absolute-center" >
+                                                <div class="dot" if:false={menu.isReaded}></div>
+                                            </div>
+                                            <div class="slds-col slds-size_2-of-12 slds-align_absolute-center">
+                                                <img src={CatIconImage} class="cat-icon-round"/>
+                                            </div>
+                                            <div class="slds-col slds-size_7-of-12">
+                                                <div class="slds-grid slds-wrap">
+                                                    <div class="slds-col slds-size_1-of-1 name-header">                                    
+                                                        <div class="slds-col slds-size_9-of-10 name-content slds-m-right_medium">        
+                                                            <label if:true={menu.isReaded} class="main-content"><b>{menu.subject}</b></label>
+                                                            <label if:false={menu.isReaded} class="main-content textColor"><b>{menu.subject}</b></label>
+                                                        </div>
+                                                        <div class="slds-col slds-size_1-of-10 name-sub-content" if:true={menu.hasChildren}>
+                                                            <lightning-icon icon-name="utility:reply" size=" x-small"></lightning-icon>
+                                                        </div>
+                                                    </div>
+                                                    <div class="slds-col slds-size_1-of-1 name-header"> 
+                                                        <div class="slds-col slds-size_7-of-10 from-name-section overflow-ellipsis slds-m-right_small">
+                                                            <label >{menu.messagePreview}</label>                                                
+                                                        </div>
+                                                        <div class="slds-col slds-size_3-of-10 from-sub-content">
+                                                            <label > {menu.messageSentDate} </label>
+                                                        </div>                                                
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                            <div class="slds-col slds-size_2-of-12 slds-align_absolute-center">
+                                                    <lightning-icon icon-name="utility:chevronright" variant="neutral" class="pagination-right" size="x-small"></lightning-icon>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>                
+                
+                    <div class="slds-grid slds-wrap slds-grid_align-spread slds-p-vertical_small footer-container">
+                        <div class="slds-col slds-size_1-of-1">
+                            <template if:true={isPaginationVisible}>
+                                
+                                <div class="combined-footer-container">
+                                    <div class="footer-section slds-align_absolute-center">                                
+                                        <div class="pagination-container">
+                                            <div class="data-table-pagination cGC_CC_DataTable_Pagination">
+                                                <template if:true={hasPrev}>
+                                                    <button class="slds-button slds-button_neutral" onclick={onPrev}>
+                                                        <lightning-icon icon-name="utility:chevronleft" variant="neutral" class="pagination-left" size="x-small"></lightning-icon>
+                                                    </button>
+                                                </template>
+                                                <template if:false={hasPrev}>
+                                                    <button disabled class="slds-button slds-button_neutral" onclick={onPrev}>
+                                                        <lightning-icon icon-name="utility:chevronleft" variant="neutral" class="pagination-left" size="x-small"></lightning-icon>
+                                                    </button>
+                                                </template>
+                                                
+                                                <template for:each={pages} for:item="pageNumber">
+                                                    <template if:true={pageNumber.toString.includes}>
+                                                        <!-- Render ellipsis as span for mobile -->
+                                                        <span key={pageNumber} data-id={pageNumber} class="pagination-ellipsis">...</span>
+                                                    </template>
+                                                    <template if:false={pageNumber.toString.includes}>
+                                                        <button data-id={pageNumber} key={pageNumber} onclick={onPageClick}
+                                                            class="slds-button slds-button_neutral">{pageNumber}</button>
+                                                    </template>
+                                                </template>
+                                                
+                                                <template if:true={hasNext}>
+                                                    <button class="slds-button slds-button_neutral" onclick={onNext}>
+                                                        <lightning-icon icon-name="utility:chevronright" variant="neutral" class="pagination-right" size="x-small"></lightning-icon>
+                                                    </button>
+                                                </template>
+                                                <template if:false={hasNext}>
+                                                    <button disabled class="slds-button slds-button_neutral" onclick={onNext}>
+                                                        <lightning-icon icon-name="utility:chevronright" variant="neutral" class="pagination-right" size="x-small"></lightning-icon>
+                                                    </button>
+                                                </template>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                </div>                        
+                            </template>                    
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <div class="retention-message">
+                                {labels.GC_SMC_RetentionPolicyNotice}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+            
+            <template if:true={openMessage}>
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-button 
+                            onclick={handleBackButton} 
+                            label={labels.GC_Back}
+                            icon-name="utility:chevronleft" 
+                            variant="neutral" 
+                            alternative-text={labels.GC_Back}
+                            class="back-button back-left" 
+                            title={labels.GC_Back}>
+                        </lightning-button>
+                    </div>
+                    
+                    <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                        <template if:true={needsReply}>
+                            <lightning-button
+                                variant="brand"
+                                label={buttonLabel}
+                                icon-name="utility:reply"
+                                icon-position="left"
+                                disabled={disableReply}
+                                class="reply-button"
+                                onclick={openReplyModal}>
+                            </lightning-button>
+                        </template>
+                    </div>
+                    
+                    <template if:true={replyModal}>
+                        <h2 class="slds-align_absolute-center slds-grid slds-wrap sub-line slds-p-bottom_small">{labels.reply}</h2>
+                            <div class="slds-col slds-size_1-of-1">
+                                <lightning-input-rich-text 
+                                    label={labels.message} 
+                                    formats={formats} 
+                                    value={replyMessageBody} 
+                                    onchange={handleTextAreaChange} 
+                                    placeholder={labels.messageBodyPlaceholder} 
+                                    valid={validInput} 
+                                    label-hidden 
+                                    disabled={isSubmitting}
+                                    required class="ritchTextMobile richTextBox formElementMobile slds-form-element">
+                                </lightning-input-rich-text>
+                            
+                                <div class="mobileReplyBox slds-box">
+                                    <div class="slds-col slds-size_1-of-1 slds-align_absolute-center ">
+                                        <lightning-file-upload 
+                                            name="fileUploader" 
+                                            accept={acceptedFormats} 
+                                            onuploadfinished={handleUploadFinished} 
+                                            multiple={multipleUpload} 
+                                            class="message-center-upload-mobile .message-center-upload slds-float_left"
+                                            disabled={isSubmitting}>
+                                        </lightning-file-upload>
+                                    </div>
+                                    <template for:each={files} for:item="file">
+                                        <div class="slds-col slds-size_1-of-1 racheach filename-content slds-p-bottom_small" key={file.documentId}>
+                                            <lightning-button-icon onclick={handleDeleteFileAction} 
+                                                                    variant="bare" 
+                                                                    data-doc-id={file.documentId} 
+                                                                    icon-name="utility:delete" 
+                                                                    alternative-text={labels.GC_Remove}
+                                                                    class="slds-m-left_xx-small deleteIconStyle" 
+                                                                    disabled={isSubmitting}>
+                                            </lightning-button-icon>
+                                                <img src={fileIconImage} class="slds-button__icon slds-m-left_xx-small"/>&nbsp;&nbsp;{file.name}
+                                        </div>
+                                    </template>
+                                    <div class="slds-col slds-size_1-of-1   slds-p-bottom_small">
+                                        <div class="slds-grid slds-wrap slds-grid_align-end">
+                                            <div class="slds-col slds-size_1-of-2 slds-text-align_left">
+                                                    <lightning-button
+                                                        variant="brand-outline"
+                                                        label={labels.GP_Cancel}
+                                                        disabled={isSubmitting}                              
+                                                        onclick={closeReplyModal}
+                                                        class="fullwidthButton">
+                                                    </lightning-button>
+                                                </div>
+                                            <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                                <div class="button-spinner-container">
+                                                    <lightning-button
+                                                        class="button-with-spinner fullwidthButton"
+                                                        variant="brand"
+                                                        label={labels.sendButtonLabel}
+                                                        disabled={isSubmitDisabled}
+                                                        onclick={handleFinalSend}>
+                                                    </lightning-button>
+                                                    <template if:true={isSubmitting}>
+                                                        <div class="send-button-spinner">
+                                                            <lightning-spinner alternative-text={labels.GC_Sending} size="small" variant="brand"></lightning-spinner>
+                                                        </div>
+                                                    </template>
+                                                </div>        
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                
+                                    <template if:true={isSubmitting}>
+                                        <div class="modal-spinner-overlay">
+                                            <lightning-spinner alternative-text={labels.GC_Sending_Message} size="large" variant="brand"></lightning-spinner>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                    </template>
+            
+
+                    <div class="slds-col slds-size_1-of-1">
+                        <div class="message-content-container slds-p-top_small">
+                            <div class=" message-subject-header">
+                                <div class="slds-grid slds-wrap">
+                                    <div class="slds-col slds-size_1-of-1">
+                                        <label class="sub-line">{subLine}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <template for:each={messageStream} for:item="message">
+                        <div key={message.messageId} class="message-container message-item-separator">
+                            <div class="message-content-container slds-p-left_small slds-p-top_small slds-m-bottom_large">
+                                <div class=" message-header">
+                                    <div class="slds-grid slds-wrap">
+                                        <!--<div class="slds-col slds-size_1-of-1">
+                                            <label class="sub-line">{message.subject}</label>
+                                        </div>-->
+                                        <div class="slds-col slds-size_1-of-2 slds-align_left">
+                                            <label class="from-line"> {message.fromName} </label>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                            <label class="time-line"> {message.timeText} </label>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-2 slds-align_left">
+                                            <label class="to-line">{labels.GP_To}: {message.toName} </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <lightning-formatted-rich-text class="slds-p-top_medium" value={message.messageContent}></lightning-formatted-rich-text>
+                                </div> 
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-p-bottom_medium">
+                                <c-gc_-Message-Center-Doc-List doc-list={message.docList}></c-gc_-Message-Center-Doc-List>
+                            </div>
+                        </div>
+                    </template>
+                    <div class="message-content-container slds-p-left_small slds-p-top_small slds-m-bottom_large">
+                            <div class=" message-header">
+                                <div class="slds-grid slds-wrap">
+                                    <!--<div class="slds-col slds-size_1-of-1">
+                                        <label class="sub-line">{subLine}</label>
+                                    </div>-->
+                                    <div class="slds-col slds-size_1-of-2">
+                                        <label class="from-line"> {fromLine} </label>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2 slds-text-align_right">
+                                        <label class="time-line"> {time} </label>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-2 slds-align_left">
+                                        <label class="to-line"> {labels.GP_To}: {toName} </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <lightning-formatted-rich-text class="slds-p-top_medium" value={messageBody}></lightning-formatted-rich-text>
+                            </div> 
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <c-gc_-Message-Center-Doc-List doc-list={documentList}></c-gc_-Message-Center-Doc-List>                        
+                    </div>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>

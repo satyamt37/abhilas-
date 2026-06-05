@@ -1,0 +1,107 @@
+<aura:component controller="ADMIN_TOOLS_Adm_Act_Controller" implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    <aura:attribute name="releaseItemId" type="String" />
+
+    
+    <aura:attribute name="showConfirmDialog" type="boolean" default="false"/>
+    <aura:attribute name="conDialogMsg" type="string" default="false"/>
+    <aura:attribute name="conDialogType" type="string" default="false"/>
+    
+    
+    <aura:attribute name="showConScanStatus" type="boolean" default="false"/>
+    <aura:attribute name="showCompDelStatus" type="boolean" default="false"/>
+    
+    
+    <!-- Loading Spinner while field values load -->
+    <aura:attribute name="NotLoaded" type="boolean" default="True"/>    
+    
+    <!--<aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+ 
+ 		<aura:handler event="force:refreshView" action="{!c.doInit}" />
+    -->
+    <lightning:card	title="Profile Access Request Actions" iconName="standard:contact">
+        <div class="slds-m-around_small">
+            <lightning:button label="Approve Access Request" name="Approve" onclick="{!c.showConfirmModal}" variant="brand"/>
+            <lightning:button label="Deny Access Request" name="Deny" onclick="{!c.showConfirmModal}" variant="brand"/>            
+        </div>
+        <div class="slds-m-around_small">
+            <lightning:button label="Complete Access Request" name="Complete" onclick="{!c.showConfirmModal}" variant="brand"/>
+            <lightning:button label="Cancel Access Request" name="Cancel" onclick="{!c.showConfirmModal}" variant="brand"/>            
+        </div>
+    </lightning:card>
+    
+    <aura:if isTrue="{!v.showConfirmDialog}">
+        <!--Modal Box Start-->
+        <div role="dialog" class="slds-modal slds-fade-in-open ">
+            <div class="slds-modal__container">
+                <!--Modal Box Header Start-->
+                <header class="slds-modal__header">
+                    <h1 class="slds-text-heading--medium">Confirmation</h1>
+                </header>
+                <!--Modal Box Header End-->
+                
+                <!--Modal Box Content Start-->
+                <div class="slds-modal__content slds-p-around--medium">
+                    <center><b>{!v.conDialogMsg}</b></center>
+                </div>
+                <!--Modal Box Content End-->
+                
+                <!--Modal Box Button Start-->
+                <footer class="slds-modal__footer">
+                    <lightning:button name='No' label='No' onclick='{!c.handleConfirmDialogNo}'/>
+                    <lightning:button variant="brand" name='Yes' label='Yes' onclick='{!c.handleConfirmDialogYes}'/>
+                </footer>
+                <!--Modal Box Button End-->
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop--open"></div>            
+    </aura:if>
+    
+    <aura:if isTrue="{!v.showCompDelStatus}">
+        <!--Modal Box Start-->
+        <div role="dialog" class="slds-modal slds-fade-in-open ">
+            <div class="slds-modal__container">
+                <!--Modal Box Header Start-->
+                <header class="slds-modal__header">
+                    <h1 class="slds-text-heading--medium">Component Deletion</h1>
+                </header>
+                <!--Modal Box Header End-->
+                
+                <!-- Loading Spinner -->
+                <div class="slds-modal__content slds-p-around--medium" style="position:relative">
+                    <div class="slds-p-around--medium">
+                        <lightning:spinner alternativeText="Deletion" size="large" variant="brand" />
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <center><b>Deleting Components...</b></center>
+                </footer>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop--open"></div>            
+    </aura:if>
+    
+    <aura:if isTrue="{!v.showConScanStatus}">
+        <!--Modal Box Start-->
+        <div role="dialog" class="slds-modal slds-fade-in-open ">
+            <div class="slds-modal__container">
+                <!--Modal Box Header Start-->
+                <header class="slds-modal__header">
+                    <h1 class="slds-text-heading--medium">Conflict Scan</h1>
+                </header>
+                <!--Modal Box Header End-->
+                
+                <!-- Loading Spinner -->
+                <div class="slds-modal__content slds-p-around--medium" style="position:relative">
+                    <div class="slds-p-around--medium">
+                        <lightning:spinner alternativeText="Checking for Conflicts" size="large" variant="brand" />
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <center><b>Checking for Conflicts...</b></center>
+                </footer>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop--open"></div>            
+    </aura:if>    
+    
+</aura:component>

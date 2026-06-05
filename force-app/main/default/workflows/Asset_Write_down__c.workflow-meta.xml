@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>Asset_Write_Down_Approved_Notification</fullName>
+        <description>Asset Write Down Approved Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>CRM_Email_Templates/Asset_Write_Down_Approved_Notification</template>
+    </alerts>
+    <alerts>
+        <fullName>Asset_Write_Down_Rejection_Notification</fullName>
+        <description>Asset Write Down Rejection Notification</description>
+        <protected>false</protected>
+        <recipients>
+            <type>creator</type>
+        </recipients>
+        <senderType>DefaultWorkflowUser</senderType>
+        <template>CRM_Email_Templates/Asset_Write_Down_Rejection_Notification</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Approval_Date_update</fullName>
+        <field>Approval_Date__c</field>
+        <formula>TODAY()</formula>
+        <name>Approval Date update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Approval_Name_Update</fullName>
+        <field>Approval_Name__c</field>
+        <formula>$User.FirstName   &amp; &apos; &apos; &amp;$User.LastName</formula>
+        <name>Approval Name Update</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Write_Down_Amount_Net_Investment</fullName>
+        <field>Net_Investment__c</field>
+        <formula>IF( NULLVALUE(Asset__r.Net_Investment__c, 0) = 0, Current_Infolease_Inventory_Value__c, Asset__r.Net_Investment__c )</formula>
+        <name>Asset Write Down Amount Net Investment</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Write_Down_Approval_Date</fullName>
+        <field>Write_Down_Approval_Status_Date__c</field>
+        <formula>Approval_Date__c</formula>
+        <name>Asset Write Down Approval Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Write_Down_New_Inventory_Value</fullName>
+        <field>New_Inventory_value__c</field>
+        <formula>IF((Estimated__c &lt;= Net_Investment__c), Estimated__c, Net_Investment__c )</formula>
+        <name>Asset Write Down New Inventory Value</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>true</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Write_Down_Status_Approved</fullName>
+        <field>Writedown_status__c</field>
+        <formula>&quot;Approved&quot;</formula>
+        <name>Asset Write Down Status Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Asset_Write_Down_Status_Pending</fullName>
+        <field>Writedown_status__c</field>
+        <formula>&quot;Pending&quot;</formula>
+        <name>Asset Write Down Status - Pending</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>OLV_updated</fullName>
+        <field>OLV_Updated__c</field>
+        <formula>DATETIMEVALUE(Asset__r.Collateral_Value_Last_Updated__c)</formula>
+        <name>OLV updated</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>OLVupdate</fullName>
+        <field>OLV_del__c</field>
+        <formula>Asset__r.Collateral_Value__c</formula>
+        <name>OLVupdate</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Write_Down_Status</fullName>
+        <field>Writedown_Status__c</field>
+        <literalValue>Approval requested</literalValue>
+        <name>Write Down Status</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Write_Down_Status_Approval</fullName>
+        <field>Writedown_Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Write Down Status Approval</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Write_Down_Status_Rejection</fullName>
+        <field>Writedown_Status__c</field>
+        <literalValue>Rejected</literalValue>
+        <name>Write Down Status Rejection</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Write_Down_Status_Update_on_Asset</fullName>
+        <field>Writedown_status__c</field>
+        <formula>TEXT( Writedown_Status__c )</formula>
+        <name>Write Down Status Update on Asset</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <rules>
+        <fullName>Asset Write Down Amount Calculation</fullName>
+        <actions>
+            <name>Asset_Write_Down_Amount_Net_Investment</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Asset_Write_Down_New_Inventory_Value</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Asset_Write_down__c.LastModifiedById</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>Asset Write Down Status Update On Asset</fullName>
+        <actions>
+            <name>Asset_Write_Down_Approval_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Write_Down_Status_Update_on_Asset</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <formula>ISNEW() || ( ISCHANGED( Approval_Date__c ) ||  ISCHANGED( Writedown_Status__c ) )</formula>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+    <rules>
+        <fullName>OLV Field update</fullName>
+        <actions>
+            <name>OLV_updated</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>OLVupdate</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Asset_Write_down__c.CreatedById</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <description>OLV = update the field with with Collateral Value from the asset when the Writedown record gets created
+
+OLV updated - Collateral vale modified date</description>
+        <triggerType>onCreateOnly</triggerType>
+    </rules>
+</Workflow>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Account_Country__c</fullName>
+    <description>Country associated with the related account.</description>
+    <externalId>false</externalId>
+    <formula>IF( ISBLANK(TEXT(Account__r.Account_Country__c)),IF(!ISNULL(Account__r.SOURCE__c),IF(LEFT(Account__r.SOURCE__c,4)==&apos;TSYS&apos;,RIGHT(Account__r.SOURCE__c,2),LEFT(Account__r.SOURCE__c,2)), TEXT(Contact__r.Portal_Country__c )),TEXT(Account__r.Account_Country__c))</formula>
+    <label>Account Country</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

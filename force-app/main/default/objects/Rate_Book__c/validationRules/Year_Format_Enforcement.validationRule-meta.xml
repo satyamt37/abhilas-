@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Year_Format_Enforcement</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+NOT(ISNUMBER(Year__c)),
+VALUE(Year__c)&lt;1000,
+VALUE(Year__c)&gt;9999
+)</errorConditionFormula>
+    <errorDisplayField>Year__c</errorDisplayField>
+    <errorMessage>Fiscal Year must be a four digit numerical string.</errorMessage>
+</ValidationRule>

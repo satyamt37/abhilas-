@@ -1,0 +1,20 @@
+<template>
+    <div class="slds-size_medium">
+        <lightning-card title="JavaScript Console Log Settings" icon-name="utility:screen">
+            <template if:true={dataAccessed}>
+                <div class="slds-m-around_medium">
+                    <lightning-input
+                        type="toggle"
+                        label="Console Log"
+                        name="Console Log"
+                        checked={consoleLogEnabled}
+                        disabled={buttonDisabled}
+                        onchange={changeToggle}
+                        message-toggle-active="Enabled"
+                        message-toggle-inactive="Disabled">
+                    </lightning-input>
+                </div>
+            </template>
+        </lightning-card>
+    </div>
+</template>

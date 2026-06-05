@@ -1,0 +1,35 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    7/19/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 7/19/18     dbacher          
+ -->
+<aura:component description="GC_CC_ContentTile">
+	<aura:attribute name="tileObject" type="Object"/>
+
+	<div class="slds-align_absolute-center slds-p-around_medium">
+		<lightning:icon iconName="{!v.tileObject.svgIcon}" />
+	</div>
+
+	<div class="slds-align_absolute-center slds-p-around_small">
+		<h4 class="slds-text-heading--small slds-text-align_center title-caps">{!v.tileObject.title}</h4>
+	</div>
+
+	<div class="slds-align_absolute-center slds-p-around_xx-small">
+		<p class="slds-text-align_center">{!v.tileObject.tagline}</p>
+	</div>
+
+	<aura:if isTrue="{!not(empty(v.tileObject.buttonLabel))}">
+		<div class="slds-align_absolute-center slds-p-around_small">
+			<lightning:button label="{!v.tileObject.buttonLabel}" value="{!v.tileObject.buttonUrl}" variant="neutral" onclick="{!c.navigate}"/>
+		</div>
+	</aura:if>
+
+</aura:component>

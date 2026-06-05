@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>For each Transaction Journal in the loop, credit Points (Promotion Currency Subtype) equal to whatever amount is on the Transaction Amount</description>
+        <name>Credit_Points_to_the_Member</name>
+        <label>Credit Points to the Member</label>
+        <locationX>264</locationX>
+        <locationY>242</locationY>
+        <actionName>creditPointsNotFound</actionName>
+        <actionType>creditPoints</actionType>
+        <connector>
+            <targetReference>Current_Member_Transaction_Journals</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>LoyaltyProgramMemberId</name>
+            <value>
+                <elementReference>Current_Member_Transaction_Journals.MemberId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ProgramCurrencyName</name>
+            <value>
+                <stringValue>Points</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LoyaltyProgramCurrencySubtypeName</name>
+            <value>
+                <stringValue>Promo Points</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ProgramName</name>
+            <value>
+                <stringValue>Cat Vantage Rewards</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Points</name>
+            <value>
+                <elementReference>Current_Member_Transaction_Journals.TransactionAmount</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>JournalId</name>
+            <value>
+                <elementReference>Current_Member_Transaction_Journals.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>PromotionId</name>
+            <value>
+                <elementReference>Current_Member_Transaction_Journals.PromotionId</elementReference>
+            </value>
+        </inputParameters>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>This Autolaunched Flow is invoked by the GC_LMP_BulkPromotion batch class, accepting in a list of Transaction Journals to be awarded Promotion Points and marked as processed.</description>
+    <environments>Default</environments>
+    <interviewLabel>LMP Manual Promotion Adjustment {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>LMP Manual Promotion Adjustment</label>
+    <loops>
+        <description>Accepts in the journalList variable to iterate over</description>
+        <name>Current_Member_Transaction_Journals</name>
+        <label>Current Member Transaction Journals</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <collectionReference>journalList</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Credit_Points_to_the_Member</targetReference>
+        </nextValueConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Current_Member_Transaction_Journals</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>currentItem_Filter_for_Current_Member_in_the_Loop</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>TransactionJournal</objectType>
+    </variables>
+    <variables>
+        <name>journalList</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>TransactionJournal</objectType>
+    </variables>
+</Flow>

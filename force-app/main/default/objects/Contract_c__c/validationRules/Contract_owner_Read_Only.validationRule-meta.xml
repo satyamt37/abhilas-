@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contract_owner_Read_Only</fullName>
+    <active>false</active>
+    <description>Forces the Contract owner to be read only for the FPD Standard user.</description>
+    <errorConditionFormula>AND (ISCHANGED (OwnerId), OR(RecordTypeId =&apos;012A0000000Taeu&apos;,RecordTypeId =&apos;012F0000000qEXR&apos;),  $Profile.Name &lt;&gt; &quot;FPD-Integration User&quot;)</errorConditionFormula>
+    <errorDisplayField>OwnerId</errorDisplayField>
+    <errorMessage>Contract Owner is a read only Field</errorMessage>
+</ValidationRule>

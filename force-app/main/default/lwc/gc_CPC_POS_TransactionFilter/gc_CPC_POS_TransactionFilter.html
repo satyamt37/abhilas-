@@ -1,0 +1,117 @@
+<!--
+  @description       : 
+  @author            : Clay Phillips
+  @group             : 
+  @last modified on  : 09-12-2024
+  @last modified by  : Clay Phillips
+-->
+<template>
+    <div class="filter-card">
+      <div class="slds-box">
+        <article class="slds-card" style="width: 100%;">
+          <div class="slds-card__body slds-card__body_inner" >
+            <div class="slds-section slds-is-open">
+              <h3 class="slds-section__title">
+                <button class="section-button slds-button slds-section__title-action" onclick={handleFilterToggleSection}>
+                  <template if:true={collapsed}>
+                    <lightning-icon class="expandSectionIcon" icon-name="utility:chevrondown" title="Expand" size="xx-small"></lightning-icon>
+                  </template>
+                  <template if:false={collapsed}>
+                    <lightning-icon class="expandSectionIcon" icon-name="utility:chevronright" title="Expand" size="xx-small"></lightning-icon>
+                  </template>
+                  <div class="verticalAlign">
+                    <span class="slds-truncate filterTitle"> {labels.POS_Filter} </span>
+                  </div>
+                </button>
+              </h3>
+              <div class="slds-section__content slds-p-left_medium" onclick={handleHideResults}>
+                <!--<div class="filterContainer">
+                  <p>{labels.POS_QuickFiltersMsg}</p>
+                  <div class="slds-p-top_xx-small">
+                    <button class={btnVoid} onclick={updateStatusToVoid}>{labels.POS_ModifyVoidCapture}</button>
+                    <button class={btnReturn} onclick={updateTypeToReturn}>{labels.POS_Return}</button>
+                    <button class={btnExpire} onclick={updateStatusToExpire}>{labels.POS_ExpiringAuthorization}</button>
+                  </div>
+                </div>-->
+                <div class="slds-grid slds-wrap slds-p-top_medium">
+                  <div class="slds-col slds-size_1-of-2 filterFields">
+                    <template if:false={showFieldTransactionType}>
+                      <label><span class="requierd">*</span> {labels.POS_TransactionType}</label>
+                      <c-gc_-c-p-c_-custom-combobox 
+                        class="transactionTypeCombobox" 
+                        combo-box-name="transactionType"
+                        comboboxoptions={transactionTypeComboboxOptions} 
+                        showadditionalinfo={showTransactionTypeInfo} 
+                        labelinput={labels.POS_ChooseOptions} 
+                        ongetselectedvalues={handleSelectedTransactionType} 
+                        oninputwasselected={handleTransactionTypeInputSelected} 
+                        is-disabled={isTransactionTypeDisabled}></c-gc_-c-p-c_-custom-combobox>
+                  </template>
+                  </div>
+                  <div class="slds-col slds-size_1-of-2 filterFields">
+                    <template if:false={showFieldTransactionStatus}>
+                    <label><span class="requierd">*</span> {labels.POS_TransactionStatus}</label>
+                    <c-gc_-c-p-c_-custom-combobox
+                      class="transactionStatusCombobox" 
+                      comboboxoptions={transactionStatusComboboxOptions} 
+                      showadditionalinfo={showTransactionStatusInfo} 
+                      labelinput={labels.POS_ChooseOptions} 
+                      ongetselectedvalues={handleSelectedTransactionStatus} 
+                      oninputwasselected={handleTransactionStatusInputSelected} 
+                      is-disabled={isTransactionStatusDisabled}></c-gc_-c-p-c_-custom-combobox>
+                  </template>
+                  </div>
+                  <template if:false={showFieldDealerLocation}>
+                    <div class="slds-col slds-size_1-of-2 filterFields">
+                      <label><span class="requierd">*</span> {labels.POS_DealerName}</label>
+                      <c-gc_-c-p-c_-custom-combobox 
+                        class="dealerNameCombobox" 
+                        comboboxoptions={dealerNameComboboxOptions} 
+                        showadditionalinfo={showDealerNameInfo} 
+                        labelinput={labels.POS_ChooseOptions} 
+                        ongetselectedvalues={handleSelectedDealerName} 
+                        oninputwasselected={handleDealerNameInputSelected} 
+                        is-disabled={isDisabled}></c-gc_-c-p-c_-custom-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 filterFields">
+                      <label><span class="requierd">*</span> {labels.POS_DealerLocations}</label>
+                      <c-gc_-c-p-c_-custom-combobox 
+                        class="dealerLocationsCombobox" 
+                        comboboxoptions={dealerLocationsComboboxOptions} 
+                        showadditionalinfo={showDealerLocationsInfo} 
+                        labelinput={labels.POS_ChooseOptions} 
+                        ongetselectedvalues={handleSelectedDealerLocations} 
+                        oninputwasselected={handleDealerLocationsInputSelected} 
+                        is-disabled={isDisabled}></c-gc_-c-p-c_-custom-combobox>
+                    </div>
+                  </template>
+                  <div class="slds-col slds-size_1-of-2 filterFieldsBtn">
+                    <div class="slds-grid slds-wrap slds-p-right_xx-large">
+                      <div class="slds-col slds-size_1-of-2 filterFields">
+                        <lightning-input class="inputfilterstyle startDate" type="date" name="startDate" value={filterStartDate} onchange={handleFilterStartDate} disabled={isDisabled}></lightning-input>
+                      </div>
+                      <div class="slds-col slds-size_1-of-2 filterFields">
+                        <lightning-input class="inputfilterstyle endDate" type="date" name="endDate" value={filterEndDate} onchange={handleFilterEndDate} disabled={isDisabled}></lightning-input>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="slds-col slds-size_1-of-2 filterFieldsBtn">
+                    <button class="slds-button slds-button_outline-brand" onclick={handleReset}>{labels.POS_Reset}</button>
+                    <template if:true={isApplyDisabled}>
+                      <button class="slds-button slds-button_brand" onclick={handleFilter} disabled>{labels.POS_Apply}</button>
+                    </template>
+                    <template if:false={isApplyDisabled}>
+                      <button class="slds-button slds-button_brand" onclick={handleFilter}>{labels.POS_Apply}</button>
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        
+        </article>
+      </div>
+        <c-gc_-c-p-c-_-p-o-s-_-transaction-filter-table onposaction={handleReloadData}></c-gc_-c-p-c-_-p-o-s-_-transaction-filter-table>
+      
+      </div>
+</template>

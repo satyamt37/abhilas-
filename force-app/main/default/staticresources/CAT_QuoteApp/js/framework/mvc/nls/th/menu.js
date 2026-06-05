@@ -1,0 +1,1 @@
+define({homeMenu:"หน้าหลัก",createQuoteMenu:"สร้างการเสนอราคา",existingAccountsMenu:"บัญชีที่มีอยู่",createTemplateMenu:"รูปแบบ",userSettingsMenu:"การตั้งค่าบัญชีผู้ใช้งาน",faqMenu:"คำถามที่พบบ่อย",logoutMenu:"ออกจากระบบ",welcomeMenu:"ยินดีต้อนรับ",btnDone:"Done",cookieMenu:"คุ้กกี้"});

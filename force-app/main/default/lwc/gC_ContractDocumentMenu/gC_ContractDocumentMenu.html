@@ -1,0 +1,46 @@
+<template>
+    <template if:true={isMenuAvailable}>
+      <nav class="slds-nav-vertical" aria-label="Sub page">
+        <div class="slds-grid slds-grid--vertical slds-navigation-list--vertical contract-desktop-menu">
+            <h2 id="entity-header" class="slds-nav-vertical__title slds-text-title_caps">{title}</h2>
+            <ul >
+                <template for:each={menuBar} for:item="menu">
+                    <li class="slds-nav-vertical__item" key={menu.pageValue}>
+                        <a class="slds-nav-vertical__action" onclick={navigateToPage} data-menu-item-id={menu.pageValue} data-menu-item-link={menu.link}>
+                            {menu.label}
+                        </a>
+                    </li>
+                </template>
+            </ul>
+        </div>
+
+      <div class="contract-mobile-menu" style="margin-top: 1%">
+      <span style="font-family: arial; font-size: 14px; font-weight: bold">{title}</span>
+      <!--<div class="slds-col slds-size_1-of-1 slds-text-align_right" style="margin-bottom: 4px;">-->
+
+      <div class="slds-form-element data-table-search per-page">
+        <div class="slds-form-element__control slds-grow">
+          <div class="slds-select_container">
+            <select class="slds-select mobileMenuSelect hide_border-bottom" onchange={selectMenu} id="dropMenuTab" data-item="dropMenuTab"><!--selected="selected"-->
+              <template for:each={menuBar} for:item="menu">
+               <option key={menu.pageValue} value={menu.link} data-menu-item-id={menu.link} data-key={menu.link}>
+                  {menu.label}
+                </option>
+              </template>
+              
+            </select>
+          </div>
+        </div>
+      </div>
+      </div>
+      </nav>
+  </template> 
+    
+    <template if:false={isLoaded} class="slds-is-relative">
+      <lightning-spinner
+        alternative-text="Loading"
+        size="medium"
+        style="z-index:1;"
+      ></lightning-spinner>
+    </template> 
+</template>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Receipt_Status_Criteria__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(((Receipt_Status__c == &quot;NSF&quot; || Receipt_Status__c == &quot;REV&quot;) &amp;&amp;  Amount__c &lt;= 0 &amp;&amp; 
+				CONTAINS(Receipt_State__c, &quot;REVERSED&quot;)
+ &amp;&amp; NOT(ISBLANK(Comments__c))),&quot;Meet Criteria&quot;,&quot;Does not meet criteria&quot;)</formula>
+    <label>Receipt Status Criteria</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

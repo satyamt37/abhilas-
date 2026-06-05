@@ -1,0 +1,38 @@
+<template>
+    <template lwc:if={isLoading}>
+        <div class="slds-is-relative slds-p-around_medium">
+            <lightning-spinner alternative-text="Loading account flags" size="small"></lightning-spinner>
+        </div>
+    </template>
+
+    <template lwc:if={hasError}>
+        <div class="slds-p-around_small">
+            <p class="slds-text-color_error slds-text-body_small">{error}</p>
+        </div>
+    </template>
+
+    <template lwc:if={hasData}>
+        <template for:each={sections} for:item="section">
+            <div class="section-wrapper" key={section.name}>
+                <button type="button" class="section-header" data-section={section.name}
+                        onclick={handleToggleSection} aria-expanded={section.isOpen}>
+                    <lightning-icon icon-name={section.chevronIcon} size="xx-small"
+                                   class="section-chevron" alternative-text="Toggle"></lightning-icon>
+                    <span class="section-title">{section.label}</span>
+                </button>
+
+                <template lwc:if={section.isOpen}>
+                    <div class="flag-grid">
+                        <template for:each={section.flags} for:item="flag">
+                            <div class={flag.flagItemClass} key={flag.key}>
+                                <span class={flag.checkboxClass}></span>
+                                <span class="flag-label">{flag.label}</span>
+                                <lightning-helptext content={flag.helpText}></lightning-helptext>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </template>
+</template>

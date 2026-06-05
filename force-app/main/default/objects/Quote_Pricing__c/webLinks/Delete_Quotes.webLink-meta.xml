@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Delete_Quotes</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>Delete Quotes</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>{!RequireScript(&quot;/soap/ajax/12.0/connection.js&quot;)}
+var IdsToDelete, successes, errors, successS, errorS, results, msg, subIdsToDelete, subIndex;
+IdsToDelete = {!GetRecordIDs($ObjectType.Quote_Pricing__c )};
+
+if(IdsToDelete.length == 0){
+alert(&quot;Error:\n\nYou must choose at least one record to delete.&quot;);
+}
+
+delRecords = false;
+if(IdsToDelete.length &gt; 0)
+delRecords = confirm(&quot;Warning:\n\nYou are about to delete &quot;+IdsToDelete.length+&quot; record&quot;+(IdsToDelete.length==1—&quot;&quot;:&quot;s&quot;)+&quot;.\n\nAre you certain you wish to continue–&quot;)
+
+results = null;
+successes = errors = subIndex = 0;
+
+try{
+if(delRecords){
+while(subIndex &lt;= IdsToDelete.length){
+subIdsToDelete = IdsToDelete.slice(subIndex, Math.min(subIndex+200,IdsToDelete.length));
+results = sforce.connection.deleteIds(subIdsToDelete);
+while(results.length){
+if(results.pop().getBoolean(&quot;success&quot;))
+successes++;
+else
+errors++;
+subIndex += 200;
+}
+}
+msg = &quot;&quot;;
+successS = successes==1˜&quot; was&quot;:&quot;s were&quot;;
+errorS = errors==1™&quot;&quot;:&quot;s&quot;;
+if(successes &gt; 0)
+msg += successes+&quot; record&quot;+successS+&quot; deleted&quot;;
+if(errors &gt; 0){
+if(msg != &apos;&apos;)
+msg += &quot;, and &quot;;
+msg += errors+&quot; record&quot;+errorS+&quot; failed to delete&quot;;
+}
+msg += &quot;.&quot;;
+alert(msg);
+window.top.location.href = window.top.location.href;
+}
+}
+catch(e)
+{
+alert(&apos;There was an error while running this script:\n&apos;+e.faultCode?e.faultCode:e.message?e.message:e)
+}</url>
+</WebLink>

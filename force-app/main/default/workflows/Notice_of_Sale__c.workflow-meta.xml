@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Asset_Auction_Date_Commited_NULL</fullName>
+        <field>Consigned_Date__c</field>
+        <name>Asset Auction Date Commited - NULL</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Null</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>NOS_Auction_Date_Set</fullName>
+        <field>Consigned_Date__c</field>
+        <formula>Auction_Date__c</formula>
+        <name>NOS Auction Date Set</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>NOS_Sale_Date</fullName>
+        <field>NOS_Date__c</field>
+        <formula>NOS_Sale_Date__c</formula>
+        <name>NOS Sale Date</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Formula</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_NOS_Cancelled</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>NOS Cancelled</literalValue>
+        <name>Process Status - RMKT NOS Cancelled</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Process_Status_RMKT_NOS_Requested</fullName>
+        <field>Process_Status__c</field>
+        <literalValue>NOS requested</literalValue>
+        <name>Process Status - RMKT NOS Requested</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+        <targetObject>Asset__c</targetObject>
+    </fieldUpdates>
+    <rules>
+        <fullName>NOS Auction Date Set</fullName>
+        <actions>
+            <name>NOS_Auction_Date_Set</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Notice_of_Sale__c.Auction_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>NOS Cancelled</fullName>
+        <actions>
+            <name>Asset_Auction_Date_Commited_NULL</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <actions>
+            <name>Process_Status_RMKT_NOS_Cancelled</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Notice_of_Sale__c.Notice_of_Sale_Cancel__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>NOS Requested</fullName>
+        <actions>
+            <name>Process_Status_RMKT_NOS_Requested</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Notice_of_Sale__c.Date_Requested__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+    <rules>
+        <fullName>NOS Sale Date Set</fullName>
+        <actions>
+            <name>NOS_Sale_Date</name>
+            <type>FieldUpdate</type>
+        </actions>
+        <active>false</active>
+        <criteriaItems>
+            <field>Notice_of_Sale__c.NOS_Sale_Date__c</field>
+            <operation>notEqual</operation>
+        </criteriaItems>
+        <triggerType>onCreateOrTriggeringUpdate</triggerType>
+    </rules>
+</Workflow>

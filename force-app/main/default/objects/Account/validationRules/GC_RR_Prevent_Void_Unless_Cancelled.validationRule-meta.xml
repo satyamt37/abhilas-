@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>GC_RR_Prevent_Void_Unless_Cancelled</fullName>
+    <active>true</active>
+    <description>Void should be allowed to checked only if the Account Status has the value &quot;Cancelled&quot; or &quot;C&quot;</description>
+    <errorConditionFormula>AND(
+     Void__c = TRUE,
+     NOT(
+        OR(
+            ISPICKVAL(Account_Status__c, &quot;Cancelled&quot;),
+            ISPICKVAL(Account_Status__c, &quot;C&quot;)
+        )
+    )
+)</errorConditionFormula>
+    <errorMessage>You can Void a Cat Credit only when it is Cancelled.</errorMessage>
+</ValidationRule>

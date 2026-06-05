@@ -1,0 +1,40 @@
+<template>
+
+    <div class="slds-p-around_x-large">
+        <lightning-breadcrumbs class="slds-m-bottom_small">
+            <lightning-breadcrumb label="Home"></lightning-breadcrumb>> {labels.GC_CA_CreditApplications}
+        </lightning-breadcrumbs>
+
+        <div class="slds-grid slds-grid_align-spread">
+            <div class="slds-col">
+                <h1 class="slds-text-heading_medium slds-m-top_xx-small">
+                    {labels.GC_CA_CreditApplications}
+                </h1>
+            </div>
+            <div class="slds-col">
+                <lightning-button variant="brand" label="Start a New Application" title="Start a New Application" onclick={startNewApplication}>
+                </lightning-button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="slds-p-around_medium">
+        <div class="slds-grid slds-wrap slds-gutters">
+            <!-- Left Column -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_8-of-12">
+                <!-- Active Application -->
+                <c-gc_oca_active-applications oca={oca} owners={owners} user={user}></c-gc_oca_active-applications>
+                <!-- Submitted Applications -->
+                <c-gc_oca_submitted-applications></c-gc_oca_submitted-applications>
+            </div>
+            <!-- Right Column -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
+                <!-- My Dealer -->
+                <c-gc_oca_my-dealer-card></c-gc_oca_my-dealer-card>
+                <!-- Support -->
+                <c-gc_oca_cat-support-card></c-gc_oca_cat-support-card>
+            </div>
+        </div>
+    </div>
+</template>

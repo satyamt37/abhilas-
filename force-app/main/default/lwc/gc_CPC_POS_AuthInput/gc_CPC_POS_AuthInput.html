@@ -1,0 +1,228 @@
+<!--
+  Change Log:
+  - Date: Author: Story Number - Description of Change
+  - 2024-06-20: Rajesh Meda: 44189 - Added Space in transaction details section for edit and delete buttons alignment purpose when financing offer is hidden,
+                                    - Added disableBtn logic inside of showAuth. So that when Auth button is visible it will be disbaled until details are filled And enabled after details are filled.
+                                    - Added disableBtn logic inside of showSale. So that when Sale button is visible it will be disbaled until details are filled And enabled after details are filled.
+-->
+<template>
+    <template if:true={isSpinner}>
+        <lightning-spinner
+            alternative-text="Loading"
+            class="slds-is-relative"
+            size="medium"
+            style="z-index: 1">
+        </lightning-spinner>
+    </template>
+
+    <template if:false={isSpinner}>
+        <div class={scrollClass} tabindex="0" onclick={collapseAll}>
+            <template for:each={listOfProcessSale} for:item="rec">
+                <div key={rec.id}>
+                    <!--<article class="slds-card slds-var-m-bottom_small" data-id={rec.index} onclick={handleEdit}>-->
+                    <article class="slds-card slds-var-m-bottom_small" data-id={rec.index}>
+                        <div class="slds-card__body slds-card__body_inner">
+                            <div class="slds-grid slds-gutters" data-id={rec.index} onclick={handleEdit}>
+                                <div class="slds-col" data-id={rec.index} onclick={handleEdit}>
+                                    <div class="slds-grid slds-grid_vertical">
+                                        <div class="slds-col field-container" data-id={rec.index} onclick={handleEdit}>
+                                            <span class="requiredAsterisk">*</span>{labels.POS_SpendAmount} ({countryCodeVal}): 
+                                            <template if:true={rec.isReadOnly}>
+                                                <lightning-formatted-number data-id={rec.index} name="SpendAmount2" value={rec.holdSpendAmount} format-style="decimal" minimum-fraction-digits="2" class={rec.nonEditableValue}></lightning-formatted-number>
+                                                <!-- <template if:false={rec.holdSpendAmount}>
+                                                    <br><span class="validationMsg">{labels.POS_SpendAmountErrorMsg}</span>
+                                                </template> -->
+                                            </template>
+                                            <lightning-input class={rec.editableField} type="number" variant="label-hidden" label="" data-id={rec.index} name="SpendAmount" value={rec.SpendAmount} onchange={handleInputChange} step=".01" message-when-value-missing={labels.POS_SpendAmountErrorMsg} required></lightning-input>
+                                        </div>
+                                        <div if:false={posNewTransactionView1Enabled} class="slds-col field-container" data-id={rec.index} onclick={handleEdit}><!--61735-->
+                                            {labels.POS_SpendAmountConv} ({countryCodeConvVal}): 
+                                            <template if:true={rec.isReadOnly}>
+                                                <lightning-formatted-number data-id={rec.index} name="SpendAmountConv" value={rec.holdSpendAmountConv} format-style="decimal" minimum-fraction-digits="2" class={rec.nonEditableValue}></lightning-formatted-number>
+                                            </template>
+                                            <template if:false={rec.isReadOnly}>
+                                            <lightning-input class={rec.editableField} type="number" variant="label-hidden" label="" data-id={rec.index} name="SpendAmountConv" value={rec.SpendAmountConv} onchange={handleInputChange} step=".01"></lightning-input>
+                                            <span>{currencySymbol}</span>
+                                            </template>
+                                        </div>
+                                        <div class="slds-col field-container" data-id={rec.index} onclick={handleEdit}>
+                                            <div if:false={posNewTransactionView1Enabled}>
+                                                {labels.POS_CustomerNumber}: 
+                                                <template if:true={rec.isReadOnly}>
+                                                    <lightning-formatted-text value={rec.holdCustomerNumber} class={rec.nonEditableValue}></lightning-formatted-text>
+                                                </template>
+                                                <lightning-input class={rec.editableField} type="text" variant="label-hidden" label="" data-id={rec.index} name="CustomerNumber" value={rec.CustomerNumber} onchange={handleInputChange} ></lightning-input>
+                                            
+
+                                            </div>
+                                            <div if:true={posNewTransactionView1Enabled} >
+                                                <span class="requiredAsterisk">*</span>{labels.POS_CustomerNumber}: 
+                                                <template if:true={rec.isReadOnly}>
+                                                    <lightning-formatted-text value={rec.holdCustomerNumber} class={rec.nonEditableValue}></lightning-formatted-text>
+                                                </template>
+                                                <lightning-input class={rec.editableField} type="text" variant="label-hidden" label="" data-id={rec.index} name="CustomerNumber" value={rec.CustomerNumber} onchange={handleInputChange}  message-when-value-missing={labels.POS_DealerCustomerNumberErrorMsg} required></lightning-input>
+                                            
+                                            </div>
+                                           </div>
+                                        <div class="slds-col field-container" data-id={rec.index} onclick={handleEdit}>
+                                            {labels.POS_OrderNumber}: 
+                                            <template if:true={rec.isReadOnly}>
+                                                <lightning-formatted-text value={rec.holdWorkOrderNumber} class={rec.nonEditableValue}></lightning-formatted-text>
+                                            </template>
+                                            <lightning-input class={rec.editableField} type="text" variant="label-hidden" label="" data-id={rec.index} name="WorkOrderNumber" value={rec.WorkOrderNumber} onchange={handleInputChange}></lightning-input>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-border_left" data-id={rec.index} onclick={handleEdit}>
+                                    <div class="slds-grid slds-gutters">
+                                        <div class="slds-col" data-id={rec.index} onclick={handleEdit}>
+                                            <div class="slds-grid slds-grid_vertical">
+                                                <div class="slds-col field-container" data-id={rec.index} onclick={handleEdit}>
+                                                    {labels.POS_InvoiceTotalUSD} ({countryCodeVal}): 
+                                                    <template if:true={rec.isReadOnly}>
+                                                        <lightning-formatted-number value={rec.holdInvoiceAmount} format-style="decimal" minimum-fraction-digits="2" class={rec.nonEditableValue}></lightning-formatted-number>
+                                                    </template>
+                                                    <lightning-input class={rec.editableField} type="number" variant="label-hidden" label="" data-id={rec.index} name="InvoiceAmount" value={rec.InvoiceAmount} onchange={handleInputChange} step=".01"></lightning-input>
+                                                </div>
+                                                <div if:false={posNewTransactionView1Enabled} class="slds-col field-container" data-id={rec.index} onclick={handleEdit}><!--61735-->
+                                                    {labels.POS_InvoiceTotalUSD} ({countryCodeConvVal}): 
+                                                    <template if:true={rec.isReadOnly}>
+                                                        <lightning-formatted-number value={rec.holdInvoiceAmountConv} format-style="decimal" minimum-fraction-digits="2" class={rec.nonEditableValue}></lightning-formatted-number>
+                                                    </template>
+                                                    <lightning-input class={rec.editableField} type="number" variant="label-hidden" label="" data-id={rec.index} name="InvoiceAmountConv" value={rec.InvoiceAmountConv} onchange={handleInputChange} step=".01"></lightning-input>
+                                                </div>
+                                                <div class="slds-col field-container" data-id={rec.index} onclick={handleEdit}>
+                                                    <span class="requiredAsterisk">*</span>{labels.POS_InvoiceNumber}: 
+                                                    <template if:true={rec.isReadOnly}>
+                                                        <lightning-formatted-text value={rec.holdInvoiceNumber} class={rec.nonEditableValue}></lightning-formatted-text>
+                                                        <!-- <template if:false={rec.holdInvoiceNumber}>
+                                                            <br><span class="validationMsg">{labels.POS_InvoiceNumberErrorMsg}</span>
+                                                        </template> -->
+                                                    </template>
+                                                    <lightning-input class={rec.editableField} type="text" variant="label-hidden" label="" data-id={rec.index} name="InvoiceNumber" value={rec.InvoiceNumber} onchange={handleInputChange} message-when-value-missing={labels.POS_InvoiceNumberErrorMsg} required></lightning-input>
+                                                </div>
+                                                <div class="slds-col field-container" data-id={rec.index} onclick={handleEdit}>
+                                                    <span class="requiredAsterisk">*</span>{labels.POS_InvoiceType}: 
+                                                    <template if:true={rec.isReadOnly}>
+                                                        <lightning-formatted-text value={rec.holdInvoiceType} class={rec.nonEditableValue}></lightning-formatted-text>
+                                                        <!-- <template if:false={rec.holdInvoiceType}>
+                                                            <br><span class="validationMsg">{labels.POS_InvoiceTypeErrorMsg}</span>
+                                                        </template> -->
+                                                    </template>
+                                                    <lightning-combobox class={rec.editableFieldComb} label="" data-id={rec.index} name="InvoiceType" value={rec.InvoiceType} options={invoiceTypeOptions} onchange={handleInputChange} variant="label-hidden" message-when-value-missing={labels.POS_InvoiceTypeErrorMsg} required></lightning-combobox>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-var-m-left_large slds-var-m-right_large slds-var-p-top_xx-small slds-var-p-bottom_xx-small slds-border_top" data-id={rec.index} onclick={handleEdit}>
+                            <span class="addPromoContainer">
+                                <span class="containerHelpText">
+                                    <template if:true={showFinancingOffer}><!--32625-->
+                                        <template if:false={rec.isOfferSelected}>
+                                            <lightning-button class="addPromo" variant="base" label={labels.POS_AddPromo} title={labels.POS_AddPromo} icon-name="utility:info_alt" data-id={rec.index} onclick={financingOffer} disabled={rec.addFinancingOffer}></lightning-button>
+                                        </template>
+                                        <template if:true={rec.isOfferSelected}>
+                                            <span>
+                                                <lightning-icon class="selectedIcon" icon-name="utility:success" alternative-text="Success!" variant="success" title="success variant xx-small" size="xx-small">
+                                                </lightning-icon> {labels.POS_OfferSelected} {rec.offer}<br>
+                                                <span class="removeOffer" onclick={removeOffer} data-id={rec.index}>{labels.POS_Remove}</span>
+                                            </span>
+                                        </template>
+                                    </template>
+                                    <template if:false={showFinancingOffer}><!--44189 added this for transaction details edit and delete buttons alignment purpose when financing offer is hidden-->
+                                        <div class="addPromo"><br/><br/></div>
+                                    </template>
+                                    <!-- <lightning-icon icon-name="utility:info_alt" alternative-text="Info" size="x-small" title="small size"></lightning-icon> -->
+                                    <!-- <lightning-helptext style="color: red;" icon-name="utility:info_alt" content={labels.POS_AddPromo}></lightning-helptext> -->
+                                    <!-- <lightning-helptext content="This is Add Promo!"></lightning-helptext> -->
+                                </span>
+                                <!-- <span class="addPromo" onclick={handleAddPromo}>{labels.POS_AddPromo}</span> -->
+                            </span>
+                            <span>
+                                <span>
+                                <button class="slds-button slds-button_outline-brand slds-float_right editBtn" data-id={rec.index} onclick={editBtnHandler} disabled={disableDelEditBtn}>{labels.POS_Edit}</button>
+                                <!-- <lightning-button variant="brand-outline" label={labels.POS_Edit} class="editBtn" id={rec.index} onclick={handleEdit}></lightning-button> -->
+                                </span>
+                                <template if:true={rec.showDelete}>
+                                    <span>
+                                    <button class="slds-button slds-button_destructive slds-float_right slds-m-right_x-small editBtn" data-id={rec.index} data-value="delBtn" disabled={disableDelEditBtn} onclick={removeOrder}>{labels.POS_Delete}</button>
+                                    <!-- <lightning-button variant="destructive"  label="Delete" class="editBtn" data-id={rec.index} onclick={removeOrder}></lightning-button> -->
+                                </span>
+                                </template>
+                            </span>
+                        </div>
+                    </article>
+                </div>
+            </template>
+        </div>
+        <div class="slds-var-m-right_small slds-float_right"> 
+            <div if:true={showTrxButton}>
+                <lightning-button class="editBtton" variant="base" label={labels.POS_AddOrder} title={labels.POS_AddOrder} icon-name="utility:add" onclick={addNewOrder}></lightning-button> 
+            </div>
+            <div if:false={showTrxButton}>
+                <!-- <lightning-button class="slds-p-right_small" variant="destructive" label="delete all rows" title="delete all rows" icon-name="utility:recycle_bin_full" onclick={removeAllRows}></lightning-button> -->
+                <lightning-button class="editBtton" variant="base" label={labels.POS_AddOrder} title={labels.POS_AddOrder} icon-name="utility:add" onclick={addNewOrder} disabled="disabled"></lightning-button> 
+            </div>
+        </div><br><br><br> 
+        <footer class="slds-float_right" style="padding: 0.50rem 0.5rem;"> 
+
+            <template if:true={showAuth}><!--32625-->
+                <template if:true={disableBtn}><!-- 44189 added disableBtn logic inside of showAuth. So that when button is visible it will be disbaled until details are filled-->
+                    <lightning-button class="slds-var-m-right_xx-small" variant="neutral" label={labels.POS_Auth} title={labels.POS_Auth} onclick={processAuth} disabled="disabled"></lightning-button>
+                </template><!-- 44189 added disableBtn logic inside of showAuth. So that when button is visible it will be disbaled until details are filled-->
+                <template if:false={disableBtn}><!-- 44189 added disableBtn logic inside of showAuth. So that when button is visible it will be enabled after details are filled-->
+                    <lightning-button class="slds-var-m-right_xx-small" variant="neutral" label={labels.POS_Auth} title={labels.POS_Auth} onclick={processAuth}></lightning-button>
+                </template><!-- 44189 added disableBtn logic inside of showAuth. So that when button is visible it will be enabled after details are filled-->
+             
+            </template>
+             
+            <template if:true={showSale}><!--32625-->
+                <template if:true={disableBtn}><!-- 44189 added disableBtn logic inside of showSale. So that when button is visible it will be disbaled until details are filled-->
+                    <lightning-button variant="brand" label={labels.POS_Sale} title={labels.POS_Sale} onclick={processSale} disabled="disabled"></lightning-button>
+                </template><!-- 44189 added disableBtn logic inside of showSale. So that when button is visible it will be disbaled until details are filled-->
+                <template if:false={disableBtn}><!-- 44189 added disableBtn logic inside of showSale. So that when button is visible it will be enabled after details are filled-->
+                    <lightning-button variant="brand" label={labels.POS_Sale} title={labels.POS_Sale} onclick={processSale}></lightning-button>
+                </template><!-- 44189 added disableBtn logic inside of showSale. So that when button is visible it will be enabled after details are filled-->
+             
+            </template>
+           <!--<template if:true={disableBtn}>
+                <lightning-button class="slds-var-m-right_xx-small" variant="neutral" label={labels.POS_Auth} title={labels.POS_Auth} onclick={processAuth} disabled="disabled"></lightning-button> 
+            </template>
+            <template if:true={disableBtn}>
+                <lightning-button variant="brand" label={labels.POS_Sale} title={labels.POS_Sale} onclick={processSale} disabled="disabled"></lightning-button> 
+            </template>
+            <template if:false={disableBtn}>
+                <lightning-button class="slds-var-m-right_xx-small" variant="neutral" label={labels.POS_Auth} title={labels.POS_Auth} onclick={processAuth} ></lightning-button> 
+            </template>
+            <template if:false={disableBtn}>
+                <lightning-button variant="brand" label={labels.POS_Sale} title={labels.POS_Sale} onclick={processSale}></lightning-button> 
+            </template>-->
+        </footer>
+    </template>
+    <!-- START: Added under 33641 -->
+      <!-- START: Added under 44843 -->
+    <template if:true={isAddOffer}>
+        <c-gc-_-c-p-c-_-p-o-s-_-add-financing-offer-modal 
+        onfinancingoffermodal={handleFinancingOffer} 
+        onselectedfinancingoffermodal={handleSetOffers}
+        txnamount ={spentamount}
+        invoicetypeval={invoicetyp}
+        selecteddealer ={defaultDealer}
+        ></c-gc-_-c-p-c-_-p-o-s-_-add-financing-offer-modal>
+     </template>
+      <!-- END: Added under 44843 -->
+    <!-- END: Added under 33641 -->
+     <!--31809-->
+     <template if:true={processModal}>
+        <c-gc-_-p-o-s-_-process-transaction-modal
+        modalop={mpn}
+        all-success={allSuccess}
+        modalvalueid={trxdetailid}
+        transactions-ids={transactionsIds}
+        oncancelevent={cancelevent}
+        onemailstatus={handeEmailStatus}></c-gc-_-p-o-s-_-process-transaction-modal>
+        </template>
+</template>

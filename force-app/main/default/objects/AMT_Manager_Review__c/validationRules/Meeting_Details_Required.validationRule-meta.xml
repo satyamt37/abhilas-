@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Meeting_Details_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL( Caterpillar_Dealer_Collaboration__c,&apos;Yes&apos;), OR(ISBLANK( Meeting_Date__c ),(AND(ISBLANK( Caterpillar_Contact__c),ISBLANK( Dealer_Contact__c)))))</errorConditionFormula>
+    <errorMessage>At Least Contact and Meeting Date Required</errorMessage>
+</ValidationRule>

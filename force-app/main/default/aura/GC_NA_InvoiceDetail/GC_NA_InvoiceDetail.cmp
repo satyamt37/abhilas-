@@ -1,0 +1,98 @@
+<aura:component controller="GC_NA_InvoiceDetailController"
+                implements="forceCommunity:availableForAllPageTypes,force:hasRecordId"
+                access="global">
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}"
+                  afterScriptsLoaded="{!c.afterScriptsLoaded}"/>
+
+    <aura:attribute name="contract"
+                    type="Object"/>
+    <aura:attribute name="columns"
+                    type="List"/>
+    <aura:attribute name="defaultSortColumn"
+                    type="String"
+                    default="dueDate"/>
+    <aura:attribute name="defaultSortDirection"
+                    type="String"
+                    default="desc"/>
+    <aura:attribute name="currencyCode"
+                    type="String"/>
+    <aura:attribute name="invoiceItems"
+                    type="List"
+                    default="[]"/>
+    <aura:attribute name="unfilteredItems"
+                    type="List"
+                    default="[]"/>
+    <aura:attribute name="startDateValue"
+                    type="String"/>
+    <aura:attribute name="endDateValue"
+                    type="String"/>
+    <aura:attribute name="tableIsLoading"
+                    type="Boolean"
+                    default="false"/>
+    <aura:attribute name="pdfUrl"
+                    type="String"/>
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <aura:handler name="rowAction"
+                  event="c:GC_CC_DataTable_RowEvent"
+                  action="{!c.handleRowAction}"/>
+
+    <aura:handler name="UpdateData" event="c:GC_CC_DataTable_Events" action="{!c.filterData}" />
+    <aura:handler name="startDate" event="c:GC_DateFilterApplied" action="{!c.setStartDate}" />
+    <aura:handler name="endDate" event="c:GC_DateFilterApplied" action="{!c.setEndDate}" />
+
+
+    <div>
+        <c:GC_PageHeader title="{!$Label.c.Invoice_Details}"
+                         buttonTitle="{!$Label.c.GP_View_All}"
+                         buttonLink="/gc-contracts"/>
+
+        <h3 class="title">
+            <ui:outputText class="strong"
+                           value="{!$Label.c.GP_Contract}"/>
+            &nbsp;-&nbsp;
+            <ui:outputText class="strong"
+                           value="{!v.contract.Name}"/>
+        </h3>
+        <h4 class="company">
+            <ui:outputText value="{!$Label.c.GP_Account_Name}"/>
+            &nbsp;-&nbsp;
+            <ui:outputText value="{!v.contract.Account__r.Name}"/>
+        </h4>
+
+        <div class="slds-grid">
+            <div class="slds-col">
+
+                <c:GC_CC_DateFilter FilterEndDate="{!v.endDateValue}" FilterStartDate="{!v.startDateValue}" />
+
+                <lightning:layout class="slds-p-top--large">
+                    <lightning:layoutItem size="12"
+                                          class="slds-text-align--right">
+                        <img class="pdfIcon"
+                             src="{!$Resource.RD_PDFicon}"/>
+                        <a onclick="{!c.openPDFLink}">{!$Label.c.Print_View}</a>
+                    </lightning:layoutItem>
+                </lightning:layout>
+
+                <lightning:layout>
+                    <lightning:layoutItem size="12">
+                        <c:GC_CC_DataTableClientSide aura:id="invoiceTable"
+                                                     tableIdentifier="invoiceTable"
+                                                     keyField="openItemID"
+                                                     ShowSearch="true"
+                                                     ShowPagination="true"
+                                                     ShowTitle="true"
+                                                     Title="{!$Label.c.Invoice_Details}"
+                                                     IsLoading="{!v.tableIsLoading}"
+                                                     pagesize="10"
+                                                     Columns="{!v.columns}"
+                                                     Data="{!v.invoiceItems}"
+                                                     sortedBy="{!v.defaultSortColumn}"
+                                                     sortedDirection="{!v.defaultSortDirection}"/>
+                    </lightning:layoutItem>
+                </lightning:layout>
+            </div>
+        </div>
+    </div>
+</aura:component>

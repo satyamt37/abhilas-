@@ -1,0 +1,32 @@
+<aura:component description="MQA_EditAddressModal" controller="TA_MQA_QuotesController">
+    <aura:attribute name="accountRecord" type="Account" default="{ 'sobjectType' : 'Account' }"/>
+    <aura:attribute name="accountId" type="String"/>
+    <aura:attribute name="Show_State" type="Boolean" default="true"/>
+    <aura:attribute name="showModal" type="Boolean" default="false" />
+    <aura:attribute name="opportunityId" type="String" required="true"/>
+
+    <aura:attribute name="serverAction" type="Boolean" default="false" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    
+    <aura:method name="reInit" action="{!c.clearModal}" access="PUBLIC"/> 
+
+    <aura:registerEvent name="addressModalClose" type="c:MQA_AddressModal_CloseEvent"/>
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+
+    <c:MQA_ModalWrapper modalTitle="{!$Label.c.MQA_AddressRequiredTitle}" showModal="{!v.showModal}" actionTitle="{!$Label.c.GC_OCA_Button_Label_Save}" cancelAction="{!c.clearModal}" isCancelAction="true" doAction="{!c.updateAccount}">
+        <div class="row">
+            <div class="row">
+                <div aura:id="cmpBody">
+                    <c:MQA_AddressEditForm  Show_State= "{!v.Show_State}" aura:id="AddressEditFormId" mode="edit" acc="{!v.accountRecord}" accountId="{!v.accountId}" />
+                </div> 
+            </div>
+        </div>
+    </c:MQA_ModalWrapper>
+
+    <aura:if isTrue="{!v.serverAction}">
+        <lightning:spinner alternativeText="{!$Label.c.Loading}" size="large"/>
+    </aura:if>
+
+</aura:component>

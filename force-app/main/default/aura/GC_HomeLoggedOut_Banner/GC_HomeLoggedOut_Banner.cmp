@@ -1,0 +1,58 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    7/13/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 7/13/18     dbacher          US327
+ -->
+<aura:component description="GC_Home_LoggedOut"  implements="forceCommunity:availableForAllPageTypes" access="global">
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+
+	<!-- image banner attributes -->
+	<aura:attribute name="bannerImageUrl" type="String" description="Banner Background Image URL"/>
+	<aura:attribute name="bannerBackgroundColor" type="String" description="Banner Background Color" default="#000"/>
+	<aura:attribute name="aspectRatioPercentage" type="Integer" description="Banner Aspect Ratio" default="42.85"/>
+	<aura:attribute name="aspectRatioOptions" type="String"
+	                description="Slide Aspect Ratio Options (square, medium-rectangle, large-rectangle, wide-rectangle, vertical-rectangle, custom)"
+	                default="medium-rectangle"/>
+	<aura:attribute name="customAspectRatio" type="String" description="Custom Slide Aspect Ratio (e.g. 1:1, 12:9)"/>
+	<aura:attribute name="title" type="String" description="Banner Title"/>
+	<aura:attribute name="titleSize" type="String" description="Banner Title Size" default="large"/>
+	<aura:attribute name="titleColor" type="String" description="Banner Title Color" default="#fff"/>
+	<aura:attribute name="titleShadowColor" type="String" description="Banner Title Shadow Color" default="rgba(0,0,0,0.6)"/>
+	<aura:attribute name="description" type="String" description="Banner Description"/>
+	<aura:attribute name="descriptionColor" type="String" description="Banner Description Color" default="#fff"/>
+	<aura:attribute name="descriptionShadowColor" type="String" description="Banner Description Shadow Color" default="rgba(0,0,0,0.6)"/>
+	<aura:attribute name="textPosition" type="String" description="overlay or card" default="overlay"/>
+	<aura:attribute name="textAlign" type="String" description="Text Align" default="center"/>
+	<aura:attribute name="textOverlayBackground" type="String" description="Text Overlay Background"
+	                default="rgba(0,0,0,0)"/>
+
+	<aura:attribute name="registerURL" type="String" default="/gc-selfregistration" access="private"/>
+	<aura:attribute name="loginURL" type="String" default="" access="private"/>
+
+	<c:GC_CC_ImageBanner bannerImageUrl="{!v.bannerImageUrl}" bannerBackgroundColor="{!v.bannerBackgroundColor}"
+	                     aspectRatioPercentage="{!v.aspectRatioPercentage}" aspectRatioOptions="{!v.aspectRatioOptions}" customAspectRatio="{!v.customAspectRatio}"
+	                     title="{!v.title}" titleSize="{!v.titleSize}" titleColor="{!v.titleColor}" titleShadowColor="{!v.titleShadowColor}"
+	                     description="{!v.description}" descriptionColor="{!v.descriptionColor}" descriptionShadowColor="{!v.descriptionShadowColor}"
+	                     textPosition="{!v.textPosition}" textAlign="{!v.textAlign}" textOverlayBackground="{!v.textOverlayBackground}">
+		<div class="slds-grid slds-wrap">
+			<div class="slds-col homeCol">
+				<div class="slds-p-vertical--x-small slds-p-horizontal--x-small">
+					<lightning:button label="{!$Label.c.GC_SignUpNow}" variant="brand" class="homeBtn large" onclick="{!c.navigate}" value="{!v.registerURL}"/>
+				</div>
+			</div>
+			<div class="slds-col homeCol">
+				<div class="slds-p-vertical--x-small slds-p-horizontal--x-small">
+					<a role="button" class="slds-button slds-button_outline-brand homeBtn large" onclick="{!c.navigateToLogin}">{!$Label.c.GC_LogInNow}</a>
+				</div>
+			</div>
+		</div>
+	</c:GC_CC_ImageBanner>
+</aura:component>

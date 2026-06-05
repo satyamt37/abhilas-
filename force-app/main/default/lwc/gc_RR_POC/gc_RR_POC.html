@@ -1,0 +1,30 @@
+<!--
+ - @author  CAT FI Perficient
+ - @date    15 NOV 2022
+ - @group 
+ -
+ - @description
+ - This Component is used for New Credit Application  
+ - @log
+ - =======================================================================================
+ - Date            Developer                               Description       
+ - =======================================================================================
+ - 15 NOV 2022     CAT FI Perficient(Niraj Baghele)          Initial Creation 
+ -->
+ <template>
+    <div class="slds-grid slds-gutters">
+        <div class="slds-col slds-size_1-of-3">
+            <c-gc_-r-r_-progress_-stepper onstepvaluechange={handleStepValueChange}></c-gc_-r-r_-progress_-stepper>
+        </div>
+        <div class="slds-col slds-size_2-of-3 slds-border_left">
+            <template if:true={step_1}><h1>This is step {step} !</h1></template>
+            <template if:true={step_2}><h1>This is step {step} !</h1></template>
+            <template if:true={step_3}><h1>This is step {step} !</h1></template>
+            <template if:true={step_4}><h1>This is step {step} !</h1></template>
+            <template if:true={step_5}><h1>This is step {step} !</h1></template>
+            <!-- <h1>This is step {step} !</h1> -->
+            <lightning-button variant="brand" label="Back" title="Back" onclick={handleBack} class="slds-m-left_x-small"></lightning-button>
+            <lightning-button variant="brand" label="Next" title="Next" onclick={handleNext} class="slds-m-left_x-small"></lightning-button>
+        </div>
+    </div>
+</template>

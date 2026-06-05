@@ -1,0 +1,158 @@
+<apex:page standardController="Account"  extensions="PN_Controller" id="thePage" showHeader="false" applyHtmlTag="false">
+   
+   <style>
+   .sfdc_richtext{
+       width:235px !important;
+       word-wrap: break-word !important;
+   }
+   </style>
+   
+   
+   <apex:includeScript value="/soap/ajax/26.0/connection.js"/>
+
+   <apex:includeScript value="/support/console/29.0/integration.js"/>
+
+    <head>
+           <apex:includescript value="//code.jquery.com/jquery-1.11.1.min.js" / >
+            <apex:includeScript value="{!URLFOR($Resource.tablesorter, 'jquery.tablesorter.min.js')}"/>
+
+           
+           
+            <script type="text/javascript">
+        $j = jQuery.noConflict();    
+        $j(document).ready(function () {
+        $j("[id$=theTable]").tablesorter();
+        });   
+        
+
+        ﻿
+         
+    </script>
+            
+        <script>
+        
+        function testFunc(id) {
+            
+            alert("Are you sure you want to delete this record "+id);
+            runQueryAF(id);
+            return false;
+        }
+        
+        function refreshpage(){
+            alert ('Refersh the Page');
+        }
+        
+        
+        function openNewPage(accName,accId){        
+
+            var url = '/apex/PublicNotePage?CF00NF000000CTZp4=' + accName + '&&CF00NF000000CTZp4_lkid=' + accId + '&scontrolCaching=1&retURL=%2F' + accId + '&sfdc.override=1';   
+            
+            if (sforce.console.isInConsole()) {
+                sforce.console.getEnclosingTabId(function(enclosingResult){
+                    sforce.console.getEnclosingPrimaryTabId(function(primaryResult){
+                        sforce.console.openSubtab(primaryResult.id, url, true, 'New Public Note','','');
+                    });
+                });
+            } 
+            
+            else{
+                window.top.location.href = url;
+            }    
+        }
+                
+        
+        </script>
+        
+    </head>
+    
+    <div>
+        <apex:actionStatus style="background-color:red;" startText="Deleting PN... Please wait..." id="PNDelStatus" ></apex:actionStatus>
+        <apex:outputPanel id="whoelPagePanel">
+            <apex:form >
+                
+                <apex:actionFunction action="{!deleteRec}" name="runQueryAF" status="PNDelStatus" reRender="whoelPagePanel" oncomplete="refreshpage();">
+                    <apex:param name="page_num" value=""
+                                assignTo="{!toDeleteId}" />
+                </apex:actionFunction>
+                
+                <apex:pageBlock >
+                    <!-- <apex:outputLink value="/apex/PublicNotePage?CF00NF000000CTZp4={!accnt.Name}&&CF00NF000000CTZp4_lkid={!accid}&scontrolCaching=1&retURL=%2F{!accid}&sfdc.override=1" target="_Parent" style="margin-left:400px;text-decoration:none;font-size:100%" styleClass="btn">
+               
+                        New Public Note
+                    </apex:outputLink>-->
+                    
+                    
+                    <apex:commandLink onclick="openNewPage('{!accnt.Name}','{!accid}');" style="margin-left:400px;text-decoration:none;font-size:100%" styleClass="btn" rerender="theTable"> New Public Note </apex:commandLink>
+                    
+                    <br/><br/>
+<!--                    <a  style="color:#005C99; margin-left:1000px; font-size:90%" href="https://help.salesforce.com/htviewhelpdoc?id=co_relatedlist.htm&siteLang=en_US" target="_Parent"> Public Notes Help </a>
+                    <br/>
+    -->                
+                    <apex:pageBlockTable border="10px" value="{!pnss}" var="i" id="theTable" rowClasses="odd,even" styleClass="tableClass">
+                        
+                        
+                       <apex:column headerValue="Action" width="70" rendered="{!rendered}">
+                            <a  style="color:#005C99; text-decoration: none;" href="/{!i.id}/e?retURL=%2F{!accid}" target="_Parent"> Edit | </a>
+                            <apex:commandLink style="color:#005C99; text-decoration: none;"  action="{!deleteRec}" onclick="return testFunc('{!i.id}');" > Del 
+                            </apex:commandLink>
+                        </apex:column>
+                        
+                        
+                        <apex:column headerValue="Public Note Number" >
+                            <apex:outputLink value="/{!i.id}" target="_Parent">{!i.Name}</apex:outputLink>
+                        </apex:column>
+                        
+                        <apex:column headerValue="Created Date " >
+                            <apex:outputField value="{!i.Created_Date__c}" title="{!i.Created_Date__c}"/>
+                        </apex:column>
+                        
+                        <apex:column headerValue="Created By Name" >
+                            <apex:outputField value="{!i.Created_By_Name__c}"/>
+                        </apex:column>
+                        
+                        <apex:column headerValue="Note Type" >
+                            <apex:outputField value="{!i.Note_Type__c}"/>
+                        </apex:column>
+                        
+                        <apex:column headerValue="Subject" >
+                            <apex:outputField value="{!i.Subject__c}"/>
+                        </apex:column>
+                        
+                        <apex:column headerValue="Comments" >
+                            <apex:outputField value="{!i.Comments__c}"/>
+                        </apex:column>
+                        
+                        <apex:column headerValue="Opportunity" >
+                            <apex:outputLink value="/{!i.Opportunity__c}" target="_Parent" >{!i.Opportunity__r.Name}</apex:outputLink>
+                        </apex:column>
+                        
+                        <apex:column headerValue="Case" >
+                            <!--<apex:outputField value="{!i.Case__c}"/>-->
+                            <apex:outputLink value="/{!i.Case__c}" target="_Parent">{!i.Case__r.CaseNumber}</apex:outputLink>
+                        </apex:column>
+                        
+                        <apex:column headerValue="Contract" >
+                            <apex:outputLink value="/{!i.Contract__c}" target="_Parent" >{!i.Contract__r.Name}</apex:outputLink>
+                        </apex:column>
+                        
+                        <apex:column headerValue="Asset" >
+                            <apex:outputLink value="/{!i.FPD_Asset__c}" target="_Parent" >{!i.FPD_Asset__r.Name} </apex:outputLink>
+                        </apex:column>
+                        
+                    </apex:pageBlockTable>
+                    <br/>
+                    <!-- <apex:outputLink rendered="{!MoreAvailable}" value="/apex/Account_PN1?id={!accid}" target="_Parent" style="margin-left:10px;;font-size:100%"> 
+                        Show  more 
+                        
+                    </apex:outputLink>
+                    |
+                    <apex:outputLink rendered="{!MoreAvailable}" value="/apex/Account_PN1?id={!accid}" target="_Parent" style="margin-left:10px;font-size:100%"> 
+                        Show all 
+                    </apex:outputLink>   -->
+                    
+                </apex:pageBlock>
+            </apex:form> 
+        </apex:outputPanel>
+    </div>
+    
+</apex:page>

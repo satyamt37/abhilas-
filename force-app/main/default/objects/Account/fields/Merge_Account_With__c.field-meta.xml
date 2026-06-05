@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Merge_Account_With__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Search for Prospect to merge by clicking magnifying glass</description>
+    <inlineHelpText>Search for Prospect to merge by clicking magnifying glass</inlineHelpText>
+    <label>Choose Prospect to Merge</label>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>(1 OR 3) AND 2</booleanFilter>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Prospect Account Type, Cat Credit Account Type</value>
+        </filterItems>
+        <filterItems>
+            <field>$Source.Id</field>
+            <operation>notEqual</operation>
+            <valueField>Account.Id</valueField>
+        </filterItems>
+        <filterItems>
+            <field>Account.RecordTypeId</field>
+            <operation>equals</operation>
+            <value>Aftermarket Prospect Account Type</value>
+        </filterItems>
+        <infoMessage>Select Prospect Account to merge.</infoMessage>
+        <isOptional>true</isOptional>
+    </lookupFilter>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Accounts (Merge Account With)</relationshipLabel>
+    <relationshipName>Accounts1</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>false</trackHistory>
+    <type>Lookup</type>
+</CustomField>

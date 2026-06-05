@@ -1,0 +1,45 @@
+<aura:component>
+	<aura:attribute name="userCanEditForm" type="Boolean" default="false"/>
+	<aura:attribute name="ocaRegistration" type="Online_Credit_Application__c" default="{ 'sobjectType': 'Online_Credit_Application__c'}" />
+	<aura:attribute name="ocaOwnerName" type="String"/>
+
+	<aura:registerEvent name="nextSection" type="c:GC_CC_Progress_Stepper_Events"/>
+
+	<h2 class="slds-text-heading_medium">
+		{!$Label.c.GC_OCA_Additional_Owner_Inro_Title}
+	</h2>
+	<p class="sub-summary">
+		{!$Label.c.GC_OCA_Additional_Owner_Inro_Paragraph_1}
+	</p>
+
+	<div class="slds-grid slds-wrap sub-section">
+		<div class="slds-col slds-size_1-of-2 slds-text-align_left">
+			<span class="output-label">{!$Label.c.GC_OCA_Additional_Owner_Inro_Credit_For}</span><br/>
+			<span class="output-value">{!v.ocaRegistration.Account__r.Name}</span>
+		</div>
+		<div class="slds-col slds-size_1-of-2 slds-text-align_left">
+			<span class="output-label">{!$Label.c.GC_OCA_Additional_Owner_Inro_Submitted_By}</span><br/>
+			<span class="output-value">{!v.ocaOwnerName}</span>
+		</div>
+	</div>
+
+	<p class="slds-m-bottom_medium slds-text-heading_small slds-m-top_medium">
+		<strong>{!$Label.c.GC_OCA_Additional_Owner_Inro_Paragraph_2}</strong>
+	</p>
+	<div>
+		<div class="slds-m-bottom_medium">
+			<span class="instruction-list-number">1.    </span>
+			<span class="instruction-list-text">{!$Label.c.GC_OCA_Additional_Owner_Inro_Instruction_1}</span>
+		</div>
+		<div>
+			<span class="instruction-list-number">2.    </span>
+			<span class="instruction-list-text">{!$Label.c.GC_OCA_Additional_Owner_Inro_Instruction_2}</span>
+		</div>
+	</div>
+
+	<hr/>
+
+	<div class="slds-text-align_right">
+		<lightning:button label="{!$Label.c.GC_OCA_Button_Label_Next}" onclick="{!c.nextSection}" variant="brand" class="slds-m-top_medium large" disabled="{!!v.userCanEditForm}"/>
+	</div>
+</aura:component>

@@ -1,0 +1,39 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    1/24/19
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 1/24/19     dbacher          
+ -->
+<aura:component description="MQA_Home" controller="TA_MQA_QuotesController" implements="forceCommunity:availableForAllPageTypes">
+	<ltng:require styles="{!$Resource.GP_CSS}" />
+
+	<aura:attribute name="IsLoading" type="Boolean" default="false" />
+	<aura:attribute name="tableData" type="List" default="[]"/>
+	<aura:attribute name="Columns" type="List"/> 
+
+	<aura:handler name="init" value="{!this}" action="{!c.init}" />
+	<aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}" />
+
+	<lightning:notificationsLibrary aura:id="notifLib"/>
+
+	<c:GC_CC_DataTableClientSide aura:id="quotesTable"
+	                             ShowSearch="false"
+	                             ShowPagination="false"
+	                             ShowTitle="true"
+	                             Title="{!$Label.c.MQA_RecentQuotes}"
+	                             pagesize="5"
+	                             IsLoading="{!v.IsLoading}"
+	                             Columns="{!v.Columns}"
+	                             Data="{!v.tableData}"
+	                             sortedBy="lastActivityDate"
+	                             sortedDirection="ASC"
+	                             ViewAllLink="/mqa-quotes"/>
+
+</aura:component>

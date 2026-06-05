@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Hold_Email_Address_Required</fullName>
+    <active>true</active>
+    <description>Dealer Hold Email Address Required for &apos;Send S.old Notification&apos;</description>
+    <errorConditionFormula>Send_Sold_Email__c == TRUE &amp;&amp;  ( ISNULL(Submitted_By_Email__c) || ISBLANK(Submitted_By_Email__c) )</errorConditionFormula>
+    <errorDisplayField>Submitted_By_Email__c</errorDisplayField>
+    <errorMessage>Email Address is mandatory while checking flag ‘Send Sold Email’.</errorMessage>
+</ValidationRule>

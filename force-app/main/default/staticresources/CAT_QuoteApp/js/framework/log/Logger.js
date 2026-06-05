@@ -1,0 +1,1 @@
+define(["underscore","jquery"],function(a,b){var c={};return c.debug=c.info=c.warn=c.error=function(){console},c});

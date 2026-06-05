@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amount_Due_is_Required</fullName>
+    <active>true</active>
+    <description>US 69557</description>
+    <errorConditionFormula>ISNULL(Amount_Due__c) &amp;&amp; (ISPICKVAL(Type,&apos;Waive Fees/Charges&apos;) || ISPICKVAL(Type,&apos;Waive Finance Charges&apos;))</errorConditionFormula>
+    <errorMessage>Amount Due is Mandatory for the selected Case Type</errorMessage>
+</ValidationRule>

@@ -1,0 +1,99 @@
+<aura:component description="GC_VAT_Schedule" controller="GC_VAT_ScheduleController" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+    <ltng:require scripts="{!$Resource.downloadjs}"/>
+    <aura:attribute name="contractSimpleRecord" type="Object" />
+    <aura:attribute name="serverAction" type="Boolean" default="false"/>
+    <aura:attribute name="contractId" type="string" />
+    <aura:attribute name="isException" type="Boolean" default="false" />
+    <aura:attribute name="selectedYear" type="String" access="private"/>
+    <aura:attribute name="showYear" type="Boolean" default="false"/>
+    <aura:attribute name="redirectURL" type="string" />
+    <!--<aura:attribute name="VAT_SheduleMessage" type="String" access="private"/>-->
+    <aura:attribute name="countryUKIE" type="Boolean" default="false"/>
+    <aura:attribute name="countryFR" type="Boolean" default="false"/>
+    
+    <aura:attribute name="yearOptions" type="List" access="private"/>
+    <aura:attribute name="year" type="String" default="" access="public"/>
+    <!--  isMobile attribute is used to change the parameters on the getInvoices table and fix mobile PDF rendering issues -->
+    <aura:attribute name="isMobile" type="Boolean" default="false"/>
+    <aura:if isTrue="{!v.serverAction}">
+        <lightning:spinner alternativeText="{!$Label.c.Loading}" size="x-large"/>
+    </aura:if>
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <div>
+        <c:GC_PageHeader title="{! $Label.c.GC_VAT_Schedule }" buttonTitle="{! $Label.c.GP_View_All }" buttonLink="/gc-contracts" />
+        
+        <br/>
+        <h3 class="title"><ui:outputText class="strong" value="{!$Label.c.GP_Contract}" /> - <ui:outputText class="strong" value="{!v.contractSimpleRecord.Name}" /></h3>
+        <h4 class="company"><ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GP_Account_Name}" /> - <ui:outputText value="{!v.contractSimpleRecord.Account__r.Name}" /></h4>
+        <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+            
+            <!--<aura:if isTrue="{!v.showYear}">
+                <p><strong>{!$Label.c.SelectYear} </strong></p>
+                <div class="slds-p-bottom_small"><p> {!$Label.c.GC_VATSchedule_YearDescription}</p> </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2">
+                          <c:GC_YearMonthPicker startYear="{!v.startYear}" endYear="{!v.endYear}"/> 
+                        <lightning:combobox label="{! $Label.c.Year}"
+                                            aura:id="requiredInput"
+                                            required="true"
+                                            value="{!v.year}"
+                                            placeholder="{!$Label.c.GP_None}" options="{! v.yearOptions }"
+                                            onchange="{! c.handleChange }"/>
+                        
+                    </div>
+                </aura:if>
+                <div class="slds-p-bottom_small">
+                    {!v.VAT_SheduleMessage}
+                </div>-->  
+            <aura:if isTrue="{!v.countryUKIE}">
+                <div class="slds-p-bottom_small">
+                    <p><ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GC_VAT_ScheduleMessageUKIE}" />
+                    </p>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!v.countryFR}">
+                <div class="slds-p-bottom_small">
+                    <p><ui:outputText class="slds-m-bottom_medium" value="{!$Label.c.GC_VAT_ScheduleMessageFR}" />
+                    </p>
+                </div>
+            </aura:if>
+            <aura:if isTrue="{!$Browser.formFactor == 'DESKTOP'}">
+                <div class="slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-2 slds-m-vertical_small">
+                    <lightning:button aura:id="submitRequest" variant="brand"
+                                      label="{!$Label.c.GC_VAT_GetSchedule}" title="{!$Label.c.GC_VAT_GetSchedule}"
+                                      onclick="{!c.submitRequest}" class="slds-m-right_large"/>
+                </div>
+                <aura:set attribute="else">
+                    <aura:if isTrue="{!v.isException}">
+                        <div class="slds-box">
+                            <a href="{!v.redirectURL}" target="_self">
+                                <img src="{!$Resource.RD_PDFicon}" style="height:25px"/>
+                            </a>&nbsp;
+                            <a href="{!v.redirectURL}" target="_self">
+                                <span>{!$Label.c.GC_VAT_GetSchedule}</span>
+                            </a>
+                        </div><br></br>
+                        <aura:set attribute="else">
+                            <div class="slds-grid slds-gutters slds-wrap">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-1">
+                                    <div class="slds-box">
+                                        <a href="{!v.redirectURL}" target="_blank">
+                                            <img src="{!$Resource.RD_PDFicon}" style="height:25px"/>
+                                        </a>&nbsp;
+
+                                         <lightning:button aura:id="submitRequest" variant="brand"
+                                            label="{!$Label.c.GC_VAT_GetSchedule}" title="{!$Label.c.GC_VAT_GetSchedule}"
+                                            onclick="{!c.submitRequest}" class="slds-m-right_large"/>
+                                    </div><br></br>
+                                </div>
+                            </div>
+                        </aura:set>
+                    </aura:if>
+                </aura:set>
+            </aura:if>
+            
+            {!$Label.c.GP_VAT_SCHEDULE_DESCRIPTION}
+        </div>
+    </div>
+</aura:component>

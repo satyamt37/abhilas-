@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Internal_Cash_Applied_Turn_Time__c</fullName>
+    <externalId>false</externalId>
+    <formula>(5 * ( FLOOR( ( Cash_Applied_Date__c  - DATE( 1900, 1, 8) ) / 7 ) ) + MIN( 5, MOD(    
+Cash_Applied_Date__c  - DATE( 1900, 1, 8), 7 ) ) )
+-
+(5 * ( FLOOR( ( Receipt_Date__c  - DATE( 1900, 1, 8) ) / 7 ) ) + MIN( 5, MOD(
+Receipt_Date__c  - DATE( 1900, 1, 8), 7 ) ) )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Does not include weekends</inlineHelpText>
+    <label>Internal Cash Applied Turn Time</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

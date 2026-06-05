@@ -1,0 +1,19 @@
+<template>
+  <article class="slds-card">
+    <div class="slds-card__header slds-grid" style="padding-top: 10px;">
+      <header class="slds-media slds-media_center slds-has-flexi-truncate"> {labels.menu_header} </header>
+    </div>
+    <template for:each={labelsToShow} for:item="label" for:index="prgIndex">
+      <ul key={label.label}>
+        <li class="slds-vertical-tabs__nav-item" data-id={prgIndex} onclick={redirectToAnotherPage}>
+          <template if:true={label.selected}>
+            <span class="spanSelected slds-nav-vertical__action" aria-current="true"> {label.label} </span>
+          </template>
+          <template if:false={label.selected}>
+            <span class="slds-nav-vertical__action" aria-current="true" style="text-transform: lowercase;"> {label.label} </span>
+          </template>
+        </li>
+      </ul>
+    </template>
+  </article>    
+</template>

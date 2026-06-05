@@ -1,0 +1,49 @@
+<aura:component access="global">
+	<aura:attribute name="FilterStartDate" type="Date"/>
+	<aura:attribute name="FilterEndDate" type="Date"/>
+    
+	<aura:registerEvent name="dateFilterResetEvent" type="c:GC_DateFilterReset"/>
+	<aura:registerEvent name="startDate" type="c:GC_DateFilterApplied"/>
+	<aura:registerEvent name="endDate" type="c:GC_DateFilterApplied"/>
+	<aura:registerEvent name="UpdateData" type="c:GC_CC_DataTable_Events"/>
+
+	<div class="slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small">
+        <lightning:layout multipleRows="true">
+			<lightning:layoutItem class="slds-p-right_large" size="12">
+			<div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+	            <p>{!$Label.c.GP_Please_choose_a_date_range_for_date_filtering}:</p>
+	        </div>
+			</lightning:layoutItem>
+
+            <lightning:layoutItem class="slds-p-right_large" size="6" smallDeviceSize="12" mediumDeviceSize="6" largeDeviceSize="6">
+                <lightning:input type="date" 
+                                 aura:id="FilterStartDate"
+                                 displayDatePicker="true" 
+                              label="{!$Label.c.GP_Start_Date}"
+                                 class="null-value date-picker datePicker_label"
+                                  onchange="{! c.onChange}"
+                                 value="{!v.FilterStartDate}"/>
+            </lightning:layoutItem>
+			<lightning:layoutItem class="slds-p-right_large" size="6" smallDeviceSize="12" mediumDeviceSize="6" largeDeviceSize="6">
+                <lightning:input type="date"
+                                 aura:id="FilterEndDate" 
+                                 displayDatePicker="true" 
+                                  label="{!$Label.c.GP_End_Date}" 
+                                 class="null-value date-picker datePicker_label"
+                                  onchange="{! c.onChange}"
+                                 value="{!v.FilterEndDate}"/>
+            </lightning:layoutItem>
+
+            <lightning:layoutItem class="slds-p-top_medium slds-text-align_right"  size="12">
+                
+                  <lightning:button aura:id="resetForm" variant="brand-outline"
+                                  label="{!$Label.c.GP_Reset_01}" title="{!$Label.c.GP_Reset_01}"
+                                  onclick="{!c.clearFilterDates}" class="slds-m-left_large resetButton"/> 
+                <lightning:button aura:id="applyFilter" variant="brand"
+                                  label="{!$Label.c.GP_Apply_Filter}" title="{!$Label.c.GP_Apply_Filter}"
+                                  onclick="{!c.applyFilterDates}" class="slds-m-right_large applyButton"/> 
+               
+            </lightning:layoutItem>
+        </lightning:layout>
+	</div>
+</aura:component>

@@ -1,0 +1,236 @@
+<!-- sldsValidatorIgnore
+- @author  CAT FI Perficient
+- @date    20 AUG 2025
+- @area    Internal User View
+- @group
+-
+- @description
+- This Component is used to Generate Cat Credit Invoices
+- @log
+- =======================================================================================
+- Date             Developer                               Description      
+- =======================================================================================
+- 20 AUG 2025     CAT FI Perficient(Sakshi Sayre)         Initial Creation
+-->
+<template>
+    <!-- Outer Box -->
+    <div class="slds-card outer-Box text-style">
+        <!-- Spinner -->
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..." size="large"></lightning-spinner>
+        </template>
+        <!-- Heading -->
+        <div class="slds-card__header slds-p-around_medium slds-text-align_center header-box">
+            <p class="slds-text-heading_large">{labels.invoiceGeneration}</p>
+        </div>
+        <!-- Inner Box -->
+        <div class="slds-card__body slds-var-p-top_xx-large">
+            <div class="inner-box">
+                <!-- Filter Options -->
+                <div class="slds-card__header">
+                    <div class="slds-grid slds-wrap slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1">
+                        <div class="slds-col slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-text-align_center">
+                            <button class="utility-icons" onclick={handleFilterOptions}>
+                                {toggleFilter}
+                            </button>
+                        </div>
+                        <div class="slds-col slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12">
+                            <p class="slds-text-align_center"><b>{labels.filterOptions}</b></p>
+                        </div>
+                    </div>
+                </div>
+
+                <template if:true={filtersVisible}>
+                    <div class="slds-card__body slds-var-p-around_medium filter-options">
+                        <div class="slds-grid slds-wrap slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1">
+                            <div class="slds-col slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 filters combo-box">
+                                <!-- Month -->
+                                <lightning-combobox
+                                    name={labels.month}
+                                    label={labels.month}
+                                    value={selectedMonth}
+                                    placeholder={labels.month}
+                                    options={monthOptions}
+                                    onchange={handleMonthChange}
+                                    disabled>
+                                </lightning-combobox>
+                                <!-- <lightning-input
+                                    name="Month"
+                                    label="Month"
+                                    value={selectedMonth}
+                                    placeholder="Month"
+                                    disabled>
+                                </lightning-input> -->
+                            </div>
+                            <div class="slds-col slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 filters combo-box">
+                                <!-- Year -->
+                                <lightning-combobox
+                                    name={labels.year}
+                                    label={labels.year}
+                                    value={selectedYear}
+                                    placeholder={labels.year}
+                                    options={yearOptions}
+                                    onchange={handleYearChange}
+                                    disabled>
+                                </lightning-combobox>
+                                <!-- <lightning-input
+                                    name="Year"
+                                    label="Year"
+                                    value={selectedYear}
+                                    placeholder="Year"
+                                    disabled>
+                                </lightning-input> -->
+                            </div>
+                            <!-- Country Filter -->
+                            <div class="slds-col slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 filters combo-box">
+                                <lightning-combobox
+                                    name={labels.country}
+                                    label={labels.country}
+                                    value={selectedCountry}
+                                    placeholder={labels.countrySelect}
+                                    options={countryOptions}
+                                    onchange={handleCountryChange}
+                                    required>
+                                </lightning-combobox>
+                            </div>
+                            <div class="slds-col slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-small-size_6-of-12 slds-text-align_right filters dual-box">
+                                <!-- <lightning-button class="button" variant="brand" label="Program Select">
+                                </lightning-button> -->
+                                <!-- Programs - Comm Accounts -->
+                                <lightning-dual-listbox
+                                    name={labels.programSelect}
+                                    label={labels.programSelect}
+                                    placeholder={labels.programSelect}
+                                    source-label={labels.available}
+                                    selected-label={labels.selected}
+                                    options={recordOptions}
+                                    value={selectedRecords}
+                                    onchange={handleRecordSelection}>
+                                </lightning-dual-listbox>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+        <!-- Filter options: Below Buttons -->
+        <div class="slds-grid slds-wrap slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 btn-div">
+            <!-- Retrieve -->
+            <div class="slds-col slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-text-align_left">
+                <lightning-button class="button" variant="brand" label={labels.retrieve} onclick={handleRetrive}>
+                </lightning-button>
+            </div>
+            <!-- Generate Invoice -->
+            <div class="slds-col slds-large-size_10-of-12 slds-medium-size_10-of-12 slds-small-size_10-of-12 slds-text-align_left">
+                <lightning-button class="button" variant="brand" label={labels.generateInvoicesBtn} onclick={handleGenerate}>
+                </lightning-button>
+            </div>
+        </div>
+        
+        <!-- Invoice Number search and datatable -->
+        <div class="slds-text-align_left slds-grid slds-wrap slds-size_6-of-12 slds-medium-size_6-of-12 slds-large-size_4-of-12 slds-p-around_medium search">
+            <!-- Search Box -->
+            <lightning-input 
+                type=search
+                value={searchString} 
+                placeholder={labels.invoiceNumberSearch}
+                onchange={handleSearch}
+                onkeydown={handleKeyDown}>
+            </lightning-input>
+        </div>
+        <!-- Datatable -->
+        <div class="datatable-Box">
+            <div class="slds-col slds-size_1-of-1 content-section">
+                <div class="page-wrapper">
+                    <div class="table-container">
+                        <div class="table">
+                            <!-- Header Row -->
+                            <div class="row header">
+                                <span class="cell action-col"></span>
+                                <span class="cell">{labels.invoiceNumber}</span>
+                                <span class="cell">{labels.oracleInvoiceNumber}</span>
+                                <span class="cell">{labels.invoiceStatus}</span>
+                                <span class="cell">{labels.invoiceAmount}</span>
+                                <span class="cell">{labels.programName}</span>
+                                <span class="cell">{labels.invoicePartyType}</span>
+                            </div>
+                            <!-- Invoices -->
+                            <template if:true={dataAvailable}>
+                                <template for:each={invoices} for:item="invoice">
+                                    <div key={invoice.id}>    
+                                        <div class="row master">
+                                            <span class="cell action-col">
+                                            <button class="toggle-btn" onclick={toggleChildren} data-id={invoice.id}>
+                                                {invoice.toggleSymbol}
+                                            </button>
+                                            </span>
+                                            <span class="cell">
+                                                <a href={invoiceUrl} data-id={invoice.id} onclick={openInvoiceTab}>
+                                                    {invoice.name}
+                                                </a>
+                                            </span>
+                                            <span class="cell">{invoice.invoiceNumber}</span>
+                                            <span class="cell">{invoice.invoiceStatus}</span>
+                                            <span class="cell">{invoice.invCurrency}&nbsp;{invoice.invoiceAmount}</span>
+                                            <span class="cell">{invoice.invoiceProgram}</span>
+                                            <span class="cell">{invoice.invoicePartyType}</span>
+                                        </div>
+                                        <!-- Invoice Line Items -->
+                                        <template if:true={invoice.expanded}>
+                                            <div class="row child header">
+                                                <span class="cell action-col"></span>
+                                                <span class="cell">{labels.invoiceLineItemNumber}</span>
+                                                <span class="cell">{labels.accountNumber}</span>
+                                                <span class="cell">{labels.accountName}</span>
+                                                <span class="cell">{labels.transactionAmount}</span>
+                                                <span class="cell">{labels.splitProportion}</span>
+                                                <span class="cell">{labels.billedAmount}</span>
+                                            </div>
+                                            <template for:each={invoice.lineItems} for:item="lineItem">
+                                                <div key={lineItem.id} class="row child">
+                                                    <span class="cell action-col"></span>
+                                                    <span class="cell indent">
+                                                        <a href={url} data-id={lineItem.id} onclick={openLineItemTab}>
+                                                            {lineItem.lineItemNumber}
+                                                        </a>
+                                                    </span>
+                                                    <span class="cell indent">{lineItem.accountNumber}</span>
+                                                    <span class="cell indent">{lineItem.accountName}</span>
+                                                    <span class="cell indent">{lineItem.lineItemCurrency}&nbsp;{lineItem.transactionAmount}</span>
+                                                    <span class="cell indent">{lineItem.splitProportion}</span>
+                                                    <span class="cell indent">{lineItem.lineItemCurrency}&nbsp;{lineItem.billAmount}</span>
+                                                </div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={dataAvailable}>
+                                <div class="slds-text-align_center data-message">
+                                    <span class="cell">{labels.noDataAvailable}</span>
+                                </div>
+                            </template>           
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer buttons -->
+        <div class="slds-grid slds-wrap slds-size_1-of-1 slds-medium-size_1-of-1 slds-large-size_1-of-1 slds-p-around_medium">
+            <!-- Generate Non-Consolidated Invoice File -->
+            <div class="slds-col slds-large-size_3-of-12 slds-medium-size_3-of-12 slds-small-size_3-of-12 slds-text-align_left slds-p-right_x-large">
+                <lightning-button class="button" variant="brand" label={labels.generateFile} onclick={handleGenerateFile} disabled={isLoading}>
+                </lightning-button>
+            </div>
+            <!-- <div class="slds-col slds-large-size_3-of-12 slds-medium-size_3-of-12 slds-small-size_3-of-12 slds-text-align_right">
+                <lightning-button class="button" variant="brand" label="Generate Consolidated Invoice File">
+                </lightning-button>
+            </div> -->
+            <!-- Cancel Displayed Invoices -->
+            <div class="slds-col slds-large-size_9-of-12 slds-medium-size_9-of-12 slds-small-size_9-of-12 slds-text-align_left slds-p-left_x-large">
+                <lightning-button class="button" variant="brand" label={labels.cancelInvoicesBtn} onclick={handleCancel}>
+                </lightning-button>
+            </div>
+        </div>
+    </div>
+</template>

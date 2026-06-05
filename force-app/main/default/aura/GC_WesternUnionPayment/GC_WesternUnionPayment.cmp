@@ -1,0 +1,385 @@
+<!--
+ - @author  dbacher, salesforce.com
+ - @date    12/20/18
+ - @group 
+ -
+ - @description
+ -
+ - @log
+ - =============================================================================
+ - Date        Developer        Description
+ - =============================================================================
+ - 12/20/18     dbacher          
+ -->
+ <aura:component description="GC_WesternUnionPayment" controller="GC_WesternUnion">
+	<aura:attribute name="contract" type="Contract_c__c" required="true"/>
+	<aura:attribute name="speedpay" type="Boolean" required="true"/>
+	<aura:attribute name="authorized" type="Boolean" access="private"/>
+	<aura:attribute name="isBuyout" type="Boolean"/>
+	<aura:attribute name="openAuthorizeDialog" type="Boolean" default="false"/>
+	<aura:attribute name="payHistoryItems" type="List" default="[]"/>
+	<aura:attribute name="walletOptions" type="List" default="[]" access="private"/>
+	<aura:attribute name="throughDate" type="Date"/>
+	<aura:attribute name="payoffReason" type="String"/>
+	<aura:attribute name="selectedWallet" type="String" access="private"/>
+	<aura:attribute name="currencyCode" type="String" required="true"/>
+	<aura:attribute name="amountToPay" type="Decimal" default="0"/>
+    <aura:attribute name="totalAmountToPay" type="Decimal" default="0"/>
+	<aura:attribute name="selectedAmount" type="Decimal" default="0"/>
+	<aura:attribute name="payRadioOptions" type="List" />
+	<aura:attribute name="prRadioOptions" type="List" />
+	<aura:attribute name="totalDue" type="String" />
+	<aura:attribute name="prReason" type="String" />
+	<aura:attribute name="openItems" type="List" default="[]" />
+	<aura:attribute name="invoiceDetailsColumns" type="List" />
+	<aura:attribute name="showOpenItems" type="Boolean" default="false"/>
+	<aura:attribute name="isPaymentScheduledLate" type="Boolean" default="false"/>
+	<aura:attribute name="serverAction" type="Boolean" default="false"/>
+    <aura:attribute name="isInternalUser" type="Boolean" default="false"/>
+    <aura:attribute name="customerFirstname" type= "String"/>
+    <aura:attribute name="customerLastname" type= "String"/>
+    <aura:attribute name="customerEmail" type= "String"/>
+    <aura:attribute name="selectedInvoices" type="List"/>
+	<aura:attribute name="futurePayRows" type="List"/>
+    <aura:attribute name="dataItemsSelected" type="String"/>
+    <aura:attribute name ="additionalAmountFormatted" type="Decimal"/>
+    <aura:attribute name="checkflag" type="Boolean"/>
+    <aura:attribute name="labelVariantCustFirstName" type="string" default="label-hidden"/>
+    <aura:attribute name="labelVariantCustLastName" type="string" default="label-hidden"/>
+	<aura:attribute name="errorMsg" type="string"/>
+	<aura:attribute name="isPRAmoutNotvalid" type="Boolean" default="false"/>
+	<aura:attribute name="hasPastDueContracts" type="Boolean" default="false"/>
+	<aura:attribute name="prDisabled" type="Boolean" default="false"/>	
+	<aura:attribute name="allowPR" type="Boolean" default="true"/>
+    <aura:attribute name="adDisabled" type="Boolean" default="true"/>
+	<aura:attribute name="isPRCorrect" type="Boolean" default="false"/>
+	<aura:attribute name="isSubmitPaymentDisabled" type="Boolean" default="false"/>
+	<aura:attribute name="errorForNotEligibleAccounts" type="string"/>
+	<aura:attribute name="nextPaymentAmount" type="Decimal"/>
+	<aura:attribute name="pastDueContracts" type="string"/>
+	<aura:attribute name="prvalue" type="Decimal" default="0"/>
+	<aura:attribute name="prAmount" type="Decimal" default="0"/>
+	<aura:attribute name="futurePayValue" type="Decimal" default="0"/>
+	<aura:attribute name="locale" type= "String"/>
+	<aura:attribute name="pathPrefix" type= "String"/>
+	<aura:attribute name="principalReductionFAQ" type= "String"/>
+	<aura:handler name="rowSelected" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowSelected}"/>
+    <aura:attribute name="dateClasses" type="String" default="null-value date-picker datePicker_label"/>
+
+	<aura:handler name="init" value="{!this}" action="{!c.init}"/>
+
+	<lightning:notificationsLibrary aura:id="notifLib"/>
+    <br/>
+    <aura:if isTrue="{!(v.isInternalUser)}">
+        
+        <div class="slds-col slds-size_1-of-1">
+            <div class="slds-form-element__label"><b>{!$Label.c.GC_Customer_Information}</b></div>
+            <br/>
+            <lightning:input 
+                             type="text"
+                             aura:id="requiredInput"
+                             required="true"
+                             placeholder="{! '* ' + $Label.c.GC_Customer_First_Name}" 
+                             variant="label-hidden"
+                             onchange="{!c.itemsChange}"
+                             label="{!$Label.c.GC_Customer_First_Name}"
+                             ariaLabel="{!$Label.c.GC_Customer_First_Name}" 
+                             class="form-field"
+                             value="{!v.customerFirstname}"
+                             messageWhenValueMissing="{!$Label.c.GC_Customer_First_Name_Required}"
+                             maxlength ="15"/>
+            
+            <lightning:input 
+                             type="text"
+                             aura:id="requiredInput"
+                             required="true"
+                             placeholder="{! '* ' + $Label.c.GC_Customer_Last_Name}"  
+                             variant="label-hidden"
+                             onchange="{!c.itemsChange}"
+                             label="{!$Label.c.GC_Customer_Last_Name}"
+                             ariaLabel="{!$Label.c.GC_Customer_Last_Name}" 
+                             class="form-field"
+                             value="{!v.customerLastname}"
+                             messageWhenValueMissing="{!$Label.c.GC_Customer_Last_Name_Required}"
+                             maxlength ="22"/>
+        
+            <lightning:input 
+                             type="email" 
+                             aura:id="requiredInput"
+                             required="true"
+                             placeholder="{!'* ' + $Label.c.GC_Customer_Email}"  
+                             variant="label-hidden"
+                             onchange="{!c.itemsChange}"
+                             label="{!$Label.c.GC_Customer_Email}"
+                             ariaLabel="{!$Label.c.GC_Customer_Email}" 
+                             class="form-field"
+                             value="{!v.customerEmail}"
+                             messageWhenValueMissing="{!$Label.c.GC_Customer_Email_Required}"
+                             maxlength ="128"/>
+        </div>          
+    </aura:if>
+	<lightning:layout multipleRows="true">
+		<lightning:layoutItem padding="around-small" size="12" smallDeviceSize="12" mediumDeviceSize="6"
+		                      largeDeviceSize="6" class="slds-form">
+			<div class="slds-form-element__label"><b>{!$Label.c.Pay_From}</b></div>
+            <div class="Test_label"></div>
+
+			<aura:if isTrue="{! !empty(v.walletOptions)}">
+				<lightning:select required="true"
+				                  aura:id="requiredInput"
+				                  label="{!$Label.c.CP_WU_Choose_Bank_Account}"
+				                  value="{!v.selectedWallet}">
+					<aura:iteration items="{!v.walletOptions}" var="w">
+						<option value="{!w.value}">{!w.label}</option>
+					</aura:iteration>
+				</lightning:select>
+
+				<aura:set attribute="else">
+					<div>{!$Label.c.You_havent_set_up_any_bank_accounts}</div>
+					<div>
+						<a data-url="gc-add-bank-account" onclick="{!c.openUrl}" href="javascript:void(0)">{!$Label.c.Add_New_Bank_Account}</a>
+					</div>
+				</aura:set>
+			</aura:if>
+			<div>
+				<a data-url="gc-manage-bank-accounts" onclick="{!c.openUrl}" href="javascript:void(0)">{!$Label.c.GC_Manage_Bank_Account_For_One_Time_Use}</a>
+			</div>
+		</lightning:layoutItem>
+
+		<lightning:layoutItem padding="around-small" size="12" smallDeviceSize="12" mediumDeviceSize="6"
+		                      largeDeviceSize="6" class="slds-form">
+			<!--<div class="slds-form-element__label">
+				<b>
+					{!$Label.c.CP_WU_Payment_Date}
+					<aura:if isTrue="{!!v.isBuyout}">
+						({!$Label.c.GC_Due}&nbsp;<lightning:formattedDateTime value="{!v.contract.Oldest_Reportable_Open_Billable_Date__c}" timeZone="GMT" />)
+					</aura:if>
+				</b>
+			</div>
+			<div class="slds-form-element__label">{!$Label.c.CP_WU_Payment_processing_Cutoff_time}</div>-->
+			<div class="slds-m-top_x-large">
+            <lightning:input type="date"
+			                 required="true"
+			                 aura:id="requiredInput"
+			                 label="{!$Label.c.CP_WU_Payment_Date}"
+			                 ariaLabel="{!$Label.c.CP_WU_Payment_Date}"
+			                 value="{!v.throughDate}"
+			                 class="{!v.dateClasses}"
+                             name="wudate"
+							 onchange="{!c.paymentDateChanged}"/>
+            </div>
+            <br/>
+            <aura:if isTrue="{!!v.isBuyout}">
+                <div class="slds-form-element__label bold-label">
+                    <b>
+                        <!--{!$Label.c.CP_WU_Payment_Date}-->
+                        
+                        ({!$Label.c.GC_Due}&nbsp;<lightning:formattedDateTime value="{!v.contract.Oldest_Reportable_Open_Billable_Date__c}" timeZone="GMT" />)
+                        
+                    </b>
+                </div>
+            </aura:if>
+            <br/>
+			<div class="slds-form-element__label cutoff-label">{!$Label.c.CP_WU_Payment_processing_Cutoff_time}</div>
+            
+			<aura:if isTrue="{!v.isPaymentScheduledLate}">
+				<div class="slds-form-element__label">{!$Label.c.CP_WU_Payment_is_subject_to_additional_fees}</div>
+			</aura:if>
+		</lightning:layoutItem>
+
+		<lightning:layoutItem padding="around-small" size="12">
+			<!-- show different totals/inputs if is Buyout vs Make A Payment -->
+			<aura:if isTrue="{!v.isBuyout}">
+				<div class="slds-form-element">
+						<span class="slds-form-element__label">
+							{!$Label.c.CP_WU_Total_Amount_Pay} 
+						</span>
+					<div class="slds-form-element__control">
+						<div class="slds-form-element__static">
+                            
+							<lightning:formattedNumber value="{!v.amountToPay}"
+													   style="currency"
+													   currencyCode="{!v.currencyCode}"
+													   currencyDisplayAs="code"/>
+						</div>
+					</div>
+				</div>
+
+				<aura:set attribute="else">
+					<lightning:radioGroup name="payOptions"
+										  label="{!$Label.c.GP_Payment_Amount}"
+										  aura:id="requiredInput"
+										  options="{! v.payRadioOptions }"
+										  value="totalDue"
+										  type="radio"
+										  required="true"
+										  onchange="{!c.payAmountChanged}"/>
+
+					<aura:if isTrue="{! and(!empty(v.openItems),v.showOpenItems)}">
+
+						<c:GC_CC_DataTableClientSide aura:id="invoiceDetails"
+													 tableIdentifier="invoiceDetails"
+													 keyField="Id"
+                                                     ShowSearch="false"	
+                                                     ShowPagination="false"
+  													 ShowTitle="true"
+													 HideCheckboxColumn="false"
+													 Title="{!$Label.c.Open_Invoice_Details}"
+													 pagesize="20"
+													 Columns="{!v.invoiceDetailsColumns}"
+													 Data="{!v.openItems}"
+													 sortedBy="dueDate"
+													 sortedDirection="DESC"
+						/>
+						<br></br>
+						<div class="slds-grid slds-wrap totals">
+							<aura:if isTrue="{!v.allowPR}">
+							<div class="slds-col slds-size_1-of-1 slds-large-size_2-of-5 section">
+								&nbsp;
+							</div>							
+							<div class="slds-col slds-size_1-of-2 slds-large-size_2-of-5 section">
+								<span class="slds-text-align_right">
+									<lightning:helptext content="{!$Label.c.GC_WU_Principal_Reduction_Info}" iconName="utility:info" class="popover"/>&nbsp;
+                                    <ui:outputText value="{!$Label.c.GC_WU_Principal_Reduction}" />
+								</span>
+							</div>
+							
+								<div class="slds-col slds-size_1-of-1 slds-large-size_1-of-5 section slds-is-relative">
+									<aura:if isTrue="{!v.prDisabled}"><div style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:100;" onclick="{!c.onClickofPR}"></div></aura:if>
+									<lightning:input 
+										type="number"
+										aura:id="pramount"
+										name="principalReductionAmount"
+										currencyCode="USD"
+										variant="label-hidden"
+										onblur="{!c.changePrincipleReduction}"
+										class="form-field additionalAmount slds-text-align_right"
+										step="0.01"
+										formatter="currency"
+										value="{!v.prvalue}"
+										disabled="{!v.prDisabled}"
+										/>								
+								</div> 
+								<aura:if isTrue="{!!v.prDisabled}">
+									<div class="slds-col slds-size_1-of-1 slds-large-size_2-of-5 section">
+										&nbsp;
+									</div>
+									<div class="slds-col slds-size_1-of-1 slds-large-size_3-of-5 section">
+										<lightning:radioGroup 
+											name="prOptions"
+											variant="label-hidden"
+											aura:id="requiredInput"
+											options="{! v.prRadioOptions }"
+											value="prReason"
+											type="radio"
+											required="true"
+											onchange="{!c.prChanged}"/>
+									</div>
+								</aura:if>
+								<div class="slds-col slds-size_1-of-1 slds-large-size_2-of-5 section">
+									&nbsp;										
+								</div>
+								<div class="slds-col slds-size_1-of-1 slds-large-size_3-of-5 section">
+									<ui:outputText value="{!$Label.c.GC_WU_Principal_Info}" />
+								</div>
+								<div class="slds-col slds-size_1-of-1 slds-large-size_2-of-5 section">
+									&nbsp;
+								</div>
+								<div class="slds-col slds-size_1-of-1 slds-large-size_3-of-5 section">
+									<aura:if isTrue="{!v.isPRAmoutNotvalid}"><p class="prError">{!v.errorMsg}</p></aura:if>
+									<aura:if isTrue="{!v.hasPastDueContracts}"><p class="prError">{!$Label.c.GC_PR_PastDue_ErrorMsgPart1}&nbsp;<a onclick="{!c.openForms}">{!$Label.c.GC_PR_FAQ}</a>&nbsp;{!$Label.c.GC_PR_PastDue_ErrorMsgPart2}</p></aura:if>
+								</div>
+							</aura:if>
+							<div class="slds-col slds-size_1-of-1 slds-large-size_2-of-5 section">
+								&nbsp;
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-large-size_2-of-5 section slds-text-align_left">
+								<span class="slds-text-align_right">
+									<lightning:helptext content="{!$Label.c.CP_WU_Addtional_Amount_Info}" iconName="utility:info" class="popover"/>&nbsp;
+									<ui:outputText value="{!$Label.c.CP_WU_Additional_Amount}" />
+								</span>
+							</div>
+							<div class="slds-col slds-size_1-of-1 slds-large-size_1-of-5 section">                               
+                                 <lightning:input 
+                                    type="number"
+                                    aura:id="additionalAmount"
+                                    name="additionalAmount"
+									currencyCode="USD"
+                                    required="false"
+                                    variant="label-hidden"
+                                    onchange="{!c.changeAdditionalAmount}"
+                                    class="form-field additionalAmount slds-text-align_right"
+                                    min="0"
+                                    max="250000"
+                                    step="0.01"
+                                    formatter="currency"
+                                    disabled="{!v.adDisabled}"              
+                                    value="{!v.futurePayValue}"/>
+							</div> 				
+							<div class="slds-col slds-size_1-of-1 slds-large-size_2-of-5 section">
+								&nbsp;
+							</div>
+							<div class="slds-col slds-size_1-of-1 slds-large-size_3-of-5 section">
+								<ui:outputText value="{!$Label.c.GC_WU_Future_Pay_Info}" />
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-large-size_5-of-5 section slds-text-align--right">
+								&nbsp;
+							</div>
+							<div class="slds-col slds-size_1-of-1 slds-large-size_3-of-5 section slds-text-align--right">
+								<ui:outputText value="{!$Label.c.GC_WU_Total_Amount_Notice}" />
+							</div>
+							<div class="slds-col slds-size_1-of-2 slds-large-size_2-of-5 section slds-text-align--right">
+								<ui:outputText class="slds-text-align--right" value="{!$Label.c.CP_WU_Total_Amount_Pay}" /><br/>
+								<lightning:formattedNumber value="{!v.amountToPay}" style="currency" currencyCode="{!v.currencyCode}" currencyDisplayAs="code"/>
+							</div>
+						</div>
+					</aura:if>
+				</aura:set>
+			</aura:if>
+
+			<lightning:input type="checkbox"
+			                 required="true"
+			                 aura:id="requiredInput"
+			                 label="{!$Label.c.CP_WU_Authorization}"
+			                 checked="{!v.authorized}"
+							 messageWhenValueMissing="{!$Label.c.Authorize_Direct_Debit}"/>
+            <div class= "slds-text-align_right">
+			<lightning:button aura:id="submitRequest" variant="brand"
+			                  label="{!$Label.c.CP_WU_Submit_Payment}" title="{!$Label.c.CP_WU_Submit_Payment}"
+			                  onclick="{!c.submitPayment}" disabled="{!v.isSubmitPaymentDisabled}"/>
+            </div>   
+		</lightning:layoutItem>
+
+	</lightning:layout>
+
+
+	<!-- confirmation dialog for cancel direct pay -->
+	<aura:if isTrue="{!equals(v.openAuthorizeDialog, true)}">
+		<section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+			<div class="slds-modal__container">
+
+				<header class="slds-modal__header">
+					<h2 id="modal-heading-01" class="slds-text-heading_medium">{!$Label.c.CP_WU_Submit_Payment}</h2>
+				</header>
+				<div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+					<p>
+						{!$Label.c.GC_ConfirmSubmitPayment}
+					</p>
+				</div>
+				<footer class="slds-modal__footer">
+					<lightning:button variant="brand-outline" label="{!$Label.c.cancel}" title="{!$Label.c.cancel}"
+					                  onclick="{!c.closeDialog }"/>
+					<lightning:button variant="brand" label="{!$Label.c.Submit}" title="{!$Label.c.Submit}"
+					                  onclick="{!c.processPayment}"/>
+				</footer>
+			</div>
+		</section>
+		<div class="slds-backdrop slds-backdrop_open"></div>
+	</aura:if>
+	<!-- end of confirmation dialog -->
+
+	<aura:if isTrue="{!v.serverAction}">
+		<lightning:spinner alternativeText="$Label.c.Loading" size="x-large"/>
+	</aura:if>
+
+</aura:component>

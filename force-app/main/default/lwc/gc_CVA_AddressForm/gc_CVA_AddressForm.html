@@ -1,0 +1,31 @@
+<template>
+    <div class="slds-p-top_small">
+        <lightning-input type="text" read-only={isReadOnly}  label={streetAddressOneLabel} placeholder={streetAddressOneLabel} name="street1" 
+            class="input-text-style slds-border_bottom quoteInfo" onchange={handleInput} value={address.street1}>
+        </lightning-input>
+    </div>
+    <div class="slds-p-top_small">
+        <lightning-input type="text" read-only={isReadOnly}  label={streetAddressTwoLabel} placeholder={streetAddressTwoLabel} name="street2" 
+            class="input-text-style slds-border_bottom quoteInfo" onchange={handleInput} value={address.street2}>
+        </lightning-input>
+    </div>
+    <div class="slds-p-top_small">
+        <lightning-input type="text" read-only={isReadOnly}  label={cityLabel} placeholder={cityLabel} name="city" 
+            class="input-text-style slds-border_bottom quoteInfo" onchange={handleInput} value={address.city}>
+        </lightning-input>
+    </div>
+    <div class="slds-p-top_small">
+        <lightning-combobox read-only={isReadOnly} label={stateLabel} placeholder={stateLabel} name="state"
+            class="input-text-style slds-border_bottom quoteOptionInfo" onchange={handleInput}
+            value={address.state} options={stateValues}>
+        </lightning-combobox>
+    </div>
+    <div class="slds-p-vertical_small">
+        <lightning-input type="text" read-only={isReadOnly} label={postalCodeLabel}
+            placeholder={postalCodeLabel}  name="postalCode" pattern="[0-9]{5}(-[0-9]{4})?"
+            class="input-text-style slds-border_bottom quoteInfo" onchange={handleInput} value={address.postalCode}
+            message-when-pattern-mismatch={label.Zip_Postal_Code_ErrMsg} 
+        ></lightning-input>
+    </div>
+ 
+</template>

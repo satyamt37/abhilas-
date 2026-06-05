@@ -1,0 +1,24 @@
+<apex:page standardController="Public_Note__c" extensions="PublicNoteControler" action="{!loadData}" >
+<style type="text/css">
+        .myClass { width: 400px; }
+    </style>
+<apex:form >
+<br/><br/><br/>
+		<apex:pageMessages />
+        <apex:pageBlock title="{!$Label.New_Public_Note}" >
+            <apex:pageBlockButtons title="{!$Label.Public_Note_Edit}">
+                <apex:commandButton value="{!$Label.PB_Save}" action="{!save}" rendered="{!isShowPage}"/>
+                <apex:commandButton value="{!$Label.PB_Cancel}" action="{!Cancel}"/>
+            </apex:pageBlockButtons>
+            
+            <apex:pageBlockSection columns="1" title="Information" collapsible="false">
+                <apex:inputField value="{!note.Subject__c}" style="width:400px;"/>
+                <apex:outputField value="{!note.Note_Type__c}"/>
+                <apex:outputField value="{!note.Created_Date__c}" />
+                <apex:inputField value="{!note.Comments__c}" style="width:500px;"/>
+                <apex:outputField value="{!note.Account__c}" style="width:500px;"/>
+                <!-- apex:outputField value="{!note.Case__c}" style="width:500px"/-->
+            </apex:pageBlockSection>
+        </apex:pageBlock>
+    </apex:form>
+</apex:page>

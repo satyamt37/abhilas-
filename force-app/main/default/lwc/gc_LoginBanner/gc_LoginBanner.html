@@ -1,0 +1,158 @@
+<template>
+    <template if:true={hasBanners}>
+        <section class="login-banner slds-grid slds-wrap"
+                 role="region"
+                 aria-label="Promotional login banners">
+            <div class="slds-col slds-size_1-of-1">
+                <template if:true={activeBanner}>
+                <div class="banner-wrapper" style={activeBanner.bannerWrapperStyle}>
+                    <div class="banner-content-wrapper">
+                         <div class={activeBanner.containerClass}
+                              style={activeBanner.containerStyle}>
+
+                    <template if:true={activeBanner.imageOnRight}>
+                    <!-- Text on left when image is on right -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-12 banner-text">
+                        <template if:true={activeBanner.showTitle}>
+                            <h2 class="banner-title"
+                                style={activeBanner.titleStyle}>
+                                {activeBanner.title}
+                            </h2>
+                        </template>
+
+                        <template if:true={activeBanner.showDescription}>
+                            <p class="banner-description"
+                               style={activeBanner.descriptionStyle}>
+                                {activeBanner.description}
+                            </p>
+                        </template>
+
+                        <template if:true={activeBanner.showButton}>
+                            <div class={activeBanner.buttonAlignmentClass}>
+                                <button class="slds-button slds-button_neutral banner-button"
+                                        style={activeBanner.buttonStyle}
+                                        onclick={handleButtonClick}
+                                        aria-label="Banner call to action">
+                                    {activeBanner.buttonLabel}
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Image on right -->
+                    <template if:true={activeBanner.showImage}>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_7-of-12 banner-image-col">
+                            <div class="banner-image-wrapper image-on-right">
+                                <img src={activeBanner.imageUrl}
+                                     alt={activeBanner.title}
+                                     class="banner-image"
+                                     style={activeBanner.imageStyle}
+                                     loading="lazy"
+                                     aria-label={activeBanner.title} />
+                            </div>
+                        </div>
+                    </template>
+                </template>
+
+                <template if:false={activeBanner.imageOnRight}>
+                    <!-- Image on left -->
+                    <template if:true={activeBanner.showImage}>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_7-of-12 banner-image-col">
+                            <div class="banner-image-wrapper">
+                                <img src={activeBanner.imageUrl}
+                                     alt={activeBanner.title}
+                                     class="banner-image"
+                                     style={activeBanner.imageStyle}
+                                     loading="lazy"
+                                     aria-label={activeBanner.title} />
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Text on right when image is on left -->
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-12 banner-text">
+                        <template if:true={activeBanner.showTitle}>
+                            <h2 class="banner-title"
+                                style={activeBanner.titleStyle}>
+                                {activeBanner.title}
+                            </h2>
+                        </template>
+
+                        <template if:true={activeBanner.showDescription}>
+                            <p class="banner-description"
+                               style={activeBanner.descriptionStyle}>
+                                {activeBanner.description}
+                            </p>
+                        </template>
+
+                        <template if:true={activeBanner.showButton}>
+                            <div class={activeBanner.buttonAlignmentClass}>
+                                <button class="slds-button slds-button_neutral banner-button"
+                                        style={activeBanner.buttonStyle}
+                                        onclick={handleButtonClick}
+                                        aria-label="Banner call to action">
+                                    {activeBanner.buttonLabel}
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                    </div>
+                </div>
+
+                <template if:true={hasMultipleBanners}>
+                    <div class="banner-controls"
+                         role="group"
+                         aria-label="Banner controls">
+                        
+                        <div class="banner-controls__left slds-hide_small">
+                            <!-- Left empty -->
+                        </div>
+
+                        <div class="banner-controls__center">
+                            <ul class="banner-dots" role="tablist">
+                                <template for:each={indicators} for:item="indicator">
+                                    <li key={indicator.id} class="banner-dots__item" role="presentation">
+                                        <button class={indicator.className}
+                                                data-index={indicator.index}
+                                                onclick={handleIndicatorClick}
+                                                role="tab"
+                                                aria-selected={indicator.ariaSelected}
+                                                aria-label={indicator.ariaLabel}>
+                                        </button>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+
+                        <div class="banner-controls__right">
+                            
+                            <button class="slds-button slds-button_icon banner-control-btn"
+                                    onclick={handlePrevClick}
+                                    title="Previous banner"
+                                    aria-label="Previous banner">
+                                <lightning-icon icon-name="utility:arrowup" size="small" class="arrow-left"></lightning-icon>
+                            </button>
+
+                            <button class="slds-button slds-button_icon banner-control-btn pause-btn-large"
+                                        onclick={handlePauseToggle}
+                                        title={pauseButtonLabel}
+                                        aria-label={pauseButtonLabel}>
+                                    <lightning-icon icon-name={pauseButtonIcon} size="small"></lightning-icon>
+                            </button>
+                            
+                            <button class="slds-button slds-button_icon banner-control-btn"
+                                    onclick={handleNextClick}
+                                    title="Next banner"
+                                    aria-label="Next banner">
+                                <lightning-icon icon-name="utility:arrowup" size="small" class="arrow-right"></lightning-icon>
+                            </button>
+                        </div>
+                    </div>
+                </template>
+                </div>
+            </template>
+            </div>
+        </section>
+    </template>
+</template>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Transaction_Amount_Formula__c</fullName>
+    <externalId>false</externalId>
+    <formula>IF(
+    LEN(TEXT(ABS(TRUNC(Tender_Amount__c, 0)))) &gt; 6,
+    IF(Tender_Amount__c &lt; 0, &apos;-&apos;, &apos;&apos;) &amp;
+    LEFT(TEXT(ABS(TRUNC(Tender_Amount__c, 0))), LEN(TEXT(ABS(TRUNC(Tender_Amount__c, 0)))) - 6) &amp; &apos;,&apos; &amp;
+    MID(TEXT(ABS(TRUNC(Tender_Amount__c, 0))), LEN(TEXT(ABS(TRUNC(Tender_Amount__c, 0)))) - 5, 3) &amp; &apos;,&apos; &amp;
+    RIGHT(TEXT(ABS(TRUNC(Tender_Amount__c, 0))), 3),
+    IF(
+        LEN(TEXT(ABS(TRUNC(Tender_Amount__c, 0)))) &gt; 3,
+        IF(Tender_Amount__c &lt; 0, &apos;-&apos;, &apos;&apos;) &amp;
+        LEFT(TEXT(ABS(TRUNC(Tender_Amount__c, 0))), LEN(TEXT(ABS(TRUNC(Tender_Amount__c, 0)))) - 3) &amp; &apos;,&apos; &amp;
+        RIGHT(TEXT(ABS(TRUNC(Tender_Amount__c, 0))), 3),
+        IF(Tender_Amount__c &lt; 0, &apos;-&apos;, &apos;&apos;) &amp; TEXT(ABS(TRUNC(Tender_Amount__c, 0)))
+    )
+) &amp; &quot;.&quot; &amp;
+LPAD(TEXT(ABS(Tender_Amount__c - TRUNC(Tender_Amount__c, 0)) * 100), 2, &quot;0&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Transaction Amount Formula</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

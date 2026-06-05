@@ -1,0 +1,1 @@
+define(["jquery","toolbox","cat","DeferredTask"],function(a,b,c,d){return Toolbox.Base.extend({constructor:function(){},mock:a.noop,getJSON:function(a){var b={content:""};return c.load(a,b,"content"),b.content}})});

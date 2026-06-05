@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CPF_Past_Due_View2</fullName>
+    <columns>Branch__c</columns>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Last_Payment_Date__c</columns>
+    <columns>Next_Due_Date__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Past_Due_1_30__c</columns>
+    <columns>Past_Due_31_60__c</columns>
+    <columns>Past_Due_61_90__c</columns>
+    <columns>Past_Due_91__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Branch_Code_Short__c</field>
+        <operation>equals</operation>
+        <value>90,950</value>
+    </filters>
+    <filters>
+        <field>Past_Due_Rental__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 25</value>
+    </filters>
+    <filters>
+        <field>Active_Assets__c</field>
+        <operation>greaterThan</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Related_Description__c</field>
+        <operation>contains</operation>
+        <value>Domestic</value>
+    </filters>
+    <label>CPF Past Due View - Domestic</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>CatPowerFinance</group>
+    </sharedTo>
+</ListView>

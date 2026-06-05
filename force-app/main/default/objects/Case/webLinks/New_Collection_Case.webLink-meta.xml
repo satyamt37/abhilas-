@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Collection_Case</fullName>
+    <availability>online</availability>
+    <displayType>massActionButton</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>New Collection Case</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <requireRowSelection>true</requireRowSelection>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/19.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/support/console/29.0/integration.js&quot;)}
+{!REQUIRESCRIPT(&quot;//code.jquery.com/jquery-1.11.1.min.js&quot;)}
+
+
+var url = &apos;/apex/CreateCase?accid=&apos;+&apos;{!Account.Id}&apos;;
+
+if (sforce.console.isInConsole()) {
+    sforce.console.getEnclosingTabId(function(enclosingResult){
+	sforce.console.getEnclosingPrimaryTabId(function(primaryResult){
+             srcUp(url);
+        });
+    });
+} 
+
+else{
+    window.top.location.href = url;
+}</url>
+</WebLink>

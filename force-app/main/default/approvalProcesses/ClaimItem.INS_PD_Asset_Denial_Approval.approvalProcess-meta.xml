@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>false</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+        <field>Claim</field>
+        <field>InsurancePolicyAsset</field>
+        <field>InsurancePolicyCoverage</field>
+        <field>INS_Item_Verified__c</field>
+        <field>INS_Problem_Description__c</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>INS_CFIS_Senior_Claims_Account_Manager</name>
+                <type>queue</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Approval Submitted for the CFIS Senior Claims Account Manager.</description>
+        <label>CFIS Senior Claims Account Manager Approval</label>
+        <name>CFIS_Senior_Claims_Account_Manager_Approval</name>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>INS_CFIS_Claims_Team_Leader</name>
+                <type>queue</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Approval Submitted for the CFIS Claims Team Leader.</description>
+        <label>CFIS Claims Team Leader Approval</label>
+        <name>CFIS_Claims_Team_Leader_Approval</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <assignedApprover>
+            <approver>
+                <name>INS_CFIS_Claims_Manager</name>
+                <type>queue</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Approval Submitted for the CFIS Claims Manager.</description>
+        <label>CFIS Claims Manager Approval</label>
+        <name>CFIS_Claims_Manager_Approval</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+    </approvalStep>
+    <description>This approval process is triggered when a PD claim’s associated asset (created as a PD Claim Item) is requested for denial.</description>
+    <emailTemplate>INS_CE_Claim_Email_Templates/INS_PD_Asset_Denial_Approval_Request_Email</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <formula>AND(
+   RecordType.DeveloperName = &quot;PD_Claim&quot;,
+   ISPICKVAL(INS_Status__c, &quot;Adjudication&quot;),
+   ISPICKVAL(INS_Sub_Status__c, &quot;Request for Denial&quot;)
+)</formula>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Set_Status_to_Closed</name>
+            <type>FieldUpdate</type>
+        </action>
+        <action>
+            <name>Set_Sub_Status_to_Denied</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>false</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Set_Sub_Status_to_Investigation</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <label>INS PD Asset Denial Approval</label>
+    <processOrder>1</processOrder>
+    <recordEditability>AdminOrCurrentApprover</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>

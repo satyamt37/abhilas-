@@ -1,0 +1,19 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global">
+    <aura:attribute name="title" type="String" default="Title" />
+    <aura:attribute name="buttonTitle" type="String" default="" />
+    <aura:attribute name="buttonLink" type="String" default="" />
+    <aura:attribute name="buttonVariantBrand" type="Boolean" default="false"  />
+
+    <div class="slds-grid">
+        <!-- Start New added for Global - Header adjustments User story 9519 by Amol -->
+        <div c-gc_ca_pageheader_gc_ca_pageheader="" class="slds-col slds-align-bottom">
+            <h1 c-gc_ca_pageheader_gc_ca_pageheader="" class="titleClass">{!v.title}</h1>
+        </div>
+        <!-- Start New added for Global - Header adjustments User story 9519 by Amol -->
+        <div class="slds-col slds-text-align--right view-all">
+            <aura:if isTrue="{! !empty(v.buttonTitle) }">
+                <a onclick="{!c.onClick}" data-menu-item-link="{!v.buttonLink}" class="{! v.buttonVariantBrand ? 'slds-button slds-button_brand' : 'slds-button slds-button_outline-brand' }" >{!v.buttonTitle}</a>
+            </aura:if>
+        </div>
+    </div>
+</aura:component>

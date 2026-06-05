@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Required_Initiate_Merge</fullName>
+    <active>false</active>
+    <description>If &apos;Choose Prospect to Merge&apos; is populated, &apos;Initiate Merge&apos; field is required</description>
+    <errorConditionFormula>NOT(ISBLANK(Merge_Account_With__c)) &amp;&amp; Is_to_be_merged__c = false</errorConditionFormula>
+    <errorDisplayField>Is_to_be_merged__c</errorDisplayField>
+    <errorMessage>Please select Initiate Merge checkbox.</errorMessage>
+</ValidationRule>

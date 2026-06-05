@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Australia_Credit_Queue</fullName>
+    <columns>Next_Step__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>KPI_Date__c</columns>
+    <columns>Age_Of_Case__c</columns>
+    <columns>Net_Financed_Amount__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Past_Due_Months__c</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>Case_Age_Days__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open</value>
+    </filters>
+    <filters>
+        <field>CASES.CLOSED</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>Next_Step__c</field>
+        <operation>startsWith</operation>
+        <value>02,03,99</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Quote</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>Australia,New Zealand</value>
+    </filters>
+    <label>Australia Credit Queue</label>
+    <sharedTo>
+        <group>Australia</group>
+    </sharedTo>
+</ListView>

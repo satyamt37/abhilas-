@@ -1,0 +1,13 @@
+<apex:component access="global" controller="GC_MCF_OCATabButtonController">
+	<apex:attribute name="languageLocale" description="This is the users language locale that will be added to the login link" type="String" assignTo="{!language}"/>
+	<apex:attribute name="buttonLabel" description="This is the label used for the button" type="String"/>
+    <apex:attribute name="ocaName" description="Auto Number of the Online Credit App" type="String" assignTo="{!ocaRecordName}"/>
+	<apex:attribute name="useCWSLogin" description="Automatically route the user through the CWS login before going to the oca landing page" type="Boolean" default="true" assignTo="{!routeViaCWS}"/>
+	<apex:attribute name="contactId" description="Id of the current contact recipient" type="String" assignTo="{!currentContactId}"/>
+    
+	<div style="text-align: center;	margin-top: 25px;margin-bottom: 10px; ">
+		<apex:outputLink value="{!ocaTabUrl}" >
+			<button style="padding: 5px 10px;background-color: DodgerBlue;color: white; font-weight: 700; cursor: pointer;" type="button">{!buttonLabel}</button>
+		</apex:outputLink>
+	</div>
+</apex:component>

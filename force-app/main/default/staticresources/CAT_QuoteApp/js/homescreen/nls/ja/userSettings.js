@@ -1,0 +1,1 @@
+define({lblDealerName:"ディーラー名",lblTerritory:"地域",lblLanguage:"言語",lblEnglish:"英語",lblSpanish:"スペイン語",lblJapanese:"日本語",lblRussian:"ロシア語",lblFrench:"フランス語",lblPortuguese:"ポルトガル語（ブラジル）",lblCatBusinessUnit:"キャタピラー事業部門",presstoedit:"Enterキーを押して、編集する"});

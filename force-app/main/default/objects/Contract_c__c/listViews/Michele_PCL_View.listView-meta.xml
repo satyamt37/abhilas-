@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Michele_PCL_View</fullName>
+    <columns>NAME</columns>
+    <columns>Account__c</columns>
+    <columns>PCL_Last_Reviewed_By__c</columns>
+    <columns>PCL_Last_Reviewed_Date__c</columns>
+    <columns>Loss_Expectation__c</columns>
+    <columns>Net_Investment__c</columns>
+    <columns>Total_Collateral__c</columns>
+    <columns>PCL_Amount__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Contract_c__c.Contract_Record_Type</value>
+    </filters>
+    <filters>
+        <field>Loss_Expectation__c</field>
+        <operation>equals</operation>
+        <value>Uncertain,Certain,Likely</value>
+    </filters>
+    <filters>
+        <field>Branch_Code_Short__c</field>
+        <operation>equals</operation>
+        <value>90,370,930,72,990,950</value>
+    </filters>
+    <label>CPF PCL View All</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>CatPowerFinance</group>
+    </sharedTo>
+</ListView>

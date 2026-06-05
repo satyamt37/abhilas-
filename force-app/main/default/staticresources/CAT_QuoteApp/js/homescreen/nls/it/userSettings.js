@@ -1,0 +1,1 @@
+define({lblDealerName:"Nome Concessionario",lblTerritory:"Area",lblLanguage:"Lingua",lblEnglish:"English",lblSpanish:"Spagnolo",lblJapanese:"Giapponese",lblRussian:"Russo",lblFrench:"Francese",lblPortuguese:"Portoghese",lblCatBusinessUnit:"Reparto Cat",presstoedit:"Clicca per modificare",lblusercountry:"User Country",lblavailablecountry:"Available Countries"});

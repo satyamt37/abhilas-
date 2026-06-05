@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Southern_Cone_No_Collection_Uruguay</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CCAN__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Past_Due_Total__c</columns>
+    <columns>Total_Rental_Past_Due__c</columns>
+    <columns>ACCOUNT.PHONE1</columns>
+    <columns>Number_of_Contact_Made__c</columns>
+    <columns>Number_of_Call_attempts__c</columns>
+    <columns>Last_Collection_Call_Date__c</columns>
+    <columns>Last_Note__c</columns>
+    <columns>Last_Contact_Made_Date__c</columns>
+    <columns>Collection_Contact_outcome__c</columns>
+    <columns>Account_Manager__c</columns>
+    <columns>ACCOUNT.ADDRESS1_COUNTRY</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Past_Due_Total__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 0</value>
+    </filters>
+    <filters>
+        <field>Is_Collection_Case_Open__c</field>
+        <operation>equals</operation>
+        <value>0</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>equals</operation>
+        <value>CL_CLC_OU,CL_CLO_OU,PE_CISPSA_OU,AR_CFSA_OU,CL,GMHDQ,AR</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.ADDRESS1_COUNTRY</field>
+        <operation>contains</operation>
+        <value>UY,URUGUAY</value>
+    </filters>
+    <label>Southern Cone - No Collection Uruguay</label>
+    <language>en_US</language>
+</ListView>

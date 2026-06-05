@@ -1,0 +1,324 @@
+<!--
+ - @author  unknown
+ - @date    unknown
+ - @group 
+ -
+ - @description
+ -
+ - @logOr 
+ - =================================================================================================================
+ - Date        	Developer        Description 
+ -  =================================================================================================================
+ - 12/16/2020	khamed			User story:#5814, Changes:Changed alignment of footer buttons to right align     
+ - 1/12/2021	bradsma			User story:#6897, Changes: Equipment STatus and Year comboboxes formatting
+ - 1/15/2021    dkhamele
+ - 3/3/2021		bradsma			User story:#7804, Changes: Add default to quantity value on search completion
+ - 3/3/2021		bradsma			User story:#7939, Changes: Year -> Model Year label change
+ -->
+<aura:component
+  description="MQA_QApp_Equipment_AddEditEquip"
+  controller="TA_MQA_QApp_EquipmentController"
+  access="global"
+>
+  <aura:attribute name="isEdit" type="boolean" default="false" />
+  <aura:attribute
+    name="equipment"
+    type="TA_Products__c"
+    default="{ 'sobjectType' : 'TA_Products__c' }"
+  />
+    
+  <aura:attribute name="quoteInputSettings" type="Object" />
+  <aura:attribute name="savingForm" type="Boolean" />
+  <!-- MNB 12/11/2020 -->
+  <aura:attribute
+    name="quoteWrapper"
+    type="Object"
+    description="Wrapper object for Opp or Quote Template"
+  />
+  <aura:attribute name="equipPrice" type="string" />
+
+  <aura:attribute
+    name="statusOptions"
+    type="List"
+    default="[]"
+    access="private"
+  />
+    <aura:attribute
+    name="QuoteTypeOption"
+    type="List"
+    default="[]"
+    access="private"
+  />
+    
+  
+     <aura:attribute
+    name="QuoteTypeVisibleToUser"
+    type="Boolean"
+    default="false"
+    access="private"
+  />
+  <aura:attribute
+    name="yearOptions"
+    type="List"
+    default="[]"
+    access="private"
+  />
+
+  <aura:attribute name="searchValue" type="String" default="" />
+  <aura:attribute name="columns" type="List" default="[]" />
+  <aura:attribute name="equipmentProductsList" type="TA_Products__c[]" />
+
+  <aura:attribute
+    name="showSearchModal"
+    type="Boolean"
+    default="false"
+    access="private"
+  />
+  <aura:attribute
+    name="disableModelInput"
+    type="Boolean"
+    default="true"
+    access="private"
+  />
+  <aura:attribute
+    name="hideEqInput"
+    type="Boolean"
+    default="true"
+    access="private"
+  />
+  <aura:attribute
+    name="hideEquipmentInput"
+    type="Boolean"
+    default="false"
+    access="private"
+  />
+  <aura:attribute name="canUserSeeQuoteType" type="Boolean" default="false" />
+  <aura:attribute name="isProductSelected" type="Boolean" default="false" />
+  <aura:attribute name="selectedProductId" type="String" default="" />
+  <aura:attribute name="selectedProductName" type="String" default="" />
+
+  <aura:handler name="init" value="{!this}" action="{!c.init}" />
+  <aura:handler
+    name="rowAction"
+    event="c:GC_CC_DataTable_RowEvent"
+    action="{!c.handleRowAction}"
+  />
+  <aura:method
+    name="runValidation"
+    action="{!c.handleFormValidation}"
+    access="PUBLIC"
+  />
+  <aura:method
+    name="runGetEquipment"
+    action="{!c.getEquipmentItem}"
+    access="PUBLIC"
+  />
+    <!--Userstory12861-->
+  <aura:method name="runClearForm" action="{!c.clearForm}" access="PUBLIC" />
+
+  <div class="sub-body">
+      
+      <aura:if isTrue="{!v.QuoteTypeVisibleToUser}">
+          <c:MQA_QApp_Common_Functions aura:id="commonFunctions" />
+          <lightning:radioGroup
+                                aura:id="fieldId"
+                                name="QuoteTypeOpt"
+                                options="{!v.QuoteTypeOption}"
+                                value="{!v.equipment.Quote_Type__c}"
+                                class="custoeqmRadioCls"
+                                label="{!$Label.c.MQA_QuoteType}"
+                                required="true"
+                                onchange="{! c.handleQuoteTypeChange }"
+                                /> 
+      </aura:if>
+          
+    <aura:if isTrue="{! !v.isEdit}">
+        <!--US 11062 - Add new Field Quote Type -->
+   <aura:if isTrue="{!v.canUserSeeQuoteType}">
+       
+        </aura:if>  
+    <aura:if isTrue="{!v.hideEqInput}">
+      <lightning:layout>
+        <lightning:layoutItem class="slds-p-top_small" flexibility="auto">
+          <lightning:input
+            aura:id="enter-search"
+            name="enter-search"
+            type="search"
+            value="{!v.searchValue}"
+            placeholder="{!$Label.c.MQA_EqipmentSearch}"
+            variant="label-hidden"
+            label="{!$Label.c.MQA_EqipmentSearch}"
+            ariaLabel="{!$Label.c.MQA_EqipmentSearch}"
+            class="right-icon"
+          />
+        </lightning:layoutItem>
+        <lightning:layoutItem
+          flexibility="auto, no-grow"
+          class="slds-p-top_large slds-m-left_x-small"
+        >
+          <div class="">
+            <lightning:button
+              aura:id="searchEquipmentButton"
+              variant="brand"
+              label="{!$Label.c.GP_Search}"
+              onclick="{!c.searchEquipment}"
+            />
+          </div>
+        </lightning:layoutItem>
+      </lightning:layout>
+    </aura:if>
+   </aura:if>
+      
+    <lightning:input
+      aura:id="fieldId"
+    disabled="{!v.disableModelInput}"
+  name="equipmentModel"
+      required="true"
+      value="{!v.equipment.model__c}"
+      placeholder="{! '* ' + $Label.c.GP_Model}"
+      variant="label-hidden"
+      label="{!$Label.c.GP_Model}"
+      ariaLabel="{!$Label.c.GP_Model}"
+      onchange="{!c.itemsChange}"
+    />
+    <!-- ALM 2337 Adding manufacturer Field -->
+    <lightning:input
+      aura:id="fieldId"
+      disabled="{!v.disableModelInput}"
+        name="equipmentManufacturer"
+      required="true"
+      value="{!v.equipment.manufacturer__c}"
+      placeholder="{! '* ' + $Label.c.TA_Manufacturer}"
+      variant="label-hidden"
+      label="{!$Label.c.TA_Manufacturer}"
+      ariaLabel="{!$Label.c.TA_Manufacturer}"
+      onchange="{!c.itemsChange}"
+    />
+
+      
+       
+<aura:if isTrue="{!v.hideEqInput}">
+    <lightning:radioGroup
+      aura:id="fieldId"
+      name="equipmentStatus"
+      options="{!v.statusOptions}"
+      value="{!v.equipment.status__c}"
+      class="custoeqmRadioCls"
+      label="{!$Label.c.MQA_EquipmentStatus}"
+      required="true"
+    />
+      </aura:if>
+     
+    <lightning:combobox
+      aura:id="fieldId"
+      label="{!$Label.c.MQA_Model_Year}"
+      value="{!v.equipment.year__c}"
+      required="true"
+      name="gpYear"
+      options="{!v.yearOptions}"
+      variant="{!empty(v.equipment.year__c)?'label-hidden':''}"
+      placeholder="{! '* ' + $Label.c.MQA_Model_Year}"
+    />
+
+    <lightning:input
+      aura:id="fieldId"
+      name="equipmentPrice"
+      type="text"
+      placeholder="{! '* ' + $Label.c.MQA_EquipmentPrice}"
+      variant="label-hidden"
+      label="{!$Label.c.MQA_EquipmentPrice}"
+      ariaLabel="{!$Label.c.MQA_EquipmentPrice}"
+      onchange="{!c.itemsChange}"
+      onfocus="{!c.removeCurrencyCodeFromEquipPrice}"
+      onblur="{!c.addCurrencyCodeToEquipPrice}"
+      required="true"
+      value="{!v.equipPrice}"
+      step="0.01"
+    />
+
+    <lightning:input
+      aura:id="fieldId"
+      type="number"
+      name="equipmentQuantity"
+      required="true"
+      value="{!v.equipment.quantity__c}"
+      min="1"
+      max="20"
+      placeholder="{! '* ' + $Label.c.TA_Quantity}"
+      variant="label-hidden"
+      label="{!$Label.c.TA_Quantity}"
+      ariaLabel="{!$Label.c.TA_Quantity}"
+      onchange="{!c.itemsChange}"
+    />
+  </div>
+
+  <!-- START Equipment Search Modal -->
+  <!--<aura:if isTrue="{!$Browser.formFactor == 'DESKTOP'}"> -->
+  <aura:if isTrue="{!equals(v.showSearchModal, true)}">
+    <!-- Desktop view search modal -->
+    <section
+      role="dialog"
+      tabindex="-1"
+      aria-labelledby="modal-heading-01"
+      aria-modal="true"
+      aria-describedby="modal-content-id-1"
+      class="slds-modal slds-fade-in-open"
+    >
+      <div class="slds-modal__container">
+        <header class="slds-modal__header">
+          <h3 id="modal-heading-01" class="heading"
+            >{!$Label.c.MQA_EqipmentSearch}</h3
+          >
+        </header>
+        <div style="background-color:white;">
+          <div class="modal-content2">
+            <!-- Desktop view search modal -->
+            <!-- <aura:if isTrue="{!equals(v.showMobileView, false)}"> -->
+            <aura:if isTrue="{!$Browser.formFactor == 'DESKTOP'}">
+              <c:GC_CC_DataTableClientSide
+                aura:id="equipmentProductTable"
+                tableIdentifier="equipmentSelect"
+                keyField="productId__c"
+                ShowSearch="false"
+                ShowPagination="false"
+                HideCheckboxColumn="true"
+                IsLoading="{!v.tableIsLoading}"
+                pagesize="5"
+                Data="{!v.equipmentProductsList}"
+                Columns="{!v.columns}"
+                NoDataAvailableMessage="{!$Label.c.MQA_NoProducts}"
+              />
+            </aura:if>
+            <!-- Mobile view search modal -->
+             <aura:if isTrue="{!$Browser.formFactor != 'DESKTOP'}">
+              <c:TA_MQA_MobileTableView
+                aura:id="equipmentProductTabl"
+                tableIdentifier="equipmentSelect"
+                keyField="productId__c"
+                IsLoading="{!v.tableIsLoading}"
+                Data="{!v.equipmentProductsList}"
+                Columns="{!v.columns}"
+                NoDataAvailableMessage="{!$Label.c.MQA_NoProducts}"
+              />
+            </aura:if>
+          </div>
+          <br /> <br />
+        </div>
+        <footer class="slds-modal__footer slds-p-bottom_medium">
+          <lightning:button
+            variant="Brand-outline"
+            label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+            onclick="{!c.closeModal}"
+          />
+          <lightning:button
+            variant="brand"
+            label="{!$Label.c.MQA_OtherProducts}"
+            onclick="{!c.createOtherProduct}"
+          />
+        </footer>
+      </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" />
+  </aura:if>
+  <!-- END Equipment Search Modal -->
+</aura:component>

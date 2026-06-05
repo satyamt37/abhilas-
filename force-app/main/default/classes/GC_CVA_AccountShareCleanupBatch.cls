@@ -1,0 +1,1 @@
+global with sharing class GC_CVA_AccountShareCleanupBatch {}

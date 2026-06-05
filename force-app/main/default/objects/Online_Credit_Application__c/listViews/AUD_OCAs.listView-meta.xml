@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AUD_OCAs</fullName>
+    <columns>NAME</columns>
+    <columns>Account_Name__c</columns>
+    <columns>Primary_Applicant_Email__c</columns>
+    <columns>Account__c</columns>
+    <columns>CREATED_DATE</columns>
+    <columns>Opportunity__c</columns>
+    <columns>Credit_Amount__c</columns>
+    <columns>Status__c</columns>
+    <columns>CURRENCY_ISO_CODE</columns>
+    <columns>Business_Type__c</columns>
+    <columns>Dealer__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CURRENCY_ISO_CODE</field>
+        <operation>equals</operation>
+        <value>AUD</value>
+    </filters>
+    <filters>
+        <field>Status__c</field>
+        <operation>notEqual</operation>
+        <value>Approved with Conditions,Approved,Declined,Cancelled,Old OCA</value>
+    </filters>
+    <filters>
+        <field>Account_Name__c</field>
+        <operation>notContain</operation>
+        <value>Test</value>
+    </filters>
+    <label>Australia - OCAs Pending and Submitted</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

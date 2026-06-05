@@ -1,0 +1,25 @@
+<apex:component id="headerComponent" layout="none" controller="SiteTemplateController">
+    <div class="headerCatLink">
+        <a href="#">
+            <apex:image url="{!URLFOR($Resource.CP_Styles, 'images/catLogo.png')}"/>
+        </a>
+    </div><!-- headerCatLink -->
+    
+    <div class="clear"></div>
+    
+    <div class="headerCatFcp">
+    <apex:outputLink value="http://www.catfinancial.com" ><apex:image url="{!URLFOR($Resource.CP_Styles, 'images/catFcpLogo.png')}"/></apex:outputLink>
+    
+        <div class="headerNav">
+            <apex:outputText rendered="{!NOT(ISPICKVAL($User.UserType,'Guest'))}">
+                <p>{!$Label.Greeting} {!$User.FirstName} {!$User.LastName}! &nbsp;
+                <apex:outputLink value="{!$Site.Prefix}/secur/logout.jsp">{!$Label.Logout}</apex:outputLink></p>
+            </apex:outputText>
+            <ul class="headerNavUl">
+                <li> <a href="CP_Help">{!$Label.HelpLink}</a> | </li>
+                <li><apex:outputLink value="http://www.catfinancial.com" target="_blank" >{!$Label.CompanyLink}</apex:outputLink></li>
+            </ul><!-- end headerNavUl -->
+        </div><!-- end headerNav -->
+        <div class="clear"></div>
+    </div><!-- end headerCatFcp -->
+</apex:component>

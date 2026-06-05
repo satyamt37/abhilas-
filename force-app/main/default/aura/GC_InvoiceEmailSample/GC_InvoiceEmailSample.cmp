@@ -1,0 +1,48 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes">
+	<aura:attribute name="formattedDate" type="String"/>
+	<aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+	<div class="slds-m-horizontal_small slds-m-vertical_small">
+		<table>
+	        <tr>
+	            <td>{!$Label.c.GP_From}:</td>
+	            <td>{!$Label.c.GP_Customer_Support_Email}</td>
+	        </tr>
+	        <tr>
+	            <td>{!$Label.c.GP_To}: </td>
+	            <td>{!$Label.c.GP_Example_Email}</td>
+	        </tr>
+	        <tr>
+	            <td>{!$Label.c.GP_Subject}:</td>
+	            <td>{!$Label.c.GP_Your_Caterpillar_Invoice_is_now_available}</td>
+	        </tr>
+	        <tr>
+	            <td>{!$Label.c.GP_Body}:</td>
+	            <td class="emailbody">{!$Label.c.GP_Invoice_Letter_Greeting}, 
+	                <br/>
+	            {!$Label.c.GP_The_following_statements}:
+	                <br/>
+	            {!$Label.c.GP_Example_Invoice_account_number} {!v.formattedDate}
+	                <br/>
+	            {!$Label.c.GP_Click_the_link_to_view}
+	                <br/>
+	            {!$Label.c.GP_Login_Website}
+	                <br/>
+	                <br/>
+	            {!$Label.c.GP_Do_not_wish_to_receive_notifications}
+	                <br/><br/>
+				{!$Label.c.GP_Sincerely},
+	                <br/>
+				{!$Label.c.GP_Administrator}
+	                <br/>
+				{!$Label.c.GP_Online_Account_Management_System}
+	                <br/>
+				{!$Label.c.GP_Caterpillar_Financial_Services_Corporation}
+	                <br/>
+				{!$Label.c.Customer_Support_Line}: 1-800-651-0567
+	                <br/>
+	            </td>
+	        </tr>
+	    </table>
+	   </div>
+</aura:component>

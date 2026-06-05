@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TP_BI_Strategy_Insurance_Count__c</fullName>
+    <inlineHelpText>You must create at least 1 Business Integration Dealer Strategy (Power, Mining, Insurance or Remarketing) for a Complete TAPP Document.</inlineHelpText>
+    <label>Insurance Count</label>
+    <summaryFilterItems>
+        <field>Dealer_Strategy__c.TP_Industry__c</field>
+        <operation>equals</operation>
+        <value>Insurance</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Dealer_Strategy__c.Account_Management_Tool__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

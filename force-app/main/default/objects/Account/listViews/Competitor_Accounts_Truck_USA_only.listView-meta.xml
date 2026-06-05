@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Competitor_Accounts_Truck_USA_only</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Type_of_Competitor__c</columns>
+    <columns>Financial_Products__c</columns>
+    <columns>Standard_Terms_Max__c</columns>
+    <columns>Standard_Terms_Min__c</columns>
+    <columns>Additional_Services__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Competitor_Account_Type</value>
+    </filters>
+    <filters>
+        <field>Currency__c</field>
+        <operation>equals</operation>
+        <value>USD</value>
+    </filters>
+    <filters>
+        <field>Competitor_Industry__c</field>
+        <operation>equals</operation>
+        <value>Machine</value>
+    </filters>
+    <filters>
+        <field>Competitor_Region__c</field>
+        <operation>notEqual</operation>
+        <value>Americas South,EAME,Asia Pacific</value>
+    </filters>
+    <label>Competitor Accounts - Truck (USA only)</label>
+    <language>en_US</language>
+    <sharedTo>
+        <role>NorthAmerica</role>
+        <roleAndSubordinates>NA_Eastern_Region</roleAndSubordinates>
+    </sharedTo>
+</ListView>

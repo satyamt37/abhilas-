@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VisionLink_Last_Updated__c</fullName>
+    <description>Calculates how many hours have passed since the last VisionLink status update. Used by the scheduler for checking to see if it needs to be refreshed.</description>
+    <externalId>false</externalId>
+    <formula>(Now() -  VisionLink_Timestamp__c) * 24</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Calculates how many hours have passed since the last VisionLink status update. Used by the scheduler for checking to see if it needs to be refreshed.</inlineHelpText>
+    <label>VisionLink Last Updated</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

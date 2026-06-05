@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dealer_Inspection_Checkbox</fullName>
+    <active>true</active>
+    <description>Once Dealer inspection Check box is checked it cannot be unchecked again</description>
+    <errorConditionFormula>AND(ISCHANGED(Drop_off_Dealer_Inspection_Cancelled__c), PRIORVALUE(Drop_off_Dealer_Inspection_Cancelled__c) = true)</errorConditionFormula>
+    <errorDisplayField>Drop_off_Dealer_Inspection_Cancelled__c</errorDisplayField>
+    <errorMessage>Once Dealer inspection Check box is checked it cannot be unchecked again</errorMessage>
+</ValidationRule>

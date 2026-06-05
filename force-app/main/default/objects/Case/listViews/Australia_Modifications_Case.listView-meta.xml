@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Australia_Modifications_Case</fullName>
+    <columns>CASES.CASE_NUMBER</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>Sub_Type__c</columns>
+    <columns>CASES.SUBJECT</columns>
+    <columns>Sub_Type_1__c</columns>
+    <columns>Sub_Status__c</columns>
+    <columns>Customer_Request_Close_Date__c</columns>
+    <columns>OWNER_NAME</columns>
+    <columns>Case_Age_Days__c</columns>
+    <columns>Total_Contracts_Added__c</columns>
+    <columns>RM_Transaction_Decision_Type__c</columns>
+    <columns>Dealer_Name__c</columns>
+    <columns>CASES.LAST_UPDATE_DATE_ONLY</columns>
+    <columns>CASES.STATUS</columns>
+    <columns>Application_receipt_date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>CASES.STATUS</field>
+        <operation>equals</operation>
+        <value>Open</value>
+    </filters>
+    <filters>
+        <field>CASES.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Case.Contract_Services,Case.Customer_Service,Case.Customer_Services</value>
+    </filters>
+    <filters>
+        <field>CASES.TYPE</field>
+        <operation>equals</operation>
+        <value>Contract Modification</value>
+    </filters>
+    <filters>
+        <field>Sub_Type_1__c</field>
+        <operation>notEqual</operation>
+        <value>Due Date Change</value>
+    </filters>
+    <filters>
+        <field>Country__c</field>
+        <operation>equals</operation>
+        <value>Australia,New Zealand</value>
+    </filters>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>notEqual</operation>
+        <value>Lynsey Bates</value>
+    </filters>
+    <filters>
+        <field>OWNER_NAME</field>
+        <operation>notEqual</operation>
+        <value>Karen Salton</value>
+    </filters>
+    <label>Australia Modifications</label>
+    <sharedTo>
+        <allInternalUsers></allInternalUsers>
+    </sharedTo>
+</ListView>

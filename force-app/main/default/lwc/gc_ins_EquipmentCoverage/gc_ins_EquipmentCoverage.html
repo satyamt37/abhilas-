@@ -1,0 +1,80 @@
+<template>
+  <template lwc:if={isLoading} class="slds-is-relative">
+    <lightning-spinner
+      alternative-text="Loading"
+      size="medium"
+      style="z-index: 100000"
+    ></lightning-spinner>
+  </template>
+  <div if:true={showSections}>
+    <div class="container">
+      <p class="slds-text-heading_small slds-text-title_bold">
+        {label.GC_Equipment_Coverage_Requested}
+      </p>
+      <c-gc-_-i-n-s-_-add-equipments
+        show-optional-coverage={showOptionalCoverage}
+        onsaveequipments={saveEquipmentData}
+        request={request}
+        request-data={requestData}
+        policy-data={policyData}
+        equipment-details={questionsData}
+        onverifyerrors={handleVerifyErros}
+        onenablesubmit={enableSubmitButton}
+        ondisablesubmit={disableSubmitButton}
+        onchange={handleOnChange}
+        onclearerror={handleClearError}
+      ></c-gc-_-i-n-s-_-add-equipments>
+    </div>
+    
+    <!--US 50145 ShowOptionalCoverage -->
+    <c-gc-_-ins-_-additional-coverage show-optional-coverage={showOptionalCoverage}  coverage-data={additionalCoverageData}
+      onenablesubmit={enableSubmitButton} ondisablesubmit={disableSubmitButton} request={requestData} onchange={handleOnChange}>
+    </c-gc-_-ins-_-additional-coverage> 
+    
+    <div if:true={request.customerRequest}>
+      <c-gc-_-i-n-s-_-application-notice
+        agreement-data={requestData}
+        onenablesubmit={enableSubmitButton}
+        ondisablesubmit={disableSubmitButton}
+        onchange={handleOnChange}
+      ></c-gc-_-i-n-s-_-application-notice>
+    </div>
+
+  </div>
+  <div class="container">
+    <div class="slds-grid slds-wrap slds-m-top_medium">
+      <div lwc:if={hasError} class="slds-col slds-size_1-of-1 slds-text-align_right">
+        <p class="errorMessageDisplay">{label.GC_Ins_ErrorHandling}</p>
+      </div>
+      <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+        <lightning-button
+          class="custom-button slds-m-top_medium"
+          label={label.GC_CVA_SaveExit}
+          onclick={handleSaveAndExit}
+          variant="brand-outline"
+          disabled={disableSaveExit}
+        ></lightning-button>
+        <lightning-button
+          label={label.GC_INS_BACK}
+          onclick={handlePrevScreen}
+          class="custom-button slds-m-top_medium"
+          variant="neutral"
+          disabled={disableBack}
+        ></lightning-button>
+        <lightning-button
+          label={label.GC_CVA_Submit}
+          onclick={handleSave}
+          class="custom-button slds-m-top_medium"
+          variant="brand"
+        >
+        </lightning-button>
+      </div>
+    </div>
+  </div>
+  <!-- <lightning-flow
+    if:true={renderFlow}
+    flow-api-name="Gc_ins_automated_email_confirmation"
+    flow-input-variables={flowInputVariables}
+    onstatuschange={handleStatusChange}
+  ></lightning-flow> -->
+</template>

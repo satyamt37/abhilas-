@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Condition_PastDue_NI__c</fullName>
+    <description>This field is a only needed for reporting to determine the percentage of pastdue net investment.</description>
+    <formula>IF( (Past_Due_31_60__c+ Past_Due_61_90__c+  Past_Due_91__c ) &gt; PD_Threshold_Amt__c , Net_Investment__c, 0 )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Condition_PastDue_NI</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

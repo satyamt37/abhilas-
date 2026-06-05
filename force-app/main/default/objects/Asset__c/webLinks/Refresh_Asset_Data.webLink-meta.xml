@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Refresh_Asset_Data</fullName>
+    <availability>online</availability>
+    <displayType>button</displayType>
+    <linkType>javascript</linkType>
+    <masterLabel>IL Refresh Asset Data</masterLabel>
+    <openType>onClickJavaScript</openType>
+    <protected>false</protected>
+    <url>{!REQUIRESCRIPT(&quot;/soap/ajax/23.0/connection.js&quot;)}
+{!REQUIRESCRIPT(&quot;/soap/ajax/14.0/apex.js&quot;)}
+
+var aSource = &apos;CRM&apos;;
+var aCountry = &quot;{!Asset__c.SOURCE__c}&quot;;
+var aCurrency = &quot;{!Asset__c.CurrencyIsoCode}&quot;;
+var aNum=&quot;{!Asset__c.Name}&quot;;
+var assetId = &quot;{!Asset__c.Id}&quot;;
+
+if(aCountry == &quot;&quot; || aCountry == null){
+alert(&quot;{!$Label.IL_FPD_Asset_Update_Empty_Country}&quot;);
+}else{
+
+alert(&quot;{!$Label.IL_FPD_Asset_Update_Wait_Msg}&quot;);
+var result = sforce.apex.execute(&quot;IL_Request_Asset_Info&quot;, &quot;fetchAssetInfo&quot;,{inAssetNum: aNum, inCountry: aCountry, inCurrency: aCurrency, inSource: aSource, inId: assetId});
+
+alert(result);
+window.location.assign(&quot;/&quot; + assetId);
+
+}</url>
+</WebLink>

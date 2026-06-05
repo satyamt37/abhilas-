@@ -1,0 +1,74 @@
+<template>
+    <div class="slds-grid slds-wrap">
+        <span
+        style="
+          font-family: arial;
+          font-size: 14px;
+          font-weight: bold;
+          padding-left: 0px;
+          padding-bottom: 10px;
+        "
+        >{managePaymentMandatesLables.infoMessageFirst}
+         </span>
+         <span
+         style="
+           font-family: arial;
+           font-size: 14px;
+           font-weight: bold;
+           padding-left: 0px;
+           padding-bottom: 10px;
+         "
+         >{managePaymentMandatesLables.infoMessageSecond}
+          </span>
+      <br />
+        <section class="slds-col slds-container_small slds-container_medium slds-col slds-size_1-of-1 slds-medium-size_2-of-7 slds-large-size_1-of-5 slds-container_large slds-container_x-large slds-p-right_small slds-p-top_x-small section_position_custom">
+  
+  <lightning-combobox      
+      label={managePaymentMandatesLables.code}
+      name={managePaymentMandatesLables.code}
+      value={selectedCountryCode}
+      onchange={itemsValueChange}
+      options={options}
+      class="form-field pay_from_custom margin_top_custom managePayment"
+      placeholder={code_placeholder}
+      variant={chooseCountryCodeVariant}
+       
+      >
+      
+  </lightning-combobox>
+  </section>
+  
+  <section
+  class="slds-col slds-container_small slds-container_medium slds-col slds-size_1-of-1 slds-medium-size_5-of-7 slds-large-size_4-of-5 slds-container_large slds-container_x-large slds-p-right_small section_position_custom" 
+  >
+  <lightning-input 
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    data-entry
+                    required="true"
+                    variant={mobileNumberVariant}
+                    onchange={itemsPhoneValueChange}
+                    placeholder={mobileNumber_placeholder}
+                    label={managePaymentMandatesLables.mobileNumber}
+                    class="form-field pay_from_custom margin_top_input_custom managePayment check_valid"
+                    value={completeMobileNumber}
+                    maxlength="25"
+                    minlength="3"
+                    onblur={checkValidity}
+                    onfocus={handleOnfocus}
+                    onfocusout={handleOnFcusOut}
+                    
+                    >
+                  </lightning-input>
+                  <!-- 
+                    onblur={checkValidity}
+                    onfocus={showInfo}
+                    ariaLabel="{!$Label.c.GC_MobilePhone}"  -->
+  </section>
+  <template if:true ={enableInfo}>
+  <lightning-icon icon-name="utility:warning" alternative-text="Warning!" variant="warning"
+              title="warning variant small" size="small"></lightning-icon> &nbsp; {managePaymentMandatesLables.notificationOnManagePaymentMandates}
+            </template>
+            </div>
+  </template>

@@ -1,0 +1,44 @@
+<messaging:emailTemplate renderUsingSystemContextWithoutSharing="True"
+ subject="{!$Label.GC_OCA_Add_Owner_Reminder_Email_Subject_1} {!JSINHTMLENCODE(relatedTo.Online_Credit_Application__r.Name)} {!$Label.GC_OCA_Add_Owner_Reminder_Email_Subject_2}" 
+    language="{!JSINHTMLENCODE(recipient.Portal_Locale__c)}" 
+    recipientType="Contact" 
+    relatedToType="Online_Credit_Application_Owner__c"
+>
+    <messaging:HtmlEmailBody >
+
+        <img src="https://s7d2.scene7.com/is/image/Caterpillar/CM20180801-53400-54523"/>
+        <apex:outputPanel rendered="{!IF(relatedTo.Co_Applicant_Type__c !='Business',true, false)}">
+            <p>{!$Label.GC_OCA_Greeting} {!JSINHTMLENCODE(relatedTo.First_Name__c)},</p>
+        </apex:outputPanel>
+        <apex:outputPanel rendered="{!IF(relatedTo.Co_Applicant_Type__c =='Business', true, false)}">
+            <p>{!$Label.GC_OCA_Greeting} {!JSINHTMLENCODE(relatedTo.Business_Name__c)},</p>
+        </apex:outputPanel>
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_Add_Owner_Reminder_Email_Paragraph_1}" escape="false">
+                <apex:param value="{!JSINHTMLENCODE(relatedTo.Online_Credit_Application__r.Business_Contact__r.Name)}"/>
+                <apex:param value="{!JSINHTMLENCODE(relatedTo.Online_Credit_Application__r.Account__r.Name)}"/>
+            </apex:outputText>
+        </p>
+
+            
+        <p>{!$Label.GC_OCA_Add_Owner_Reminder_Email_Paragraph_2}</p>
+        
+         <p>{!$Label.GC_OCA_Add_Owner_Reminder_Email_Paragraph_5} <b> {!JSINHTMLENCODE(relatedTo.Online_Credit_Application__r.Business_Contact__r.Name)} </b> {!$Label.GC_OCA_Add_Owner_Reminder_Email_Paragraph_6}</p>
+         
+          <p>{!$Label.GC_OCA_Add_Owner_Reminder_Email_Paragraph_3}</p>
+
+      <!--  <p><c:GC_OCA_RelatedPartyLink linkString="{!relatedTo.Encrypted_String__c}"/></p> -->
+
+        <p>
+            <apex:outputText value="{!$Label.GC_OCA_Add_Owner_Reminder_Email_Paragraph_4}" escape="false">
+                <apex:param value="{!JSINHTMLENCODE(relatedTo.Online_Credit_Application__r.Name)}"/>
+            </apex:outputText>
+        </p>
+
+        <c:GC_OCA_RelatedPartyButton buttonLabel="{!$Label.GC_Button_Label_Complete_My_Application}" linkString="{!JSINHTMLENCODE(relatedTo.Encrypted_String__c)}" 
+                                        language="{!JSINHTMLENCODE(relatedTo.Online_Credit_Application__r.Contact_Language__c)}"/>
+
+        <c:GC_MCF_Email_Footer />
+
+    </messaging:HtmlEmailBody>
+</messaging:emailTemplate>

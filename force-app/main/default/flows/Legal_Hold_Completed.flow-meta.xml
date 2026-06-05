@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Sending Email template &quot;Legal_Hold_Release_Notification&quot;</description>
+        <name>Legal_Hold_Release_Notification</name>
+        <label>Remarketing_Hold__c.Legal_Hold_Release_Notification</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <actionName>Remarketing_Hold__c.Legal_Hold_Release_Notification</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Update_RM_Asset_Status</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Remarketing_Hold__c.Legal_Hold_Release_Notification</nameSegment>
+    </actionCalls>
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Update Remarketing Hold related asset and send Email Alert &quot;Legal_Hold_Release_Notification&quot;</description>
+    <environments>Default</environments>
+    <interviewLabel>Legal Hold Completed {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Legal Hold Completed</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Update Remarketing Hold related Asset RM Asset Status field to Null</description>
+        <name>Update_RM_Asset_Status</name>
+        <label>Update RM Asset Status</label>
+        <locationX>176</locationX>
+        <locationY>431</locationY>
+        <inputAssignments>
+            <field>RM_Asset_Status__c</field>
+        </inputAssignments>
+        <inputReference>$Record.Asset__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Legal_Hold_Release_Notification</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>012F0000000rlI2IAI</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Legal_End_Date__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Remarketing_Hold__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

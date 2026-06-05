@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cat_Solutions</fullName>
+    <columns>SOURCE__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>CCAN__c</columns>
+    <columns>ACCOUNT.ADDRESS1_CITY</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>Cust_Number_of_Contracts__c</columns>
+    <columns>Customer_Since__c</columns>
+    <columns>Total_Past_Due__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Cat_Solutions_Contracts__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <filters>
+        <field>Total_Net_Investment__c</field>
+        <operation>greaterThan</operation>
+        <value>USD 250000</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.ADDRESS1_STATE</field>
+        <operation>equals</operation>
+        <value>al</value>
+    </filters>
+    <label>Cat Solutions&gt;250000</label>
+    <language>en_US</language>
+    <sharedTo>
+        <group>BusinessTechnology</group>
+        <roleAndSubordinatesInternal>Cat_Solutions</roleAndSubordinatesInternal>
+    </sharedTo>
+</ListView>

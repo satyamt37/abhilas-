@@ -1,0 +1,66 @@
+<aura:component controller="GC_MenuController" extends="forceCommunity:navigationMenuBase" implements="forceCommunity:availableForAllPageTypes" access="global">
+    <ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.doInit}"/>
+
+    <aura:attribute name="customMenuItems" type="Object[]" />
+    <aura:attribute name="customSubMenuItems" type="Object[]" />
+	<aura:attribute name="tempLabelAttr" type="String"/>
+    <aura:attribute name="tempLabelAttrSubMenu" type="String"/>
+    <aura:attribute name="tempLabelMenuType" type="String"/>
+    <aura:attribute name="isExpand" type="boolean" default="false"/>
+    <aura:attribute name="moreClass" type="string" default=""/>
+    <aura:attribute name="menuType" type="String"/>
+    <aura:attribute name="menuContainerClass" type="String" />
+
+    
+    <div class="main">
+        <div class="{!v.menuContainerClass}"> 
+            <ul class="">
+                <li aura:id="activeClass">
+                    <a class="linkPadding" onclick="{!c.gotoHome}">
+                        <img src="{!$Resource.GC_MCF_Logo}"/>
+                    </a>
+                </li>
+
+                
+                <aura:iteration items="{!v.customMenuItems}" var="item">
+                    <li class="slds-list__item">  
+                    <aura:if isTrue="{! not(empty(item.subMenuItems)) }">
+                            <!-- has submenus: show buttonMenu with arrow -->
+                            <div class="withSubItemsMenu">
+                                <lightning:buttonMenu 
+                                    alternativeText="{!item.mainMenuItem.displayLabel}" 
+                                    label="{!item.mainMenuItem.displayLabel}"
+                                    class="{!(item.active ? 'active buttonWithSubItems' : 'buttonWithSubItems')}" 
+                                    onselect="{!c.select}"
+                                    aura:id="mainMenuButton"
+                                    iconName="utility:switch"
+                                >
+                                    <div class="subItemsMenu">
+                                        <aura:iteration items="{!item.subMenuItems}" var="subItem">
+                                            <lightning:button 
+                                                label="{!subItem.displayLabel}" 
+                                                onclick="{!c.select}"
+                                                value="{!subItem.Page_Reference}"
+                                            />
+                                        </aura:iteration>
+                                    </div>
+                                </lightning:buttonMenu>
+                            </div>
+                            <aura:set attribute="else">
+                                <!-- no submenus: no arrow icon -->
+                                <lightning:button   
+                                    label="{!item.mainMenuItem.displayLabel}"
+                                    class="{!(item.active ? 'active' : '')}" 
+                                    onclick="{!c.select}"
+                                    aura:id="mainMenuButton"
+                                    value="{!item.mainMenuItem.Page_Reference}"
+                                >
+                                </lightning:button >
+                            </aura:set>
+                        </aura:if>
+                    </li>
+                </aura:iteration>
+            </ul>
+        </div>
+    </div>
+</aura:component>

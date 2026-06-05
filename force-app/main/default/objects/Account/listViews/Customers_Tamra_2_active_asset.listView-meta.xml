@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customers_Tamra_2_active_asset</fullName>
+    <columns>Account_Manager__c</columns>
+    <columns>SOURCE__c</columns>
+    <columns>CCAN__c</columns>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>ACCOUNT.PHONE1</columns>
+    <columns>Cust_Number_of_Contracts__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Unison_Customer_Account_Type,Account.Customer_Account_Type</value>
+    </filters>
+    <filters>
+        <field>SOURCE__c</field>
+        <operation>startsWith</operation>
+        <value>ID_</value>
+    </filters>
+    <filters>
+        <field>Total_Contracts_Financed__c</field>
+        <operation>greaterThan</operation>
+        <value>3</value>
+    </filters>
+    <filters>
+        <field>Cust_Number_of_Contracts__c</field>
+        <operation>equals</operation>
+        <value>2</value>
+    </filters>
+    <label>Customers - Tamra 2 active asset</label>
+    <language>en_US</language>
+</ListView>

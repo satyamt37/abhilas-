@@ -1,0 +1,113 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes" access="global">
+    <aura:attribute name="currentStep" type="String"/>
+    <aura:attribute name="progressTitle" type="String" />
+    <aura:attribute name="progressPercentage" type="Integer" default="0"/>
+    <aura:attribute name="progressStepper" type="List" default="[]"/>
+    <aura:attribute name="progressStatus" type="String"/>
+    <aura:attribute name="showContactUs" type="Boolean" default="true" />
+	<!--<ltng:require styles="{! $Resource.HorizontalCSS}"/> -->
+    <aura:attribute name="ocamobile" type="String" />
+	<aura:handler name="init" value="{!this}" action="{!c.init}"/>
+<ltng:require scripts="{!$Resource.GC_UtilityJs}" afterScriptsLoaded="{!c.init}"/>
+
+
+    <aura:registerEvent name="jumpToSection" type="c:GC_CC_Progress_Stepper_Events"/>
+
+	<aura:if isTrue="{!notequals(v.progressStatus, 'done')}">
+        	
+
+	<aura:if isTrue="{!notequals(v.ocamobile, 'yes')}">
+        
+        <div class="slds-wizard " role="navigation">
+            <ol class="slds-wizard__list ">
+                <aura:iteration items="{! v.progressStepper }" var="obj">
+                    <aura:if isTrue="{!and(equals(obj.component, v.currentStep),equals(obj.completed, false))}">
+                        <li class="slds-wizard__item slds-is-active">
+                            <a href="javascript:void(0);" class="slds-wizard__link">
+                                <span class="slds-wizard__marker"></span>
+                                <span class="slds-wizard__label slds-text-heading--label ">{!obj.name}</span>
+                            </a>
+                        </li>
+                        <aura:set attribute="else">
+                            <aura:if isTrue="{!equals(obj.completed, true)}">
+                                <li class="slds-wizard__item slds-is-active">
+                                    <a href="javascript:void(0);" class="slds-wizard__link">
+                                        <span class="slds-wizard__marker">
+                                        	<lightning:icon iconName="utility:check" class="slds-align_absolute-center slds-m-top_xx-small" size="x-small" alternativeText="Indicates approval"/>
+                                        </span>
+                                        <span class="slds-wizard__label slds-text-heading--label ">{!obj.name}</span>
+                                    </a>
+                                </li>
+                                <aura:set attribute="else">
+                                    <li class="slds-wizard__item">
+                                     	<a href="javascript:void(0);" class="slds-wizard__link">
+                                        	<span class="slds-wizard__marker"></span>
+                                        	<span class="slds-wizard__label slds-text-heading--label slds-truncate ">{!obj.name}</span>
+                                    	</a>
+                                    </li>
+                                </aura:set>
+                            </aura:if>
+                        </aura:set>
+                    </aura:if>
+                    
+                </aura:iteration>
+               
+			</ol>
+            <span class="slds-wizard__progress" style="z-index: 0;">
+      			<span class="slds-wizard__progress-bar" style="{! 'width: ' + v.progressPercentage + '%'}">
+    				
+    			</span>
+  			</span> 
+		</div>
+        </aura:if>
+    
+	<aura:if isTrue="{!notequals(v.ocamobile, 'no')}">
+        
+        
+        
+        <div class="slds-progress slds-progress_vertical" role="navigation">
+                 <ol class="slds-progress__list ">
+                <aura:iteration items="{! v.progressStepper }" var="obj"  indexVar="index">
+                   <aura:if isTrue="{!equals(obj.component, v.currentStep)}">
+                                     <li class="slds-progress__item slds-is-active">
+                                 <div class="slds-icon_container slds-icon-utility-success slds-progress__marker" >
+                                        <span class="slds-assistive-text">Active</span>
+                                        </div>
+                                        <div class="slds-progress__item_content slds-grid slds-grid_align-spread"><span class="step-link" data-index="{!index}" onclick="{!c.jumpToStep}">{!obj.name}</span> </div>
+                                         
+                          
+                        </li>
+                        <aura:set attribute="else">
+                            <aura:if isTrue="{!equals(obj.completed, false)}">
+                                <li class="slds-progress__item">
+                                         <div class="slds-progress__marker"></div>
+                                        <div class="slds-progress__item_content slds-grid slds-grid_align-spread">{!obj.name}</div>
+                                 </li>
+                                <aura:set attribute="else">
+                                    <li class="slds-progress__item slds-is-completed">
+                                         <span class="slds-icon_container slds-icon-utility-success slds-progress__marker slds-progress__marker_icon" title="Complete" style="background-color:rgb(0, 112, 210)!important;">
+                                                        <lightning:icon iconName="utility:success" alternativeText="Success" size="xx-small"/>
+                                                    </span>
+                                                    <div class="slds-progress__item_content slds-grid slds-grid_align-spread"><span class="step-link" data-index="{!index}" onclick="{!c.jumpToStep}">{!obj.name}</span></div>
+                                               
+                                     </li>
+                                </aura:set>
+                            </aura:if>
+                        </aura:set>
+                    </aura:if>
+                    
+                </aura:iteration>
+               
+			</ol>
+                  <div aria-valuemin="0" aria-valuemax="100" aria-valuenow="{!v.progressPercentage}" role="progressbar">
+                            <span class="slds-assistive-text">Progress: {!v.progressPercentage}%</span>
+                 
+            </div>
+		</div>
+        </aura:if>
+	</aura:if>
+                
+                
+                
+        
+</aura:component>

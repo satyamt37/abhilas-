@@ -1,0 +1,106 @@
+<aura:component controller="LEX_VL_BulkDisableController" implements="lightning:isUrlAddressable" access="global" >
+
+    <aura:attribute name="existingSchedule" type="Boolean" default="false" />
+    <aura:attribute name="schedulerRunning" type="Boolean" default="false" />
+    <aura:attribute name="shutdownHistory" type="List" default="[]" />
+    <aura:attribute name="profileName" type="String" default="" />
+    <aura:attribute name="schedule" type="List" default="[]" />
+    <aura:attribute name="vlShutdown" type="VisionLink_Shutdown__c" default="{}" />
+    <aura:attribute name="columns" type="List" default="[]" />
+    <aura:attribute name="serverAction" type="Boolean" default="false"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <aura:if isTrue="{!v.serverAction}">
+        <lightning:spinner alternativeText="$Label.c.Loading" size="x-large" />
+    </aura:if>
+
+    <aura:if isTrue="{!v.existingSchedule}">
+        <!-- TODO: create label for text -->
+        <ui:outputText value="A job is already scheduled" />
+    </aura:if>
+
+    <aura:if isTrue="{! (!v.schedulerRunning &amp;&amp; v.profileName == 'System Administrator')}" >
+        <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+            <lightning:button  variant="brand"
+                               label="Admin: Start Scheduler" title="Admin: Start Scheduler"
+                               onclick="{!c.startHourlyScheduler}" class="slds-m-right_large"/>
+        </div>
+    </aura:if>
+
+
+    <aura:if isTrue="{! !v.existingSchedule}">
+        <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+            <aura:iteration items="{! v.schedule}" var="field" >
+                <div class="slds-col slds-size--1-of-2">
+                    <ui:inputText value="{!v.vlShutdown.field}" required="{!field.required}" />
+                </div>
+                <div class="slds-col slds-size--1-of-2">
+                    <lightning:button  variant="brand"
+                                       label="Set Schedule" title="Set Schedule"
+                                       onclick="{!c.setDisableSchedule}" class="slds-m-right_large"/>
+                </div>
+            </aura:iteration>
+        </div>
+
+
+        <!--<div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">-->
+            <!--<aura:iteration items="{! v.schedule}" var="field" >-->
+                <!--<div class="slds-col slds-size&#45;&#45;1-of-2">-->
+                    <!--<ui:outputText value="{!v.vlShutdown.field}" />-->
+                <!--</div>-->
+                <!--<div class="slds-col slds-size&#45;&#45;1-of-2">-->
+                <!--</div>-->
+
+            <!--</aura:iteration>-->
+        <!--</div>-->
+    </aura:if>
+
+    <lightning:recordForm
+            objectApiName="VisionLink_Shutdown__c"
+            layoutType="Full"
+            columns="2"
+    />
+
+    <lightning:button  variant="brand"
+                       label="Cancel Existing Schedule" title="Cancel Existing Schedule"
+                       onclick="{!c.doCancelSchedule}" class="slds-m-right_large"/>
+
+
+    <div class="slds-grid slds-wrap slds-box slds-box_small slds-theme_default slds-p-around_x-small slds-m-vertical_x-small slds-gutters slds-m-horizontal_x-small slds-m-top_medium">
+        <c:GC_CC_DataTableClientSide
+                ShowSearch="false"
+                ShowPagination="false"
+                ShowTitle="true"
+                Title="{!$Label.c.LEX_VL_Shutdown_History}"
+                pagesize="10"
+                Columns="{!v.columns}"
+                Data="{!v.shutdownHistory}"
+                tableIdentifier="shutdownHistory"
+        />
+    </div>
+
+
+    <!--<br></br>-->
+    <!--<apex:pageBlock title="Shutdown History">-->
+        <!--<apex:pageBlockTable value="{!shutdownHistories}" var="history">-->
+            <!--<apex:column >-->
+                <!--<apex:outputLink value="/{!history.id}" rendered="{!NOT(ISNull(history.Shutdown_Start_Time__c))}">View</apex:outputLink>-->
+            <!--</apex:column>-->
+            <!--<apex:column value="{!history.Date__c}"/>-->
+            <!--<apex:column value="{!history.RecordType.Name}"/>-->
+            <!--<apex:column value="{!history.User__c}"/>-->
+            <!--<apex:column value="{!history.Shutdown_Time__c}"/>-->
+            <!--<apex:column value="{!history.Shutdown_Options__c}"/>-->
+            <!--<apex:column value="{!history.Shutdown_Start_Time__c}"/>-->
+            <!--<apex:column value="{!history.Shutdown_Finish_Time__c}"/>-->
+            <!--<apex:column value="{!history.Total_Machines__c}"/>-->
+            <!--<apex:column value="{!history.Failures__c}"/>-->
+        <!--</apex:pageBlockTable>-->
+    <!--</apex:pageBlock>-->
+
+
+
+
+
+</aura:component>

@@ -1,0 +1,50 @@
+<!--
+ - @author  fusteeb, Cat Financial
+ - @date    12/10/19
+ - @group 
+ -
+ - @description 
+ - A button action so that local office users with access can start the convert
+ - to managed process. 
+ -
+ - @log
+ - =============================================================================
+ - Date     Developer       Description
+ - =============================================================================
+ - 12/10/19  fusteeb		ALM2561 
+ -->
+<aura:component description="LEX_PL_SelectConvertToManaged" controller="LEX_PL_DetailController"
+                implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader"
+                access="global">
+    
+	<ltng:require scripts="{!$Resource.GC_UtilityJs}"/>
+
+    <aura:attribute name="userVLAccess" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="assetRecord" type="Asset__c" access="private"/>
+	<aura:attribute name="isSpinner" default="false" type="Boolean" access="private"/>
+	<!--<aura:attribute name="isSMSpinner" default="false" type="Boolean" access="private"/>-->
+
+	<force:recordData aura:id="forceRecord"
+	                  recordId="{!v.recordId}"
+	                  targetFields="{!v.assetRecord}"
+	                  fields="Id, Current_Hours__c, SerialNumber__c, SOURCE__c, PL_CurrentStatus__c,
+                              PL_Machine_Status_TimeStamp__c, PL_Schedule_Command__c,
+                              PL_Current_Start_Mode__c, PL_Start_Mode__c, PL_Start_Mode_TimeStamp__c,
+                              PL_Current_Tamper_Level__c, PL_Tamper_Level__c, PL_Tamper_Level_Timestamp__c "
+	                  mode="VIEW" 
+                      recordUpdated = "{!c.onInit}"/>  <!--bollit ALM 2712-->
+
+	<lightning:notificationsLibrary aura:id="notifLib"/>
+    
+    <!-- <aura:handler name="init" value="{!this}" action="{!c.onInit}" />   commented by //bollit ALM 2712 -->
+    <!--
+    <aura:if isTrue="{!v.isSpinner}">
+		<lightning:spinner variant="brand" size="large" alternativeText="Please Wait. Processing..."/>
+	</aura:if>
+    <p>{!format($Label.c.PL_WaitingForOperation, v.waitingSeconds)}</p>
+    <br/>
+    <footer class="slds-modal__footer">
+        <lightning:button variant="neutral" label="{!$Label.c.cancel}" title="{!$Label.c.cancel}" onclick="{!c.onCancel}"/>
+    </footer>
+    -->
+</aura:component>

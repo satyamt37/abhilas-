@@ -1,0 +1,109 @@
+<template>
+    <lightning-modal-header label={headerLabel}></lightning-modal-header>
+    <lightning-modal-body>
+        <div>
+            <template lwc:if={showSpinner}>
+                <lightning-spinner
+                    alternative-text="Loading"
+                    class="spinner"
+                ></lightning-spinner>
+            </template>
+        </div>
+        <div data-id="recordForm">
+            <div class="slds-clearfix slds-p-bottom_x-small">
+                <div class="slds-float_right req-header-text"><span class="err-msg-red">*</span> = Required Information</div>
+            </div>
+            <lightning-record-edit-form object-api-name="gc_CVA_Dealer_Default_Offer__c" record-type-id={recordTypeId} onsuccess={handleSuccess} onerror={handleError} onsubmit={handleSave} density="compact">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-align_absolute-center">
+                        <lightning-messages></lightning-messages>
+                    </div>
+                    <template lwc:if={isNewProduct}>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="dealer-profile" field-name="Dealer_Preference_Profile__c" value={wireRecordId} required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="term" field-name="Term__c" required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="currency" field-name="Currency__c" value="USD" required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="type-of-inspection" field-name="Type_of_Inspection__c" value="No Inspections Included" required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="product-group" field-name="Product_Group__c" required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="no-of-inspections" field-name="Number_of_Inspections_To_Include__c" required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="machine-status" field-name="Machine_Status__c" required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="pm-description" field-name="PM_Description__c" required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="hours" field-name="Hours__c" required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="digital-service" field-name="Digital_Service__c" required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="labor-rate-code" field-name="Labor_Rate_Code__c" required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="interval-sequence" field-name="Interval_Sequence__c" required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="filter-discount-code" field-name="Filter_Discount_Code__c" required></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="dealer-profile" field-name="Dealer_Preference_Profile__c" value={wireRecordId}></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="term" field-name="Term__c"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="product-group" field-name="Product_Group__c"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="machine-status" field-name="Machine_Status__c"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="pm-description" field-name="PM_Description__c"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="hours" field-name="Hours__c"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="digital-service" field-name="Digital_Service__c"></lightning-input-field>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-var-p-around_small">
+                            <lightning-input-field data-id="comments" field-name="Comments__c"></lightning-input-field>
+                        </div>
+                    </template>
+                </div>
+                <div class="button-container slds-clearfix">
+                    <div class="buttons slds-float_right slds-p-around_small">
+                        <lightning-button
+                            variant="brand-outline"
+                            label={labels.cancel}
+                            onclick={handleCancel}
+                            class="slds-m-right_small"
+                        ></lightning-button>
+                        <lightning-button
+                            variant="brand"
+                            type="submit"
+                            label={labels.save}
+                        ></lightning-button>
+                    </div>
+                </div>
+            </lightning-record-edit-form>
+        </div>
+    </lightning-modal-body>
+</template>

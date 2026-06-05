@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Seattle_CBC_Customers_Late</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>CCAN__c</columns>
+    <columns>ACCOUNT.ADDRESS1_CITY</columns>
+    <columns>ACCOUNT.ADDRESS1_STATE</columns>
+    <columns>Cust_Number_of_Contracts__c</columns>
+    <columns>Total_Net_Investment__c</columns>
+    <columns>Customer_Classification__c</columns>
+    <columns>SOURCE__c</columns>
+    <columns>Cust_Type_of_Business__c</columns>
+    <columns>Customer_Since__c</columns>
+    <columns>Total_Past_Due_121__c</columns>
+    <columns>Total__c</columns>
+    <columns>Total_Past_Due_31_60__c</columns>
+    <columns>Total_Past_Due_61_90__c</columns>
+    <columns>Total_Past_Due_91_120__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>ACCOUNT.RECORDTYPE</field>
+        <operation>equals</operation>
+        <value>Account.Customer_Account_Type</value>
+    </filters>
+    <filters>
+        <field>ACCOUNT.ADDRESS1_STATE</field>
+        <operation>equals</operation>
+        <value>AK,CA,ID,MT,OR,WA</value>
+    </filters>
+    <label>Seattle Customers - Late Charges</label>
+    <language>en_US</language>
+    <sharedTo>
+        <roleAndSubordinates>NABCSalesMgr</roleAndSubordinates>
+        <roleAndSubordinates>US_Seattle</roleAndSubordinates>
+    </sharedTo>
+</ListView>

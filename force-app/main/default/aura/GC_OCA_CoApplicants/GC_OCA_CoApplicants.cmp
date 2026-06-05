@@ -1,0 +1,728 @@
+<aura:component access="global" controller="GC_OnlineCreditAppController" >
+    <aura:attribute name="ocaRegistration" type="Online_Credit_Application__c" default="{}"/>
+    <aura:attribute name="manageOwner" type="Online_Credit_Application_Owner__c" default="{}"/>
+    <aura:attribute name="formSettings" type="Object" />
+    <aura:attribute name="countrySettings" type="TA_Country__c" />
+    <aura:attribute name="SectionIndex" type="Integer"/>
+    <aura:attribute name="DisableNextSection" type="Boolean" default="false"/>
+    <aura:attribute name="DisableSaveButton" type="Boolean" default="false"/>
+    <aura:attribute name="DisplayAddCoapplicants" type="Boolean" default="false"/>
+    <aura:attribute name="requiredFields" type="Object"/>
+    <aura:attribute name="parentMethod" type="Aura.Component" required="true"/>
+    <aura:attribute name="isPrimaryorOwner" type="String" default="none"/>
+    <aura:attribute name="closeModal" type="Boolean" default="false"/>
+    <aura:attribute name="closeModalMsg" type="String" default="{!$Label.c.GC_OCA_Delete_CoApplicants_Warn_Message}"/>
+    <aura:attribute name="primeOwner" type="List" default="[]"/>
+    <aura:attribute name="coApplicantList" type="List" default="[]"/>
+    <aura:attribute name="CoApplicantTypeOptions" type="List" default="{!$Label.c.GC_OCA_CoApplicant_CS_Options}"/>
+    <aura:attribute name="CoApplicantTypeOptionsPrincipal" type="List" default="{!$Label.c.GC_OCA_CoApplicant_CA_Options_Principal}"/>
+    <aura:attribute name="CoApplicantTypeOption" type="String" default="Individual"/>
+    <aura:attribute name="CoApplicantTypeOptionPrincipal" type="String" default=""/>
+    <!--<aura:attribute name="CoSignerTypeOptions" type="List" default="{!$Label.c.GC_OCA_CoApplicant_CS_Options}"/>-->
+    <!--<aura:attribute name="CoSignerTypeOption" type="String" default="Individual"/>-->
+    <aura:attribute name="displayCoSinger" type="boolean" default="false"/>
+    <aura:attribute name="displayBusinessName" type="boolean" default="false"/>
+    <aura:attribute name="displayOwnership" type="boolean" default="false"/>
+    <aura:attribute name="ocamobile" type="String" />
+    <aura:attribute name="FirstName" type="String" default=""/>
+    <aura:attribute name="LastName" type="String" default=""/>
+    <aura:attribute name="MiddleName" type="String" default=""/>
+    <aura:attribute name="SecondLastName" type="String" default=""/>
+    <aura:attribute name="Email" type="String" default=""/>
+    <aura:attribute name="OwnershipPercentage" type="String" default=""/>
+    <aura:attribute name="closeAddCoAppModal" type="Boolean" default="false" access="private"/>
+    <aura:attribute name="isCatCard" type="Boolean" default="false" />
+ 
+    <aura:attribute name="BusinessName" type="String" default=""/>
+    <aura:attribute name="coSignerTypeRequired" type="boolean" default="false"/>
+    <aura:attribute name="firstNameRequired" type="boolean" default="true"/>
+    <aura:attribute name="lastNameRequired" type="boolean" default="true"/>
+    <aura:attribute name="MiddleNameRequired" type="boolean" default="true"/>
+    <aura:attribute name="SecondLastNameRequired" type="boolean" default="true"/>
+    <aura:attribute name="emailRequired" type="boolean" default="true"/>
+    <aura:attribute name="ownershipRequired" type="boolean" default="true"/>
+    <aura:attribute name="businessNameRequired" type="boolean" default="false"/>
+    <aura:attribute name="progressStepper" type="List"/>
+    <aura:attribute name="nextSectionLabel" type="String" default="{!$Label.c.GC_OCA_Button_Label_Next}"/>
+    <aura:attribute name="coApplicantColumns" type="List" />
+    <aura:attribute name="primaryOrOwnerColumns" type="List" />
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+    <aura:handler name="rowAction" event="c:GC_CC_DataTable_RowEvent" action="{!c.handleRowAction}"/>
+    <aura:registerEvent name="saveAndExit" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:registerEvent name="nextSection" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:registerEvent name="goBack" type="c:GC_CC_Progress_Stepper_Events"/>
+    <aura:attribute name="curretCoAppEditRecId" type="String" />
+    <aura:attribute name="disableFromPrimary" type="boolean" default="true"/>
+    <aura:attribute name ="showCoappPage" type="boolean" default="false"/> 
+    <aura:attribute name="triggerNextValidation" type="Boolean" default="false"/>
+    <aura:attribute name="PrimaryApplicantNextDisabled" type="Boolean"/>
+
+    <!-- Director Section -->
+     
+         <aura:attribute name="isDirectorListEmpty" type="Boolean" default="false"/>
+    <aura:attribute name="directorsColumns" type="List" />
+    <aura:attribute name="directorDraftValues" type="Object[]"/>
+    <aura:attribute name="displayDirectorSection" type="Boolean" default="false" />
+    <aura:attribute name="enableDirectorFunctionality" type="Boolean" default="false" />
+    <aura:attribute name="isSaving" type="Boolean" default="false"/>
+    <aura:attribute name="CountryList" type="List" default="[]"/>
+    <aura:attribute name="deleteDirectorModal" type="Boolean" default="false"/>
+    <aura:attribute name="starValue" type="String" default="* "/>
+    <aura:attribute name="newDirector" type="Director__c"
+                    default="{
+                                'sobjectType':'Director__c',
+                                'FirstName__c':'',
+                                'LastName__c':'',
+                                'Country__c':'',
+                                'DateOfBirth__c':null,
+                                'PoliticallyExposed__c':false,
+                                'PEPOptionValue':'',
+                                'Id': null
+                            }"/>
+    <aura:attribute name="PEPoptions" type="List" />
+
+    <aura:registerEvent name="OCA_CoApplicant" type="c:OCA_CatCard_Evt" />
+   
+    <aura:handler event="c:OCA_CoApplicant_Evt" action="{!c.percentOfOwner}"/>	
+    <aura:handler event="c:GC_OCA_AdditionalCoappEvent" action="{!c.showCoappPage}"/> 
+    <aura:attribute name="percentageOfPrimeOwner" type="Integer" default="0"/>
+    <!-- START: #55858 - Added flag to check co-applicant added --> 
+  	<aura:attribute name="checkCoAppli" type="Boolean"  default="false"/>
+    <!-- END: #55858 - Added flag to check co-applicant added --> 
+    <!--add to hide coapp page when additonCoapp page is displayed -->
+     <aura:if isTrue="{!v.showCoappPage == false}">
+    <!--<aura:if isTrue="{!equals(v.DisplayAddCoapplicants,false)}">-->
+      
+        <aura:if isTrue="{!v.isCatCard == true}">
+            <h3 class="sub-section">
+                {!$Label.c.GC_OCA_CoApplicants}
+            </h3>
+    <aura:set attribute="else">
+        <h2 class="slds-text-heading_medium">
+            {!$Label.c.GC_OCA_CoApplicants}
+        </h2>
+    </aura:set>
+        </aura:if>
+
+        <p class="sub-summary">
+            <lightning:formattedRichText value="{!$Label.c.GC_OCA_Additional_Owners_Info}"/><br/>
+            <aura:if isTrue="{!equals(v.formSettings.Display_SecondSubTitle_Message__c,true)}">
+                <lightning:formattedRichText value="{!$Label.c.GC_OCA_Additional_Owners_Info1}"/>
+                <!--<lightning:formattedRichText value="{!$Label.c.GC_OCA_Additional_Owners_Info2}"/>-->
+            </aura:if>
+        </p>
+        
+        
+        <div class="slds-col slds-size_1-of-2 slds-m-bottom_medium">
+            <lightning:button label="{!$Label.c.GC_OCA_Add_CoApplicant}"
+                              onclick="{!c.displayAddCoApplicant}"
+                              class="slds-m-top_medium slds-wrap slds-cell-wrap"/>
+			
+        </div>
+        <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+        <aura:if isTrue="{!equals(v.ocaRegistration.Are_you_oca_owner__c,true)}">
+        <c:GC_CC_DataTableClientSide aura:id="primaryApplicant"
+                                     tableIdentifier="primaryApplicant"
+                                     ShowSearch="false"
+                                     ShowPagination="false"
+                                     ShowTitle="false"
+                                     HideCheckboxColumn="true"
+                                     Columns="{!v.primaryOrOwnerColumns}"
+                                     Data="{!v.primeOwner}"
+                                     sortedBy="Name"
+                                     sortedDirection="DESC"
+                                     NoDataAvailableMessage="{!$Label.c.GC_OCA_No_Primary_Applicants}"
+                                     />
+        </aura:if>
+        
+        	<c:GC_CC_DataTableClientSide aura:id="CoApplicants"
+                                         tableIdentifier="CoApplicants"
+                                         ShowSearch="false"
+                                         ShowPagination="false"
+                                         ShowTitle="false"
+                                         HideCheckboxColumn="true"
+                                         Columns="{!v.coApplicantColumns}"
+                                         Data="{!v.coApplicantList}"
+                                         sortedBy="Name"
+                                         sortedDirection="DESC"
+                                         NoDataAvailableMessage="{!$Label.c.GC_OCA_No_Co_Applicants}"
+                                         />
+        </aura:if>
+        <aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+            <aura:iteration items="{!v.primeOwner}" var="obj" >
+                <article class="slds-card slds-m-top_medium">
+                    <div class="slds-card__header slds-grid">
+                        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                            
+                            <div class="slds-media__body">
+                                <span>
+                                    <lightning:formattedText class="slds-text-body_small slds-text-title_caps" value="{!$Label.c.GC_OCA_Primary_Applicant_Summary_Title}"/><br/>
+                                </span>                                
+                                <span>
+                                    <lightning:formattedText class="slds-truncate" value="{!obj.Name}"/>
+                                </span>
+                            </div>                            
+                        </header>                        
+                    </div>
+                    <div class="slds-card__body slds-card__body_inner">
+                        <lightning:formattedText class="slds-text-title_caps slds-text-body_small" value="{!$Label.c.GC_OCA_Type_Percentage}"/><br/>
+                        <lightning:formattedText value="{!obj.TypeAndPrecentage}"/>
+                    </div>
+                </article>
+            </aura:iteration>
+        	<aura:iteration items="{!v.coApplicantList}" var="obj" >
+                <article class="slds-card">
+                    <div class="slds-card__header slds-grid">
+                        <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                            
+                            <div class="slds-media__body">
+                                <span>
+                                    <lightning:formattedText class="slds-text-title_caps slds-text-body_small" value="{!$Label.c.GC_OCA_CoApplicant_s}"/><br/>
+                                </span>                                
+                                <span>
+                                    <lightning:formattedText class="slds-truncate" value="{!obj.Name}"/>
+                                </span>
+                            </div>
+                            <div >
+                                <ul class="slds-button-group-row">
+  									<li class="slds-button-group-item">
+                                        <lightning:buttonIcon name="edit" value="{!obj}" iconName="utility:edit" onclick="{!c.handleCardAction}" />
+                                    </li>
+                                    <li class="slds-button-group-item">
+                                        <lightning:buttonIcon name="delete" value="{!obj}" iconName="utility:delete" onclick="{!c.handleCardAction}" />
+                                    </li>
+                                </ul>                                
+                            </div>
+                        </header>                        
+                    </div>
+                    <div class="slds-card__body slds-card__body_inner">
+                        <lightning:formattedText class="slds-text-title_caps slds-text-body_small" value="{!$Label.c.GC_OCA_Type_Percentage}"/><br/>
+                        <lightning:formattedText value="{!obj.TypeAndPrecentage}"/>
+                    </div>
+                </article>
+            </aura:iteration>
+        </aura:if>
+
+        <!-- Start: Add Director Section -->
+        <aura:if isTrue="{!v.enableDirectorFunctionality}">
+        <aura:if isTrue="{!and(v.countrySettings.Country_Code__c == 'CA',v.ocaRegistration.Business_Type__c != 'Sole Proprietor')}">
+            <div class="slds-col slds-size_1-of-2 slds-m-bottom_medium">
+                <lightning:button label="{!$Label.c.GC_OCA_Add_Director}"
+                                onclick="{!c.addDirector}"
+                                class="slds-m-top_medium slds-wrap slds-cell-wrap"/>
+            </div>
+            <div>
+                <aura:if isTrue="{!v.displayDirectorSection}">
+                    <span style="color:rgb(194, 57, 52);">*</span><lightning:formattedRichText value="{!$Label.c.GC_OCA_AddDirectorSectionDescription}"/>
+                    <h3 class="sub-section">
+                        {!$Label.c.GC_OCA_AddDirectorSectionHeader}
+                    </h3>
+                    <lightning:input
+                        aura:id="directorId"
+                        name="DirectorFirstName"        
+                        label="{!$Label.c.GC_OCA_Field_Label_Director_First_Name}"    
+                        placeholder="{! v.starValue + $Label.c.GC_OCA_Field_Label_Director_First_Name}"
+                        variant="{!empty(v.newDirector.FirstName__c) ? 'label-hidden' : 'standard'}" 
+                        pattern="^[A-Za-z.,' ]+$"
+                        value="{!v.newDirector.FirstName__c}"
+                        required="true"
+                        onchange="{!c.validateDirectorFields}"
+                    />
+                    <lightning:input
+                        aura:id="directorId"
+                        name="DirectorLastName"     
+                        label="{!$Label.c.GC_OCA_Field_Label_Director_Last_Name}"             
+                        placeholder="{! v.starValue + $Label.c.GC_OCA_Field_Label_Director_Last_Name}"
+                        variant="{!empty(v.newDirector.LastName__c) ? 'label-hidden' : 'standard'}" 
+                        pattern="^[A-Za-z.,' ]+$"
+                        value="{!v.newDirector.LastName__c}"
+                        required="true"
+                        onchange="{!c.validateDirectorFields}"
+                    />
+                    <lightning:combobox
+                        aura:id="directorId"
+                        name="residence"
+                        label="{!$Label.c.GC_OCA_Field_Label_Director_Country_of_Residence}"
+                        placeholder="{!$Label.c.GC_OCA_Field_Label_Director_Country_of_Residence}"
+                        options="{!v.CountryList}"
+                        value="{!v.newDirector.Country__c}"
+                        variant="{!empty(v.newDirector.Country__c) ? 'label-hidden' : 'standard'}" 
+                        onchange="{!c.validateDirectorFields}"
+                    />
+                    
+                    <lightning:input 
+                        aura:id="directorId"
+                        name="DirectorDOB" 
+                        type="date"
+                        label="{!$Label.c.GC_OCA_Field_Label_Director_DOB}" 
+                        placeholder="{!$Label.c.GC_OCA_Field_Label_Director_DOB}" 
+                        value="{!v.newDirector.DateOfBirth__c}"
+                        variant="{!empty(v.newDirector.DateOfBirth__c) ? 'label-hidden' : 'standard'}" 
+                        onchange="{!c.validateDirectorFields}"
+                    />	
+
+                    <label class="slds-form-element__label">
+                            <span style="color:rgb(194, 57, 52)">*</span>
+                               {!$Label.c.GC_OCA_PEP_Option}&nbsp;            
+                            <div class="tooltips"> 
+                                <div class="help-icon">
+                                     <lightning:icon iconName="utility:info" size="xx-small" variant="base"/> 
+                                     <span class="tooltiptext"> 
+                                        <lightning:formattedRichText value="{!$Label.c.GC_OCA_PEP_Tooltip}" /> 
+                                        </span>
+                                        </div>
+                                        </div>
+                    </label>
+                    <lightning:radioGroup name="PEPOptionDir"
+                                                aura:id="directorId"
+                                                id="v.PEPOptionDir"
+                                                label=""
+                                                variant="label-hidden" class="hide-standard-label"
+                                                required="true"
+                                                options="{!v.PEPoptions}"
+                                                value="{!v.newDirector.PEPOptionValue}"
+                                                onchange="{!c.validateDirectorFields}"
+                                            />
+                    <!--
+                    <div class="slds-grid">
+                        <div class="slds-col slds-size_1-of-12" style="margin-right: -1.2rem;margin-top: 6px">
+                            <lightning:input 
+                                        aura:id="directorId"
+                                        type="checkbox"
+                                        name="PEP" 
+                                        checked="{!v.newDirector.PoliticallyExposed__c}"
+                                        style="margin: 0 !important;padding: 0 !important;"
+                            />
+                        </div>
+                        <div class="slds-col slds-size_11-of-12">
+                            <label class="slds-form-element__label">
+                                {!$Label.c.GC_OCA_PEP_Option}&nbsp;          
+                                <div class="tooltips"> 
+                                    <div class="help-icon">
+                                        <lightning:icon iconName="utility:info" size="xx-small" variant="base"/> 
+                                        <span class="tooltiptext"> 
+                                            <lightning:formattedRichText value="{!$Label.c.GC_OCA_PEP_Tooltip}" /> 
+                                        </span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    -->
+                    <lightning:button   label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+                                        onclick="{!c.handleCancelDirector}"
+                                        class="slds-m-top_medium"/>      
+                    <lightning:button   label="{!$Label.c.GC_OCA_Button_Label_Save}"
+                                        onclick="{!c.handleSaveNew}" 
+                                        class="slds-m-top_medium" 
+                                        variant="brand"         
+                                        disabled="{!v.isSaving}"                            
+                                    />   
+                
+                </aura:if>
+                <c:GC_CC_DataTableClientSide aura:id="Directors"
+                                                tableIdentifier="Directors"
+                                                ShowSearch="false"
+                                                ShowPagination="false"
+                                                ShowTitle="false"
+                                                HideCheckboxColumn="true"
+                                                Columns="{!v.directorsColumns}"
+                                                Data="{!v.directorDraftValues}"
+                                                sortedBy="Name"
+                                                sortedDirection="DESC"
+                                                NoDataAvailableMessage="{!$Label.c.GC_OCA_No_Directors}"
+                    />
+            </div>
+        </aura:if>
+                
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-director-01" aria-modal="true"
+                 aria-describedby="modal-content-director-id-1"
+                 class="{! 'slds-modal ' + if(v.deleteDirectorModal, 'slds-fade-in-open','')}">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                        {!$Label.c.GC_OCA_Field_Label_Director_Delete}
+                    </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <p>
+                        {!v.closeModalMsg}
+                    </p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick="{!c.cancelDeleteDirector}">
+                        {!$Label.c.GP_No}
+                    </button>
+                    <button class="slds-button slds-button_brand" onclick="{!c.removeDirector}">
+                        {!$Label.c.GP_Yes}
+                    </button>
+                </footer>
+            </div>
+        </section>
+        <div class="{! 'slds-backdrop ' + if(v.deleteDirectorModal, 'slds-backdrop_open','')}"></div>
+        </aura:if>
+        <!-- End: Add Director Section -->
+
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+                 aria-describedby="modal-content-id-1"
+                 class="{! 'slds-modal ' + if(v.closeModal, 'slds-fade-in-open','')}">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">
+                        {!$Label.c.GC_OCA_Delete_CoApplicant_Info}
+                    </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <p>
+                        {!v.closeModalMsg}
+                    </p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick="{!c.cancelDelete}">
+                        {!$Label.c.GP_No}
+                    </button>
+                    <button class="slds-button slds-button_brand" onclick="{!c.deleteApplicant}">
+                        {!$Label.c.GP_Yes}
+                    </button>
+                </footer>
+            </div>
+        </section>
+        <div class="{! 'slds-backdrop ' + if(v.closeModal, 'slds-backdrop_open','')}"></div>
+        
+        
+    <!--</aura:if>-->
+    
+    <!--<aura:if isTrue="{!equals(v.DisplayAddCoapplicants,true)}">-
+        
+        <h2 class="slds-text-heading_medium">
+            {!$Label.c.GC_OCA_Add_CoApplicants}
+        </h2>
+        
+        <span class="sub-summary">
+            <lightning:formattedRichText value="{!$Label.c.GC_OCA_CoApplicant_Section_1_title}"/>    
+        </span>
+        <p>
+            <span style="color:red;">*</span><lightning:formattedRichText value="{!$Label.c.GC_OCA_Required_Fields}"/>
+            <br/>
+            <br/>
+        </p>
+        <div class="sub-body">	
+            <aura:if isTrue="{!and(equals(v.formSettings.Display_Co_Applicant_Type__c,true), v.ocaRegistration.Owner_Type__c == 'Owner')}">                
+                <lightning:radioGroup name="CoApp"
+                                      aura:id="ocaRegistration"
+                                      required="{!v.formSettings.Co_Applicant_Type_Required__c}"
+                                      label="{!$Label.c.GC_OCA_Field_Label_CoApplicant}"
+                                      options="{! v.CoApplicantTypeOptions }"
+                                      value="{! v.CoApplicantTypeOption }"
+                                      onblur="{!c.validateAllFields}"
+                                      onchange="{!c.handleCoApplicant}"/>
+            </aura:if>
+            <aura:if isTrue="{!and(equals(v.formSettings.Display_Co_Applicant_Type__c,true), v.ocaRegistration.Owner_Type__c == 'Principal')}">                
+                <lightning:radioGroup name="CoApp"
+                                      aura:id="ocaRegistration"
+                                      required="{!v.formSettings.Co_Applicant_Type_Required__c}"
+                                      label="{!$Label.c.GC_OCA_Field_Label_CoApplicant}"
+                                      options="{! v.CoApplicantTypeOptionsPrincipal }"
+                                      value="{! v.CoApplicantTypeOption }"
+                                      onblur="{!c.validateAllFields}"
+                                      onchange="{!c.handleCoApplicant}"/>
+            </aura:if>
+            <aura:if isTrue="{!and(equals(v.formSettings.Display_Co_Applicant_Type__c,true))}">                
+                <lightning:radioGroup name="CoSignerType"
+                                      aura:id="ocaRegistration" 
+                                      required="{!v.formSettings.Co_Applicant_Type_Required__c}"
+                                      label="{!$Label.c.GC_OCA_Field_Label_CoApplicant}"
+                                      options="{! v.CoApplicantTypeOptions }"
+                                      value="{! v.CoApplicantTypeOption }"
+                                      onblur="{!c.validateAllFields}"
+                                      onchange="{!c.handleCoApplicant}"/>	 
+            </aura:if>
+            <aura:if isTrue="{!equals(v.displayBusinessName,false)}">
+                <aura:if isTrue="{!equals(v.formSettings.Display_First_Name__c,true)}">
+                    <lightning:input
+                                     required="{!v.firstNameRequired}"
+                                     aura:id="ocaRegistration" name="First_Name_Required__c"
+                                     label="{!$Label.c.GC_OCA_Field_Label_CoApplicant_First_Name}"                     
+                        			 placeholder="{!if(v.firstNameRequired, '* ','') + $Label.c.GC_OCA_Field_Label_CoApplicant_First_Name}"
+                                     variant=""
+                                     value="{!v.FirstName}" onchange="{!c.validateAllFields}"/>
+                </aura:if>
+                <aura:if isTrue="{!equals(v.formSettings.Display_Last_Name__c,true)}">
+                    <lightning:input
+                                required="{!v.lastNameRequired}"
+                                aura:id="ocaRegistration"
+                                name="Last_Name_Required__c"
+                                label="{!$Label.c.GC_OCA_Field_Label_CoApplicant_Last_Name}"
+                        	    placeholder="{!if(v.lastNameRequired, '* ','') + $Label.c.GC_OCA_Field_Label_CoApplicant_Last_Name}"
+                                variant=""                                     
+                                value="{!v.LastName}" onchange="{!c.validateAllFields}"/>
+                </aura:if>
+            </aura:if>
+            
+            <aura:if isTrue="{!and(equals(v.formSettings.Display_Business_Name__c,true), equals(v.displayBusinessName,true))}">
+                <lightning:input
+                                 required="{!v.businessNameRequired}"
+                                 aura:id="ocaRegistration"
+                                 name="Business_Name_Required__c"
+                                 label="{!$Label.c.GC_OCA_Field_Label_CoApplicant_Business_Name}"
+                        	     placeholder="{!if(v.businessNameRequired, '* ','') + $Label.c.GC_OCA_Field_Label_CoApplicant_Business_Name}"
+                                 variant=""                                 
+                                 value="{!v.BusinessName}" onchange="{!c.validateAllFields}"/>
+            </aura:if>
+            <aura:if isTrue="{!equals(v.formSettings.Display_Email__c,true)}">
+				                
+                <lightning:input 
+                                 type="email"                                 
+                                 required="{!v.formSettings.Email_Required__c}"
+                                 aura:id="ocaRegistration"
+                                 name="Email_Required__c"
+                                 label="{!$Label.c.GC_OCA_Field_Label_CoApplicant_Email}"
+                                 pattern="[a-zA-Z0-9!#$%'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])"
+                             	 messageWhenPatternMismatch="{!$Label.c.PC_EmailPatternMismatch}"
+                        	     placeholder="{!if(v.formSettings.Email_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_CoApplicant_Email}"
+                                 variant=""                                   
+                                 value="{!v.Email}" onchange="{!c.validateAllFields}"/>
+                
+            </aura:if>
+         <aura:if isTrue="{!and(equals(v.formSettings.Display_CoOwnership_Percentage__c,true), equals(v.displayOwnership,true))}">
+                <lightning:input
+                                 type="number"
+                                 min="0"
+                                 max="100"
+                                 required="{!v.ownershipRequired}"
+                                 aura:id="ocaRegistration"
+                                 name="Ownership_Percentage_Required__c"
+                                 label="{!$Label.c.GC_OCA_Field_Label_CoApplicant_Ownership_Pct}"
+                        	     placeholder="{!if(v.ownershipRequired, '* ','') + $Label.c.GC_OCA_Field_Label_CoApplicant_Ownership_Pct}"
+                                 variant=""                                  
+                                 value="{!v.OwnershipPercentage}" onchange="{!c.validateAllFields}"/>
+          </aura:if>
+        </div>
+        <hr/>
+        <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+            <div class="slds-col slds-size_1-of-1 slds-text-align_right">                
+            <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot }"
+                                onclick="{!c.hideAddCoApplicant}"
+                                class="slds-m-top_medium"/>
+            <lightning:button label="{!$Label.c.GC_OCA_Add_Co_Applicant}"
+                                onclick="{!c.saveCoApplicant}" 
+                                class="slds-m-top_medium" variant="brand"                                     
+                                disabled="{!equals(v.DisableSaveButton, true)}"/>                
+            </div>
+        </aura:if>
+        <aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+            <div class="slds-grid slds-wrap slds-footer-wrap slds-gridalign-space
+                slds-grid_align-center slds-m-top_medium" role="group">
+                <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                    <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot }"
+                                      onclick="{!c.hideAddCoApplicant}"
+                                      class="slds-max-small-size_1-of-1 slds-small-size_1-of-2"/>
+                </div>
+               	<div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                    <lightning:button label="{!$Label.c.GC_OCA_Add_Co_Applicant}"
+                                      onclick="{!c.saveCoApplicant}" 
+                                      class="slds-max-small-size_1-of-1 slds-small-size_1-of-2"                                     
+                                      disabled="{!equals(v.DisableSaveButton, true)}"/>
+                </div>
+            </div>
+        </aura:if>
+        
+    </aura:if>
+    <aura:if isTrue="{!equals(v.DisplayAddCoapplicants,false)}">-->
+        <hr/>
+    <!-- {!v.triggerNextValidation} <br/>
+    {!v.PrimaryApplicantNextDisabled}<br/>
+    {!v.DisableNextSection}<br/> -->
+    
+        <aura:if isTrue="{!equals(v.ocamobile, 'no')}">
+            <div class="slds-col slds-size_1-of-1 slds-text-align_right">
+                <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}" 
+                            disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.saveAndExit}"
+                            class="slds-m-top_medium" variant="brand-outline"/>
+                <lightning:button label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                            disabled="{!equals(v.ocaRegistration.Account__c, null)}" onclick="{!c.gotoPrevious}"
+                            class="slds-m-top_medium" variant="neutral"/>
+                <!--lightning:button label="{!v.nextSectionLabel}"
+                                onclick="{!c.nextSection}" 
+                                disabled="{!or(and(equals(v.triggerNextValidation,true),or(equals(v.DisableNextSection, true),equals(v.PrimaryApplicantNextDisabled,true))),equals(v.DisableNextSection, true))}"
+                                class="slds-m-top_medium" variant="brand"/-->
+                
+                <aura:if isTrue="{!or(and(equals(v.triggerNextValidation,true),or(equals(v.DisableNextSection, true),equals(v.PrimaryApplicantNextDisabled,true))),equals(v.DisableNextSection, true))}">
+                <lightning:button label="{!v.nextSectionLabel}"
+                              onclick="{!c.nextSection}" 
+                              variant="brand"
+                              class="slds-m-top_medium button-disabled"/>
+                <aura:set attribute="else">
+                    <lightning:button label="{!v.nextSectionLabel}"
+                              onclick="{!c.nextSection}" 
+                              variant="brand"
+                              class="slds-m-top_medium"/>
+                </aura:set>
+           
+            </aura:if>
+            </div>
+        </aura:if>
+        <aura:if isTrue="{!equals(v.ocamobile, 'yes')}">
+            <div class="slds-grid slds-wrap slds-footer-wrap slds-grid--align-space
+                slds-grid_align-center slds-m-top_medium" role="group">
+                <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                    <lightning:button   label="{!$Label.c.GC_OCA_Button_Label_Save_And_Exit}"
+                                        disabled="{!equals(v.ocaRegistration.Account__c, null)}" 
+                                        onclick="{!c.saveAndExit}" variant="brand-outline"
+                                        class="slds-max-small-size_1-of-1 slds-small-size_1-of-2 "
+                                        />
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                    <lightning:button   label="{!$Label.c.GC_OCA_Back_With_Carot}"
+                                        disabled="{!equals(v.ocaRegistration.Account__c, null)}" 
+                                        onclick="{!c.gotoPrevious}" variant="neutral"
+                                        class="slds-max-small-size_1-of-1 slds-small-size_1-of-2" 
+                                        />
+                    </div>
+                <div class="slds-col slds-size_1-of-1 slds-m-bottom_small">
+                    <!--lightning:button   label="{!v.nextSectionLabel}"
+                                        onclick="{!c.nextSection}" variant="brand"
+                                        class="slds-max-small-size_1-of-1 slds-small-size_1-of-2"
+                                        disabled="{!or(and(equals(v.triggerNextValidation,true),or(equals(v.DisableNextSection, true),equals(v.PrimaryApplicantNextDisabled,true))),equals(v.DisableNextSection, true))}"
+                                        /-->
+                    <aura:if isTrue="{!or(and(equals(v.triggerNextValidation,true),or(equals(v.DisableNextSection, true),equals(v.PrimaryApplicantNextDisabled,true))),equals(v.DisableNextSection, true))}">
+                <lightning:button label="{!v.nextSectionLabel}"
+                              onclick="{!c.nextSection}" 
+                              variant="brand"
+                              class="slds-max-small-size_1-of-1 slds-small-size_1-of-2 button-disabled"/>
+                <aura:set attribute="else">
+                   
+                    <lightning:button label="{!v.nextSectionLabel}"
+                              onclick="{!c.nextSection}" 
+                              variant="brand"
+                              class="slds-max-small-size_1-of-1 slds-small-size_1-of-2"/>
+                </aura:set>
+           
+            </aura:if>
+                </div>
+                
+            </div>
+        </aura:if>
+    <!--</aura:if>-->
+
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="{! 'slds-modal ' + if(v.closeAddCoAppModal, 'slds-fade-in-open','')}" >
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">
+                    {!$Label.c.GC_OCA_Add_CoApplicants}
+                </h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <aura:if isTrue="{!and(equals(v.formSettings.Display_Co_Applicant_Type__c,true))}">  
+                    <lightning:radioGroup   name="CoSignerType"
+                                            aura:id="ocaRegistration" 
+                                            required="{!v.formSettings.Co_Applicant_Type_Required__c}"
+                                            label="{!$Label.c.GC_OCA_Field_Label_CoApplicant}"
+                                            options="{! v.CoApplicantTypeOptions }"
+                                            value="{! v.CoApplicantTypeOption }"
+                                            onblur="{!c.validateAllFields}"
+                                            onchange="{!c.handleCoApplicant}"/>	
+                </aura:if>
+                <aura:if isTrue="{!equals(v.displayBusinessName,false)}">
+                    <aura:if isTrue="{!equals(v.formSettings.Display_First_Name__c,true)}">
+                        <lightning:input
+                                        required="{!v.firstNameRequired}"
+                                        aura:id="ocaRegistration" name="First_Name_Required__c"
+                                        label="{!$Label.c.GC_OCA_Field_Label_CoApplicant_First_Name}"                     
+                                        placeholder="{!if(v.firstNameRequired, '* ','') + $Label.c.GC_OCA_Field_Label_CoApplicant_First_Name}"
+                                        variant=""
+                                        pattern="^[A-Za-z.,' ]+$"
+                                        value="{!v.FirstName}" onchange="{!c.validateAllFields}"/>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!equals(v.formSettings.Display_Middle_Name__c,true)}">
+                        <lightning:input
+                                    aura:id="ocaRegistration"
+                                    required="{!v.MiddleNameRequired}"
+                                    name="Middle_Name_Required__c"
+                                    variant= "label-hidden" 
+                                    pattern="^[A-Za-z.,' ]+$"
+                                    label="{!$Label.c.GC_OCA_Field_Label_Second_Last_Name}"
+                                    placeholder="{!if(v.MiddleNameRequired, '* ','') + $Label.c.GC_OCA_Field_Label_Second_Last_Name}"                                      
+                                    value="{!v.MiddleName}" onchange="{!c.validateAllFields}"/>
+                    </aura:if>
+
+                <aura:if isTrue="{!equals(v.formSettings.Display_Last_Name__c,true)}">
+                        <lightning:input
+                                    required="{!v.lastNameRequired}"
+                                    aura:id="ocaRegistration"
+                                    name="Last_Name_Required__c"
+                                    label="{!$Label.c.GC_OCA_Field_Label_CoApplicant_Last_Name}"
+                                    placeholder="{!if(v.lastNameRequired, '* ','') + $Label.c.GC_OCA_Field_Label_CoApplicant_Last_Name}"
+                                    variant=""         
+                                    pattern="^[A-Za-z.,' ]+$"                            
+                                    value="{!v.LastName}" onchange="{!c.validateAllFields}"/>
+                    </aura:if>
+                
+                <aura:if isTrue="{!equals(v.formSettings.Display_Second_Last_Name__c,true)}">
+                        <lightning:input
+                                    required="{!v.SecondLastNameRequired}"
+                                    aura:id="ocaRegistration"
+                                    name="Second_Last_Name_Required__c"
+                                    label="{!$Label.c.GC_OCA_Second_Last_Name}"
+                                    placeholder="{!if(v.SecondLastNameRequired, '* ','') + $Label.c.GC_OCA_Second_Last_Name}"
+                                    variant=""            
+                                    pattern="^[A-Za-z.,' ]+$"                             
+                                    value="{!v.SecondLastName}" onchange="{!c.validateAllFields}"/>
+                    </aura:if>
+                </aura:if>
+            
+                <aura:if isTrue="{!and(equals(v.formSettings.Display_Business_Name__c,true), equals(v.displayBusinessName,true))}">
+                    <lightning:input
+                                    required="{!v.businessNameRequired}"
+                                    aura:id="ocaRegistration"
+                                    name="Business_Name_Required__c"
+                                    label="{!$Label.c.GC_OCA_Field_Label_CoApplicant_Business_Name}"
+                                    placeholder="{!if(v.businessNameRequired, '* ','') + $Label.c.GC_OCA_Field_Label_CoApplicant_Business_Name}"
+                                    variant=""            
+                                    pattern="^[A-Za-z0-9.,'&amp;\- ]*$"         
+                                    value="{!v.BusinessName}" onchange="{!c.validateAllFields}"/>
+                </aura:if>
+                <aura:if isTrue="{!equals(v.formSettings.Display_Email__c,true)}">
+                                    
+                    <lightning:input 
+                                    type="email"                                 
+                                    required="{!v.formSettings.Email_Required__c}"
+                                    aura:id="ocaRegistration"
+                                    name="Email_Required__c"
+                                    label="{!$Label.c.GC_OCA_Field_Label_CoApplicant_Email}"
+                                    pattern="[a-zA-Z0-9!#$%'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])"
+                                    messageWhenPatternMismatch="{!$Label.c.PC_EmailPatternMismatch}"
+                                    placeholder="{!if(v.formSettings.Email_Required__c, '* ','') + $Label.c.GC_OCA_Field_Label_CoApplicant_Email}"
+                                    variant=""                                   
+                                    value="{!v.Email}" onchange="{!c.validateAllFields}"/>
+                    
+                </aura:if>
+                <aura:if isTrue="{!and(equals(v.formSettings.Display_CoOwnership_Percentage__c,true), equals(v.displayOwnership,true))}">
+                    <lightning:input
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    required="{!v.ownershipRequired}"
+                                    aura:id="ocaRegistration"
+                                    name="Ownership_Percentage_Required__c"
+                                    label="{!$Label.c.GC_OCA_Field_Label_CoApplicant_Ownership_Pct}"
+                                    placeholder="{!if(v.ownershipRequired, '* ','') + $Label.c.GC_OCA_Field_Label_CoApplicant_Ownership_Pct}"
+                                    variant=""                                  
+                                    value="{!v.OwnershipPercentage}" onchange="{!c.validateAllFields}"/>
+                </aura:if>
+            </div>
+            <footer class="slds-modal__footer">
+                <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Cancel}"
+                                onclick="{!c.hideAddCoApplicant}"
+                                class="slds-m-top_medium"/>      
+                <lightning:button label="{!$Label.c.GC_OCA_Button_Label_Save}"
+                                onclick="{!c.saveCoApplicant}" 
+                                class="slds-m-top_medium" variant="brand"                                     
+                                disabled="{!equals(v.DisableSaveButton, true)}"/>                          
+            </footer>
+        </div>
+    </section>
+    <div class="{! 'slds-backdrop ' + if(v.closeAddCoAppModal, 'slds-backdrop_open','')}"></div>
+ </aura:if>
+</aura:component>

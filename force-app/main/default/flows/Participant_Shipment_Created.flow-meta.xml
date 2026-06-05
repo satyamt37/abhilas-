@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_Invoice_Type</name>
+        <label>Check Invoice Type</label>
+        <locationX>446</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>updateSet_All_Values</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Invoice_type_equals_reported_premium</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Invoice_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Reported Premium</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_all_values_for_Reported_Premium</targetReference>
+            </connector>
+            <label>Invoice type equals reported premium</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>decisionInstallments_Provided</name>
+        <label>Installments Provided</label>
+        <locationX>248</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Check_Invoice_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>outcomeInstallment_Not_Blank</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Invoice_Installments__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>updateSet_Coverage</targetReference>
+            </connector>
+            <label>Installment Not Blank</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>formBillingFrequencyIntoNumber</name>
+        <dataType>Number</dataType>
+        <expression>IF(
+    TEXT({!$Record.Participant_Policy_Coverage__r.Participant_Policy__r.Responsible_Party__r.Billing_Frequency__c})=&quot;Monthly&quot;,
+    12,
+    IF(
+        TEXT({!$Record.Participant_Policy_Coverage__r.Participant_Policy__r.Responsible_Party__r.Billing_Frequency__c})=&quot;Quarterly&quot;,
+        4,
+        1
+))</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>formCoverage_Percent</name>
+        <dataType>Number</dataType>
+        <expression>IF({!VarEV_Product} = &quot;Batteries &amp; Components&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.Batteries_Components__c},
+IF({!VarEV_Product} = &quot;Energy Storage Solution&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.Energy_Storage_Solution__c},
+IF({!VarEV_Product} = &quot;Locomotives&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.Locomotives__c},
+IF({!VarEV_Product} = &quot;Powered Machine Unit&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.Powered_Machine_Unit__c},
+IF({!varCoverage_Code} = &quot;COND&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.COND__c},
+IF({!varCoverage_Code} = &quot;CUND&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.CUND__c},
+IF({!varCoverage_Code} = &quot;CAIR&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.CAIR__c},
+IF({!varCoverage_Code} = &quot;CBRG&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.CBRG__c},
+IF({!varCoverage_Code} = &quot;CDOM&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.CDOM__c},
+IF({!varCoverage_Code} = &quot;CRAI&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.CRAI__c},
+IF({!varCoverage_Code} = &quot;CBWB&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.CBWB__c},
+IF({!varCoverage_Code} = &quot;DOMT&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.DOMT__c},
+IF({!varCoverage_Code} = &quot;FDTR&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.FDTR__c},
+IF({!varCoverage_Code} = &quot;HRSK&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.HRSK__c},
+IF({!varCoverage_Code} = &quot;OTH&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.OTH__c},
+IF({!varCoverage_Code} = &quot;WHUN&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.WHUN__c},
+IF({!varCoverage_Code} = &quot;WHF&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.WHF__c},
+IF({!varCoverage_Code} = &quot;WFUN&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.WFUN__c},
+IF({!varCoverage_Code} = &quot;WHDM&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.WHDM__c},
+IF({!varCoverage_Code} = &quot;XHB&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.XHB__c},
+IF({!varCoverage_Code} = &quot;EXCS&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.EXCS__c},
+IF({!varCoverage_Code} = &quot;EV&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.EV__c},
+IF({!varCoverage_Code} = &quot;INT&quot;,{!$Record.Participant_Policy_Coverage__r.Rates__r.INT__c},
+0 )))))))))))))))))))))))</expression>
+        <scale>4</scale>
+    </formulas>
+    <interviewLabel>Participant Shipment Created {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Participant Shipment Created</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Set_all_values_for_Reported_Premium</name>
+        <label>Set all values for Reported Premium</label>
+        <locationX>314</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Coverage_Rate__c</field>
+            <value>
+                <elementReference>formCoverage_Percent</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insured_Value_Limit__c</field>
+            <value>
+                <elementReference>$Record.Participant_Policy_Coverage__r.Coverage__r.Insured_Value_Limit__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Invoice_Installments__c</field>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>updateSet_All_Values</name>
+        <label>Set All Values</label>
+        <locationX>578</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Coverage_Rate__c</field>
+            <value>
+                <elementReference>formCoverage_Percent</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insured_Value_Limit__c</field>
+            <value>
+                <elementReference>$Record.Participant_Policy_Coverage__r.Coverage__r.Insured_Value_Limit__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Invoice_Installments__c</field>
+            <value>
+                <elementReference>formBillingFrequencyIntoNumber</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>updateSet_Coverage</name>
+        <label>Set Coverage</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <inputAssignments>
+            <field>Coverage_Rate__c</field>
+            <value>
+                <elementReference>formCoverage_Percent</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Insured_Value_Limit__c</field>
+            <value>
+                <elementReference>$Record.Participant_Policy_Coverage__r.Coverage__r.Insured_Value_Limit__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>122</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>decisionInstallments_Provided</targetReference>
+        </connector>
+        <object>Participant_Shipment__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>varCoverage_Code</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <elementReference>$Record.Participant_Policy_Coverage__r.Coverage__r.Coverage_Code__c</elementReference>
+        </value>
+    </variables>
+    <variables>
+        <name>VarEV_Product</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <elementReference>$Record.EV_Product__c</elementReference>
+        </value>
+    </variables>
+</Flow>

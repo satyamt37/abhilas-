@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Louisiana Cat</label>
+    <protected>false</protected>
+    <values>
+        <field>Dealer_Code__c</field>
+        <value xsi:type="xsd:string">D241</value>
+    </values>
+    <values>
+        <field>Dealer_Name__c</field>
+        <value xsi:type="xsd:string">Louisiana Cat</value>
+    </values>
+    <values>
+        <field>Domain__c</field>
+        <value xsi:type="xsd:string">louisianacat.com</value>
+    </values>
+    <values>
+        <field>Field_Mapping__c</field>
+        <value xsi:type="xsd:string">IMPORTANT: You MUST include every field listed below in the output JSON, even hardcoded values. Do NOT omit any field.
+
+### businessDetails
+- legalBusinessName ← applicantName
+- country ← &quot;US&quot; (ALWAYS output this exact value)
+- businessType ← typeOfBusiness (map to closest valid picklist value: &quot;Sole Proprietor&quot;, &quot;Sole Proprietorship&quot;, &quot;Corporation&quot;, &quot;Limited Liability Company&quot;, &quot;General Partnership&quot;, &quot;Limited Liability Corporation&quot;, &quot;Subchapter S Corporation&quot;, &quot;Non-Profit Organization&quot;, or &quot;Other&quot;)
+- ocaApplicationType ← &quot;Paper&quot; (ALWAYS output this exact value)
+- ocaLocale ← &quot;en_US&quot; (ALWAYS output this exact value)
+
+### preliminaryQuestions
+- dealer ← &quot;Louisiana Cat&quot; (ALWAYS output this exact value)
+- dealerCode ← &quot;D241&quot; (ALWAYS output this exact value)
+- wasReceivedFromCatDealer ← true (ALWAYS output this exact value)
+- dealerCustomerNumber ← null
+- dealerSalesperson ← salesRep
+
+### financing
+- currencyCode ← &quot;USD&quot; (ALWAYS output this exact value)
+- creditLimit ← catCardCreditLimitRange (extract number)
+- billingPreference ← billingPreference
+- reasonForCatCard ← null
+- productOfInterest ← null
+- skipIdv ← false
+- skipPersonalBureau ← false
+
+### primaryContact
+- legalFirstName ← ownerPrincipalName (SPLIT: first word)
+- legalMiddleName ← ownerPrincipalName (SPLIT: middle words, or null if only two words)
+- legalLastName ← ownerPrincipalName (SPLIT: last word)
+- title ← null
+- email ← apContactEmail
+- isMobilePhone ← false
+- phoneNumber ← businessPhone (digits only)
+- yearsAsOwnerOfBusiness ← timeAsCurrentOwner (integer)
+- idCheckComplete ← &quot;No&quot;
+- doNotPullConsumerBureauReport ← false
+- dateOfBirth ← ownerPrincipalBirthDate (YYYY-MM-DD format)
+- socialSecurityNumber ← socialSecurityNumber or ownerPrincipalSSN (output as exactly 9 digits, NO dashes, NO spaces; e.g. &quot;123456789&quot;)
+- businessOwnershipPercentage ← percentOfOwnership or ownershipPercentage (as string number 0-100; if not found and businessType is &quot;Sole Proprietor&quot; or &quot;Sole Proprietorship&quot;, default to &quot;100&quot;)
+- currencyCode ← &quot;USD&quot;
+- netWorth ← null
+- annualIncome ← ownerPrincipalAnnualIncome (number)
+
+### homeAddress
+- country ← &quot;US&quot;
+- street ← ownerPrincipalHomeAddress (parse: extract street portion)
+- city ← ownerPrincipalHomeAddress (parse: extract city)
+- state ← ownerPrincipalHomeAddress (parse: extract two-letter state abbreviation)
+- zipPostalCode ← ownerPrincipalHomeAddress (parse: extract zip code)
+
+### businessAddress
+- country ← &quot;US&quot;
+- street ← physicalAddress (parse: extract street portion)
+- city ← physicalAddress (parse: extract city)
+- state ← physicalAddress (parse: extract two-letter state abbreviation)
+- zipPostalCode ← physicalAddress (parse: extract zip code)
+- billingAddressSameAsPhysical ← true if billingAddress is empty or same as physicalAddress, else false
+- billingAddress (only if billingAddressSameAsPhysical is false):
+  - country ← &quot;US&quot;
+  - street ← billingAddress (parse: street)
+  - city ← billingAddress (parse: city)
+  - state ← billingAddress (parse: state)
+  - zipPostalCode ← billingAddress (parse: zip)
+
+### businessInformation
+- legalBusinessName ← applicantName
+- tradeName ← tradeName
+- businessDescription ← descriptionOfBusiness
+- industry ← descriptionOfBusiness or typeOfBusiness (map to the CLOSEST valid value from this list: &quot;AGRICULTURE&quot;, &quot;COMMERCIAL SERVICES&quot;, &quot;EQUIPMENT SERVICES&quot;, &quot;FORESTRY&quot;, &quot;GENERAL CONSTRUCTION&quot;, &quot;Agriculture&quot;, &quot;Construction&quot;, &quot;Manufacturing&quot;, &quot;Retail&quot;, &quot;Transportation&quot;. If no clear match, default to &quot;AGRICULTURE&quot;)
+- businessStartDate ← businessStartDate (YYYY-MM-DD format)
+- businessFaxNumber ← null
+- businessPhoneNumber ← businessPhone (digits only)
+- priorBankruptcy ← hasBusinessDeclaredBankruptcy (MUST be the string &quot;Yes&quot; or &quot;No&quot;, NOT a boolean; if Yes/true/Y → output &quot;Yes&quot;, if No/false/N/blank → output &quot;No&quot;)
+- yearOfBankruptcyFiling ← null
+- federalTaxId ← federalIDNumber (digits only, remove all dashes and spaces; output exactly 9 digits)
+- registryId ← null
+- stateIncorporated ← null
+- salesTaxExempt ← salesTaxExempt (boolean)
+- doNotPullBusinessBureaus ← false
+
+### signature
+- legalFirstName ← authorizedPrintedName (SPLIT: first word)
+- legalMiddleName ← authorizedPrintedName (SPLIT: middle words, or null if only two words)
+- legalLastName ← authorizedPrintedName (SPLIT: last word)
+- isConsentedToSign ← true (ALWAYS output true for paper applications)
+
+### coApplicants ← null</value>
+    </values>
+</CustomMetadata>

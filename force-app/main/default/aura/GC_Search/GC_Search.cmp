@@ -1,0 +1,236 @@
+<aura:component controller="GC_SearchController" implements="forceCommunity:availableForAllPageTypes">
+    <aura:attribute name="processing" type="boolean" default="false"/>
+    <aura:attribute name="contNum" type="string" />
+    <aura:attribute name="ccan" type="string" />
+    <aura:attribute name="contractList" type ="List" default="[]" />
+    
+    <aura:attribute name="catcardNum" type="string" />
+    <aura:attribute name="catVantageNum" type="string" />
+    <aura:attribute name="catCredAccNum" type="string" />
+    
+    <aura:attribute name="catcardList" type ="List" default="[]" />
+    <aura:attribute name="formattedcatcardNum" type="string" />
+    <aura:attribute name="isDealerUser" type="String" default="false"/>
+    <aura:attribute name="isInternalUser" type="String" default="false"/>
+    <aura:attribute name="countrySettings" type="Object" />
+    <aura:attribute name="isCVASearch" type="boolean" default="false"/>
+    <aura:attribute name="cvaContNum" type="string" />
+    <aura:attribute name="isCatCreditsSearch" type="boolean" default="false"/>
+    <aura:attribute name="searchToken" type="string" default=""/>
+    
+    
+    
+    
+    
+    
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    
+    <c:GC_PageHeader title="{!$Label.c.GP_New_Search}"/>
+    <br></br>
+    
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-align-bottom title" style="padding:1% 0.2%;">
+            <div style="border: var(--lwc-borderWidthThin,1px) solid var(--lwc-colorBorder,rgb(204, 204, 204)); padding:3%;">
+                <aura:if isTrue="{!equals(v.contractList.length, 0)}">
+                    <div class="" >
+                        <div class="slds-size_1-of-1 slds-text-heading_medium slds-m-bottom_large slds-text-align_left">
+                            <p>{!$Label.c.GC_ContractSearch}</p>
+                        </div>
+                        
+                        <div class="slds-col">
+                            <lightning:input
+                                             type="text"
+                                             aura:id="contractNumber"
+                                             required="false"
+                                             label="{!$Label.c.GC_Contract_or_Serial_Number}"  
+                                             value="{!v.contNum}"
+                                             onfocus="{!c.showHelp}"
+                                             onblur="{!c.hideHelp}"
+                                             onchange="{!c.itemsChange}"
+                                             variant="label-hidden"
+                                             class=""
+                                             aria-labelledby="inline-text-label"
+                                             placeholder="{!$Label.c.GC_Contract_or_Serial_Number}"/> <!--chetts1 ALM 2545 -->
+                            <div aura:id="htext" id="hTextStyle" class="slds-form-element__help hText">{!concat(concat($Label.c.GP_Ex, '. '), $Label.c.GP_Con_Example)}</div>
+                        </div>
+                        <div class="slds-size_1-of-1 slds-m-bottom_medium slds-text-align_right extraMargin">
+                            <lightning:button label="{!$Label.c.GP_Search}" variant="brand" onclick="{!c.searchContract}"/>
+                        </div>
+                    </div>
+                </aura:if>
+                
+                <aura:if isTrue="{!notequals(v.contractList.length, 0)}">
+                    <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-align-bottom title" style="padding:1.5%; border: var(--lwc-borderWidthThin,1px) solid var(--lwc-colorBorder,rgb(204, 204, 204));margin: 0 -2px;" >
+                        <div class="slds-size_1-of-1 slds-text-heading_medium slds-m-bottom_medium slds-text-align_left">
+                            <p>{!$Label.c.GP_Multiple_Contracts_Found}:</p>
+                        </div>
+                        
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-m-top_medium">
+                            <thead>
+                                <tr class="slds-text-title_caps">
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="{!$Label.c.GP_Contract_Num}">{!$Label.c.GP_Contract_Num}</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="{!$Label.c.GP_Source}">{!$Label.c.GP_Source}</div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <aura:iteration items="{!v.contractList}" var="contract" indexVar="index">	
+                                    <tr>
+                                        <td data-label="{!$Label.c.GP_Contract_Num}">
+                                            <div class="slds-truncate" title="{!contract.Name}">
+                                                <a onclick="{!c.contractSelected}" data-contractid="{!contract.Id}">{!contract.Name}</a>
+                                            </div>
+                                        </td>
+                                        <td data-label="{!$Label.c.GP_Source}">
+                                            <div class="slds-truncate">
+                                                {!if(equals(contract.SOURCE__c, 'FCC'), 'Capital Solutions', contract.SOURCE__c)}	
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </aura:iteration>
+                            </tbody>
+                        </table>
+                    </div>
+                </aura:if>
+            </div>
+        </div>
+
+        <aura:if isTrue="{!(v.isInternalUser)}">
+            <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-align-bottom title" style="padding:1% 0.2%;" >
+                <div style="border: var(--lwc-borderWidthThin,1px) solid var(--lwc-colorBorder,rgb(204, 204, 204)); padding:3%;">
+                    <div class="slds-text-heading_medium slds-m-bottom_large slds-text-align_left">
+                        <p>{!$Label.c.GC_CatCard_Search}</p>
+                    </div>
+                    <lightning:input 
+                                     type="text" 
+                                     aura:id="catCardNumber"
+                                     required="false" 
+                                     label="{!$Label.c.GC_CA_CatCardNumberPlace}" 
+                                     value="{!v.catcardNum}" 
+                                     onfocus="{!c.showHelp}" 
+                                     onblur="{!c.hideHelp}" 
+                                     onchange="{!c.itemscatChange}" 
+                                     variant="label-hidden" 
+                                     class="" 
+                                     aria-labelledby="inline-text-label" 
+                                     placeholder="{!$Label.c.GC_CA_CatCardNumberPlace}"
+                                     maxlength= "19" />		
+                    <div aura:id="htext" id="hTextStyle" class="slds-form-element__help hText">{!concat(concat($Label.c.GP_Ex, '. '), $Label.c.GP_Con_Example)}</div>
+                    <div class="slds-size_1-of-1 slds-m-bottom_medium slds-text-align_right extraMargin">
+                        <lightning:button label="{!$Label.c.GP_Search}" variant="brand" onclick="{!c.searchCatCard}" />
+                    </div>
+                </div>
+            </div>
+        </aura:if>	
+    
+        <br></br>
+        
+        <aura:if isTrue="{!and(v.isInternalUser,v.isCVASearch)}">
+            <!-- <aura:if isTrue="{!(v.isCVASearch)}"> -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-align-bottom title" style="padding:1% 0.2%;" >
+                <div style="border: var(--lwc-borderWidthThin,1px) solid var(--lwc-colorBorder,rgb(204, 204, 204)); padding:3%;">
+                    <aura:if isTrue="{!equals(v.contractList.length, 0)}">
+                        <div class="" >
+                            <div class="slds-size_1-of-1 slds-text-heading_medium slds-m-bottom_large slds-text-align_left">
+                                <p>{!$Label.c.GC_CVA_Contract_Search}</p>
+                            </div>
+                            
+                            <div class="slds-col">
+                                <lightning:input
+                                                 type="text"
+                                                 aura:id="contractNumber"
+                                                 required="false"
+                                                 label="{!$Label.c.GC_Contract_or_Serial_Number}"  
+                                                 value="{!v.cvaContNum}"
+                                                 onfocus="{!c.showHelp}"
+                                                 onblur="{!c.hideHelp}"
+                                                 onchange="{!c.itemsChange}"
+                                                 variant="label-hidden"
+                                                 class=""
+                                                 aria-labelledby="inline-text-label"
+                                                 placeholder="{!$Label.c.GC_Contract_or_Serial_Number}"/> 
+                                <div aura:id="htext" id="hTextStyle" class="slds-form-element__help hText">{!concat(concat($Label.c.GP_Ex, '. '), $Label.c.GP_Con_Example)}</div>
+                            </div>
+                            <div class="slds-size_1-of-1 slds-m-bottom_medium slds-text-align_right extraMargin">
+                                <lightning:button label="{!$Label.c.GP_Search}" variant="brand" onclick="{!c.searchCVAContract}"/>
+                            </div>
+                        </div>
+                    </aura:if>
+                </div>
+            </div>
+        </aura:if>
+
+        <br></br>
+
+        <aura:if isTrue="{!(v.isInternalUser)}">
+            <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-align-bottom title" style="padding:1% 0.2%;" >
+                <div style="border: var(--lwc-borderWidthThin,1px) solid var(--lwc-colorBorder,rgb(204, 204, 204)); padding:3%;">
+                    <div class="slds-text-heading_medium slds-m-bottom_large slds-text-align_left">
+                        <p>{!$Label.c.GC_RR_Loyalty_Account_Search}</p>
+                    </div>
+                    <lightning:input 
+                                     type="text" 
+                                     aura:id="catVanatageNumber"
+                                     required="false" 
+                                     label="{!$Label.c.GC_RR_Loyalty_Search}" 
+                                     value="{!v.catVantageNum}" 
+                                     onfocus="{!c.showHelp}" 
+                                     onblur="{!c.hideHelp}" 
+                                     onchange="{!c.itemscatChange}" 
+                                     variant="label-hidden" 
+                                     class="" 
+                                     aria-labelledby="inline-text-label" 
+                                     placeholder="{!$Label.c.GC_RR_Loyalty_Search}"
+                                     maxlength= "16" />		
+                    
+                    
+                    <div aura:id="htext" id="hTextStyle" class="slds-form-element__help hText">{!concat(concat($Label.c.GP_Ex, '. '), $Label.c.GP_Con_Example)}</div>
+                    <div class="slds-size_1-of-1 slds-m-bottom_medium slds-text-align_right extraMargin">
+                        <lightning:button label="{!$Label.c.GP_Search}" variant="brand" onclick="{!c.searchCatVanatage}" />
+                    </div>
+                </div>
+            </div>
+        </aura:if>
+        
+    
+        <br></br>
+	    <!-- US 44395: Cat Credits Search Tile on New Search-->
+        <aura:if isTrue="{!and(v.isInternalUser,v.isCatCreditsSearch)}">
+            <div class="slds-col slds-size_1-of-1 slds-large-size_6-of-12 slds-align-bottom title" style="padding:1% 0.2%;">
+                <div style="border: var(--lwc-borderWidthThin,1px) solid var(--lwc-colorBorder,rgb(204, 204, 204)); padding:3%;">
+                    <div class="slds-text-heading_medium slds-m-bottom_large slds-text-align_left">
+                        <p>{!$Label.c.GC_CP_CatCredits_AccountSearch}</p>
+                    </div>
+                    <lightning:input 
+                        type="text" 
+                        aura:id="catCredAccNum"
+                        required="false" 
+                        label="{!$Label.c.GC_CP_CatCredits_AccountNumber}" 
+                        value="{!v.catCredAccNum}" 
+                        onfocus="{!c.showHelp}" 
+                        onblur="{!c.hideHelp}" 
+                        onchange="{!c.itemscatChange}"
+                        variant="label-hidden" 
+                        class="" 
+                        aria-labelledby="inline-text-label" 
+                        placeholder="{!$Label.c.GC_CP_CatCredits_AccountNumber}"
+                        maxlength= "16" />
+                    <div aura:id="htext" id="hTextStyle" class="slds-form-element__help hText">{!concat(concat($Label.c.GP_Ex, '. '), $Label.c.GP_Con_Example)}</div>
+                
+                    <div class="slds-size_1-of-1 slds-m-bottom_medium slds-text-align_right extraMargin">
+                        <lightning:button label="{!$Label.c.GP_Search}" variant="brand" onclick="{!c.searchCatCreditAcc}" />
+                    </div>
+                </div>
+            </div>  
+        </aura:if>
+    	
+    
+    <aura:if isTrue="{!v.processing}">
+        <lightning:spinner variant="brand" size="large"/>
+    </aura:if></div>	
+</aura:component>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Creates the Loyalty Ledger with credit action for each Transaction journal.</description>
+        <name>Credit_Points_To_Member</name>
+        <label>Credit Points To Member</label>
+        <locationX>264</locationX>
+        <locationY>350</locationY>
+        <actionName>creditPointsNotFound</actionName>
+        <actionType>creditPoints</actionType>
+        <connector>
+            <targetReference>Transaction_Journals</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>LoyaltyProgramMemberId</name>
+            <value>
+                <elementReference>Transaction_Journals.Member.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ProgramCurrencyName</name>
+            <value>
+                <stringValue>Points</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>LoyaltyProgramCurrencySubtypeName</name>
+            <value>
+                <stringValue>Cat Card Points</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>ProgramName</name>
+            <value>
+                <stringValue>Cat Vantage Rewards</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>Points</name>
+            <value>
+                <elementReference>PointsToCredit</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>CorrelationId</name>
+        </inputParameters>
+        <inputParameters>
+            <name>JournalId</name>
+            <value>
+                <elementReference>Transaction_Journals.Id</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>PromotionId</name>
+            <value>
+                <elementReference>Get_Promotion.Id</elementReference>
+            </value>
+        </inputParameters>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Cat Card AU: Calculating 1% Reward.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Check the transaction amount from the transaction Journal and credit 1% of the transaction amount to the ledger entry points for the journal that has passed block code filtration and zero points to the ledger entry which does not pass filtration (Filtration: Account flags to be checked against the block codes stored in metadata).</description>
+        <name>PointsToCredit</name>
+        <dataType>Number</dataType>
+        <expression>IF(OR(TEXT({!Transaction_Journals.CurrencyIsoCode}) != TEXT({!Transaction_Journals.Member.Account.CurrencyIsoCode}), {!Transaction_Journals.Lty_Currency_Rewards_Eligible_Amt__c} &lt;= 0, 
+{!Transaction_Journals.TransactionAmount}==0 ), 0,  ({!Transaction_Journals.Lty_Currency_Rewards_Eligible_Amt__c} * 0.01))</expression>
+        <scale>2</scale>
+    </formulas>
+    <interviewLabel>GC_LMP_FISV_1%_CatCard_Update_YTD {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>GC_LMP_FISV_1%_CatCard_Update_YTD</label>
+    <loops>
+        <description>Take in a collection variable from the Apex class and operate the flow for each Transaction Journal.</description>
+        <name>Transaction_Journals</name>
+        <label>Transaction Journals</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <collectionReference>filteredJournals</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Credit_Points_To_Member</targetReference>
+        </nextValueConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Fetch the promotion record i.e. Purchase Cat Card Based Promotion.</description>
+        <name>Get_Promotion</name>
+        <label>Get Promotion</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Transaction_Journals</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Purchase Cat Card Base Promotion</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Promotion</object>
+        <queriedFields>Id</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Promotion</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <description>Collect the Transaction Journals from the batch class with that has passed the block code filtration from metadata with respect to their commercial account flags.</description>
+        <name>filteredJournals</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>TransactionJournal</objectType>
+    </variables>
+</Flow>

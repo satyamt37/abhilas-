@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Save_Case_without_Payee_Details</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Country__c,&quot;Canada&quot;),ISPICKVAL(Type,&quot;Manual Payment Request&quot;),OR(ISBLANK( Payee_Address__c), ISBLANK( Payee_Bank_Transit_Branch_Number__c)))</errorConditionFormula>
+    <errorMessage>Payee Address, Payee Bank Transit Branch Number and Correspondent Bank Transit Branch Number is required in order to save the record</errorMessage>
+</ValidationRule>
